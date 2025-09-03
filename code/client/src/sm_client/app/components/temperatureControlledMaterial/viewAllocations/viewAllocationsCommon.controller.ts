@@ -8,7 +8,7 @@ import { ViewAllocationsDomain } from "./viewAllocations.domain";
 import { ViewAllocationsService } from "./viewAllocations.service";
 
 export class ViewAllocationsCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     messageDialogBoxService: MessageDialogBoxService;
     constructor(public name: string,
         public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
@@ -56,11 +56,10 @@ export class ViewAllocationsCommonController extends BaseComponentController {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'TCM'
+            "moduleType": 'TCM'
         };
 
-        this.viewAllocationsService.getModuleSetupData(params)
-            .subscribe(data => {
+        this.viewAllocationsService.getModuleSetupData(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

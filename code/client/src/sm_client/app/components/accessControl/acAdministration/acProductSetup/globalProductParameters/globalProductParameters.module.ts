@@ -31,7 +31,7 @@ import { GlobalProductParametersDmViewerListModule } from "./globalProductParame
   }
 ]),
     GlobalProductParametersComponent
-],
+]
 })
 class GlobalProductParametersModule { }
 

@@ -26,14 +26,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;
-    angularDataService: AngularDataService;
-    domain: RiSkipLotGeneralDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRiSkipLotGeneralRecord: any;
-    record: RiSkipLotTmpl;
-    vari: any[];
+    riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService,
+    angularDataService: AngularDataService,
+    domain: RiSkipLotGeneralDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRiSkipLotGeneralRecord: any,
+    record: RiSkipLotTmpl,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -105,8 +105,8 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -114,8 +114,8 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

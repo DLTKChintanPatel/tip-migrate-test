@@ -12,7 +12,7 @@ import {CaHumanFactoryCategoryFormView} from './caHumanFactoryCategoryFormView.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaHumanFactoryCategoryFormView} from './caHumanFactoryCategoryFormView.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cahumanfactorycategoryformview'])
+// this.router.navigate(['/cahumanfactorycategoryformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caHumanFactoryCategoryFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('caHumanFactoryCategoryFormView')]);

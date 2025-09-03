@@ -18,6 +18,6 @@ import { GenericNotificationTemplate } from './genericNotificationTemplate.compo
     ],
     exports: [
         GenericNotificationTemplate
-    ],
+    ]
 })
 export class GenericNotificationTemplateModule { }

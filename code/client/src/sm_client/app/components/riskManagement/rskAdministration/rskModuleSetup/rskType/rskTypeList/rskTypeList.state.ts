@@ -12,7 +12,7 @@ import { RskTypeListComponent } from "./rskTypeList.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeListComponent } from "./rskTypeList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktypelist'])
+// this.router.navigate(['/rsktypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeList')]);

@@ -12,7 +12,7 @@ import {AllocationStatusFormView} from './allocationStatusFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AllocationStatusFormView} from './allocationStatusFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/allocationstatusformview'])
+// this.router.navigate(['/allocationstatusformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('allocationStatusFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('allocationStatusFormView')]);

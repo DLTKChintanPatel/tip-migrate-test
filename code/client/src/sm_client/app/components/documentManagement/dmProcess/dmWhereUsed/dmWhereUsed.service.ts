@@ -7,7 +7,7 @@ import { DmWhereUsedResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmWhereUsedService {
     
@@ -20,83 +20,83 @@ export class DmWhereUsedService {
     getDmWhereUsedGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-				"id":	     'dmWhereUsedGrid1',
+				"id": 'dmWhereUsedGrid1',
                 "alignment": 'center',
                 "dataField": 'seqSuppNum',
-                "caption":   lang['SEQ_SUPP_NUM']
+                "caption": lang['SEQ_SUPP_NUM']
             },
             {
-				"id":	     'dmWhereUsedGrid2',
+				"id": 'dmWhereUsedGrid2',
                 "alignment": 'center',
                 "dataField": 'whereUsedModule',
-                "caption":   lang['MODULE_CODE']
+                "caption": lang['MODULE_CODE']
             },
             {
-				"id":	     'dmWhereUsedGrid3',
+				"id": 'dmWhereUsedGrid3',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	     'dmWhereUsedGrid4',
+				"id": 'dmWhereUsedGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY'],
-                "cellTemplate": "revisedByViewTemplate",
+                "caption": lang['REVISED_BY'],
+                "cellTemplate": "revisedByViewTemplate"
             },
             {
-				"id":	     'dmWhereUsedGrid5',
+				"id": 'dmWhereUsedGrid5',
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang['PLAN_NUMBER']
+                "caption": lang['PLAN_NUMBER']
             },
             {
-				"id":	     'dmWhereUsedGrid6',
+				"id": 'dmWhereUsedGrid6',
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang['PLAN_REVISION']
+                "caption": lang['PLAN_REVISION']
             },
             {
-				"id":	     'dmWhereUsedGrid7',
+				"id": 'dmWhereUsedGrid7',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang['OPERATION_CODE']
+                "caption": lang['OPERATION_CODE']
             },
             {
-				"id":	     'dmWhereUsedGrid9',
+				"id": 'dmWhereUsedGrid9',
                 "alignment": 'center',
                 "dataField": 'partAssetNum',
-                "caption":   lang['PART_ASSET_NUM']
+                "caption": lang['PART_ASSET_NUM']
             },
             {
-				"id":	     'dmWhereUsedGrid10',
+				"id": 'dmWhereUsedGrid10',
                 "alignment": 'center',
                 "dataField": 'critTaskSerial',
-                "caption":   lang['CRIT_TASK_SERIAL']
+                "caption": lang['CRIT_TASK_SERIAL']
             },
             {
-				"id":	     'dmWhereUsedGrid11',
+				"id": 'dmWhereUsedGrid11',
                 "alignment": 'center',
                 "dataField": 'paramTypeCode',
-                "caption":   lang['PARAMETER_TYPE_CODE']
+                "caption": lang['PARAMETER_TYPE_CODE']
             },
             {
-				"id":	     'dmWhereUsedGrid12',
+				"id": 'dmWhereUsedGrid12',
                 "alignment": 'center',
                 "dataField": 'attachBarName',
-                "caption":   lang['ATTACH_BAR_NAME']
+                "caption": lang['ATTACH_BAR_NAME']
             },
             {
-				"id":        'dmWhereUsedGrid13',
+				"id": 'dmWhereUsedGrid13',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":        'dmWhereUsedGrid14',
+				"id": 'dmWhereUsedGrid14',
                 "alignment": 'center',
                 "dataField": 'originatingBusinessUnit',
-                "caption":   lang['ORIGINATING_BUSINESS_UNIT']
+                "caption": lang['ORIGINATING_BUSINESS_UNIT']
             }
         ];
         return columns;

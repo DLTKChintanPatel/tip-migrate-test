@@ -4,7 +4,7 @@ import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/gri
 import {Injectable} from "@angular/core";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DepartmentListService {
     constructor() {
@@ -13,50 +13,50 @@ export class DepartmentListService {
     getListGridColumns(lang : Map<string, string>) {
         let columns : Array<TipGridColumn>= [
             {
-				"id":	'departmentListGrid1',
+				"id": 'departmentListGrid1',
                 "alignment": 'center',
                 "dataField": 'deptNumber',
-                "caption":   lang['DEPARTMENT_NUMBER']
+                "caption": lang['DEPARTMENT_NUMBER']
             },
             {
-				"id":	'departmentListGrid2',
+				"id": 'departmentListGrid2',
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption":   lang['DEPARTMENT_CODE']
+                "caption": lang['DEPARTMENT_CODE']
             },
             {
-				"id":	'departmentListGrid3',
+				"id": 'departmentListGrid3',
                 "alignment": 'center',
                 "dataField": 'deptName',
-                "caption":   lang['DEPARTMENT_NAME']
+                "caption": lang['DEPARTMENT_NAME']
             },
             {
-				"id":	'departmentListGrid4',
+				"id": 'departmentListGrid4',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'departmentListGrid5',
+				"id": 'departmentListGrid5',
                 "alignment": 'center',
                 "dataField": 'appliesToDmViewer',
-                "caption":   lang['ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN'],
+                "caption": lang['ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN'],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToDmViewer == 'T' || data.appliesToDmViewer == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang['DATE_REVISED']
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang['DATE_REVISED']
             }
         ];
         return columns;

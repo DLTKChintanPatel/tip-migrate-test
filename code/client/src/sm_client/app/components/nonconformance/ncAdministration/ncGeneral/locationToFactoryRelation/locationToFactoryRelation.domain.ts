@@ -9,22 +9,22 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EVENT_TYPES, any> implements DomainInterface, CodeMaintenanceDomainInterface<GLocationCodes, DOMAIN_EVENT_TYPES> {
-    businessUnit: string;
-    originalGridData: GLocationCodes[];
-    currentGridResults: GLocationCodes[];
-    currentSelectedRecord: GLocationCodes;
-    currentRecordIndex: number;
-    gridSettings: any;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
-    newRecord: boolean;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    originalGridData: GLocationCodes[],
+    currentGridResults: GLocationCodes[],
+    currentSelectedRecord: GLocationCodes,
+    currentRecordIndex: number,
+    gridSettings: any,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
+    newRecord: boolean,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     queryData: {
         usingChildren: boolean,
         locateCode: string
@@ -156,11 +156,11 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
     clearQueryData(){
         this.queryData = {
             usingChildren: false,
-            locateCode:    ''
+            locateCode: ''
         };
         this.userData = {
             usingChildren: false,
-            locateCode:    ''
+            locateCode: ''
         };
     }
 }

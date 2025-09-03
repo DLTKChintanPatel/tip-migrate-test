@@ -30,15 +30,15 @@ import * as lodash from 'lodash';
     ],  })
 
 export class PlanningTypeList extends PlanningTypeCommonController implements OnInit, OnDestroy {
-    planningTypeListService: PlanningTypeListService;
-    planningTypeListGridContainer: string;
-    planningTypeListGenericName: string;
-    originalGridData: any[];
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: PlanningTypeDomain;
-    planningTypeListGridConfig: TipGridConfig<any>;
-    planningTypeGridHelper: GridHelper;
-    navigationService: NavigationService;
+    planningTypeListService: PlanningTypeListService,
+    planningTypeListGridContainer: string,
+    planningTypeListGenericName: string,
+    originalGridData: any[],
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: PlanningTypeDomain,
+    planningTypeListGridConfig: TipGridConfig<any>,
+    planningTypeGridHelper: GridHelper,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(planningTypeListService: PlanningTypeListService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -73,7 +73,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -107,11 +107,11 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();

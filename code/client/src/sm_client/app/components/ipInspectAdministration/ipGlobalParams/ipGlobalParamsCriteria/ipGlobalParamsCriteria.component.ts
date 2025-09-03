@@ -17,12 +17,12 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
         CommonModule,
         ReassigneeFindFormComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-  ipGlobalParamsCriteriaService: IpGlobalParamsCriteriaService;
-  domain: IpGlobalParamsDomain;
+  ipGlobalParamsCriteriaService: IpGlobalParamsCriteriaService,
+  domain: IpGlobalParamsDomain,
   thisContext: any;
 
   reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

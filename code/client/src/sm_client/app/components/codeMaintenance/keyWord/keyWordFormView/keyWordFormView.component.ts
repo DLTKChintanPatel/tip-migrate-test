@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
-    keyWordFormViewService: KeyWordFormViewService;
-    angularDataService: AngularDataService;
-    domain: KeyWordDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newKeyWordRecord: any;
-    record: any;
-    vari: anyarray;
+    keyWordFormViewService: KeyWordFormViewService,
+    angularDataService: AngularDataService,
+    domain: KeyWordDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newKeyWordRecord: any,
+    record: any,
+    vari: anyarray,
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -69,18 +69,17 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
         let params : KeywordRequestDTO = {
             "gkeyword": {
                 ...this.record,
-                "appliesToDmViewer" :   this.record.appliesToDmViewer,
-                "appliesToDm" :         this.record.appliesToDm,
+                "appliesToDmViewer" !: this.record.appliesToDmViewer;
+                "appliesToDm" !: this.record.appliesToDm;
             },
             "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord
         }
-        this.keyWordFormViewService.saveKeywodFormView(params)
-            .subscribe(data => {
+        this.keyWordFormViewService.saveKeywodFormView(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].KEYWORD);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.gkeyword) {
                     let keywordRecord = data.gkeyword;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(keywordRecord, this.filterBy.bind(this));
@@ -103,8 +102,8 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -112,8 +111,8 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -134,7 +133,7 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
     }
 
     isFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

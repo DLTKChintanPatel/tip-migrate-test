@@ -32,13 +32,13 @@ import { Router } from '@angular/router';
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
-  ],
+  ]
     
   })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CmEscalationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CmEscalationDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -90,15 +90,14 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
         }
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "selectedCMType":      this.domain.userData.cmType ? this.domain.userData.cmType : null,
-            "cmNumber":            this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-            "businessUnit":        this.userData.businessUnit,
-            "selectedCMStatus":    this.domain.userData.selectedStatus,
+            "selectedCMType": this.domain.userData.cmType ? this.domain.userData.cmType : null,
+            "cmNumber": this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
+            "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "businessUnit": this.userData.businessUnit,
+            "selectedCMStatus": this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
-        this.cmEscalationQueryService.getCmListForEscCm(params)
-            .subscribe( data => {
+        this.cmEscalationQueryService.getCmListForEscCm(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'cmEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

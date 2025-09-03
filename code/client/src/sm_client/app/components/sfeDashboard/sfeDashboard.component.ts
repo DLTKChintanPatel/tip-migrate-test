@@ -39,43 +39,43 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 
 export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    sfeDashboardService: SfeDashboardService;
-    angularDataService: AngularDataService;
-    domain: SfeDashboardDomain;
+    sfeDashboardService: SfeDashboardService,
+    angularDataService: AngularDataService,
+    domain: SfeDashboardDomain,
     vari: any[];
 
-    isModified: boolean;
-    isWorkAssignmentDataEdited: boolean;
-    recentActivityGridContainer: string;
-    recentActivityGridGenericName: string;
-    recentActivityGridCanEdit: boolean;
-    recentActivityGridCanDelete: boolean;
-    sfeDashboardGridContainer: string;
-    sfeDashboardGridGenericName: string;
-    sfeDashboardGridCanEdit: boolean;
-    sfeDashboardGridCanDelete:boolean;
-    ncActivityGridContainer: string;
-    ncActivityGridGenericName: string;
-    ncActivityGridCanEdit: boolean;
-    ncActivityGridCanDelete: boolean;
-    operatorSkillsGridContainer: string;
-    operatorSkillsGridGenericName: string;
-    operatorSkillsGridCanEdit: boolean;
-    operatorSkillsGridCanDelete: boolean;
-    workAssignmentsGridContainer: string;
-    workAssignmentsGridGenericName: string;
-    workAssignmentsGridCanEdit: boolean;
-    workAssignmentsGridCanDelete: boolean;
-    reqLoginId: any;
-    viewSupervised: boolean;
-    currentSelectedOperatorFromOperatorGrid: string;
-    operatorData: any;
+    isModified: boolean,
+    isWorkAssignmentDataEdited: boolean,
+    recentActivityGridContainer: string,
+    recentActivityGridGenericName: string,
+    recentActivityGridCanEdit: boolean,
+    recentActivityGridCanDelete: boolean,
+    sfeDashboardGridContainer: string,
+    sfeDashboardGridGenericName: string,
+    sfeDashboardGridCanEdit: boolean,
+    sfeDashboardGridCanDelete: boolean,
+    ncActivityGridContainer: string,
+    ncActivityGridGenericName: string,
+    ncActivityGridCanEdit: boolean,
+    ncActivityGridCanDelete: boolean,
+    operatorSkillsGridContainer: string,
+    operatorSkillsGridGenericName: string,
+    operatorSkillsGridCanEdit: boolean,
+    operatorSkillsGridCanDelete: boolean,
+    workAssignmentsGridContainer: string,
+    workAssignmentsGridGenericName: string,
+    workAssignmentsGridCanEdit: boolean,
+    workAssignmentsGridCanDelete: boolean,
+    reqLoginId: any,
+    viewSupervised: boolean,
+    currentSelectedOperatorFromOperatorGrid: string,
+    operatorData: any,
     selectedInterval: string;
 
-    workAssignmentsGridConfig: TipGridConfig<SFEDashboardWorkAssignmentsDataDTO>;
-    operatorStatusGridConfig: TipGridConfig<SFEDashboardOperatorDataDTO>;
-    recentActivityGridConfig: TipGridConfig<SFEDashboardRecentActivityDataDTO>;
-    ncActivityGridConfig: TipGridConfig<SFEDashboardNcActivityDataDTO>;
+    workAssignmentsGridConfig: TipGridConfig<SFEDashboardWorkAssignmentsDataDTO>,
+    operatorStatusGridConfig: TipGridConfig<SFEDashboardOperatorDataDTO>,
+    recentActivityGridConfig: TipGridConfig<SFEDashboardRecentActivityDataDTO>,
+    ncActivityGridConfig: TipGridConfig<SFEDashboardNcActivityDataDTO>,
     operatorSkillsGridConfig: TipGridConfig<SFEDashboardSkillsDataDTO>;
 
     @ViewChild('sfeDashboardDataGrid') sfeDashboardDataGrid: GridComponent;
@@ -84,19 +84,19 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     @ViewChild('operatorSkillsDataGrid') operatorSkillsDataGrid: GridComponent;
     @ViewChild('workAssignmentsDataGrid') workAssignmentsDataGrid: GridComponent;
 
-    sfeDashboardGridHelper: GridHelper;
-    recentActivityGridHelper: GridHelper;
-    ncActivityGridHelper: GridHelper;
-    operatorSkillsGridHelper: GridHelper;
+    sfeDashboardGridHelper: GridHelper,
+    recentActivityGridHelper: GridHelper,
+    ncActivityGridHelper: GridHelper,
+    operatorSkillsGridHelper: GridHelper,
     workAssignmentsGridHelper: GridHelper;
 
-    workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[];
-    currentSelectedWorkAssignmentRecord: SFEDashboardWorkAssignmentsDataDTO;
-    operatorClicked: boolean;
-    operatorGridData: SFEDashboardOperatorDataDTO[];
-    recentActivityGridData: SFEDashboardRecentActivityDataDTO[];
-    operatorNCGridData: SFEDashboardNcActivityDataDTO[];
-    operatorSkillsGridData: SFEDashboardSkillsDataDTO[];
+    workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[],
+    currentSelectedWorkAssignmentRecord: SFEDashboardWorkAssignmentsDataDTO,
+    operatorClicked: boolean,
+    operatorGridData: SFEDashboardOperatorDataDTO[],
+    recentActivityGridData: SFEDashboardRecentActivityDataDTO[],
+    operatorNCGridData: SFEDashboardNcActivityDataDTO[],
+    operatorSkillsGridData: SFEDashboardSkillsDataDTO[],
     IsVisible: boolean;
 
     skillPersonnelFindForm = new LazyLoadedChildHelper<SkillPersonnelFindFormComponent>();
@@ -111,7 +111,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     operatorAssignLoginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(
-        e: LoginIdFindFormComponent
+        e: LoginIdFindFormComponent,
     ) {
         this.operatorAssignLoginIdFindForm.componentSetter(e);
     }
@@ -192,10 +192,10 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
         Globalize.addCultureInfo("en", {
             "messages": {
-                "dxList-selectAll":              "Select all",
-                "dxDataGrid-headerFilterOK":     "Ok",
+                "dxList-selectAll": "Select all",
+                "dxDataGrid-headerFilterOK": "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText":         "No data"
+                "dxDataGrid-noDataText": "No data"
             }
         });
         this.loadWorkAssignments();
@@ -244,7 +244,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             "mode": 'cell'
         };
         gridConfig.rowDragging = {
-            "allowReordering": false
+            "allowReordering": false,
             // "onReorder":       function(e) {
             //     self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
             // }
@@ -364,8 +364,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             // }
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -433,9 +433,9 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     loadOperatorStatusGrid() {
         var self = this;
         let params: SFEDashboardOperatorRequestDTO = {
-            "loginid":      this.userData.loginId,
+            "loginid": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "interval":     "3M"
+            "interval": "3M"
         };
         self.operatorClicked = true;
         this.sfeDashboardService.getOperatorStatus(params).subscribe(data => {
@@ -452,9 +452,9 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let self = this;
         this.isWorkAssignmentDataEdited = false;
         let params: SFEDashboardOperatorRequestDTO = {
-            "loginid":      this.userData.loginId,
+            "loginid": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "interval":     "3M"
+            "interval": "3M"
         };
         this.sfeDashboardService.getWorkAssignments(params).subscribe(data => {
             if (data.message) {
@@ -494,9 +494,9 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     loadGridsDataForSelectedTimeFrame() {
         this.IsVisible = true;
         let params = {
-            "loginid":      this.currentSelectedOperatorFromOperatorGrid,
+            "loginid": this.currentSelectedOperatorFromOperatorGrid,
             "businessUnit": this.userData.businessUnit,
-            "interval":     this.selectedInterval
+            "interval": this.selectedInterval
         };
         //Load operator related grids one by one
         let promise1 = this.getOperatorRecentActivity(params); 
@@ -516,7 +516,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             datagrid.byKey(key).then(data => {
                 setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
                     let params = {
-                        "loginid":      data[operator],
+                        "loginid": data[operator],
                         "businessUnit": this.userData.businessUnit
                     };
                     //Load operator related grids one by one
@@ -602,11 +602,11 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
 
         let params = {
-            "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
-            "businessUnit":       this.userData.businessUnit,
-            "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
+            "skillLevelList": this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
+            "businessUnit": this.userData.businessUnit,
+            "operationType": this.currentSelectedWorkAssignmentRecord.operationType,
             "isFromSfeDashboard": true,
-            "supervisor":         this.userData.loginId
+            "supervisor": this.userData.loginId
         };
 
         this.skillPersonnelFindForm.loadComponent().then(component => {
@@ -632,16 +632,16 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     saveSfeOperatorData() {
         let request = {
             "workOrderOperationStepsPk": this.currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk,
-            "loginId":                   this.userData.loginId,
-            "businessUnit":              this.userData.businessUnit,
-            "operator":                  this.currentSelectedWorkAssignmentRecord.operator,
-            "operationCode":             this.currentSelectedWorkAssignmentRecord.operationCode,
-            "workOrder":                 this.currentSelectedWorkAssignmentRecord.workOrder,
-            "skillLevel":                this.currentSelectedWorkAssignmentRecord.skillsRequired,
-            "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
-            "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
-            "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
-            "whoModifiedStep":           this.userData.loginId
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "operator": this.currentSelectedWorkAssignmentRecord.operator,
+            "operationCode": this.currentSelectedWorkAssignmentRecord.operationCode,
+            "workOrder": this.currentSelectedWorkAssignmentRecord.workOrder,
+            "skillLevel": this.currentSelectedWorkAssignmentRecord.skillsRequired,
+            "partNumber": this.currentSelectedWorkAssignmentRecord.partNumber,
+            "stepOrder": this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
+            "stepOrderSub": this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
+            "whoModifiedStep": this.userData.loginId,
             // "operatorData":  this.selectedRow
         };
 
@@ -701,17 +701,17 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getNcNumberTemplateParams(ncNumber) {
         let params: any = {
-            "queryType":           "NC",
+            "queryType": "NC",
             "isEnabledDoneButton": true,
-            "stateToReturn":       'app.dashboard'
+            "stateToReturn": 'app.dashboard'
         };
         let cond = {
             "relation": "AND",
-            "conditions": [
+            "conditions": [,
                 {
-                    "columnValue":    115,
+                    "columnValue": 115,
                     "operationValue": "3",
-                    "criteriaValue":  [ncNumber]
+                    "criteriaValue": [ncNumber]
                 }
             ]
         };
@@ -742,7 +742,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     showLoginFindFormModal() {
         let params = {
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
-            supervisor         : this.userData.loginId
+            supervisor         !: this.userData.loginId;
         };
         this.operatorAssignLoginIdFindForm.loadComponent().then((element) => {
             element.showFindForm(params, false);

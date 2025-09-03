@@ -13,7 +13,7 @@ import {CauseCode} from './causeCode.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {CauseCode} from './causeCode.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/causecode'])
+// this.router.navigate(['/causecode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('causeCode')])
+// this.router.navigate([this.navigationService.getRouteForState('causeCode')]);

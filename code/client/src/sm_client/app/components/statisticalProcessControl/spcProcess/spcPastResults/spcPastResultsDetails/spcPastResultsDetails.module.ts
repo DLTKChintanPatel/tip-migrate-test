@@ -27,7 +27,7 @@ import { DxChartModule } from "devextreme-angular";
   }
 ]),
         SpcPastResultsDetailsComponent
-    ],
+    ]
 })
 
 class SpcPastResultsDetailsModule { }

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiSkipLotGeneralListService {
@@ -13,31 +13,31 @@ export class RiSkipLotGeneralListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'riSkipLotGeneralListGrid1',
+				"id": 'riSkipLotGeneralListGrid1',
             alignment: 'center',
             dataField: 'partGroup',
           caption: lang['PART_GROUP']
         },
         {
-				"id":	'riSkipLotGeneralListGrid2',
+				"id": 'riSkipLotGeneralListGrid2',
             alignment: 'center',
             dataField: 'skipFrequency',
             caption: lang['SKIP_FREQUENCY']
         },
         {
-				"id":	'riSkipLotGeneralListGrid3',
+				"id": 'riSkipLotGeneralListGrid3',
             alignment: 'center',
             dataField: 'overrideDays',
             caption: lang['OVERRIDE_DAYS']
         },
         {
-				"id":	'riSkipLotGeneralListGrid4',
+				"id": 'riSkipLotGeneralListGrid4',
             alignment: 'center',
             dataField: 'qualLotsReq',
             caption: lang['QUALIFYING_LOTS_REQUESTED']
         },
         {
-				"id":	'riSkipLotGeneralListGrid5',
+				"id": 'riSkipLotGeneralListGrid5',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang['BUSINESS_UNIT']

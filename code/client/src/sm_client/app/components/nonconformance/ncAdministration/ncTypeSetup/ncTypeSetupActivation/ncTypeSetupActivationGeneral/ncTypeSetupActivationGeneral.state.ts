@@ -12,7 +12,7 @@ import { NcTypeSetupActivationGeneral } from './ncTypeSetupActivationGeneral.com
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcTypeSetupActivationGeneral } from './ncTypeSetupActivationGeneral.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctypesetup/nctypesetupactivation/general'])
+// this.router.navigate(['/nctypesetup/nctypesetupactivation/general']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupActivationGeneral')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupActivationGeneral')]);

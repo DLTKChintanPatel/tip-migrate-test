@@ -24,10 +24,10 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
     
-    name: string;
-    editable: boolean;
-    sortableParent: any;
-    displayLabelId: string;
+    name: string,
+    editable: boolean,
+    sortableParent: any,
+    displayLabelId: string,
     watchValue: string;
 
     constructor() {
@@ -43,7 +43,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     ngOnChanges(): void {
         if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
-            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
+            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID);
             this.setDisplayLabelId();
         }
     }

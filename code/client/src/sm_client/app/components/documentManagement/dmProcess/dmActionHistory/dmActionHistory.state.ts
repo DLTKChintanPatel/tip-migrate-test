@@ -8,7 +8,7 @@ import { DmActionHistory } from "./dmActionHistory.component";
 
     name: "app.documentmanagement.dmprocess.dmactionhistory",
     url: "/dmactionhistory",
-    component: DmActionHistory,
+    component: DmActionHistory
 };*/
 
 // Angular Router equivalent configured in routing modules

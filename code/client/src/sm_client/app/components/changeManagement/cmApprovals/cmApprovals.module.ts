@@ -35,6 +35,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 ]),
         CmApprovalsComponent
     ],
-    exports: [],
+    exports: []
 })
 export class CmApprovalsModule {}

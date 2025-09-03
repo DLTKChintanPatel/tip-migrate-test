@@ -20,14 +20,14 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    causeCodeList: GCauseCodes[];
-    dispositionCodeList: GDispCodes[];
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    causeCodeList: GCauseCodes[],
+    dispositionCodeList: GDispCodes[],
     processCodeList: GProcessCode[];
 
     constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -78,13 +78,12 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
     loadCauseCodeByNcType( useRelation: string ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
-                "typeCode":     this.domain.ncType.typeCode,
-                "loginid":      this.userData.loginId,
-                "useRelation":  useRelation,
+                "typeCode": this.domain.ncType.typeCode,
+                "loginid": this.userData.loginId,
+                "useRelation": useRelation,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req )
-                .subscribe( data =>{
+            this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req ).subscribe( data =>{
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -106,13 +105,12 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
     loadDispositionCodeByNcType ( useRelation: string ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
-                "typeCode":     this.domain.ncType.typeCode,
-                "loginid":      this.userData.loginId,
-                "useRelation":  useRelation,
+                "typeCode": this.domain.ncType.typeCode,
+                "loginid": this.userData.loginId,
+                "useRelation": useRelation,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req )
-                .subscribe( data =>{
+            this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req ).subscribe( data =>{
                     if ( data.message ) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -135,8 +133,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
             let req = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.findProcessCodeList( req )
-                .subscribe( data =>{
+            this.ncTypeSetupCodeUsageForceService.findProcessCodeList( req ).subscribe( data =>{
                     if ( data.message ) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -154,7 +151,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -162,13 +159,13 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

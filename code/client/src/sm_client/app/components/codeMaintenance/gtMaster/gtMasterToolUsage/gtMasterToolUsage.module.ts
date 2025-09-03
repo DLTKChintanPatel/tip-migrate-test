@@ -16,7 +16,7 @@ import { GtMasterToolUsageComponent  } from './gtMasterToolUsage.component';
         RouterModule,
         GridModule,
         GtMasterToolUsageComponent
-    ],
+    ]
 })
 class GtMasterToolUsageModule {};
 export { GtMasterToolUsageModule };

@@ -17,13 +17,13 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {
-    riParametersService: RiParametersService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    hasSavedAttachmentBars: boolean;
-    dfltCritStatusOptions: any;
+    riParametersService: RiParametersService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    hasSavedAttachmentBars: boolean,
+    dfltCritStatusOptions: any,
     confirmMessage: string;
 
     constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -94,8 +94,7 @@ export class RiParametersCommonController extends BaseComponentController {
         let params : BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.riParametersService.getRiSetup(params))
-            .then(data => {
+        return firstValueFrom(this.riParametersService.getRiSetup(params)).then(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
@@ -127,7 +126,7 @@ export class RiParametersCommonController extends BaseComponentController {
     getRiSetupVersion(revisionData: ExtendedRiSetup) : Promise<string> {
         let params : RISetupVersionRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "risetupSn":    this.domain.recordIsEdited ? this.domain.currentRiSetupSn : revisionData.risetupSn,
+            "risetupSn": this.domain.recordIsEdited ? this.domain.currentRiSetupSn : revisionData.risetupSn
         };
         return new Promise<string>((resolve, reject) => {
             this.riParametersService.getRiSetupVersion(params).subscribe(data => {
@@ -138,7 +137,7 @@ export class RiParametersCommonController extends BaseComponentController {
                 } else {
                     this.domain.currentSelectedRevision = {
                         ...revisionData,
-                        ...data.riSetup,
+                        ...data.riSetup
                     };
                     this.initializeCustomDataFields();
                     this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
@@ -161,7 +160,7 @@ export class RiParametersCommonController extends BaseComponentController {
             let max: number = 0;
             if (this.domain.revisionHistoryData && this.domain.revisionHistoryData.length) {
                 this.domain.revisionHistoryData.forEach(revision => {
-                    max = max > revision.risetupSn ? max : revision.risetupSn;
+                    max = max > revision.risetupSn ? max !: revision.risetupSn;
                 });
                 if (this.domain.currentSelectedRevision.risetupSn < max) {
                     this.showCreateConfirmModal(max + 1);
@@ -226,8 +225,8 @@ export class RiParametersCommonController extends BaseComponentController {
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordIsEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -235,8 +234,8 @@ export class RiParametersCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -260,143 +259,143 @@ export class RiParametersCommonController extends BaseComponentController {
 
     getDefaultValue() {
         let defaultValue = {
-            "activateSrcInsp":           'F',
-            "prntNonReqInsp":            'F',
-            "dispRiNcBthHst":            'B',
-            "activateTimeTrac":          'T',
-            "activatePurchDetail":       'D',
-            "firstReceipt":              'F',
-            "forceFiIfFirst":            'F',
-            "activateFirstArticle":      'F',
-            "forceFiIfFirstArticle":     'F',
-            "activateFaiRslt":           'F',
-            "notifyFai":                 'F',
-            "newFaiMonthsNoReceipts":    '',
-            "deactivateFaiForCots":      'F',
-            "srStatusNotify":            '',
-            "srStatusNotify2":           '',
-            "srStatusNotify3":           '',
-            "srStatusPrevent":           '',
-            "srStatusPrevent2":          '',
-            "srStatusPrevent3":          '',
-            "dfltContact1":              '',
-            "dfltContact2":              '',
-            "labelSn":                   0,
-            "labelPrompt":               'F',
-            "allowLblPrintingStarted":   'F',
-            "usingNcTrace":              'T',
-            "preventCompleteWoNc":       'F',
-            "holdOpenInMrb":             'F',
-            "allowNcWoMrb":              'F',
-            "activatePurchOutbound":     'F',
-            "enableConfigUpdate":        'F',
-            "critInstToNc":              'F',
-            "critInstHeaderToNc":        'F',
-            "critRmrkToNc":              'F',
-            "critRmrkHeaderToNc":        'F',
-            "outboundArdType":           'D',
-            "reqArdOrNc":                'F',
-            "ardNumAtTrace":             'F',
-            "allowDefectCode":           'T',
-            "frcDefectCodeFailCrit":     'N',
-            "useProjectToProgram":       'F',
-            "allowAutoGenTraceCode":     'F',
-            "traceCodeMethod":           'L',
-            "lastShortValueUsed":        'AAAAA',
-            "useDefIfnoCrit":            'T',
-            "noCritCmnt1":               'No Inspection Criteria Exist for this Inspection. Please Contact your Supervisor',
-            "autofillRcvrCrit":          'N',
-            "statusRequired":            'T',
-            "reqResultText":             'N',
-            "reqPassFail":               'M',
-            "alwPfEdAftMeas":            'P',
-            "useSupOrPnCert":            'B',
+            "activateSrcInsp": 'F',
+            "prntNonReqInsp": 'F',
+            "dispRiNcBthHst": 'B',
+            "activateTimeTrac": 'T',
+            "activatePurchDetail": 'D',
+            "firstReceipt": 'F',
+            "forceFiIfFirst": 'F',
+            "activateFirstArticle": 'F',
+            "forceFiIfFirstArticle": 'F',
+            "activateFaiRslt": 'F',
+            "notifyFai": 'F',
+            "newFaiMonthsNoReceipts": '',
+            "deactivateFaiForCots": 'F',
+            "srStatusNotify": '',
+            "srStatusNotify2": '',
+            "srStatusNotify3": '',
+            "srStatusPrevent": '',
+            "srStatusPrevent2": '',
+            "srStatusPrevent3": '',
+            "dfltContact1": '',
+            "dfltContact2": '',
+            "labelSn": 0,
+            "labelPrompt": 'F',
+            "allowLblPrintingStarted": 'F',
+            "usingNcTrace": 'T',
+            "preventCompleteWoNc": 'F',
+            "holdOpenInMrb": 'F',
+            "allowNcWoMrb": 'F',
+            "activatePurchOutbound": 'F',
+            "enableConfigUpdate": 'F',
+            "critInstToNc": 'F',
+            "critInstHeaderToNc": 'F',
+            "critRmrkToNc": 'F',
+            "critRmrkHeaderToNc": 'F',
+            "outboundArdType": 'D',
+            "reqArdOrNc": 'F',
+            "ardNumAtTrace": 'F',
+            "allowDefectCode": 'T',
+            "frcDefectCodeFailCrit": 'N',
+            "useProjectToProgram": 'F',
+            "allowAutoGenTraceCode": 'F',
+            "traceCodeMethod": 'L',
+            "lastShortValueUsed": 'AAAAA',
+            "useDefIfnoCrit": 'T',
+            "noCritCmnt1": 'No Inspection Criteria Exist for this Inspection. Please Contact your Supervisor',
+            "autofillRcvrCrit": 'N',
+            "statusRequired": 'T',
+            "reqResultText": 'N',
+            "reqPassFail": 'M',
+            "alwPfEdAftMeas": 'P',
+            "useSupOrPnCert": 'B',
             "requireSerialMeasurements": 'T',
-            "ignoreCritCert":            'T',
-            "activatePlanningCheck":     'F',
-            "dfltCritStatus":            '',
-            "specGrpOrd":                1,
-            "commGrpOrd":                1,
-            "pgrpGrpOrd":                1,
-            "clauseGrpOrd":              1,
-            "reqCritApproval":           'F',
-            "reqApprovalDiff":           'F',
-            "approvalGroup":             '',
-            "skipactive":                'F',
-            "skipLotReject":             'F',
-            "skipLotScrap":              'F',
-            "skipLotMrb":                'F',
-            "skipLotEmailTo":            '',
-            "insertAutoSamp":            'F',
-            "allowAllNcSamp":            'F',
-            "ncStatusRate":              '',
-            "activateSamplingOverride":  'F',
-            "numGoodRiSampOverride":     30,
-            "numNcStopSampOverride":     1,
-            "numBadRiStopSampOverride":  1,
-            "riGoodRcpts":               '',
-            "riGoodDays":                '',
-            "riInitAutoLevel":           '',
-            "ncBadQty":                  '',
-            "ncBadDays":                 '',
-            "dayOverrideTight":          '',
-            "excludePn":                 '',
-            "z14StopSampling":           'T',
-            "z14NumStopSamp":            10,
-            "lockoutZCritAql":           'T',
-            "lockoutZCritInspLevel":     'T',
-            "z14InitSampLvl":            'Z14N',
-            "initMinorSampLvl1916":      '',
-            "initMajorSampLvl1916":      '',
-            "riGoodDays1916":            '',
-            "riBadDays1916":             '',
-            "sampMthdDflt":              '%',
-            "aqlDflt":                   '',
-            "inspLevelDflt":             '',
-            "asSampMthdDflt":            '%',
-            "asAqlDflt":                 '',
-            "riDfltInspLevel":           '',
-            "asPrcntQtyDflt":            '',
-            "inspTypeDflt":              'L',
-            "recOrPartPrior":            '',
-            "dfltClearDay":              '',
-            "defUnits":                  '',
-            "country":                   '',
-            "countryOfMelt":             '',
-            "skipCoOfOrigin":            'F',
-            "skipCoOfMelt":              'F',
-            "dfltKeyRelVal":             'N/A',
-            "ignorePartRev":             'T',
-            "substPartRev":              'N/A',
-            "autofillManWSup":           'F',
-            "useItemMasterPartGroup":    'F',
-            "useItemMasterPartFamily":   'F',
-            "useItemMasterCommRefNum":   'F',
-            "firstRcptKeyRel":           'S',
-            "skipLotKeyRel":             'S',
-            "autoSampKeyRel":            'S',
-            "editExpirDate":             'F',
-            "checkPartRev":              'N',
-            "forceRiMaintCmnts":         'F',
-            "invokeTraceControl":        'P',
-            "checkDupPnSn":              'M',
-            "reqPoLineNumSi":            'F',
-            "reqInspectorAttach":        'F',
-            "reqInspectorRemarks":       'N',
-            "poInspRequiredValidate":    'N',
-            "lockInspectionRequired":    'F',
-            "gageValidate":              'O',
-            "toolNumbersEntered":        'N',
-            "alwDtEntOnLot":             'F',
-            "enableRiCriteriaImport":    'F',
-            "autoCritExpInstr":          'F',
-            "reqApprPriorComplete":      'F',
-            "lockPartCritCodeFld":       'F',
-            "partCritCodeValidate":      'O',
-            "appliesToSiPartCritCode":   'F',
-            "lockPartGroupFld":          'F',
-            "partGroupValidate":         'O',
-            "appliesToSiPartGroup":      'F'
+            "ignoreCritCert": 'T',
+            "activatePlanningCheck": 'F',
+            "dfltCritStatus": '',
+            "specGrpOrd": 1,
+            "commGrpOrd": 1,
+            "pgrpGrpOrd": 1,
+            "clauseGrpOrd": 1,
+            "reqCritApproval": 'F',
+            "reqApprovalDiff": 'F',
+            "approvalGroup": '',
+            "skipactive": 'F',
+            "skipLotReject": 'F',
+            "skipLotScrap": 'F',
+            "skipLotMrb": 'F',
+            "skipLotEmailTo": '',
+            "insertAutoSamp": 'F',
+            "allowAllNcSamp": 'F',
+            "ncStatusRate": '',
+            "activateSamplingOverride": 'F',
+            "numGoodRiSampOverride": 30,
+            "numNcStopSampOverride": 1,
+            "numBadRiStopSampOverride": 1,
+            "riGoodRcpts": '',
+            "riGoodDays": '',
+            "riInitAutoLevel": '',
+            "ncBadQty": '',
+            "ncBadDays": '',
+            "dayOverrideTight": '',
+            "excludePn": '',
+            "z14StopSampling": 'T',
+            "z14NumStopSamp": 10,
+            "lockoutZCritAql": 'T',
+            "lockoutZCritInspLevel": 'T',
+            "z14InitSampLvl": 'Z14N',
+            "initMinorSampLvl1916": '',
+            "initMajorSampLvl1916": '',
+            "riGoodDays1916": '',
+            "riBadDays1916": '',
+            "sampMthdDflt": '%',
+            "aqlDflt": '',
+            "inspLevelDflt": '',
+            "asSampMthdDflt": '%',
+            "asAqlDflt": '',
+            "riDfltInspLevel": '',
+            "asPrcntQtyDflt": '',
+            "inspTypeDflt": 'L',
+            "recOrPartPrior": '',
+            "dfltClearDay": '',
+            "defUnits": '',
+            "country": '',
+            "countryOfMelt": '',
+            "skipCoOfOrigin": 'F',
+            "skipCoOfMelt": 'F',
+            "dfltKeyRelVal": 'N/A',
+            "ignorePartRev": 'T',
+            "substPartRev": 'N/A',
+            "autofillManWSup": 'F',
+            "useItemMasterPartGroup": 'F',
+            "useItemMasterPartFamily": 'F',
+            "useItemMasterCommRefNum": 'F',
+            "firstRcptKeyRel": 'S',
+            "skipLotKeyRel": 'S',
+            "autoSampKeyRel": 'S',
+            "editExpirDate": 'F',
+            "checkPartRev": 'N',
+            "forceRiMaintCmnts": 'F',
+            "invokeTraceControl": 'P',
+            "checkDupPnSn": 'M',
+            "reqPoLineNumSi": 'F',
+            "reqInspectorAttach": 'F',
+            "reqInspectorRemarks": 'N',
+            "poInspRequiredValidate": 'N',
+            "lockInspectionRequired": 'F',
+            "gageValidate": 'O',
+            "toolNumbersEntered": 'N',
+            "alwDtEntOnLot": 'F',
+            "enableRiCriteriaImport": 'F',
+            "autoCritExpInstr": 'F',
+            "reqApprPriorComplete": 'F',
+            "lockPartCritCodeFld": 'F',
+            "partCritCodeValidate": 'O',
+            "appliesToSiPartCritCode": 'F',
+            "lockPartGroupFld": 'F',
+            "partGroupValidate": 'O',
+            "appliesToSiPartGroup": 'F'
         };
         return defaultValue;
     }
@@ -406,7 +405,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.commentsText = (res) as string;
             this.domain.actualCommentsText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
@@ -416,7 +415,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.pageHeaderText = (res) as string;
             this.domain.actualPageHeaderText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
@@ -426,7 +425,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.pageFooterText = (res) as string;
             this.domain.actualPageFooterText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
@@ -440,9 +439,9 @@ export class RiParametersCommonController extends BaseComponentController {
         return new Promise((res, rej) => {
             if (this.domain.currentSelectedRevision) {
                 let riMemoTextRequestDTO = {
-                    "moduleType":   "RI",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": this.domain.currentSelectedRevision.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
@@ -464,7 +463,7 @@ export class RiParametersCommonController extends BaseComponentController {
 
     getRiPwadmin() {
         let params : pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.riParametersService.getRiPwAdmin(params).subscribe(data => {

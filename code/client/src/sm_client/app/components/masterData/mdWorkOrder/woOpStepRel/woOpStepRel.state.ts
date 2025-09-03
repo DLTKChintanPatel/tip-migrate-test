@@ -9,7 +9,7 @@ import { WOOpStepRelComponent } from "./woOpStepRel.component";
 
   name: "app.masterdata.mdworkorder.woopsteprel",
   url: "/woopsteprel",
-  component: WOOpStepRelComponent,
+  component: WOOpStepRelComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PotentialAreasOfImpactQuery extends BaseComponentController {
-    potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PotentialAreasOfImpactDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PotentialAreasOfImpactDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, angularDataService: AngularDataService, 
@@ -48,8 +48,7 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.potentialAreasOfImpactQueryService.getPotentialAreasOfImpactList(params)
-            .subscribe(data => {
+        this.potentialAreasOfImpactQueryService.getPotentialAreasOfImpactList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -26,7 +26,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
   }
 ]),
         MaintainenceComponent
-    ],
+    ]
 })
 
 export class MaintenanceModule {};

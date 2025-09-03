@@ -30,7 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         WarehousePartNumber
-    ],
+    ]
 })
 
 export class WarehousePartNumberModule {};

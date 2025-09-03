@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DmVoidDocumentListService {
@@ -14,58 +14,58 @@ export class DmVoidDocumentListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'dmVoidDocumentListGrid1',
+				"id": 'dmVoidDocumentListGrid1',
               alignment: 'center',
               dataField: 'dmsn',
-              caption:   lang['DM_NUMBER'],
+              caption: lang['DM_NUMBER']
           },
           {
-				"id":	'dmVoidDocumentListGrid2',
+				"id": 'dmVoidDocumentListGrid2',
               alignment: 'center',
               dataField: 'docTitle',
-              caption:   lang['TITLE'],
+              caption: lang['TITLE']
           },
           {
-				"id":	'dmVoidDocumentListGrid3',
+				"id": 'dmVoidDocumentListGrid3',
               alignment: 'center',
               dataField: 'dmReferenceDoc',
-              caption:   lang['DOCUMENT'],
+              caption: lang['DOCUMENT']
           },
           {
-				"id":	'dmVoidDocumentListGrid4',
+				"id": 'dmVoidDocumentListGrid4',
               alignment: 'center',
               dataField: 'documentIdentifier',
-              caption:   lang['IDENTIFIER'],
+              caption: lang['IDENTIFIER']
           },
           {
-				"id":	'dmVoidDocumentListGrid5',
+				"id": 'dmVoidDocumentListGrid5',
               alignment: 'center',
               dataField: 'docAuthor',
-              caption:   lang['AUTHOR'],
+              caption: lang['AUTHOR']
           },
           {
-				"id":	'dmVoidDocumentListGrid6',
+				"id": 'dmVoidDocumentListGrid6',
               alignment: 'center',
               dataField: 'owner',
-              caption:   lang['OWNER'],
+              caption: lang['OWNER']
           },
           {
-				"id":	'dmVoidDocumentListGrid7',
+				"id": 'dmVoidDocumentListGrid7',
               alignment: 'center',
               dataField: 'dmTypeCode',
-              caption:   lang['DM_TYPE_CODE'],
+              caption: lang['DM_TYPE_CODE']
           },
           {
-				"id":	'dmVoidDocumentListGrid8',
+				"id": 'dmVoidDocumentListGrid8',
               alignment: 'center',
               dataField: 'deptNumber',
-              caption:   lang['DEPARTMENT_NUMBER'],
+              caption: lang['DEPARTMENT_NUMBER']
           },
           {
-				"id":	'dmVoidDocumentListGrid9',
+				"id": 'dmVoidDocumentListGrid9',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT'],
+              caption: lang['BUSINESS_UNIT']
           }];
         return columns;
     }

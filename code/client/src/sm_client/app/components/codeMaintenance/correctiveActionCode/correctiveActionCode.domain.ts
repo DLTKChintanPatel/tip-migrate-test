@@ -9,22 +9,22 @@ export type CorrectiveActionCodeDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActionCodeDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    active: boolean;    
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    active: boolean,
     queryData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
     userData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
-    viewOnly: boolean;
-    originalGridData: GCaCode [];
+    viewOnly: boolean,
+    originalGridData: GCaCode [],
     gridSettings: {};
-    gridDataResults: GCaCode [];
-    currentRecordIndex: number;
-    currentSelectedRecord: GCaCode;
+    gridDataResults: GCaCode [],
+    currentRecordIndex: number,
+    currentSelectedRecord: GCaCode,
     dataGrid: GridComponent;
     
     constructor () {
@@ -68,7 +68,7 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
             appliesToFracas: null,
             caTrace: null,
             chTrace: null,
-            ncTrace: null,
+            ncTrace: null
         };
         this.userData = {
             usingChildren: false,
@@ -77,7 +77,7 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
             appliesToFracas: null,
             caTrace: null,
             chTrace: null,
-            ncTrace: null,
+            ncTrace: null
         };
         this.recordEdited = false;
         this.newRecord = false;

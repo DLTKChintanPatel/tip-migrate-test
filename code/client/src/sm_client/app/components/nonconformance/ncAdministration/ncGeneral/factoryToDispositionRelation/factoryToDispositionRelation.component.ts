@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ],
+    ]
     
 })
 export class FactoryToDispositionRelation extends FactoryToDispositionRelationCommonController  implements OnInit, OnDestroy {
-    domain: FactoryToDispositionRelationDomain;
+    domain: FactoryToDispositionRelationDomain,
     factoryToDispositionRelationService: FactoryToDispositionRelationService;
 
     constructor(factoryToDispositionRelationService: FactoryToDispositionRelationService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, tipSharedService: TipSharedService) {

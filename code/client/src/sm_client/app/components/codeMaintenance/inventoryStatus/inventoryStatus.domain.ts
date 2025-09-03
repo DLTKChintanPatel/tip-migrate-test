@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type InventoryStatusDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class InventoryStatusDomain extends EventQueueService<InventoryStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, InventoryStatusDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     formMode: string;
 
     constructor () {
@@ -162,11 +162,11 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

@@ -28,7 +28,7 @@ import { FormsModule } from '@angular/forms';
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
-    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService;
+    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService,
     domain: FactoryToDispositionRelationDomain;
 
     constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
@@ -48,12 +48,11 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     queryFactory() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
-            "factoryDesc":  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "factoryCode": this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
+            "factoryDesc": this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.factoryToDispositionRelationQueryService.getNcFactoryList(params)
-            .subscribe(data => {
+        this.factoryToDispositionRelationQueryService.getNcFactoryList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

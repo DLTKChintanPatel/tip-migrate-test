@@ -17,28 +17,28 @@ export class DataManagerService {
     getDataManagerGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "dataField":      "rStatus",
-                "width":          35,
+                "dataField": "rStatus",
+                "width": 35,
                 "allowFiltering": false,
-                "allowSorting":   true,
-                "caption":        lang.STATUS,
-                "visible":        false
+                "allowSorting": true,
+                "caption": lang.STATUS,
+                "visible": false
             },
             {
-                "dataField":      "actionEdit",
-                "width":          35,
+                "dataField": "actionEdit",
+                "width": 35,
                 "allowFiltering": false,
-                "allowSorting":   false,
+                "allowSorting": false,
                 "cellTemplate":   function (container, options) {
                     $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
                 },
                 "caption": lang.EDIT
             },
             {
-                "dataField":      "actionDeactivate",
-                "width":          50,
+                "dataField": "actionDeactivate",
+                "width": 50,
                 "allowFiltering": false,
-                "allowSorting":   false,
+                "allowSorting": false,
                 "cellTemplate":   function (container, options) {
                     if (options && options.data && options.data.rStatus === 'A') {
                         $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
@@ -49,29 +49,29 @@ export class DataManagerService {
                 "caption": lang.DELETE
             },
             {
-                "alignment":    'left',
-                "dataField":    'description',
-                "caption":      lang.DATASET_NAME,
+                "alignment": 'left',
+                "dataField": 'description',
+                "caption": lang.DATASET_NAME,
                 "allowSorting": true,
-                "sortOrder":    'asc'
+                "sortOrder": 'asc'
             },
             {
-                "alignment":      'left',
-                "dataField":      'scheduleValue',
+                "alignment": 'left',
+                "dataField": 'scheduleValue',
                 "allowFiltering": false,
-                "caption":        lang.UPDATE_FREQUENCY
+                "caption": lang.UPDATE_FREQUENCY
             },
             {
-                "alignment":      'left',
-                "dataField":      'lastModified',
+                "alignment": 'left',
+                "dataField": 'lastModified',
                 "allowFiltering": false,
-                "caption":        lang.DATE_MODIFIED
+                "caption": lang.DATE_MODIFIED
             },
             {
-                "alignment":      'left',
-                "dataField":      'whoModified',
+                "alignment": 'left',
+                "dataField": 'whoModified',
                 "allowFiltering": false,
-                "caption":        lang.WHO_MODIFIED
+                "caption": lang.WHO_MODIFIED
             }
         ];
         return columns;

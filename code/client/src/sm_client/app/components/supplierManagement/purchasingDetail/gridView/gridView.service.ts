@@ -3,7 +3,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GridViewService {
@@ -15,192 +15,192 @@ export class GridViewService {
     getGridViewGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'gridViewGrid1',
+				"id": 'gridViewGrid1',
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
+                "caption": lang.SUPPLIER
             },
             {
-				"id":	'gridViewGrid2',
+				"id": 'gridViewGrid2',
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE,
+                "caption": lang.SITE_CODE
             },
             {
-				"id":	'gridViewGrid3',
+				"id": 'gridViewGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
+                "caption": lang.BUSINESS_UNIT
             },
             {
-				"id":	'gridViewGrid4',
+				"id": 'gridViewGrid4',
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER,
+                "caption": lang.PO_NUMBER
             },
             {
-				"id":	'gridViewGrid5',
+				"id": 'gridViewGrid5',
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   lang.PO_LINE_NUMBER,
+                "caption": lang.PO_LINE_NUMBER
             },
             {
-				"id":	'gridViewGrid6',
+				"id": 'gridViewGrid6',
                 "alignment": 'center',
                 "dataField": 'releaseNumber',
-                "caption":   lang.RELEASE_NUMBER,
+                "caption": lang.RELEASE_NUMBER
             },
             {
-				"id":	'gridViewGrid7',
+				"id": 'gridViewGrid7',
                 "alignment": 'center',
                 "dataField": 'inspRequired',
-                "caption":   lang.INSPECTION_REQUIRED,
+                "caption": lang.INSPECTION_REQUIRED
             },
             {
-				"id":	'gridViewGrid8',
+				"id": 'gridViewGrid8',
                 "alignment": 'center',
                 "dataField": 'rStatus',
-                "caption":   lang.RECORD_STATUS
+                "caption": lang.RECORD_STATUS
             },
             {
-				"id":	'gridViewGrid9',
+				"id": 'gridViewGrid9',
                 "alignment": 'center',
                 "dataField": 'transactionStatus',
-                "caption":   lang.TRANSACTION_STATUS,
+                "caption": lang.TRANSACTION_STATUS
             },
             {
-				"id":	'gridViewGrid10',
+				"id": 'gridViewGrid10',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'gridViewGrid11',
+				"id": 'gridViewGrid11',
                 "alignment": 'center',
                 "dataField": 'altPartNumber',
-                "caption":   lang.ALT_PART_NUMBER,
+                "caption": lang.ALT_PART_NUMBER
             },
             {
-				"id":	'gridViewGrid12',
+				"id": 'gridViewGrid12',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION,
+                "caption": lang.PART_REVISION
             },
             {
-				"id":	'gridViewGrid13',
+				"id": 'gridViewGrid13',
                 "alignment": 'center',
                 "dataField": 'partDescription',
-                "caption":   lang.PART_DESCRIPTION,
+                "caption": lang.PART_DESCRIPTION
             },
             {
-				"id":	'gridViewGrid14',
+				"id": 'gridViewGrid14',
                 "alignment": 'center',
                 "dataField": 'partFamily',
-                "caption":   lang.PART_FAMILY,
+                "caption": lang.PART_FAMILY
             },
             {
-				"id":	'gridViewGrid15',
+				"id": 'gridViewGrid15',
                 "alignment": 'center',
                 "dataField": 'partCriticalityCode',
-                "caption":   lang.PART_CRITICALITY_CODE,
+                "caption": lang.PART_CRITICALITY_CODE
             },
             {
-				"id":	'gridViewGrid16',
+				"id": 'gridViewGrid16',
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang.SUPPLIER_NAME,
+                "caption": lang.SUPPLIER_NAME
             },
             {
-				"id":	'gridViewGrid17',
+				"id": 'gridViewGrid17',
                 "alignment": 'center',
                 "dataField": 'purchaseType',
-                "caption":   lang.PURCHASE_TYPE,
+                "caption": lang.PURCHASE_TYPE
             },
             {
-				"id":	'gridViewGrid18',
+				"id": 'gridViewGrid18',
                 "alignment": 'center',
                 "dataField": 'contractHeader',
-                "caption":   lang.CONTRACT_HEADER,
+                "caption": lang.CONTRACT_HEADER
             },
             {
-				"id":	'gridViewGrid19',
+				"id": 'gridViewGrid19',
                 "alignment": 'center',
                 "dataField": 'contractLineItem',
-                "caption":   lang.CONTRACT_LINE_ITEM,
+                "caption": lang.CONTRACT_LINE_ITEM
             },
             {
-				"id":	'gridViewGrid20',
+				"id": 'gridViewGrid20',
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   lang.PRIORITY_RATING,
+                "caption": lang.PRIORITY_RATING
             },
             {
-				"id":	'gridViewGrid21',
+				"id": 'gridViewGrid21',
                 "alignment": 'center',
                 "dataField": 'poLineStatus',
-                "caption":   lang.PO_LINE_STATUS,
+                "caption": lang.PO_LINE_STATUS
             },
             {
-				"id":	'gridViewGrid22',
+				"id": 'gridViewGrid22',
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang.PART_GROUP,
+                "caption": lang.PART_GROUP
             },
             {
-				"id":	'gridViewGrid23',
+				"id": 'gridViewGrid23',
                 "alignment": 'center',
                 "dataField": 'commodityCode',
-                "caption":   lang.COMMODITY_CODE,
+                "caption": lang.COMMODITY_CODE
             },
             {
-				"id":	'gridViewGrid24',
+				"id": 'gridViewGrid24',
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE,
+                "caption": lang.ROUTE_CODE
             },
             {
-				"id":	'gridViewGrid25',
+				"id": 'gridViewGrid25',
                 "alignment": 'center',
                 "dataField": 'dateProcessed',
-                "dataType":  'date',
-                "caption":   lang.DATE_PROCESSED,
+                "dataType": 'date',
+                "caption": lang.DATE_PROCESSED
             },
             {
-				"id":	'gridViewGrid26',
+				"id": 'gridViewGrid26',
                 "alignment": 'center',
                 "dataField": 'planningStatus',
-                "caption":   lang.PLANNING_STATUS,
+                "caption": lang.PLANNING_STATUS
             },
             {
-				"id":	'gridViewGrid27',
+				"id": 'gridViewGrid27',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION,
+                "caption": lang.REVISION
             },
             {
-				"id":	'gridViewGrid28',
+				"id": 'gridViewGrid28',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
+                "caption": lang.REVISED_BY
             },
             {
-				"id":	'gridViewGrid29',
+				"id": 'gridViewGrid29',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED,
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
-				"id":	'gridViewGrid30',
+				"id": 'gridViewGrid30',
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
-                "caption":   lang.MFG_PART_NUMBER,
+                "caption": lang.MFG_PART_NUMBER
             },
             {
-				"id":	'gridViewGrid31',
+				"id": 'gridViewGrid31',
                 "alignment": 'center',
                 "dataField": 'supplierPartNumber',
-                "caption":   lang.SUPPLIER_PART_NUMBER,
+                "caption": lang.SUPPLIER_PART_NUMBER
             }
         ];
         return columns;

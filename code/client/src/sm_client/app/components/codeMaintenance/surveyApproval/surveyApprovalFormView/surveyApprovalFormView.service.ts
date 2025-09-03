@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class SurveyApprovalFormViewService {
@@ -17,12 +17,12 @@ export class SurveyApprovalFormViewService {
     }
 
     updateSurveyApprovalClass(params: CodeUpdateRequestDTO) {
-        return this.angularDataService.updateSurveyApprovalClass(params)
+        return this.angularDataService.updateSurveyApprovalClass(params);
             .pipe(map(response => response.body));
     }
 
     createSurveyApprovalClass(params: CodeCreateRequestDTO) {
-        return this.angularDataService.createSurveyApprovalClass(params)
+        return this.angularDataService.createSurveyApprovalClass(params);
             .pipe(map(response => response.body));
     }
 }

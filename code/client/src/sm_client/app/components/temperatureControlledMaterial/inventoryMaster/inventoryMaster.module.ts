@@ -43,6 +43,6 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipAuditTrailModule,
         InventoryMasterListModule,
         InventoryModule,
-        TipDateFieldModule],
+        TipDateFieldModule]
 })
 export class InventoryMasterModule {}

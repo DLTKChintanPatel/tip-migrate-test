@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         FormsModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
-        ViewDpmResultsFormView],
+        ViewDpmResultsFormView]
 })
 class ViewDpmResultsFormViewModule { }
 

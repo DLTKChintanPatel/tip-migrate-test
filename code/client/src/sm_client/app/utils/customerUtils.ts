@@ -25,7 +25,7 @@ export function getCustomerName(customerNumber: string, businessUnit: string, an
     }
     let params: CustomerRequestDTO = {
         "customerNumber": customerNumber,
-        "businessUnit":   businessUnit ?? angularDataService.getUser().getBusinessUnit()
+        "businessUnit":   businessUnit ?? angularDataService.getUser().getBusinessUnit();
     };
     return new Promise((resolve, reject) => {
         angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe({

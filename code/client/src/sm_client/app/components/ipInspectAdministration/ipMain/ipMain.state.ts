@@ -8,11 +8,11 @@ import { IpMainComponent } from "./ipMain.component";
 
     name: 'app.ipmain',
     url: '/ipmain',
-    component: IpMainComponent,
+    component: IpMainComponent
 }
 
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

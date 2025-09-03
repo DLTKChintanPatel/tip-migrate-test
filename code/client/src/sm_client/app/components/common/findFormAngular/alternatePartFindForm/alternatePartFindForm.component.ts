@@ -40,10 +40,10 @@ export class AlternatePartFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -51,13 +51,13 @@ export class AlternatePartFindFormComponent implements OnInit {
     @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent : ManufacturerFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    partNumberMRUValues: string [] = [];
-    supplierMRUValues: string [] = [];
-    supplierPartNumberMRUValues: string [] = [];
-    supplierPartRevisionMRUValues: string [] = [];
-    manufacturerMRUValues: string [] = [];
-    manufacturerPartNumberMRUValues: string [] = [];
-    manufacturerPartRevisionMRUValues: string [] = [];
+    partNumberMRUValues: string [] = [],
+    supplierMRUValues: string [] = [],
+    supplierPartNumberMRUValues: string [] = [],
+    supplierPartRevisionMRUValues: string [] = [],
+    manufacturerMRUValues: string [] = [],
+    manufacturerPartNumberMRUValues: string [] = [],
+    manufacturerPartRevisionMRUValues: string [] = [],
     alternatePartRowData: {
         partNumber: string,
         supplierPartNumber: string,
@@ -98,10 +98,10 @@ export class AlternatePartFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'alternatePartFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this), this.setHeaderField.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -114,70 +114,70 @@ export class AlternatePartFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption": this.lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'altPartSeqNo',
-                "caption":   this.lang.SN,
+                "caption": this.lang.SN
             },
             {
                 "alignment": 'center',
                 "dataField": 'preferredPart',
-                "caption":   this.lang.PREFERRED,
+                "caption": this.lang.PREFERRED
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   this.lang.SUPPLIER,
+                "caption": this.lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierPartNumber',
-                "caption":   this.lang.SUPPLIER_PART_NUMBER,
+                "caption": this.lang.SUPPLIER_PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   this.lang.MANUFACTURER,
+                "caption": this.lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
-                "caption":   this.lang.MANUFACTURER_PART_NUMBER,
+                "caption": this.lang.MANUFACTURER_PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartRev',
-                "caption":   this.lang.MANUFACTURER_PART_REVISION,
+                "caption": this.lang.MANUFACTURER_PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   this.lang.HOST_ORGANIZATION,
+                "caption": this.lang.HOST_ORGANIZATION
             },
             {
-                "alignment":     'center',
-                "dataField":     'hostLastImportDate',
-                "caption":       this.lang.HOST_LAST_IMPORT_DATE,
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption": this.lang.HOST_LAST_IMPORT_DATE,
                 "customizeText": cellInfo => dateToFrmtDate(cellInfo.value)
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      this.lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": this.lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": this.lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -209,21 +209,21 @@ export class AlternatePartFindFormComponent implements OnInit {
         }
 
         let params : FindFormAltItemRequestDTO = {
-            "partNumber":          this.findFormData.partNumber,
+            "partNumber": this.findFormData.partNumber,
             "preferredPart":       prepareCheckboxParams(this.findFormData, "preferred"),
-            "supplier":            this.findFormData.supplier,
-            "supplierPartNumber":  this.findFormData.supplierPartNumber,
-            "supplierPartRev":     this.findFormData.supplierPartRevision,
-            "manufacturer":        this.findFormData.manufacturer,
-            "mfgPartNumber":       this.findFormData.manufacturerPartNumber,
-            "mfgPartRev":          this.findFormData.manufacturerPartRevision,
-            "businessUnit":        this.userData.businessUnit,
+            "supplier": this.findFormData.supplier,
+            "supplierPartNumber": this.findFormData.supplierPartNumber,
+            "supplierPartRev": this.findFormData.supplierPartRevision,
+            "manufacturer": this.findFormData.manufacturer,
+            "mfgPartNumber": this.findFormData.manufacturerPartNumber,
+            "mfgPartRev": this.findFormData.manufacturerPartRevision,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.angularDataService.findAlternatePartList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.altItemList;
                 if (this.isOkDisable()) {
@@ -235,7 +235,7 @@ export class AlternatePartFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

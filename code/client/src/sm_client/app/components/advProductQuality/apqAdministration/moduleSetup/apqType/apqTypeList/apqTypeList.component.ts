@@ -28,22 +28,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DownloadModuleTypeSettingsComponent,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqTypeListService: ApqTypeListService;
-    apqTypeService: ApqTypeService;
-    apqTypeListGridContainer: string;
-    apqTypeListGenericName: string;
-    apqTypeGridData: any[];
-    apqTypeGridDataSource: TipGridDataSource<any>;
-    domain: ApqTypeDomain;
-    apqTypeListCurrentGridConfig: TipGridConfig<any>;
-    apqTypeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[];
-    userData: any;
+    apqTypeListService: ApqTypeListService,
+    apqTypeService: ApqTypeService,
+    apqTypeListGridContainer: string,
+    apqTypeListGenericName: string,
+    apqTypeGridData: any[],
+    apqTypeGridDataSource: TipGridDataSource<any>,
+    domain: ApqTypeDomain,
+    apqTypeListCurrentGridConfig: TipGridConfig<any>,
+    apqTypeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -83,7 +83,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentApqTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -146,13 +146,13 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
             }
             this.domain.apqTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.apqTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.apqTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.apqTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.apqTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.apqTypeGridHelper.getToolBarConfig(gridConfig.columns);
@@ -160,7 +160,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]);
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);

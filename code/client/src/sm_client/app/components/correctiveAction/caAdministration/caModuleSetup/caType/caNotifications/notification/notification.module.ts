@@ -27,6 +27,6 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
   }
 ]),
         CaNotification
-    ],
+    ]
 })
 export class CaNotificationModule { }

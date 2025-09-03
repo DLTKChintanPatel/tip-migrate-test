@@ -17,6 +17,6 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         FmeNotificationTemplateComponent
-    ],
+    ]
 })
 export class FmeNotificationTemplateModuleModule {}

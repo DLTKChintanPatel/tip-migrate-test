@@ -32,14 +32,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    apqEscalationFormViewService: ApqEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: ApqEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newApqEscalationRecord: any;
-    record: ApqRecord;
-    vari: any[];
+    apqEscalationFormViewService: ApqEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: ApqEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newApqEscalationRecord: any,
+    record: ApqRecord,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -72,15 +72,14 @@ export class ApqEscalationFormView extends BaseComponentController implements On
           if(isResolved) {
             this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
             let params = {
-                "apqRecord":      this.record,
-                "apqType":        this.domain.queriedData.apqType ? this.domain.queriedData.apqType : null,
-                "apqNumber":      this.domain.queriedData.apqNumber ? this.domain.queriedData.apqNumber : null,
-                "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
-                "businessUnit":   this.userData.businessUnit,
-                "selectedStatus": this.domain.queriedData.selectedStatus,
+                "apqRecord": this.record,
+                "apqType": this.domain.queriedData.apqType ? this.domain.queriedData.apqType : null,
+                "apqNumber": this.domain.queriedData.apqNumber ? this.domain.queriedData.apqNumber : null,
+                "nextEscDate": this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
+                "businessUnit": this.userData.businessUnit,
+                "selectedStatus": this.domain.queriedData.selectedStatus
             };
-            this.apqEscalationFormViewService.saveApqEscalationData(params)
-                .subscribe(data => {
+            this.apqEscalationFormViewService.saveApqEscalationData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveApqEscalationData: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -89,7 +88,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                          this.domain.setOriginalGridData(data.apqList);
                          this.domain.setCurrentGridResults(data.apqList);
                          this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                         this.domain.clearFlags()
+                         this.domain.clearFlags();
                     }
                 });
           }
@@ -120,7 +119,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.apqEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
@@ -147,8 +146,8 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -156,8 +155,8 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

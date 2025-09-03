@@ -8,9 +8,9 @@ import { MotdDetail } from "./motdDetail.component";
 
     name: 'app.motd.motddetail',
     url: '/motddetail',
-    component: MotdDetail,
+    component: MotdDetail
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

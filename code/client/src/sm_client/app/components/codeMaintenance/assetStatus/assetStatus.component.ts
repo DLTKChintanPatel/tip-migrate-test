@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class AssetStatus extends BaseComponentController implements OnInit, OnDestroy{
-    assetStatusService: AssetStatusService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetStatusService: AssetStatusService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -57,8 +57,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_STATUS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -77,22 +76,21 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "gtStatusCode":           this.domain.currentSelectedRecord.gtStatusCode,
-            "statusDesc":             this.domain.currentSelectedRecord.statusDesc,
-            "status":                 isReactivating ? "A" : "I" ,
-            "preventModUsage":        this.domain.currentSelectedRecord.preventModUsage,
-            "preventTransChkOut":     this.domain.currentSelectedRecord.preventTransChkOut,
-            "recalcCalDueChkOutEmp":  this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
-            "recalcCalDueChkOutSup":  this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
-            "recalcCalDueTransOut":   this.domain.currentSelectedRecord.recalcCalDueTransOut,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "gtStatusCode": this.domain.currentSelectedRecord.gtStatusCode,
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
+            "status": isReactivating ? "A" : "I" ,
+            "preventModUsage": this.domain.currentSelectedRecord.preventModUsage,
+            "preventTransChkOut": this.domain.currentSelectedRecord.preventTransChkOut,
+            "recalcCalDueChkOutEmp": this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
+            "recalcCalDueChkOutSup": this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
+            "recalcCalDueTransOut": this.domain.currentSelectedRecord.recalcCalDueTransOut,
             "preventToolsFromReport": this.domain.currentSelectedRecord.preventToolsFromReport,
-            "preventCalib":           this.domain.currentSelectedRecord.preventCalib
+            "preventCalib": this.domain.currentSelectedRecord.preventCalib
         };
 
-        this.assetStatusService.deleteOrReactivateAssetStatus( params )
-            .subscribe( data => {
+        this.assetStatusService.deleteOrReactivateAssetStatus( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);

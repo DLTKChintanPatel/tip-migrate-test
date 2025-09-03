@@ -12,7 +12,7 @@ import {RiCommodityToCommonCrit} from './riCommodityToCommonCrit.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiCommodityToCommonCrit} from './riCommodityToCommonCrit.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ricommoditytocommoncrit'])
+// this.router.navigate(['/ricommoditytocommoncrit']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riCommodityToCommonCrit')])
+// this.router.navigate([this.navigationService.getRouteForState('riCommodityToCommonCrit')]);

@@ -14,8 +14,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ContractToLocationRelationService } from './contractToLocationRelation.service';
  
 export class ContractToLocationRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    contractToLocationRelationService: ContractToLocationRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    contractToLocationRelationService: ContractToLocationRelationService,
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -41,12 +41,11 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                    contractData.businessUnit : this.userData.businessUnit,
-                "contract":     contractData.contract,
-                "queryLbu":     this.domain.userData.usingChildren
+                    contractData.businessUnit !: this.userData.businessUnit;
+                "contract": contractData.contract,
+                "queryLbu": this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params))
-                .then(data => {
+            return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

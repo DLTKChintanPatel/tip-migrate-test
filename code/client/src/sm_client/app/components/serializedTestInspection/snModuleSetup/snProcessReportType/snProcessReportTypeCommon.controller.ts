@@ -11,10 +11,10 @@ import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class SnProcessReportTypeCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SnProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SnProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -58,9 +58,9 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {
         let snProcessReportTypeIntroRequestDto = {
-            "moduleType":   "SN",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "SN",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (snProcessReportTypeIntroRequestDto.mtsn != null && snProcessReportTypeIntroRequestDto.mtsn != 0) {
@@ -80,11 +80,11 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "footerText":
+            case "footerText":;
                 this.domain.record.isTextRevised = "F";
                 this.domain.record.bodyText = memoText;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -96,8 +96,8 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
@@ -105,8 +105,8 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

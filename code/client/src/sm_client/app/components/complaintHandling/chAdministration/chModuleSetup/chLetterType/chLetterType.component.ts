@@ -23,16 +23,16 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceTabsComponent
-    ],
+    ]
     
 })
 
 export class ChLetterTypeComponent extends ChLetterTypeCommonController {
-    chLetterTypeService: ChLetterTypeService;
-    angularDataService: AngularDataService;
-    domain: ChLetterTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    chLetterTypeService: ChLetterTypeService,
+    angularDataService: AngularDataService,
+    domain: ChLetterTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
@@ -62,7 +62,7 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
@@ -100,7 +100,7 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     
     convertBooleanToString(data) {
         this.checkBoxes.forEach(checkBox => {
-            data[checkBox] = data[checkBox] ? 'T' : 'F';
+            data[checkBox] = data[checkBox] ? 'T' !: 'F';
         });
         return data;
     }
@@ -126,8 +126,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
         }
         let params : SaveOrUpdateChLetterTypeRequestDTO = {
             "chLetterType": this.convertBooleanToString({ ...this.domain.modifiedRecord }),
-            "isNew":        this.domain.newRecord ? true : false,
-            "isDeleting":   false,
+            "isNew": this.domain.newRecord ? true : false,
+            "isDeleting": false,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -210,7 +210,7 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
         let newLetterType =  {
             "dfltLinesHeader": 0,
             "dfltLinesFooter": 0,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return this.convertStringToBoolean(newLetterType);
     }
@@ -235,11 +235,11 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     deleteSelectedRecord() {
         let params : SaveOrUpdateChLetterTypeRequestDTO = {
             "chLetterType": {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.currentSelectedRecord
             },
-            "isNew":        false,
-            "isDeleting":   true,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
+            "isDeleting": true,
+            "businessUnit": this.userData.businessUnit
         };
         params.chLetterType = this.convertBooleanToString(params.chLetterType);
         this.chLetterTypeService.saveOrUpdateRecord(params).subscribe(data => {
@@ -269,8 +269,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -279,8 +279,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
                 }
                 // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

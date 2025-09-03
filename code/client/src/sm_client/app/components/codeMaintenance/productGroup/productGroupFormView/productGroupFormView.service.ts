@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupUpdateRequestDTO } from  'src/sm_client/app/common/dataservice/dto/productGroupUpdateRequestDTO.model';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 
 export class ProductGroupFormViewService {

@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
-    riClauseService: RiClauseService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiClauseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riClauseService: RiClauseService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiClauseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -63,8 +63,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -77,12 +76,11 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ClauseCodeDeleteOrReactivateRequestDTO = {
-            "clauseCode":           this.domain.currentSelectedRecord.clauseCode,
-            "businessUnit":         this.domain.currentSelectedRecord.businessUnit,
-            "reactivate":           isReactivating
+            "clauseCode": this.domain.currentSelectedRecord.clauseCode,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivate": isReactivating
         };
-        this.riClauseService.deleteOrReactivateClauseCode( params )
-            .subscribe( data => {
+        this.riClauseService.deleteOrReactivateClauseCode( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);

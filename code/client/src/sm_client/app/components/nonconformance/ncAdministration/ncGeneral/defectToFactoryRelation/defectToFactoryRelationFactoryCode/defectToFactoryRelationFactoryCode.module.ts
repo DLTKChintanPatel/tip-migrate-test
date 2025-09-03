@@ -33,7 +33,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         DefectToFactoryRelationFactoryCode
-    ],
+    ]
 })
 class DefectToFactoryRelationFactoryCodeModule { }
 

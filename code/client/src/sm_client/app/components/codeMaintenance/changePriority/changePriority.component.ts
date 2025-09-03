@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChangePriority extends BaseComponentController implements OnInit, OnDestroy{
-    changePriorityService: ChangePriorityService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChangePriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    changePriorityService: ChangePriorityService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChangePriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -73,16 +72,15 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ChangePriorityUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "changePriorityRecord": {
                 ...this.domain.currentSelectedRecord,
-                "RStatus" : isReactivating ? "A" : "I"
+                "RStatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":         this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
-        this.changePriorityService.deleteReactiveChangePriority( params )
-            .subscribe( data => {
+        this.changePriorityService.deleteReactiveChangePriority( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);

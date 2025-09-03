@@ -31,24 +31,24 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     ],})
 
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{
-    warehousePartNumberService: WarehousePartNumberService;
-    angularDataService: AngularDataService;
-    domain: WarehouseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    warehousePartNumberService: WarehousePartNumberService,
+    angularDataService: AngularDataService,
+    domain: WarehouseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    warehouseGridContainer: string;
-    warehouseGenericName: string;
-    selectedPartNumberRelations: any[];
-    mapSource: any;
+    warehouseGridContainer: string,
+    warehouseGenericName: string,
+    selectedPartNumberRelations: any[],
+    mapSource: any,
     massUpdate: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    readOnly: boolean;
-    warehouseGridConfig: TipGridConfig<WarehouseItemRelationDTO>;
-    firstLoad: boolean;
-    warehouseRowData: any;
+    gridHelper: GridHelper,
+    readOnly: boolean,
+    warehouseGridConfig: TipGridConfig<WarehouseItemRelationDTO>,
+    firstLoad: boolean,
+    warehouseRowData: any,
     currentSelectedRecord: any;
 
     constructor(warehousePartNumberService: WarehousePartNumberService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
@@ -100,7 +100,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     loadData() {
         if (!this.domain.currentSelectedRecord) return;
         let params = {
-            "warehouse":    this.domain.currentSelectedRecord.warehouse,
+            "warehouse": this.domain.currentSelectedRecord.warehouse,
             "businessUnit": this.userData.businessUnit
         };
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).subscribe(data => {
@@ -110,7 +110,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             } else {
                 if (data.warehouseItemRelationList) {
                     let modifiedData = data.warehouseItemRelationList.map(row => {
-                        return row;
+                        return row
                     });
                     this.domain.unchangedWarehouseData = lodash.cloneDeep(modifiedData);
                     this.domain.warehousePartNumberData = this.getFilteredData();
@@ -119,7 +119,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                     this.domain.unchangedWarehouseData = [];
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.warehousePartNumberData.slice(),
+                    "store": this.domain.warehousePartNumberData.slice(),
                     "paginate": false
                 });
                 this.warehouseGridConfig = this.getListGridConfig();
@@ -158,7 +158,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         };
         if (!this.readOnly) {
             gridConfig.editing = {
-                "mode":          'row',
+                "mode": 'row',
                 "allowUpdating": true,
                 'texts': {}
             };
@@ -193,7 +193,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 self.domain.currentWarehouseRelationGridResults = self.mapSource.store()._[];
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentWarehouseRelationGridResults = items;
@@ -251,7 +251,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         this.domain.partNumberChanged = false;
         this.domain.warehousePartNumberData = this.getFilteredData();
         this.mapSource = new DataSource({
-            "store":    this.domain.warehousePartNumberData.slice(),
+            "store": this.domain.warehousePartNumberData.slice(),
             "paginate": false
         });
         this.dataGrid.getGridInstance().refresh();
@@ -310,10 +310,10 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
 
     initializeMassUpdateData() {
         this.massUpdate = {
-            "itemType":         'E',
-            "traceByDateCode":  false,
+            "itemType": 'E',
+            "traceByDateCode": false,
             "traceByTraceCode": false,
-            "traceByHeatCode":  false,
+            "traceByHeatCode": false
         };
     }
 
@@ -338,20 +338,20 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         let itemType = this.massUpdate.itemType;
         let modifiedData = lodash.cloneDeep(selectedRowsData);
         let params: WarehouseMassUpdateRequestDTO = {
-            "traceByHeatCode":  traceByHeatCode,
+            "traceByHeatCode": traceByHeatCode,
             "traceByTraceCode": traceByTraceCode,
-            "traceByDateCode":  traceByDateCode,
-            "itemType":         itemType,
+            "traceByDateCode": traceByDateCode,
+            "itemType": itemType,
             "partNumber":       modifiedData.map(modifiedData => modifiedData.partNumber),
-            "businessUnit":     this.userData.businessUnit,
-            "warehouse":        this.domain.currentSelectedRecord.warehouse
+            "businessUnit": this.userData.businessUnit,
+            "warehouse": this.domain.currentSelectedRecord.warehouse
         };
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).subscribe(data => {
             if (data.success) {
                 this.warehousePartNumberService.getCurrentDBTime().pipe(map(result => {
                     selectedRowsData.forEach(row => {
-                        row.traceByHeatCode = traceByHeatCode;
+                        row.traceByHeatCode = traceByHeatCode,
                         row.traceByTraceCode = traceByTraceCode;
                         row.traceByDateCode = traceByDateCode;
                         row.itemType = itemType;

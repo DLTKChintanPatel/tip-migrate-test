@@ -13,27 +13,27 @@ export type PartGroupToCommonRelDomainEventTypes = DomainEventTypes;
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroupToCommonRelDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GPartGroup, PartGroupToCommonRelDomainEventTypes> {
 
-    usingChildren: boolean;
-    businessUnit: string;
+    usingChildren: boolean,
+    businessUnit: string,
     queryData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
     userData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
-    partGroupToCommonGridData : (GPartGroup) [];
-    firstLoad : boolean;
-    currentSelectedPartGroupRecord : GPartGroup;
-    currentRecordIndex : number;
-    accessType: string;
-    dataGrid: GridComponent;
-    originalGridData: (GPartGroup) [];
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    gridSettings: any;
-    recordEdited: boolean;
-    newRecord: boolean;
+    partGroupToCommonGridData !: (GPartGroup) [];
+    firstLoad !: boolean;
+    currentSelectedPartGroupRecord !: GPartGroup;
+    currentRecordIndex !: number;
+    accessType: string,
+    dataGrid: GridComponent,
+    originalGridData: (GPartGroup) [],
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    gridSettings: any,
+    recordEdited: boolean,
+    newRecord: boolean,
     viewOnly: boolean;
    // currentGridResults: (GPartGroup) [];
 
@@ -52,19 +52,19 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "criteria",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "criteria",
+                "title": formViewTitle
             }
         ]
     }

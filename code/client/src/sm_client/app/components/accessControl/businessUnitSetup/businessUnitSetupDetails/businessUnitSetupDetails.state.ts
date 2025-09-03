@@ -8,9 +8,9 @@ import { BusinessUnitSetupDetailsComponent } from "./businessUnitSetupDetails.co
 
     name: 'app.accesscontrol.businessunitsetup.businessunitsetupdetails',
     url: '/businessunitsetupdetails',
-    component: BusinessUnitSetupDetailsComponent,
+    component: BusinessUnitSetupDetailsComponent
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         Integration
-    ],
+    ]
 })
 class IntegrationModule { }
 

@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: SpecificCriteriaDomain;
-    specificCriteriaReviewService: SpecificCriteriaReviewService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    domain: SpecificCriteriaDomain,
+    specificCriteriaReviewService: SpecificCriteriaReviewService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: anyarray;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
@@ -67,9 +67,9 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     }
     loadReviewCommentMemoText() {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.reviewCommentsMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -88,14 +88,14 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     readyForApproval() {
         this.critRecord.completedBy = this.userData.loginId;
         this.critRecord.isCompletedByModified = "T";
-        this.codeMaintenanceFormViewComponent.valueChanged()
+        this.codeMaintenanceFormViewComponent.valueChanged();
         this.saveRecord();
     }
     markAsApproved() {
         if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()) {
             this.critRecord.approvedBy = this.userData.loginId;
             this.critRecord.isApprovedByModified = "T";
-            this.codeMaintenanceFormViewComponent.valueChanged()
+            this.codeMaintenanceFormViewComponent.valueChanged();
             this.saveDataToDb();
         }
     }

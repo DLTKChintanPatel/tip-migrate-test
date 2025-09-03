@@ -16,7 +16,7 @@ import { SpecificInstructionApprovalsComponent } from "./specificInstructionAppr
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import { SpecificInstructionApprovalsComponent } from "./specificInstructionAppr
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/specificinstructionapprovals'])
+// this.router.navigate(['/specificinstructionapprovals']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('specificInstructionApprovals')])
+// this.router.navigate([this.navigationService.getRouteForState('specificInstructionApprovals')]);

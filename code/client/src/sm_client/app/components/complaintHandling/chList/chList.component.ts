@@ -32,27 +32,27 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: "ch-list",
     templateUrl: "./chList.html",
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
     
 })
 
 export class ChListComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    messageDialogBoxService: MessageDialogBoxService;
-    passedQuery: any;
-    chListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    messageDialogBoxService: MessageDialogBoxService,
+    passedQuery: any,
+    chListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     pivotGridConfig: TipPivotGridConfig = {};
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    fromState: string;
-    chListGridCustomStore: CustomStore;
-    chListGridHelper: GridHelper;
-    chListGridConfig: TipGridConfig<ChListDTO>;
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
+    queryArg: QueryBuilderConfig,
+    fromState: string,
+    chListGridCustomStore: CustomStore,
+    chListGridHelper: GridHelper,
+    chListGridConfig: TipGridConfig<ChListDTO>,
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
     shouldNavigateToIdentification: boolean;
     
     @ViewChild(GridComponent) chListDataGrid: GridComponent;
@@ -93,11 +93,11 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.addCol = {};
         this.addCol.radio = this.domain.sumDelRadioValue;
         this.queryArg = {
-            "queryType":  'CH',
+            "queryType": 'CH',
             "accessName": '',
             "useDefault": true,
-            "autoLoad":   !this.domain.getListGridCurrentPageResults()?.length && !this.passedQuery,
-            "addCol":     this.addCol
+            "autoLoad": !this.domain.getListGridCurrentPageResults()?.length && !this.passedQuery,
+            "addCol": this.addCol
         };
 
         this.domain.setIsStateFromChUIConfig(false);
@@ -118,7 +118,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
     ngAfterViewInit(): void {
         this.chListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chListGridContainer, 
-            this.chListGenericName, this.chListDataGrid.getGridInstance())
+            this.chListGenericName, this.chListDataGrid.getGridInstance());
         if (this.vari) {
             this.chListGridConfig = this.listGetGridConfig();
         } else {
@@ -149,8 +149,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "dataSource": this.chListGridCustomStore,
             "gridContainer": this.chListGridContainer,
             "gridHelper": this.chListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         };
     }
@@ -159,7 +159,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         let dataGrid = this.chListDataGrid.getGridInstance();
         let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid;
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = lodash.size(additionalColumns) > 0 ? additionalColumns : columns;
 

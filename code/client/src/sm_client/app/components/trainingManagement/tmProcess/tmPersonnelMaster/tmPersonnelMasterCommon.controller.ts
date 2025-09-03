@@ -10,10 +10,10 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {
-    domain: TmPersonnelMasterDomain;
-    tmPersonnelMasterService: TmPersonnelMasterService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userAcceptedAllWarnings: boolean;
+    domain: TmPersonnelMasterDomain,
+    tmPersonnelMasterService: TmPersonnelMasterService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userAcceptedAllWarnings: boolean,
     isDeleteLoginIdRecords: boolean;
 
     constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, private router: Router) {
@@ -56,10 +56,10 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
 
     getNewRecord(): TmPersonnelDTO {
         return {
-            "businessUnit":   this.userData.businessUnit,
-            "RStatus":        "A",
-            "validDl":        "F",
-            "devPlanCreated": "F",
+            "businessUnit": this.userData.businessUnit,
+            "RStatus": "A",
+            "validDl": "F",
+            "devPlanCreated": "F"
         };
     }
 
@@ -84,22 +84,20 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let recordToSave = lodash.cloneDeep(record);
             this.convertDate(recordToSave);
             let  params: TmPersonnelMasterSaveUpdateDTO = {
-                "isNew":                  this.domain.newRecord,
-                "tmPersonnelDTO":         recordToSave,
-                "businessUnit":           this.userData.businessUnit,
+                "isNew": this.domain.newRecord,
+                "tmPersonnelDTO": recordToSave,
+                "businessUnit": this.userData.businessUnit,
                 "isDeleteLoginIdRecords": this.isDeleteLoginIdRecords,
-                "isNewBuRecord":          this.domain.newBuRecord,
+                "isNewBuRecord": this.domain.newBuRecord
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-            this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
-                .subscribe(data => {
+            this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                     if (data.message) {
                         if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
                             let warningMessage = this.getVariMessage('WARN_LOGIN_ID_PERSONNEL_MASTER');
                             warningMessage = warningMessage.replace('%1%', record.loginid);
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-                                .then(response => {
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == MESSAGE_DIALOG_BOX.YES) {
                                         this.isDeleteLoginIdRecords = true;
                                         this.saveData(record);
@@ -249,8 +247,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let fieldName = savedDataWarningMsgs.pop();
             let errorMsg = this.getVariMessage('YES_NO_VARIABLE');
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs, record);
                     }

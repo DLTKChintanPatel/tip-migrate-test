@@ -43,41 +43,41 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         RouteCodeFindFormComponent
     ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    poLineService: PoLineService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    router: Router;
-    vari: any[];
-    purchasingDetailService: PurchasingDetailService;
-    poLineNoteAttachSettings: TipAttachmentSettings;
-    clauseNotesAttachSettings: TipAttachmentSettings;
-    selectedClauseNote: any;
-    canEditAndIsActivePO: boolean;
-    purchaseType: any;
-    mapSource: any;
-    gridContainer: string;
-    purchasePOLineGenericName: string;
-    gridConfig: any;
-    MIN_MEASUREMENT: number;
-    MAX_MEASUREMENT: number;
-    purchaseOrderLineNotes: any[];
-    clauseNotes: any[];
+    poLineService: PoLineService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    router: Router,
+    vari: any[],
+    purchasingDetailService: PurchasingDetailService,
+    poLineNoteAttachSettings: TipAttachmentSettings,
+    clauseNotesAttachSettings: TipAttachmentSettings,
+    selectedClauseNote: any,
+    canEditAndIsActivePO: boolean,
+    purchaseType: any,
+    mapSource: any,
+    gridContainer: string,
+    purchasePOLineGenericName: string,
+    gridConfig: any,
+    MIN_MEASUREMENT: number,
+    MAX_MEASUREMENT: number,
+    purchaseOrderLineNotes: any[],
+    clauseNotes: any[],
     partNumber: any;
     @ViewChild('purchasingDetailsCLauseGrid') dataGrid: GridComponent;
     gridHelper: GridHelper;
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    gridKey: any;
-    clauseCode: any;
-    clauseDesc: any;
-    origBusinessUnit: any;
-    businessUnit: any;
-    oldRecord: any;
-    selectedRelation: any;
-    selectedRelationIndex: number;
-    relationNewRecord: boolean;
-    relationDataEdited: boolean;
+    gridKey: any,
+    clauseCode: any,
+    clauseDesc: any,
+    origBusinessUnit: any,
+    businessUnit: any,
+    oldRecord: any,
+    selectedRelation: any,
+    selectedRelationIndex: number,
+    relationNewRecord: boolean,
+    relationDataEdited: boolean,
     selectedRelationOriginalData: any;
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(element);
@@ -89,7 +89,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     zoomElement: ZoomElementDataType;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
@@ -109,14 +109,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
         this.purchaseType = {
-            "":  this.vari[0].BLANK,
+            ""!: this.vari[0].BLANK;
             "O": this.vari[0].PURCHASE_ORDER,
-            "S": this.vari[0].PURCHASE_SCHEDULE,
+            "S": this.vari[0].PURCHASE_SCHEDULE
         };
         let userData = this.angularDataService.getUser().getUserData();
         // TODO: Fix hlog usage - $log.info('this.poLineService.currentPOLine.clauses :' + (this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : []));
         this.mapSource = new DataSource({
-            "store":    this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : [],
+            "store": this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : [],
             "paginate": false
         });
       //  $log.info('this.poLineService.clauseList :' + this.purchasingDetailService.clauseList);
@@ -166,32 +166,32 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
                 this.purchaseOrderLineNotes = [
                         {
-                            "id":                      "purchaseOrderLineNotes",
-                            "elementType":             "attachmentbarWithTextarea",
-                            "displayLabelID":          "PURCHASE_ORDER_LINE_NOTES",
-                            "isVisible":               true,
-                            "isReadOnly":              !this.purchasingDetailService.canEditAndIsActivePO,
-                            "dataSource":              this.purchasingDetailService.currentPOLine,
-                            "bindValue":               "poLineNotes",
-                            "attachmentSettings":      this.poLineNoteAttachSettings,
-                            "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
-                            "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
-                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                            "id": "purchaseOrderLineNotes",
+                            "elementType": "attachmentbarWithTextarea",
+                            "displayLabelID": "PURCHASE_ORDER_LINE_NOTES",
+                            "isVisible": true,
+                            "isReadOnly": !this.purchasingDetailService.canEditAndIsActivePO,
+                            "dataSource": this.purchasingDetailService.currentPOLine,
+                            "bindValue": "poLineNotes",
+                            "attachmentSettings": this.poLineNoteAttachSettings,
+                            "attachmentSaveEvent": this.savePOLineNoteAttachments.bind(this),
+                            "ngChangeEvent": this.needUpdateForPurchaseOrderLineNotes.bind(this),
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
                         }
                     ];
                     this.clauseNotes = [
                         {
-                            "id":                      "clauseNotes",
-                            "elementType":             "attachmentbarWithTextarea",
-                            "displayLabelID":          "CLAUSE_ID_NOTES",
-                            "isVisible":               true,
-                            "isReadOnly":              true,
-                            "dataSource":              this.selectedClauseNote,
-                            "bindValue":               "descriptionText",
-                            "attachmentSettings":      this.clauseNotesAttachSettings,
-                            "attachmentSaveEvent":     "",
-                            "ngChangeEvent":           "",
-                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                            "id": "clauseNotes",
+                            "elementType": "attachmentbarWithTextarea",
+                            "displayLabelID": "CLAUSE_ID_NOTES",
+                            "isVisible": true,
+                            "isReadOnly": true,
+                            "dataSource": this.selectedClauseNote,
+                            "bindValue": "descriptionText",
+                            "attachmentSettings": this.clauseNotesAttachSettings,
+                            "attachmentSaveEvent": "",
+                            "ngChangeEvent": "",
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
                         }
                     ];
                 this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
@@ -209,32 +209,32 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
         this.purchaseOrderLineNotes = [
             {
-                "id":                      "purchaseOrderLineNotes",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "PURCHASE_ORDER_LINE_NOTES",
-                "isVisible":               true,
-                "isReadOnly":              !this.purchasingDetailService.canEditAndIsActivePO,
-                "dataSource":              this.purchasingDetailService.currentPOLine,
-                "bindValue":               "poLineNotes",
-                "attachmentSettings":      this.poLineNoteAttachSettings,
-                "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
-                "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                "id": "purchaseOrderLineNotes",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "PURCHASE_ORDER_LINE_NOTES",
+                "isVisible": true,
+                "isReadOnly": !this.purchasingDetailService.canEditAndIsActivePO,
+                "dataSource": this.purchasingDetailService.currentPOLine,
+                "bindValue": "poLineNotes",
+                "attachmentSettings": this.poLineNoteAttachSettings,
+                "attachmentSaveEvent": this.savePOLineNoteAttachments.bind(this),
+                "ngChangeEvent": this.needUpdateForPurchaseOrderLineNotes.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
             }
         ];
         this.clauseNotes = [
             {
-                "id":                      "clauseNotes",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLAUSE_ID_NOTES",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.selectedClauseNote,
-                "bindValue":               "descriptionText",
-                "attachmentSettings":      this.clauseNotesAttachSettings,
-                "attachmentSaveEvent":     "",
-                "ngChangeEvent":           "",
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                "id": "clauseNotes",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLAUSE_ID_NOTES",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.selectedClauseNote,
+                "bindValue": "descriptionText",
+                "attachmentSettings": this.clauseNotesAttachSettings,
+                "attachmentSaveEvent": "",
+                "ngChangeEvent": "",
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
             }
         ];
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.purchaseOrderLineNotes);
@@ -257,27 +257,27 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
      initAttachmentBars() {
         this.poLineNoteAttachSettings = {
-            "isViewOnly":          !this.purchasingDetailService.canEditAndIsActivePO,
-            "moduleType":          "RI",
+            "isViewOnly": !this.purchasingDetailService.canEditAndIsActivePO,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.attachmentGrp : 0,
+            "viewingDoc": false
         };
         
         this.clauseNotesAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.poLineNoteAttachSettings);
         this.setupAttachBars(this.clauseNotesAttachSettings);
@@ -302,8 +302,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
@@ -460,9 +460,9 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":      userData.loginId,
+            "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber
+            "partNumber": this.partNumber
         };
     }
 
@@ -516,9 +516,9 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         // TODO: Fix hlog usage - $log.info('newClause');
         setTimeout(() => {
         let newRelation: any = {
-            "releaseNumber":      this.purchasingDetailService.currentPOLine.releaseNumber,
-            "poLine":             this.purchasingDetailService.currentPOLine.poLine,
-            "shipmentNumber":     (this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) ? this.purchasingDetailService.currentPOLine.shipments[0].shipmentNumber : 0
+            "releaseNumber": this.purchasingDetailService.currentPOLine.releaseNumber,
+            "poLine": this.purchasingDetailService.currentPOLine.poLine,
+            "shipmentNumber": (this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) ? this.purchasingDetailService.currentPOLine.shipments[0].shipmentNumber : 0
         };
         this.purchasingDetailService.currentPOLine.clauses.push(newRelation);
         this.selectedRelation = newRelation;
@@ -714,8 +714,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.purchasingDetailService.canSave || this.purchasingDetailService.activeSave) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -723,8 +723,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

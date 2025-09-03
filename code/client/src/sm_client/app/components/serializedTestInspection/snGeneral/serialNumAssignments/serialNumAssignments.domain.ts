@@ -13,35 +13,35 @@ import { DomainInterface } from "../../../../interfaces/domain.interface";
 export type SerialNumAssignmentsDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SerialNumAssignmentsDomain extends EventQueueService<SerialNumAssignmentsDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    newQueryExecuted: boolean;
-    saveDataDisable: boolean;
-    recordCreationInProcess: boolean;
-    dataChanged: boolean;
+    businessUnit: string,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    newQueryExecuted: boolean,
+    saveDataDisable: boolean,
+    recordCreationInProcess: boolean,
+    dataChanged: boolean,
     queryObject: {[key: string]: any;};
-    serialNumAssignmentsGridData: SerialNumberAssignmentsQueryResultObj[];
-    currentGridResults: SerialNumberAssignmentsQueryResultObj[];
-    selectedListRow: SerialNumberAssignmentsQueryResultObj;
-    originalRecord: SerialNumberAssignmentsQueryResultObj;
-    currentSerialNumAssignmentsRecordIndex: number;
-    currentRecordIndex: number;
-    skillLevelHistoryList: any[];
-    snPwadmin: SnPwadmin;
-    gridSettings: any;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    partNumberDisabled: boolean;
-    supplierSiteCodeDisabled: boolean;
-    partFamilyDisabled: boolean;
-    manufacturerDisabled: boolean;
+    serialNumAssignmentsGridData: SerialNumberAssignmentsQueryResultObj[],
+    currentGridResults: SerialNumberAssignmentsQueryResultObj[],
+    selectedListRow: SerialNumberAssignmentsQueryResultObj,
+    originalRecord: SerialNumberAssignmentsQueryResultObj,
+    currentSerialNumAssignmentsRecordIndex: number,
+    currentRecordIndex: number,
+    skillLevelHistoryList: any[],
+    snPwadmin: SnPwadmin,
+    gridSettings: any,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    partNumberDisabled: boolean,
+    supplierSiteCodeDisabled: boolean,
+    partFamilyDisabled: boolean,
+    manufacturerDisabled: boolean,
     accessType: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    selectWorkOrderFind: Function;
+    selectWorkOrderFind: Function,
     partNumberFindFormGridClickOK: Function;
     
     constructor () {

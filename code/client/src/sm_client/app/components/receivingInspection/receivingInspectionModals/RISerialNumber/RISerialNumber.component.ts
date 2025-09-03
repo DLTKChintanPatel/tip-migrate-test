@@ -27,26 +27,26 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     ]
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    serialNumberParams: any;
-    currentSelectedSNRecord: any;
-    itemMaster: any;
+    serialNumberParams: any,
+    currentSelectedSNRecord: any,
+    itemMaster: any,
     RISerialGridContainer: string;
     @Input() parentScope: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() confirmModalYesEvent= new EventEmitter<any>();
     @Output() confirmModalNoEvent= new EventEmitter<any>();
     @Output() warningModalOkEvent= new EventEmitter<any>();
-    serialGridConfig: TipGridConfig<any>;
+    serialGridConfig: TipGridConfig<any>,
     RISerialData: any[] = [];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riSerialNumber') riSerialNumber: ElementRef;
     @ViewChild('confirmModalRiSerial') confirmModalRiSerial: ElementRef;
     @ViewChild('warningMessRiSerial') warningMessRiSerial: ElementRef;
     @ViewChild('warningModalRiSerial') warningModalRiSerial: ElementRef;
-    invalidSerialRange: boolean;
-    invalidInput: boolean;
-    infoMessage: string;
-    invalidSerialRangeMessage: string;
+    invalidSerialRange: boolean,
+    invalidInput: boolean,
+    infoMessage: string,
+    invalidSerialRangeMessage: string,
     disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
@@ -86,7 +86,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
 
     loadItemMaster () {
         let params = {
-            "partNumber":   this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
+            "partNumber": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.serialNumberParams.serialPattern = "";
@@ -106,12 +106,12 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     clearSerialFields() {
         setTimeout(()=>{
             this.serialNumberParams = {
-                "lotQty":         this.getLotQuantity(),
-                "partNumber":     this.domain.currentSelectedRI.partNumber,
-                "numberOfSn":     this.RISerialData.length,
-                "serialPattern":  this.itemMaster.patternNumber ? this.itemMaster.patternNumber : '',
+                "lotQty": this.getLotQuantity(),
+                "partNumber": this.domain.currentSelectedRI.partNumber,
+                "numberOfSn": this.RISerialData.length,
+                "serialPattern": this.itemMaster.patternNumber ? this.itemMaster.patternNumber : '',
                 "startSerialNum": '',
-                "endSerialNum":   ''
+                "endSerialNum": ''
             };
         }, 0);
     }
@@ -150,19 +150,19 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
-                    "serialNumbers":         serials,
+                    "serialNumbers": serials,
                     "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
-                    "quantity":              this.getLotQuantity(),
-                    "serialPattern":         this.serialNumberParams.serialPattern,
-                    "moduleType":            'RI',
-                    "partNumber":            this.domain.currentSelectedRI.partNumber,
-                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
-                    "businessUnit":          this.domain.currentSelectedRI.businessUnit
+                    "quantity": this.getLotQuantity(),
+                    "serialPattern": this.serialNumberParams.serialPattern,
+                    "moduleType": 'RI',
+                    "partNumber": this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn": this.domain.riSetup.checkDupPnSn,
+                    "businessUnit": this.domain.currentSelectedRI.businessUnit
                 };
                 this.riSerialNumberService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
                         switch (data.messageCode) {
-                            case 4:
+                            case 4:;
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
@@ -175,7 +175,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                     showModal(this.warningMessRiSerial.nativeElement);
                                 }
                                 break;
-                            default:
+                            default:;
                                 this.invalidSerialRange = true;
                                 this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                                 if (data.message == 'SERIAL_IS_TOO_LONG') {
@@ -186,12 +186,12 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 }
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn});)
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
-                                "beginningSn":  serial,
-                                "endingSn":     serial,
+                                "beginningSn": serial,
+                                "endingSn": serial,
                                 "businessUnit": this.domain.currentSelectedRI.businessUnit
                             });
                         }
@@ -233,17 +233,17 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         }
 
         let params = {
-            "serialPattern":  this.serialNumberParams.serialPattern,
+            "serialPattern": this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
-            "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.getLotQuantity() - this.RISerialData.length,
-            "moduleType":     "RI",
-            "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
-            "businessUnit":   this.domain.currentSelectedRI.businessUnit
+            "endingSerial": this.serialNumberParams.endSerialNum,
+            "quantity": this.getLotQuantity() - this.RISerialData.length,
+            "moduleType": "RI",
+            "checkDupPnSn": this.domain.riSetup.checkDupPnSn,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit
         };
 
         this.riSerialNumberService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -254,13 +254,13 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
-                    case 2:
+                    case 2:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
-                    case 3:
+                    case 3:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
-                    case 4:
+                    case 4:;
                         this.invalidSerialRange = false;
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
@@ -273,27 +273,27 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                             showModal(this.warningMessRiSerial.nativeElement);
                         }
                         break;
-                    case 5:
+                    case 5:;
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
-                    case 6:
+                    case 6:;
                         this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
                         break;
-                    default:
+                    default:;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn});)
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= this.getLotQuantity()) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
                         return {
-                            "beginningSn":  row,
-                            "endingSn":     this.serialNumberParams.endingSerial,
+                            "beginningSn": row,
+                            "endingSn": this.serialNumberParams.endingSerial,
                             "businessUnit": this.domain.currentSelectedRI.businessUnit
-                        };
-                    }));
+                        }
+                    });
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;

@@ -25,29 +25,29 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupCaTypeRelService: AcSecurityGroupCaTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToCaTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    caTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupCaTypeRelService: AcSecurityGroupCaTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToCaTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    caTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToCaTypeGridComponent') secGrpToCaTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -114,11 +114,10 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToCaTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToCaTypeRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToCaTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToCaTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -140,14 +139,14 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
-            "allowClose":     "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToCaTypePk": 0
         };
         this.secGrpToCaTypeRelationGridData.push(params);
@@ -160,8 +159,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -175,9 +173,9 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToCaTypeRelSaveRequestDTO = {
             "secGrpToCaTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToCaTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToCaTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -245,8 +243,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -389,7 +387,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -420,8 +418,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToCaTypeRelSaveRequestDTO = {
             "secGrpToCaTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
         for (var i = 0; i < data.length; i++) {
@@ -489,11 +487,10 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
     getCaTypeList() {
         let params = {
-            "typeIdentifier": "CaType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "CaType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
-            .then( result => {
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
@@ -520,7 +517,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -59,7 +59,7 @@ import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreat
         CustomerFindFormModule,
         SourceCreateModule,
         RiMaintenanceComponent
-    ],
+    ]
 })
 class RiMaintenanceModule { }
 

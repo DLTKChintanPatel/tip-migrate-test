@@ -178,7 +178,7 @@ export class CurrentBusinessUnitService {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
-                dataType : 'date'
+                dataType !: 'date';
             },
             {            
                 alignment: 'center',

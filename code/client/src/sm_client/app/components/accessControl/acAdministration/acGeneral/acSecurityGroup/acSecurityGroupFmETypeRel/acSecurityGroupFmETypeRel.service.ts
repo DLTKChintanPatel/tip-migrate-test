@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AcSecurityGroupFmeTypeRelService {
     angularDataService: AngularDataService;
@@ -30,26 +30,26 @@ export class AcSecurityGroupFmeTypeRelService {
     getListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'acSecurityGroupFmETypeRelGrid1',
+				"id": 'acSecurityGroupFmETypeRelGrid1',
                 "alignment": 'center',
                 "dataField": 'fmeType',
-                "caption":   lang["FME_TYPE"]
+                "caption": lang["FME_TYPE"]
             },
             {
-				"id":	'acSecurityGroupFmETypeRelGrid2',
-                "alignment":    'center',
-                "dataField":    'fmeTypeDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'acSecurityGroupFmETypeRelGrid2',
+                "alignment": 'center',
+                "dataField": 'fmeTypeDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'acSecurityGroupFmETypeRelGrid3',
-                "alignment":          'center',
-                "dataField":          'allowCreate',
-                "caption":            lang["ALLOW_ABILITY_TO_CREATE"],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+				"id": 'acSecurityGroupFmETypeRelGrid3',
+                "alignment": 'center',
+                "dataField": 'allowCreate',
+                "caption": lang["ALLOW_ABILITY_TO_CREATE"],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.allowCreate == 'T' || data.allowCreate == true) ? true : false;
                     return cellvalue;
@@ -60,11 +60,11 @@ export class AcSecurityGroupFmeTypeRelService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowEdit',
-                "caption":            lang["ALLOW_ABILITY_TO_EDIT"],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowEdit',
+                "caption": lang["ALLOW_ABILITY_TO_EDIT"],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.allowEdit == 'T' || data.allowEdit == true) ? true : false;
                     return cellvalue;
@@ -75,11 +75,11 @@ export class AcSecurityGroupFmeTypeRelService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowView',
-                "caption":            lang["ALLOW_ABILITY_TO_VIEW"],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowView',
+                "caption": lang["ALLOW_ABILITY_TO_VIEW"],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.allowView == 'T' || data.allowView == true) ? true : false;
                     return cellvalue;
@@ -90,11 +90,11 @@ export class AcSecurityGroupFmeTypeRelService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowClose',
-                "caption":            lang["ALLOW_ABILITY_TO_CLOSE"],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowClose',
+                "caption": lang["ALLOW_ABILITY_TO_CLOSE"],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.allowClose == 'T' || data.allowClose == true) ? true : false;
                     return cellvalue;
@@ -105,34 +105,34 @@ export class AcSecurityGroupFmeTypeRelService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
 
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang["DATE_REVISED"],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'date'
+                "cssClass": 'readonly',
+                "dataType": 'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

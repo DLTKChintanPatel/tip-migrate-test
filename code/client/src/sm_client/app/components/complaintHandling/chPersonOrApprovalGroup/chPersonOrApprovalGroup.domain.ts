@@ -13,25 +13,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
 export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrApprovalGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RecordType, ChPersonOrApprovalGroupDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RecordType) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RecordType;
-    originalGridData: (RecordType) [];
-    userData: QueryType; 
-    queryData: QueryType;
-    businessUnit: string;
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    queryScreen: string;
+    currentRecordIndex: number,
+    currentGridResults: (RecordType) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RecordType,
+    originalGridData: (RecordType) [],
+    userData: QueryType,
+    queryData: QueryType,
+    businessUnit: string,
+    newRecord: boolean,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    queryScreen: string,
     queriedScreen: string;
 
     constructor () {

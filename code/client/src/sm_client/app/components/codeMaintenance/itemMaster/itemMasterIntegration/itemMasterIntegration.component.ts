@@ -34,12 +34,12 @@ type tcmOverConsumptionValidationType = {
     ]
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
-    itemMasterIntegrationService: ItemMasterIntegrationService;
+    itemMasterIntegrationService: ItemMasterIntegrationService,
     domain: ItemMasterDomain;
 
-    isDataModified: boolean;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    isDataModified: boolean,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     kDefectLimitArray : number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -212,8 +212,8 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -223,8 +223,8 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

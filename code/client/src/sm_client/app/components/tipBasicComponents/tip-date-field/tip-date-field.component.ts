@@ -34,17 +34,17 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
    */
   @Input() type?: AllowedTypes = 'date';
   /**
-   * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
+   * In format!: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM;
    * Default is '1753-01-01'
    */
   @Input() min?: string = "1753-01-01";
   /**
-   * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
+   * In format!: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM;
    * Default is '9999-12-31'
    */
   @Input() max?: string = "9999-12-31";
   /**
-   * The message that will be shown when the date is out of the min-max range. The following static method can be used to generate this type of message: getDefaultDateOutOfRangeMessage and this is called by default
+   * The message that will be shown when the date is out of the min-max range. The following static method can be used to generate this type of message: getDefaultDateOutOfRangeMessage and this is called by default,
    */
   @Input() dateOutOfRangeMessage?: string;
   /**
@@ -91,8 +91,8 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
   placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
   showingWarning: boolean = false;
-  vari: any;
-  enums: any;
+  vari: any,
+  enums: any,
   toDeregister: any;
   constructor(private angularDataService: AngularDataService,
     private messageDialogBoxService: MessageDialogBoxService,
@@ -160,52 +160,52 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
           e.component.focus();
         }
       } else {
-        this.onValueChanged.emit(this.value)
+        this.onValueChanged.emit(this.value);
       }
     }
   }
 
   static getDefaultDisplayFormat(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
-      case 'date':
+      case 'date':;
         return "MM/dd/yyyy";
-      case 'datetime':
+      case 'datetime':;
         if (showSeconds) {
           return "MM/dd/yyyy hh:mm:ss a";
         } else {
           return "MM/dd/yyyy hh:mm a";
         }
-      default:
+      default:;
         return undefined;
     }
   }
 
   static getDefaultPlaceHolder(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
-      case 'date':
+      case 'date':;
         return "mm/dd/yyyy";
-      case 'datetime':
+      case 'datetime':;
         if (showSeconds) {
           return "mm/dd/yyyy hh:mm:ss";
         } else {
           return "mm/dd/yyyy hh:mm";
         }
-      default:
+      default:;
         return undefined;
     }
   }
 
   static getDefaultDateFormatForMessage(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
-      case 'date':
+      case 'date':;
         return "MM/DD/YYYY";
-      case 'datetime':
+      case 'datetime':;
         if (showSeconds) {
           return "MM/DD/YYYY hh:mm:ss a";
         } else {
           return "MM/DD/YYYY hh:mm a";
         }
-      default:
+      default:;
         return "";
     }
   }

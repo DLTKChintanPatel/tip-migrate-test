@@ -12,7 +12,7 @@ import { CmTypeActivationComponent } from "./cmTypeActivation.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTypeActivationComponent } from "./cmTypeActivation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtypeactivation'])
+// this.router.navigate(['/cmtypeactivation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeActivation')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeActivation')]);

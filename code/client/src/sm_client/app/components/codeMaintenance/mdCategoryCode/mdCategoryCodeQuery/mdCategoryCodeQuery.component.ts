@@ -24,11 +24,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],  })
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeQueryService: MDCategoryCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: MDCategoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    mdCategoryCodeQueryService: MDCategoryCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: MDCategoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -57,15 +57,14 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
     performQuery(){
         let params : MDCategoryCodeQueryRequestDTO = {
-            "category":     this.domain.userData.category,
+            "category": this.domain.userData.category,
             "categoryDesc": this.domain.userData.categoryDesc,
             "businessUnit": this.domain.businessUnit,
-            "RStatus":      this.domain.active ? "A" : "I",
-            "queryLbu":     this.domain.userData.usingChildren
+            "RStatus": this.domain.active ? "A" : "I",
+            "queryLbu": this.domain.userData.usingChildren
         };
 		this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
-        this.mdCategoryCodeQueryService.getGCategoryList(params)
-            .subscribe(data => {
+        this.mdCategoryCodeQueryService.getGCategoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -90,16 +89,16 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
     setAppliesToCheckBox() {
         switch (this.domain.module) {
-            case "CA":
+            case "CA":;
                 this.domain.userData.appliesToCa = true;
                 break;
-            case "APQ":
+            case "APQ":;
                 this.domain.userData.appliesToApq = true;
                 break;
-            case "CM":
+            case "CM":;
                 this.domain.userData.appliesToCm = true;
                 break;
-            case "SFE":
+            case "SFE":;
                 this.domain.userData.appliesToSfe = true;
                 break;
         }

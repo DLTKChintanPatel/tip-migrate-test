@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChangeDispositionListService {
     constructor() {
@@ -12,36 +12,36 @@ export class ChangeDispositionListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'changeDispositionListGrid1',
+				"id": 'changeDispositionListGrid1',
                 "alignment": 'center',
                 "dataField": 'changeDisposition',
-                "caption":   lang["CHANGE_DISPOSITION"]
+                "caption": lang["CHANGE_DISPOSITION"]
             },
             {
-				"id":	'changeDispositionListGrid2',
+				"id": 'changeDispositionListGrid2',
                 "alignment": 'center',
                 "dataField": 'changeDispositionDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'changeDispositionListGrid3',
+				"id": 'changeDispositionListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'changeDispositionListGrid4',
+				"id": 'changeDispositionListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'changeDispositionListGrid5',
+				"id": 'changeDispositionListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"],
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"],
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             }
         ]
         return columns;

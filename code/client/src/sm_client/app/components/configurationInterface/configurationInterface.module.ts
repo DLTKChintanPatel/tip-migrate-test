@@ -41,6 +41,6 @@ import { ScheduleModule } from './schedule/schedule.module';
     ],
     exports: [
         ConfigurationInterfaceComponent
-    ],
+    ]
 })
 export class ConfigurationInterfaceModule {}

@@ -29,7 +29,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
         AssetTransactionGridviewComponent
-    ],
+    ]
 })
 
 class AssetTransactionGridviewModule { }

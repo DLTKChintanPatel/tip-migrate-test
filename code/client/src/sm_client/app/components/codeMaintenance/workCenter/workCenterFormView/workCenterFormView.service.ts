@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { WorkCenterUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class WorkCenterFormViewService {
     angularDataService: AngularDataService;

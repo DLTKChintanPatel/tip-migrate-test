@@ -39,7 +39,7 @@ import { IpMasterRelationSamplingModule } from './ipMasterRelationSampling/ipMas
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         IpMasterRelation
-    ],
+    ]
 })
 class IpMasterRelationModule { }
 

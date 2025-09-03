@@ -46,35 +46,35 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService;
-    domain: PopupCodeSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    screenIsViewOnly: boolean;
-    gDllCodesData: GDllCodes[];
-    popupCodeSetupGridData: GDllCodes[];
-    selectedPopupCode: GDllCodes;
-    selectedPopupCodeCopy: GDllCodes;
-    gDllFormsData: GDllForms[];
-    currentSelectedPopupName: GDllForms;
-    listOfPopupForms: GDllForms[];
-    currentSelectedPopupCode: GDllCodeTypesDTO;
-    gDllCodeTypesData: GDllCodeTypesDTO[];
-    listOfPopupCodes: GDllCodeTypesDTO[];
-    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>;
-    newPopupCode: boolean;
-    enableAdd: boolean;
-    enableDelete: boolean;
-    popupCodeSetupDataEdited: boolean;
-    displayActiveRecords: TipBooleanType;
-    parentIndex: number;
-    popupCodeSetupGridContainer: string;
-    selectedPopupCodeIndex: number;
-    currentSelectedPopupNameDesc: string;
-    currentSelectedPopupCodeName: string;
-    treeHelper: TipTreeListHelper;
-    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    angularDataService: AngularDataService,
+    domain: PopupCodeSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    screenIsViewOnly: boolean,
+    gDllCodesData: GDllCodes[],
+    popupCodeSetupGridData: GDllCodes[],
+    selectedPopupCode: GDllCodes,
+    selectedPopupCodeCopy: GDllCodes,
+    gDllFormsData: GDllForms[],
+    currentSelectedPopupName: GDllForms,
+    listOfPopupForms: GDllForms[],
+    currentSelectedPopupCode: GDllCodeTypesDTO,
+    gDllCodeTypesData: GDllCodeTypesDTO[],
+    listOfPopupCodes: GDllCodeTypesDTO[],
+    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>,
+    newPopupCode: boolean,
+    enableAdd: boolean,
+    enableDelete: boolean,
+    popupCodeSetupDataEdited: boolean,
+    displayActiveRecords: TipBooleanType,
+    parentIndex: number,
+    popupCodeSetupGridContainer: string,
+    selectedPopupCodeIndex: number,
+    currentSelectedPopupNameDesc: string,
+    currentSelectedPopupCodeName: string,
+    treeHelper: TipTreeListHelper,
+    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -148,7 +148,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         // treeListConfig.expandedExpr = 'isExpanded';
         treeListConfig.focusedRowEnabled = true,
         treeListConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = treeListConfig.onContentReady;
@@ -243,8 +243,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.popupCodeSetupService.getPopupCodeSetupData(params)
-            .subscribe(data => {
+        this.popupCodeSetupService.getPopupCodeSetupData(params).subscribe(data => {
                 let response: PopupSetupResponseDTO = data;
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (response.message) {
@@ -332,14 +331,14 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.newPopupCode = true;
         let params: GDllCodes = {
             "gdllCodesPk": -1,
-            "codetypeSn":   this.currentSelectedPopupCode.codeTypeSn,
-            "codeId":       "",
-            "codeDesc":     "",
-            "rstatus":      "A",
-            "isDefault":    "F",
+            "codetypeSn": this.currentSelectedPopupCode.codeTypeSn,
+            "codeId": "",
+            "codeDesc": "",
+            "rstatus": "A",
+            "isDefault": "F",
             "businessUnit": this.userData.businessUnit,
-            "loginid":      "",
-            "parentPk":     parentPk
+            "loginid": "",
+            "parentPk": parentPk
         };
         this.popupCodeSetupGridData.push(params);
         //let treeRowIndex;
@@ -390,8 +389,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     }
 
     deletePopupCode(): void {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deletePopupCodeRecord();
                 }
@@ -401,10 +399,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord(): void {
         let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
         let params: PopupSetupDataSaveRequestDTO = {
-            "gDllCodeRecord":   popupCodeData,
-            "isDeleting":       false,
-            "isNewRecord":      false,
-            "isReactivation":   true,
+            "gDllCodeRecord": popupCodeData,
+            "isDeleting": false,
+            "isNewRecord": false,
+            "isReactivation": true,
             "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
         };
         this.savePopupData(params);
@@ -413,10 +411,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     deletePopupCodeRecord(): void {
         let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
         let params: PopupSetupDataSaveRequestDTO = {
-            "gDllCodeRecord":   popupCodeData,
-            "isDeleting":       true,
-            "isNewRecord":      false,
-            "isReactivation":   false,
+            "gDllCodeRecord": popupCodeData,
+            "isDeleting": true,
+            "isNewRecord": false,
+            "isReactivation": false,
             "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
         };
         this.savePopupData(params);
@@ -428,10 +426,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_A_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: PopupSetupDataSaveRequestDTO = {
-                "gDllCodeRecord":   popupCodeData,
-                "isDeleting":       false,
-                "isNewRecord":      this.newPopupCode,
-                "isReactivation":   false,
+                "gDllCodeRecord": popupCodeData,
+                "isDeleting": false,
+                "isNewRecord": this.newPopupCode,
+                "isReactivation": false,
                 "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes,
                 "previousDefaultGDllCodeRecord": previousDefaultGDllCodeRecord
             };
@@ -472,8 +470,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.popupCodeSetupDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage: string = this.getVariMessage("SAVE_DATA_WARNING");
@@ -481,8 +479,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -502,8 +500,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     //Find Form Start
     openGridloginIdFindForm(index) {
-        this.loginIdFindFormComponent.loadComponent()
-            .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
                 component.showFindForm(null, false);
         });
     }
@@ -523,11 +520,11 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     validateLoginId(loginid : string) : Promise<boolean>{
         let params: FindFormLoginIdRequestDTO = {
-            "loginId":      loginid,
+            "loginId": loginid,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
-            data = data.body;
+            data = data.body,
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 return this.showWarningMessage(warningMessage).then(() => {

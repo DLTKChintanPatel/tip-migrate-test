@@ -21,7 +21,7 @@ import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/g
         RouterModule,
         GridModule,
         TcManageIndentureNcComponent
-    ],
+    ]
 })
 
 class TcManageIndentureNcModule{ }

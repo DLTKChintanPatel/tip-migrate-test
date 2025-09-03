@@ -6,7 +6,7 @@ import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtM
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class GtAssetHistoryService {
@@ -21,12 +21,12 @@ export class GtAssetHistoryService {
   }
 
   getGTMasterRecord(params: GtMasterRequestDTO) {
-    return this.angularDataService.getGTMasterRecord(params)
+    return this.angularDataService.getGTMasterRecord(params);
       .pipe(map(response => response.body));
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

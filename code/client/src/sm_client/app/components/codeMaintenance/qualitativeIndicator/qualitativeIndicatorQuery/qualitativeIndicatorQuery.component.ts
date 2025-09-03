@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class QualitativeIndicatorQuery extends BaseComponentController {
-    qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: QualitativeIndicatorDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    qualitativeIndicatorQueryService: QualitativeIndicatorQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: QualitativeIndicatorDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, angularDataService: AngularDataService, 
@@ -48,8 +48,7 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.qualitativeIndicatorQueryService.getQICCodesList(params)
-            .subscribe(data => {
+        this.qualitativeIndicatorQueryService.getQICCodesList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -20,13 +20,13 @@ import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service"
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class IpGlobalParamsComments extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
-    ipGlobalParamsCommentsService:IpGlobalParamsCommentsService;
-    domain: IpGlobalParamsDomain;
-    ipSetupAttachmentSettings: TipAttachmentSettings;
+    ipGlobalParamsCommentsService: IpGlobalParamsCommentsService,
+    domain: IpGlobalParamsDomain,
+    ipSetupAttachmentSettings: TipAttachmentSettings,
     ipSetupComments: string;
 
     @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;
@@ -63,15 +63,15 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
 
     initAttachmentBars () {
         this.ipSetupAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.ipSetupAttachmentSettings );
@@ -83,15 +83,14 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             this.ipSetupAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipSetupAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
-                "moduleType":   "IP",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.commentsMtsn,
+                "moduleType": "IP",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.ipGlobalParamsCommentsService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.ipGlobalParamsCommentsService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.ipSetupComments = data.memoHtml;
                             $("#ipSetupComments").html(this.ipSetupComments);
@@ -133,7 +132,7 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
-            "value":    'vm.ipSetupComments',
+            "value": 'vm.ipSetupComments',
             "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };

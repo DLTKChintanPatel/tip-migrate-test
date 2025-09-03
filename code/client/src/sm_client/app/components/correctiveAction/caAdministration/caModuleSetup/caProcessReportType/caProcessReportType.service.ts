@@ -6,7 +6,7 @@ import { CaProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/da
 import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CaProcessReportTypeService {

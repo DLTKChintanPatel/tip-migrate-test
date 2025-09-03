@@ -23,11 +23,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class DispositionCodeFormView extends BaseComponentController {
-    angularDataService: AngularDataService;
-    domain: DispositionCodeDomain;
-    navigationService: NavigationService;
-    record: GDispCodes;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: DispositionCodeDomain,
+    navigationService: NavigationService,
+    record: GDispCodes,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -70,13 +70,12 @@ export class DispositionCodeFormView extends BaseComponentController {
             return;
         }
         let params = {
-            "isNew":             this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "dispositionRecord": this.record,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.dispositionCodeFormViewService.saveUpdateDispositionCode(params)
-            .subscribe(data => {
+        this.dispositionCodeFormViewService.saveUpdateDispositionCode(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateDispositionCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -97,8 +96,8 @@ export class DispositionCodeFormView extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -106,8 +105,8 @@ export class DispositionCodeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

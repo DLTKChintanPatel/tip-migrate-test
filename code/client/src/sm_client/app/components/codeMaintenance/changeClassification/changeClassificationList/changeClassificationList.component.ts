@@ -23,15 +23,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ChangeClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    changeClassificationListService: ChangeClassificationListService;
-    domain: ChangeClassificationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    changeClassificationListService: ChangeClassificationListService,
+    domain: ChangeClassificationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<CmChangeClassification> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
-        changeClassificationDomain: ChangeClassificationDomain, 
+        changeClassificationDomain: ChangeClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeClassificationList", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 

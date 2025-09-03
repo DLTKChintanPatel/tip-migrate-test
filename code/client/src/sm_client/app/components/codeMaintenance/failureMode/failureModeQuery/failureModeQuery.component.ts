@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class FailureModeQuery extends BaseComponentController {
-    failureModeQueryService: FailureModeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FailureModeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    failureModeQueryService: FailureModeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FailureModeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 
@@ -45,8 +45,7 @@ export class FailureModeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.failureModeQueryService.getFailureModeList(params)
-            .subscribe(data => {
+        this.failureModeQueryService.getFailureModeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

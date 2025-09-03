@@ -12,7 +12,7 @@ import { TmPersonnelMasterListComponent } from "./tmPersonnelMasterList.componen
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -22,7 +22,7 @@ import { TmPersonnelMasterListComponent } from "./tmPersonnelMasterList.componen
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmpersonnelmasterlist'])
+// Navigation usage: // this.router.navigate(['/tmpersonnelmasterlist']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelMasterList')])
+// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelMasterList')]);

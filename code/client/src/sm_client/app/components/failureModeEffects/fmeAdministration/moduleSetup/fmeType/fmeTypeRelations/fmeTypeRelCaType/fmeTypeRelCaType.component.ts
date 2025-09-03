@@ -35,19 +35,19 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {
 
-    domain: FmeTypeDomain;
-    relationService: FmeTypeRelCaTypeService;
-    selectedRelationIndex: number;
-    selectedRelation: FmeTypeCaTypeRel;
-    selectedRelationOriginalData: FmeTypeCaTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    gridData: ExtendedFmeTypeCaTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<FmeTypeCaTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: FmeTypeDomain,
+    relationService: FmeTypeRelCaTypeService,
+    selectedRelationIndex: number,
+    selectedRelation: FmeTypeCaTypeRel,
+    selectedRelationOriginalData: FmeTypeCaTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    gridData: ExtendedFmeTypeCaTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<FmeTypeCaTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     caTypeList: CaType[];
     @ViewChild("fmeTypeRelCaTypeGrid") dataGrid: GridComponent;
 
@@ -147,7 +147,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeCaTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeCaTypeRel;
             FmeTypeDomain, FmeTypeRelCaTypeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -219,8 +219,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService
-                        .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
+                        .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.focusToCATypeColumnInGrid();
                         });
                 } else {
@@ -240,8 +239,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
             });
         } else {
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
+                .show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.focusToCATypeColumnInGrid();
                 });
         }

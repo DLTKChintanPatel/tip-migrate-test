@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class CostWorkTypeQuery extends BaseComponentController {
-    costWorkTypeQueryService: CostWorkTypeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CostWorkTypeDomain;
+    costWorkTypeQueryService: CostWorkTypeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CostWorkTypeDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 
@@ -45,12 +45,11 @@ export class CostWorkTypeQuery extends BaseComponentController {
                 costWorkType: this.domain.userData.costWorkType,
                 costWorkTypeDesc: this.domain.userData.costWorkTypeDesc,
                 businessUnit: this.userData.businessUnit
-            } : undefined,
+            } !: undefined;
             businessUnit: this.userData.businessUnit
         };
 
-        this.costWorkTypeQueryService.getCostWorkTypeList(params)
-            .subscribe(data => {
+        this.costWorkTypeQueryService.getCostWorkTypeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

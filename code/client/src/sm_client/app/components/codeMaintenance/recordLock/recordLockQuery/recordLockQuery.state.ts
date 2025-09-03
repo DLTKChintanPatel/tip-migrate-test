@@ -12,7 +12,7 @@ import { RecordLockQuery } from './recordLockQuery.component';
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RecordLockQuery } from './recordLockQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/recordlockquery'])
+// this.router.navigate(['/recordlockquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('recordLockQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('recordLockQuery')]);

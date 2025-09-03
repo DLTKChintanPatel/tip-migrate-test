@@ -5,11 +5,11 @@ import { map } from 'rxjs/operators';
 import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FactoryCodeService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
     constructor (angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

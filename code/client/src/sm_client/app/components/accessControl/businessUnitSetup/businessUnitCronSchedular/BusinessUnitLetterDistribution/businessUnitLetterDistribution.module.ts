@@ -26,6 +26,6 @@ import { ScheduleModule } from './schedule/schedule.module';
   }
 ]),
         BusinessUnitLetterDistributionComponent
-    ],
+    ]
 })
 export class BusinessUnitLetterDistributionModule {};

@@ -25,10 +25,10 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
 })
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
-	workShiftService: WorkShiftService;
-    angularDataService: AngularDataService;
-    domain: WorkShiftDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+	workShiftService: WorkShiftService,
+    angularDataService: AngularDataService,
+    domain: WorkShiftDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
@@ -100,8 +100,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -111,15 +110,14 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: WorkShiftUpdateRequestDTO = {
                         "workShiftRecord": {
                             ...this.domain.currentSelectedRecord,
                             "rstatus": 'A'
                         },
-                        "isNew":      false,
+                        "isNew": false,
                         "reactivate": true
                     };
 
@@ -144,7 +142,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
                 ...this.domain.currentSelectedRecord,
                 "rstatus": 'I'
             },
-            "isNew":      false,
+            "isNew": false,
             "reactivate": false
         };
 
@@ -212,7 +210,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     //     let params = {};
     //     params.filePath = this.filePath;
     //     this.angularDataService.testConversion(params).then( result => {
-    //         let data = result.data;
+    //         let data = result.data,
     //         if (data.message) {
     //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
     //         } else {

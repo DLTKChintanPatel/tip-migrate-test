@@ -18,22 +18,22 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 })
 
 export class MessageDialogBox implements OnInit {
-    vari: any[];
-    modalMode: String;
-    showOk: boolean;
-    showYes: boolean;
-    showNo: boolean;
-    showCancel: boolean;
-    showWipe: boolean;
-    showKeep: boolean;
-    showOkToContinue: boolean;
+    vari: any[],
+    modalMode: String,
+    showOk: boolean,
+    showYes: boolean,
+    showNo: boolean,
+    showCancel: boolean,
+    showWipe: boolean,
+    showKeep: boolean,
+    showOkToContinue: boolean,
     ok: (response: any) => void;
     cancel: (response: any) => void;
-    modalHeader: string;
-    isHtmlMessage: boolean;
-    message: string;
-    onClose: Subject<string>;
-    angularDataService: AngularDataService;
+    modalHeader: string,
+    isHtmlMessage: boolean,
+    message: string,
+    onClose: Subject<string>,
+    angularDataService: AngularDataService,
     preserveSpace: boolean;
 
     constructor(public bsModalService: BsModalService, public tipSharedService: TipSharedService, public bsModalRef: BsModalRef) {
@@ -51,28 +51,28 @@ export class MessageDialogBox implements OnInit {
         this.showKeep = false;
         this.showOkToContinue = false;
         switch (this.modalMode) {
-            case MESSAGE_DIALOG_BOX.OK:
+            case MESSAGE_DIALOG_BOX.OK:;
                 this.showOk = true;
                 break;
-            case MESSAGE_DIALOG_BOX.YESNO:
+            case MESSAGE_DIALOG_BOX.YESNO:;
                 this.showYes = true;
                 this.showNo = true;
                 break;
-            case MESSAGE_DIALOG_BOX.YESNOCANCEL:
+            case MESSAGE_DIALOG_BOX.YESNOCANCEL:;
                 this.showYes = true;
                 this.showNo = true;
                 this.showCancel = true;
                 break;
-            case MESSAGE_DIALOG_BOX.OKCANCEL:
+            case MESSAGE_DIALOG_BOX.OKCANCEL:;
                 this.showOk = true;
                 this.showCancel = true;
                 break;
-            case MESSAGE_DIALOG_BOX.WIPEKEEPCANCEL:
+            case MESSAGE_DIALOG_BOX.WIPEKEEPCANCEL:;
                 this.showWipe = true;
                 this.showKeep = true;
                 this.showCancel = true;
                 break;
-            case MESSAGE_DIALOG_BOX.OKCONTINUE:
+            case MESSAGE_DIALOG_BOX.OKCONTINUE:;
                 this.showOk = true;
                 this.showOkToContinue = true;
                 break;

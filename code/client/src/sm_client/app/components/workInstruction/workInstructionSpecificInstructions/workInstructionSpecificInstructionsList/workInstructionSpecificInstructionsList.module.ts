@@ -22,12 +22,12 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./workInstructionSpecificInstructionsList.component').then(m => m.Component),
+   path: '',
+    loadComponent: () => import('./workInstructionSpecificInstructionsList.component').then(m => m.Component)
   }
 ]),
         WorkInstructionSpecificInstructionsListComponent
-    ],
+    ]
 })
 
 class WorkInstructionSpecificInstructionsListModule { }

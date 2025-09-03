@@ -5,7 +5,7 @@ import { TCMAllocationStatusDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AllocationStatusService {
@@ -16,7 +16,7 @@ export class AllocationStatusService {
   }
 
   deactivateOrActivateAllocationStatus(params: TCMAllocationStatusDTO) {
-    return this.angularDataService.deactivateOrActivateAllocationStatus(params)
+    return this.angularDataService.deactivateOrActivateAllocationStatus(params);
       .pipe(map(response => response.body));
   }
 }

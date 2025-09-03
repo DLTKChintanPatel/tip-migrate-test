@@ -24,7 +24,7 @@ import { CommonModule } from "@angular/common";
   }
 ]),
         AmTypeCriteriaComponent
-    ],
+    ]
 })
 class AmTypeCriteriaModule {};
 

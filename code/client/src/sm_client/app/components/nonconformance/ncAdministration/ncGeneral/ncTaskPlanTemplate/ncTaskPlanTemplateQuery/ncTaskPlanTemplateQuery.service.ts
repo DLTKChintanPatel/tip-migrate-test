@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTaskPlanTemplateQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class NcTaskPlanTemplateQueryService {
   }
 
   getTemplateNameList(params: TemplateNameListRequestDTO) {
-    return this.angularDataService.getTemplateNameList(params)
+    return this.angularDataService.getTemplateNameList(params);
       .pipe(map(response => response.body));
   }
 }

@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AcSecurityGroupSprTypeRelService {
     angularDataService: AngularDataService;
@@ -15,26 +15,26 @@ export class AcSecurityGroupSprTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn>  =  [
             {
-				"id":	'acSecurityGroupSprTypeRelGrid1',
-                "alignment":    'center',
-                "dataField":    'sprType',
-                "caption":      lang["SPR_TYPE"],
+				"id": 'acSecurityGroupSprTypeRelGrid1',
+                "alignment": 'center',
+                "dataField": 'sprType',
+                "caption": lang["SPR_TYPE"],
                 //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
+                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() !: "";
             },
             {
-				"id":	'acSecurityGroupSprTypeRelGrid2',
-                "alignment":    'center',
-                "dataField":    'sprTypeDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'acSecurityGroupSprTypeRelGrid2',
+                "alignment": 'center',
+                "dataField": 'sprTypeDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'acSecurityGroupSprTypeRelGrid3',
-                "alignment":    'center',
-                "dataField":    'allowCreate',
-                "caption":      lang["ALLOW_ABILITY_TO_CREATE"],
+				"id": 'acSecurityGroupSprTypeRelGrid3',
+                "alignment": 'center',
+                "dataField": 'allowCreate',
+                "caption": lang["ALLOW_ABILITY_TO_CREATE"],
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -47,9 +47,9 @@ export class AcSecurityGroupSprTypeRelService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowEdit',
-                "caption":      lang["ALLOW_ABILITY_TO_EDIT"],
+                "alignment": 'center',
+                "dataField": 'allowEdit',
+                "caption": lang["ALLOW_ABILITY_TO_EDIT"],
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -62,9 +62,9 @@ export class AcSecurityGroupSprTypeRelService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowView',
-                "caption":      lang["ALLOW_ABILITY_TO_VIEW"],
+                "alignment": 'center',
+                "dataField": 'allowView',
+                "caption": lang["ALLOW_ABILITY_TO_VIEW"],
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -77,9 +77,9 @@ export class AcSecurityGroupSprTypeRelService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowClose',
-                "caption":      lang["ALLOW_ABILITY_TO_CLOSE"],
+                "alignment": 'center',
+                "dataField": 'allowClose',
+                "caption": lang["ALLOW_ABILITY_TO_CLOSE"],
                 "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
@@ -92,26 +92,26 @@ export class AcSecurityGroupSprTypeRelService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang["DATE_REVISED"],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType" : 'date'
+                "cssClass": 'readonly',
+                "dataType" !: 'date';
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

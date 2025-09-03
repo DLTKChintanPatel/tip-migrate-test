@@ -38,14 +38,14 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableItemFormViewService: ConsumableItemFormViewService;
-    angularDataService: AngularDataService;
-    domain: ConsumableItemDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    consumableItemFormViewService: ConsumableItemFormViewService,
+    angularDataService: AngularDataService,
+    domain: ConsumableItemDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     newConsumableItemRecord: any;
     record?: any;
-    vari: any[];
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -54,9 +54,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean;
-    memoLoading: boolean;
-    assetCategoryList: any[];
+    commentChanged: boolean,
+    memoLoading: boolean,
+    assetCategoryList: any[],
     categoryList: any[];
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
@@ -83,14 +83,13 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.currentSelectedRecord);
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             TipAttachmentBarComponent.saveAttachmentBars([this.consumableAttachmentsComponent]);
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent])
-             .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent]).then(() => {
                 this.setMemoAndAttachment();
              });
         })
@@ -152,15 +151,15 @@ export class ConsumableItemFormView extends BaseComponentController implements O
 
     setAttachmentSettings() {
         this.consumableAttachmentSettings = {
-            isViewOnly:          this.canEdit(),
-            moduleType:          "GT",
+            isViewOnly: this.canEdit(),
+            moduleType: "GT",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        this.userData.businessUnit,
-            attachmentGrp:       this.record ? this.record.attachmentGrp : 0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: this.userData.businessUnit,
+            attachmentGrp: this.record ? this.record.attachmentGrp : 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.consumableAttachmentSettings);
     }
@@ -169,9 +168,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO= {
-                moduleType:   "GT",
-                rStatus:      "A",
-                mtsn:         this.record.commentsMtsn,
+                moduleType: "GT",
+                rStatus: "A",
+                mtsn: this.record.commentsMtsn,
                 businessUnit: this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
@@ -219,10 +218,10 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     saveData() {
         if (this.validationCheck()) {
             let params : GtConsumablesSaveUpdateRequestDTO = {
-                consumableItem:  this.record,
-                comments:        this.commentsText,
-                commentsUpdated: this.prevCommentsText == this.commentsText ? false : true,
-                businessUnit:    this.userData.businessUnit
+                consumableItem: this.record,
+                comments: this.commentsText,
+                commentsUpdated: this.prevCommentsText == this.commentsText ? false !: true;
+                businessUnit: this.userData.businessUnit
             };
             this.consumableItemFormViewService.saveOrUpdateConsumableItem(params).subscribe(data => {
                 if (data?.message) {
@@ -255,7 +254,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         await this.getAssetCategoryList();
         if (this.assetCategoryList) {
             this.categoryList = lodash.cloneDeep(this.assetCategoryList).map(item => ({
-                "id":   item.category,
+                "id": item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
             }))
                 .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -267,7 +266,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     async getAssetCategoryList() {
         if (!this.assetCategoryList) {
             let params : GtCategoryRequestDTO = {
-                status:       "A",
+                status: "A",
                 businessUnit: this.userData.businessUnit
             };
             const data = await this.consumableItemFormViewService.listAssetCategory(params).toPromise();
@@ -282,8 +281,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -291,8 +290,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

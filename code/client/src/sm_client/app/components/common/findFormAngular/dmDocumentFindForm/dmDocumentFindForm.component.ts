@@ -50,61 +50,61 @@ export class DmDocumentFindFormComponent implements OnInit {
     @Input() moduleType: string = "";
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: UserData;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: UserData,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element)
+        this.partNumberFindForm.componentSetter(element);
     }
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element)
+        this.locationFindForm.componentSetter(element);
     }
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        this.departmentFindForm.componentSetter(element)
+        this.departmentFindForm.componentSetter(element);
     }
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element)
+        this.loginIdFindForm.componentSetter(element);
     }
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element)
+        this.customerFindForm.componentSetter(element);
     }
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element)
+        this.projectFindForm.componentSetter(element);
     }
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element)
+        this.factoryFindForm.componentSetter(element);
     }
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(element)
+        this.programFindForm.componentSetter(element);
     }
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element)
+        this.contractFindForm.componentSetter(element);
     }
     
-    modalTitle: string;
-    loginIdFind: string;
-    partNumberMRUValues: string[];
-    dmNumberMRUValues: string[];
-    dmTypeList: DmType[];
-    filteredDmTypeCodes: string[];
-    keywordList: string[];
-    dmCategoryList: string[];
-    showDmDocumentFindForm: boolean;
-    findDmDocumentQuery: boolean;
+    modalTitle: string,
+    loginIdFind: string,
+    partNumberMRUValues: string[],
+    dmNumberMRUValues: string[],
+    dmTypeList: DmType[],
+    filteredDmTypeCodes: string[],
+    keywordList: string[],
+    dmCategoryList: string[],
+    showDmDocumentFindForm: boolean,
+    findDmDocumentQuery: boolean,
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
     auxillaryDataLoaded: boolean = false;
@@ -117,7 +117,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
 	    this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;     
@@ -134,17 +134,17 @@ export class DmDocumentFindFormComponent implements OnInit {
         }
         const useAsFillInTemplate = this.findFillInTemplates ? "T" : "F";
         this.filteredDmTypeCodes = this.dmTypeList
-            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate)
+            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate);
             .map(dmType =>  dmType.dmTypeCode);
     }
 
     prepareGridInfo() {
 		let gridContainer = 'dmDocumentFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -154,132 +154,132 @@ export class DmDocumentFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'dmsn',
-                caption:   this.lang.DM_NUMBER
+                caption: this.lang.DM_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'docTitle',
-                caption:   this.lang.TITLE
+                caption: this.lang.TITLE
             },
             {
                 alignment: 'center',
                 dataField: 'documentIdentifier',
-                caption:   this.lang.IDENTIFIER
+                caption: this.lang.IDENTIFIER
             },
             {
                 alignment: 'center',
                 dataField: 'releasedFileName',
-                caption:   this.lang.DOCUMENT
+                caption: this.lang.DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'parentDocument',
-                caption:   this.lang.PARENT_DOCUMENT
+                caption: this.lang.PARENT_DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'documentRevision',
-                caption:   this.lang.DOCUMENT_REVISION
+                caption: this.lang.DOCUMENT_REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
-                caption:   this.lang.DM_TYPE
+                caption: this.lang.DM_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'dmCategory',
-                caption:   this.lang.DM_CATEGORY_CODE
+                caption: this.lang.DM_CATEGORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'dmReferenceDoc',
-                caption:   this.lang.REFERENCE_DOCUMENT
+                caption: this.lang.REFERENCE_DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'whoResp',
-                caption:   this.lang.ASSIGNED_TO
+                caption: this.lang.ASSIGNED_TO
             },
             {
                 alignment: 'center',
                 dataField: 'docAuthor',
-                caption:   this.lang.AUTHOR
+                caption: this.lang.AUTHOR
             },
             {
                 alignment: 'center',
                 dataField: 'owner',
-                caption:   this.lang.OWNER
+                caption: this.lang.OWNER
             },
             {
                 alignment: 'center',
                 dataField: 'deptNumber',
-                caption:   this.lang.DEPARTMENT_NUMBER
+                caption: this.lang.DEPARTMENT_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'dmStatus',
-                caption:   this.lang.STATUS
+                caption: this.lang.STATUS
             },
             {
                 alignment: 'center',
                 dataField: 'docSuperseded',
-                caption:   this.lang.DOC_SUPERESED
+                caption: this.lang.DOC_SUPERESED
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'docReviewDate',
-                caption:   this.lang.DOC_REVIEW_DATE
+                caption: this.lang.DOC_REVIEW_DATE
             },
             {
                 alignment: 'center',
                 dataField: 'dateCreate',
-                caption:   this.lang.DATE_CREATED
+                caption: this.lang.DATE_CREATED
             },
             {
                 alignment: 'center',
                 dataField: 'contract',
-                caption:   this.lang.CONTRACT
+                caption: this.lang.CONTRACT
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption:   this.lang.PROJECT
+                caption: this.lang.PROJECT
             },
             {
                 alignment: 'center',
                 dataField: 'priorityRating',
-                caption:   this.lang.PRIORITY_RATING
+                caption: this.lang.PRIORITY_RATING
             },
             {
                 alignment: 'center',
                 dataField: 'dateReleased',
-                caption:   this.lang.DATE_RELEASED
+                caption: this.lang.DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'documentStoredAs',
-                caption:   this.lang.DOCUMENT_RELEASED
+                caption: this.lang.DOCUMENT_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption: this.lang.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION
+                caption: this.lang.LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption:   this.lang.PROGRAM_CODE
+                caption: this.lang.PROGRAM_CODE
             }
         ];
 
@@ -311,35 +311,35 @@ export class DmDocumentFindFormComponent implements OnInit {
         }
 
         let params : ListDMDocumentsRequestDTO= {
-            businessUnit:           this.angularDataService.getUser().getUserData().businessUnit,
-            loginId:                this.angularDataService.getUser().getUserData().loginId,
-            dmsn:                   this.findFormData.dmsn ? this.findFormData.dmsn : undefined,
-            title:                  this.findFormData.title ? this.findFormData.title : undefined,
-            dmType:                 this.findFormData.dmType ? this.findFormData.dmType : undefined,
-            dmCategoryCode:         this.findFormData.dmCategoryCode ? this.findFormData.dmCategoryCode : undefined,
-            referenceDocument:      this.findFormData.referenceDocument ? this.findFormData.referenceDocument : undefined,
-            factoryCode:            this.findFormData.factoryCode ? this.findFormData.factoryCode : undefined,
-            locationCode:           this.findFormData.locationCode ? this.findFormData.locationCode : undefined,
-            keyword:                this.findFormData.keyword ? this.findFormData.keyword : undefined,
-            findFillInTemplates:    this.findFillInTemplates,
-            identifier:             this.findFormData.identifier ? this.findFormData.identifier : undefined,
-            departmentNumber:       this.findFormData.departmentNumber ? this.findFormData.departmentNumber : undefined,
-            programCode:            this.findFormData.programCode ? this.findFormData.programCode : undefined,
-            customer:               this.findFormData.customer ? this.findFormData.customer : undefined,
-            partNumber:             this.findFormData.partNumber ? this.findFormData.partNumber : undefined,
-            assignedTo:             this.findFormData.assignedTo ? this.findFormData.assignedTo : undefined,
-            owner:                  this.findFormData.owner ? this.findFormData.owner : undefined,
-            author:                 this.findFormData.author ? this.findFormData.author : undefined,
-            contract:               this.findFormData.contract ? this.findFormData.contract : undefined,
-            project:                this.findFormData.project ? this.findFormData.project : undefined,
-            priorityRating:         this.findFormData.priorityRating ? this.findFormData.priorityRating : undefined,
-            dateCreatedFrom:        this.findFormData.dateCreatedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedFrom) : undefined,
-            dateCreatedTo:          this.findFormData.dateCreatedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedTo) : undefined,
+            businessUnit: this.angularDataService.getUser().getUserData().businessUnit,
+            loginId: this.angularDataService.getUser().getUserData().loginId,
+            dmsn: this.findFormData.dmsn ? this.findFormData.dmsn : undefined,
+            title: this.findFormData.title ? this.findFormData.title : undefined,
+            dmType: this.findFormData.dmType ? this.findFormData.dmType : undefined,
+            dmCategoryCode: this.findFormData.dmCategoryCode ? this.findFormData.dmCategoryCode : undefined,
+            referenceDocument: this.findFormData.referenceDocument ? this.findFormData.referenceDocument : undefined,
+            factoryCode: this.findFormData.factoryCode ? this.findFormData.factoryCode : undefined,
+            locationCode: this.findFormData.locationCode ? this.findFormData.locationCode : undefined,
+            keyword: this.findFormData.keyword ? this.findFormData.keyword : undefined,
+            findFillInTemplates: this.findFillInTemplates,
+            identifier: this.findFormData.identifier ? this.findFormData.identifier : undefined,
+            departmentNumber: this.findFormData.departmentNumber ? this.findFormData.departmentNumber : undefined,
+            programCode: this.findFormData.programCode ? this.findFormData.programCode : undefined,
+            customer: this.findFormData.customer ? this.findFormData.customer : undefined,
+            partNumber: this.findFormData.partNumber ? this.findFormData.partNumber : undefined,
+            assignedTo: this.findFormData.assignedTo ? this.findFormData.assignedTo : undefined,
+            owner: this.findFormData.owner ? this.findFormData.owner : undefined,
+            author: this.findFormData.author ? this.findFormData.author : undefined,
+            contract: this.findFormData.contract ? this.findFormData.contract : undefined,
+            project: this.findFormData.project ? this.findFormData.project : undefined,
+            priorityRating: this.findFormData.priorityRating ? this.findFormData.priorityRating : undefined,
+            dateCreatedFrom: this.findFormData.dateCreatedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedFrom) : undefined,
+            dateCreatedTo: this.findFormData.dateCreatedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedTo) : undefined,
             datePeriodicReviewFrom: this.findFormData.datePeriodicReviewFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.datePeriodicReviewFrom) : undefined,
-            datePeriodicReviewTo:   this.findFormData.datePeriodicReviewTo ? this.angularDataService.dateToFrmtDate(this.findFormData.datePeriodicReviewTo) : undefined,
-            dateReleasedFrom:       this.findFormData.dateReleasedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedFrom) : undefined,
-            dateReleasedTo:         this.findFormData.dateReleasedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedTo) : undefined,
-            useCase:                this.additionalInfo?.useCase
+            datePeriodicReviewTo: this.findFormData.datePeriodicReviewTo ? this.angularDataService.dateToFrmtDate(this.findFormData.datePeriodicReviewTo) : undefined,
+            dateReleasedFrom: this.findFormData.dateReleasedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedFrom) : undefined,
+            dateReleasedTo: this.findFormData.dateReleasedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedTo) : undefined,
+            useCase: this.additionalInfo?.useCase
         };
 
         this.angularDataService.findDmDocumentList( params ).subscribe( data => {
@@ -357,7 +357,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -382,8 +382,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openDepartmentFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.departmentFindForm.loadComponent()
-            .then(element => {
+        this.departmentFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -391,8 +390,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAssignedToFindForm() : void {
         this.loginIdFind = "assignedTo";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -400,8 +398,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openOwnerFindForm() : void {
         this.loginIdFind = "owner";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -409,64 +406,56 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAuthorFindForm() : void {
         this.loginIdFind = "author";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
 
     openContractFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.contractFindForm.loadComponent()
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openProjectFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.projectFindForm.loadComponent()
-            .then(element => {
+        this.projectFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openCustomerFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.customerFindForm.loadComponent()
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openPartNumberFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openFactoryFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.factoryFindForm.loadComponent()
-            .then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openLocationFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.locationFindForm.loadComponent()
-            .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
                 element.showFindForm({ moduleType: this.moduleType });
             })
     }
 
     openProgramFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.programFindForm.loadComponent()
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -478,16 +467,16 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     loginIdFindFormClickOk(data?: any) : void {
         switch(this.loginIdFind) {
-            case "assignedTo":
+            case "assignedTo":;
                 this.findFormData.assignedTo = data[0].loginId;
                 break;
-            case "owner":
+            case "owner":;
                 this.findFormData.owner = data[0].loginId;
                 break;
-            case "author":
+            case "author":;
                 this.findFormData.author = data[0].loginId;
                 break;
-            default:
+            default:;
                 console.log(this.loginIdFind + 'is not a valid value for loginIdFind');
                 break;
         }
@@ -533,8 +522,8 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     async populateDMTypeList() {
         let params: DmTypeListRequestDTO = {
-            businessUnit:        this.userData.businessUnit,
-            forDmFindForm:       true
+            businessUnit: this.userData.businessUnit,
+            forDmFindForm: true
         };
         const data = await firstValueFrom(this.angularDataService.getDmTypeList(params).pipe(map(response => response.body)));
         if (data.message) {
@@ -548,7 +537,7 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.keywordList = [ "" ];
 
         let params : KeywordRequestDTO = {
-            rStatus:      "A",
+            rStatus: "A",
             businessUnit: this.userData.businessUnit
         };
         this.angularDataService.getKeywordList(params).subscribe(data =>{
@@ -569,7 +558,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
         let params : DMCategoryRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            rStatus:      "A"
+            rStatus: "A"
         };
 
         this.angularDataService.getDmCategoryList(params).subscribe(data =>{

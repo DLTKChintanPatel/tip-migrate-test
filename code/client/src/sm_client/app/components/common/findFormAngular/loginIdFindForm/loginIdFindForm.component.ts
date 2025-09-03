@@ -39,17 +39,17 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<FindFormLoginIdDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown : TipInfoDrilldownComponent;
 
-    additionalParams: any;
-    supervisorFixed: boolean;
+    additionalParams: any,
+    supervisorFixed: boolean,
     forceCloseOperationWhenNoData: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -62,73 +62,73 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'loginIdFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
     getGridColumns() {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      this.lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption": this.lang.LOGIN_ID,
                 "cellTemplate": "loginIdViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang.FIRST_NAME
+                "caption": this.lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang.LAST_NAME
+                "caption": this.lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStamp',
-                "caption":   this.lang.INSPECTION_STAMP
+                "caption": this.lang.INSPECTION_STAMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   this.lang.PHONE_NUMBER
+                "caption": this.lang.PHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   this.lang.PHONE_EXTENSION
+                "caption": this.lang.PHONE_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   this.lang.EMAIL_ADDRESS
+                "caption": this.lang.EMAIL_ADDRESS
             },
             {
-                "alignment":    'center',
-                "dataField":    'partBuyer',
-                "caption":      this.lang.BUYER,
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption": this.lang.BUYER,
                 "cellTemplate": "partBuyerViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'partPlanner',
-                "caption":      this.lang.PLANNER,
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption": this.lang.PLANNER,
                 "cellTemplate": "partPlannerViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang.DEPARTMENT_NUMBER
+                "caption": this.lang.DEPARTMENT_NUMBER
             }
     ];
 
@@ -139,20 +139,20 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
         this.gridInfo.gridData = [];
 
         let params : FindFormLoginIdRequestDTO = {
-            "loginId":                this.findFormData.loginId,
-            "departmentNumber":       this.findFormData.departmentNumber,
-            "firstName":              this.findFormData.firstName,
-            "lastName":               this.findFormData.lastName,
-            "inspectionStamp":        this.findFormData.inspectionStamp,
-            "countryCode":            this.findFormData.countryCode,
-            "supervisor":             this.findFormData.supervisor,
-            "securityGroup":          this.findFormData.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "includeMBURecord":       this.additionalParams?.includeMBURecord,
-            "supplier":               (this.additionalParams?.supplier)? this.additionalParams.supplier: "",
-            "siteCode":               (this.additionalParams?.siteCode)? this.additionalParams.siteCode: "",
+            "loginId": this.findFormData.loginId,
+            "departmentNumber": this.findFormData.departmentNumber,
+            "firstName": this.findFormData.firstName,
+            "lastName": this.findFormData.lastName,
+            "inspectionStamp": this.findFormData.inspectionStamp,
+            "countryCode": this.findFormData.countryCode,
+            "supervisor": this.findFormData.supervisor,
+            "securityGroup": this.findFormData.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "includeMBURecord": this.additionalParams?.includeMBURecord,
+            "supplier": (this.additionalParams?.supplier)? this.additionalParams.supplier: "",
+            "siteCode": (this.additionalParams?.siteCode)? this.additionalParams.siteCode: "",
             "includeInternalContact": this.additionalParams?.includeInternalContact,
-            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         this.angularDataService.getLoginIdFindFormList(params).subscribe(data => {
@@ -172,7 +172,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

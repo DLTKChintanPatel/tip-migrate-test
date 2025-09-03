@@ -6,7 +6,7 @@ export function priorStepOrdersIncomplete (row: ShopFloorWorkOrderStep, gridData
     let failedOpCodeList = [];
     if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T") {
         let selectedRowIndex: number = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
-        for (let i = 0;i < selectedRowIndex;i++) {
+        for (let i = 0; i < selectedRowIndex; i++) {
             if (isIncompletePriorStepOrder(gridData[i], gridData)
             && !(row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                 failedOpCodeList.push(buildfailedOpCode(gridData[i]));

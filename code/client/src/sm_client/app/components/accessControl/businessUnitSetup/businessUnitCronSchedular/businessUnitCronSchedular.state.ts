@@ -8,10 +8,10 @@ import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler',
     url: '/businessunitcronscheduler',
-    component: BusinessUnitCronSchedularComponent,
+    component: BusinessUnitCronSchedularComponent
 
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetCategoryDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetCategoryDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -47,14 +47,13 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "category":     this.domain.userData.category,
+            "category": this.domain.userData.category,
             "categoryDesc": this.domain.userData.categoryDesc,
-            "status":       this.domain.userData.active == true ? "A" : "I",
+            "status":       this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.assetCategoryQueryService.listAssetCategory(params)
-            .subscribe( data => {
+        this.assetCategoryQueryService.listAssetCategory(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCategoryList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

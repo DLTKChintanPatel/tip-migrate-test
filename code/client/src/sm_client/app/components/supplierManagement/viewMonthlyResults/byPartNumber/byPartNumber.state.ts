@@ -9,7 +9,7 @@ import { ByPartNumber } from "./byPartNumber.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults.bypartnumber',
     url: '/bypartnumber',
-    component: ByPartNumber,
+    component: ByPartNumber
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
-    tmSkillClassificationService: TmSkillClassificationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmSkillClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmSkillClassificationService: TmSkillClassificationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmSkillClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -74,8 +74,7 @@ export class TmSkillClassification extends BaseComponentController implements On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -89,9 +88,9 @@ export class TmSkillClassification extends BaseComponentController implements On
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":                     false,
+            "isNew": false,
             "skillClassificationRecord": record,
-            "businessUnit":              this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.skillClassificationRecord.RStatus = isReactivating == true ? "A" : "I";
         params.skillClassificationRecord.dateRevised = null;

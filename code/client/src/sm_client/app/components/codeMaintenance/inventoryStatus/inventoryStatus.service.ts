@@ -5,7 +5,7 @@ import { TCMInventoryStatusDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class InventoryStatusService {
@@ -16,7 +16,7 @@ export class InventoryStatusService {
   }
 
   activateOrDeactivateInventoryStatus(params: TCMInventoryStatusDTO) {
-    return this.angularDataService.activateOrDeactivateInventoryStatus(params)
+    return this.angularDataService.activateOrDeactivateInventoryStatus(params);
       .pipe(map(response => response.body));
   }
 }

@@ -28,14 +28,14 @@ var inputElem = null;
         FormsModule,
         DxHtmlEditorModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    homeScreenCommentsAttachSettings: TipAttachmentSettings;
-    allowedFileTypes: string[];
-    agentServersToRemove: string[];
-    screenIsViewOnly: boolean;
+    homeScreenCommentsAttachSettings: TipAttachmentSettings,
+    allowedFileTypes: string[],
+    agentServersToRemove: string[],
+    screenIsViewOnly: boolean,
     commentsText: string;
 
     @ViewChild("commentsAttachment") homeScreenAttachmentmentComponent: TipAttachmentBarComponent;
@@ -92,15 +92,15 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
 
     initAttachmentBars (): void {
         this.homeScreenCommentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AC",
+            "isViewOnly": true,
+            "moduleType": "AC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.homeScreenCommentsAttachSettings );
@@ -136,15 +136,14 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
   
         if (this.domain.currentBuRecord && this.domain.currentBuRecord) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   "AC",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentBuRecord.homescreenCommentsMtsn,
+                "moduleType": "AC",
+                "rStatus": "A",
+                "mtsn": this.domain.currentBuRecord.homescreenCommentsMtsn,
                 "businessUnit": this.domain.currentBuRecord.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.businessUnitSetupDetailsService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.commentsText = data.memoHtml;
+                this.businessUnitSetupDetailsService.getMemo( memoRequestDto ).subscribe( data => {
+                        this.commentsText = data.memoHtml
                     } );
             } else {
                 this.commentsText = "";
@@ -287,7 +286,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     getImageHeader(): string {
          
          let img: any = `data:image/*;base64,${this.domain.buHeaderImage}`;
-         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
+         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img);
          return img;
 
     }
@@ -303,8 +302,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -312,8 +311,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

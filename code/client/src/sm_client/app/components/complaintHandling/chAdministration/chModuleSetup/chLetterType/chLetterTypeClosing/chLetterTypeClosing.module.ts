@@ -27,7 +27,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
   }
 ]),
         ChLetterTypeClosing
-    ],
+    ]
 })
 
 export class ChLetterTypeClosingModule {}

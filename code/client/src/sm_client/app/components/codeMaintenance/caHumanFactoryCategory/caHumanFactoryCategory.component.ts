@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class CaHumanFactoryCategory extends BaseComponentController implements OnInit, OnDestroy{
-    caHumanFactoryCategoryService: CaHumanFactoryCategoryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaHumanFactoryCategoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    caHumanFactoryCategoryService: CaHumanFactoryCategoryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaHumanFactoryCategoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

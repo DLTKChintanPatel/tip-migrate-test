@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    tmEscalationListService: TmEscalationListService;
-    domain: TmEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    tmEscalationListService: TmEscalationListService,
+    domain: TmEscalationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GSkillsToEmp> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmEscalationListService: TmEscalationListService, angularDataService: AngularDataService,
-        tmEscalationDomain: TmEscalationDomain, 
+        tmEscalationDomain: TmEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmEscalationList", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
 

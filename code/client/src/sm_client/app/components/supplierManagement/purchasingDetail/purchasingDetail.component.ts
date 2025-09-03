@@ -31,18 +31,18 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
         TipAttachmentBarComponent
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    purchasingDetailService: PurchasingDetailService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    router: Router;
-    vari: any[];
-    hasOracleInterface: boolean;
-    poAuditGridContainer: string;
-    poAuditGenericName: string;
-    poAuditGridData: PurchasingDetailAuditTrailDTO[];
-    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>;
-    currentShipmentIndex: number;
+    purchasingDetailService: PurchasingDetailService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    router: Router,
+    vari: any[],
+    hasOracleInterface: boolean,
+    poAuditGridContainer: string,
+    poAuditGenericName: string,
+    poAuditGridData: PurchasingDetailAuditTrailDTO[],
+    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>,
+    currentShipmentIndex: number,
     purchaseData: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
@@ -209,17 +209,17 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 // TODO: Fix hlog usage - $log.info("loginId: " + params.loginId);
                 var updateRecord =
                 {
-                    "rStatus":          self.purchasingDetailService.BooleanToAStatus(self.purchasingDetailService.activeStatusToggle),
-                    "poNumber":         self.purchasingDetailService.currentPOLine.poNumber,
-                    "poLine":           self.purchasingDetailService.currentPOLine.poLine,
-                    "releaseNumber":    self.purchasingDetailService.currentPOLine.releaseNumber,
-                    "businessUnit":     self.purchasingDetailService.currentPOLine.businessUnit,
-                    "routeCode":        self.purchasingDetailService.currentPOLine.routeCode,
-                    "planningStatus":   self.purchasingDetailService.currentPOLine.planningStatus,
-                    "inspRequired":     self.purchasingDetailService.currentPOLine.inspRequired,
-                    "poLineStatus":     self.purchasingDetailService.currentPOLine.poLineStatus,
+                    "rStatus": self.purchasingDetailService.BooleanToAStatus(self.purchasingDetailService.activeStatusToggle),
+                    "poNumber": self.purchasingDetailService.currentPOLine.poNumber,
+                    "poLine": self.purchasingDetailService.currentPOLine.poLine,
+                    "releaseNumber": self.purchasingDetailService.currentPOLine.releaseNumber,
+                    "businessUnit": self.purchasingDetailService.currentPOLine.businessUnit,
+                    "routeCode": self.purchasingDetailService.currentPOLine.routeCode,
+                    "planningStatus": self.purchasingDetailService.currentPOLine.planningStatus,
+                    "inspRequired": self.purchasingDetailService.currentPOLine.inspRequired,
+                    "poLineStatus": self.purchasingDetailService.currentPOLine.poLineStatus,
                     "hostOrganization": self.purchasingDetailService.currentPOLine.hostOrganization,
-                    "revision":         self.purchasingDetailService.currentPOLine.revision
+                    "revision": self.purchasingDetailService.currentPOLine.revision
                 };
                 params.purchasingDetailRecord = updateRecord;
                 params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting;
@@ -256,8 +256,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deletePO();
                 }
@@ -266,10 +265,10 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     deletePO() {
         let params = {
-            "poNumber":      this.purchasingDetailService.currentPOLine.poNumber,
+            "poNumber": this.purchasingDetailService.currentPOLine.poNumber,
             "releaseNumber": this.purchasingDetailService.currentPOLine.releaseNumber,
-            "poLine":        this.purchasingDetailService.currentPOLine.poLine,
-            "businessUnit":  this.purchasingDetailService.currentPOLine.businessUnit
+            "poLine": this.purchasingDetailService.currentPOLine.poLine,
+            "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit
         };
         this.purchasingDetailService.deletePO(params).subscribe(data => {
             if (data.message) {
@@ -296,8 +295,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PURCHASING_DETAIL);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivatePO();
                 }
@@ -306,10 +304,10 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     reactivatePO() {
         let params = {
-            "poNumber":      this.purchasingDetailService.currentPOLine.poNumber,
+            "poNumber": this.purchasingDetailService.currentPOLine.poNumber,
             "releaseNumber": this.purchasingDetailService.currentPOLine.releaseNumber,
-            "poLine":        this.purchasingDetailService.currentPOLine.poLine,
-            "businessUnit":  this.purchasingDetailService.currentPOLine.businessUnit
+            "poLine": this.purchasingDetailService.currentPOLine.poLine,
+            "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit
         };
         this.purchasingDetailService.reactivatePO(params).subscribe(data => {
             if (data.message) {
@@ -370,14 +368,14 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         } else {
             let params = {
                 "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit,
-                "partNumber":   this.purchasingDetailService.currentPOLine.partNumber,
+                "partNumber": this.purchasingDetailService.currentPOLine.partNumber,
                 "partRevision": this.purchasingDetailService.currentPOLine.partRevision,
-                "poNumber":     this.purchasingDetailService.currentPOLine.poNumber,
-                "poLine":       this.purchasingDetailService.currentPOLine.poLine,
-                "supplier":     this.purchasingDetailService.currentPOLine.supplier,
-                "siteCode":     this.purchasingDetailService.currentPOLine.siteCode,
-                "commodity":    this.purchasingDetailService.currentPOLine.commodityCode,
-                "partGroup":    this.purchasingDetailService.currentPOLine.partGroup
+                "poNumber": this.purchasingDetailService.currentPOLine.poNumber,
+                "poLine": this.purchasingDetailService.currentPOLine.poLine,
+                "supplier": this.purchasingDetailService.currentPOLine.supplier,
+                "siteCode": this.purchasingDetailService.currentPOLine.siteCode,
+                "commodity": this.purchasingDetailService.currentPOLine.commodityCode,
+                "partGroup": this.purchasingDetailService.currentPOLine.partGroup
             };
             this.purchasingDetailService.getInspectionPlans(params).subscribe(data => {
                 if (data.message) {
@@ -425,13 +423,13 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     displayAuditTrail() {
         if (this.purchasingDetailService.currentPOLine) {
             let params = {
-                "businessUnit":  this.purchasingDetailService.currentPOLine.businessUnit ? this.purchasingDetailService.currentPOLine.businessUnit : this.userData.businessUnit,
-                "poNumber":      this.purchasingDetailService.currentPOLine.poNumber,
+                "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit ? this.purchasingDetailService.currentPOLine.businessUnit : this.userData.businessUnit,
+                "poNumber": this.purchasingDetailService.currentPOLine.poNumber,
                 "releaseNumber": this.purchasingDetailService.currentPOLine.releaseNumber,
-                "poLine":        this.purchasingDetailService.currentPOLine.poLine
+                "poLine": this.purchasingDetailService.currentPOLine.poLine
             };
             this.purchasingDetailService.getPoAuditTrail(params).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
@@ -490,31 +488,31 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             let keys = dataGrid.getSelectedRowKeys();
             for (let dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                 let poLine = {
-                    "poNumber":          keys[dataIndex].poNumber,
-                    "poLine":            keys[dataIndex].poLine,
-                    "releaseNumber":     keys[dataIndex].releaseNumber,
-                    "businessUnit":      keys[dataIndex].businessUnit,
-                    "routeCode":         keys[dataIndex].routeCode,
-                    "inspRequired":      keys[dataIndex].inspRequired,
-                    "poLineStatus":      keys[dataIndex].poLineStatus,
-                    "hostOrganization":  keys[dataIndex].hostOrganization,
-                    "revision":          keys[dataIndex].revision,
-                    "transactionStatus": keys[dataIndex].transactionStatus,
+                    "poNumber": keys[dataIndex].poNumber,
+                    "poLine": keys[dataIndex].poLine,
+                    "releaseNumber": keys[dataIndex].releaseNumber,
+                    "businessUnit": keys[dataIndex].businessUnit,
+                    "routeCode": keys[dataIndex].routeCode,
+                    "inspRequired": keys[dataIndex].inspRequired,
+                    "poLineStatus": keys[dataIndex].poLineStatus,
+                    "hostOrganization": keys[dataIndex].hostOrganization,
+                    "revision": keys[dataIndex].revision,
+                    "transactionStatus": keys[dataIndex].transactionStatus
                 };
                 poLineList.push(poLine);
             }
         } else if (this.purchasingDetailService.currentPOLine && this.purchasingDetailService.currentPOLine.poNumber) {
             let poLine = {
-                "poNumber":          this.purchasingDetailService.currentPOLine.poNumber,
-                "poLine":            this.purchasingDetailService.currentPOLine.poLine,
-                "releaseNumber":     this.purchasingDetailService.currentPOLine.releaseNumber,
-                "businessUnit":      this.purchasingDetailService.currentPOLine.businessUnit,
-                "routeCode":         this.purchasingDetailService.currentPOLine.routeCode,
-                "inspRequired":      this.purchasingDetailService.currentPOLine.inspRequired,
-                "poLineStatus":      this.purchasingDetailService.currentPOLine.poLineStatus,
-                "hostOrganization":  this.purchasingDetailService.currentPOLine.hostOrganization,
-                "revision":          this.purchasingDetailService.currentPOLine.revision,
-                "transactionStatus": this.purchasingDetailService.currentPOLine.transactionStatus,
+                "poNumber": this.purchasingDetailService.currentPOLine.poNumber,
+                "poLine": this.purchasingDetailService.currentPOLine.poLine,
+                "releaseNumber": this.purchasingDetailService.currentPOLine.releaseNumber,
+                "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit,
+                "routeCode": this.purchasingDetailService.currentPOLine.routeCode,
+                "inspRequired": this.purchasingDetailService.currentPOLine.inspRequired,
+                "poLineStatus": this.purchasingDetailService.currentPOLine.poLineStatus,
+                "hostOrganization": this.purchasingDetailService.currentPOLine.hostOrganization,
+                "revision": this.purchasingDetailService.currentPOLine.revision,
+                "transactionStatus": this.purchasingDetailService.currentPOLine.transactionStatus
             };
             poLineList.push(poLine);
         }
@@ -539,12 +537,11 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (poLineList && poLineList.length) {
             let params = {
                 "purchasingDetailRecords": poLineList,
-                "businessUnit":            this.userData.businessUnit,
-                "loginId":                 this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId
             };
             this.purchasingDetailService
-                .reprocessPoLineItemRecords(params)
-                .subscribe(data => {
+                .reprocessPoLineItemRecords(params).subscribe(data => {
                     if (data.message) {
                         this.purchasingDetailService.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

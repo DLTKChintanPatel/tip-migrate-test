@@ -22,17 +22,17 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 
 export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeIntroductionService: ChLetterTypeIntroductionService;
-    angularDataService: AngularDataService;
-    domain: ChLetterTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    memoLoading: boolean;
+    chLetterTypeIntroductionService: ChLetterTypeIntroductionService,
+    angularDataService: AngularDataService,
+    domain: ChLetterTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    memoLoading: boolean,
     memoText: string;
 
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
@@ -121,9 +121,9 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
         return new Promise((res, rej) => {
             if (this.domain.currentSelectedRecord) {
                 let chMemoTextRequestDTO : MemoRequestDTO = {
-                    "moduleType":   "CH",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "CH",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {

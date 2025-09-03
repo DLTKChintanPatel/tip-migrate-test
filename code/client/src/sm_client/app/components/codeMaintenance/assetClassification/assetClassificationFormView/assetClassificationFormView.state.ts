@@ -12,7 +12,7 @@ import {AssetClassificationFormView} from './assetClassificationFormView.compone
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetClassificationFormView} from './assetClassificationFormView.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetclassificationformview'])
+// this.router.navigate(['/assetclassificationformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetClassificationFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('assetClassificationFormView')]);

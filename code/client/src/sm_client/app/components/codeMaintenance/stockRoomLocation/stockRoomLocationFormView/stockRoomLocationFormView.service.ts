@@ -7,7 +7,7 @@ import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTyp
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class StockRoomLocationFormViewService {

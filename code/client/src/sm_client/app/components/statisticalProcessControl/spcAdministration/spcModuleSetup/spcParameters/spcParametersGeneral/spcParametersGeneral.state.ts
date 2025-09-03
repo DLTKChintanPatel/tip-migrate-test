@@ -13,7 +13,7 @@ import {SpcParametersGeneral} from './spcParametersGeneral.component';
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {SpcParametersGeneral} from './spcParametersGeneral.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/spcparametersgeneral'])
+// this.router.navigate(['/spcparametersgeneral']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('spcParametersGeneral')])
+// this.router.navigate([this.navigationService.getRouteForState('spcParametersGeneral')]);

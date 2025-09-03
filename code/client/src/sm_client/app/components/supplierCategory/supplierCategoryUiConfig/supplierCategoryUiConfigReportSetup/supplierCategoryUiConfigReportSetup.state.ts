@@ -10,12 +10,12 @@ import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/sm
 
     name: "app.suppliercategory.suppliercategoryuiconfig.reportsetup",
     url: "/reportsetup",
-    component: SmReportSetupComponent,
+    component: SmReportSetupComponent
   };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/sm
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/reportsetup'])
+// this.router.navigate(['/reportsetup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigReportSetup')])
+// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigReportSetup')]);

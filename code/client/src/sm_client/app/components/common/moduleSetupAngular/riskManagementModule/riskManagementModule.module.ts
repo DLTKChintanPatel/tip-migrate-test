@@ -13,7 +13,7 @@ import { RiskManagementModuleComponent  } from './riskManagementModule.component
     ],
     exports: [
         RiskManagementModuleComponent
-    ],
+    ]
 })
 class RiskManagementModuleModule { }
 export {RiskManagementModuleModule }

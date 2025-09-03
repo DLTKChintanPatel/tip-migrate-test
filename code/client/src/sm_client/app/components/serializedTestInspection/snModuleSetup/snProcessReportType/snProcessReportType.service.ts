@@ -5,7 +5,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SnProcessReportTypeService {

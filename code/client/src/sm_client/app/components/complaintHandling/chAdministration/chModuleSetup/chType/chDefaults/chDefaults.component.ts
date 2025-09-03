@@ -23,7 +23,7 @@ import { EventLocationListRequestDTO } from 'src/sm_client/app/common/dataservic
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ChDefaultsComponent extends ChTypeCommonController implements OnInit, OnDestroy {
 

@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpecificInstructionDetailsService {
     angularDataService: AngularDataService;
@@ -28,71 +28,71 @@ export class SpecificInstructionDetailsService {
         let self = this;
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'specificInstructionDetailsGrid1',
+				"id": 'specificInstructionDetailsGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'specificInstructionDetailsGrid2',
+				"id": 'specificInstructionDetailsGrid2',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'specificInstructionDetailsGrid3',
+				"id": 'specificInstructionDetailsGrid3',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
-				"id":	'specificInstructionDetailsGrid4',
+				"id": 'specificInstructionDetailsGrid4',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang["WORK_ORDER"]
+                "caption": lang["WORK_ORDER"]
             },
             {
-				"id":	'specificInstructionDetailsGrid5',
+				"id": 'specificInstructionDetailsGrid5',
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang["DISPLAY_ORDER"]
+                "caption": lang["DISPLAY_ORDER"]
             },
             {
-				"id":	'specificInstructionDetailsGrid6',
+				"id": 'specificInstructionDetailsGrid6',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang["STEP_ORDER"]
+                "caption": lang["STEP_ORDER"]
             },
             {
-				"id":	'specificInstructionDetailsGrid7',
+				"id": 'specificInstructionDetailsGrid7',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang["SUB_STEP_ORDER"]
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
-				"id":	'specificInstructionDetailsGrid8',
+				"id": 'specificInstructionDetailsGrid8',
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-				"id":	'specificInstructionDetailsGrid9',
+				"id": 'specificInstructionDetailsGrid9',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"]
             },
             {
-				"id":	'specificInstructionDetailsGrid10',
+				"id": 'specificInstructionDetailsGrid10',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'specificInstructionDetailsGrid11',
+				"id": 'specificInstructionDetailsGrid11',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }];
         return columns;
     }
@@ -100,20 +100,20 @@ export class SpecificInstructionDetailsService {
     getTimeLapseEventListColumns(lang: Map<string, string>, screenIsViewOnly: boolean) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'specificInstructionDetailsGrid12',
-                "alignment":    'center',
-                "dataField":    'label',
-                "cssClass":     'readonly',
+				"id": 'specificInstructionDetailsGrid12',
+                "alignment": 'center',
+                "dataField": 'label',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang["SEGMENT_NAME"],
+                "caption": lang["SEGMENT_NAME"]
             },
             {
-				"id":	'specificInstructionDetailsGrid13',
-                "alignment":          'center',
-                "dataField":          'elementType',
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "caption":            lang["SEGMENT_TYPE"],
+				"id": 'specificInstructionDetailsGrid13',
+                "alignment": 'center',
+                "dataField": 'elementType',
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "caption": lang["SEGMENT_TYPE"],
                 "calculateCellValue": function (data) {
                     let cellvalue = null;
                     if (data.elementType == 'datetime')
@@ -125,80 +125,80 @@ export class SpecificInstructionDetailsService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnPriorToFailure',
-                "caption":            lang["WARN_PRIOR_TO_FAILURE"],
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'warnPriorToFailure',
+                "caption": lang["WARN_PRIOR_TO_FAILURE"],
+                "cssClass": 'readonly',
+                "allowEditing": false,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnMinutes',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["WARN_MINUTES"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["WARN_MINUTES"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.warnMinutes ? data.warnMinutes : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'minDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["MINIMUM_DURATION"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["MINIMUM_DURATION"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.minDuration ? data.minDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'maxDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["MAXIMUM_DURATION"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["MAXIMUM_DURATION"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.maxDuration ? data.maxDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeCollectionPk',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'operationCodeCollectionPk',
+                "dataType": 'string',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang["OPERATION_CODE_COLLECTION"],
+                "caption": lang["OPERATION_CODE_COLLECTION"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType": 'number',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang["STEP_ORDER"]
+                "caption": lang["STEP_ORDER"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'subStepOrder',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType": 'number',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang["SUB_STEP_ORDER"]
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeEvaluated',
-                "dataType":     'string',
-                "cssClass":     'readonly',
-                "caption":      lang["OPERATION_CODE_EVALUATED"],
+                "alignment": 'center',
+                "dataField": 'operationCodeEvaluated',
+                "dataType": 'string',
+                "cssClass": 'readonly',
+                "caption": lang["OPERATION_CODE_EVALUATED"],
                 "allowEditing": false
             }
         ];

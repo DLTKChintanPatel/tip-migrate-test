@@ -29,7 +29,7 @@ import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
         GridModule,
         DxTextBoxModule,
         Validation
-    ],
+    ]
 })
 class ValidationModule {
 }

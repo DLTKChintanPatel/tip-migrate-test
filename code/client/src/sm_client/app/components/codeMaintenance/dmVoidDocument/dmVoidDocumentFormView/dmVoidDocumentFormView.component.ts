@@ -30,14 +30,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmVoidDocumentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDmVoidDocumentRecord: any;
-    record: any;
-    vari: any[];
+    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmVoidDocumentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDmVoidDocumentRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
     commentText?: string;
     commentsAttachSettings?: TipAttachmentSettings;
@@ -93,8 +93,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent])
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent]).then(() => {
                 hideModal('#voidCommentModal');
                 this.commentText = undefined;
                 this.doVoid();
@@ -102,8 +101,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent])
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent]).then(() => {
                 hideModal('#voidCommentModal');
                 if (this.commentText == "") {
                     this.commentText = undefined;
@@ -142,12 +140,11 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             dmDocument: {
                 ...this.record
             },
-            businessUnit:  this.userData.businessUnit,
-            commentText:   this.commentText,
+            businessUnit: this.userData.businessUnit,
+            commentText: this.commentText,
             attachmentGrp: this.attachmentGrp
         };
-        this.angularDataService.voidDocument(params).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.voidDocument(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);
@@ -187,15 +184,15 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly:          false,
-            moduleType:          "DM",
+            isViewOnly: false,
+            moduleType: "DM",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -203,8 +200,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -212,8 +209,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

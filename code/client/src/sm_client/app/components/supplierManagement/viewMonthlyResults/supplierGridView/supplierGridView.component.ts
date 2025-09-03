@@ -25,19 +25,19 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
         GridComponent,        FormsModule
     ],})
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
-    supplierGridViewService: SupplierGridViewService;
-    angularDataService: AngularDataService;
+    supplierGridViewService: SupplierGridViewService,
+    angularDataService: AngularDataService,
     domain: ViewMonthlyResultsDomain;
 
-    navigationService: NavigationService;
-    vari: any[];
+    navigationService: NavigationService,
+    vari: any[],
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    supplierViewMonthListGenericName: string;
-    mapSource: any;
-    gridConfig: TipGridConfig<SupplierMonthlyResult>;
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    gridHelper: GridHelper,
+    supplierViewMonthListGenericName: string,
+    mapSource: any,
+    gridConfig: TipGridConfig<SupplierMonthlyResult>,
+    viewMonthlyResultsService: ViewMonthlyResultsService,
     fromName: string;
 
     constructor(supplierGridViewService: SupplierGridViewService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, private router: Router) {
@@ -61,7 +61,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         // TODO: Fix hlog usage - $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
 
         this.mapSource = new DataSource({
-            "store":    this.viewMonthlyResultsService.monthlyResultList,
+            "store": this.viewMonthlyResultsService.monthlyResultList,
             "paginate": false
         });
 
@@ -107,7 +107,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -140,7 +140,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             self1.viewMonthlyResultsService.sortedFilteredSupplierList = this.mapSource.store()._array;
             // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;
             if (filter || sortOptions) {
-                this.mapSource.load()
+                this.mapSource.load();
                     .done(function (items) {
                         self1.viewMonthlyResultsService.sortedFilteredSupplierList = items;
                         // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;

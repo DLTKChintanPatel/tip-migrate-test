@@ -23,13 +23,13 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;
     } = {};
-    partNumberMRUValues: string[];
+    partNumberMRUValues: string[],
     record: QueryValues;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -43,7 +43,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     }
     
     constructor(private caReportsToChRelationService: CaReportsToChRelationService, angularDataService: AngularDataService,
-        caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService, 
+        caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caReportsToChRelation", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
@@ -66,8 +66,8 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
 
     clearReport() {
         this.record = {
-            "caNumber":     "",
-            "caLocation":   "",
+            "caNumber": "",
+            "caLocation": "",
             "showSqlQuery": false
         };
         this.domain.reportType = "PDF";

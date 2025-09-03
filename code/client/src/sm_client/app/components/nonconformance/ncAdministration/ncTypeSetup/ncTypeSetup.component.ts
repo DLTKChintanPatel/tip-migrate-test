@@ -29,15 +29,15 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    ncTypeSetupDomain: NcTypeSetupDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null;
-    domain: NcTypeSetupDomain;
+    ncTypeSetupDomain: NcTypeSetupDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    useHistory: boolean | null,
+    domain: NcTypeSetupDomain,
     typeHist: NcTypeHistDTO;
 
     constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -74,7 +74,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -179,13 +179,13 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             let params = {
-                "ncType":        ncTypeReq,
-                "newNcType":     ncTypeReq.ncTypePk ? false : true,
-                "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true : false,
-                "useHistory":    this.useHistory
+                "ncType": ncTypeReq,
+                "newNcType": ncTypeReq.ncTypePk ? false : true,
+                "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true !: false;
+                "useHistory": this.useHistory
             };
             this.ncTypeSetupService.saveOrUpdateNcType(params).subscribe(data =>{
-                let warningMessage = "";
+                let warningMessage = "",
                 if (data.message == "NC_TYPE_EXIST") {
                     warningMessage = this.vari[0].NC_TYPE_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -294,7 +294,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     deleteNcType() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
-            "typeCode":     this.domain.ncType.typeCode
+            "typeCode": this.domain.ncType.typeCode
         };
         this.ncTypeSetupService.deleteNcType(params).subscribe(data =>{
             if (data.message) {
@@ -427,7 +427,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
                 null, null, "Type Comments", null);
@@ -439,8 +439,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.ncTypeSetupService.getPopupCodeSetupData(params)
-            .subscribe(data => {
+        this.ncTypeSetupService.getPopupCodeSetupData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

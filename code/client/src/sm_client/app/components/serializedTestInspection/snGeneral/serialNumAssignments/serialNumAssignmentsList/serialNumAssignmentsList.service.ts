@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SerialNumAssignmentsListService {
     constructor(private angularDataService: AngularDataService) {
@@ -22,7 +22,7 @@ export class SerialNumAssignmentsListService {
             {
                 alignment: 'center',
                 dataField: 'serialnum',
-                caption: lang['INTERNAL_SERIAL_NUMBER'],
+                caption: lang['INTERNAL_SERIAL_NUMBER']
             },
             {            
                 alignment: 'center',
@@ -46,7 +46,7 @@ export class SerialNumAssignmentsListService {
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.itemType == 'E') ? lang['ENGINEERING'] : data.itemType == 'M' ? lang['MANUFACTURING'] : lang['PHANTOM'];
                     return cellvalue;
-                },
+                }
             },
             {            
                 alignment: 'center',

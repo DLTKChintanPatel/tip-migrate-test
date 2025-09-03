@@ -21,7 +21,7 @@ import { RecordLock } from './recordLock.component';
         RecordLockQueryModule,
         RecordLockListModule,
         RecordLock
-    ],
+    ]
 })
 
 export class RecordLockModule { };

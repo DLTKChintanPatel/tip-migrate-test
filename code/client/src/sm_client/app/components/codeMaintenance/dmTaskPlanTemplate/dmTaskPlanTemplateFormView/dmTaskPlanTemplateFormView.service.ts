@@ -11,7 +11,7 @@ import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/data
 import { Observable } from 'rxjs';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmTaskPlanTemplateFormViewService {
     angularDataService: AngularDataService;
@@ -47,85 +47,85 @@ export class DmTaskPlanTemplateFormViewService {
     getListGridColumns(lang: Map<string, string>, readOnly: boolean) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'dmTaskPlanTemplateFormViewGrid1',
+				"id": 'dmTaskPlanTemplateFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   this.domain.fromModule == 'CM' ? lang['CM_TASK_CODE'] : lang['TASK_CODE'],
-                "cssClass":  'uppercase',
+                "caption":   this.domain.fromModule == 'CM' ? lang['CM_TASK_CODE'] !: lang['TASK_CODE'];
+                "cssClass": 'uppercase',
                 "cellTemplate": "taskCodeViewTemplate",
-                "editCellTemplate": "taskCodeEditTemplate",
+                "editCellTemplate": "taskCodeEditTemplate"
             },
             {
-				"id":	'dmTaskPlanTemplateFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'taskDesc',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'dmTaskPlanTemplateFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmTaskPlanTemplateFormViewGrid3',
-                "alignment":          'center',
-                "dataField":          'header',
-                "caption":            lang['HEADER'],
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+				"id": 'dmTaskPlanTemplateFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'header',
+                "caption": lang['HEADER'],
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.header == 'T' || data.header == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "dataType":  'number',
-                "caption":   lang['TASK_SEQUENCE'],
+                "dataType": 'number',
+                "caption": lang['TASK_SEQUENCE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskCompletion',
-                "caption":      lang['TASK_COMPLETION'],
+                "alignment": 'center',
+                "dataField": 'taskCompletion',
+                "caption": lang['TASK_COMPLETION'],
                 "cellTemplate": 'taskCompletionTemplate',
                 "editCellTemplate": "taskCompletionTemplate",
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignTo',
-                "caption":   lang['ASSIGNED_TO'],
+                "caption": lang['ASSIGNED_TO'],
                 "cellTemplate": "assignToViewTemplate",
-                "editCellTemplate": "assignToEditTemplate",
+                "editCellTemplate": "assignToEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

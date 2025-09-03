@@ -26,20 +26,20 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caProcessReportTypeListService: CaProcessReportTypeListService;
-    domain: CaProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[]
+    caProcessReportTypeListService: CaProcessReportTypeListService,
+    domain: CaProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    caProcessReportTypeGridHelper: GridHelper;
+    caProcessReportTypeGridHelper: GridHelper,
     caProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(caProcessReportTypeListService: CaProcessReportTypeListService, angularDataService: AngularDataService,
@@ -79,10 +79,9 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
             let params : CaProcessReportRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "queryLbu":     this.showChildBUCheckBox(),
+                "queryLbu": this.showChildBUCheckBox()
             };
-            this.caProcessReportTypeListService.getCaProcessReportList(params)
-                .subscribe(data => {
+            this.caProcessReportTypeListService.getCaProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -106,7 +105,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,7 +118,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.caProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -133,10 +132,10 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
             superOnContentReady(e);
             this.caProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.caProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.caProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

@@ -16,11 +16,11 @@ export type DefectCodeDomainEventTypes =
     | 'VALIDATE_SAVE_DATA';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
-    active : boolean;
+    active !: boolean;
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
@@ -29,16 +29,16 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
         usingChildren : boolean;
         [key: string]: any;
     }
-    recordEdited : boolean;
-    newRecord : boolean;
-    saveDataDisable : boolean;
-    originalGridData : any [];
-    gridSettings : any;
-    gridDataResults : any [];
-    currentRecordIndex : number;
-    currentSelectedRecord : any;
-    businessUnit: string;
-    dataGrid: GridComponent;
+    recordEdited !: boolean;
+    newRecord !: boolean;
+    saveDataDisable !: boolean;
+    originalGridData !: any [];
+    gridSettings !: any;
+    gridDataResults !: any [];
+    currentRecordIndex !: number;
+    currentSelectedRecord !: any;
+    businessUnit: string,
+    dataGrid: GridComponent,
     viewOnly: boolean;
 
     constructor () {
@@ -48,15 +48,15 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
 
     clear() {
         new DataSource({
-            "store":    this.originalGridData?.slice(),
+            "store": this.originalGridData?.slice(),
             "paginate": false
         });
         this.active = true;
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;

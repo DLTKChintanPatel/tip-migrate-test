@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         PlanningApprovalTypeQueryComponent
-    ],
+    ]
 })
 class PlanningApprovalTypeQueryModule { }
 

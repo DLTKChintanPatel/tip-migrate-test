@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeService: WorkOrderTypeService
-    angularDataService: AngularDataService;
-    domain: WorkOrderTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    workOrderTypeService: WorkOrderTypeService,
+    angularDataService: AngularDataService,
+    domain: WorkOrderTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -61,13 +61,12 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
     saveData(record) {
         let params : WorkOrderTypeUpdateRequestDTO = {
-            "isNew":        this.domain.newRecord,
-            "workRecord":   record,
+            "isNew": this.domain.newRecord,
+            "workRecord": record,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.workOrderTypeService.saveUpdateWorkOrderType( params )
-            .subscribe( data => {
+        this.workOrderTypeService.saveUpdateWorkOrderType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -115,8 +114,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -125,14 +123,13 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
     deleteSegment() {
         let params : WorkOrderTypeUpdateRequestDTO = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.workRecord.RStatus = "I";
 
-        this.workOrderTypeService.saveUpdateWorkOrderType( params )
-            .subscribe( data => {
+        this.workOrderTypeService.saveUpdateWorkOrderType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -146,18 +143,16 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     reactivateSegment() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('WORK_ORDER_TYPE'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : WorkOrderTypeUpdateRequestDTO = {
-                        "isNew":        false,
-                        "workRecord":   this.domain.currentSelectedRecord,
+                        "isNew": false,
+                        "workRecord": this.domain.currentSelectedRecord,
                         "businessUnit": this.userData.businessUnit
                     };
                     params.workRecord.RStatus = "A";
 
-                    this.workOrderTypeService.saveUpdateWorkOrderType( params )
-                        .subscribe( data => {
+                    this.workOrderTypeService.saveUpdateWorkOrderType( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);

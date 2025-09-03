@@ -26,17 +26,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    factoryCodeListService: FactoryCodeListService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    factoryCodeGridContainer: string;
-    factoryCodeGridGenericName: string;
-    factoryCodeGridData: any[];
-    factoryCodeGridConfig: TipGridConfig<any>;
-    factoryCodeGridDataSource: TipGridDataSource<any>;
+    factoryCodeListService: FactoryCodeListService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    factoryCodeGridContainer: string,
+    factoryCodeGridGenericName: string,
+    factoryCodeGridData: any[],
+    factoryCodeGridConfig: TipGridConfig<any>,
+    factoryCodeGridDataSource: TipGridDataSource<any>,
     factoryCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,
@@ -79,7 +79,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentFactoryCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();    
     }
@@ -113,10 +113,10 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.paging = {
             "pageSize": 8
@@ -132,10 +132,10 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
             if (this.domain.originalGridData.length > 0) {
                 this.factoryCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.updateGridRow.bind(this)
+                    changeRecordSelection: this.updateGridRow.bind(this);
                 });
                 this.factoryCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.updateGridRow.bind(this)
+                    changeRecordSelection: this.updateGridRow.bind(this);
                 });
             }
             e.component.endUpdate();

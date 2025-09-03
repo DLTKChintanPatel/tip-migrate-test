@@ -26,6 +26,6 @@ import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGe
         SpcParametersRevisionHistoryModule,
         SpcParametersGeneralModule,
         SpcParameters
-    ],
+    ]
 })
 export class SpcParametersModule {}

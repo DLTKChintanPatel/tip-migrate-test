@@ -5,7 +5,7 @@ import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DmDepartmentToApprovalRelationQueryService {
@@ -15,7 +15,7 @@ export class DmDepartmentToApprovalRelationQueryService {
     this.angularDataService = angularDataService;
   }
   getGDepartmentsQueryList(params: GDepartmentsRequestDTO) {
-    return this.angularDataService.getGDepartmentsQueryList(params)
+    return this.angularDataService.getGDepartmentsQueryList(params);
     .pipe(map(response => response.body));;
   }
 }

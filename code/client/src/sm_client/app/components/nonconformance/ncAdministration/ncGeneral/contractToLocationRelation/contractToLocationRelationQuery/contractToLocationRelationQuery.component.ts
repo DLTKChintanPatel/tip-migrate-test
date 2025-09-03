@@ -30,18 +30,18 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
-    contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ContractToLocationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    contractToLocationRelationQueryService: ContractToLocationRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ContractToLocationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, angularDataService: AngularDataService, 
-        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
         super("contractToLocationRelationQuery", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
             navigationService, contractToLocationRelationDomain, tipSharedService);
@@ -63,13 +63,12 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract:     this.domain.userData.contract,
+            contract: this.domain.userData.contract,
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.userData.usingChildren
+            queryLbu: this.domain.userData.usingChildren
         }
 
-        this.contractToLocationRelationQueryService.getContractList(params)
-            .subscribe(data => {
+        this.contractToLocationRelationQueryService.getContractList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

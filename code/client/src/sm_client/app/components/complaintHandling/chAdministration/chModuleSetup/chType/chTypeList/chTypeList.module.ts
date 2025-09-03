@@ -30,6 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         ChTypeListComponent
-    ],
+    ]
 })
 export class ChTypeListModule {  }

@@ -24,7 +24,7 @@ import { TcDetail } from "./tcDetail.component";
     "snPwadmin":      null,
     "ulsn":           null,
     "accessType":     null
-},
+}
   
 };*/
 

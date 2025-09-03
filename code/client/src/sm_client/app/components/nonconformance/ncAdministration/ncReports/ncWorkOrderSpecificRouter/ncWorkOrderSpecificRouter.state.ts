@@ -8,11 +8,11 @@ import {NcWorkOrderSpecificRouter} from './ncWorkOrderSpecificRouter.component';
 
   name: "app.ncreports.ncworkorderspecificrouter",
   url: "/ncworkorderspecificrouter",
-  component: NcWorkOrderSpecificRouter,
+  component: NcWorkOrderSpecificRouter
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcWorkOrderSpecificRouter} from './ncWorkOrderSpecificRouter.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncworkorderspecificrouter'])
+// this.router.navigate(['/ncworkorderspecificrouter']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncWorkOrderSpecificRouter')])
+// this.router.navigate([this.navigationService.getRouteForState('ncWorkOrderSpecificRouter')]);

@@ -9,11 +9,11 @@ import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 
   name: "app.canotificationtemplate",
   url: "/canotificationtemplate",
-  component: CaNotificationTemplate,
+  component: CaNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/canotificationtemplate'])
+// this.router.navigate(['/canotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('caNotificationTemplate')]);

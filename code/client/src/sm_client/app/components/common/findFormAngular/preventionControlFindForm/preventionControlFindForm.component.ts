@@ -28,8 +28,8 @@ export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FmePreventionControl[]>();
     multiSelect: boolean = false;
-    findFormData: PreventionControlFindFormType;
-    userData: any;
+    findFormData: PreventionControlFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<FmePreventionControl> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -42,20 +42,20 @@ export class PreventionControlFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "preventionControlListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 this.gridInfo.gridContainer, 
                 this.getPreventionControlListGridColumns(), 
                 this.multiSelect, 
-                this.preventionControlGridClickOK.bind(this)
+                this.preventionControlGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class PreventionControlFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'preventionControl',
-                "caption":   this.lang.PREVENTION_CONTROL
+                "caption": this.lang.PREVENTION_CONTROL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -83,11 +83,10 @@ export class PreventionControlFindFormComponent implements OnInit {
         }
         let params = {
             "preventionControl": this.findFormData.preventionControl,
-            "rStatus":           'A',
-            "businessUnit":      this.userData.businessUnit
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getPreventionControlList(params)
-            .subscribe(data =>{
+        this.angularDataService.getPreventionControlList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -99,7 +98,7 @@ export class PreventionControlFindFormComponent implements OnInit {
     }
 
     preventionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

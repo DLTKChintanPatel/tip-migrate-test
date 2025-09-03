@@ -22,6 +22,6 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
   }
 ]),
         SfeWorkOrderPriorityList
-    ],
+    ]
 })
 export class SfeWorkOrderPriorityListModule {}

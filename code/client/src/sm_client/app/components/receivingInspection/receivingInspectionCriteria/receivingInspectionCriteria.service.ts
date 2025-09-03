@@ -137,34 +137,34 @@ export  class ReceivingInspectionCriteriaService {
 
     getReceivingInspectionCriteriaColumns(lang: Map<string, string>, riSetup: RiSetup, riRecord: ReceivingInspectionRecordDTO, riCriteriaListData: RICriteriaRecordDTO[], inspectionData: any, allowEdit: boolean, self: any){
         let columns: TipGridColumn[] = [ {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'critCode',
-            "caption":      lang['CRITERIA_CODE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'critCode',
+            "caption": lang['CRITERIA_CODE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'critDesc',
-            "caption":      lang['DESCRIPTION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'critDesc',
+            "caption": lang['DESCRIPTION'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'sampleSize',
-            "caption":      lang['SAMPLE_SIZE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'sampleSize',
+            "caption": lang['SAMPLE_SIZE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'specMin',
-            "caption":      lang['MIN_FOR_CRITERIA_COLUMN'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'specMin',
+            "caption": lang['MIN_FOR_CRITERIA_COLUMN'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
@@ -174,14 +174,14 @@ export  class ReceivingInspectionCriteriaService {
                     cellElement[0].innerText = options.data.specMin;
                 }
             }),
-            "cssClass": 'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'measure',
-            "dataType":     'string',
-            "caption":      lang['VARIABLE_ACTUAL'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'measure',
+            "dataType": 'string',
+            "caption": lang['VARIABLE_ACTUAL'],
             "allowEditing": allowEdit,
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
@@ -194,7 +194,7 @@ export  class ReceivingInspectionCriteriaService {
                     $(container).prop('readonly', 'true');
                 }
                 if(options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed) {
-                    cellElement.addClass('tip-green-background')
+                    cellElement.addClass('tip-green-background');
                 } else if (options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed) {
                     cellElement.addClass('tip-red-background');
                 }
@@ -202,13 +202,13 @@ export  class ReceivingInspectionCriteriaService {
                 var inspect = $('<i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openRecordMeasurementPopUp(options.rowIndex)"></i>');
                 cellElement.append(inspect);
                 }
-            }), 
+            }) 
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'specMax',
-            "caption":      lang['MAX_FOR_CRITERIA_COLUMN'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'specMax',
+            "caption": lang['MAX_FOR_CRITERIA_COLUMN'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
@@ -218,13 +218,13 @@ export  class ReceivingInspectionCriteriaService {
                     cellElement[0].innerText = options.data.specMax;
                 }
             }),
-            "cssClass": 'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'passQty',
-            "caption":      lang['PASS_QUANTITY'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'passQty',
+            "caption": lang['PASS_QUANTITY'],
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
                 if (this.shouldShowPassFailQty(options, riCriteriaListData)) {
@@ -239,10 +239,10 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'failQty',
-            "caption":      lang['FAIL_QUANTITY'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'failQty',
+            "caption": lang['FAIL_QUANTITY'],
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
                 if (this.shouldShowPassFailQty(options, riCriteriaListData)) {
@@ -257,16 +257,16 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'attribute',
-            "caption":      lang['PASS_FAIL_ATTRIBUTE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'attribute',
+            "caption": lang['PASS_FAIL_ATTRIBUTE'],
             "lookup": {
-                "dataSource": [
+                "dataSource": [,
                     { "key": 'PASS', "value": 'PASS' },
                     { "key": 'FAIL', "value": 'FAIL' },
                     { "key": '', "value": '' } ],
-                "valueExpr":   'key',
+                "valueExpr": 'key',
                 "displayExpr": 'value'
             },
             "cellTemplate": ( ( container, options ) => {
@@ -286,10 +286,10 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'defectCode',
-            "caption":      lang['DEFECT_CODE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'defectCode',
+            "caption": lang['DEFECT_CODE'],
          
             "lookup": {
                 "dataSource": (options) => {
@@ -300,7 +300,7 @@ export  class ReceivingInspectionCriteriaService {
                     };
                     return dataSourceConfiguration;
                 },
-                "valueExpr":   'defectCode',
+                "valueExpr": 'defectCode',
                 "displayExpr": (item) => {
                     if (item) {
                         return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
@@ -318,11 +318,11 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'operationStatus',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'operationStatus',
             "visible": true,
-            "caption":      lang['CRITERIA_STATUS'],
+            "caption": lang['CRITERIA_STATUS'],
             "lookup": {
                 "dataSource": (options) => {
                     let gOperationStatusList = lodash.cloneDeep(self.inspectionData.operationStati) ?? [];
@@ -332,17 +332,17 @@ export  class ReceivingInspectionCriteriaService {
                     };
                     return dataSourceConfiguration;
                 },
-                "valueExpr":   'statusCode',
+                "valueExpr": 'statusCode',
                 "displayExpr": 'statusCode'
             },
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'serialNum',
-            "visible":      riRecord.isSerialized == 'T' ? true : false,
-            "caption":      lang['SERIAL_NUMBER'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'serialNum',
+            "visible":      riRecord.isSerialized == 'T' ? true !: false;
+            "caption": lang['SERIAL_NUMBER'],
             "lookup": {
                 "dataSource": (options) => {
                     let transactList = lodash.cloneDeep(self.inspectionData.transactList) ?? [];
@@ -352,40 +352,40 @@ export  class ReceivingInspectionCriteriaService {
                     };
                     return dataSourceConfiguration;
                 },
-                "valueExpr":   'beginningSn',
+                "valueExpr": 'beginningSn',
                 "displayExpr": 'beginningSn'
             },
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'currentLevel',
-            "caption":      lang['CURRENT_LEVEL'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'currentLevel',
+            "caption": lang['CURRENT_LEVEL'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'inspectionLevel',
-            "caption":      lang['INSPECTION_LEVEL'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'inspectionLevel',
+            "caption": lang['INSPECTION_LEVEL'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'planCode',
-            "caption":      lang['METHOD'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'planCode',
+            "caption": lang['METHOD'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":          'center',
-            "minWidth":           100,
-            "dataField":          'faiComplete',
-            "caption":            lang['FAI_COMPLETE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'faiComplete',
+            "caption": lang['FAI_COMPLETE'],
             "calculateCellValue": (data) => {
                 let cellValue = (data.faiComplete == 'T') ? true : false;
                 return cellValue;
@@ -393,44 +393,44 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'aql',
-            "caption":      lang['AQL'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'aql',
+            "caption": lang['AQL'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'rejectQty',
-            "caption":      lang['C_QUOTE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'rejectQty',
+            "caption": lang['C_QUOTE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'defectLocation',
-            "caption":      lang['DEFECT_LOCATION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'defectLocation',
+            "caption": lang['DEFECT_LOCATION'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'classification',
-            "caption":      lang['CLASSIFICATION_CODE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'classification',
+            "caption": lang['CLASSIFICATION_CODE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'childNcsn',
-            "caption":      lang['NC_NUMBER'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'childNcsn',
+            "caption": lang['NC_NUMBER'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly',
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
                 if (options?.data?.childNcsn && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
@@ -441,12 +441,12 @@ export  class ReceivingInspectionCriteriaService {
             }
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'ncStatus',
-            "caption":      lang['NC_STATUS'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'ncStatus',
+            "caption": lang['NC_STATUS'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly',
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
                 if (options?.data?.ncStatus && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
@@ -457,98 +457,98 @@ export  class ReceivingInspectionCriteriaService {
             }
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'measurementReq',
-            "caption":      lang['MEASUREMENT_REQUIRED'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'measurementReq',
+            "caption": lang['MEASUREMENT_REQUIRED'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'skillLevel',
-            "caption":      lang['SKILL_LEVEL'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'skillLevel',
+            "caption": lang['SKILL_LEVEL'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'componentPartNumber',
-            "caption":      lang['COMPONENT_PART_NUMBER'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'componentPartNumber',
+            "caption": lang['COMPONENT_PART_NUMBER'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'componentPartDesc',
-            "caption":      lang['COMPONENT_PART_NUMBER_DESCRIPTION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'componentPartDesc',
+            "caption": lang['COMPONENT_PART_NUMBER_DESCRIPTION'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'referenceLocation',
-            "caption":      lang['REFERENCE_LOCATION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'referenceLocation',
+            "caption": lang['REFERENCE_LOCATION'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'loginId',
-            "caption":      lang['REVISED_BY'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'loginId',
+            "caption": lang['REVISED_BY'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'revisionDate',
-            "caption":      lang['DATE_REVISED'],
-            "dataType":     'date',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'revisionDate',
+            "caption": lang['DATE_REVISED'],
+            "dataType": 'date',
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'critRev',
-            "caption":      lang['REVISION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'critRev',
+            "caption": lang['REVISION'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'critType',
-            "caption":      lang['CRITERIA_TYPE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'critType',
+            "caption": lang['CRITERIA_TYPE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'originatingBusinessUnit',
-            "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'originatingBusinessUnit',
+            "caption": lang['ORIGINATING_BUSINESS_UNIT'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'piece',
-            "caption":      lang['PIECE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'piece',
+            "caption": lang['PIECE'],
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'target',
-            "caption":      lang['TARGET'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'target',
+            "caption": lang['TARGET'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
                 const cellElement = $(container);
@@ -558,12 +558,12 @@ export  class ReceivingInspectionCriteriaService {
                     cellElement[0].innerText = options.data.target;
                 }
             }),
-            "cssClass": 'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    "center",
-            "dataField":    'standardDeviation',
-            "caption":      lang["STANDARD_DEVIATION"],
+            "alignment": "center",
+            "dataField": 'standardDeviation',
+            "caption": lang["STANDARD_DEVIATION"],
             "allowEditing": false,
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
@@ -574,37 +574,37 @@ export  class ReceivingInspectionCriteriaService {
                     container[0].innerText = '';
                 }
             },
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'units2',
-            "caption":      lang['UOM'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'units2',
+            "caption": lang['UOM'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'minDecimalPrecision',
-            "caption":      lang['MINIMUM_DECIMAL_PRECISION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'minDecimalPrecision',
+            "caption": lang['MINIMUM_DECIMAL_PRECISION'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'measurementType',
-            "caption":      lang['AV_TYPE'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'measurementType',
+            "caption": lang['AV_TYPE'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'actionCode',
-            "caption":      lang['ACTION'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'actionCode',
+            "caption": lang['ACTION'],
             "lookup": {
                 "dataSource": (options) => {
                     let dataSourceConfiguration = {
@@ -612,16 +612,16 @@ export  class ReceivingInspectionCriteriaService {
                     };
                     return dataSourceConfiguration;
                 },
-                "valueExpr":   'actionCode',
+                "valueExpr": 'actionCode',
                 "displayExpr": 'actionCode'
             },
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'findingCode',
-            "caption":      lang['FINDING'],
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'findingCode',
+            "caption": lang['FINDING'],
             "lookup": {
                 "dataSource":  (options) => {
                     let dataSourceConfiguration = {
@@ -635,108 +635,108 @@ export  class ReceivingInspectionCriteriaService {
             "allowEditing": allowEdit
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'kCriterion',
-            "caption":      lang['K_CRITERION'],
-            "cssClass":     'readonly',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'kCriterion',
+            "caption": lang['K_CRITERION'],
+            "cssClass": 'readonly',
             "allowEditing": false,
-            "format":       formatNumberValue('fixedPoint', 6)
+            "format": formatNumberValue('fixedPoint', 6)
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'fCriterion',
-            "caption":      lang['F_CRITERION'],
-            "cssClass":     'readonly',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'fCriterion',
+            "caption": lang['F_CRITERION'],
+            "cssClass": 'readonly',
             "allowEditing": false,
-            "format":       formatNumberValue('fixedPoint', 6)
+            "format": formatNumberValue('fixedPoint', 6)
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'kQualityIndex',
-            "caption":      lang['K_QUALITY_INDEX'],
-            "cssClass":     'readonly',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'kQualityIndex',
+            "caption": lang['K_QUALITY_INDEX'],
+            "cssClass": 'readonly',
             "allowEditing": false,
-            "format":       formatNumberValue('fixedPoint', 6)
+            "format": formatNumberValue('fixedPoint', 6)
         },
         {
-            "alignment":    'center',
-            "minWidth":     100,
-            "dataField":    'fValue',
-            "caption":      lang['F_VALUE'],
-            "cssClass":     'readonly',
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'fValue',
+            "caption": lang['F_VALUE'],
+            "cssClass": 'readonly',
             "allowEditing": false,
-            "format":       formatNumberValue('fixedPoint', 6)
+            "format": formatNumberValue('fixedPoint', 6)
         },
         {
-            "alignment":          'center',
-            "minWidth":           100,
-            "dataField":          'critIs100PctRequired',
-            "dataType":           'boolean',
-            "caption":            lang['CRIT_IS_100_PCT_REQUIRED'],
-            "cssClass":           'readonly',
-            "allowEditing":       false,
+            "alignment": 'center',
+            "minWidth": 100,
+            "dataField": 'critIs100PctRequired',
+            "dataType": 'boolean',
+            "caption": lang['CRIT_IS_100_PCT_REQUIRED'],
+            "cssClass": 'readonly',
+            "allowEditing": false,
             "calculateCellValue": ( (data) => {
                 let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
                 return cellvalue;
-            }),
+            })
         },
         {
-            "alignment":    'center',
-            "dataField":    'gdtPrimary',
-            "caption":      lang['GDT'],
+            "alignment": 'center',
+            "dataField": 'gdtPrimary',
+            "caption": lang['GDT'],
             // "cellTemplate": ( (cellElement, cellInfo) => {
             //     cellElement.append("<div>" + cellInfo.text + "</div>")
             //         .css("font-family", "verisurfgdt");
             // }),
             "allowEditing": false,
-            "cssClass":     'readonly',
-            "cellTemplate":     "gdtPrimaryTemplate",
-            "editCellTemplate": "gdtPrimaryTemplate",
+            "cssClass": 'readonly',
+            "cellTemplate": "gdtPrimaryTemplate",
+            "editCellTemplate": "gdtPrimaryTemplate"
         },
         {
-            "alignment":    'center',
-            "dataField":    'gdtDescription',
-            "caption":      lang['GDT_DESC'],
+            "alignment": 'center',
+            "dataField": 'gdtDescription',
+            "caption": lang['GDT_DESC'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'negativeTolerance',
-            "caption":      lang['NEGATIVE_TOLERANCE'],
+            "alignment": 'center',
+            "dataField": 'negativeTolerance',
+            "caption": lang['NEGATIVE_TOLERANCE'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'bilateralTolerance',
-            "caption":      lang['BILETERAL_TOLERANCE'],
+            "alignment": 'center',
+            "dataField": 'bilateralTolerance',
+            "caption": lang['BILETERAL_TOLERANCE'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'positiveTolerance',
-            "caption":      lang['POSITIVE_TOLERANCE'],
+            "alignment": 'center',
+            "dataField": 'positiveTolerance',
+            "caption": lang['POSITIVE_TOLERANCE'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'toleranceType',
-            "caption":      lang['TOLERANCE_CONTROL'],
+            "alignment": 'center',
+            "dataField": 'toleranceType',
+            "caption": lang['TOLERANCE_CONTROL'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
 		},
         {
-            "alignment":    'center',
-            "dataField":    'mean',
-            "caption":      lang['MEAN'],
+            "alignment": 'center',
+            "dataField": 'mean',
+            "caption": lang['MEAN'],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly',
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
                 if (options.data && options.data.measurementType == 'V' ) {
@@ -745,35 +745,35 @@ export  class ReceivingInspectionCriteriaService {
                 } else {
                     container[0].innerText = '';
                 }
-            },
+            }
         }
         ];
         return columns;
     }
 
-    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { Method: string; }[]) {
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { Method: string, }[]) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'identifier',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'identifier',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['IDENTIFIER']
+                "caption": lang['IDENTIFIER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'testName',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'testName',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['TEST_NAME']
+                "caption": lang['TEST_NAME']
             },
             {
-                "alignment":          'center',
-                "dataField":          'finalChekbox',
-                "dataType":           "boolean",
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "caption":            lang['FINAL'],
+                "alignment": 'center',
+                "dataField": 'finalChekbox',
+                "dataType": "boolean",
+                "cssClass": 'readonly',
+                "allowEditing": false,
+                "caption": lang['FINAL'],
                 "calculateCellValue": (data) => {
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
@@ -781,19 +781,19 @@ export  class ReceivingInspectionCriteriaService {
                 "setCellValue": (rowData, value) => {
                     var newValue = (value == true ? 'T' : 'F');
                     // this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'valueDesc',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['VALUE_DESCRIPTION']
+                "caption": lang['VALUE_DESCRIPTION']
             },
             {
-                "alignment":    "center",
-                "dataField":    'measure',
-                "caption":      lang['VARIABLE_ACTUAL'],
+                "alignment": "center",
+                "dataField": 'measure',
+                "caption": lang['VARIABLE_ACTUAL'],
                 "cellTemplate": ( container, options ) => {
                     const cellElement = $(container);
                     if (options.data.measure != null && options.data.minDecimalPrecision != null) {
@@ -826,37 +826,37 @@ export  class ReceivingInspectionCriteriaService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    "retrievalMethod",
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['RETRIEVAL_METHOD'],
+                "caption": lang['RETRIEVAL_METHOD'],
                 "lookup":       {
-                    "dataSource":  retrievalMethods,
-                    "valueExpr":   "Method",
+                    "dataSource": retrievalMethods,
+                    "valueExpr": "Method",
                     "displayExpr": "Method"
-                },
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'toleranceMin',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['TOLERANCE_MIN']
+                "caption": lang['TOLERANCE_MIN']
             },
             {
-                "alignment":    'center',
-                "dataField":    'toleranceMax',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang['TOLERANCE_MAX']
+                "caption": lang['TOLERANCE_MAX']
             },
             {
-                "alignment":    'center',
-                "dataField":    'formula',
+                "alignment": 'center',
+                "dataField": 'formula',
                 "allowEditing": false,
-                "caption":      lang['FORMULA'],
-                "minWidth":     300
+                "caption": lang['FORMULA'],
+                "minWidth": 300
             }
         ];
         return columns;
@@ -867,178 +867,178 @@ export  class ReceivingInspectionCriteriaService {
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'partRevision',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
                 "alignment": "center",
                 "dataField": 'supersededPartNumber',
-                "caption":   lang['SUPERSEDED_BY_PART_NUMBER']
+                "caption": lang['SUPERSEDED_BY_PART_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'supersededPartRevision',
-                "caption":   lang['SUPERSEDED_BY_PART_REVISION']
+                "caption": lang['SUPERSEDED_BY_PART_REVISION']
             },
             {
-                "alignment": "center", //Reactivate first article
+                "alignment": "center", //Reactivate first article,
                 "dataField": 'operationCode',
-                "caption":   lang['OPERATION_CODE']
+                "caption": lang['OPERATION_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_OF_FIRST_ARTICLE_INSPECTION']
+                "dataType": 'date',
+                "caption": lang['DATE_OF_FIRST_ARTICLE_INSPECTION']
             },
             {
                 "alignment": "center",
                 "dataField": 'reasonForReactivation',
-                "caption":   lang['REASON_FOR_REACTIVATE']
+                "caption": lang['REASON_FOR_REACTIVATE']
             },
             {
                 "alignment": "center",
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-                "alignment":    "center",
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
-                "cellTemplate": "revisedByViewTemplate",
+                "alignment": "center",
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
+                "cellTemplate": "revisedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'partType',
-                "caption":   lang['PART_TYPE']
+                "caption": lang['PART_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'faiType',
-                "caption":   lang['FAI_TYPE']
+                "caption": lang['FAI_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang['REASON_FOR_PARTIAL']
+                "caption": lang['REASON_FOR_PARTIAL']
             },
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang['SERIAL_NUMBER']
+                "caption": lang['SERIAL_NUMBER']
             },
             {
-                "alignment":    "center",
-                "dataField":    'reviewedBy',
-                "caption":      lang['REVIEWED_BY'],
-                "cellTemplate": "reviewedByViewTemplate",
+                "alignment": "center",
+                "dataField": 'reviewedBy',
+                "caption": lang['REVIEWED_BY'],
+                "cellTemplate": "reviewedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'reviewDate',
-                "caption":   lang['REVIEWED_DATE']
+                "caption": lang['REVIEWED_DATE']
             },
             {
                 "alignment": "center",
                 "dataField": 'poNumber',
-                "caption":   lang['PO_NUMBER']
+                "caption": lang['PO_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "caption": lang['SEQUENCE_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'faiComplete',
-                "caption":   lang['FIRST_ARTICLE_INSPECTION_COMPLETE']
+                "caption": lang['FIRST_ARTICLE_INSPECTION_COMPLETE']
             },
             {
-                "alignment":    "center",
-                "dataField":    'completedBy',
-                "caption":      lang['COMPLETED_BY'],
-                "cellTemplate": "completedByViewTemplate",
+                "alignment": "center",
+                "dataField": 'completedBy',
+                "caption": lang['COMPLETED_BY'],
+                "cellTemplate": "completedByViewTemplate"
             },
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "dataType":  'date',
-                "caption":   lang['DATE_COMPLETED']
+                "dataType": 'date',
+                "caption": lang['DATE_COMPLETED']
             },
             {
                 "alignment": "center",
                 "dataField": 'hardCopy',
-                "caption":   lang['HARD_COPY_PRINTOUT_ON_FILE']
+                "caption": lang['HARD_COPY_PRINTOUT_ON_FILE']
             },
             {
                 "alignment": "center",
                 "dataField": 'designChange',
-                "caption":   lang['DESIGN_CHANGE']
+                "caption": lang['DESIGN_CHANGE']
             },
             {
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
-                "dataType":  'date',
-                "caption":   lang['CONFIGURATION_EFFECTIVE_DATE']
+                "dataType": 'date',
+                "caption": lang['CONFIGURATION_EFFECTIVE_DATE']
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgSources',
-                "caption":   lang['MANUFACTURING_SOURCES']
+                "caption": lang['MANUFACTURING_SOURCES']
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgProcesses',
-                "caption":   lang['MANUFACTURING_PROCESSES']
+                "caption": lang['MANUFACTURING_PROCESSES']
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgInspMethods',
-                "caption":   lang['MANUFACTURING_INSPECTION_METHODS']
+                "caption": lang['MANUFACTURING_INSPECTION_METHODS']
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgLocation',
-                "caption":   lang['MANUFACTURING_LOCATION']
+                "caption": lang['MANUFACTURING_LOCATION']
             },
             {
                 "alignment": "center",
                 "dataField": 'toolingMaterials',
-                "caption":   lang['TOOLING_MATERIALS']
+                "caption": lang['TOOLING_MATERIALS']
             },
             {
                 "alignment": "center",
                 "dataField": 'naturalManMadeEvent',
-                "caption":   lang['NATURAL_MAN_MADE_EVENT']
+                "caption": lang['NATURAL_MAN_MADE_EVENT']
             },
             {
                 "alignment": "center",
                 "dataField": 'productionLapse',
-                "caption":   lang['PRODUCTION_LAPSE']
+                "caption": lang['PRODUCTION_LAPSE']
             },
             {
                 "alignment": "center",
                 "dataField": 'faiOther',
-                "caption":   lang['OTHER']
+                "caption": lang['OTHER']
             },
             {
                 "alignment": "center",
                 "dataField": 'customerApprovalReq',
-                "caption":   lang['CUSTOMER_APPROVAL_REQUIRED']
+                "caption": lang['CUSTOMER_APPROVAL_REQUIRED']
             },
             {
                 "alignment": "center",
                 "dataField": 'customerEngEval',
-                "caption":   lang['CUSTOMER_ENGINEERING_EVALUATION']
+                "caption": lang['CUSTOMER_ENGINEERING_EVALUATION']
             },
             {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
-                "caption":   lang['CUSTOMER_OVERSIGHT_REQUIRED']
+                "caption": lang['CUSTOMER_OVERSIGHT_REQUIRED']
             }];
         return columns;
     }

@@ -6,7 +6,7 @@ import {Injectable} from "@angular/core";
 import {ProductSubgroupUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/productSubgroupUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProductSubgroupService {

@@ -23,12 +23,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         FormsModule,
         DxHtmlEditorModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class GlobalProductParametersCommentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: GlobalProductParametersDomain;
-    globalParamsAttachmentSettings: TipAttachmentSettings;
-    globalProductParametersCommentService: GlobalProductParametersCommentService;
+    domain: GlobalProductParametersDomain,
+    globalParamsAttachmentSettings: TipAttachmentSettings,
+    globalProductParametersCommentService: GlobalProductParametersCommentService,
     commentsText: string;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
@@ -85,7 +85,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
             "canShowProprietary": false,
             "businessUnit": "???",
             "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc": false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.globalParamsAttachmentSettings);
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];
@@ -121,13 +121,13 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentsMtsn && this.domain.currentSelectedRecord.commentsMtsn > 0) {
             // hard coded businessunit of '???' as gSetup doesn't have a business unit
             let params : MemoRequestDTO = {
-                "moduleType":   "AC",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "AC",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": "???",
                 "rStatus": "A"
             };
             this.globalProductParametersCommentService.getMemoText(params).subscribe(data => {
-                this.domain.currentSelectedRecord.isCommentsUpdating = false;
+                this.domain.currentSelectedRecord.isCommentsUpdating = false,
                 this.domain.currentSelectedRecord.commentsText = data.memoHtml;
                 this.domain.currentSelectedRecordOriginal.commentsText = data.memoHtml;
             });

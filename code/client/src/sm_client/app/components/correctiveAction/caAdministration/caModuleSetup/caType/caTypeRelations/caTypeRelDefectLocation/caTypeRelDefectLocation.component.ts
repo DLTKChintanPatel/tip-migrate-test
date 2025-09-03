@@ -28,25 +28,25 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         GridComponent,
         FormsModule,
         DefectLocationFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeDefectLocRelDTO, CaTypeDomain, CaTypeRelDefectLocationService> {
 
-    domain: CaTypeDomain;
-    relationService: CaTypeRelDefectLocationService;
-    selectedRelationIndex: number;
-    selectedRelation: CaTypeDefectLocRelDTO;
-    selectedRelationOriginalData: CaTypeDefectLocRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaTypeDefectLocRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeDefectLocRelDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: CaTypeDomain,
+    relationService: CaTypeRelDefectLocationService,
+    selectedRelationIndex: number,
+    selectedRelation: CaTypeDefectLocRelDTO,
+    selectedRelationOriginalData: CaTypeDefectLocRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaTypeDefectLocRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaTypeDefectLocRelDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     parentScope: CaTypeRelDefectLocation;
 
     @ViewChild("caTypeRelDefectLocationGrid") dataGrid: GridComponent;
@@ -128,7 +128,7 @@ export class CaTypeRelDefectLocation extends CaTypeCommonController implements O
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeDefectLocRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeDefectLocRelDTO;
             CaTypeDomain, CaTypeRelDefectLocationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -286,8 +286,7 @@ export class CaTypeRelDefectLocation extends CaTypeCommonController implements O
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

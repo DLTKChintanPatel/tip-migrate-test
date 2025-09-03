@@ -22,18 +22,18 @@ import {
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
 
     angularDataService: AngularDataService;
     operationToCommonRelationService
-    domain: OperationToCommonRelationDomain;
-    navigationService: NavigationService;
-    tipSharedService: TipSharedService;
-    operationToCommonQueryService: OperationToCommonQueryService;
-    operationDesc: string;
-    operationCode: string;
+    domain: OperationToCommonRelationDomain,
+    navigationService: NavigationService,
+    tipSharedService: TipSharedService,
+    operationToCommonQueryService: OperationToCommonQueryService,
+    operationDesc: string,
+    operationCode: string,
     findFormParams: any = {
         appliesTo: "APPLIES_TO_IP"
     };
@@ -67,11 +67,11 @@ export class OperationToCommonQuery extends BaseComponentController implements O
 
     performQuery () {
         let params = {
-            "operationCode":          this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
-            "operationDesc":          this.domain.queryObject.operationDesc,
-            "businessUnit":           this.userData.businessUnit,
+            "operationCode": this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
+            "operationDesc": this.domain.queryObject.operationDesc,
+            "businessUnit": this.userData.businessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "queryLbu":               this.domain.usingChildren
+            "queryLbu": this.domain.usingChildren
         };
         this.operationToCommonQueryService.getOperationCodeQueryResult( params ).subscribe( data =>{
             if ( data.message ) {
@@ -86,7 +86,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommonlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommonlist')]);
             }
         } );
     }

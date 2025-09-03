@@ -14,29 +14,29 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";
 
 @Injectable({
-    providedIn : 'root',
+    providedIn : 'root'
 })
 
 export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
 
-    currentRecordIndex: number;
-    currentGridResults: (LoggedInUsersList) [];
-    recordEdited: boolean;
-    currentSelectedRecord: LoggedInUsersList;  
-    originalGridData: (LoggedInUsersList) [];
-    newRecord: boolean;
-    userData: queryDataType; 
-    queryData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    showAllBu: boolean;
-    customTabInfoListSettings: CustomTabInfoListSettings;
-    loggedInUsersListGridData : LoggedInUsersList[]; 
+    currentRecordIndex: number,
+    currentGridResults: (LoggedInUsersList) [],
+    recordEdited: boolean,
+    currentSelectedRecord: LoggedInUsersList,
+    originalGridData: (LoggedInUsersList) [],
+    newRecord: boolean,
+    userData: queryDataType,
+    queryData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    showAllBu: boolean,
+    customTabInfoListSettings: CustomTabInfoListSettings,
+    loggedInUsersListGridData !: LoggedInUsersList[];
     accessType: string ;
     
     constructor(){
@@ -55,12 +55,12 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
             {
                 name: CODE_MAINTENANCE_TABS.LIST,
                 url: 'list',
-                title: 'LICENSE_DETAILS',
+                title: 'LICENSE_DETAILS'
             },
             {
                 name: CODE_MAINTENANCE_TABS.CHART,
                 url: 'chart',
-                title: 'CHART',
+                title: 'CHART'
             }]
     }
 

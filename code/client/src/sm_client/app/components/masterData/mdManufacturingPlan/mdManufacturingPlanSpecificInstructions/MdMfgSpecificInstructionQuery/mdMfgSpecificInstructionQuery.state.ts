@@ -12,7 +12,7 @@ import { SpecificInstructionQueryComponent } from "src/sm_client/app/components/
   component: SpecificInstructionQueryComponent,
   params: {
     operationCode : null,   //Used on create of new NC
-},
+}
 };
 
 */

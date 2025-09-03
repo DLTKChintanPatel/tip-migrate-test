@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AmCommonCriteriaFormViewService {
@@ -44,77 +44,77 @@ export class AmCommonCriteriaFormViewService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'amCommonCriteriaFormViewGrid1',
+				"id": 'amCommonCriteriaFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['COMMON_CRITERIA_CODE']
+                "caption": lang['COMMON_CRITERIA_CODE']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid2',
+				"id": 'amCommonCriteriaFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid3',
+				"id": 'amCommonCriteriaFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid4',
+				"id": 'amCommonCriteriaFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid5',
+				"id": 'amCommonCriteriaFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'passFailRequired',
-                "caption":   lang['PASS_OR_FAIL_REQUIRED']
+                "caption": lang['PASS_OR_FAIL_REQUIRED']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid6',
+				"id": 'amCommonCriteriaFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'minScore',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid7',
+				"id": 'amCommonCriteriaFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'maxScore',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid8',
+				"id": 'amCommonCriteriaFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'weight',
-                "caption":   lang['WEIGHT']
+                "caption": lang['WEIGHT']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid9',
+				"id": 'amCommonCriteriaFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid10',
+				"id": 'amCommonCriteriaFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid11',
+				"id": 'amCommonCriteriaFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'amCommonCriteriaFormViewGrid12',
+				"id": 'amCommonCriteriaFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ]
         return columns;

@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
-    tmTrainingTypeService: TmTrainingTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmTrainingTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmTrainingTypeService: TmTrainingTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmTrainingTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -65,8 +65,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_TYPE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -80,14 +79,13 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":              false,
+            "isNew": false,
             "trainingTypeRecord": record,
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.trainingTypeRecord.RStatus = isReactivating == true ? 'A' : 'I';
 
-        this.tmTrainingTypeService.deleteOrReactivateSelectedRecord( params )
-            .subscribe( data => {
+        this.tmTrainingTypeService.deleteOrReactivateSelectedRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);

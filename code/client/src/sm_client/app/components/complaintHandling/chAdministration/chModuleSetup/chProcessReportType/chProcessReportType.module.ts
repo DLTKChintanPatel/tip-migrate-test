@@ -27,6 +27,6 @@ import { FormsModule } from '@angular/forms';
         ChProcessReportTypeGeneralModule,
         ChProcessReportTypeBodyAndClosingModule,
         ChProcessReportType
-    ],
+    ]
 })
 export class ChProcessReportTypeModule { }

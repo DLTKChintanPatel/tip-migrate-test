@@ -9,22 +9,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type OperationToCommonRelationDomainEventTypes = 'OPERATION_RECORD_CHANGED';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationToCommonRelationDomain extends EventQueueService<OperationToCommonRelationDomainEventTypes, any> implements DomainInterface {
-    accessType: string;
-    usingChildren: boolean;
-    operationToCommonGridData: GOperation[];
-    currentSelectedOperationRecord: GOperation;
-    currentOperationToCommonGridResults: GOperation[];
-    currentRecordIndex: number;
-    firstLoad:boolean;
-    createNewDisable:boolean;
-    queryObject: any;
-    gridSettings: any;
-    operationToCommonCritListGridData: OperationCodeToCommonCriteriaResponseDTO[];
-    operationToCommonCritCurrentResults: OperationCodeToCommonCriteriaResponseDTO[];
-    operationToCriteriaCurrentRecord: OperationCodeToCommonCriteriaResponseDTO;
+    accessType: string,
+    usingChildren: boolean,
+    operationToCommonGridData: GOperation[],
+    currentSelectedOperationRecord: GOperation,
+    currentOperationToCommonGridResults: GOperation[],
+    currentRecordIndex: number,
+    firstLoad: boolean,
+    createNewDisable: boolean,
+    queryObject: any,
+    gridSettings: any,
+    operationToCommonCritListGridData: OperationCodeToCommonCriteriaResponseDTO[],
+    operationToCommonCritCurrentResults: OperationCodeToCommonCriteriaResponseDTO[],
+    operationToCriteriaCurrentRecord: OperationCodeToCommonCriteriaResponseDTO,
     operationToCriteriaCurrentIndex: number;
 
     constructor () {

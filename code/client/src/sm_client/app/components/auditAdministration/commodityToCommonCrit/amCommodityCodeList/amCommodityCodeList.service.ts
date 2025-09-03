@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmCommodityCodeListService {
     angularDataService: AngularDataService;
@@ -17,19 +17,19 @@ export class AmCommodityCodeListService {
     getCommodityListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'amCommodityCodeListGrid1',
+				"id": 'amCommodityCodeListGrid1',
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption: lang['COMMODITY_CODE'],
+                caption: lang['COMMODITY_CODE']
             }, 
             {
-				"id":	'amCommodityCodeListGrid2',
+				"id": 'amCommodityCodeListGrid2',
                 alignment: 'center',
                 dataField: 'commDesc',
                 caption: lang['DESCRIPTION']
             }, 
             {
-				"id":	'amCommodityCodeListGrid3',
+				"id": 'amCommodityCodeListGrid3',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT']

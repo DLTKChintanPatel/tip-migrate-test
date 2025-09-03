@@ -18,9 +18,9 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
     @Input() multiple: boolean = false;
     @Output() onFocus = new EventEmitter();
-    name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    name: string,
+    uniqueGroups: string[],
+    groupedSelectionOptions: GroupedSelectionOptions[],
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     
     constructor() {
@@ -48,7 +48,7 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
             this.uniqueGroups = [...new Set((this.dropDownSelectionOptions as TipQaDropDownSelectOptions[]).map(item => item.group))];
             this.groupedSelectionOptions =  this.uniqueGroups.map(group => ({
                 name: group,
-                values: this.dropDownSelectionOptions.filter(d => d.group === group)
+                values: this.dropDownSelectionOptions.filter(d => d.group === group);
             }));
         }
     }

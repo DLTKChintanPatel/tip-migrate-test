@@ -12,27 +12,27 @@ export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    queryData:  Query;
-    userData: Query;
-    originalGridData: (GCategory) [];
-    currentMDCategoryCodeGridResults: (GCategory) [];
-    booleanFields: (string)[];
-    currentSelectedRecord: GCategory;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    isNew: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    screenIsViewOnly: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    originalGridData: (GCategory) [],
+    currentMDCategoryCodeGridResults: (GCategory) [],
+    booleanFields: (string)[],
+    currentSelectedRecord: GCategory,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    isNew: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    screenIsViewOnly: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
     gridSettings: any;
     constructor() {
         super();

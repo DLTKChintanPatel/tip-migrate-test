@@ -24,9 +24,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardDispositionDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardDispositionDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardDispositionQueryService: StandardDispositionQueryService, angularDataService: AngularDataService, 
@@ -47,13 +47,12 @@ export class StandardDispositionQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "shortDesc":    this.domain.userData.shortDesc,
-            "rStatus":      this.domain.userData.active == true ? "A" : "I",
+            "shortDesc": this.domain.userData.shortDesc,
+            "rStatus":      this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.standardDispositionQueryService.getStandardDispositionList(params)
-            .subscribe( data => {
+        this.standardDispositionQueryService.getStandardDispositionList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'standardDispositionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ApqTypeRelations extends ApqTypeCommonController implements OnInit, OnDestroy {
 

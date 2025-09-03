@@ -6,7 +6,7 @@ import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ev
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class MtbfReportingService {

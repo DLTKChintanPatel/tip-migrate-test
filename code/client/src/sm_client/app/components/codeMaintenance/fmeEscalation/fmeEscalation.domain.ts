@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FmeEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeRecord, FmeEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (FmeRecord) [];
-    recordEdited: boolean;
-    currentSelectedRecord: FmeRecord;
-    originalGridData: (FmeRecord) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    queriedData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (FmeRecord) [],
+    recordEdited: boolean,
+    currentSelectedRecord: FmeRecord,
+    originalGridData: (FmeRecord) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    queriedData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -51,10 +51,10 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
 
     clear () {
         this.queryData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.userData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.queriedData = {};
         this.recordEdited = false;

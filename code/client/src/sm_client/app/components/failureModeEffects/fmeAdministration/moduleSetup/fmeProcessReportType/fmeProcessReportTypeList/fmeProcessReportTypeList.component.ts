@@ -30,17 +30,17 @@ import * as lodash from 'lodash';
     ]
 })
 export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeProcessReportTypeListService: FmeProcessReportTypeListService;
-    domain: FmeProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[]
+    fmeProcessReportTypeListService: FmeProcessReportTypeListService,
+    domain: FmeProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    fmeProcessReportTypeGridHelper: GridHelper;
+    fmeProcessReportTypeGridHelper: GridHelper,
     fmeProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(fmeProcessReportTypeListService: FmeProcessReportTypeListService, angularDataService: AngularDataService,
@@ -81,8 +81,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.fmeProcessReportTypeListService.getFmeProcessReportList(params)
-                .subscribe(data => {
+            this.fmeProcessReportTypeListService.getFmeProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -106,7 +105,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,12 +118,12 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.fmeProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -134,10 +133,10 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             superOnContentReady(e);
             this.fmeProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.fmeProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.fmeProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

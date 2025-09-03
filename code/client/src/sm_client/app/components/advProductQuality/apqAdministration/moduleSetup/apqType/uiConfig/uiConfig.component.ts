@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
-    ],    
+    ]    
   })
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

@@ -36,37 +36,37 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;
-    angularDataService: AngularDataService;
-    domain: PartGroupToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newPartGroupToCommonCritRecord: AmPgrpToCrit;
-    vari: any[];
+    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService,
+    angularDataService: AngularDataService,
+    domain: PartGroupToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newPartGroupToCommonCritRecord: AmPgrpToCrit,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    originalGridData: AmPgrpToCrit[];
-    amPartGroupToCommonCritListGridData: AmPgrpToCrit[];
-    commonCritListGridData: AmPgrpToCrit[];
-    relatedCriteriaCodeList: AmPgrpToCrit[];
-    relationDataEdited: boolean;
-    gridcanupdate: boolean;
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>;
-    partGuoupToCommCritRelationGridHelper: GridHelper;
-    partGuoupToCommCritRelationGridContainer: string;
+    originalGridData: AmPgrpToCrit[],
+    amPartGroupToCommonCritListGridData: AmPgrpToCrit[],
+    commonCritListGridData: AmPgrpToCrit[],
+    relatedCriteriaCodeList: AmPgrpToCrit[],
+    relationDataEdited: boolean,
+    gridcanupdate: boolean,
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>,
+    partGuoupToCommCritRelationGridHelper: GridHelper,
+    partGuoupToCommCritRelationGridContainer: string,
     partGuoupToCommCritRelationGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    relationNewRecord: boolean;
-    multiSelectCommonCritFindForm: boolean;
+    relationNewRecord: boolean,
+    multiSelectCommonCritFindForm: boolean,
     queryInactiveCriterias: boolean = false;
-    currentSelectedRecord: AmPgrpToCrit;
-    oldData: AmPgrpToCrit;
-    gridDataCopyBeforeInserting: AmPgrpToCrit[];
-    commonCritDescription: string;
-    commonCritCode: string;
-    locationGridKey: AmPgrpToCrit;
-    oldRecord: AmPgrpToCrit;
+    currentSelectedRecord: AmPgrpToCrit,
+    oldData: AmPgrpToCrit,
+    gridDataCopyBeforeInserting: AmPgrpToCrit[],
+    commonCritDescription: string,
+    commonCritCode: string,
+    locationGridKey: AmPgrpToCrit,
+    oldRecord: AmPgrpToCrit,
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
@@ -90,7 +90,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.amPartGroupToCommonCritListGridData.slice(),
+            "store": this.amPartGroupToCommonCritListGridData.slice(),
             "paginate": false
         });
     }
@@ -113,8 +113,8 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -122,8 +122,8 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -142,12 +142,12 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         let currentPartGroupCode = this.domain.currentSelectedRecord;
         if (currentPartGroupCode) {
             let params : GetAmPartGroupToCommonCritListRequestDTO = {
-                "partGroup":          currentPartGroupCode.partGroup,
-                "rStatus":            "A",
+                "partGroup": currentPartGroupCode.partGroup,
+                "rStatus": "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      true,
-                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":           this.domain.userData.usingChildren,
+                "getAllRecords": true,
+                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {
@@ -174,11 +174,11 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         gridConfig['height'] = 500;
 
         gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results',
+            "dataSource": 'vm.results'
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !this.domain.isViewOnly()
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
@@ -196,12 +196,11 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.partGroupCritList = (this.mapSource.store() as any)_array.slice();
+            this.domain.partGroupCritList = (this.mapSource.store() as any)._array.slice();
             // dataGrid.filter(filter);
             let this_ = this;
             if (filter || sortOptions) {
-                this.mapSource.load()
-                    .then(function (items) {
+                this.mapSource.load().then(function (items) {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         this_.domain.partGroupCritList = items;
@@ -343,15 +342,15 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "partGroup":        this.domain.currentSelectedRecord.partGroup,
-                        "rStatus":          "A"
+                        "businessUnit": this.userData.businessUnit,
+                        "partGroup": this.domain.currentSelectedRecord.partGroup,
+                        "rStatus": "A"
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -371,12 +370,12 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     saveAMPartGroupToCommonCritList(criteriaList) {
         let params = {
             "auditPgrpToCommonCritList": criteriaList,
-            "partGroup":                 this.domain.currentSelectedRecord.partGroup,
-            "businessUnit":              this.userData.businessUnit,
-            "parentBusinessUnit":        this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint":    this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "loginId":                   this.userData.loginId,
-            "activateCriterias":         true
+            "partGroup": this.domain.currentSelectedRecord.partGroup,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "loginId": this.userData.loginId,
+            "activateCriterias": true
         };
         this.partGroupToCommonCritFormViewService.saveAMPartGroupToCommonCritData(params).subscribe(data =>{
             if (data.message) {
@@ -396,27 +395,27 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         let selectedCriterias = dataGrid.getSelectedRowsData();
         let criteriasToBeActivated = [];
         if (selectedCriterias && selectedCriterias.length > 0) {
-            for (let i = 0;i < selectedCriterias.length ; i++) {
+            for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "amAuditToCritPk":  selectedCriterias[i].amCommToCritPk,
-                    "critCode":         selectedCriterias[i].critCode,
-                    "critDesc":         selectedCriterias[i].critDesc,
-                    "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
+                    "critCode": selectedCriterias[i].critCode,
+                    "critDesc": selectedCriterias[i].critDesc,
+                    "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,
-                    "businessUnit":     selectedCriterias[i].businessUnit,
-                    "partGroup":        this.domain.currentSelectedRecord.partGroup,
-                    "rStatus":          "A"
+                    "businessUnit": selectedCriterias[i].businessUnit,
+                    "partGroup": this.domain.currentSelectedRecord.partGroup,
+                    "rStatus": "A"
                 };
                 criteriasToBeActivated.push(criteriaObj);
             }
             let params : AmPartGroupToCritSaveOrUpdateRequestDTO = {
                 "auditPgrpToCommonCritList": criteriasToBeActivated,
-                "partGroup":                 this.domain.currentSelectedRecord.partGroup,
-                "businessUnit":              this.userData.businessUnit,
-                "parentBusinessUnit":        this.userData.masterBusinessUnit,
-                "allowQueryLbuCodeMaint":    this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                "loginId":                   this.userData.loginId,
-                "activateCriterias":         true
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "businessUnit": this.userData.businessUnit,
+                "parentBusinessUnit": this.userData.masterBusinessUnit,
+                "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                "loginId": this.userData.loginId,
+                "activateCriterias": true
             };
             this.partGroupToCommonCritFormViewService.saveAMPartGroupToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -431,8 +430,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivatePartGroupToCommonCritData();
                 }
@@ -445,12 +443,12 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         if (selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {
                 "auditPgrpToCommonCritList": selectedCriteriaRelationToBeDeactivated,
-                "partGroup":                 this.domain.currentSelectedRecord.partGroup,
-                "businessUnit":              this.userData.businessUnit,
-                "parentBusinessUnit":        this.userData.masterBusinessUnit,
-                "allowQueryLbuCodeMaint":    this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                "loginId":                   this.userData.loginId,
-                "activateCriterias":         false
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "businessUnit": this.userData.businessUnit,
+                "parentBusinessUnit": this.userData.masterBusinessUnit,
+                "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                "loginId": this.userData.loginId,
+                "activateCriterias": false
             };
             this.partGroupToCommonCritFormViewService.saveAMPartGroupToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -466,14 +464,14 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     addPartGroupCommonCrit() {
         let currentDate = new Date();
         const newPartGroupToCommonCrit = {
-            "critCode":           '',
-            "critDesc":           '',
+            "critCode": '',
+            "critDesc": '',
             "passFailedRequired": false,
-            "businessUnit":       this.userData.businessUnit,
-            "origBusinessUnit":   this.userData.businessUnit,
-            "partGroup":          this.domain.currentSelectedRecord.partGroup,
-            "whoModified":        this.userData.loginId,
-            "dateModified":       (currentDate.getMonth() + 1) + '/' +  currentDate.getDate() + '/' + currentDate.getFullYear()
+            "businessUnit": this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "partGroup": this.domain.currentSelectedRecord.partGroup,
+            "whoModified": this.userData.loginId,
+            "dateModified": (currentDate.getMonth() + 1) + '/' +  currentDate.getDate() + '/' + currentDate.getFullYear()
 
         };
         this.amPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);

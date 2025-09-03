@@ -13,7 +13,7 @@ import { NonConformanceModuleComponent  } from './nonConformanceModule.component
     ],
     exports: [
         NonConformanceModuleComponent
-    ],
+    ]
 })
 class NonConformanceModuleModule { }
 export {NonConformanceModuleModule }

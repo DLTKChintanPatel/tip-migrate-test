@@ -5,7 +5,7 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class PlanningTypeFormViewService {
     angularDataService: AngularDataService;
@@ -13,7 +13,7 @@ import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dt
       this.angularDataService = angularDataService;
     }
     saveOrUpdatePlanningType(params: GPlanningTypeUpdateRequestDTO) {
-      return this.angularDataService.saveOrUpdatePlanningType(params)
+      return this.angularDataService.saveOrUpdatePlanningType(params);
       .pipe(map(response => response.body));
     }
     listPlanningTypes(params: GPlanningTypeRequestDTO) {

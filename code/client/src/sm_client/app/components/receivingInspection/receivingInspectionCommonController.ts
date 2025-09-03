@@ -29,52 +29,52 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
    //$q: any;
-    partNumberMRUValues:any;
-    validMatchingSiWithReceiver: boolean;
-    selectSIDeferResolve: any;
-    autoFillWithSelectedSI: boolean;
-    selectedSIRecord: any;
-    riSelectSIModalHasClosed: boolean;
-    canCreateSiModule: boolean;
-    canCreateSiSetup: boolean;
-    isCustomElementUpdated: boolean;
-    saveFunction: Function;
-    transactList: RiTransactDTO[];
-    siteCodes: string[];
-    userAcceptedWarnings: string[];
-    reinspectionConfirmed: any;
-    validData: boolean;
-    confirmMessage: string;
-    messageKey: string;
+    partNumberMRUValues: any,
+    validMatchingSiWithReceiver: boolean,
+    selectSIDeferResolve: any,
+    autoFillWithSelectedSI: boolean,
+    selectedSIRecord: any,
+    riSelectSIModalHasClosed: boolean,
+    canCreateSiModule: boolean,
+    canCreateSiSetup: boolean,
+    isCustomElementUpdated: boolean,
+    saveFunction: Function,
+    transactList: RiTransactDTO[],
+    siteCodes: string[],
+    userAcceptedWarnings: string[],
+    reinspectionConfirmed: any,
+    validData: boolean,
+    confirmMessage: string,
+    messageKey: string,
     processReport: any = {};
-    detailedMeasurementDisable: boolean;
-    srPartStatusData: PartStatusResponseDTO;
-    hasCustomElement: boolean;
-    customDataDivArray: any;
-    isFromRiUIConfig: boolean;
-    criticalView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    performNextStep: any;
-    isModifyKeyDataOkClicked: boolean;
-    keyDataOriginalData: RiTransactDTO[];
+    detailedMeasurementDisable: boolean,
+    srPartStatusData: PartStatusResponseDTO,
+    hasCustomElement: boolean,
+    customDataDivArray: any,
+    isFromRiUIConfig: boolean,
+    criticalView: TipQaUiElement[] = [],
+    RIDrawerView: TipQaUiElement[] = [],
+    revisionView: TipQaUiElement[] = [],
+    performNextStep: any,
+    isModifyKeyDataOkClicked: boolean,
+    keyDataOriginalData: RiTransactDTO[],
     previewCriteriaFields: any = {};
-    fromKeyData: boolean;
-    purchasingDetailsConfig: TipGridConfig<any>;
-    clauseList: RiClauseDTO[];
-    riPoLineItem: RiPoLineItem;
-    disableAttachSettings: any;
-    poLineAttachSettings: any;
-    clauseAttachSettings: any;
-    clauseIdNotesText: any;
-    saveKeyDataToDbFunction: Function;
-    state: string;
-    poLineText: any;
-    poLineHeaderText: any;
+    fromKeyData: boolean,
+    purchasingDetailsConfig: TipGridConfig<any>,
+    clauseList: RiClauseDTO[],
+    riPoLineItem: RiPoLineItem,
+    disableAttachSettings: any,
+    poLineAttachSettings: any,
+    clauseAttachSettings: any,
+    clauseIdNotesText: any,
+    saveKeyDataToDbFunction: Function,
+    state: string,
+    poLineText: any,
+    poLineHeaderText: any,
     riSubTierAssociationsToSave:any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    zoomElement: TipQaUiElement;
-    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement,
+    zoomMemoForm: TipZoomMemoFormComponent,
     recordLockIsProcessing: boolean = false;
 
     constructor(name: string, public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true, private router: Router) {
@@ -101,7 +101,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         });
 
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection');
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
@@ -349,20 +349,20 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     getAttachmentSettings(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          isFieldReadOnly,
-            "moduleType":          "RI",
+            "isViewOnly": isFieldReadOnly,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -371,18 +371,18 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     /**Load custom element in screen */
     loadCustomElements ( isFieldReadOnly = false ) {
         let params = {
-            "moduleFk":     1,
-            "moduleRev":    this.domain.riSetup.risetupSn,
-            "moduleSn":     this.domain.riSetup.risetupSn,
+            "moduleFk": 1,
+            "moduleRev": this.domain.riSetup.risetupSn,
+            "moduleSn": this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   "RI",
-            "screenName":   this.name
+            "moduleName": "RI",
+            "screenName": this.name
         };
         // this.customDataCaptureView = [];
         this.domain.customElementData = {};
         if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -431,13 +431,13 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
         if (risn != null && elementIdList.length > 0) {
             let params = {
-                "elementId":    elementIdList,
-                "risn":         risn,
-                "screenName":   this.name,
+                "elementId": elementIdList,
+                "risn": risn,
+                "screenName": this.name,
                 "businessUnit": businessUnit
             };
             return this.receivingInspectionService.getSavedCustomElementDataForRi( params ).subscribe( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -462,33 +462,33 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             for (let key of this.domain.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.domain.lookUpUIElementById.get(key).elementId) {
                     switch (this.domain.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             this.domain.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.domain.customElementData[elementIdList[i]] = "";
                             if (this.domain.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.domain.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             this.domain.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.domain.customElementData[elementIdList[i]] = "";
                             this.domain.customElementData[elementIdList[i].elementId + 'ev2'] = "";
                             this.domain.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -499,28 +499,28 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for ( let key of this.domain.lookUpUIElementById.keys() ) {
                     if ( dataFromDb[i].elementId == this.domain.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
-                            case 'receiverInterface':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
+                            case 'receiverInterface':;
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     let params: MemoRequestDTO = {
                                         "businessUnit": this.userData.businessUnit,
-                                        "moduleType":   isFromOtherModule ? moduleName : "RI",
-                                        "rStatus":      'A',
-                                        "mtsn":         dataFromDb[i].textMtsn
+                                        "moduleType": isFromOtherModule ? moduleName : "RI",
+                                        "rStatus": 'A',
+                                        "mtsn": dataFromDb[i].textMtsn
                                     };
                                     this.receivingInspectionService.getMemoText(params).subscribe(data => {
-                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
+                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ],
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                         this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
@@ -539,20 +539,20 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                                     }
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
+                            case 'date':;
+                            case 'datetime':;
+                            case 'datetimewithstamp':;
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.domain.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.domain.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
                                 this.domain.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -565,9 +565,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     getMemoTextByMtsn( mtsn ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'RI',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'RI',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.receivingInspectionService.getMemoText(params)).then( data => {
             if (data) {
@@ -583,13 +583,13 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
                 let params = {
                     "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "risn":               this.domain.modifiedRiIdentRec.riRecord.risn,
-                    "screenName":         this.name
+                    "loginId": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
+                    "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+                    "screenName": this.name
                 };
                 this.receivingInspectionService.saveCustomElementDataForRi(params).subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -644,20 +644,20 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                                 data.attachmentGrp = this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number( this.domain.customElementData[key] );
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
                             data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
                             data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push( data );
@@ -683,11 +683,11 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     //             "moduleName":        "RI",
     //             "loginId":           this.userData.loginId,
     //             "elementIds":        elementIds,
-    //             "screenName":        this.name,
+    //             "screenName":        this.name;
     //             "businessUnit":      this.userData.businessUnit
     //         };
     //         this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
-    //             let message = data.message;
+    //             let message = data.message,
     //             if ( message ) {
     //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
     //                 this.displayErrorMessage( this.warningMessage );
@@ -714,16 +714,16 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          1,
-                "moduleRev":         this.domain.riSetup.risetupSn,
-                "moduleName":        "RI",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": 1,
+                "moduleRev": this.domain.riSetup.risetupSn,
+                "moduleName": "RI",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -738,8 +738,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.receivingInspectionService.getSIConfig(params)
-            .subscribe(result => {
+        this.receivingInspectionService.getSIConfig(params).subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
                         "data": result.message
@@ -753,12 +752,11 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     getPwAdmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
-            .then(data => {
+        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -800,7 +798,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     checkStateToSaveModifiedData (leavingState: string, goingCheck?: boolean) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
-        for( let i = 0 ; i < tabs.length; i++ ) {
+        for (let i = 0 ; i < tabs.length; i++) {
             if(leavingState.includes(tabs[i])) {
                 return goingCheck ? false : this.domain.recordIsEdited;
             }
@@ -823,9 +821,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (risn != 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       risn,
-                "moduleCode":   "RI"
+                "loginId": this.userData.loginId,
+                "lockSN": risn,
+                "moduleCode": "RI"
             };
            this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
@@ -836,7 +834,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (this.domain.lockedSn != risn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockRecord(risn).then(result => {
-                this.recordLockIsProcessing = false;
+                this.recordLockIsProcessing = false,
                 return result;
             });
         } else {
@@ -848,9 +846,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (lockSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "RI"
+                "loginId": this.userData.loginId,
+                "lockSN": lockSn,
+                "moduleCode": "RI"
             };
             return firstValueFrom(this.receivingInspectionService.lockRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
@@ -888,9 +886,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "RI"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "RI"
         };
         return firstValueFrom(this.receivingInspectionService.recordLockStatus(params)).then( result => {
             if (result && result) {
@@ -938,12 +936,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
+                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -967,7 +965,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 // TODO: Fix hlog usage - $log.info("leavingState=", transitionInfo.leavingState);
@@ -987,14 +985,14 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
@@ -1023,10 +1021,10 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     supplier
+                "supplier": supplier
             };
             this.receivingInspectionService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodes = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
                     this.domain.query.siteCode = "";
                 }
@@ -1095,13 +1093,13 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         return new Promise((resolve, reject) => {
             this.updateHostOrderNumber(this.transactList);
             let params = {
-                "serialOnly":           !!serialOnly,
-                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-                "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.transactList)),
+                "serialOnly": !!serialOnly,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+                "transactList": lodash.cloneDeep(this.convertDateForRiTransactRecord(this.transactList)),
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "deleteMissing":        deleteMissing,
-                "doValidation":         doValidation
+                "deleteMissing": deleteMissing,
+                "doValidation": doValidation
             };
             this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
@@ -1153,7 +1151,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                 let dkey = "";
 
                 Object.keys(errors).forEach(key => {
-                    let valType = errors[key][0];
+                    let valType = errors[key][0],
                     if (valType == 'V' || valType == 'N') {
                         this.validData = false;
                         ekey = errors[key][1];
@@ -1317,7 +1315,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "selectedCurRi") {
             params.risnList = [];
@@ -1333,13 +1331,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
-            "partNumber":     this.domain.currentSelectedRI.partNumber,
-            "businessUnit":   this.userData.businessUnit,
+            "partNumber": this.domain.currentSelectedRI.partNumber,
+            "businessUnit": this.userData.businessUnit,
             "supplierNumber": this.domain.currentSelectedRI.supplier,
-            "siteCode":       this.domain.currentSelectedRI.siteCode,
+            "siteCode": this.domain.currentSelectedRI.siteCode
         };
-        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO))
-            .then(data => {
+        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO)).then(data => {
                 if (data.message) {
                     let msg = data.message;
                     this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1373,21 +1370,21 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         return new Promise((res, rej) => {
             if (this.userData) {
                 let riMemoTextRequestDTO = {
-                    "critType":        critType,
-                    "critSN":          critSN,
-                    "critCode":        critCode,
-                    "critRev":         critRev,
-                    "businessUnit":    critBU,
+                    "critType": critType,
+                    "critSN": critSN,
+                    "critCode": critCode,
+                    "critRev": critRev,
+                    "businessUnit": critBU,
                     "reqCritApproval": this.domain.riSetup.reqCritApproval,
                     "memoRequestDTO":  {
-                        "moduleType":   "RI",
-                        "rStatus":      "A",
-                        "mtsn":         mtsn,
+                        "moduleType": "RI",
+                        "rStatus": "A",
+                        "mtsn": mtsn,
                         "businessUnit": critBU
                     }
                 };
                 this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).subscribe(data => {
-                    data = data;
+                    data = data,
                     if (data.message) {
                         rej(this.getVariMessage(data.message));
                     } else {
@@ -1450,9 +1447,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     updateRecordLockWithNewSession(moduleCode, lockSn) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.receivingInspectionService.updateRecordLockWithNewSession(params)).then(data => {
@@ -1479,11 +1476,11 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     getRiPwadmin() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.receivingInspectionService.getRiPwAdmin(params).subscribe(data => {
-            data = data;
+            data = data,
             if (data.message) {
                 let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1495,8 +1492,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     handleFlowableCustomElementFromItemMaster(partNumber) {
         let params = {
-            "partNumber":                  partNumber,
-            "businessUnit":                this.userData.businessUnit,
+            "partNumber": partNumber,
+            "businessUnit": this.userData.businessUnit,
             "fetchFlowableCustomElements": true
         };
         this.receivingInspectionService.getItemMaster(params).subscribe(data => {
@@ -1570,8 +1567,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     takeConfirmationToOpenTraceableElementSelectModal() {
         return this.tipSharedService.messageDialogBoxService
-            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
     updateRiRecordLocally(transactList, hasSerial) {
@@ -1696,7 +1692,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     this.validData = false;
                     this.domain.drawRedBorderRiIdent[key] = true;
@@ -1755,7 +1751,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             this.domain.focusId = this.domain.savedDataConfirmMsgs[0][0];
             let notFoundFieldLabels: string[] = [];
             this.domain.savedDataConfirmMsgs.forEach(field => {
-                let key = field[0];
+                let key = field[0],
                 let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
                 let label = this.generateMessageUsingMultipleKeys(dkey);
                 notFoundFieldLabels.push(label);
@@ -1873,10 +1869,10 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             if(self.domain.riSetup?.useLocationFactoryRel=='T'){
                 if(!isNullOrEmptyString(factoryCode) && !isNullOrEmptyString(location)){
                     let params: LocationCodeListRequestDTO = {
-                        locateCode:     location,
-                        appliesToRi:    'T',
-                        businessUnit:   self.userData.businessUnit,
-                        queryLbu:       false,
+                        locateCode: location,
+                        appliesToRi: 'T',
+                        businessUnit: self.userData.businessUnit,
+                        queryLbu: false
                     }
                     return firstValueFrom(self.receivingInspectionService.getLocationFactoryRelList(params)).then(data => {
                         if (data.message) {
@@ -1923,22 +1919,22 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         let measurementPass = true;
         if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
         switch (toleranceType.toUpperCase()) {
-            case "B":
-            case "U":
-            case "M": // Strict
+            case "B":;
+            case "U":;
+            case "M": // Strict,
                 measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
                 break;
-            case "N": //Min only
+            case "N": //Min only,
                 measurementPass = (measure >= specMin); // || (measure == target);
                 break;
-            case "X": //Max only
+            case "X": //Max only,
                 measurementPass = (measure <= specMax); // || (measure == target);
                 break;
-            case "T":
-            case "D":
+            case "T":;
+            case "D":;
                 measurementPass = true;
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;

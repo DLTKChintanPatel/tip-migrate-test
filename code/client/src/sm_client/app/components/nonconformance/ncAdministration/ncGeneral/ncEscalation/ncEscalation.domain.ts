@@ -12,25 +12,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type NcEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Nonconform, NcEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (Nonconform) [];
-    recordEdited: boolean;
-    currentSelectedRecord: Nonconform;
-    originalGridData: (Nonconform) [];
-    newRecord: boolean;
-    queryData: NcEscalationQueryData;
-    userData: NcEscalationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    ncTypeList: NcTypeExtDTO[];
+    currentRecordIndex: number,
+    currentGridResults: (Nonconform) [],
+    recordEdited: boolean,
+    currentSelectedRecord: Nonconform,
+    originalGridData: (Nonconform) [],
+    newRecord: boolean,
+    queryData: NcEscalationQueryData,
+    userData: NcEscalationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    ncTypeList: NcTypeExtDTO[],
     allOpenStatusSelected: boolean;
 
     constructor () {
@@ -109,7 +109,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
 
     getNewRecord(userData: any): Object {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         }
     }
 

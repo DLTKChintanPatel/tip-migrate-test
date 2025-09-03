@@ -9,11 +9,11 @@ import { SecurityGroupListComponent } from "./securityGroupList.component";
 
   name: "app.accesscontrol.loginid.loginidsecuritygrouplist",
   url: "/loginidsecuritygrouplist",
-  component: SecurityGroupListComponent,
+  component: SecurityGroupListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SecurityGroupListComponent } from "./securityGroupList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/loginidsecuritygrouplist'])
+// this.router.navigate(['/loginidsecuritygrouplist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('securityGroupList')])
+// this.router.navigate([this.navigationService.getRouteForState('securityGroupList')]);

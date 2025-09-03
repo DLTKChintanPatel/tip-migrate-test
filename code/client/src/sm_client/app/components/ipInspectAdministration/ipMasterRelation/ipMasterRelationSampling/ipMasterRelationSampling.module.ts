@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         IpMasterRelationSampling
-    ],
+    ]
 })
 class IpMasterRelationSamplingModule { }
 

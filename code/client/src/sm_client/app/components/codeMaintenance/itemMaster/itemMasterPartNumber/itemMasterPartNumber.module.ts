@@ -42,7 +42,7 @@ import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip
         CommodityFindFormModule,
         PartCriticalityFindFormModule,
         DataSegmentFindFormModule,
-        ItemMasterPartNumber],
+        ItemMasterPartNumber]
 })
 class ItemMasterPartNumberModule {
 }

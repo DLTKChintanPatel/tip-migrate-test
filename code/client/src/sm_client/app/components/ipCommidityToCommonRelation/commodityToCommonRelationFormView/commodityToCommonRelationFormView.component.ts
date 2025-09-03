@@ -34,27 +34,27 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
         OperationFindFormComponent,
         WarehouseFindFormComponent,
         CommonCriteriaFindFormComponent
-    ],    
+    ]    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
-    commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
-    angularDataService: AngularDataService;
-    domain: IpCommodityToCommonRelationDomain;
-    navigationService: NavigationService;
-    readOnly: boolean;
-    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[];
-    selectedRelation: IpCommodityToCommonCritResponseDTO;
-    selectedRelationCopy: IpCommodityToCommonCritResponseDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteForIpCriteriaRel: boolean;
-    gridListHelper: GridHelper;
-    gridListConfig:  TipGridConfig<IpCommodityToCommonCritResponseDTO>;
-    gridListContainer: string;
-    gridListGenericName: string;
-    relationDataRecord: boolean;
-    ipCommodityToCommonCriteriaGridConfig: any;
-    fromGrid: boolean;
+    commodityToCommonCriteriaService: CommodityToCommonCriteriaService,
+    angularDataService: AngularDataService,
+    domain: IpCommodityToCommonRelationDomain,
+    navigationService: NavigationService,
+    readOnly: boolean,
+    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[],
+    selectedRelation: IpCommodityToCommonCritResponseDTO,
+    selectedRelationCopy: IpCommodityToCommonCritResponseDTO,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteForIpCriteriaRel: boolean,
+    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<IpCommodityToCommonCritResponseDTO>,
+    gridListContainer: string,
+    gridListGenericName: string,
+    relationDataRecord: boolean,
+    ipCommodityToCommonCriteriaGridConfig: any,
+    fromGrid: boolean,
     lookUpParams: any = {
         appliesTo: ['APPLIES_TO_IP']
     }
@@ -134,8 +134,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -214,13 +214,13 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     addCommodityCommonCrit() {
         const newCommodityToCommonCrit = {
-            "commRefNum":       this.domain.currentSelectedRecord.commRefNum,
-            "businessUnit":     this.userData.businessUnit,
-            "loginId":          this.userData.loginId,
-            "critCode":         '',
-            "description":      '',
-            "operationCode":    '',
-            "origBusinessUnit": this.userData.businessUnit,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "critCode": '',
+            "description": '',
+            "operationCode": '',
+            "origBusinessUnit": this.userData.businessUnit
         }
         this.ipCommodityToCommonCriteriaGridData.push(newCommodityToCommonCrit);
         this.selectedRelation = newCommodityToCommonCrit;
@@ -240,14 +240,14 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     saveRow ( row: IpCommodityToCommonCritResponseDTO ) {
         let params = {
             "ipCommToCritPk": row.ipCommToCritPk ? row.ipCommToCritPk : 0,
-            "commRefNum":     this.domain.currentSelectedRecord.commRefNum,
-            "operationCode":  row.operationCode,
-            "critCode":       row.critCode,
-            "critCodeOrder":  row.critCodeOrder ? row.critCodeOrder : null,
-            "warehouse":      row.warehouse ? row.warehouse : null,
-            "businessUnit":   row.businessUnit,
-            "loginId":        this.userData.loginId,
-            "isNew":          this.relationNewRecord
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "operationCode": row.operationCode,
+            "critCode": row.critCode,
+            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+            "warehouse": row.warehouse ? row.warehouse : null,
+            "businessUnit": row.businessUnit,
+            "loginId": this.userData.loginId,
+            "isNew": this.relationNewRecord
         };
 
         let warningMessage = "";
@@ -282,8 +282,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     openDeleteConfirmationModal() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                   this.deleteRelation(this.selectedRelation);
                 } else {
@@ -294,12 +293,12 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     deleteRelation (  row ) {
         let params = {
-            "commRefNum":    this.domain.currentSelectedRecord.commRefNum,
-            "critCode":      row.critCode,
-            "businessUnit":  row.businessUnit,
-            "loginId":       this.userData.loginId,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "critCode": row.critCode,
+            "businessUnit": row.businessUnit,
+            "loginId": this.userData.loginId,
             "operationCode": row.operationCode,
-            "warehouse":     row.warehouse
+            "warehouse": row.warehouse
         };
 
         this.commodityToCommonCriteriaService.deleteIpCommToCommonCriteria(params).subscribe(data => {
@@ -318,14 +317,14 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         let params = {
             "ipCommToCritList": []
         };
-        for ( let i = 0; i < data.length; i++ ) {
+        for (let i = 0; i < data.length; i++) {
            
             let opToCrit = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "critCode":     data[i].critCode,
-                "warehouse":    data[i].warehouse,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "critCode": data[i].critCode,
+                "warehouse": data[i].warehouse,
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId
+                "loginId": this.userData.loginId
             };
             params.ipCommToCritList.push( opToCrit );  
         }
@@ -434,8 +433,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -443,8 +442,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

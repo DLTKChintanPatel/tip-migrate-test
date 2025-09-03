@@ -23,10 +23,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelService: RiskAssessmentLevelService;
-    dataSerice: AngularDataService;
-    domain: RiskAssessmentLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riskAssessmentLevelService: RiskAssessmentLevelService,
+    dataSerice: AngularDataService,
+    domain: RiskAssessmentLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -51,7 +51,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
 
     getLoginIdRelationByModule( allRelations, module ) {
         let relationForModule = allRelations.filter( relation => {
-            return relation.appliesToModule == module;
+            return relation.appliesToModule == module
         });
         return relationForModule;
     }
@@ -65,8 +65,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         let params = lodash.cloneDeep(record);
         params.RStatus = newStatus;
         params.reactivating = newStatus == "A" ? true : false;
-        this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
-            .subscribe( data => {
+        this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -113,14 +112,13 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 
     deleteRecord() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateRecord(this.domain.currentSelectedRecord, "I");
                 }
@@ -130,8 +128,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     reactivate() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateRecord(this.domain.currentSelectedRecord, "A");
                     // this.domain.dispatchEvent('REACTIVATE_RECORD');

@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    standardClosureListService: StandardClosureListService;
-    domain: StandardClosureDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    standardClosureListService: StandardClosureListService,
+    domain: StandardClosureDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GStandardClosure> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
-        standardClosureDomain: StandardClosureDomain, 
+        standardClosureDomain: StandardClosureDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService);
 

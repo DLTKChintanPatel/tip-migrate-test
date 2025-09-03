@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/jobTypeListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 
 export class TmJobTypeQueryService {

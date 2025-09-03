@@ -23,7 +23,7 @@ import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetup
         NcTypeSetupNotificationModule,
         NcTypeSetupEscalationModule,
         NcTypeSetupNotifications
-    ],
+    ]
 })
 class NcTypeSetupNotificationsModule { }
 

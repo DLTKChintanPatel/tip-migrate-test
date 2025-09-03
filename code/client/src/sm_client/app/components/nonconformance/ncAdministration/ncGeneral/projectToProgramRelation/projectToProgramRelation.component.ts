@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{
-    projectToProgramRelationService: ProjectToProgramRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProjectToProgramRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    projectToProgramRelationService: ProjectToProgramRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProjectToProgramRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

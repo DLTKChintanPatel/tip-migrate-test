@@ -28,6 +28,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
   }
 ]),
         DmTypeList
-    ],
+    ]
 })
 export class DmTypeListModule {}

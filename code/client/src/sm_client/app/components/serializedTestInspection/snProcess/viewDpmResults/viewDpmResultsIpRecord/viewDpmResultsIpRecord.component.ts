@@ -27,15 +27,15 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 })
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;
-    angularDataService: AngularDataService;
-    domain: ViewDpmResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    viewDpmResultsIpRecordGridContainer: string;
-    viewDpmResultsIpRecordGenericName: string;
-    viewDpmResultsIpRecord: IpRecord[];
+    viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService,
+    angularDataService: AngularDataService,
+    domain: ViewDpmResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    viewDpmResultsIpRecordGridContainer: string,
+    viewDpmResultsIpRecordGenericName: string,
+    viewDpmResultsIpRecord: IpRecord[],
     viewDpmResultsIpRecordGridConfig: TipGridConfig<IpRecord>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
@@ -96,7 +96,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     loadListData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.dpmSn > 0) {
             let params: IpRecordsByDpmSnRequestDTO = {
-                "dpmSn":        this.domain.currentSelectedRecord.dpmSn,
+                "dpmSn": this.domain.currentSelectedRecord.dpmSn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.viewDpmResultsIpRecordService.getInspectionRecordsList(params).subscribe(data =>{
@@ -130,9 +130,9 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
             "pageSize": 10
         };
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding': false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

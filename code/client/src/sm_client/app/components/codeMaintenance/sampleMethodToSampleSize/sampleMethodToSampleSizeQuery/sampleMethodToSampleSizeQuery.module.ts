@@ -31,7 +31,7 @@ import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/find
   }
 ]),
         SampleMethodToSampleSizeQuery
-    ],
+    ]
 })
 
 class SampleMethodToSampleSizeQueryModule {  }

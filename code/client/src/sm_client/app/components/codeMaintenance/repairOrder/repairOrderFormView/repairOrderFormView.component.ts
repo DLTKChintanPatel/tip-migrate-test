@@ -39,11 +39,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: RepairOrderDomain;
-    navigationService: NavigationService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: RepairOrderDomain,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
@@ -83,15 +83,14 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             "repairNumber": this.record.repairNumber,
             "businessUnit": this.record.businessUnit
         };
-        this.repairOrderFormViewService.checkRepairOrderClose( params )
-            .subscribe( data => {
+        this.repairOrderFormViewService.checkRepairOrderClose( params ).subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newWarning = data.results;
                     let emitMess = "";
-                    for ( var i = 0; i < newWarning.length; i++ ) {
+                    for (var i = 0; i < newWarning.length; i++) {
                         emitMess = emitMess + newWarning[i] + "\n";
                     }
                     this.messageDialogBoxService.show(emitMess, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -164,13 +163,12 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
         this.convertDataForServer(saveRecord);
 
         let params: RepairOrderUpdateRequestDTO = {
-            "isNew":             this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "repairOrderRecord": saveRecord,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.repairOrderFormViewService.saveUpdateRepairOrder(params)
-            .subscribe(data => {
+        this.repairOrderFormViewService.saveUpdateRepairOrder(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {
@@ -203,8 +201,8 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -212,8 +210,8 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -12,7 +12,7 @@ import {ProgramToNcrApprovalRelationQuery} from './programToNcrApprovalRelationQ
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ProgramToNcrApprovalRelationQuery} from './programToNcrApprovalRelationQ
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/programtoncrapprovalrelationquery'])
+// this.router.navigate(['/programtoncrapprovalrelationquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('programToNcrApprovalRelationQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('programToNcrApprovalRelationQuery')]);

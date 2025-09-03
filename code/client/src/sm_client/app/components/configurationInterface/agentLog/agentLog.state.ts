@@ -8,7 +8,7 @@ import { AgentLogComponent } from "./agentLog.component";
 
     name: 'app.configurationinterface.agentlog',
     url: '/agentlog',
-    component: AgentLogComponent,
+    component: AgentLogComponent
 }
 
 */

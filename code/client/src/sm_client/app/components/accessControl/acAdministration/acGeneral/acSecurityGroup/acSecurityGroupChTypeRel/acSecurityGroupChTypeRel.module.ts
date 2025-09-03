@@ -31,7 +31,7 @@ import { DispositionCodeFindFormModule } from 'src/sm_client/app/components/comm
   }
 ]),
         AcSecurityGroupChTypeRelComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupChTypeRelModule { }

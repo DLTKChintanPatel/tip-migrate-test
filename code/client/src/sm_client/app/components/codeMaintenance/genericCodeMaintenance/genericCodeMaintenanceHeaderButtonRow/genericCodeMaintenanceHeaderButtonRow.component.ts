@@ -37,7 +37,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
-    angularDataService: AngularDataService;
+    angularDataService: AngularDataService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
@@ -58,7 +58,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord());
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
@@ -99,14 +99,13 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
     deleteClicked() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.onDelete.emit();
                 }

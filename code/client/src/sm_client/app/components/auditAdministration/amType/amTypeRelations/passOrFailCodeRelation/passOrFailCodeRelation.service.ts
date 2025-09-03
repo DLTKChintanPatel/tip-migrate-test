@@ -8,7 +8,7 @@ import { SaveAmTypeToPfCodeRelRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class PassOrFailCodeRelationService {
     constructor(private angularDataService: AngularDataService) {
@@ -36,10 +36,10 @@ export class PassOrFailCodeRelationService {
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-                "id":	'amTypePfCodeId',
+                "id": 'amTypePfCodeId',
                 alignment: 'center',
                 dataField: 'pfCode',
-                caption:   lang["PASS_OR_FAIL_CODE"],
+                caption: lang["PASS_OR_FAIL_CODE"],
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -47,21 +47,21 @@ export class PassOrFailCodeRelationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'pfCode',
+                    "valueExpr": 'pfCode',
                     "displayExpr": 'pfCode'
                 }
             },
             {
-                alignment:    'center',
-                dataField:    'description',
+                alignment: 'center',
+                dataField: 'description',
                 allowEditing: false,
-                caption:      lang["DESCRIPTION"]
+                caption: lang["DESCRIPTION"]
             },
             {
-                alignment:    'center',
-                dataField:    'businessUnit',
+                alignment: 'center',
+                dataField: 'businessUnit',
                 allowEditing: false,
-                caption:      lang["BUSINESS_UNIT"]
+                caption: lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

@@ -26,20 +26,20 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeListService: RskProcessReportTypeListService;
-    domain: RskProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[]
+    rskProcessReportTypeListService: RskProcessReportTypeListService,
+    domain: RskProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    rskProcessReportTypeGridHelper: GridHelper;
+    rskProcessReportTypeGridHelper: GridHelper,
     rskProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(rskProcessReportTypeListService: RskProcessReportTypeListService, angularDataService: AngularDataService,
@@ -81,8 +81,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.rskProcessReportTypeListService.getRskProcessReportList(params)
-                .subscribe(data => {
+            this.rskProcessReportTypeListService.getRskProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -106,7 +105,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,7 +118,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.rskProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -130,10 +129,10 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             superOnContentReady(e);
             this.rskProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.rskProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.rskProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

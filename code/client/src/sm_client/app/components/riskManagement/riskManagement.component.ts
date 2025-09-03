@@ -62,32 +62,32 @@ type ProcessReportOption = {
     ]
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: any;
-    rskTypeListGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListConfigGenericName : GRID_CONTAINERS_GENERIC_NAMES;
+    thisContext: any,
+    rskTypeListGridContainer !: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTypeListConfigGenericName !: GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListGridConfig: TipGridConfig<RskType>;
     @ViewChild('rskTypeGrid') rskTypeGrid: GridComponent;
-    rskTypeListGridHelper: GridHelper;
-    rskTypeListGridData: RskType[];
-    rskTypeSelect: RskType;
-    lastRowCLickedId: number;
-    clickTimer: any;
-    processReport: ProcessReportOption;
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    taskPlanningDisable: boolean;
-    rskTypeToRskProcessReportList: RskTypeRptTypeRel[];
-    rskProcessReportTypeList: RskProcessReport[];
-    rskProcessReport: RskProcessReport;
-    documentReversalRskStatus: string;
-    documentReversalComment: string;
-    documentReversalAskComments: boolean;
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    rskTypeListGridHelper: GridHelper,
+    rskTypeListGridData: RskType[],
+    rskTypeSelect: RskType,
+    lastRowCLickedId: number,
+    clickTimer: any,
+    processReport: ProcessReportOption,
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    taskPlanningDisable: boolean,
+    rskTypeToRskProcessReportList: RskTypeRptTypeRel[],
+    rskProcessReportTypeList: RskProcessReport[],
+    rskProcessReport: RskProcessReport,
+    documentReversalRskStatus: string,
+    documentReversalComment: string,
+    documentReversalAskComments: boolean,
+    nextTaskAfterApprovalGroupFindFormClickOk: string,
     reassignFindFormSettings: { 
-        fromModule?: string,
-        showCCLoginFld?: boolean,
-        parentType?: any,
+        fromModule?!: string;
+        showCCLoginFld?!: boolean;
+        parentType?!: any;
     } = {};
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -146,9 +146,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     showRskAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit)
+        this.auditTrailComponent.loadComponent().then(element => {
+                element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit);
             })
     }
 
@@ -174,12 +173,12 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             (
                 (this.domain.currentTab == "rskProcessing" && this.canProcessRskRecordOnProcessingTab()) ||
                 (this.domain.currentTab == "rskApprovals" && this.getRskRecordToRead().rskStatus == "WA") ||
-                (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab())
+                (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab());
             );
     }
 
     canProcessRskRecordOnProcessingTab(): boolean {
-        return (this.getRskRecordToRead().rskStatus == "NEW" && lodash.get(this, "domain.rskPwadmin.allowProcNew", "F") == "T")
+        return (this.getRskRecordToRead().rskStatus == "NEW" && lodash.get(this, "domain.rskPwadmin.allowProcNew", "F") == "T");
             || (this.getRskRecordToRead().rskStatus == "WP" && lodash.get(this, "domain.rskPwadmin.allowProcWp", "F") == "T");
     }
 
@@ -272,7 +271,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         let rskType: RskType = this.rskTypeSelect;
         let rskData: RskData = this.getEmptyRskData();
         this.getNewRskRecord(rskType).then(newRecord => {
-            rskData.rskRecord = newRecord;
+            rskData.rskRecord = newRecord,
             rskData.rskType = rskType;
             rskData.isRskViewOnly = false;
             this.setOriginalCurrentRskRecord();
@@ -285,25 +284,25 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     getNewRskRecord(rskType: RskType): Promise<RskRecord> {
         let newRskRecord: RskRecord = {
-            "revision":       1,
-            "rskStatus":      'NEW',
-            "whoModified":    '',
-            "rskWhoResp":     this.userData.loginId,
-            "rskDeptResp":    this.userData.deptResp,
-            "rskSupplier":    this.userData.restrictSupplier,
-            "siteCode":       this.userData.restrictSupplierSite,
-            "businessUnit":   this.userData.businessUnit,
-            "rsknumber":      rskType ? rskType.type + '-NEW' : 'RSK-NEW',
-            "rskRev":         'A',
-            "rskType":        rskType ? rskType.type : null,
-            "typeRev":        rskType ? rskType.typeRev : null,
+            "revision": 1,
+            "rskStatus": 'NEW',
+            "whoModified": '',
+            "rskWhoResp": this.userData.loginId,
+            "rskDeptResp": this.userData.deptResp,
+            "rskSupplier": this.userData.restrictSupplier,
+            "siteCode": this.userData.restrictSupplierSite,
+            "businessUnit": this.userData.businessUnit,
+            "rsknumber": rskType ? rskType.type + '-NEW' : 'RSK-NEW',
+            "rskRev": 'A',
+            "rskType": rskType ? rskType.type : null,
+            "typeRev": rskType ? rskType.typeRev : null,
             "customerNumber": this.userData.restrictCustomer
         };
 
         return new Promise((resolve) => {
             getCustomerName(this.userData.restrictCustomer, this.userData.businessUnit, this.angularDataService)
                 .then(customerName => {
-                    newRskRecord.customerName = customerName;
+                    newRskRecord.customerName = customerName,
                     resolve(newRskRecord);
                 })
                 .catch(error => {
@@ -335,8 +334,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     doDeleteRecord (): void {
         let params = {
-            "rsksn":        this.domain.selectedRskListRow.rsksn,
-            "businessUnit": this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit,
+            "rsksn": this.domain.selectedRskListRow.rsksn,
+            "businessUnit": this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit
         };
         this.riskManagementService.deleteRsk(params).subscribe(data => {
             if (data.message) {
@@ -355,7 +354,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
                 }
             }
         });
@@ -374,7 +373,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
             }
         });
     }
@@ -385,10 +384,10 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption':            'selectedCurRsk',
-            'printRelatedAttachments': false,
-            'headerImage':             true,
-            'includeTaskPlanning':     true,
+            'reportOption'!: 'selectedCurRsk';
+            'printRelatedAttachments'!: false;
+            'headerImage'!: true;
+            'includeTaskPlanning'!: true;
         };
         this.rskReportOptionChanged();
         showModal('#processReport');
@@ -445,7 +444,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         }
 
         let reportTypeRelList = this.rskTypeToRskProcessReportList
-            .filter(item => selectedRskType.includes(item.rskType))
+            .filter(item => selectedRskType.includes(item.rskType));
             .map(item => item.reportSetupType);
 
         this.reportTypeList = this.rskProcessReportTypeList.map(item => item.rskRptType);
@@ -469,8 +468,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     prepParamsForReport(): RskReportRequestDTO {
         let params: RskReportRequestDTO = {
             ...this.processReport,
-            'reportBusinessUnit': this.rskProcessReport.businessUnit,
-            'businessUnit':       this.userData.businessUnit
+            'reportBusinessUnit'!: this.rskProcessReport.businessUnit;
+            'businessUnit'!: this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "selectedCurRsk") {
             params.rsksnList = [];
@@ -525,8 +524,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     openSubscriptionPromp() {
-        this.rskSubscriptionComponent.loadComponent()
-            .then(element => {
+        this.rskSubscriptionComponent.loadComponent().then(element => {
                 element.openRskSubscriptionPrompt(
                     this.domain.getRskRecord(),
                     this.domain.rskPwadmin,
@@ -638,11 +636,11 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     reverseRskRecord(): void {
         let params = {
-            "rsksn":           this.domain.selectedRskListRow.rsksn,
-            "businessUnit":    this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit,
+            "rsksn": this.domain.selectedRskListRow.rsksn,
+            "businessUnit": this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalRskStatus,
-            "comments":        this.documentReversalComment,
-            "conditions":      this.getListQueryConditions()
+            "comments": this.documentReversalComment,
+            "conditions":      this.getListQueryConditions();
         };
         this.riskManagementService.reverseRskRecord(params).subscribe( data => {
             if ( data.message ) {
@@ -669,9 +667,9 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule:     "RSK",
-                        parentType:     rskType,
-                        showCCLoginFld: true,
+                        fromModule: "RSK",
+                        parentType: rskType,
+                        showCCLoginFld: true
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.openReassignModal(false, supplierRestObj);
@@ -689,12 +687,12 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             this.showMessageBox("SAME_WHO_RESP_REASSIGN_WARN", MESSAGE_DIALOG_BOX.OK);
         } else if (!isNullOrEmpty(rskRecord.rsksn)) {
             let validationParams: PortalRequestDTO = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    newWhoResp,
-                "supplier":                   rskRecord.rskSupplier,
-                "siteCode":                   rskRecord.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": newWhoResp,
+                "supplier": rskRecord.rskSupplier,
+                "siteCode": rskRecord.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  ccLoginId
+                "ccLoginId": ccLoginId
             };
             this.riskManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                 if ( data?.message ) {
@@ -707,12 +705,12 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.cancelReassignModal();
                 } else {
                     let params: ReassignRskRequestDTO = {
-                        "rsksn":               rskRecord.rsksn,
-                        "businessUnit":        rskRecord.businessUnit,
-                        "newRskWhoResp":       newWhoResp,
-                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "rsksn": rskRecord.rsksn,
+                        "businessUnit": rskRecord.businessUnit,
+                        "newRskWhoResp": newWhoResp,
+                        "ccLoginId": ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
-                        "conditions":          this.getListQueryConditions()
+                        "conditions":          this.getListQueryConditions();
                     };
                     this.riskManagementService.reassignRskRecord(params).subscribe(data => {
                         if (data.message) {
@@ -769,9 +767,9 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             let rsksn: number = this.domain.getRskRecord().rsksn;
             this.lockRskRecord(rsksn);
             let params: RskProcessStatusRequestDTO = {
-                "rsksn":             rsksn,
-                "businessUnit":      this.userData.businessUnit,
-                "conditions":        this.getListQueryConditions(),
+                "rsksn": rsksn,
+                "businessUnit": this.userData.businessUnit,
+                "conditions": this.getListQueryConditions(),
                 "approvalOrLoginId": approvalOrLoginId
             };
             this.riskManagementService.processToNextStatus(params).subscribe(data => {
@@ -781,7 +779,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj: any = this.getRestrictSupplierParamInfoObj(this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP"
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.showPersonApprovalFindForm(false, supplierRestObj);

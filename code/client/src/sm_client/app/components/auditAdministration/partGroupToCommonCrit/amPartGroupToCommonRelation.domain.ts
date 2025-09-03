@@ -12,25 +12,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PartGroupToCommonCritDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GPartGroup, PartGroupToCommonCritDomainEventTypes> {
-    partGroupCritList: any;
-    currentRecordIndex: number;
-    currentGridResults: (GPartGroup) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GPartGroup;
-    originalGridData: (GPartGroup) [];
-    newRecord: boolean;
-    queryData: PartGroupToCommonCritQuery;
-    userData: PartGroupToCommonCritQuery; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    partGroupCritList: any,
+    currentRecordIndex: number,
+    currentGridResults: (GPartGroup) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GPartGroup,
+    originalGridData: (GPartGroup) [],
+    newRecord: boolean,
+    queryData: PartGroupToCommonCritQuery,
+    userData: PartGroupToCommonCritQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     usingChildren: boolean;
 
     constructor () {
@@ -50,19 +50,19 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "tocommoncrit",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "tocommoncrit",
+                "title": formViewTitle
             }
         ]
     }

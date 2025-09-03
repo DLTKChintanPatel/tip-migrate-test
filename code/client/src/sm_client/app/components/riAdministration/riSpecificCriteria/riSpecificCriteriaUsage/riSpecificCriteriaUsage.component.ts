@@ -22,14 +22,14 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;
-    domain: RiSpecificCriteriaDomain;
+    riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService,
+    domain: RiSpecificCriteriaDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riSpecificCriteriaUsageListGridConfig: TipGridConfig<any>;
-    riSpecificCriteriaUsageGridHelper: GridHelper;
-    riSpecificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riSpecificCriteriaUsageListGridConfig: TipGridConfig<any>,
+    riSpecificCriteriaUsageGridHelper: GridHelper,
+    riSpecificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     riSpecificCriteriaUsage: RiCriteriaUsageDTO[];
 
     constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -65,8 +65,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         if (critRecordCopy && critRecordCopy.critSn > 0) {
             let params: RiCriteriaUsageListRequestDTO = {
                 businessUnit: critRecordCopy.businessUnit,
-                critSn:       critRecordCopy.critSn,
-                critCode:     critRecordCopy.critCode
+                critSn: critRecordCopy.critSn,
+                critCode: critRecordCopy.critCode
             };
             this.riSpecificCriteriaUsageService.getRiCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
@@ -83,8 +83,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSpecificCriteriaUsageGridContainer);
         gridConfig.columns = this.riSpecificCriteriaUsageService.getRiSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode:           'cell',
-            allowUpdating:  false
+            mode: 'cell',
+            allowUpdating: false
         };
         gridConfig.stateStoring = this.riSpecificCriteriaUsageGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.riSpecificCriteriaUsageGridHelper.getToolBarConfig(gridConfig.columns)

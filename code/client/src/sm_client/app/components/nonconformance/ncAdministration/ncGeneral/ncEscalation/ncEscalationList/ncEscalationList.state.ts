@@ -12,7 +12,7 @@ import {NcEscalationList} from './ncEscalationList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcEscalationList} from './ncEscalationList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncescalationlist'])
+// this.router.navigate(['/ncescalationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncEscalationList')])
+// this.router.navigate([this.navigationService.getRouteForState('ncEscalationList')]);

@@ -26,11 +26,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
-    eventLocationService: EventLocationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: EventLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    eventLocationService: EventLocationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: EventLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -60,8 +60,7 @@ export class EventLocation extends BaseComponentController implements OnInit, On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -74,16 +73,15 @@ export class EventLocation extends BaseComponentController implements OnInit, On
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : EventLocationUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "eventLocation": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus" : isReactivating ? "A" : "I"
+                "rstatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":        this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
-        this.eventLocationService.deleteReactiveEventLocation( params )
-            .subscribe( data => {
+        this.eventLocationService.deleteReactiveEventLocation( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);

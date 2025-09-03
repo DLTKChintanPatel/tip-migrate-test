@@ -5,7 +5,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { SaveMotdDTO } from "src/sm_client/app/common/dataservice/dto/saveMotdDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MotdService {

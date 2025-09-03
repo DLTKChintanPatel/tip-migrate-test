@@ -23,7 +23,7 @@ import { NcTypeSetupActivationAutoAssignModule } from "./ncTypeSetupActivationAu
         NcTypeSetupActivationGeneralModule,
         NcTypeSetupActivationAutoAssignModule,
         NcTypeSetupActivation
-    ],
+    ]
 })
 class NcTypeSetupActivationModule { }
 

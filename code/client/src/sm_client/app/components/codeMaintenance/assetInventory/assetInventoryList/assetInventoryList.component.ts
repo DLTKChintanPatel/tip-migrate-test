@@ -35,21 +35,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetInventoryListService: AssetInventoryListService;
-    domain: AssetInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    firstLoad: boolean;
-    gridListContainer: string;
-	genericName: string;
-    gridData: AssetInventoryResponseDTO[];
-    gridConfig: TipGridConfig<AssetInventoryResponseDTO>;
-    gridHelper: GridHelper;
-    applyToolList: any[];    
-    dateOfInventory: Date;
-    dateofAuthorizing: Date;
-    assetDocumentNumber: string;
+    assetInventoryListService: AssetInventoryListService,
+    domain: AssetInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    firstLoad: boolean,
+    gridListContainer: string,
+	genericName: string,
+    gridData: AssetInventoryResponseDTO[],
+    gridConfig: TipGridConfig<AssetInventoryResponseDTO>,
+    gridHelper: GridHelper,
+    applyToolList: any[],
+    dateOfInventory: Date,
+    dateofAuthorizing: Date,
+    assetDocumentNumber: string,
     goingToStateWithoutSaving: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -88,14 +88,14 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
         this.subscribeEvents();
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.assetListGridData,
+            "store": this.domain.assetListGridData,
             "paginate": false
         });
     }
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.genericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getListGridConfig(this)
+        this.gridConfig = this.getListGridConfig(this);
     }
 
     ngOnDestroy(): void {
@@ -184,8 +184,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
             warningMessage = warningMessage.replace("%1%", missingTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         missingTools.forEach(function(rec) {
                             self.applyToolList.push(rec);
@@ -210,8 +209,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
             warningMessage = warningMessage.replace("%1%", accountedTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         accountedTools.forEach(function(rec) {
                             self.applyToolList.push(rec);
@@ -234,22 +232,21 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             });
             let params : AssetInventoryUpdateRequestDTO = {
                 "inventoryList": this.applyToolList,
-                "invDate":       invDate,
-                "invRefDoc":     this.assetDocumentNumber,
+                "invDate": invDate,
+                "invRefDoc": this.assetDocumentNumber,
                 "invRefDocDate": invRefDocDate,
-                "businessUnit":  this.userData.businessUnit,
-                "toolOptions":   this.domain.userData.toolOptions,
+                "businessUnit": this.userData.businessUnit,
+                "toolOptions": this.domain.userData.toolOptions
             };
-            this.assetInventoryListService.saveUpdateAssetinventory( params )
-                .subscribe( data => {
+            this.assetInventoryListService.saveUpdateAssetinventory( params ).subscribe( data => {
                     console.log( 'saveUpdateAssetinventory: ', data );
                     if ( data && data.message ) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let gtMasterList = data.gtMasterList;
-                        for (var i = 0;i < this.domain.assetListGridData.length;i++) {
-                            for (var x = 0;x < gtMasterList.length;x++) {
+                        for (var i = 0; i < this.domain.assetListGridData.length; i++) {
+                            for (var x = 0; x < gtMasterList.length; x++) {
                                 if (this.domain.assetListGridData[i].toolNum == gtMasterList[x].toolNum) {
                                     this.domain.assetListGridData[i].invDate = gtMasterList[x].invDate;
                                     this.domain.assetListGridData[i].invRefDoc = gtMasterList[x].invRefDoc;
@@ -266,14 +263,13 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     removeCurrentRow() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
                     let params : GtMasterDeleteReactivetDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "toolNums":     toolNums,
-                        "isDeleting":   true
+                        "toolNums": toolNums,
+                        "isDeleting": true
                     };
 
                     this.assetInventoryListService.deleteReactiveGtMaster(params).subscribe(() => {
@@ -287,28 +283,28 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         let row = {};
         if (data) {
             row = {
-                "updatedRecord":    "T",
-                "toolNum":          data.toolNum,
-                "toolNumRev":       data.toolNumRev,
-                "toolNumStatus":    data.gtStatusCode,
-                "VNumber":          data.VNumber,
-                "location":         data.location,
-                "invDate":          data.invDate,
-                "invRefDoc":        data.invRefDoc,
-                "invRefDocDate":    data.invRefDocDate,
-                "invPostDate":      data.invPostDate,
-                "testStationNum":   data.testStationNum,
-                "toolNumDesc":      data.toolNumDesc,
-                "locationCode":     data.locationCode,
-                "businessUnit":     data.businessUnit,
-                "stockRoom":        data.stockRoom,
-                "gtype":            data.gtype,
-                "invLastAccounted": data.invLastAccounted,
+                "updatedRecord": "T",
+                "toolNum": data.toolNum,
+                "toolNumRev": data.toolNumRev,
+                "toolNumStatus": data.gtStatusCode,
+                "VNumber": data.VNumber,
+                "location": data.location,
+                "invDate": data.invDate,
+                "invRefDoc": data.invRefDoc,
+                "invRefDocDate": data.invRefDocDate,
+                "invPostDate": data.invPostDate,
+                "testStationNum": data.testStationNum,
+                "toolNumDesc": data.toolNumDesc,
+                "locationCode": data.locationCode,
+                "businessUnit": data.businessUnit,
+                "stockRoom": data.stockRoom,
+                "gtype": data.gtype,
+                "invLastAccounted": data.invLastAccounted
             };
         } else {
             row = {
                 "updatedRecord": "T",
-                "toolNum":       ""
+                "toolNum": ""
             };
         }
         this.domain.assetListGridData.push(row);
@@ -320,9 +316,9 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     validateEnteredTool() {
         let params : GtMasterRequestDTO = {
-            "toolNum":      ( this.domain.toolNum ).toUpperCase(),
+            "toolNum": ( this.domain.toolNum ).toUpperCase(),
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
+            "RStatus": "A"
         };
         this.assetInventoryListService.getGTMasterRecord(params).subscribe(data => {
             if ( data && data.message ) {
@@ -390,7 +386,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         let gridConfig = GridComponent.getGridDefaultConfig<AssetInventoryResponseDTO>(this.gridListContainer);
         gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.userData.toolOptions);        
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -412,11 +408,11 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()_array.slice();
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {
-                        self.domain.currentGridResults = items;
+                        self.domain.currentGridResults = items,
                         if (!self.firstLoad) {
                             let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
                             if (newCurrentRecordIndex  === -1) {
@@ -475,11 +471,11 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'updatedRecord' ) {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'T', "value": 'T' },
                             { "key": 'F', "value": 'F' }
     ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -496,13 +492,12 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         console.log("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (event) {
                     if (this.domain.newRecord) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
                                     this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);

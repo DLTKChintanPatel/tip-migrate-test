@@ -23,7 +23,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         SourceCodeList
-    ],
+    ]
 })
 class SourceCodeListModule { }
 

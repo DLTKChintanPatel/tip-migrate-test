@@ -25,7 +25,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":       {'margin-left': '14px', 'margin-right': '-70px'},
+                "cssStyleParent":       {'margin-left': '14px', 'margin-right': '-70px'}
             },
             {
                 "id":                   "drawingAttachmentsLabel",
@@ -33,7 +33,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "displayLabelID":       "DRAWING_ATTACHMENTS",    
                 "isVisible":            true,       
                 "cssClassLabel":        "col-sm-12",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "dateDefectDiscovered",
@@ -49,7 +49,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "min":                  "1900-01-01",
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-180px form-control",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "discoveryOperator",
@@ -64,7 +64,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            10,
+                "maxlength":            10
             },
             {
                 "id":                   "drawingAttachments1",
@@ -78,7 +78,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "maxlength":            15,
-                "isCapitalized":        true,
+                "isCapitalized":        true
             },
             {
                 "id":                   "partNumber",
@@ -95,7 +95,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'margin-left': '10px'},
                 "cssStyle":             {'margin-left': '3px'},
-                "maxlength":            50,
+                "maxlength":            50
             },
             {
                 "id":                   "drawingAttachments2",
@@ -110,7 +110,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "maxlength":            15,
-                "isCapitalized":        true,
+                "isCapitalized":        true
             },
             {
                 "id":                   "drawingNumber",
@@ -125,7 +125,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-180px form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                "maxlength":            30,
+                "maxlength":            30
             },
             {
                 "id":                   "drawingRevision",
@@ -140,7 +140,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            10,
+                "maxlength":            10
             },
             {
                 "id":                   "drawingAttachments3",
@@ -155,7 +155,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "maxlength":            15,
-                "isCapitalized":        true,
+                "isCapitalized":        true
             },
             {
                 "id":                   "drawingSheetNumber",
@@ -170,7 +170,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                "maxlength":            4,
+                "maxlength":            4
             },
             {
                 "id":                   "drawingZoneLocation",
@@ -186,7 +186,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                 "cssStyleTipQaUiLabel": {'display': 'block', 'width': '125px', 'margin-left': '-8px'},
-                "maxlength":            4,
+                "maxlength":            4
             },
             {
                 "id":                   "drawingAttachments4",
@@ -201,7 +201,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "maxlength":            15,
-                "isCapitalized":        true,
+                "isCapitalized":        true
             },
             {
                 "id":                   "ncGen2ResponsibleGroupBox",
@@ -225,7 +225,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-2",
                         "cssClassParent":       "col-sm-12",
                         "maxlength":            60,
-                        "isCapitalized":        true,
+                        "isCapitalized":        true
                     },
                     {
                         "id":                   "factory",
@@ -243,7 +243,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-12",
                         "cssStyleParent":       {'margin-top': '10px'},
                         "maxlength":            10,
-                        "isCapitalized":        true,
+                        "isCapitalized":        true
                     },
                     {
                         "id":                   "workCenterResponsible",
@@ -261,7 +261,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-12",
                         "cssStyleParent":       {'margin-top': '10px'},
                         "maxlength":            30,
-                        "isCapitalized":        true,
+                        "isCapitalized":        true
                     }]
             },
             {
@@ -279,7 +279,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
-                "height":               "150px",
+                "height":               "150px"
             },
             {
                 "id":                   "extentOfDiscrepancy",
@@ -296,7 +296,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
-                "height":               "150px",
+                "height":               "150px"
             }];
 
         this.elements = elementList;

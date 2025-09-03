@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {KeywordRequestDTO} from "src/sm_client/app/common/dataservice/dto/keywordRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class KeyWordFormViewService {
@@ -16,7 +16,7 @@ export class KeyWordFormViewService {
     }
 
     saveKeywodFormView(params: KeywordRequestDTO) {
-        return this.angularDataService.saveKeywodFormView(params)
+        return this.angularDataService.saveKeywodFormView(params);
             .pipe(map(response => response.body));
     }
 }

@@ -20,19 +20,19 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 	selector: 'project-to-program-relation-list',
 	templateUrl: './projectToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    projectToProgramRelationListService: ProjectToProgramRelationListService;
-    domain: ProjectToProgramRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    projectToProgramRelationListService: ProjectToProgramRelationListService,
+    domain: ProjectToProgramRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(projectToProgramRelationListService: ProjectToProgramRelationListService, angularDataService: AngularDataService,
-        projectToProgramRelationDomain: ProjectToProgramRelationDomain, projectToProgramRelationService : ProjectToProgramRelationService,
+        projectToProgramRelationDomain: ProjectToProgramRelationDomain, projectToProgramRelationService !: ProjectToProgramRelationService;
         navigationService: NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
         super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService);
 

@@ -43,7 +43,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaResponsePending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -60,21 +60,21 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    domain: CaReportsDomain;
-    caNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    poNumberMRUValues: string[];
-    locationMRUValues: string[];
-    supplierMRUValues: string[];
-    customerNumberMRUValues: string[];
-    contractMRUValues: string[];
-    factoryCodeMRUValues: string[];
-    assignedToMRUValues: string[];
-    projectMRUValues: string[];
-    programCodeMRUValues: string[];
-    workCenterMRUValues: string[];
-    caTypes: string[];
+    domain: CaReportsDomain,
+    caNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    poNumberMRUValues: string[],
+    locationMRUValues: string[],
+    supplierMRUValues: string[],
+    customerNumberMRUValues: string[],
+    contractMRUValues: string[],
+    factoryCodeMRUValues: string[],
+    assignedToMRUValues: string[],
+    projectMRUValues: string[],
+    programCodeMRUValues: string[],
+    workCenterMRUValues: string[],
+    caTypes: string[],
     record: QueryValues;
 
     locationFindFormComponent: LocationFindFormComponent;
@@ -294,26 +294,26 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         params.reportOptionResponse = this.record.reportOptionResponse == "T";
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         params.correct = {
-            "canumber":       this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPn":           this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":    this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":     this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":      this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caDeptResp":     this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
-            "caRecNum":       this.record.caRecNum != undefined ? this.record.caRecNum : "",
-            "caPo":           this.record.caPo != undefined ? this.record.caPo : "",
-            "caLn":           this.record.caLn != undefined ? this.record.caLn : null,
-            "caSupplier":     this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":  this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber": this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":     this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":      this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":     this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":  this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":     this.record.workCenter != undefined ? this.record.workCenter : "",
-            "businessUnit":   this.userData.businessUnit,
-            "caSupPn":        this.record.supplierPartNumber,
-            "caPnCost":       this.record.partStandardCost,
+            "canumber":       this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "caPn":           this.record.caPn != undefined ? this.record.caPn !: "";
+            "caCommodity":    this.record.caCommodity != undefined ? this.record.caCommodity !: "";
+            "caLocation":     this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":      this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "caDeptResp":     this.record.caDeptResp != undefined ? this.record.caDeptResp !: "";
+            "caRecNum":       this.record.caRecNum != undefined ? this.record.caRecNum !: "";
+            "caPo":           this.record.caPo != undefined ? this.record.caPo !: "";
+            "caLn":           this.record.caLn != undefined ? this.record.caLn !: null;
+            "caSupplier":     this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caFactoryCode":  this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "customerNumber": this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "caContract":     this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":      this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":     this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":  this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "workCenter":     this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "businessUnit": this.userData.businessUnit,
+            "caSupPn": this.record.supplierPartNumber,
+            "caPnCost": this.record.partStandardCost
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

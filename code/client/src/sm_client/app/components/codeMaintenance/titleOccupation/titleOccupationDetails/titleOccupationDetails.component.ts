@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
-    titleOccupationDetailsService: TitleOccupationDetailsService;
-    titleOccupationService: TitleOccupationService;
-    angularDataService: AngularDataService;
-    domain: TitleOccupationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTitleOccupationRecord: any;
-    record: AcPersonnelTitle;
-    vari: any[];
-    readOnly: boolean;
-    titleOccupationRecord: any;
-    originalTitleOccupation: any;
+    titleOccupationDetailsService: TitleOccupationDetailsService,
+    titleOccupationService: TitleOccupationService,
+    angularDataService: AngularDataService,
+    domain: TitleOccupationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTitleOccupationRecord: any,
+    record: AcPersonnelTitle,
+    vari: any[],
+    readOnly: boolean,
+    titleOccupationRecord: any,
+    originalTitleOccupation: any,
     originalrStatus: string;
 
     constructor(titleOccupationDetailsService: TitleOccupationDetailsService, angularDataService: AngularDataService,
@@ -157,10 +157,10 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
         if (this.titleOccupationRecord.personnelTitle) {
             let params: SaveOrUpdateTitleOccupationRequestDTO = {
                 "acPersonnelTitlePk": this.titleOccupationRecord.acPersonnelTitlePk,
-                "personnelTitle":     this.titleOccupationRecord.personnelTitle,
+                "personnelTitle": this.titleOccupationRecord.personnelTitle,
                 "personnelTitleDesc": this.titleOccupationRecord.personnelTitleDesc,
-                "rStatus":            this.titleOccupationRecord.rstatus,
-                "reactivate":         false
+                "rStatus": this.titleOccupationRecord.rstatus,
+                "reactivate": false
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).subscribe(data => {
                 if (data.message) {
@@ -218,8 +218,8 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -227,8 +227,8 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -26,7 +26,7 @@ import { ScheduleModule } from './schedule/schedule.module';
   }
 ]),
         EmailIntegrationEscalationComponent
-    ],
+    ]
 })
 
 export class EmailIntegrationEscalationModule {};

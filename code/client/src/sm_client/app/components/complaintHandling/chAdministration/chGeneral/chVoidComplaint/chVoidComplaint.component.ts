@@ -21,15 +21,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ChVoidComplaint extends BaseComponentController {
-    chVoidComplaintService: ChVoidComplaintService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chVoidComplaintService: ChVoidComplaintService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -55,8 +55,7 @@ export class ChVoidComplaint extends BaseComponentController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CH_VOID_COMPLAINT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

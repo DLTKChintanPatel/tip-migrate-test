@@ -12,7 +12,7 @@ import { AmNotificationTemplate } from "./amNotificationTemplate.component";
 @NgModule({
     imports: [
         GenericNotificationTemplateModule,
-        AmNotificationTemplate],
+        AmNotificationTemplate]
 })
 class AmNotificationTemplateModule { }
 

@@ -47,7 +47,7 @@ import { OperationCodeDetailsModule } from './operationCodeDetails/operationCode
   }
 ]),
         OperationCodeComponent
-    ],
+    ]
 })
 
 class OperationCodeModule { }

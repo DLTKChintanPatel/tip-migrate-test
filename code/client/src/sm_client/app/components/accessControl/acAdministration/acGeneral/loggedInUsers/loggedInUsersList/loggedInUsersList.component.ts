@@ -24,24 +24,24 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceListComponent,
     FormsModule,
     DxCheckBoxModule
-  ],
+  ]
     
 })
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    loggedInUsersListService: LoggedInUsersListService;
-    domain: LoggedInUsersDomain;
+    loggedInUsersListService: LoggedInUsersListService,
+    domain: LoggedInUsersDomain,
     vari: any[];
 
-    currentAvg:number;
-    currentPeak:number;
-    weekAvg:number;
-    weekPeak:number;
-    monthAvg:number;
-    monthPeak:number;
-    totalUserCount: number;
-    firstLoad : boolean;
+    currentAvg: number,
+    currentPeak: number,
+    weekAvg: number,
+    weekPeak: number,
+    monthAvg: number,
+    monthPeak: number,
+    totalUserCount: number,
+    firstLoad !: boolean;
     userCountObjects: UserCountType[];
 
     gridInfo: CodeMaintenanceGridInfo<LoggedInUsersList> = {};
@@ -102,7 +102,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
         let params : LoggedInUsersRequestDTO = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "showAllBu": this.domain.showAllBu,
+            "showAllBu": this.domain.showAllBu
         };
         this.loggedInUsersListService.getLoggedInUsersList(params).subscribe(data => {
             if (data.message) {

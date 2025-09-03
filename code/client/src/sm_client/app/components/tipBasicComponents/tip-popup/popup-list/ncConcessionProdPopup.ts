@@ -25,7 +25,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "applicationForConProdPermitlabel",
@@ -88,7 +88,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
                 "cssStyleParent":       {'height': '34px'},
                 "cssStyleLabel":        {'font-weight': 'bolder', 'font-size': '25px'}
             },
-            ...getNcConcessionProdPopupEndorsment(self)
+            ...getNcConcessionProdPopupEndorsment(self);
         ]         
     }
 }
@@ -126,7 +126,7 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
 
     let elements : TipQaUiElement[] = [];
 
-    for(let i = 0; i < labels1.length; i++ ) {
+    for (let i = 0; i < labels1.length; i++) {
         let obj: TipQaUiElement = {
             "elementType":          "tippopuplabel",
             "label":                " ",
@@ -142,18 +142,18 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
         }
         
         obj.label = labels1[i];
-        elements.push(obj)
+        elements.push(obj);
         
         if(labels2 != null && labels2.length > 0) {                
             let obj2 = lodash.cloneDeep(obj);
             obj2.label = i < labels2.length ?  labels2[i] : " ";
-            elements.push(obj2)
+            elements.push(obj2);
         }
 
         if(labels3 != null && labels3.length > 0) { 
             let obj3 = lodash.cloneDeep(obj);
             obj3.label = i < labels3.length ?  labels3[i] : " ";
-            elements.push(obj3)
+            elements.push(obj3);
         }
     }
 

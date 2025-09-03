@@ -28,20 +28,20 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmAssociatedSubtiersComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smAssociatedSubtiersGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smAssociatedSubtiersGridConfig: TipGridConfig<SubtierSupplierListItemDTO>;
-    smAssociatedSubtiersGridHelper: GridHelper;
-    smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[];
-    stateName: string;
-    performClickOk: any;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmAssocSubViewOnly: boolean;
-    subtAdd: boolean;
+    smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smAssociatedSubtiersGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smAssociatedSubtiersGridConfig: TipGridConfig<SubtierSupplierListItemDTO>,
+    smAssociatedSubtiersGridHelper: GridHelper,
+    smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[],
+    stateName: string,
+    performClickOk: any,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmAssocSubViewOnly: boolean,
+    subtAdd: boolean,
     subtDel: boolean;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -86,7 +86,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -97,7 +97,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
 
@@ -110,7 +110,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -121,7 +121,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
 
@@ -170,9 +170,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
     loadSMAssociatedSubtiersGrid(): void {
         let associatedSubtiersRequestDTO: SupplierListRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
+            "businessUnit": this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.getCurrentSiteCode()
+            "siteCode":       this.domain.getCurrentSiteCode();
         };
         this.smAssociatedSubtiersService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -241,14 +241,14 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     supplierFindFormGridClickOK(selectedRows: SupplierFindFormEvent): void {
         if (selectedRows?.length > 0) {
             let supplierRowData: SubtierSupplierListItemDTO = {
-                "businessUnit":   selectedRows[0].businessUnit,
-                "parentNumber":   selectedRows[0].parentVNumber,
-                "srCategory":     selectedRows[0].srCategory,
+                "businessUnit": selectedRows[0].businessUnit,
+                "parentNumber": selectedRows[0].parentVNumber,
+                "srCategory": selectedRows[0].srCategory,
                 "supplierNumber": selectedRows[0].supplierNumber,
                 "supplierStatus": selectedRows[0].supplierStatus,
-                "supplierName":   selectedRows[0].vName,
-                "subTierType":    selectedRows[0].subtierType,
-                "supplierType":   selectedRows[0].vType
+                "supplierName": selectedRows[0].vName,
+                "subTierType": selectedRows[0].subtierType,
+                "supplierType": selectedRows[0].vType
             };
             this.smAssociatedSubtiersGridData.unshift(supplierRowData);
             this.subtAdd = false;
@@ -282,9 +282,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         }
 
         let SubtierSupplierAddDTO: SubtierSupplierAddDTO = {
-            "supplierNumber":   this.domain.currentSupplierNumber,
-            "businessUnit":     this.userData.businessUnit,
-            "siteCode":         this.currentSiteCode,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "businessUnit": this.userData.businessUnit,
+            "siteCode": this.currentSiteCode,
             "newSubtierNumber": newNum
         };
         // call to create
@@ -334,9 +334,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 return;
             }
             let SubtierSupplierDeleteDTO: SubtierSupplierDeleteDTO = {
-                "supplierNumber":   this.domain.currentSupplierNumber,
-                "businessUnit":     this.userData.businessUnit,
-                "siteCode":         this.currentSiteCode,
+                "supplierNumber": this.domain.currentSupplierNumber,
+                "businessUnit": this.userData.businessUnit,
+                "siteCode": this.currentSiteCode,
                 "delSubtierNumber": rdata[0].supplierNumber
             };
             this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {

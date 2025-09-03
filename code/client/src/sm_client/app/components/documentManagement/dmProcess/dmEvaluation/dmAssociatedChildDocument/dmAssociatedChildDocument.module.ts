@@ -34,6 +34,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         DmAssociatedChildDocument
-    ],
+    ]
 })
 export class DmAssociatedChildDocumentModule {}

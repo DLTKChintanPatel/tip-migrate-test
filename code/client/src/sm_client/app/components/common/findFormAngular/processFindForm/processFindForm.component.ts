@@ -30,15 +30,15 @@ export class ProcessFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProcessFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    screen: string
+    screen: string,
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -48,16 +48,16 @@ export class ProcessFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'processFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,102 +66,102 @@ export class ProcessFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   this.lang.PROCESS_CODE,
+                "caption": this.lang.PROCESS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'processDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSpec',
-                "caption":   this.lang.SPECIFICATION,
+                "caption": this.lang.SPECIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSRev',
-                "caption":   this.lang.REVISION,
+                "caption": this.lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCategory',
-                "caption":   this.lang.CATEGORY_CODE,
+                "caption": this.lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntS',
-                "caption":   this.lang.INTERNAL_SPECIFICATION,
+                "caption": this.lang.INTERNAL_SPECIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntSRev',
-                "caption":   this.lang.REVISION,
+                "caption": this.lang.REVISION
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption": this.lang.APPLIES_TO_AM,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption": this.lang.APPLIES_TO_CA,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption": this.lang.APPLIES_TO_IP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNcIdent',
-                "caption":            this.lang.APPLIES_TO_NC_IDENTIFICATION,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNcIdent',
+                "caption": this.lang.APPLIES_TO_NC_IDENTIFICATION,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNcCreate',
-                "caption":            this.lang.APPLIES_TO_NC_CREATE_PRESDISP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNcCreate',
+                "caption": this.lang.APPLIES_TO_NC_CREATE_PRESDISP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSr',
-                "caption":            this.lang.APPLIES_TO_SR,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSr',
+                "caption": this.lang.APPLIES_TO_SR,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESSS_UNIT,
+                "caption": this.lang.BUSINESSS_UNIT
             }
     ];
 
@@ -172,14 +172,14 @@ export class ProcessFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : GetProcessCodesRequestDTO = {
-            "processCode":                   this.findFormData.processCode,
-            "description":                   this.findFormData.description,
-            "businessUnit":                  this.userData.businessUnit,
-            "screen":                        this.screen,
-            "specification":                 this.findFormData.specification,
-            "specificationRevision":         this.findFormData.specificationRevision,
-            "categoryCode":                  this.findFormData.categoryCode,
-            "internalSpecification":         this.findFormData.internalSpecification,
+            "processCode": this.findFormData.processCode,
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
+            "screen": this.screen,
+            "specification": this.findFormData.specification,
+            "specificationRevision": this.findFormData.specificationRevision,
+            "categoryCode": this.findFormData.categoryCode,
+            "internalSpecification": this.findFormData.internalSpecification,
             "internalSpecificationRevision": this.findFormData.internalSpecificationRevision
         };
 
@@ -195,7 +195,7 @@ export class ProcessFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmTrainingTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmTrainingTypeRecord: any;
-    record: any;
-    vari: any[];
+    tmTrainingTypeFormViewService: TmTrainingTypeFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmTrainingTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmTrainingTypeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -74,13 +74,12 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
         }
   
         let params = {
-            "isNew":              this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "trainingTypeRecord": this.record,
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.tmTrainingTypeFormViewService.saveUpdateTmTrainingType( params )
-            .subscribe( data => {
+        this.tmTrainingTypeFormViewService.saveUpdateTmTrainingType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
@@ -106,8 +105,8 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -115,8 +114,8 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

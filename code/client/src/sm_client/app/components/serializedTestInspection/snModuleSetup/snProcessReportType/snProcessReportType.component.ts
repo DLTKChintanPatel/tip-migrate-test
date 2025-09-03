@@ -22,11 +22,11 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/comm
         FormsModule
     ]})
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
-    snProcessReportTypeService: SnProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SnProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    snProcessReportTypeService: SnProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SnProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
@@ -85,13 +85,12 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
         let params: SnProcReportTypeSaveUpdateDeleteRequestDTO = {
             "snProcRptRec": this.domain.record,
             "businessUnit": this.domain.record.businessUnit,
-            "isCreating":   this.domain.newRecord,
-            "isUpdating":   !isDeleting && !this.domain.newRecord,
-            "isDeleting":   isDeleting,
+            "isCreating": this.domain.newRecord,
+            "isUpdating": !isDeleting && !this.domain.newRecord,
+            "isDeleting": isDeleting
         };
 
-        this.snProcessReportTypeService.saveUpdateDelSnProcessRptType( params )
-            .subscribe( data => {
+        this.snProcessReportTypeService.saveUpdateDelSnProcessRptType( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -130,8 +129,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(true);
                 }

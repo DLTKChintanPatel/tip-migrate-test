@@ -8,11 +8,11 @@ import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.compo
 
   name: "app.nctypesetup.nctypesetupdispcoderelation",
   url: "/nctypesetupdispcoderelation",
-  component: NcTypeSetupDispCodeRelation,
+  component: NcTypeSetupDispCodeRelation
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctypesetupdispcoderelation'])
+// this.router.navigate(['/nctypesetupdispcoderelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupDispCodeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupDispCodeRelation')]);

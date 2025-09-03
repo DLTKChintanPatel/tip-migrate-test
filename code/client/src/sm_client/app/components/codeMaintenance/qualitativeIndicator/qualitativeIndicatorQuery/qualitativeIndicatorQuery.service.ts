@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class QualitativeIndicatorQueryService {
@@ -16,7 +16,7 @@ export class QualitativeIndicatorQueryService {
   }
 
   getQICCodesList(params: CodeRequestDTO) {
-    return this.angularDataService.getQICCodesList(params)
+    return this.angularDataService.getQICCodesList(params);
         .pipe(map(response => response.body));
   }
 }

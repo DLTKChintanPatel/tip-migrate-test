@@ -22,7 +22,7 @@ import { ProcessCode } from './processCode.component';
         ProcessCodeQueryModule, ProcessCodeFormViewModule,
         ProcessCodeListModule,
         ProcessCode
-    ],
+    ]
 })
 
 export class ProcessCodeModule {}; 

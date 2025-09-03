@@ -8,7 +8,7 @@ import { OperationCodeDetailsComponent } from "src/sm_client/app/components/code
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails",
   url: "/mdmanufacturingplanoperationcodedetails",
-  component: OperationCodeDetailsComponent,
+  component: OperationCodeDetailsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
-    fracasService: FracasService;
-    angularDataService: AngularDataService;
-    domain: FracasDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    fracasService: FracasService,
+    angularDataService: AngularDataService,
+    domain: FracasDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -66,11 +66,11 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     saveData(record) {
         let params : FracasIdentifierRequestDTO = {
             "gFracasIdentifierPk": record.gfracasIdentifierPk,
-            "fracasIdentifier":    record.fracasIdentifier,
-            "businessUnit":        this.userData.businessUnit,
-            "rStatus":             record.rstatus,
-            "description":         record.description,
-            "reactivating":        false
+            "fracasIdentifier": record.fracasIdentifier,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": record.rstatus,
+            "description": record.description,
+            "reactivating": false
         };
 
         this.fracasService.saveUpdateFracasIdentifier(params)
@@ -123,8 +123,7 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
     triggerDelete() {
         let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -134,10 +133,10 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     deleteSegment() {
         let params : FracasIdentifierRequestDTO = {
             "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
-            "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
-            "businessUnit":        this.userData.businessUnit,
-            "description":         this.domain.currentSelectedRecord.description,
-            "reactivating":        false
+            "fracasIdentifier": this.domain.currentSelectedRecord.fracasIdentifier,
+            "businessUnit": this.userData.businessUnit,
+            "description": this.domain.currentSelectedRecord.description,
+            "reactivating": false
         };
         params.rStatus = "I";
 
@@ -157,15 +156,14 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     reactivateSegment() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : FracasIdentifierRequestDTO = {
                         "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
-                        "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
-                        "businessUnit":        this.userData.businessUnit,
-                        "description":         this.domain.currentSelectedRecord.description,
-                        "reactivating":        true
+                        "fracasIdentifier": this.domain.currentSelectedRecord.fracasIdentifier,
+                        "businessUnit": this.userData.businessUnit,
+                        "description": this.domain.currentSelectedRecord.description,
+                        "reactivating": true
                     };
                     params.rStatus = "A";
 

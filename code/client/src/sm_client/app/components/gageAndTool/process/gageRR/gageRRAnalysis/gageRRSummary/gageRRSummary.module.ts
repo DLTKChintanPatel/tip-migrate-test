@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule,
         FormsModule,
         GageRRSummary
-    ],
+    ]
 })
 
 export class GageRRSummaryModule {};

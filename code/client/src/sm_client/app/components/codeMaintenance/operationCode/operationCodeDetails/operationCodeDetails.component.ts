@@ -54,57 +54,57 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
-    operationCodeDetailsService: OperationCodeDetailsService;
-    domain: OperationCodeDomain;
-    operationCodeAuditTrailListGridContainer: string;
-    operationCodeAuditTrailListGenericName: string;
-    operationCodeAuditTrailListGridData: any[];
-    routeCodeOrOpenWOUpdated: boolean;
-    findFormLoaded: any;
-    qyeryButton: boolean;
+    operationCodeDetailsService: OperationCodeDetailsService,
+    domain: OperationCodeDomain,
+    operationCodeAuditTrailListGridContainer: string,
+    operationCodeAuditTrailListGenericName: string,
+    operationCodeAuditTrailListGridData: any[],
+    routeCodeOrOpenWOUpdated: boolean,
+    findFormLoaded: any,
+    qyeryButton: boolean,
     toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-    searchOnAssetType: string;
-    customEditField: any;
-    requiredToolsEdit: boolean;
-    requiredToolsList: OpCritRequiredTools[];
-    requiredToolsGridContainer: string;
-    requiredToolsGenericName: string;
-    requiredToolsGridConfig: TipGridConfig<any>;
-    angularDataService: AngularDataService;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    isDataModified: boolean;
+    searchOnAssetType: string,
+    customEditField: any,
+    requiredToolsEdit: boolean,
+    requiredToolsList: OpCritRequiredTools[],
+    requiredToolsGridContainer: string,
+    requiredToolsGenericName: string,
+    requiredToolsGridConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    isDataModified: boolean,
     operationMethodList: { I: any; S: any; };
     reqSfeWitnessList: {id: string, name: string}[];
-    clonedRequiredToolList: OpCritRequiredTools[];
-    operationRecord: GOperation;
-    dateModified: any;
-    originalOperationRecord: GOperation;
-    screenIsViewOnly: boolean;
-    viewOnlyBasedOnBuOnly: boolean;
+    clonedRequiredToolList: OpCritRequiredTools[],
+    operationRecord: GOperation,
+    dateModified: any,
+    originalOperationRecord: GOperation,
+    screenIsViewOnly: boolean,
+    viewOnlyBasedOnBuOnly: boolean,
     dmTemplateAttachmentSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; useDmTemplate: boolean; excludeDocRev: boolean; };
-    isNew: boolean;
-    customDataCapture: CustomElementDTO[];
-    messageDialogBoxService : MessageDialogBoxService;
-    reToolsEditRowIndex: number;
-    assetRecordType: string;
-    isToolNumberDisable: boolean;
-    searchOnAssetNumber: boolean;
-    searchOnAssetFamily: boolean;
-    focusKey: string;
-    isPlanApproved: number | boolean | undefined;
-    approvalGrpField: any;
-    templateField: any;
+    isNew: boolean,
+    customDataCapture: CustomElementDTO[],
+    messageDialogBoxService !: MessageDialogBoxService;
+    reToolsEditRowIndex: number,
+    assetRecordType: string,
+    isToolNumberDisable: boolean,
+    searchOnAssetNumber: boolean,
+    searchOnAssetFamily: boolean,
+    focusKey: string,
+    isPlanApproved: number | boolean | undefined,
+    approvalGrpField: any,
+    templateField: any,
     shouldIncludeActionItem: boolean;
    
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     gridKey: {assetName: any, assetRecordType: any, saveItem : true};
-    approvalOnly: boolean;
-    gridDataCopyBeforeInserting: any;
-    oldRecord: any;
-    selectedRelationKey: any;
+    approvalOnly: boolean,
+    gridDataCopyBeforeInserting: any,
+    oldRecord: any,
+    selectedRelationKey: any,
     requiredToolSelectedRecord: { assetName: any; assetType: any; };
-    requiredToolselectedIndex: number;
-    isCreatingNewRelation: boolean;
+    requiredToolselectedIndex: number,
+    isCreatingNewRelation: boolean,
     requiredToolselectedOriginalData: any;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
     {
@@ -130,14 +130,14 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     @ViewChild("dmTemplateAttachments") dmTemplateAttachments: TipAttachmentBarComponent;
     @ViewChild('operationCodeAuditTrailListGrid') operationCodeAuditTrailListGrid: GridComponent;
     @ViewChild('operationCodeRequiredToolsGrid') operationCodeRequiredToolsGrid: GridComponent;
-    gridHelperAuditTrail: GridHelper;
-    gridHelperRequiredTools: GridHelper;
-    fromModule: string;
-    parentScope: OperationCodeDetailsComponent;
+    gridHelperAuditTrail: GridHelper,
+    gridHelperRequiredTools: GridHelper,
+    fromModule: string,
+    parentScope: OperationCodeDetailsComponent,
     moduleType: string;
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
-        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
+        operationcodedomain : OperationCodeDomain, messageDialogBoxService !: MessageDialogBoxService;
         navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService);   
    
@@ -160,9 +160,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         let self1 = this;
 
         this.toolNumberBtnDisable = {
-            "add":    true,
+            "add": true,
             "delete": true,
-            "save":   true,
+            "save": true,
             "cancel": true
         };
         this.searchOnAssetType = "assetNumber";
@@ -198,16 +198,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             window.location.reload();
         });
         this.nmpOptions = [ {
-            "id":   '',
+            "id": '',
             "name": ''
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
 
@@ -257,8 +257,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     getOperationMethodForCurrentRecord() {
-        return this.domain.alwEditRouteInspStepOnly && this.domain.isRecordEditableBasedOnOpMethod()
-            ? this.getCommonOperationMethods()
+        return this.domain.alwEditRouteInspStepOnly && this.domain.isRecordEditableBasedOnOpMethod();
+            ? this.getCommonOperationMethods();
             : this.getAllOperationMethods();
     }
 
@@ -322,17 +322,17 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         }
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
+            "isViewOnly": false,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.isNew = false;
@@ -347,12 +347,12 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (this.operationRecord.goperationPk && this.operationRecord.goperationPk != 0
             && this.operationRecord.revision && this.operationRecord.revision != 0) {
             let params = {
-                "moduleFk":   this.operationRecord.goperationPk,
-                "moduleRev":  this.operationRecord.revision,
-                "moduleName": "SN",
+                "moduleFk": this.operationRecord.goperationPk,
+                "moduleRev": this.operationRecord.revision,
+                "moduleName": "SN"
             };
             this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.elements && data.elements.length > 0) {
@@ -365,8 +365,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     getOpRequiredToolsGridList(record) {
         let params = {
             "operationCode": record.operationCode,
-            "revision":      record.revision,
-            "businessUnit":  record.businessUnit
+            "revision": record.revision,
+            "businessUnit": record.businessUnit
         };
         this.operationCodeDetailsService.getOpRequiredToolsGridList(params).subscribe(res => {
             if (res.message) {
@@ -433,7 +433,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.allowProcessPreReleaseTcm = "F";
         this.requiredToolsList = [];
 
-        this.operationRecord.planApprovalStatus = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planApprovalStatus = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode");
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
@@ -442,17 +442,17 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.cloneAssociatedSpecInst = "T";
         this.operationRecord.allowEditPieceLevelData = "F";
 
-        this.operationRecord.planNumber = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planNumber = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode");
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
 
-        this.operationRecord.planRevision = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planRevision = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode");
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision : "";
 
-        this.operationRecord.planningApprovalType = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planningApprovalType = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode");
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
@@ -822,13 +822,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
         this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
         let params = {
-            "isOperationCodeDetailUpdated":   true,
+            "isOperationCodeDetailUpdated": true,
             "isOpCodeToSkillLevelRelUpdated": false,
             "isOpCodeToDefectCodeRelUpdated": false,
-            "operationRecord":                this.operationRecord,
-            "opeartionCodeToSkillLevelList":  [],
-            "operationCodeToDefectCodeList":  [],
-            "requiredToolsList":              this.requiredToolsList
+            "operationRecord": this.operationRecord,
+            "opeartionCodeToSkillLevelList": [],
+            "operationCodeToDefectCodeList": [],
+            "requiredToolsList": this.requiredToolsList
         };
         this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data => {
             if ( data.message == "NO_DATA_CHANGES" ) {
@@ -887,7 +887,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
-                    "operationRecord":       operationRecord
+                    "operationRecord": operationRecord
                 };
                 this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
@@ -898,7 +898,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
             this.findFormLoaded.tipOperationUpdateForm = true;
             let formParams = {
-                    "isFromMfgPlan":   this.isFromMfgPlan,
+                    "isFromMfgPlan": this.isFromMfgPlan,
                     "operationRecord": operationRecord
                 };
 
@@ -940,8 +940,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -952,8 +952,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 this.saveData();
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
@@ -1100,13 +1100,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     getSfeWitnessDropdown() {
         return  [ 
             {
-                "id":   'N',
+                "id": 'N',
                 "name": this.vari[0].NMP_NO_MESSAGE
             }, {
-                "id":   'M',
+                "id": 'M',
                 "name": this.vari[0].NMP_MESSAGE
             }, {
-                "id":   'P',
+                "id": 'P',
                 "name": this.vari[0].NMP_PREVENT
             }
         ]

@@ -20,7 +20,7 @@ import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/fin
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GridModule, FormsModule,
-        RouteCodeFindFormModule, GridView],
+        RouteCodeFindFormModule, GridView]
 })
 
 export class GridViewModule {};

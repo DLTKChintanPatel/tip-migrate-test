@@ -21,15 +21,15 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpSkipLotDomain;
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListConfig: TipGridConfig<any>;
-    ipSkipLotListGridHelper: GridHelper;
-    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>;
+    domain: IpSkipLotDomain,
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListConfig: TipGridConfig<any>,
+    ipSkipLotListGridHelper: GridHelper,
+    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>,
     ipSkipLotListService: IpSkipLotListService;
 
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
@@ -75,7 +75,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -109,10 +109,10 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
             this.domain.firstLoad = false;
             this.ipSkipListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.ipSkipListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
 
             e.component.endUpdate();

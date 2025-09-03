@@ -30,12 +30,12 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     ]
 })
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	dmTypeHistoryListGridContainer: string;
-	dmTypeHistoryListGenericName: string;
-	dmTypeHistoryList: DmTypeHist[];
-	dmTypeHistoryListGridConfig: TipGridConfig<DmTypeHist>;
-	commentAttachmentSetting: TipAttachmentSettings;
-	commentsForType: string;
+	dmTypeHistoryListGridContainer: string,
+	dmTypeHistoryListGenericName: string,
+	dmTypeHistoryList: DmTypeHist[],
+	dmTypeHistoryListGridConfig: TipGridConfig<DmTypeHist>,
+	commentAttachmentSetting: TipAttachmentSettings,
+	commentsForType: string,
 	gridHelper: GridHelper;
 	@ViewChild("dmTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("dmTypeHistoryAttachment") dmTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
@@ -80,8 +80,8 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
     loadDmTypeHistory(): void {
         let params = {
-            "businessUnit":      this.domain.dmType.businessUnit,
-            "dmType":            this.domain.dmType.dmTypeCode,
+            "businessUnit": this.domain.dmType.businessUnit,
+            "dmType": this.domain.dmType.dmTypeCode,
             "getDmTypeFromHist": true
         };
         this.dmTypeHistoryService.getDmTypeHistoryList(params).subscribe(data => {
@@ -96,15 +96,15 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
     initAttachmentBars(): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          true,
-            "moduleType":          "DM",
+            "isViewOnly": true,
+            "moduleType": "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentAttachmentSetting);
@@ -126,7 +126,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-			pageSize: 10,
+			pageSize: 10
 		};
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -165,14 +165,13 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
     loadCommentData(data: DmTypeHist): void {
         if (data && data.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "DM",
-                "rStatus":      "A",
-                "mtsn":         data.commentsMtsn,
+                "moduleType": "DM",
+                "rStatus": "A",
+                "mtsn": data.commentsMtsn,
                 "businessUnit": data.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dmTypeHistoryService.getMemo(memoRequestDto)
-                    .subscribe(data => {
+                this.dmTypeHistoryService.getMemo(memoRequestDto).subscribe(data => {
                         $("#commentsText").html(data.memoHtml);
                         this.commentsForType = data.memoHtml;
                     });

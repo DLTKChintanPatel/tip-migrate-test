@@ -12,20 +12,20 @@ export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED'
 })
 export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEventTypes, any> implements DomainInterface {
     
-    mapSource: DataSource;
-    active: boolean;
-    queryData: Query;
-    userData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (ChProductGroup)[];
-    currentGridDataResults: (ChProductGroup)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: ChProductGroup;
-    businessUnit: string;
-    viewOnly: boolean;
-    productGroupGridState: any;
+    mapSource: DataSource,
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (ChProductGroup)[],
+    currentGridDataResults: (ChProductGroup)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: ChProductGroup,
+    businessUnit: string,
+    viewOnly: boolean,
+    productGroupGridState: any,
     dataGrid: any;
 
     constructor () {
@@ -43,7 +43,7 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -111,11 +111,11 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     clear () {
         this.active = true;
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.recordEdited = false;

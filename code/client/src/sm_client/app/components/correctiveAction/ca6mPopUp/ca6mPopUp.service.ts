@@ -8,7 +8,7 @@ import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipTreeListColumn } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class Ca6mPopUpService {
     constructor(private angularDataService: AngularDataService) {}
@@ -28,12 +28,12 @@ export class Ca6mPopUpService {
             {
                 alignment: 'left',
                 dataField: 'codeId',
-                caption:   lang['CA_6M_POPUP_CODE']
+                caption: lang['CA_6M_POPUP_CODE']
             },
             {
                 alignment: 'center',
                 dataField: 'codeDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             }
         ];
         return columns;

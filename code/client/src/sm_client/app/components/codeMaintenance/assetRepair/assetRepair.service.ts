@@ -6,7 +6,7 @@ import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AssetRepairService {

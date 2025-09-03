@@ -25,6 +25,6 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         TipInfoDrilldownModule,
         RouterModule
         // MIGRATION: Angular Router will be configured separately
-        , TransferComponent],
+        , TransferComponent]
 })
 export class TransferModule { }

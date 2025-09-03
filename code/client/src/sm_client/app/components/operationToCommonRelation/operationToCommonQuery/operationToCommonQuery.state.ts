@@ -14,7 +14,7 @@ export const operationToCommonQueryState: Ng2StateDeclaration = { // declares th
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const operationToCommonQueryState: Ng2StateDeclaration = { // declares th
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/operationtocommonquery'])
+// this.router.navigate(['/operationtocommonquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('operationToCommonQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('operationToCommonQuery')]);

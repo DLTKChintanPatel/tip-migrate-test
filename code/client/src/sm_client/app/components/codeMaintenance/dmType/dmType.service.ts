@@ -7,7 +7,7 @@ import { DmTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmTypeService {
 

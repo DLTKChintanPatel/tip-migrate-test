@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CmEscalation
-    ],
+    ]
 })
 class CmEscalationModule { }
 

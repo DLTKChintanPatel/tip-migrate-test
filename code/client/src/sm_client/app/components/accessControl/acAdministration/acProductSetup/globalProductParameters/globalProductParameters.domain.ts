@@ -3,7 +3,7 @@ import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
@@ -14,29 +14,29 @@ export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RECORD_SAVED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GlobalProductParametersDomain extends EventQueueService<GlobalProductParametersDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (GSetupDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GSetupDTO;
-    currentSelectedRecordOriginal: GSetupDTO;
-    lastSelectedRecord: GSetupDTO;
-    originalGridData: (GSetupDTO) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GSetupDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GSetupDTO,
+    currentSelectedRecordOriginal: GSetupDTO,
+    lastSelectedRecord: GSetupDTO,
+    originalGridData: (GSetupDTO) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 
-    accessType: string;
-    saveDataDisable: boolean;
+    accessType: string,
+    saveDataDisable: boolean,
     historyVisible: boolean;
     latestGsetupSn?: number;
 
@@ -109,7 +109,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "name": "history",
                 "url": "app.accesscontrol.globalproductparameters.globalproductparametershistory",
                 "title": "HISTORY",
-                "isVisible":this.showHistory.bind(this)
+                "isVisible":this.showHistory.bind(this);
             }
         ]
     }

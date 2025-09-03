@@ -42,7 +42,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsAging extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -59,27 +59,27 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsAgingService: CaReportsAgingService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: QueryValues;
-    caTypes: string[];
-    caStatusList: (CaStatus) [];
-    caNumberMRUValues: string [];
-    partNumberMRUValues: string [];
-    commodityCodeMRUValues: string [];
-    poNumberMRUValues: string [];
-    locationMRUValues: string [];
-    supplierMRUValues: string [];
-    customerNumberMRUValues: string [];
-    contractMRUValues: string [];
-    factoryCodeMRUValues: string [];
-    assignedToMRUValues: string [];
-    projectMRUValues: string [];
-    programCodeMRUValues: string [];
+    caReportsAgingService: CaReportsAgingService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: QueryValues,
+    caTypes: string[],
+    caStatusList: (CaStatus) [],
+    caNumberMRUValues: string [],
+    partNumberMRUValues: string [],
+    commodityCodeMRUValues: string [],
+    poNumberMRUValues: string [],
+    locationMRUValues: string [],
+    supplierMRUValues: string [],
+    customerNumberMRUValues: string [],
+    contractMRUValues: string [],
+    factoryCodeMRUValues: string [],
+    assignedToMRUValues: string [],
+    projectMRUValues: string [],
+    programCodeMRUValues: string [],
     workCenterMRUValues: string [];
 
     locationFindFormComponent: LocationFindFormComponent;
@@ -295,29 +295,29 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             return;
         }
         let params: CaAgingReportRequestDTO = {
-            "caTypes":              this.record.caType,
-            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caSupPn":              this.record.caSupPn != undefined ? this.record.caSupPn : "",
-            "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":           this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":            this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatuses":           this.record.caStatus,
-            "groupBy":              this.record.groupBy,
-            "showInactiveCaTypes":      this.record.includeInactive,
+            "caTypes": this.record.caType,
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "caPo":                 this.record.caPo != undefined ? this.record.caPo !: "";
+            "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caSupPn":              this.record.caSupPn != undefined ? this.record.caSupPn !: "";
+            "caPn":                 this.record.caPn != undefined ? this.record.caPn !: "";
+            "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity !: "";
+            "caLocation":           this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "caContract":           this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":            this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":           this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "caStatuses": this.record.caStatus,
+            "groupBy": this.record.groupBy,
+            "showInactiveCaTypes": this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
-            "businessUnit":         this.userData.businessUnit,
-            "exportType":           this.domain.reportType,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
+            "businessUnit": this.userData.businessUnit,
+            "exportType": this.domain.reportType,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

@@ -18,10 +18,10 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();
-    zoom:number;
-    charDimData: charDimDataType;
-    moduleType:string;
-    attachment:any;
+    zoom: number,
+    charDimData: charDimDataType,
+    moduleType: string,
+    attachment: any,
     imageUrl:any;
     @ViewChild('critRecMeasurementPopUp', { static: false }) critRecMeasurementPopUp: ElementRef;
     constructor(public tipSharedService:TipSharedService, public sanitizer: DomSanitizer) {
@@ -44,7 +44,7 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
         ($(this.critRecMeasurementPopUp).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
         $(this.critRecMeasurementPopUp).on('show.bs.modal',  () =>{
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
 
@@ -62,8 +62,8 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
 
     okClicked() {
         let data = {
-            "truePosition":this.charDimData.truePosition,
-            "charDimData":JSON.stringify(this.charDimData)
+            "truePosition": this.charDimData.truePosition,
+            "charDimData": JSON.stringify(this.charDimData)
         }
         this.onOkClicked.emit(data);
     }

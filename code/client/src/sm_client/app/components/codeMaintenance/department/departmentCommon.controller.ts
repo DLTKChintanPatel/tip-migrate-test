@@ -10,7 +10,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import {DepartmentDomain} from "./department.domain";
 
 export class DepartmentCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     domain: DepartmentDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router){
         super(name, angularDataService, navigationService, departmentDomain, tipSharedService);

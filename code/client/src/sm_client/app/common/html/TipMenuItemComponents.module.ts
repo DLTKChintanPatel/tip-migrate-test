@@ -28,7 +28,7 @@ import { EnabledModulesComponent  } from './admin/userpref/enabledModules.compon
     declarations: [
     ],
     exports: [
-    ],
+    ]
 })
 class TipMenuItemComponentsModule { }
 

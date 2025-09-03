@@ -45,111 +45,111 @@ export type CreateTcModalRecord = {
     providedIn: "root"
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
-    ncResults: NcSQMListDTO[]; 
-    ncData: ExtendedNonconformanceDTO;
-    siState: string;
-    ncType: NcTypeExtDTO; 
-    isNcNonTraceble: boolean;
-    isNcLotControlled: boolean;
-    isNcSerialized: boolean;
-    highestLetter: string; 
-    isStateFromNcUIConfig: boolean;
-    currentNcRecordIndex: number;
-    currentGridResults: NcSQMListDTO[]; 
-    selectedListRow: NcSQMListDTO;
+    ncResults: NcSQMListDTO[],
+    ncData: ExtendedNonconformanceDTO,
+    siState: string,
+    ncType: NcTypeExtDTO,
+    isNcNonTraceble: boolean,
+    isNcLotControlled: boolean,
+    isNcSerialized: boolean,
+    highestLetter: string,
+    isStateFromNcUIConfig: boolean,
+    currentNcRecordIndex: number,
+    currentGridResults: NcSQMListDTO[],
+    selectedListRow: NcSQMListDTO,
     pwAdmin: NcPwadmin = {};
-    processEnabled: boolean;
-    reassignEnabled: boolean;
-    lockedNcsn: number;
-    modLinkList: string[];
-    currentSelectedLetter: string; 
-    currentSelectedLine: number; 
-    ncTypeObject: NcTypeExtDTO;
-    hasCaNumber: boolean;
-    ncRecord: Nonconform;
-    failedLinkedRecMessage: string;
-    childNcNotSaved: boolean;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    updateTcModalRecord: CreateTcModalRecord;
-    lockedByOther: boolean;
-    userData: any;
+    processEnabled: boolean,
+    reassignEnabled: boolean,
+    lockedNcsn: number,
+    modLinkList: string[],
+    currentSelectedLetter: string,
+    currentSelectedLine: number,
+    ncTypeObject: NcTypeExtDTO,
+    hasCaNumber: boolean,
+    ncRecord: Nonconform,
+    failedLinkedRecMessage: string,
+    childNcNotSaved: boolean,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    updateTcModalRecord: CreateTcModalRecord,
+    lockedByOther: boolean,
+    userData: any,
     memoMap: Map<string, string>;
-    ncProcessTypeList: NcProcessReport[];
-    ncTypeToNcProcessReportList: GetNcTypeToNcProcessReportTypeDTO[];
-    caPwAdmin: CaPwadmin;
-    userHasEditAccess: boolean;
-    startMs: number;
-    previousState: string
-    isShopFloorNc: boolean;
-    externalCreateFlag: boolean;
-    isNcUpdating: boolean;
-    isNcCreating: boolean;
-    isCustomDataLoading: boolean;
-    userHasViewAccessNcType: boolean;
-    relatedNcTypeAllowsEdit: boolean;
-    supplierRestrictionObj: SupplierRestrictionObj;
-    isNcCreateInit: boolean;
-    ncTypeModified: boolean;
-    recordLockStatusMessage: string;
-    externalDomain: ShopFloorExecutionDomain; 
-    dispositionManagerDispositionChanged: boolean;
-    sfeWorkOrder: ShopFloorWorkOrderItem;
-    sfeOperation: ShopFloorOperationInfo;
-    sfeClockState: SfeClock;
-    stateToReturn: string;
-    previousStateToReturn: string = null;
-    popupCodeSetupData: PopupSetupResponseDTO;
-    manufactuerList: GManufacturer[];
-    parentncsn: number;
-    ncRecordSaved: Nonconform;
-    isNcHoldOrRelUpdating: boolean;
-    assignedSerialListForTcUpdate: string[];
-    upperLevelsForTcUpdate: SnUpperLevel[];
-    currentUpperLevelForTcUpdate: SnUpperLevel;
-    subAssyPartNumberForTcUpdate: string;
-    subAssySerialNumberForTcUpdate: string;
-    currentIndexOfSerialForTcUpdate: number;
-    updateTcModalOpened: boolean;
-    updateConfigFromModalPromise: () => void;
-    updateNcType: () => void;
-    TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL: string;
-    REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
-    REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
-    REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
-    snPwAdmin: SnPwadmin;
-    listGridLoadModule: string;
-    showLine: boolean;
-    lastQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
+    ncProcessTypeList: NcProcessReport[],
+    ncTypeToNcProcessReportList: GetNcTypeToNcProcessReportTypeDTO[],
+    caPwAdmin: CaPwadmin,
+    userHasEditAccess: boolean,
+    startMs: number,
+    previousState: string,
+    isShopFloorNc: boolean,
+    externalCreateFlag: boolean,
+    isNcUpdating: boolean,
+    isNcCreating: boolean,
+    isCustomDataLoading: boolean,
+    userHasViewAccessNcType: boolean,
+    relatedNcTypeAllowsEdit: boolean,
+    supplierRestrictionObj: SupplierRestrictionObj,
+    isNcCreateInit: boolean,
+    ncTypeModified: boolean,
+    recordLockStatusMessage: string,
+    externalDomain: ShopFloorExecutionDomain,
+    dispositionManagerDispositionChanged: boolean,
+    sfeWorkOrder: ShopFloorWorkOrderItem,
+    sfeOperation: ShopFloorOperationInfo,
+    sfeClockState: SfeClock,
+    stateToReturn: string,
+    previousStateToReturn: string = null,
+    popupCodeSetupData: PopupSetupResponseDTO,
+    manufactuerList: GManufacturer[],
+    parentncsn: number,
+    ncRecordSaved: Nonconform,
+    isNcHoldOrRelUpdating: boolean,
+    assignedSerialListForTcUpdate: string[],
+    upperLevelsForTcUpdate: SnUpperLevel[],
+    currentUpperLevelForTcUpdate: SnUpperLevel,
+    subAssyPartNumberForTcUpdate: string,
+    subAssySerialNumberForTcUpdate: string,
+    currentIndexOfSerialForTcUpdate: number,
+    updateTcModalOpened: boolean,
+    updateConfigFromModalPromise: () => void,
+    updateNcType: () => void,
+    TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL: string,
+    REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string,
+    REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string,
+    REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string,
+    snPwAdmin: SnPwadmin,
+    listGridLoadModule: string,
+    showLine: boolean,
+    lastQuery: QueryBuilderQueryType,
+    qfQuery: QueryBuilderQueryType,
     ncDispositionHidden: boolean;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
-    ncLineItemSaved: NclineD;
-    ncDataSaved: NonconformanceDTO;
-    savedOvrWriteTaskPlan: boolean;
-    fromPartSerialModal: boolean = false;
+    ncLineItemSaved: NclineD,
+    ncDataSaved: NonconformanceDTO,
+    savedOvrWriteTaskPlan: boolean,
+    fromPartSerialModal: boolean = false,
     partSerialModalParentNc: number;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
-	firstLetterAdded: boolean;
-	addedNewLine: boolean;
-    stepOrderOkClick: Function;
-    topicSubscribers: any[] = [];
+	firstLetterAdded: boolean,
+	addedNewLine: boolean,
+    stepOrderOkClick: Function,
+    topicSubscribers: any[] = [],
     displayLabelID: {
-        "supplier":     string;
-        "siteCode":     string;
-        "manufacturer": string;
-        "location":     string;
-        "factoryCode":  string;
-        "programCode":  string;
-        "wdsProject":   string;
-        "contract":     string;
-        "poNumber":     string;
-        "partFamily":   string;
-        "partRevision": string;
-        "lotResult":    string 
+        "supplier": string,
+        "siteCode": string,
+        "manufacturer": string,
+        "location": string,
+        "factoryCode": string,
+        "programCode": string,
+        "wdsProject": string,
+        "contract": string,
+        "poNumber": string,
+        "partFamily": string,
+        "partRevision": string,
+        "lotResult": string 
     };
     headerInfo: {
         revision?: number;
@@ -173,22 +173,22 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         ncPn?: string;
         workOrder?: string;
     };
-    lineItemUpdated: boolean;
-    ignoreUrl: boolean;
-    saveDispositionCalled: boolean;
-    isDoneButtonClicked: boolean;
-    gridSettings: any;
-    parentStateToReturn: string;
-    modLinkNc: string;
-    isHistoryModalOpen: boolean;
-    popupOkClickedData: popupOkClickType;
-    defaultContacts: SupplierContactDTO[];
+    lineItemUpdated: boolean,
+    ignoreUrl: boolean,
+    saveDispositionCalled: boolean,
+    isDoneButtonClicked: boolean,
+    gridSettings: any,
+    parentStateToReturn: string,
+    modLinkNc: string,
+    isHistoryModalOpen: boolean,
+    popupOkClickedData: popupOkClickType,
+    defaultContacts: SupplierContactDTO[],
     isRecordRefreshing: boolean = false;
     
-    ncListForDownload: NcSQMListDTO[];
+    ncListForDownload: NcSQMListDTO[],
     copyNcTaskPlan: boolean = false;
-    isFromChildNc: boolean;
-	lastInsertedTempTpsn: number;
+    isFromChildNc: boolean,
+	lastInsertedTempTpsn: number,
     readOnlyForSupplierRestrictedUser: boolean;
 
     constructor () {
@@ -196,24 +196,24 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.isStateFromNcUIConfig = false;
         this.modLinkList = [ 'NC', 'CH', 'RI', 'IP' ];
         this.displayLabelID  = {
-            "supplier":     'SUPPLIER',
-            "siteCode":     'SITE_CODE',
+            "supplier": 'SUPPLIER',
+            "siteCode": 'SITE_CODE',
             "manufacturer": 'MANUFACTURER',
-            "location":     'LOCATION_CODE',
-            "factoryCode":  'FACTORY_CODE',
-            "programCode":  'PROGRAM_CODE',
-            "wdsProject":   'PROJECT',
-            "contract":     'CONTRACT',
-            "poNumber":     'PO_NUMBER',
-            "partFamily":   'PART_FAMILY',
+            "location": 'LOCATION_CODE',
+            "factoryCode": 'FACTORY_CODE',
+            "programCode": 'PROGRAM_CODE',
+            "wdsProject": 'PROJECT',
+            "contract": 'CONTRACT',
+            "poNumber": 'PO_NUMBER',
+            "partFamily": 'PART_FAMILY',
             "partRevision": 'PART_REVISION',
-            "lotResult":    'INSPECTORS_REMARKS'
+            "lotResult": 'INSPECTORS_REMARKS'
         };
         this.clear();
     }
     
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

@@ -34,13 +34,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         FormsModule,
         PartCriticalityFindFormComponent
-    ],    
+    ]    
     
 })
 export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
-    traceableBOMQueryService: TraceableBOMQueryService
-    domain: TraceableBOMDomain
+    traceableBOMQueryService: TraceableBOMQueryService,
+    domain: TraceableBOMDomain,
     softwareTypes: any = {};
     itemTypes: any = {};
     screenIsViewOnly: boolean;
@@ -92,7 +92,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         }
         let params: TcBOMUpperQueryRequestDTO = {
             ...this.domain.query,
-            "businessUnit":         this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "allowMaxRecordsLimit": true
         };
 
@@ -121,7 +121,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomupperlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomupperlist')]);
                 this.loadTraceableConfiguration();
             }
         });
@@ -144,13 +144,13 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         traceCodeStates.forEach(traceCodeState => {
             if (params.hasOwnProperty(traceCodeState)) {
                 switch (params[traceCodeState]) {
-                    case true:
+                    case true:;
                         params[traceCodeState] = 'T';
                         break;
-                    case false:
+                    case false:;
                         params[traceCodeState] = 'F';
                         break;
-                    case undefined:
+                    case undefined:;
                         params[traceCodeState] = null;
                 }
             }

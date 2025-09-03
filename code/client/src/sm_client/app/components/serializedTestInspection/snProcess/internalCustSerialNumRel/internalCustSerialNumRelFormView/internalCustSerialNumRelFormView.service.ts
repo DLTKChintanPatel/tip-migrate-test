@@ -7,7 +7,7 @@ import {GetTraceStatusInternCustSnRelHistRequestDTO} from "src/sm_client/app/com
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class internalCustSerialNumRelFormViewService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -27,109 +27,109 @@ export class internalCustSerialNumRelFormViewService {
     getHistoryListGridColumns(lang: Map<string, string>){
         let columns: Array<TipGridColumn>  = [
             {
-				"id":	'internalCustSerialNumRelFormViewGrid1',
+				"id": 'internalCustSerialNumRelFormViewGrid1',
                 alignment: 'center',
                 dataField: 'operator',
                 caption: lang["OPERATOR"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid2',
+				"id": 'internalCustSerialNumRelFormViewGrid2',
                 alignment: 'center',
                 dataField: 'operatorName',
                 caption: lang["OPERATOR_NAME"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid3',
+				"id": 'internalCustSerialNumRelFormViewGrid3',
                 alignment: 'center',
                 dataField: 'revision',
                 caption: lang["REVISION"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid4',
+				"id": 'internalCustSerialNumRelFormViewGrid4',
                 alignment: 'center',
                 dataField: 'serialnum',
                 caption: lang["INTERNAL_SERIAL_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid5',
+				"id": 'internalCustSerialNumRelFormViewGrid5',
                 alignment: 'center',
                 dataField: 'assignRevision',
                 caption: lang["ASSIGN_REVISION"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid6',
+				"id": 'internalCustSerialNumRelFormViewGrid6',
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang["PART_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid7',
+				"id": 'internalCustSerialNumRelFormViewGrid7',
                 alignment: 'center',
                 dataField: 'modelNumber',
                 caption: lang["MODEL_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid8',
+				"id": 'internalCustSerialNumRelFormViewGrid8',
                 alignment: 'center',
                 dataField: 'workOrder',
                 caption: lang["WORK_ORDER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid9',
+				"id": 'internalCustSerialNumRelFormViewGrid9',
                 alignment: 'center',
                 dataField: 'custSerialNumber',
                 caption: lang["CUSTOMER_SERIAL_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid10',
+				"id": 'internalCustSerialNumRelFormViewGrid10',
                 alignment: 'center',
                 dataField: 'assetId',
                 caption: lang["ASSET_ID"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid11',
+				"id": 'internalCustSerialNumRelFormViewGrid11',
                 alignment: 'center',
                 dataField: 'salesOrderNum',
                 caption: lang["SALES_ORDER_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid12',
+				"id": 'internalCustSerialNumRelFormViewGrid12',
                 alignment: 'center',
                 dataField: 'assetNumber',
                 caption: lang["ASSET_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid13',
+				"id": 'internalCustSerialNumRelFormViewGrid13',
                 alignment: 'center',
                 dataField: 'project',
                 caption: lang["PROJECT"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid14',
+				"id": 'internalCustSerialNumRelFormViewGrid14',
                 alignment: 'center',
                 dataField: 'contract',
                 caption: lang["CONTRACT"]
             },
              {
-				"id":	'internalCustSerialNumRelFormViewGrid15',
+				"id": 'internalCustSerialNumRelFormViewGrid15',
                 alignment: 'center',
                 dataField: 'contractLine',
                 caption: lang["CONTRACT_LINE"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid16',
+				"id": 'internalCustSerialNumRelFormViewGrid16',
                 alignment: 'center',
                 dataField: 'customerNumber',
                 caption: lang["CUSTOMER_NUMBER"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid17',
+				"id": 'internalCustSerialNumRelFormViewGrid17',
                 alignment: 'center',
                 dataField: 'lastOperation',
                 caption: lang["LAST_OPERATION"]
             },
             {
-				"id":	'internalCustSerialNumRelFormViewGrid18',
+				"id": 'internalCustSerialNumRelFormViewGrid18',
                 alignment: 'center',
                 dataField: 'locateCode',
                 caption: lang["LOCATION_CODE"]

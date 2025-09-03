@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         Action
-    ],
+    ]
 })
 class ActionModule { }
 

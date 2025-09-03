@@ -31,13 +31,13 @@ export class SnParamsOperationRoutes extends SnParamsCommonController implements
     private snParamsOperationRoutesService: SnParamsOperationRoutesService, snParamsService: SnParamsService) {
         super("snParamsOperationRoutesModule", domain, tipSharedService, snParamsService);
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }
@@ -59,19 +59,19 @@ export class SnParamsOperationRoutes extends SnParamsCommonController implements
     operationFindFormGridClickOK(selectedRows: OperationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             switch (this.opCodeFfFrom) {
-                case "A":
+                case "A":;
                     this.domain.selectedListRow.dfltLabelOpCode = selectedRows[0].operationCode;
                     break;
-                case "R":
+                case "R":;
                     this.domain.selectedListRow.dfltReAsgnOpcde = selectedRows[0].operationCode;
                     break;
-                case "U":
+                case "U":;
                     this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode;
                     break;
-                case "S":
+                case "S":;
                     this.domain.selectedListRow.dfltScrapOpCode = selectedRows[0].operationCode;
                     break;
-                default:
+                default:;
                     break;
             }
             this.dataChanged();

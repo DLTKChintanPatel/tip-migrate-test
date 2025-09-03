@@ -28,25 +28,25 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         GridComponent,
         FormsModule,
         TaskPlanTemplateFindFormComponent
-    ],    
+    ]    
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeTaskPlanTempRelDTO, ApqTypeDomain, ApqTypeRelTaskPlanTemplateService> {
 
-    domain: ApqTypeDomain;
-    fromModule: string;
-    relationService: ApqTypeRelTaskPlanTemplateService;
-    selectedRelationIndex: number;
-    selectedRelation: ApqTypeTaskPlanTempRelDTO;
-    selectedRelationOriginalData: ApqTypeTaskPlanTempRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: ApqTypeTaskPlanTempRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<ApqTypeTaskPlanTempRelDTO>;
-    gridContainer: string;
+    domain: ApqTypeDomain,
+    fromModule: string,
+    relationService: ApqTypeRelTaskPlanTemplateService,
+    selectedRelationIndex: number,
+    selectedRelation: ApqTypeTaskPlanTempRelDTO,
+    selectedRelationOriginalData: ApqTypeTaskPlanTempRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: ApqTypeTaskPlanTempRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<ApqTypeTaskPlanTempRelDTO>,
+    gridContainer: string,
     gridContainerGenericName: string;
     @ViewChild("apqTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
     @ViewChild(TaskPlanTemplateFindFormComponent) taskPlanTemplateFindForm: TaskPlanTemplateFindFormComponent;
@@ -120,7 +120,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeTaskPlanTempRelDTO;
             ApqTypeDomain, ApqTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

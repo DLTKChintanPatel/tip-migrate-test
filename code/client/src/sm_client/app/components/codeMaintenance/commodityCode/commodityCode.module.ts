@@ -35,7 +35,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CommodityCode
-    ],
+    ]
 })
 class CommodityCodeModule { }
 

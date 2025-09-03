@@ -23,10 +23,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],})
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{
-    programCodeQueryService: ProgramCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: ProgramCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    programCodeQueryService: ProgramCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: ProgramCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
     constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -66,17 +66,16 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProgramCodeListRequestDTO = {
-            "programCode":         this.domain.userData.programCode,
-            "programDesc":         this.domain.userData.programDesc,
-            "appliesToFracas":     this.domain.userData.appliesToFracas == true ? "T" : this.domain.userData.appliesToFracas == false ? "F" : null,
-            "useAutogenTraceInRi": this.domain.userData.useAutogenTraceInRi == true ? "T" : this.domain.userData.useAutogenTraceInRi == false ? "F" : null,
-            "useProgramMrbAppr":   this.domain.userData.useProgramMrbAppr == true ? "T" : this.domain.userData.useProgramMrbAppr == false ? "F" : null,
-            "rStatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "programCode": this.domain.userData.programCode,
+            "programDesc": this.domain.userData.programDesc,
+            "appliesToFracas":     this.domain.userData.appliesToFracas == true ? "T" : this.domain.userData.appliesToFracas == false ? "F" !: null;
+            "useAutogenTraceInRi": this.domain.userData.useAutogenTraceInRi == true ? "T" : this.domain.userData.useAutogenTraceInRi == false ? "F" !: null;
+            "useProgramMrbAppr":   this.domain.userData.useProgramMrbAppr == true ? "T" : this.domain.userData.useProgramMrbAppr == false ? "F" !: null;
+            "rStatus":             this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.programCodeQueryService.getProgramCodeList( params )
-            .subscribe( data => {
+        this.programCodeQueryService.getProgramCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getProgramCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -11,7 +11,7 @@ import { IpCommodityToCommonCritRequestDTO } from "src/sm_client/app/common/data
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {
 
-    domain: IpCommodityToCommonRelationDomain;
+    domain: IpCommodityToCommonRelationDomain,
     ipCommodityToCommonRelationService: CommodityToCommonRelationService;
 
     constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, navigationService: NavigationService, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
@@ -30,9 +30,9 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
     loadIpCommodityCommonCriteriaListFromDb () {
         if ( this.domain.currentSelectedRecord ) {
             let params: IpCommodityToCommonCritRequestDTO = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.ipCommodityToCommonRelationService.getIpCommodityToCommonCriteriaList( params )).then( data =>{
                 if ( data.message ) {

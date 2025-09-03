@@ -40,14 +40,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent
     ],})
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
-    mtbfReportingService: MtbfReportingService;
-    angularDataService: AngularDataService;
-    domain: SnReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: MtbfReportingRecord;
-    vari: any[];
-    readOnly: boolean;
+    mtbfReportingService: MtbfReportingService,
+    angularDataService: AngularDataService,
+    domain: SnReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: MtbfReportingRecord,
+    vari: any[],
+    readOnly: boolean,
     segmentTypeList: { id: string; name: string; }[];
     eventTypeList: string[];
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
@@ -133,7 +133,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     validate() {
         let result = {
-            "success":  true,
+            "success": true,
             "messages": []
         };
 
@@ -167,10 +167,10 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
         let params : MtbfReportingRequestDTO = {
             ...this.record,
-            "reportType":   this.record.reportType,
-            "dataSource":   this.record.dataSource,
-            "orderBy":      this.record.orderBy,
-            "businessUnit": this.userData.businessUnit,
+            "reportType": this.record.reportType,
+            "dataSource": this.record.dataSource,
+            "orderBy": this.record.orderBy,
+            "businessUnit": this.userData.businessUnit
         };
 
         dateFields.forEach(fieldName => {
@@ -187,7 +187,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null
         });
 
         this.record.reportType = "Hours";
@@ -200,7 +200,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
             this.eventTypeList = [ "" ];
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":      'A'
+                "rStatus": 'A'
             };
             return this.mtbfReportingService.getEventList(params).subscribe(data => {
                 if (data.message) {
@@ -217,10 +217,10 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     validatePartNumber () {
         if (this.record.partNumber) {
             let params : FindPartNumberRequestDTO = {
-                "partNumber":             this.record.partNumber,
+                "partNumber": this.record.partNumber,
                 "intervalControlledItem": 'T',
-                "availableForMtbf":       'T',
-                "businessUnit":           this.userData.businessUnit
+                "availableForMtbf": 'T',
+                "businessUnit": this.userData.businessUnit
             };
             this.mtbfReportingService.getPartNumberList(params).subscribe(data => {
                 if (data.message) {
@@ -249,8 +249,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openProductGroupFindForm() {
-        this.productGroupFindForm.loadComponent()
-            .then(element => {
+        this.productGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -277,8 +276,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         let params = {
             "forceAvailableForMtbf": true
         };
-        this.partNumberFindFormComponent.loadComponent()
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false,params);
         });
     }
@@ -291,8 +289,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.loadComponent()
-        .then(component => {
+        this.programFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -304,8 +301,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent()
-        .then(component => {
+        this.commodityFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

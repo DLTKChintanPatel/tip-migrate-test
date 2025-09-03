@@ -45,18 +45,18 @@ export interface ExtdAddMaterialAllocationToGridResponseDTO extends Omit<AddMate
     providedIn: 'root'
 })
 export class MaterialAllocationDomain implements DomainInterface {
-    metarialAllocationEdited: boolean;
+    metarialAllocationEdited: boolean,
     upperGridData: ExtdMaterialAllocationWorkOrderDTO[] = [];
     lowerGridData: ExtdMaterialAllocationDTO[] = [];
     currentUpperSelectedRecord: ExtdMaterialAllocationWorkOrderDTO = {};
     currentLowerSelectedRecord: ExtdMaterialAllocationDTO = {};
-    unassignedMap: any;
-    assignedMap: any;
-    scrappedMap: any;
-    allocCount: number;
-    isScreenReadOnly: boolean;
-    canSubmit: boolean;
-    totalQtyToAllocate: number;
+    unassignedMap: any,
+    assignedMap: any,
+    scrappedMap: any,
+    allocCount: number,
+    isScreenReadOnly: boolean,
+    canSubmit: boolean,
+    totalQtyToAllocate: number,
     userData: any;
     constructor() {
         this.clear();

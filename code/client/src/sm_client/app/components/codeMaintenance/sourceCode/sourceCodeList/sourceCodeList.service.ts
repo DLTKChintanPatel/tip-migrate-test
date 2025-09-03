@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SourceCodeListService {
@@ -13,36 +13,36 @@ export class SourceCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'sourceCodeListGrid1',
+				"id": 'sourceCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'sourceCode',
-                "caption":   lang['SOURCE_CODE']
+                "caption": lang['SOURCE_CODE']
             },
             {
-				"id":	'sourceCodeListGrid2',
+				"id": 'sourceCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'sourceDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'sourceCodeListGrid3',
+				"id": 'sourceCodeListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'sourceCodeListGrid4',
+				"id": 'sourceCodeListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'sourceCodeListGrid5',
+				"id": 'sourceCodeListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang['DATE_REVISED']
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang['DATE_REVISED']
             }
         ];
         return columns;

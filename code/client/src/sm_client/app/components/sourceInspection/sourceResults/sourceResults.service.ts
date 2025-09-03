@@ -22,7 +22,7 @@ export class SourceResultsService {
     constructor(private angularDataService: AngularDataService) {};
 
     saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync) {
-        return this.angularDataService.saveInspection(saveRequest, hideLoadPanel, sync)
+        return this.angularDataService.saveInspection(saveRequest, hideLoadPanel, sync);
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
@@ -112,33 +112,33 @@ export class SourceResultsService {
             {
                 
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'critCode',
-                "caption":      lang.CRITERIA_CODE
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption": lang.CRITERIA_CODE
             },
             {
                 
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption": lang.DESCRIPTION
             },
             {
                
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'serialNumber',
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'serialNumber',
                 "caption": lang.SERIAL_NUMBERS
             },
             {
                
-                "alignment":    'center',
-                "dataField":    'measure',
-                "dataType":     'number',
-                "caption":      lang.VARIABLE_ACTUAL,
+                "alignment": 'center',
+                "dataField": 'measure',
+                "dataType": 'number',
+                "caption": lang.VARIABLE_ACTUAL,
                 "cellTemplate":  (cellElement, options) =>  {
                     const container = $(cellElement);
                     if (options.data.measurementType === 'V') {
@@ -151,9 +151,9 @@ export class SourceResultsService {
             },
             {
                
-                "alignment":    'center',
-                "dataField":    'attribute',
-                "caption":      lang.PASS_FAIL,
+                "alignment": 'center',
+                "dataField": 'attribute',
+                "caption": lang.PASS_FAIL,
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data.measurementType === 'A') {
@@ -165,27 +165,27 @@ export class SourceResultsService {
                 }
             },
             {
-                "alignment":    'center',
+                "alignment": 'center',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataField":    'specMin',
-                "caption":      lang.MINIMUM
+                "cssClass": 'readonly',
+                "dataField": 'specMin',
+                "caption": lang.MINIMUM
             },
             {
-                "alignment":    'center',
-                "dataField":    'specMax',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'specMax',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.MAXIMUM
+                "caption": lang.MAXIMUM
             },
             {
               
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'target',
-                "dataType":     'number',
-                "caption":      lang.TARGET,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'target',
+                "dataType": 'number',
+                "caption": lang.TARGET,
                 "cellTemplate":  (cellElement, options) =>  {
                     const container = $(cellElement);
                     container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
@@ -194,16 +194,16 @@ export class SourceResultsService {
             {
               
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'sampleSize',
-                "caption":      lang.SAMPLE_QTY,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'sampleSize',
+                "caption": lang.SAMPLE_QTY
             },
             {
               
-                "alignment":    'center',
-                "dataField":    'measurePassQty',
-                "caption":      lang.PASS_QTY,
+                "alignment": 'center',
+                "dataField": 'measurePassQty',
+                "caption": lang.PASS_QTY,
                 "cellTemplate":  (cellElement, options) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data.measurePassQty;
@@ -214,9 +214,9 @@ export class SourceResultsService {
             },
             {
                
-                "alignment":    'center',
-                "dataField":    'measureFailQty',
-                "caption":      lang.FAIL_QTY,
+                "alignment": 'center',
+                "dataField": 'measureFailQty',
+                "caption": lang.FAIL_QTY,
                 "cellTemplate":  (cellElement, options) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data.measureFailQty;
@@ -227,8 +227,8 @@ export class SourceResultsService {
             },
             {
                
-                "alignment":    'center',
-                "dataField":    'operationStatus',
+                "alignment": 'center',
+                "dataField": 'operationStatus',
                 "cellTemplate": (cellElement, options) => {  //Hide for non complete row
                     const container = $(cellElement);
                     let o = options.data;
@@ -252,12 +252,12 @@ export class SourceResultsService {
                         container[0].innerText = options.data.operationStatus;
                     }
                 },
-                "caption": lang.STATUS,
+                "caption": lang.STATUS
             },
             {
            
-                "alignment":    'center',
-                "dataField":    'defectCode',
+                "alignment": 'center',
+                "dataField": 'defectCode',
                 "cellTemplate": (cellElement, options) => {  //Hide for non complete row
                     const container = $(cellElement);
                     let o = options.data;
@@ -270,17 +270,17 @@ export class SourceResultsService {
             {
                
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'rowOrder',
-                "caption":      lang.ROW_ORDER
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'rowOrder',
+                "caption": lang.ROW_ORDER
             },
             {
          
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'piece',
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'piece',
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data.serialAutoPop) {
@@ -292,10 +292,10 @@ export class SourceResultsService {
             },
             {
                 "allowEditing": false,
-                "caption":      'Failed Row',
-                "cssClass":     'readonly',
-                "dataField":    'failed',
-                "visible":      false
+                "caption": 'Failed Row',
+                "cssClass": 'readonly',
+                "dataField": 'failed',
+                "visible": false
             }
         ];
      
@@ -358,21 +358,21 @@ export class SourceResultsService {
     getSiIdentificationData(params, lockRecord) {
         let userData = this.angularDataService.getUser().getUserData();
         let request: SiIdentificationRequestDTO = {
-            "risn":                     params.risn,
-            "supplier":                 params.supplier,
-            "siteCode":                 params.siteCode,
-            "businessUnit":             userData.businessUnit,
-            "masterBusinessUnit":       userData.masterBusinessUnit,
-            "lotQty":                   params.lotQty,
-            "whoModified":              userData.loginId,
-            "poNumber":                 params.poNumber,
-            "poLine":                   params.lineNumber,
-            "partNumber":               params.partNumber,
-            "manufacturer":             params.manufacturer,
-            "inspStatus":               params.inspStatus,
+            "risn": params.risn,
+            "supplier": params.supplier,
+            "siteCode": params.siteCode,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "lotQty": params.lotQty,
+            "whoModified": userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "manufacturer": params.manufacturer,
+            "inspStatus": params.inspStatus,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            "securityGroups":           userData.securityGroups,
-            "lockRecord":               lockRecord
+            "securityGroups": userData.securityGroups,
+            "lockRecord": lockRecord
 
         };
 
@@ -398,12 +398,12 @@ export class SourceResultsService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "caption":   lang.STANDARD_TEXT_CODE
+                "caption": lang.STANDARD_TEXT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

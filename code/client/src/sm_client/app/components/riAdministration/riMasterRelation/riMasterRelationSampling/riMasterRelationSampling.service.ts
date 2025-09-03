@@ -8,7 +8,7 @@ import { RiSampleLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/data
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiMasterRelationSamplingService {
     angularDataService: AngularDataService;
@@ -44,20 +44,20 @@ export class RiMasterRelationSamplingService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riMasterRelationSamplingGrid1',
+				"id": 'riMasterRelationSamplingGrid1',
                 alignment: 'center',
                 dataField: 'planCode',
                 caption: lang['SAMPLE_METHOD']
             },
             {
-				"id":	'riMasterRelationSamplingGrid2',
+				"id": 'riMasterRelationSamplingGrid2',
                 alignment: 'center',
                 dataField: 'useAsSamp',
                 caption: lang['RECORD_USED_IN_SAMPLING'],
                 allowEditing: true
             },
             {
-				"id":	'riMasterRelationSamplingGrid3',
+				"id": 'riMasterRelationSamplingGrid3',
                 alignment: 'center',
                 dataField: 'currLevel',
                 caption: lang['CURRENT_LEVEL'],
@@ -65,28 +65,28 @@ export class RiMasterRelationSamplingService {
 
             },
             {
-				"id":	'riMasterRelationSamplingGrid4',
+				"id": 'riMasterRelationSamplingGrid4',
                 alignment: 'center',
                 dataField: 'changeDirection',
                 caption: lang['CHANGE_DIRECTION'],
                 allowEditing: false
             },
             {
-				"id":	'riMasterRelationSamplingGrid5',
+				"id": 'riMasterRelationSamplingGrid5',
                 alignment: 'center',
                 dataField: 'prevLevel',
                 caption: lang['PREVISOUS_LEVEL'],
                 allowEditing: false
             },
             {
-				"id":	'riMasterRelationSamplingGrid6',
+				"id": 'riMasterRelationSamplingGrid6',
                 alignment: 'center',
                 dataField: 'changeId',
                 caption: lang['REVISED_BY'],
                 allowEditing: false
             },
             {
-				"id":	'riMasterRelationSamplingGrid7',
+				"id": 'riMasterRelationSamplingGrid7',
                 alignment: 'center',
                 dataField: 'changeDate',
                 caption: lang['DATE_REVISED'],
@@ -94,7 +94,7 @@ export class RiMasterRelationSamplingService {
                 allowEditing: false
             },
             {
-				"id":	'riMasterRelationSamplingGrid8',
+				"id": 'riMasterRelationSamplingGrid8',
                 alignment: 'center',
                 dataField: 'changeReason',
                 caption: lang['REASON_CHANGED'],
@@ -102,14 +102,14 @@ export class RiMasterRelationSamplingService {
 
             },
             {
-				"id":	'riMasterRelationSamplingGrid9',
+				"id": 'riMasterRelationSamplingGrid9',
                 alignment: 'center',
                 dataField: 'currLvlRev',
                 caption: lang['CURRENT_LEVEL_REVISION'],
                 allowEditing: false
             },
             {
-				"id":	'riMasterRelationSamplingGrid10',
+				"id": 'riMasterRelationSamplingGrid10',
                 alignment: 'center',
                 dataField: 'discontinue',
                 caption: lang['DISCONTINUE'],

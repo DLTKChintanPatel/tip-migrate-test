@@ -19,15 +19,15 @@ export class FindFormTextAttachmentUtils {
 
     static getDefaultFindFormAttachmentSettings(moduleType: TipAttachmentModuleType, userData: any) {
         let attachmentSettings : TipAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          moduleType,
+            "isViewOnly": true,
+            "moduleType": moduleType,
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         return this.setupAttachBars(attachmentSettings, userData);
     }

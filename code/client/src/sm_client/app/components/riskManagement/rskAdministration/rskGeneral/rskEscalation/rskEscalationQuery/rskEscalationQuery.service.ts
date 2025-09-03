@@ -6,7 +6,7 @@ import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RskEscalationQueryService {

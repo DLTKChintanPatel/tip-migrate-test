@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class CapabilityCodeQuery extends BaseComponentController {
-    capabilityCodeQueryService: CapabilityCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CapabilityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    capabilityCodeQueryService: CapabilityCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CapabilityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(capabilityCodeQueryService: CapabilityCodeQueryService, angularDataService: AngularDataService, 
@@ -46,8 +46,7 @@ export class CapabilityCodeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.capabilityCodeQueryService.getCapabilityCodeList(params)
-            .subscribe(data => {
+        this.capabilityCodeQueryService.getCapabilityCodeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

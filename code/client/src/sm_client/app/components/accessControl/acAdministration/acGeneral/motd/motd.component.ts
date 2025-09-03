@@ -21,11 +21,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         GenericCodeMaintenanceTabsComponent, CommonModule
-    ],
+    ]
     
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     motdService: MotdService;
 
     constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -88,12 +88,12 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     getDefaultValuesForExtension(motdData) {
         return {
             "businessUnit": motdData.businessUnit,
-            "motdSn":       motdData.motdSn,
-            "gmotdPk":      motdData.gmotdPk,
+            "motdSn": motdData.motdSn,
+            "gmotdPk": motdData.gmotdPk,
             "appliesToApq": false,
             "appliesToRsk": false,
             "appliesToFme": false,
-            "appliesToCm":  false,
+            "appliesToCm": false
         };
     }
 
@@ -133,8 +133,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -172,7 +171,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: {} });
     }
 
     saveChanges() {

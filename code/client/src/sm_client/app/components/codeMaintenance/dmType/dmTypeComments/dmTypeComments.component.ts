@@ -24,11 +24,11 @@ import { DmTypeService } from '../dmType.service';
     ]
 })
 export class DmTypeComments extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean;
-    commentAttachmentSetting: TipAttachmentSettings;
-    screenIsViewOnly: boolean;
-    gridCanEdit: boolean;
-    isScreenReadOnlyGrid: boolean;
+	hasSavedAttachmentBars: boolean,
+    commentAttachmentSetting: TipAttachmentSettings,
+    screenIsViewOnly: boolean,
+    gridCanEdit: boolean,
+    isScreenReadOnlyGrid: boolean,
     commentsForType: string;
     @ViewChild("dmTypeCommentsAttachment") dmTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -90,15 +90,15 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
 
     initAttachmentBars(): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "DM",
+            "isViewOnly": this.screenIsViewOnly,
+            "moduleType": "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
@@ -110,15 +110,14 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         this.commentAttachmentSetting.businessUnit = dmType.businessUnit;
         if (dmType && dmType.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "DM",
-                "rStatus":      "A",
-                "mtsn":         dmType.commentsMtsn,
+                "moduleType": "DM",
+                "rStatus": "A",
+                "mtsn": dmType.commentsMtsn,
                 "businessUnit": dmType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.dmTypeCommentsService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.commentsForType = data.memoHtml;
+                this.dmTypeCommentsService.getMemo( memoRequestDto ).subscribe( data => {
+                        this.commentsForType = data.memoHtml
                     } );
             } else {
                 this.commentsForType = "";

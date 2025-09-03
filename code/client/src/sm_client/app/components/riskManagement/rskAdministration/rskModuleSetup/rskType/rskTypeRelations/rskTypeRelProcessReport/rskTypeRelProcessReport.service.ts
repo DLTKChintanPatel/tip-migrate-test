@@ -15,7 +15,7 @@ import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from 'src/sm_client/
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeRelProcessReportService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -42,38 +42,38 @@ export class RskTypeRelProcessReportService implements RelationTabServiceInterfa
             {
                 "alignment": 'center',
                 "dataField": 'reportSetupType',
-                "caption":   lang["REPORT_SETUP_TYPE"],
+                "caption": lang["REPORT_SETUP_TYPE"],
                 "lookup":    {
                     "dataSource": processReportTypes
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang["REVISED_BY"],
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang["REVISED_BY"],
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "format":       'MM/dd/yyyy HH:mm:ss',
-                "caption":      lang["DATE_REVISED"],
-                "dataType":     'date',
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang["DATE_REVISED"],
+                "dataType": 'date',
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

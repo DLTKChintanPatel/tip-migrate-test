@@ -12,20 +12,20 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiMaintainLocByInspectionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintainLocByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiMaintainLocByInspDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiMaintainLocByInspDTO;
-    originalGridData: (RiMaintainLocByInspDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiMaintainLocByInspDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiMaintainLocByInspDTO,
+    originalGridData: (RiMaintainLocByInspDTO) [],
+    newRecord: boolean,
     queryData: {
         receiverNum: string,
         partNumber: string,
         dateRecFrom: Date,
-        dateRecTo : Date,
+        dateRecTo !: Date;
         supplier: string,
         siteCode: string,
         poNumber: string,
@@ -37,7 +37,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         receiverNum: string,
         partNumber: string,
         dateRecFrom: Date,
-        dateRecTo : Date,
+        dateRecTo !: Date;
         supplier: string,
         siteCode: string,
         poNumber: string,
@@ -45,12 +45,12 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         warehouse: string,
         factoryCode: string
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -75,7 +75,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",
@@ -87,7 +87,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",
@@ -202,7 +202,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",

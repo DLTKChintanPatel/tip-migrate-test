@@ -26,14 +26,14 @@ import {
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: RskProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService,
+    angularDataService: AngularDataService,
+    domain: RskProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -64,8 +64,8 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {
@@ -115,11 +115,11 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
 
     openZoomMemoClosing( ) {
         let closeTextElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'closeText',
+            "ngChangeEvent": this.closeTextEdit.bind(this)
         };
 
         this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
@@ -127,11 +127,11 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

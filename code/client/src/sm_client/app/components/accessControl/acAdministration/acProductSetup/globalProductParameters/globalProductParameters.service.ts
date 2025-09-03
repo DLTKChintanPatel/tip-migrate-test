@@ -5,7 +5,7 @@ import {Injectable} from "@angular/core";
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GlobalProductParametersService {

@@ -24,34 +24,34 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
-    appliesToAM     : any;
-    appliesToAPQ    : any;
-    appliesToCA     : any;
-    appliesToCH     : any;
-    appliesToCM     : any;
-    appliesToDM     : any;
-    appliesToFleetManagement: any;
-    appliesToFME    : any;
-    appliesToGT     : any;
-    appliesToIP     : any;
-    appliesToNC     : any;
-    appliesToOperation: any;
-    appliesToRI     : any;
-    appliesToRSK    : any;
-    appliesToSN     : any;
-    appliesToSR     : any;
-    dataCaptureLevel        : string;
-    dataSegmentQueryService : DataSegmentQueryService;
-    dataSegmentService      : DataSegmentService;
-    domain                  : DataSegmentDomain;
+    appliesToAM     !: any;
+    appliesToAPQ    !: any;
+    appliesToCA     !: any;
+    appliesToCH     !: any;
+    appliesToCM     !: any;
+    appliesToDM     !: any;
+    appliesToFleetManagement: any,
+    appliesToFME    !: any;
+    appliesToGT     !: any;
+    appliesToIP     !: any;
+    appliesToNC     !: any;
+    appliesToOperation: any,
+    appliesToRI     !: any;
+    appliesToRSK    !: any;
+    appliesToSN     !: any;
+    appliesToSR     !: any;
+    dataCaptureLevel        !: string;
+    dataSegmentQueryService !: DataSegmentQueryService;
+    dataSegmentService      !: DataSegmentService;
+    domain                  !: DataSegmentDomain;
     pieceSegmentTypeList    : { id: string; name: string; }[];
-    screenIsViewOnly        : boolean;
-    segmentName             : string;
-    segmentRecord           : any;
-    segmentTypeId           : any;
+    screenIsViewOnly        !: boolean;
+    segmentName             !: string;
+    segmentRecord           !: any;
+    segmentTypeId           !: any;
     segmentTypeList         : { id: string; name: string; }[];
-    userData                : any;
-    vari                    : any;
+    userData                !: any;
+    vari                    !: any;
     warningMessage          : string;
 
     constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, private router: Router) {
@@ -93,7 +93,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         super.onDestroy();
     }
 
-    clear() { //* query clear button calls this function
+    clear() { //* query clear button calls this function;
         this.initializeVariables();
     }
 
@@ -182,29 +182,29 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         }
 
         let params: FindCustomElementsRequestDTO = {
-            "label":                    this.segmentName,
-            "elementType":              elementType,
-            "businessUnit":             this.userData.businessUnit,
-            "appliesToOperation":       this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
-            "appliesToAM":              this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
-            "appliesToDM":              this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
-            "appliesToGT":              this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
-            "appliesToSN":              this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
-            "appliesToCA":              this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
-            "appliesToNC":              this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
-            "appliesToRI":              this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
-            "appliesToIP":              this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
-            "appliesToCH":              this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
-            "appliesToSR":              this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' : this.appliesToSR),
-            "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
-            "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
-            "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' : this.appliesToFME),
-            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' : this.appliesToCM),
-            "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
-            "dataCaptureLevel":         this.dataCaptureLevel,
-            "isFromDataSegmentQuery":   true,
-            "RStatus":                  this.domain.active == true ? "A" : "I",
-            "queryLbu":                 this.domain.usingChildren
+            "label": this.segmentName,
+            "elementType": elementType,
+            "businessUnit": this.userData.businessUnit,
+            "appliesToOperation":       this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' !: this.appliesToOperation);
+            "appliesToAM":              this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' !: this.appliesToAM);
+            "appliesToDM":              this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' !: this.appliesToDM);
+            "appliesToGT":              this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' !: this.appliesToGT);
+            "appliesToSN":              this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' !: this.appliesToSN);
+            "appliesToCA":              this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' !: this.appliesToCA);
+            "appliesToNC":              this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' !: this.appliesToNC);
+            "appliesToRI":              this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' !: this.appliesToRI);
+            "appliesToIP":              this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' !: this.appliesToIP);
+            "appliesToCH":              this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' !: this.appliesToCH);
+            "appliesToSR":              this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' !: this.appliesToSR);
+            "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' !: this.appliesToAPQ);
+            "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' !: this.appliesToRSK);
+            "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' !: this.appliesToFME);
+            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' !: this.appliesToCM);
+            "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' !: this.appliesToFleetManagement);
+            "dataCaptureLevel": this.dataCaptureLevel,
+            "isFromDataSegmentQuery": true,
+            "RStatus":                  this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.usingChildren
         };
         this.dataSegmentQueryService.findCustomElement(params).subscribe(data =>{
             if (data.message) {

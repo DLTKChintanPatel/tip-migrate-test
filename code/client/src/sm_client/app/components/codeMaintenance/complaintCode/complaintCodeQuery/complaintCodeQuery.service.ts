@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/complaintCodeListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ComplaintCodeQueryService {
     angularDataService: AngularDataService;

@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
     imports: [
         GridModule,
         GenericCodeMaintenanceFormViewModule,
-        RiSpecificCriteriaUsage],
+        RiSpecificCriteriaUsage]
 })
 class RiSpecificCriteriaUsageModule { }
 

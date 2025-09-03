@@ -26,18 +26,18 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     @Input() vari: any;
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 
     @ViewChild(GridComponent) materialExpirationWarningMessageGridComponent: GridComponent;
-    name: string;
-    tipSharedService: TipSharedService;
-    skillRelationListGridContainer: string;
-    skillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
-    skillRelationListGridData: SkillRelationRecord[];
-    updateType: string;
-    includeHistory: boolean;
-    businessUnit: string;
-    pisn: number;
-    currentLoginId: string;
-    updatedLoginId: string;
-    currentPersonnelId: string;
+    name: string,
+    tipSharedService: TipSharedService,
+    skillRelationListGridContainer: string,
+    skillRelationListGridConfig: TipGridConfig<SkillRelationRecord>,
+    skillRelationListGridData: SkillRelationRecord[],
+    updateType: string,
+    includeHistory: boolean,
+    businessUnit: string,
+    pisn: number,
+    currentLoginId: string,
+    updatedLoginId: string,
+    currentPersonnelId: string,
     updatedPersonnelId: string;
     
     constructor(tipSharedService: TipSharedService) {
@@ -78,56 +78,56 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.vari[0]['SKILL_LEVEL'],
+                "caption": this.vari[0]['SKILL_LEVEL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillReq',
-                "caption":   this.vari[0]['SKILL_REQUIRED'],
+                "caption": this.vari[0]['SKILL_REQUIRED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.vari[0]['DESCRIPTION'],
+                "caption": this.vari[0]['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "caption":   this.vari[0]['DATE_SKILL_OBTAINED'],
-                "dataType":  'date'
+                "caption": this.vari[0]['DATE_SKILL_OBTAINED'],
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
-                "dataType":  'date',
-                "caption":   this.vari[0]['DATE_SKILL_EXPIRES'],
+                "dataType": 'date',
+                "caption": this.vari[0]['DATE_SKILL_EXPIRES']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "dataType":  'date',
-                "caption":   this.vari[0]['DATE_EXTENDED'],
+                "dataType": 'date',
+                "caption": this.vari[0]['DATE_EXTENDED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'reasonModified',
-                "caption":   this.vari[0]['REASON_FOR_REVISION'],
+                "caption": this.vari[0]['REASON_FOR_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'testScore',
-                "caption":   this.vari[0]['TEST_SCORE'],
+                "caption": this.vari[0]['TEST_SCORE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateTested',
-                "dataType":  'date',
-                "caption":   this.vari[0]['DATE_TESTED'],
+                "dataType": 'date',
+                "caption": this.vari[0]['DATE_TESTED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'testResult',
-                "caption":   this.vari[0]['TEST_RESULT'],
+                "caption": this.vari[0]['TEST_RESULT']
             }
         ];
         return columns;
@@ -136,15 +136,14 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     updateRelation() {
         if (this.updateType == "U") {
             let params: SkillRelationListByPersonnelCommonRequestDTO = {
-                "businessUnit":   this.businessUnit,
-                "pisn":           this.pisn,
-                "loginId":        this.currentLoginId,
+                "businessUnit": this.businessUnit,
+                "pisn": this.pisn,
+                "loginId": this.currentLoginId,
                 "includeHistory": this.includeHistory,
-                "newLoginId":     this.updatedLoginId
+                "newLoginId": this.updatedLoginId
             };
-            this.tipSharedService.angularDataService.updatePersonnelToSkillRealtionByPrompt(params)
-            .pipe(map(response => response.body))
-            .subscribe(data =>{
+            this.tipSharedService.angularDataService.updatePersonnelToSkillRealtionByPrompt(params);
+            .pipe(map(response => response.body)).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = getVariMessage(this.vari, data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -169,12 +168,11 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
             if (oldRecord.loginid && oldRecord.businessUnit && oldRecord.pisn > 0) {
                 let params: SkillRelationListByPersonnelCommonRequestDTO = {
                     "businessUnit": oldRecord.businessUnit,
-                    "loginId":      oldRecord.loginid,
-                    "pisn":         oldRecord.pisn
+                    "loginId": oldRecord.loginid,
+                    "pisn": oldRecord.pisn
                 };
-                this.tipSharedService.angularDataService.getSkillLevelListByPersonnelAndLoginId(params)
-                .pipe(map(response => response.body))
-                .subscribe(data =>{
+                this.tipSharedService.angularDataService.getSkillLevelListByPersonnelAndLoginId(params);
+                .pipe(map(response => response.body)).subscribe(data =>{
                     if (data.message) {
                         let warningMessage = getVariMessage(this.vari, data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

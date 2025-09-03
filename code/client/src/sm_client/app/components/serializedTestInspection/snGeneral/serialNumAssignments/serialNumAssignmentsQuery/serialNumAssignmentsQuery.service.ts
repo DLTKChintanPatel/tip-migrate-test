@@ -5,7 +5,7 @@ import { InternalCustSerialNumRelQueryRequestDTO } from 'src/sm_client/app/commo
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SerialNumAssignmentsQueryService {
     

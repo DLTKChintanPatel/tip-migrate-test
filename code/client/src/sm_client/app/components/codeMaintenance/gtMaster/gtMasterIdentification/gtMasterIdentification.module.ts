@@ -48,7 +48,7 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
         PoNumberFindFormModule,
         WarehouseFindFormModule,
         GtMasterIdentificationComponent
-    ],
+    ]
 })
 class GtMasterIdentificationModule {};
 export { GtMasterIdentificationModule };

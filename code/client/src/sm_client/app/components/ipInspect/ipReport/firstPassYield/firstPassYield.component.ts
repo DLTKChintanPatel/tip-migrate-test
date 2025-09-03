@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,
-    toDate?: Date,
+    toDate?: Date
 };  
 
 @Component({
@@ -48,13 +48,13 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
         ProgramFindFormComponent
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
-  workOrderMRUValues: string[];
-  partNumberMRUValues: string[];
-  workCenterMRUValues: string[];
-  commodityCodeMRUValues: string[];
-  params: QueryParamsType;
+  workOrderMRUValues: string[],
+  partNumberMRUValues: string[],
+  workCenterMRUValues: string[],
+  commodityCodeMRUValues: string[],
+  params: QueryParamsType,
   operationFindFormParams: any = {
-        unsetAll:  true,
+        unsetAll: true,
         appliesTo: "APPLIES_TO_IP"
   };
 
@@ -126,7 +126,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let contentDispositionHeader = result.headers.get('Content-Disposition');
-            let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            let fileName = contentDispositionHeader.split(',')[1].trim().split('=')[1].slice(1, -1);
             let file = result.body;
             let dllink = document.createElement('a');
             dllink.href = window.URL.createObjectURL(file);

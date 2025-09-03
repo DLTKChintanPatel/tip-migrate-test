@@ -50,7 +50,7 @@ import {LoginIdFindFormModule} from 'src/sm_client/app/components/common/findFor
         TipDownloadFileModule,
         LoginIdFindFormModule,
         ApqTrackingReport
-    ],
+    ]
 })
 
 export class ApqTrackingReportModule {};

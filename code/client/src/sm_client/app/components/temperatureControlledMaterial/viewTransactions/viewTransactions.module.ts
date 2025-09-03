@@ -18,7 +18,7 @@ import { ViewTransactionsListModule } from './viewTransactionsList/viewTransacti
         RouterModule,
         ViewTransactionsListModule,
         ViewTransactionsComponent
-    ],
+    ]
 })
 class ViewTransactionsModule { }
 export { ViewTransactionsModule };

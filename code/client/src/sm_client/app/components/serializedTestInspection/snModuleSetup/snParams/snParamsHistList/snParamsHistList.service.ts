@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SnParamsHistListService {
     constructor (private angularDataService: AngularDataService) {
@@ -24,7 +24,7 @@ export class SnParamsHistListService {
             {            
                 alignment: 'center',
                 dataField: 'revisionDate',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_REVISED']
             },
             {

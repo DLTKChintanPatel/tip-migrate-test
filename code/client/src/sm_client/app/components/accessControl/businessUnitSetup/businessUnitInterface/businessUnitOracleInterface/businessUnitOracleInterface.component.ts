@@ -14,12 +14,12 @@ import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterfac
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
-    screenIsViewOnly: boolean;
-    enableWarehouseItemRelModified: boolean;
+    screenIsViewOnly: boolean,
+    enableWarehouseItemRelModified: boolean,
     mrpDispositionCode: {value: string, label: string}[];
 
     constructor(private businessUnitOracleInterfaceService: BusinessUnitOracleInterfaceService

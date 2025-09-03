@@ -267,7 +267,7 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CodeMaintenanceComponent
-    ],
+    ]
 })
 class CodeMaintenanceModule { }
 

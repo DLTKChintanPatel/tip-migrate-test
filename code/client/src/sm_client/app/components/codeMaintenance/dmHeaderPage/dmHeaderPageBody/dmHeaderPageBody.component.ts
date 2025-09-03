@@ -28,12 +28,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 })
 
 export class DmHeaderPageBody extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmHeaderPageBodyService: DmHeaderPageBodyService;
-    angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    dmHeaderPageBodyService: DmHeaderPageBodyService,
+    angularDataService: AngularDataService,
+    domain: DmHeaderPageDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     pageFooterLoading: boolean;
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -69,10 +69,10 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
     loadDmHeaderPageFooter() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageFooterTextUpdated) {
             let dmHeaderPageHeaderRequestDto: MemoRequestDTO = {
-                'moduleType':   'DM',
-                'rStatus':      'A',
-                'mtsn':         this.domain.currentSelectedRecord.pageFooterMtsn,
-                'businessUnit': this.domain.currentSelectedRecord.businessUnit
+                'moduleType'!: 'DM';
+                'rStatus'!: 'A';
+                'mtsn'!: this.domain.currentSelectedRecord.pageFooterMtsn;
+                'businessUnit'!: this.domain.currentSelectedRecord.businessUnit;
             };
             if (dmHeaderPageHeaderRequestDto.mtsn != null && dmHeaderPageHeaderRequestDto.mtsn != 0) {
                 this.dmHeaderPageBodyService.getMemoText(dmHeaderPageHeaderRequestDto).subscribe(data => {
@@ -120,11 +120,11 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageFooterText",
-            "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":    this.domain.currentSelectedRecord,
-            "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageFooterText",
+            "isReadOnly": this.domain.isScreenReadOnly,
+            "dataSource": this.domain.currentSelectedRecord,
+            "bindValue": 'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

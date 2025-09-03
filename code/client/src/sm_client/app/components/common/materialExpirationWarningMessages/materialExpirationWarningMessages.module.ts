@@ -7,7 +7,7 @@ import { MaterialExpirationWarningMessagesComponent  } from './materialExpiratio
         GridModule,
         MaterialExpirationWarningMessagesComponent
     ],
-    exports: [MaterialExpirationWarningMessagesComponent],
+    exports: [MaterialExpirationWarningMessagesComponent]
 })
 class MaterialExpirationWarningMessagesModule{};
 export {MaterialExpirationWarningMessagesModule};

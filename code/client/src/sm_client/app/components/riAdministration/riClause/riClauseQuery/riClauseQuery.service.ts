@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ClauseCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiClauseQueryService {
@@ -16,7 +16,7 @@ export class RiClauseQueryService {
   }
 
   listClauseCodes(params: ClauseCodeListRequestDTO) {
-    return this.angularDataService.listClauseCodes(params)
+    return this.angularDataService.listClauseCodes(params);
         .pipe(map(response => response.body));
   }
 }

@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
-    sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SfeWorkOrderPriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    sfeWorkOrderPriorityService: SfeWorkOrderPriorityService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SfeWorkOrderPriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -62,8 +62,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -78,7 +77,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
         let params = {
             "sfeWorkOrderPriority": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": isReactivating == true ? "A" : "I",
+                "rstatus": isReactivating == true ? "A" !: "I";
             }
         };
 

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class PreventionControlListService {
@@ -13,30 +13,30 @@ export class PreventionControlListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'preventionControlListGrid1',
+				"id": 'preventionControlListGrid1',
             "alignment": 'center',
             "dataField": 'preventionControl',
-            "caption":   lang["PREVENTION_CONTROL"]
+            "caption": lang["PREVENTION_CONTROL"]
         },
         {
-				"id":	'preventionControlListGrid2',
+				"id": 'preventionControlListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         },
         {
-				"id":	'preventionControlListGrid3',
+				"id": 'preventionControlListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
         },
         {
-				"id":	'preventionControlListGrid4',
+				"id": 'preventionControlListGrid4',
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
-            "caption":   lang["DATE_REVISED"]
+            "format": 'MM/dd/yyyy HH:mm:ss',
+            "caption": lang["DATE_REVISED"]
         }
         ]
         return columns;

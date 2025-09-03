@@ -16,7 +16,7 @@ import { CommodityToCommonList } from "./commodityToCommonRelationList.component
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CommodityToCommonList
-    ],
+    ]
 })
 class CommodityToCommonListModule { }
 

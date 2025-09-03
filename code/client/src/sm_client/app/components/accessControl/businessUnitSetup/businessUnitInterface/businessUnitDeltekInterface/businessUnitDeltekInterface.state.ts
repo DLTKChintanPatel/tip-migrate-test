@@ -8,9 +8,9 @@ import { BusinessUnitDeltekInterfaceComponent } from "./businessUnitDeltekInterf
 
     name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitdeltekinterface',
     url: '/businessunitdeltekinterface',
-    component: BusinessUnitDeltekInterfaceComponent,
+    component: BusinessUnitDeltekInterfaceComponent
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {AcExportClassificationRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ExportClassificationQueryService {

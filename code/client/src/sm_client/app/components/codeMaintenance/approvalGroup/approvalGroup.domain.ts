@@ -15,26 +15,26 @@ type ApprovalGroupEventType = "RECORD_CHANGED" | "SAVE_DATA" | "CANCEL_DATA" | "
 
 export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventType,any> implements DomainInterface, RelationTabDomainInterface {
 
-    mapSource: DataSource;
-    queryData: QueryType;
-    userData: QueryType;
-    active: boolean;
-    isNew: boolean;
-    approvalGroupGridData: GApprGroups[];
-    usingChildren: boolean;
-    approvalGroupHasSupplier: boolean;
-    currentSelectedRecord: GApprGroups;
-    currentRecordIndex: number;
-    saveDataDisable: boolean;
-    recordEdited: boolean;
-    originalGridData: GApprGroups[];
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    screenIsViewOnly: boolean;
-    viewOnly: boolean;
-    firstLoad: boolean;
-    approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO;
-    relationDataEdited: boolean;
+    mapSource: DataSource,
+    queryData: QueryType,
+    userData: QueryType,
+    active: boolean,
+    isNew: boolean,
+    approvalGroupGridData: GApprGroups[],
+    usingChildren: boolean,
+    approvalGroupHasSupplier: boolean,
+    currentSelectedRecord: GApprGroups,
+    currentRecordIndex: number,
+    saveDataDisable: boolean,
+    recordEdited: boolean,
+    originalGridData: GApprGroups[],
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    screenIsViewOnly: boolean,
+    viewOnly: boolean,
+    firstLoad: boolean,
+    approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO,
+    relationDataEdited: boolean,
     businessUnit: string;
 
     constructor() {

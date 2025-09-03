@@ -24,8 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {
 
-    productGroupQueryService:  PoductGroupQueryService;
-    domain: ProductGroupDomain;
+    productGroupQueryService: PoductGroupQueryService,
+    domain: ProductGroupDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -58,14 +58,13 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "productGroup":     this.domain.userData.productGroup,
+            "productGroup": this.domain.userData.productGroup,
             "productGroupDesc": this.domain.userData.productGroupDesc,
-            "rstatus":          this.domain.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "rstatus":          this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.productGroupQueryService.getProductGroupList( params )
-            .subscribe( data => {
+        this.productGroupQueryService.getProductGroupList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productGroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

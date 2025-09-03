@@ -66,7 +66,7 @@ import { CommonModule } from '@angular/common';
         TipQaUiModule,
         GridModule,
         TraceableElementTransactionsFormView
-    ],
+    ]
 })
 class TraceableElementTransactionsFormViewModule { }
 

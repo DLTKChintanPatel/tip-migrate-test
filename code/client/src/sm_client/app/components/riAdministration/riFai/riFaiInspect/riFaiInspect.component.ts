@@ -39,20 +39,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;
-    userCanEdit: boolean;
-    userViewOnly: boolean;
-    turnOffComplete: boolean;
-    opCodeRequired: boolean;
-    faiScopeAttachSettings: any;
-    noReview: boolean;
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[][];
-    goingToStateWithoutSaving: string;
-    isReviewed: boolean;
-    linkedNCExist: boolean;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES,
+    userCanEdit: boolean,
+    userViewOnly: boolean,
+    turnOffComplete: boolean,
+    opCodeRequired: boolean,
+    faiScopeAttachSettings: any,
+    noReview: boolean,
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[][],
+    goingToStateWithoutSaving: string,
+    isReviewed: boolean,
+    linkedNCExist: boolean,
     gridHelper: GridHelper;
     @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
     @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;
@@ -119,7 +119,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             "mode": 'cell'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false
         };
         gridConfig.scrolling = {
             "mode": 'virtual'
@@ -169,15 +169,15 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
 
     initAttachmentBars(): void {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          this.userViewOnly,
-            "moduleType":          "RI",
+            "isViewOnly": this.userViewOnly,
+            "moduleType": "RI",
             "canInsertAttachment": !this.userViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.faiScopeAttachSettings );
@@ -352,8 +352,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
 
     getLinkedNCCount (): Promise<void> {
         let params: GetTotalNcQtyForLinkedNCRequestDTO = {
-            "modLinkFrom":  "RI",
-            "modLinkSN":    this.domain.currentRecord.risn,
+            "modLinkFrom": "RI",
+            "modLinkSN": this.domain.currentRecord.risn,
             "businessUnit": this.domain.currentRecord.businessUnit
         };
         return firstValueFrom(this.riFaiInspectService.getLinkedNCCount( params )).then( data =>{
@@ -440,11 +440,10 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.focusId = key;
             let createWarningMessage = this.getVariMessage(ekey);
             this.warningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(key) );
-            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     let index: number = this.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.focusId;
+                        return element[0] == this.focusId
                     } );
                     if ( index > -1 ) {
                         this.savedDataWarningMsgs.splice( index, 1 );
@@ -469,8 +468,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         } else {
             warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
         }
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ) {
                         this.clearReview();
@@ -540,8 +538,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 if (this.domain.currentModified) {
                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO)
-                    .then(res => {
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if(res == MESSAGE_DIALOG_BOX.YES) {
                             this.changeState();
                         }
@@ -550,8 +547,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 }
             }
             break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

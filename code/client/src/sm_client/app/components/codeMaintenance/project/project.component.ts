@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
   export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
-    projectService: ProjectService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    projectService: ProjectService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
     constructor(projectService: ProjectService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("project", projectService,angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
@@ -139,13 +139,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         let params = {
             "contract": {
                 ...this.domain.currentSelectedRecord,
-                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
-                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                "rStatus":         reactivate ? 'A' : 'I',
-                "businessUnit": this.userData.businessUnit,
+                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' !: 'F';
+                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' !: 'F';
+                "rStatus": reactivate ? 'A' : 'I',
+                "businessUnit": this.userData.businessUnit
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.projectService.saveOrUpdateRecord(params).subscribe(data => {
@@ -181,7 +181,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectquery')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectquery')]);
         }
     }
 
@@ -205,8 +205,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -214,8 +214,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

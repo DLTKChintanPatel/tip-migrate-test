@@ -17,6 +17,6 @@ import { DmNotificationTemplate } from "./dmNotificationTemplate.component";
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         DmNotificationTemplate
-    ],
+    ]
 })
 export class DmNotificationTemplateModule { }

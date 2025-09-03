@@ -31,16 +31,16 @@ import * as lodash from 'lodash';
         GridComponent,        FormsModule
     ],  })
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeListService: FindingCodeListService;
-    findingCodeListGridContainer: string;
-    findingCodeListGenericName: string;
-    originalGridData: any[];
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: FindingCodeDomain;
-    findingCodeListGridConfig: TipGridConfig<any>;
-    findingCodeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    findingCodeListService: FindingCodeListService,
+    findingCodeListGridContainer: string,
+    findingCodeListGenericName: string,
+    originalGridData: any[],
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: FindingCodeDomain,
+    findingCodeListGridConfig: TipGridConfig<any>,
+    findingCodeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -76,7 +76,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -117,11 +117,11 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();
@@ -133,7 +133,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodeformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

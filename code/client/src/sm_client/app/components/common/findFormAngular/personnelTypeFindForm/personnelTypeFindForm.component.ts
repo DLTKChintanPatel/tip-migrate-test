@@ -28,8 +28,8 @@ export class PersonnelTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<TmPersonnelType[]>();
     multiSelect: boolean = false;
-    findFormData: PersonnelTypeFindFormType;
-    userData: any;
+    findFormData: PersonnelTypeFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<TmPersonnelType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -41,20 +41,20 @@ export class PersonnelTypeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "personnelTypeFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPersonnelTypeListGridColumns(), 
                 this.multiSelect, 
-                this.personnelTypeGridClickOK.bind(this)
+                this.personnelTypeGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,17 +63,17 @@ export class PersonnelTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'personnelType',
-                "caption":   this.lang.PERSONNEL_TYPE
+                "caption": this.lang.PERSONNEL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTypeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -83,12 +83,11 @@ export class PersonnelTypeFindFormComponent implements OnInit {
     findPersonnelType() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "personnelType":     this.findFormData.personnelType,
+            "businessUnit": this.userData.businessUnit,
+            "personnelType": this.findFormData.personnelType,
             "personnelTypeDesc": this.findFormData.personnelTypeDesc
         };
-        this.angularDataService.getTmPersonnelTypeList(params)
-            .subscribe(data =>{
+        this.angularDataService.getTmPersonnelTypeList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -100,7 +99,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
     }
 
     personnelTypeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -24,15 +24,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
-    causeCodeQueryService: CauseCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CauseCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    causeCodeQueryService: CauseCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CauseCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
-        causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
+        causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("causeCodeQuery", angularDataService, navigationService, causeCodeDomain, tipSharedService);
 
@@ -64,8 +64,8 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: CauseCodeListRequestDTO = {
             "causeCodeQuery": {
-                "causeCode":            this.domain.userData.causeCode,
-                "causeLongDesc":        this.domain.userData.causeLongDesc,
+                "causeCode": this.domain.userData.causeCode,
+                "causeLongDesc": this.domain.userData.causeLongDesc,
                 "chargeV":              prepareCheckboxParams(this.domain.userData, "chargeV"),
                 "ncTrace":              prepareCheckboxParams(this.domain.userData, "ncTrace"),
                 "caTrace":              prepareCheckboxParams(this.domain.userData, "caTrace"),
@@ -75,19 +75,18 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
                 "appliesToSampling":    prepareCheckboxParams(this.domain.userData, "appliesToSampling"),
                 "preventClosureIfUsed": this.domain.userData.preventClosureIfUsed,
                 "appliesToFracas":      prepareCheckboxParams(this.domain.userData, "appliesToFracas"),
-                "appliesToSpr":         null,
+                "appliesToSpr": null,
                 "allowPortalView":      prepareCheckboxParams(this.domain.userData, "allowPortalView"),
                 "updateSkipLotWca":     prepareCheckboxParams(this.domain.userData, "updateSkipLotWca"),
                 "updateSkipLotWcl":     prepareCheckboxParams(this.domain.userData, "updateSkipLotWcl"),
                 "updateSkipLotCls":     prepareCheckboxParams(this.domain.userData, "updateSkipLotCls"),
-                "costpointDisposition": this.domain.userData.costpointDisposition,
+                "costpointDisposition": this.domain.userData.costpointDisposition
             },
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.causeCodeQueryService.getCauseCodeList( params )
-            .subscribe( data => {
+        this.causeCodeQueryService.getCauseCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -103,7 +102,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
 
     costpointChange(value: string) {
         const allFalsy = [
-            this.domain.userData.costpointDispositionR,
+            this.domain.userData.costpointDispositionR;
             this.domain.userData.costpointDispositionP,
             this.domain.userData.costpointDispositionC
     ].every(value => !value);

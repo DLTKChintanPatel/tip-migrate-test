@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
-    standardTextService: StandardTextService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardTextDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    standardTextService: StandardTextService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardTextDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_TEXT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -77,10 +76,10 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
         let params : StandardTextUpdateRequestDTO = {
             standardText: {
                 ...this.domain.currentSelectedRecord,
-                RStatus: isReactivating ? "A" : "I",
+                RStatus: isReactivating ? "A" : "I"
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false
+            isNew: false
         };
 
         this.standardTextService.updateSaveStandardText(params).subscribe(data => {

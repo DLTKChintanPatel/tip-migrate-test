@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { TipGridDropdownDTO } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -14,19 +14,19 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.ncApprovalGroupByNcTypeList(params)
+        return this.angularDataService.ncApprovalGroupByNcTypeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcApproval(params)
+        return this.angularDataService.createUpdateDeleteNcApproval(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcApproval(params)
+        return this.angularDataService.createUpdateDeleteNcApproval(params);
             .pipe(map(response => response.body));
     }
 
@@ -35,11 +35,11 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupApprovalGroupGrid1',
-                "alignment":    'center',
-                "dataField":    'disposition',
+				"id": 'ncTypeSetupApprovalGroupGrid1',
+                "alignment": 'center',
+                "dataField": 'disposition',
                 "allowEditing": true,
-                "caption":      lang.DISPOSITION_CODE,
+                "caption": lang.DISPOSITION_CODE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -47,30 +47,30 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'disCode',
+                    "valueExpr": 'disCode',
                     "displayExpr": 'disCode'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'asmntOrder',
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
                 "allowEditing": true,
-                "caption":      lang.ASSIGN_ORDER,
-                "dataType":     'number',
+                "caption": lang.ASSIGN_ORDER,
+                "dataType": 'number'
             },
             {
-                "alignment":        'center',
-                "dataField":        'approvalGroup',
-                "allowEditing":     true,
-                "caption":          lang.APPROVAL_GROUP,
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "allowEditing": true,
+                "caption": lang.APPROVAL_GROUP,
                 "cellTemplate": "groupIdViewTemplate",
-                "editCellTemplate": "groupIdEditTemplate",
+                "editCellTemplate": "groupIdEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'applyToWa',
+                "alignment": 'center',
+                "dataField": 'applyToWa',
                 "allowEditing": true,
-                "caption":      lang.APPLIES_TO_WA,
+                "caption": lang.APPLIES_TO_WA,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -78,14 +78,14 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'value',
+                    "valueExpr": 'value',
                     "displayExpr": 'key'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'applyToPopup',
-                "caption":      lang.APPLIES_TO_POPUP,
+                "alignment": 'center',
+                "dataField": 'applyToPopup',
+                "caption": lang.APPLIES_TO_POPUP,
                 "allowEditing": true,
                 "lookup": {
                     "dataSource": (options) => {
@@ -94,60 +94,60 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'value',
+                    "valueExpr": 'value',
                     "displayExpr": 'key'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'minimumExtendedCost',
+                "alignment": 'center',
+                "dataField": 'minimumExtendedCost',
                 "allowEditing": true,
-                "caption":      lang.MINIMUM_EXTENDED_COST,
-                "dataType":     'number'
+                "caption": lang.MINIMUM_EXTENDED_COST,
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'maximumExtendedCost',
+                "alignment": 'center',
+                "dataField": 'maximumExtendedCost',
                 "allowEditing": true,
-                "caption":      lang.MAXIMUM_EXTENDED_COST,
-                "dataType":     'number'
+                "caption": lang.MAXIMUM_EXTENDED_COST,
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang.DATE_MODIFIED,
-                "dataType":     "datetime",
-                "cssClass":     'readonly'
+                "caption": lang.DATE_MODIFIED,
+                "dataType": "datetime",
+                "cssClass": 'readonly'
             },
             {
-                "alignment":        'center',
-                "dataField":        'locateCode',
-                "allowEditing":     domain.ncType.enableApprovalRelation == "T",
-                "caption":          lang.LOCATION_CODE,
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "allowEditing":     domain.ncType.enableApprovalRelation == "T";
+                "caption": lang.LOCATION_CODE,
                 "cellTemplate": "locateCodeViewTemplate",
-                "editCellTemplate": "locateCodeEditTemplate",
+                "editCellTemplate": "locateCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly'
+                "caption": lang.WHO_MODIFIED,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -157,7 +157,7 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
         let dropdownDataSource: TipGridDropdownDTO[] =[
             { "key": 'T', "value": 'T' },
             { "key": 'F', "value": 'F' },
-            { "key": '', "value": '' } ]
+            { "key": '', "value": '' } ],
             return dropdownDataSource;
     }
 } 

@@ -72,6 +72,6 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
   }
 ]),
         DmParentDocumentComponent
-    ],
+    ]
 })
 export class DmParentDocumentModule {}

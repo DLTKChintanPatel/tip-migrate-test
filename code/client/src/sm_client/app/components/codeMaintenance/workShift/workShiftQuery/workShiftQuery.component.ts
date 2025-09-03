@@ -23,10 +23,10 @@ import { WorkShiftListRequestDTO} from "src/sm_client/app/common/dataservice/dto
     ],})
 
 export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{
-	workShiftQueryService: WorkShiftQueryService;
-	angularDataService: AngularDataService;
-	domain: WorkShiftDomain;
-	messageDialogBoxService: MessageDialogBoxService;
+	workShiftQueryService: WorkShiftQueryService,
+	angularDataService: AngularDataService,
+	domain: WorkShiftDomain,
+	messageDialogBoxService: MessageDialogBoxService,
 	vari: any[];
 
 	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
@@ -63,7 +63,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
         let params: WorkShiftListRequestDTO = {
             workShift: this.domain.userData.workShift,
             workShiftDesc: this.domain.userData.workShiftDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.userData.usingChildren
         };

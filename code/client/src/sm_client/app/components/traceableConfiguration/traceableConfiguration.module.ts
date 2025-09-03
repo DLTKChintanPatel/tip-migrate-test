@@ -26,7 +26,7 @@ import { TcManageIndentureModule } from './tcManageIndenture/tcManageIndenture.m
         // MIGRATION: Angular Router will be configured separately
         TraceableConfigurationRoutingModule,
         TraceableConfiguration
-    ],
+    ]
 })
 export class TraceableConfigurationModule { }
 

@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    vari: any[];
+    vari: any[],
     domain: ProgramToPlanApprovalRelationDomain;
 
     constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,

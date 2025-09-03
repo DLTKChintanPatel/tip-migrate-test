@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         SampleAdjustList
-    ],
+    ]
 })
 class SampleAdjustListModule { }
 

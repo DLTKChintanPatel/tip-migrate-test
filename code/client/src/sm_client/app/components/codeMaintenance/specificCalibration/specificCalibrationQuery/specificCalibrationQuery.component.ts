@@ -37,8 +37,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 })
 
 export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    skillLevelMRUValues: string[];
-    defectLocationMRUValues: string[];
+    skillLevelMRUValues: string[],
+    defectLocationMRUValues: string[],
     specificCalibrationQueryWarningMessage: string;
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     toolTypeFindFormComponent = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
@@ -97,22 +97,22 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.domain.queryActiveRecords = this.domain.userData.active;
         this.domain.userData = this.domain.userData ? this.domain.userData : {};
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
-            "businessUnit":          this.userData.businessUnit,
-            "toolNum":               this.domain.userData.toolNum,
-            "skillLevel":            this.domain.userData.skillLevel,
-            "classification":        this.domain.userData.classification,
-            "critCode":              this.domain.userData.critCode,
-            "critDesc":              this.domain.userData.critDesc,
-            "newArticle":            this.domain.userData.newArticle,
-            "calArticle":            this.domain.userData.calArticle,
+            "businessUnit": this.userData.businessUnit,
+            "toolNum": this.domain.userData.toolNum,
+            "skillLevel": this.domain.userData.skillLevel,
+            "classification": this.domain.userData.classification,
+            "critCode": this.domain.userData.critCode,
+            "critDesc": this.domain.userData.critDesc,
+            "newArticle": this.domain.userData.newArticle,
+            "calArticle": this.domain.userData.calArticle,
             "appliesToPmNewArticle": this.domain.userData.appliesToPmNewArticle,
-            "appliesToPmQuarterly":  this.domain.userData.appliesToPmQuarterly,
-            "appliesToPmUses":       this.domain.userData.appliesToPmUses,
-            "appliesToPmWeekly":     this.domain.userData.appliesToPmWeekly,
+            "appliesToPmQuarterly": this.domain.userData.appliesToPmQuarterly,
+            "appliesToPmUses": this.domain.userData.appliesToPmUses,
+            "appliesToPmWeekly": this.domain.userData.appliesToPmWeekly,
             "appliesToPmSemiAnnual": this.domain.userData.appliesToPmSemiAnnual,
-            "appliesToPmMonthly":    this.domain.userData.appliesToPmMonthly,
-            "appliesToPmAnnual":     this.domain.userData.appliesToPmAnnual,
-            "active":                this.domain.userData.active
+            "appliesToPmMonthly": this.domain.userData.appliesToPmMonthly,
+            "appliesToPmAnnual": this.domain.userData.appliesToPmAnnual,
+            "active": this.domain.userData.active
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
@@ -167,10 +167,10 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     openAssetFindFormQuery(): void {
         this.domain.assetNumberFindFormOpenedFrom = "query";
         let gtData: any = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);

@@ -7,7 +7,7 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { SaveModuleAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveModuleAccessRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class MenuItemAccessDetailsService {
     constructor(private angularDataService: AngularDataService) {
@@ -15,26 +15,26 @@ export class MenuItemAccessDetailsService {
 
     getListGridColumns(lang) {
         let defaultColumnConfig = {
-            "allowFiltering":  false,
-            "allowGrouping":   false,
+            "allowFiltering": false,
+            "allowGrouping": false,
             "allowReordering": false,
-            "allowSearch":     false,
-            "allowSorting":    false
+            "allowSearch": false,
+            "allowSorting": false
         };
         let columns: TipGridColumn[] = [ {
             "alignment": 'left',
             "dataField": 'menuItemDesc',
-            "caption":   lang.MENU_ITEM,
+            "caption": lang.MENU_ITEM,
             ...defaultColumnConfig
         }, {
             "alignment": 'left',
             "dataField": 'menuTypeDefinition',
-            "caption":   lang.ITEM_TYPE,
+            "caption": lang.ITEM_TYPE,
             ...defaultColumnConfig
         }, {
             "alignment": 'left',
             "dataField": 'accessType',
-            "caption":   lang.ACCESS_TYPE,
+            "caption": lang.ACCESS_TYPE,
             ...defaultColumnConfig
         } ];
         return columns;

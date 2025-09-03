@@ -6,7 +6,7 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ExportLicenseService {
   angularDataService: AngularDataService;
@@ -16,7 +16,7 @@ export class ExportLicenseService {
   }
 
   saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateExportLicenseData(params)
+    return this.angularDataService.saveUpdateExportLicenseData(params);
       .pipe(map(response => response.body));
   }
 }

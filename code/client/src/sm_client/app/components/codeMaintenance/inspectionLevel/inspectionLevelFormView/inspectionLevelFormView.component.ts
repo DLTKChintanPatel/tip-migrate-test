@@ -23,15 +23,15 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class InspectionLevelFormView extends BaseComponentController {
-    inspectionLevelFormViewService: InspectionLevelFormViewService;
-    angularDataService: AngularDataService;
-    domain: InspectionLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newInspectionLevelRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
+    inspectionLevelFormViewService: InspectionLevelFormViewService,
+    angularDataService: AngularDataService,
+    domain: InspectionLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newInspectionLevelRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
     focusId: string = null;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -83,7 +83,7 @@ export class InspectionLevelFormView extends BaseComponentController {
         if (this.validationCheck()) {
             let params : InspectionLevelUpdateRequestDTO = {
                 inspectionLevel: {
-                    ...this.record,
+                    ...this.record
                 },
                 businessUnit: this.userData.businessUnit,
                 isNew: this.domain.newRecord
@@ -126,8 +126,8 @@ export class InspectionLevelFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -135,8 +135,8 @@ export class InspectionLevelFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

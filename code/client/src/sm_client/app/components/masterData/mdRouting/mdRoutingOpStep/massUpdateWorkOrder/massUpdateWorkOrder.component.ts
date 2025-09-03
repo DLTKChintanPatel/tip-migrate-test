@@ -31,28 +31,28 @@ let parentScope = {};
         TipAttachmentBarComponent
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
-    angularDataService: AngularDataService;
-    userData: any;
-    vari: any;
-    messageDialogBoxService: any;
-    tipSharedService: TipSharedService;
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    specificInstruction: any;
-    routeCode: any;
-    showWarningMessageFirst: boolean;
-    currentStep: any;
-    currentWorkOrder: any;
-    instructionData: SFEInstructionDataResponseDTO ;
-    enums: Enums;
-    specificInstructionText: string ;
-    attachmentSettings: any;
-    stepOrderAttachmentSettings: any;
-    upperGridData: any[];
-    applyOnce: boolean;
-    upperGridConfig: TipGridConfig<any>;
-    lowerGridData: any[];
-    lowerGridConfig: TipGridConfig<any>;
+    angularDataService: AngularDataService,
+    userData: any,
+    vari: any,
+    messageDialogBoxService: any,
+    tipSharedService: TipSharedService,
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    specificInstruction: any,
+    routeCode: any,
+    showWarningMessageFirst: boolean,
+    currentStep: any,
+    currentWorkOrder: any,
+    instructionData: SFEInstructionDataResponseDTO ,
+    enums: Enums,
+    specificInstructionText: string ,
+    attachmentSettings: any,
+    stepOrderAttachmentSettings: any,
+    upperGridData: any[],
+    applyOnce: boolean,
+    upperGridConfig: TipGridConfig<any>,
+    lowerGridData: any[],
+    lowerGridConfig: TipGridConfig<any>,
     upperToLowerMap: {};
     mtsnToHtmlMap: {};
     currentStepSn: any;
@@ -60,7 +60,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     @ViewChild('lowerGridComponent') lowerGridComponent: GridComponent;
     @ViewChild('specificInstructionMassUpdateWorkOrderContainer') specificInstructionMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
     @ViewChild('notesMassUpdateWorkOrderContainer') notesMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
-    stepOrderNoteText: string;
+    stepOrderNoteText: string,
     newRouteCodeRev: any;
 
     constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
@@ -110,20 +110,19 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     getSpecificInstructions() {
         let request = {
-            "operationCode":  this.currentStep.operationCode,
-            "partNumber":     this.currentWorkOrder.partNumber,
-            "partRevision":   this.currentWorkOrder.partRevision,
-            "workOrder":      this.currentStep.workOrder,
-            "stepOrder":      this.currentStep.stepOrder,
-            "subStepOrder":   this.currentStep.stepOrderSub,
-            "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
-            "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
+            "operationCode": this.currentStep.operationCode,
+            "partNumber": this.currentWorkOrder.partNumber,
+            "partRevision": this.currentWorkOrder.partRevision,
+            "workOrder": this.currentStep.workOrder,
+            "stepOrder": this.currentStep.stepOrder,
+            "subStepOrder": this.currentStep.stepOrderSub,
+            "routeCode": this.currentWorkOrder.templateRouteCodeUsed,
+            "routeNumber": this.currentWorkOrder.templateRouteNumberUsed,
             "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
@@ -147,30 +146,30 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     setAttachment() {
         this.attachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "attachmentGrpList":   null,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "attachmentGrpList": null,
+            "viewingDoc": false
         };
     }
 
     setStepOrderAttachment(grp, businessUnit) {
         this.stepOrderAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        businessUnit,
-            "attachmentGrp":       grp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": businessUnit,
+            "attachmentGrp": grp,
+            "viewingDoc": false
         };
     }
 
@@ -192,7 +191,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         gridConfig.height = 300;
         gridConfig.columns = this.getWorkOrderGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         // let superContentReady = gridConfig.onContentReady;
@@ -226,18 +225,17 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     loadWorkOrder() {
         let params = {
-            "routeCode":    this.routeCode.routeCode,
-            "routeRev":     this.routeCode.routeRev,
-            "routeNumber":  this.routeCode.routeNumber,
+            "routeCode": this.routeCode.routeCode,
+            "routeRev": this.routeCode.routeRev,
+            "routeNumber": this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
-        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body))
-            .subscribe(data => {
+        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList && data.workOrderList.length) {
                     this.upperGridData = data.workOrderList.map(row => {
-                        row.selected = false;
+                        row.selected = false,
                         row.updated = false;
                         return row;
                     }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
@@ -261,10 +259,10 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params = {
-                "workOrder":         this.currentWorkOrder.workOrder,
-                "routeRev":          this.currentWorkOrder.routeRev,
+                "workOrder": this.currentWorkOrder.workOrder,
+                "routeRev": this.currentWorkOrder.routeRev,
                 "fromRoutingScreen": true,
-                "businessUnit":      this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             //marker
             this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
@@ -323,14 +321,13 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                 this.stepOrderNoteText = this.mtsnToHtmlMap[mtsn];
             } else {
                 let params = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "G",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": businessUnit
                 };
                 //marker3
-                this.angularDataService.getMemo(params).pipe(map(response => response.body))
-                    .subscribe(data => {
+                this.angularDataService.getMemo(params).pipe(map(response => response.body)).subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -347,107 +344,107 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     getWorkOrderGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [ {
-            "alignment":    'center',
-            "dataField":    'selected',
-            "caption":      lang["SELECTED"],
-            "dataType":     'boolean',
+            "alignment": 'center',
+            "dataField": 'selected',
+            "caption": lang["SELECTED"],
+            "dataType": 'boolean',
             "allowEditing": true
         },
         {
-            "alignment":    'center',
-            "dataField":    'updated',
-            "dataType":     'boolean',
-            "caption":      lang["UPDATED"],
+            "alignment": 'center',
+            "dataField": 'updated',
+            "dataType": 'boolean',
+            "caption": lang["UPDATED"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'workOrder',
-            "caption":      lang["WORK_ORDER"],
+            "alignment": 'center',
+            "dataField": 'workOrder',
+            "caption": lang["WORK_ORDER"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'partNumber',
-            "caption":      lang["PART_NUMBER"],
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption": lang["PART_NUMBER"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'partRevision',
-            "caption":      lang["PART_REVISION"],
+            "alignment": 'center',
+            "dataField": 'partRevision',
+            "caption": lang["PART_REVISION"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'orderQty',
-            "caption":      lang["ORDER_QTY"],
+            "alignment": 'center',
+            "dataField": 'orderQty',
+            "caption": lang["ORDER_QTY"],
             "allowEditing": false
         }, {
-            "alignment":          'center',
-            "dataField":          'workOrderStatus',
-            "caption":            lang["WO_STATUS"],
-            "allowEditing":       false,
+            "alignment": 'center',
+            "dataField": 'workOrderStatus',
+            "caption": lang["WO_STATUS"],
+            "allowEditing": false,
             //This function will be reformed to a util in migration time
             "calculateCellValue": function (data) {
                 switch (data.workOrderStatus) {
-                    case "REL":
+                    case "REL":;
                         return lang["RELEASED"];
-                    case "WIP":
+                    case "WIP":;
                         return lang["STARTED"];
-                    case "CMP":
+                    case "CMP":;
                         return lang["COMPLETE"];
-                    case "CLS":
+                    case "CLS":;
                         return lang["CANCELLED"];
-                    default:
+                    default:;
                         return "";
                 }
-            },
+            }
         }, {
-            "alignment":    'center',
-            "dataField":    'project',
-            "caption":      lang["PROJECT"],
+            "alignment": 'center',
+            "dataField": 'project',
+            "caption": lang["PROJECT"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'jobdate',
-            "caption":      lang["DATE_RELEASED"],
+            "alignment": 'center',
+            "dataField": 'jobdate',
+            "caption": lang["DATE_RELEASED"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'schCompleteDate',
-            "caption":      lang["DATE_COMPLETE_SCHED"],
+            "alignment": 'center',
+            "dataField": 'schCompleteDate',
+            "caption": lang["DATE_COMPLETE_SCHED"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'planner',
-            "caption":      lang["PLANNER"],
+            "alignment": 'center',
+            "dataField": 'planner',
+            "caption": lang["PLANNER"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'customerId',
-            "caption":      lang["CUSTOMER"],
+            "alignment": 'center',
+            "dataField": 'customerId',
+            "caption": lang["CUSTOMER"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'templateRouteCodeUsed',
-            "caption":      lang["ROUTING_TEMPLATE_USED"],
+            "alignment": 'center',
+            "dataField": 'templateRouteCodeUsed',
+            "caption": lang["ROUTING_TEMPLATE_USED"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'templateRouteRevUsed',
-            "caption":      lang["ROUTE_TEMPLATE_REV"],
+            "alignment": 'center',
+            "dataField": 'templateRouteRevUsed',
+            "caption": lang["ROUTE_TEMPLATE_REV"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang["WO_TEMPLATE_REV"],
+            "alignment": 'center',
+            "dataField": 'woRoutingTemplateRev',
+            "caption": lang["WO_TEMPLATE_REV"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'productGroup',
-            "caption":      lang["PRODUCT_GROUP"],
+            "alignment": 'center',
+            "dataField": 'productGroup',
+            "caption": lang["PRODUCT_GROUP"],
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'businessUnit',
-            "caption":      lang["BUSINESS_UNIT"],
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption": lang["BUSINESS_UNIT"],
             "allowEditing": false
         }
     ];
@@ -458,27 +455,27 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang["STEP_ORDER"]
+            "caption": lang["STEP_ORDER"]
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
-            "caption":   lang["STEP_ORDER_DESCRIPTION"]
+            "caption": lang["STEP_ORDER_DESCRIPTION"]
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
-            "caption":   lang["SUB_STEP_ORDER"]
+            "caption": lang["SUB_STEP_ORDER"]
         },
         {
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang["OPERATION_CODE"]
+            "caption": lang["OPERATION_CODE"]
         },
         {
-            "alignment":    'center',
-            "dataField":    'operationStatus',
-            "caption":      lang["OPERATION_STATUS"],
+            "alignment": 'center',
+            "dataField": 'operationStatus',
+            "caption": lang["OPERATION_STATUS"],
             "cellTemplate": function (container, options) {
                 let cellElement = $(container);
                 cellElement[0].innerText = options.data.operationStatus;
@@ -494,68 +491,68 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         {
             "alignment": 'center',
             "dataField": 'launchExternalType',
-            "caption":   lang["OPERATION_METHOD"]
+            "caption": lang["OPERATION_METHOD"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyAccepted',
-            "caption":   lang["ACCEPTED_QTY"]
+            "caption": lang["ACCEPTED_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyScrap',
-            "caption":   lang["SCRAPPED_QTY"]
+            "caption": lang["SCRAPPED_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyNcr',
-            "caption":   lang["NCR_QTY"]
+            "caption": lang["NCR_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyMfg',
-            "caption":   lang["MFG_COMPLETION_QTY"]
+            "caption": lang["MFG_COMPLETION_QTY"]
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlInspection',
-            "caption":            lang["INSPECTION"],
+            "alignment": 'center',
+            "dataField": 'opControlInspection',
+            "caption": lang["INSPECTION"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlManufacturing',
-            "caption":            lang["MANUFACTURING"],
+            "alignment": 'center',
+            "dataField": 'opControlManufacturing',
+            "caption": lang["MANUFACTURING"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlOsp',
-            "caption":            lang["OSP"],
+            "alignment": 'center',
+            "dataField": 'opControlOsp',
+            "caption": lang["OSP"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'opcodeRevision',
-            "caption":   lang["OPERATION_CODE_REVISION"],
+            "caption": lang["OPERATION_CODE_REVISION"]
         },
         {
-            "alignment":          'center',
-            "dataField":          'preventIfPriorInComplete',
-            "caption":            lang["PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE"],
+            "alignment": 'center',
+            "dataField": 'preventIfPriorInComplete',
+            "caption": lang["PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
-            },
+            }
         }
     ];
         return columns;
@@ -599,19 +596,18 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
         let params = {
-            "workOrderList":   selectedRows,
-            "routeCode":       this.routeCode,
-            "businessUnit":    this.userData.businessUnit,
+            "workOrderList": selectedRows,
+            "routeCode": this.routeCode,
+            "businessUnit": this.userData.businessUnit,
             "newRouteCodeRev": this.newRouteCodeRev
         };
         //marker3
-        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
-                        row.updated = true;
+                        row.updated = true,
                         row.selected = false;
                     });
                     this.applyOnce = true;

@@ -25,7 +25,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ActionFormView
-    ],
+    ]
 })
 class ActionFormViewModule { }
 

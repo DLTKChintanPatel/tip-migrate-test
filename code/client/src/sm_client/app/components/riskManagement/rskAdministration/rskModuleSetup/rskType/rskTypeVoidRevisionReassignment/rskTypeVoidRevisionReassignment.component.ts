@@ -15,7 +15,7 @@ import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionRea
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     

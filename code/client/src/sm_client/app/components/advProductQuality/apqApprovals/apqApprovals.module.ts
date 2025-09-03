@@ -37,6 +37,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         ApqApprovalsComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ApqApprovalsModule {}

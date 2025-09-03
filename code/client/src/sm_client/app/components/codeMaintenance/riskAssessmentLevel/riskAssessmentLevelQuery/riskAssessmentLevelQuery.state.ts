@@ -12,7 +12,7 @@ import { RiskAssessmentLevelQuery } from './riskAssessmentLevelQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiskAssessmentLevelQuery } from './riskAssessmentLevelQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/mdriskassessmentlevelquery'])
+// this.router.navigate(['/mdriskassessmentlevelquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riskAssessmentLevelQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riskAssessmentLevelQuery')]);

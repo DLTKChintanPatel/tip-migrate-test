@@ -31,12 +31,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    riPriorityByProjectQueryService: RiPriorityByProjectQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     projectMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -77,14 +77,13 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "project":         this.domain.userData.project,
-            "inspPriority":    this.domain.userData.inspPriority,
-            "businessUnit":    this.userData.businessUnit,
+            "project": this.domain.userData.project,
+            "inspPriority": this.domain.userData.inspPriority,
+            "businessUnit": this.userData.businessUnit,
             "onlyWithProject": true
         };
         this.updateMRUs();
-        this.riPriorityByProjectQueryService.getRiPriorityList( params )
-            .subscribe( data => {
+        this.riPriorityByProjectQueryService.getRiPriorityList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

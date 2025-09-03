@@ -16,7 +16,7 @@ import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoRe
 import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservice/dto/standardToolUsedResponseList.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GtProcessPmResultsService {
@@ -25,32 +25,32 @@ export class GtProcessPmResultsService {
     }
 
     getGtCalibrationRecord(request: GtProcCalibPmResultsRequestDTO): Observable<GtProcCalibResultsResponseDTO> {
-        return this.angularDataService.getGtCalibrationRecord(request)
+        return this.angularDataService.getGtCalibrationRecord(request);
             .pipe(map(response => response.body));
     }
 
     getGtStdToolsUsed(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedResponseList> {
-        return this.angularDataService.getGtStdToolsUsed(request)
+        return this.angularDataService.getGtStdToolsUsed(request);
             .pipe(map(response => response.body));
     }
 
     saveUpdateDeleteCalibStdTools(request: GtCalibStdToolSaveUpdateRequestDTO): Observable<GtCalibStdToolSaveUpdateRequestDTO> {
-        return this.angularDataService.saveUpdateDeleteCalibStdTools(request)
+        return this.angularDataService.saveUpdateDeleteCalibStdTools(request);
             .pipe(map(response => response.body));
     }
 
     getGtPmSchedulingList(request: GtProcCalibPmResultsRequestDTO): Observable<GtPrevMaintSchedulingResponseDTO> {
-        return this.angularDataService.getGtPmSchedulingList(request)
+        return this.angularDataService.getGtPmSchedulingList(request);
             .pipe(map(response => response.body));
     }
 
     getGtCalResultList(request: GtCalResultRequestDTO): Observable<GtCalResultResponseDTO> {
-        return this.angularDataService.getGtCalResultList(request)
+        return this.angularDataService.getGtCalResultList(request);
             .pipe(map(response => response.body));
     }
 
     updateGtCalibResultRecord(request: GtUpdateCaliResultsRequestDTO): Observable<GtProcCalibResultsResponseDTO> {
-        return this.angularDataService.updateGtCalibResultRecord(request)
+        return this.angularDataService.updateGtCalibResultRecord(request);
             .pipe(map(response => response.body));
     }
 }

@@ -23,13 +23,13 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
         // nonconformanceListDto: null,      //This parameter is intended to be used to pull or create a new Nonconformance.
         // ncSerial: [],
         // fromStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
-        // fromState: null,
+        // fromState: null
     }
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -40,7 +40,7 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfencidentification'])
+// this.router.navigate(['/sfencidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcIdentification')]);

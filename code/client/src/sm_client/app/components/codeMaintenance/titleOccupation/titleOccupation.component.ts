@@ -25,12 +25,12 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
     ]
 })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
-    domain : TitleOccupationDomain;
-    angularDataService : AngularDataService;
-    titleOccupationService : TitleOccupationService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
-    navigationService : NavigationService;
+    domain !: TitleOccupationDomain;
+    angularDataService !: AngularDataService;
+    titleOccupationService !: TitleOccupationService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
+    navigationService !: NavigationService;
     readOnly: boolean;
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
@@ -105,8 +105,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
 
     deleteData() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRecord();
                 }
@@ -118,10 +117,10 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
         let record = this.domain.currentSelectedTitleOccupationRecord;
         let params: SaveOrUpdateTitleOccupationRequestDTO = {
             "acPersonnelTitlePk": record.acPersonnelTitlePk,
-            "personnelTitle":     record.personnelTitle,
+            "personnelTitle": record.personnelTitle,
             "personnelTitleDesc": record.personnelTitleDesc,
-            "rStatus":            rStatus,
-            "reactivate":         false
+            "rStatus": rStatus,
+            "reactivate": false
         };
         this.titleOccupationService.saveOrUpdateTitleOccupationData(params).subscribe(data => {
             if (data.message) {
@@ -144,8 +143,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     reactivateTitleOccupation() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].REPORTED_BY_OCCUPATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     // this.domain.dispatchEvent('REACTIVATE_TITLE_OCCUPATION');
                     this.reactivateRecord(this.domain.currentSelectedTitleOccupationRecord, "A");
@@ -177,9 +175,9 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     reactivateRecord(record, rStatus) {
         let params: SaveOrUpdateTitleOccupationRequestDTO = {
             "acPersonnelTitlePk": record.acPersonnelTitlePk,
-            "personnelTitle":     record.personnelTitle,
+            "personnelTitle": record.personnelTitle,
             "personnelTitleDesc": record.personnelTitleDesc,
-            "rStatus":            rStatus,
+            "rStatus": rStatus,
             "reactivate":         rStatus == "A"
         };
         this.titleOccupationService.saveOrUpdateTitleOccupationData(params).subscribe(data => {

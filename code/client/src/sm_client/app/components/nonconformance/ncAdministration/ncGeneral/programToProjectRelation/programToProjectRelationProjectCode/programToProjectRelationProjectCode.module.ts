@@ -33,7 +33,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   }
 ]),
         ProgramToProjectRelationProjectCode
-    ],
+    ]
 })
 class ProgramToProjectRelationProjectCodeModule { }
 

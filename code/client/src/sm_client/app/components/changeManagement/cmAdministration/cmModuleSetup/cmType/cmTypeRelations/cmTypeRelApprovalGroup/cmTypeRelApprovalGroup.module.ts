@@ -26,7 +26,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeRelApprovalGroupComponent
-    ],
+    ]
 })
 class CmTypeRelApprovalGroupModule { }
 

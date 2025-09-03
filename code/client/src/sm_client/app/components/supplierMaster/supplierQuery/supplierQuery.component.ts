@@ -30,23 +30,23 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     templateUrl: './supplierQuery.html',
     standalone: true,
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'supplier-query',
+    selector: 'supplier-query'
     
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
+    queryArg: QueryBuilderConfig,
     addCol: {[key: string]: QueryBuilderField;};
-    smListGridContainer: string;
-    smListGenericName: string;
+    smListGridContainer: string,
+    smListGenericName: string,
     pivotGridConfig: TipPivotGridConfig = {};
-    smListGridConfig: TipGridConfig<SupplierListResultDTO>;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    smListGridConfig: TipGridConfig<SupplierListResultDTO>,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     smListGridHelper: GridHelper;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     @ViewChild('smListGrid') smListGrid: GridComponent;
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
     smListGridCustomStore: CustomStore;
 
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public supplierQueryService: SupplierQueryService,
@@ -74,16 +74,16 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         };
         this.addCol.scheduledAssetsOnly = {
             "display": this.showChildBUCheckBox(),
-            "label":   'INCLUDE_CHILD_BU',
-            "val":     this.domain.getQuery()?.queryLbu
+            "label": 'INCLUDE_CHILD_BU',
+            "val": this.domain.getQuery()?.queryLbu
         };
         // query builder component initialization
         this.queryArg = {
-            "queryType":  'SM',
+            "queryType": 'SM',
             "accessName": 'SRfrmSupplier3',
             "useDefault": true,
-            "autoLoad":   listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
-            "addCol":     this.addCol
+            "autoLoad": listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
+            "addCol": this.addCol
         };
     }
 
@@ -135,8 +135,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "dataSource": this.smListGridCustomStore,
             "gridContainer": this.smListGridContainer,
             "gridHelper": this.smListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         };
     }

@@ -36,6 +36,6 @@ import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeComponent
-    ],
+    ]
 })
 export class CmTypeModule { }

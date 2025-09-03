@@ -27,7 +27,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
   }
 ]),
         Criteria
-    ],
+    ]
 })
 class CriteriaModule { }
 

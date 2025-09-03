@@ -179,7 +179,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild('checkOutCommentsContainer') checkOutCommentsComponent: DxHtmlEditorComponent;
     @ViewChild('checkInCommentsContainer') checkInCommentsComponent: DxHtmlEditorComponent;
     
@@ -190,15 +190,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 	confManagementView: TipQaUiElement[] = [];
 	nonconfomView: TipQaUiElement[] = [];
     
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsProjectView: TipUiSortableOptions;
-    sortableOptionsClassificationView: TipUiSortableOptions;
-    sortableOptionsLinkView: TipUiSortableOptions;
-    sortableOptionsNonconformView: TipUiSortableOptions;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsProjectView: TipUiSortableOptions,
+    sortableOptionsClassificationView: TipUiSortableOptions,
+    sortableOptionsLinkView: TipUiSortableOptions,
+    sortableOptionsNonconformView: TipUiSortableOptions,
     sortableOptionsConfManagementView: TipUiSortableOptions;
 
-    stateName: string;
+    stateName: string,
     keywordDmGridContainer: string = "keywordDmGridContainer";
     treeViewListGridContainer: string = "treeViewListGridContainer";
     dmDocumentToKeywordList: DmDocumentToKeyword[] = [];
@@ -206,37 +206,37 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     dropAutoLink: boolean = false;
     keywordEditable: boolean = false;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    dmsn: number;
-    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>;
-    createdNcsn: number;
-    ncPwadmin: NcPwadmin;
-    screenIsViewOnly: boolean;
-    idSwitch: string;
-    selectedRelationIndex: number;
-    keywordGridEdited: boolean;
-    keywordGridNew: boolean;
-    keyWordRow: DmDocumentToKeyword;
-    userAcceptedAllWarnings: boolean;
-	commentAttachmentSetting: TipAttachmentSettings;
-    commentsForType: string;
-    focusId: string;
-    checkInReqDto: DmDocumentCheckInOutRequestDTO;
-    agingCommentModel: string;
-    activateCheckOut: boolean;
-    activateCheckIn: boolean;
-    attachedDocuments: any[];
-    documentNames: any[];
-    checkInFileChooser: HTMLElement;
-    fileRef: File;
-    disableSubmitBtn: boolean;
-    dmTreeGridList: DocumentFamilyTreeView[];
-    parentDmNumber: number;
-    dmNodeView: DocumentFamilyNodeView;
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    zoomElement: TipQaUiElement;
+    stateParams: any,
+    dmsn: number,
+    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>,
+    createdNcsn: number,
+    ncPwadmin: NcPwadmin,
+    screenIsViewOnly: boolean,
+    idSwitch: string,
+    selectedRelationIndex: number,
+    keywordGridEdited: boolean,
+    keywordGridNew: boolean,
+    keyWordRow: DmDocumentToKeyword,
+    userAcceptedAllWarnings: boolean,
+	commentAttachmentSetting: TipAttachmentSettings,
+    commentsForType: string,
+    focusId: string,
+    checkInReqDto: DmDocumentCheckInOutRequestDTO,
+    agingCommentModel: string,
+    activateCheckOut: boolean,
+    activateCheckIn: boolean,
+    attachedDocuments: any[],
+    documentNames: any[],
+    checkInFileChooser: HTMLElement,
+    fileRef: File,
+    disableSubmitBtn: boolean,
+    dmTreeGridList: DocumentFamilyTreeView[],
+    parentDmNumber: number,
+    dmNodeView: DocumentFamilyNodeView,
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
+    zoomElement: TipQaUiElement,
     chartWidth: string = "col-md-12";
-    fileParams: FileFormParamsType;
+    fileParams: FileFormParamsType,
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
@@ -356,7 +356,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.loadFracasIdentifier();
         if (this.dmsn && this.dmsn > 0) {
             let getObj: DmDocument = {
-                "dmsn":         this.dmsn,
+                "dmsn": this.dmsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.listGridSelect(getObj, true, false, true);
@@ -392,12 +392,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getNcPwadmin(): void {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dmParentDocumentService.getNcPwAdmin(params)
-            .subscribe(data => {
+        this.dmParentDocumentService.getNcPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -409,7 +408,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     loadFracasIdentifier(): Promise<void> {
         let params: BaseRequestDTO = {
-            "rStatus":      "A",
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
         if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
@@ -425,12 +424,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     process(): void {
         let params: DmDocumentRequestDTO = {
-            'dmsn':         this.domain.dmData.dmRecord.dmsn,
-            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
-            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
+            'dmsn'!: this.domain.dmData.dmRecord.dmsn;
+            'businessUnit'!: this.domain.dmData.dmRecord.businessUnit;
+            'dmStatus'!: this.domain.dmData.dmRecord.dmStatus;
         };
-        this.dmProcessService.documentProcessToNextStatus(params)
-            .subscribe(data => {
+        this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -461,7 +459,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         let project = lodash.get(this, "domain.dmData.dmRecord.project", null);
         if (!this.isNullOrEmpty(project)) {
             let params: FindFormProjectListRequestDTO = {
-                "project":      project,
+                "project": project,
                 "businessUnit": this.userData.businessUnit
             };
             this.dmParentDocumentService.getProjectList(params).subscribe(data =>{
@@ -526,7 +524,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     openFactoryFindForm(): void {
         let useLocationToFactoryRel = this.domain.dmData.dmType.useLocationFactoryRel=='T'
         this.factoryFindForm.loadComponent().then(element =>
-            element.showFindForm('DM', false, useLocationToFactoryRel ? this.domain.dmData.dmRecord.location : null)
+            element.showFindForm('DM', false, useLocationToFactoryRel ? this.domain.dmData.dmRecord.location : null);
         );
     }
 
@@ -540,10 +538,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if(self.domain.dmData?.dmType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.dmData.dmRecord.factoryCode) && !isNullOrEmptyString(self.domain.dmData.dmRecord.location)){
                 let params: LocationCodeListRequestDTO = {
-                    locateCode:     self.domain.dmData.dmRecord.location,
-                    appliesToDm:    'T',
-                    businessUnit:   self.userData.businessUnit,
-                    queryLbu:       false,
+                    locateCode: self.domain.dmData.dmRecord.location,
+                    appliesToDm: 'T',
+                    businessUnit: self.userData.businessUnit,
+                    queryLbu: false
                 }
                 self.dmParentDocumentService.getLocationFactoryRelList(params).subscribe(data => {
                     if (data.message) {
@@ -587,8 +585,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             supplierRestObj: supplierRestObj,
             context: this
         }
-        this.domain.reassignFindForm.loadComponent()
-            .then(element => {
+        this.domain.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })
     }
@@ -668,9 +665,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     addKeywordRelation(): void {
         let row: DmDocumentToKeyword = {
             "dmDocumentToKeywordPk": 0,
-            "dmsn":                  this.domain.dmData.dmRecord.dmsn,
-            "keyword":               "",
-            "businessUnit":          this.userData.businessUnit
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "keyword": "",
+            "businessUnit": this.userData.businessUnit
         };
         this.keywordGridEdited = true;
         this.keywordGridNew = true;
@@ -694,8 +691,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.recordEdited();
         } else {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.deleteKeywordRelation(true);
                     }
@@ -749,8 +745,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.height = 300;
         gridConfig.paging = {
@@ -782,15 +778,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent): void {
         switch (this.idSwitch) {
-            case 'author':
+            case 'author':;
                 this.domain.dmData.dmRecord.docAuthor = rowData[0].loginId;
                 this.recordEdited();
                 break;
-            case 'owner':
+            case 'owner':;
                 this.domain.dmData.dmRecord.owner = rowData[0].loginId;
                 this.recordEdited();
                 break;
-            default:
+            default:;
         }
     }
 
@@ -863,12 +859,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                 if (this.domain.dmData.dmRecord.risn) {
                                     //link to risn. link document with RI;
                                     let dmToRiAttachmentUpdateParams: DmAttachmentToRiLinkRequestDTO = {
-                                        'risn':       this.domain.dmData.dmRecord.risn,
+                                        'risn'!: this.domain.dmData.dmRecord.risn;
                                         'dmDocument': {
                                             ...this.domain.dmData.dmRecord,
-                                            'dmrsn': params.uploadedAttachment.dmrsn
+                                            'dmrsn'!: params.uploadedAttachment.dmrsn;
                                         },
-                                        'businessUnit': this.userData.businessUnit,
+                                        'businessUnit'!: this.userData.businessUnit;
                                     };
                                     this.tipSharedService.angularDataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
                                 }
@@ -892,15 +888,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     initAttachmentBars(): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "DM",
+            "isViewOnly": this.screenIsViewOnly,
+            "moduleType": "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentAttachmentSetting);
     }
@@ -910,14 +906,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.commentAttachmentSetting.attachmentGrp = dmType ? dmType.attachGrpEval : 0;
         if (dmType && dmType.evalMtsn > 0) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   "DM",
-                "rStatus":      "A",
-                "mtsn":         dmType.evalMtsn,
+                "moduleType": "DM",
+                "rStatus": "A",
+                "mtsn": dmType.evalMtsn,
                 "businessUnit": dmType.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dmParentDocumentService.getMemo(memoRequestDto)
-                    .subscribe(data => {
+                this.dmParentDocumentService.getMemo(memoRequestDto).subscribe(data => {
                         //$("#commentsText").html(data.data.memoHtml);
                         this.commentsForType = lodash.cloneDeep(data.text);
                         this.domain.dmData.dmRecord.evalStringMtsn = lodash.cloneDeep(data.text);
@@ -977,12 +972,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     clickDownload(includeReportHeader: boolean): void {
         let params = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "pageHeader": this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
         let paramsNotification: DmNotificationListRequestDTO = {
-            "dmsn":  this.domain.dmData.dmRecord.dmsn,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.userData.businessUnit
         }
         if (this.isFromUIConfiguration) {
@@ -1014,7 +1009,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "useDmDocument": true,
                 "_csrf": data._csrf,
                 "checkForCustomerRelation": true,
-                "documentStoredAs" : "P"
+                "documentStoredAs" !: "P";
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
@@ -1166,7 +1161,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     displayUndoCheckOutModal(): Promise<boolean>{
         return new Promise(resolve => {
-            this.displayUndoCheckOutModalResolve = resolve;
+            this.displayUndoCheckOutModalResolve = resolve,
             showModal('#undoCheckOutModal');
         });
     }
@@ -1200,13 +1195,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     checkOut (directoryHandle: FileSystemDirectoryHandle, comment: string) {
         let downloadFileParams = {
-            "dmsn":          this.domain.dmData.dmRecord.dmsn,
-            "docRev":        this.domain.dmData.dmRecord.docRev,
-            "fileName":      this.domain.dmData.dmRecord.filename,
-            "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "docRev": this.domain.dmData.dmRecord.docRev,
+            "fileName": this.domain.dmData.dmRecord.filename,
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit,
             "useDmDocument": true,
-            "_csrf":         this.domain.dmData.dmRecord._csrf,
-            "checkForCustomerRelation": true,
+            "_csrf": this.domain.dmData.dmRecord._csrf,
+            "checkForCustomerRelation": true
         };
         return this.tipDownloadFileComponent.downloadFileAsDataFromServer(
             {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams}).then(data => {
@@ -1234,7 +1229,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 });
             }
             let params: DmNotificationListRequestDTO = {
-                "dmsn":  this.domain.dmData.dmRecord.dmsn,
+                "dmsn": this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             }
             this.refreshNotificationListAfterDownload(params);
@@ -1277,12 +1272,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     registerCheckOut(comment: string): Promise<void> {
         let params: DmDocumentCheckInOutRequestDTO = {
-            "checkIn":       true,
-            "dmsn":          this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+            "checkIn": true,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit,
             "agingComments": comment,
-            "checkOut":      true,
-            "loginId":       this.userData.loginId
+            "checkOut": true,
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
             if (data.message) {
@@ -1298,10 +1293,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     registerUndoCheckOut(): Promise<boolean> {
         let params: DmDocumentCheckInOutRequestDTO = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.domain.dmData.dmRecord.businessUnit,
-            "loginId":      this.userData.loginId,
-            "unCheckOut":   true,
+            "loginId": this.userData.loginId,
+            "unCheckOut": true
         };
         return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
             if (data.message) {
@@ -1320,16 +1315,16 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     registerCheckIn(fileHandle: FileSystemFileHandle, comment: string): Promise<boolean> {
         return new Promise<boolean> (resolve => {
             fileHandle.getFile().then(file => {
-                let BYTES_PER_CHUNK = 1000 * 1024;
+                let BYTES_PER_CHUNK = 1000 * 1024,
                 return upload(0, file.size, file.size < BYTES_PER_CHUNK ? file.size : 0 + BYTES_PER_CHUNK, '', file).then(content => {
                     let params: DmDocumentCheckInOutRequestDTO = {
-                        "filename":         this.domain.dmData.dmRecord.filename,
-                        "businessUnit":     this.domain.dmData.dmRecord.businessUnit,
-                        "attachment":       window.btoa(content),
-                        "checkIn":          true,
-                        "dmsn":             this.domain.dmData.dmRecord.dmsn,
-                        "agingComments":    comment,
-                        "loginId":          this.userData.loginId
+                        "filename": this.domain.dmData.dmRecord.filename,
+                        "businessUnit": this.domain.dmData.dmRecord.businessUnit,
+                        "attachment": window.btoa(content),
+                        "checkIn": true,
+                        "dmsn": this.domain.dmData.dmRecord.dmsn,
+                        "agingComments": comment,
+                        "loginId": this.userData.loginId
                     };
                     return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
                         if (data.message) {
@@ -1353,10 +1348,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     undoCheckOutLegacy(): Promise<void> {
         let params: DmDocumentCheckInOutRequestDTO = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.domain.dmData.dmRecord.businessUnit,
-            "loginId":      this.userData.loginId,
-            "unCheckOut":   true,
+            "loginId": this.userData.loginId,
+            "unCheckOut": true
         };
         return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
             if (data.message) {
@@ -1391,8 +1386,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 return directoryHandle.getFileHandle(this.domain.dmData.dmRecord.filename, { "create": false }).then(fileHandle => {
                     return {
                         "directoryHandle": directoryHandle,
-                        "fileHandle":      fileHandle
-                    };
+                        "fileHandle": fileHandle
+                    }
                 }, () => {
                     return this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), MESSAGE_DIALOG_BOX.OK).then(() => {
                         return null;
@@ -1428,7 +1423,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     openCheckInLegacy() {
         this.fileParams = {
-            "multi":     false,
+            "multi": false,
             "nameMatch": this.domain.dmData.dmRecord.filename,
             "nameError": this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC
         };
@@ -1495,7 +1490,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         var uploading_file = item;
 
         return upload(start, end, temp_end, content, uploading_file).then(content => {
-            this.checkInReqDto = {};
+            this.checkInReqDto = {},
             copyProperties(attachmentUploadDTO, this.checkInReqDto);
             this.checkInReqDto.attachment = window.btoa(content);
             this.checkInLegacy(true);
@@ -1516,8 +1511,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if (!this.agingCommentModel) {
             hideModal("#agingMess");
             let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.OK) {
                         showModal("#agingMess");
                     }
@@ -1536,12 +1530,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.downloadFile(this.domain.dmData.dmRecord).then(success => {
             if (success) {
                 let params: DmDocumentCheckInOutRequestDTO = {
-                    "checkIn":       true,
-                    "dmsn":          this.domain.dmData.dmRecord.dmsn,
-                    "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+                    "checkIn": true,
+                    "dmsn": this.domain.dmData.dmRecord.dmsn,
+                    "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                     "agingComments": this.agingCommentModel,
-                    "checkOut":      true,
-                    "loginId":       this.userData.loginId
+                    "checkOut": true,
+                    "loginId": this.userData.loginId
                 };
                 this.dmParentDocumentService.checkInCheckOutDmDocument(params).subscribe(data => {
                     if (data.message) {
@@ -1596,12 +1590,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     viewDocFamily(): void {
         let params: DocumentFamilyViewRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "showAll":      true
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "showAll": true
         };
 
-        this.dmParentDocumentService.getDMFamilyViewerList(params)
-            .subscribe(data => {
+        this.dmParentDocumentService.getDMFamilyViewerList(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -1628,7 +1621,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] = {
-            "dataSource": 'vm.results',
+            "dataSource": 'vm.results'
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -1674,27 +1667,26 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         ]);
 
         let params : LinkedNcCreationParams = {
-            "parentRecord":            dmRecord,     //Object from where you want to copy data to NC identification
-            "parentLines":             [dmRecord],       //Object(s) from where you want to copy data to NC Discrepancy
-            "propertyMap":             propertyMap,      //Map which map properties of two module
-            "currentModule":           'DM',           //Module in which you are currently in
-            "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":       false,     //If you want to create NC using multiple letter then true, else false
-            "defaultLine":             dmRecord,     //allowLetterSelect is false than set the current line as default line
-            "serialList":              [],
-            "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":            false,
-            "moduleFk":                ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
-            "moduleRev":               ((this.domain.dmData.dmType.revision) ? this.domain.dmData.dmType.revision : 1),
-            "moduleName":              "DM",
-            "moduleSn":                this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : 0,
+            "parentRecord": dmRecord,     //Object from where you want to copy data to NC identification,
+            "parentLines": [dmRecord],       //Object(s) from where you want to copy data to NC Discrepancy,
+            "propertyMap": propertyMap,      //Map which map properties of two module,
+            "currentModule": 'DM',           //Module in which you are currently in,
+            "letterFieldName": 'chLetter',    //Filled name of letter eg: ncLetter, chLetter,
+            "allowLetterSelect": false,     //If you want to create NC using multiple letter then true, else false,
+            "defaultLine": dmRecord,     //allowLetterSelect is false than set the current line as default line,
+            "serialList": [],
+            "ncDataField": 'ncsn',       //ncsn or ncnumber in defaultLine/serialList,
+            "isSerialized": false,
+            "moduleFk": ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
+            "moduleRev": ((this.domain.dmData.dmType.revision) ? this.domain.dmData.dmType.revision : 1),
+            "moduleName": "DM",
+            "moduleSn": this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : 0,
             "screenNameforCustomData": "dmParentDocument"
         };
         // TODO: Migration after linked NC Creation
         //this.domain.findFormLoaded.tiplinkednccreationprompt = true;
         setTimeout(() => {
-            this.linkedNcCreationPrompt.loadComponent()
-                .then(element => element.openLinkedNcCreationPrompt(params))
+            this.linkedNcCreationPrompt.loadComponent().then(element => element.openLinkedNcCreationPrompt(params));
         }, 0);
     }
 
@@ -1721,21 +1713,21 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'keyword',
-                "caption":      lang["KEYWORD"],
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'keyword',
+                "caption": lang["KEYWORD"],
+                "dataType": 'string',
                 "allowEditing": true,
                 "cellTemplate": "keyWordViewTemplate",
                 "editCellTemplate": "keyWordEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
+                "dataType": 'string',
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
 
         ];
@@ -1746,12 +1738,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         let columns: TipTreeListColumn[] = [
             {
                 "dataField": "dmsn",
-                "caption":   lang["DOC_NUM"],
-                "alignment": "center",
+                "caption": lang["DOC_NUM"],
+                "alignment": "center"
             },
             {
                 "dataField": "docRev",
-                "caption":   lang["DM_REVISION"],
+                "caption": lang["DM_REVISION"],
                 "alignment": "center",
                 "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value || "";
@@ -1760,58 +1752,58 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             },
             {
                 "dataField": "dmStatus",
-                "caption":   lang["DOC_STATUS"],
-                "alignment": "center",
+                "caption": lang["DOC_STATUS"],
+                "alignment": "center"
             },
             {
                 "dataField": "docTitle",
-                "caption":   lang["DOC_TITLE"],
-                "alignment": "center",
+                "caption": lang["DOC_TITLE"],
+                "alignment": "center"
             },
             {
                 "dataField": "filename",
-                "caption":   lang["DOCUMENT"],
-                "alignment": "center",
+                "caption": lang["DOCUMENT"],
+                "alignment": "center"
             },
             {
                 "dataField": "ownedByParent",
-                "caption":   lang["OWNED_BY_PARENT"],
-                "alignment": "center",
+                "caption": lang["OWNED_BY_PARENT"],
+                "alignment": "center"
             },
             {
-                "dataField":          "docSuperseded",
-                "caption":            lang["DOC_SUPERESED"],
-                "alignment":          "center",
-                "dataType":           'boolean',
+                "dataField": "docSuperseded",
+                "caption": lang["DOC_SUPERESED"],
+                "alignment": "center",
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "dataField": "documentRevision",
-                "caption":   lang["DOCUMENT_REVISION"],
-                "alignment": "center",
+                "caption": lang["DOCUMENT_REVISION"],
+                "alignment": "center"
             },
             {
                 "dataField": "dmCategory",
-                "caption":   lang["DM_CATEGORY_CODE"],
-                "alignment": "center",
+                "caption": lang["DM_CATEGORY_CODE"],
+                "alignment": "center"
             },
             {
                 "dataField": "dmTypeCode",
-                "caption":   lang["DM_TYPE_CODE"],
-                "alignment": "center",
+                "caption": lang["DM_TYPE_CODE"],
+                "alignment": "center"
             },
             {
                 "dataField": "dmReferenceDoc",
-                "caption":   lang["REFERENCE_DOCUMENT"],
-                "alignment": "center",
+                "caption": lang["REFERENCE_DOCUMENT"],
+                "alignment": "center"
             },
             {
                 "dataField": "documentIdentifier",
-                "caption":   lang["IDENTIFIER"],
-                "alignment": "center",
+                "caption": lang["IDENTIFIER"],
+                "alignment": "center"
             }
         ];
         return columns;
@@ -1888,10 +1880,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         let loadCustomElementPromise = this.loadCustomElements();
         return Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     dmType,
-                "typeRev":      1,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": dmType,
+                "typeRev": 1,
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
@@ -2080,7 +2072,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (!alreadyHidden) {
                     //Field is on screen, then move field to side drawer
                     let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
-                    this.lookUpUIElementById.delete(element)
+                    this.lookUpUIElementById.delete(element);
                     elmentToMove.isVisible = true;
 
                     this.criticalView = this.criticalView.filter(function (el) {
@@ -2295,10 +2287,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
         if (loginId) {
             let params: NcBaseDTO = {
-                "loginId": loginId,
+                "loginId": loginId
             };
             return firstValueFrom(this.dmParentDocumentService.validateLoginId(params, true)).then(result => {
-                return result.message == null;
+                return result.message == null
             });
         } else {
             return Promise.resolve(false);
@@ -2311,10 +2303,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
         if (loginId) {
             let params: NcBaseDTO = {
-                "loginId": loginId,
+                "loginId": loginId
             };
             return firstValueFrom(this.dmParentDocumentService.validateAssignToData(params, true)).then(result => {
-                return result.message == null;
+                return result.message == null
             });
         } else {
             return Promise.resolve(false);
@@ -2323,8 +2315,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     validateFields(): Promise<boolean> {
         return new Promise(resolve => {
-            let isValid = true;
-            let errorMsg = "";
+            let isValid = true,
+            let errorMsg = "",
             let str = "" ;
             if (this.lookUpUIElementById.get("docTitle").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
                 str = this.vari[0].ENTER_VALID_VARIABLE;
@@ -2451,10 +2443,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         //Convert layout object to a string.
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     type,
-            "typeRev":      1,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": type,
+            "typeRev": 1,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -2469,697 +2461,697 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     defaultUiFields(): void {
         this.adminDrawerView = [
             {
-                "id":                      "projectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "projectDesc",
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "projectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "projectDesc",
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key": "PROJECT_DESC"
             }
         ];
 
         this.criticalView = [
             {
-                "id":                      "docTitle",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "TITLE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "docTitle",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "docTitle",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "TITLE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "docTitle",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               255,
-                "helpdoc_key":             "TITLE"
+                "maxlength": 255,
+                "helpdoc_key": "TITLE"
             },
             {
-                "id":                      "filename",
-                "elementType":             "input",
-                "displayLabelID":          "PRIMARY_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "filename",
-                "ngDownloadEvent":         this.clickDownload.bind(this),
-                "isDownload":              this.allowObsVdDocPrint(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "filename",
+                "elementType": "input",
+                "displayLabelID": "PRIMARY_DOCUMENT",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "filename",
+                "ngDownloadEvent": this.clickDownload.bind(this),
+                "isDownload": this.allowObsVdDocPrint(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRIMARY_DOCUMENT"
+                "helpdoc_key": "PRIMARY_DOCUMENT"
             },
             {
-                "id":                      "documentIdentifier",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "IDENTIFIER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "documentIdentifier",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "documentIdentifier",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "IDENTIFIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "documentIdentifier",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               45,
-                "helpdoc_key":             "IDENTIFIER"
+                "maxlength": 45,
+                "helpdoc_key": "IDENTIFIER"
             },
             {
-                "id":                      "documentRevision",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "DOCUMENT_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "documentRevision",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "documentRevision",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "DOCUMENT_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "documentRevision",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
-                "helpdoc_key":             "DOCUMENT_REVISION"
+                "maxlength": 30,
+                "helpdoc_key": "DOCUMENT_REVISION"
             },
             {
-                "id":                      "docAuthor",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "AUTHOR",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "docAuthor",
-                "ngClickEvent":            this.openAuthorFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "docAuthor",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "AUTHOR",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "docAuthor",
+                "ngClickEvent": this.openAuthorFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "AUTHOR"
+                "maxlength": 8,
+                "helpdoc_key": "AUTHOR"
             },
             {
-                "id":                      "owner",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "OWNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "owner",
-                "ngClickEvent":            this.openOwnerFind.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "owner",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "OWNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "owner",
+                "ngClickEvent": this.openOwnerFind.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "OWNER"
+                "maxlength": 8,
+                "helpdoc_key": "OWNER"
             },
             {
-                "id":                      "factoryCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "FACTORY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "factoryCode",
-                "ngClickEvent":            this.openFactoryFindForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "factoryCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "factoryCode",
+                "ngClickEvent": this.openFactoryFindForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               10,
-                "helpdoc_key":             "FACTORY_CODE"
+                "maxlength": 10,
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
-                "id":                      "dateCreate",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateCreate",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateCreate",
+                "elementType": "input",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateCreate",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CREATED"
+                "helpdoc_key": "DATE_CREATED"
             },
             {
-                "id":                      "checkedoutBy",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CHECKED_OUT_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "checkedoutBy",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "checkedoutBy",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CHECKED_OUT_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "checkedoutBy",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CHECKED_OUT_BY"
+                "helpdoc_key": "CHECKED_OUT_BY"
             },
             {
-                "id":                      "checkedOutLocation",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CHECKED_OUT_LOCATION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               this.useSecuredFileSystemAccess() ? "checkedoutDocPath" : "docPath",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "checkedOutLocation",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CHECKED_OUT_LOCATION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": this.useSecuredFileSystemAccess() ? "checkedoutDocPath" : "docPath",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CHECKED_OUT_LOCATION"
+                "helpdoc_key": "CHECKED_OUT_LOCATION"
             },
             {
-                "id":                      "dateCheckedout",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CHECKED_OUT",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateCheckedout",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateCheckedout",
+                "elementType": "input",
+                "displayLabelID": "DATE_CHECKED_OUT",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateCheckedout",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CHECKED_IN_CHECKED_OUT"
+                "helpdoc_key": "DATE_CHECKED_IN_CHECKED_OUT"
             },
             {
-                "id":                      "location",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "LOCATION_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "location",
-                "ngClickEvent":            this.openLocationForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "location",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "location",
+                "ngClickEvent": this.openLocationForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "LOCATION CODE"
+                "maxlength": 60,
+                "helpdoc_key": "LOCATION CODE"
             },
             {
-                "id":                      "dmReferenceDoc",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REFERENCE_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dmReferenceDoc",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dmReferenceDoc",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REFERENCE_DOCUMENT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dmReferenceDoc",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
-                "helpdoc_key":             "REFERENCE_DOCUMENT"
+                "maxlength": 30,
+                "helpdoc_key": "REFERENCE_DOCUMENT"
             },
             {
-                "id":                      "detailTaskPlanReq",
-                "elementType":             "checkbox",
-                "displayLabelID":          "TASK_PLAN_REQ",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "detailTaskPlanReq",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "detailTaskPlanReq",
+                "elementType": "checkbox",
+                "displayLabelID": "TASK_PLAN_REQ",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "detailTaskPlanReq",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "TASK_PLAN_REQUIRED"
+                "helpdoc_key": "TASK_PLAN_REQUIRED"
             }
     ];
 
         this.projectView = [
             {
-                "id":                      "project",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "project",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProjectFindForm.bind(this),
-                "ngBlurEvent":             this.projectChanged.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "project",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "project",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProjectFindForm.bind(this),
+                "ngBlurEvent": this.projectChanged.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               50,
-                "helpdoc_key":             "PROJECT"
+                "maxlength": 50,
+                "helpdoc_key": "PROJECT"
             },
             {
-                "id":                      "contract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CONTRACT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "contract",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openContractFindForm.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "contract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "contract",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openContractFindForm.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               130,
-                "helpdoc_key":             "CONTRACT"
+                "maxlength": 130,
+                "helpdoc_key": "CONTRACT"
             },
             {
-                "id":                      "priorityRating",
-                "elementType":             "input",
-                "displayLabelID":          "PRIORITY_RATING",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "priorityRating",
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "priorityRating",
+                "elementType": "input",
+                "displayLabelID": "PRIORITY_RATING",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "priorityRating",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
-                "helpdoc_key":             "PRIORITY_RATING"
+                "maxlength": 30,
+                "helpdoc_key": "PRIORITY_RATING"
             },
             {
-                "id":                      "fracasIdentifier",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "fracasIdentifier",
-                "ngClickEvent":            this.openFracasIdentifierFind.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "fracasIdentifier",
+                "elementType": "searchableinput",
+                "displayLabelID": "FRACAS_IDENTIFIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "fracasIdentifier",
+                "ngClickEvent": this.openFracasIdentifierFind.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               15,
-                "helpdoc_key":             "FRACAS_IDENTIFIER"
+                "maxlength": 15,
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             },
             {
-                "id":                      "productGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_GROUP",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "productGroup",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProductgroup.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "productGroup",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProductgroup.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               16,
-                "helpdoc_key":             "PRODUCT_GROUP"
+                "maxlength": 16,
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
-                "id":                      "productSubgroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_SUB_GROUP",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "productSubgroup",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProductSubgroup.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productSubgroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "productSubgroup",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProductSubgroup.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               10,
-                "helpdoc_key":             "PRODUCT_SUB_GROUP"
+                "maxlength": 10,
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
-                "id":                      'programCode',
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "programCode",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProgramFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": 'programCode',
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "programCode",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProgramFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               20,
-                "helpdoc_key":             "PROGRAM_CODE"
+                "maxlength": 20,
+                "helpdoc_key": "PROGRAM_CODE"
             }
     ];
         this.classificationView = [
             {
-                "id":                      "dmTypeCode",
-                "elementType":             "input",
-                "displayLabelID":          "DM_TYPE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dmTypeCode",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dmTypeCode",
+                "elementType": "input",
+                "displayLabelID": "DM_TYPE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dmTypeCode",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DM_TYPE_CODE"
+                "helpdoc_key": "DM_TYPE_CODE"
             },
             {
-                "id":                      "dmCategory",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "DM_CATEGORY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "dmCategory",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openDmCategory.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "dmCategory",
+                "elementType": "searchableinput",
+                "displayLabelID": "DM_CATEGORY_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "dmCategory",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openDmCategory.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               30,
-                "helpdoc_key":             "DM_CATEGORY_CODE"
+                "maxlength": 30,
+                "helpdoc_key": "DM_CATEGORY_CODE"
             },
             {
-                "id":                      "deptNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "DEPARTMENT_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "deptNumber",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openDepartmentFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "deptNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "DEPARTMENT_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "deptNumber",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openDepartmentFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
-                "helpdoc_key":             "DEPARTMENT_NUMBER"
+                "maxlength": 20,
+                "helpdoc_key": "DEPARTMENT_NUMBER"
             },
             {
-                "id":                      "evalStringMtsn",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "bindValue":               "evalStringMtsn",
-                "ngChangeEvent":           this.commentChanged.bind(this),
-                "attachmentSettings":      this.commentAttachmentSetting,
-                "attachmentSaveEvent":     this.commentAttachmentSaveEvent.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "width":                   'col-xs-12 col-sm-12 col-md-12',
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "evalStringMtsn",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.domain.dmData.dmRecord,
+                "bindValue": "evalStringMtsn",
+                "ngChangeEvent": this.commentChanged.bind(this),
+                "attachmentSettings": this.commentAttachmentSetting,
+                "attachmentSaveEvent": this.commentAttachmentSaveEvent.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "width": 'col-xs-12 col-sm-12 col-md-12',
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
     ];
         this.linkView = [
             {
-                "id":                      "docLinkFrom",
-                "elementType":             "input",
-                "displayLabelID":          "MODULE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "docLinkFrom",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "docLinkFrom",
+                "elementType": "input",
+                "displayLabelID": "MODULE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "docLinkFrom",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MODULE_CODE"
+                "helpdoc_key": "MODULE_CODE"
             },
             {
-                "id":                      "poNumber",
-                "elementType":             "input",
-                "displayLabelID":          "PO_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "poNumber",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "poNumber",
+                "elementType": "input",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "poNumber",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_NUMBER"
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":                      "releaseNum",
-                "elementType":             "number",
-                "displayLabelID":          "RELEASE_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "releaseNum",
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "releaseNum",
+                "elementType": "number",
+                "displayLabelID": "RELEASE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "releaseNum",
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RELEASE_NUMBER"
+                "helpdoc_key": "RELEASE_NUMBER"
             },
             {
-                "id":                      "docLinkSn",
-                "elementType":             "input",
-                "displayLabelID":          "SEQ_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "docLinkSn",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "docLinkSn",
+                "elementType": "input",
+                "displayLabelID": "SEQ_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "docLinkSn",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SEQUENCE_NUMBER"
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
             {
-                "id":                      "poLine",
-                "elementType":             "input",
-                "displayLabelID":          "PO_LINE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "poLine",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "poLine",
+                "elementType": "input",
+                "displayLabelID": "PO_LINE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "poLine",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_LINE_NUMBER"
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
-                "id":                      "relink",
-                "elementType":             "button",
-                "displayLabelID":          "RE-LINK",
-                "isVisible":               true,
-                "isDisabled":              true,
-                "ngClickEvent":            this.relinkClick.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "relink",
+                "elementType": "button",
+                "displayLabelID": "RE-LINK",
+                "isVisible": true,
+                "isDisabled": true,
+                "ngClickEvent": this.relinkClick.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RELINK_BUTTON"
+                "helpdoc_key": "RELINK_BUTTON"
             }
     ];
         this.nonconfomView = [
             {
-                "id":                      "ncnumber",
-                "elementType":             "input",
-                "displayLabelID":          "NC_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "ncnumber",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncnumber",
+                "elementType": "input",
+                "displayLabelID": "NC_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "ncnumber",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_NUMBER"
+                "helpdoc_key": "NC_NUMBER"
             },
             {
-                "id":                      "ncDateCreat",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "ncDateCreat",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncDateCreat",
+                "elementType": "input",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "ncDateCreat",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CREATED"
+                "helpdoc_key": "DATE_CREATED"
             },
             {
-                "id":                      "ncStatus",
-                "elementType":             "input",
-                "displayLabelID":          "STATUS",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "ncStatus",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncStatus",
+                "elementType": "input",
+                "displayLabelID": "STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "ncStatus",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_STATUS"
+                "helpdoc_key": "NC_STATUS"
             },
             {
-                "id":                      "ncDateCls",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CLOSED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "ncDateCls",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncDateCls",
+                "elementType": "input",
+                "displayLabelID": "DATE_CLOSED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "ncDateCls",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CLOSED"
+                "helpdoc_key": "DATE_CLOSED"
             }
     ];
         this.confManagementView = [
             {
-                "id":                      "cmNumber",
-                "elementType":             "input",
-                "displayLabelID":          "CM_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "cmNumber",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmNumber",
+                "elementType": "input",
+                "displayLabelID": "CM_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "cmNumber",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CM_NUMBER"
+                "helpdoc_key": "CM_NUMBER"
             },
             {
-                "id":                      "cmDateCreated",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "cmDateCreated",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDateCreated",
+                "elementType": "input",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "cmDateCreated",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CREATED"
+                "helpdoc_key": "DATE_CREATED"
             },
             {
-                "id":                      "cmStatus",
-                "elementType":             "input",
-                "displayLabelID":          "STATUS",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "cmStatus",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmStatus",
+                "elementType": "input",
+                "displayLabelID": "STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "cmStatus",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CM_STATUS"
+                "helpdoc_key": "CM_STATUS"
             },
             {
-                "id":                      "cmDateClosed",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_CLOSED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.dmData.dmRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "cmDateClosed",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDateClosed",
+                "elementType": "input",
+                "displayLabelID": "DATE_CLOSED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.dmData.dmRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "cmDateClosed",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CLOSED"
+                "helpdoc_key": "DATE_CLOSED"
             }
     ];
 
@@ -3183,8 +3175,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     relinkClick(): void {
         let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES || response == MESSAGE_DIALOG_BOX.NO) {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.dropAutoLink = true;
@@ -3246,7 +3237,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (transitionInfo) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable) {
@@ -3254,8 +3245,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         //added because state reload is used on cancel changes
                         if (this.stateName != this.goingToStateWithoutSaving) {
                             let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-                                .then(response => {
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == MESSAGE_DIALOG_BOX.YES) {
                                         if (this.goingToStateWithoutSaving) {
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -3282,7 +3272,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockDocument(true);
         }
@@ -3292,9 +3282,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     unlockDocument(cleanup: boolean = false) {
         let params: DmRecordGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "dmsn":         ((this.domain.dmData && this.domain.dmData.dmRecord) ? this.domain.dmData.dmRecord.dmsn :
-                ((this.domain.copyDmData && this.domain.copyDmData.dmRecord) ? this.domain.copyDmData.dmRecord.dmsn : 0))
+            "loginId": this.userData.loginId,
+            "dmsn": ((this.domain.dmData && this.domain.dmData.dmRecord) ? this.domain.dmData.dmRecord.dmsn :,
+                ((this.domain.copyDmData && this.domain.copyDmData.dmRecord) ? this.domain.copyDmData.dmRecord.dmsn !: 0));
         };
         // TODO: Fix hlog usage - $log.info('params: ' + params);
         this.tipSharedService.angularDataService.unlockDocument(params, cleanup).subscribe(() => {});
@@ -3303,7 +3293,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     getEditorConfig() {

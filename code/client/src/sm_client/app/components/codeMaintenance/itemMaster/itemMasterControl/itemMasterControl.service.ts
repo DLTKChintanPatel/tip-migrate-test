@@ -9,7 +9,7 @@ import {
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterControlService {
@@ -38,7 +38,7 @@ export class ItemMasterControlService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 

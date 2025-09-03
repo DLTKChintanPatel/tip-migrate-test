@@ -17,12 +17,12 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 export class IpGlobalParamsController extends BaseComponentController {
 
-    domain: IpGlobalParamsDomain;
-    ipGlobalParamsService: IpGlobalParamsService;
-    hasSavedAttachmentBars: boolean;
-    methodList: GSamplePlans[]
-    levelList: GSampleLevels[]
-    classCodeList: GClassCode[];
+    domain: IpGlobalParamsDomain,
+    ipGlobalParamsService: IpGlobalParamsService,
+    hasSavedAttachmentBars: boolean,
+    methodList: GSamplePlans[],
+    levelList: GSampleLevels[],
+    classCodeList: GClassCode[],
     autoLevelList: GAutoLevel[];
 
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null, private router: Router) {
@@ -51,7 +51,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.sampMthdDflt && this.domain.selectedListRow.businessUnit ) {
             let params: GetAQLListRequestDTO = {
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "planCode":     this.domain.selectedListRow.sampMthdDflt
+                "planCode": this.domain.selectedListRow.sampMthdDflt
             };
             this.domain.isAqlListDataLoaded = true;
             firstValueFrom(this.ipGlobalParamsService.getAqlSampleList( params )).then( data =>{
@@ -70,7 +70,7 @@ export class IpGlobalParamsController extends BaseComponentController {
                     this.domain.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.domain.aqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }
@@ -94,7 +94,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             this.autoLevelList = [];
             this.domain.autoLevelElementArrayList = [];
             let params: DefaultListsForCriteriaRequestDTO = {
-                "appliesToModule":     "IP"
+                "appliesToModule": "IP"
             };
             firstValueFrom(this.ipGlobalParamsService.getDescriptionListsData(params)).then( data =>{
                 if ( data.message ) {
@@ -124,7 +124,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
             resultElementArrayList.sort();
@@ -261,8 +261,8 @@ export class IpGlobalParamsController extends BaseComponentController {
             // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
             this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
             let params: IpSetupUpdateRequestDTO = {
-                "ipSetup":      this.domain.selectedListRow,
-                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "ipSetup": this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit
             };
             this.ipGlobalParamsService.saveUpdateIpSetupRecord( params ).subscribe( data =>{
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
@@ -304,7 +304,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("IP Global", null, null, "Global Comments", null);
         });

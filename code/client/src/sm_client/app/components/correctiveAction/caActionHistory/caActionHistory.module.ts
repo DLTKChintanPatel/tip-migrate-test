@@ -24,6 +24,6 @@ import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHi
         CaActionHistoryComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CaActionHistoryModule {}

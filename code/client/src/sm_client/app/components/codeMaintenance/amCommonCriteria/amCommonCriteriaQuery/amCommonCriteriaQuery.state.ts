@@ -12,7 +12,7 @@ import {AmCommonCriteriaQuery} from './amCommonCriteriaQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmCommonCriteriaQuery} from './amCommonCriteriaQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amcommoncriteriaquery'])
+// this.router.navigate(['/amcommoncriteriaquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amCommonCriteriaQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('amCommonCriteriaQuery')]);

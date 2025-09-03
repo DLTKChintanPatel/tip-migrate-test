@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class FailureMode extends BaseComponentController implements OnInit, OnDestroy{
-    failureModeService: FailureModeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FailureModeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    failureModeService: FailureModeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FailureModeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FAILURE_MODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -73,10 +72,10 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "failureMode": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "reactivate":       isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         params.failureMode.RStatus = isReactivating ? "A" : "I";
         this.failureModeService.saveUpdateFailureMode(params).subscribe(data => {

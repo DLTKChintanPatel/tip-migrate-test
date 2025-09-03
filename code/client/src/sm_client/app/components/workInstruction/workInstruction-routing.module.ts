@@ -21,11 +21,11 @@ import { WorkInstructionController } from './workInstruction.component';
  */
 export const routes: Routes = [
   {
-   path: \'\',
+   path: '',
     component: WorkInstructionController,
     children: [
       {
-       path: \'\',
+       path: '',
         redirectTo: 'list',
         pathMatch: 'full'
       },
@@ -57,7 +57,7 @@ export const routes: Routes = [
         path: 'work-order-step-relation',
         loadComponent: () => import('./workOrderStepRelation/workOrderStepRelation.component').then(m => m.WorkOrderStepRelationComponent)
       }
-    ],
+    ]
   }
 ];
 

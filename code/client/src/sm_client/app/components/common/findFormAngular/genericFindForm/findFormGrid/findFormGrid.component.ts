@@ -25,8 +25,8 @@ export class FindFormGridComponent implements AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @Input() gridContainer?: string;
     @Input() gridGenericName?: string;
-    angularDataService: AngularDataService;
-    gridHelper: GridHelper;
+    angularDataService: AngularDataService,
+    gridHelper: GridHelper,
     findFormService: FindFormService;
     
     constructor(angularDataService: AngularDataService, findFormService: FindFormService) {

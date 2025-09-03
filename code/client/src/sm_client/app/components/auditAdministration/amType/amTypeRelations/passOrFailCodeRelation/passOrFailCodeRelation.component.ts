@@ -36,18 +36,18 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 export class PassOrFailCodeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
         RelationTabInterface<AmTypeToPfCodeRelDTO, AmTypeDomain, PassOrFailCodeRelationService>  {
-    relationService: PassOrFailCodeRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationOriginalData: any;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: AmTypeToPfCodeRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<any>;
-    gridContainer: string;
+    relationService: PassOrFailCodeRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationOriginalData: any,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: AmTypeToPfCodeRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<any>,
+    gridContainer: string,
     gridContainerGenericName: string;
     @ViewChild("passOrFailCodeRelationGrid") dataGrid: GridComponent;
     passOrFailCodeList: AmPfCodes[];
@@ -119,7 +119,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<AmTypeToPfCodeRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<AmTypeToPfCodeRelDTO;
             AmTypeDomain, PassOrFailCodeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

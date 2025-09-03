@@ -44,7 +44,7 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
         GridComponent,
         TipAttachmentBarComponent,
         TipQaUiComponent
-    ],  styleUrls: ['./tip-audit-trail.component.scss'],
+    ],  styleUrls: ['./tip-audit-trail.component.scss']
     
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
@@ -52,39 +52,39 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
-  allAuditTrails: AuditTrailRecordDTO[];
-  auditTrailGridHeaders: string[];
-  auditTrailGridHeaderStrings: any;
-  auditTrailGridContainers: string[];
-  auditTrailGridConfigs: TipGridConfig<any>[];
-  auditTrailGridData: any[];
-  auditTrailMemoAttach: AuditMemoAttach[][];
-  auditTrailModule: string;
-  memoAttachModule: string;
-  currentResultRemarkMemoText: string;
-  customDataParams: AuditTrailCustomDataParams;
+  allAuditTrails: AuditTrailRecordDTO[],
+  auditTrailGridHeaders: string[],
+  auditTrailGridHeaderStrings: any,
+  auditTrailGridContainers: string[],
+  auditTrailGridConfigs: TipGridConfig<any>[],
+  auditTrailGridData: any[],
+  auditTrailMemoAttach: AuditMemoAttach[][],
+  auditTrailModule: string,
+  memoAttachModule: string,
+  currentResultRemarkMemoText: string,
+  customDataParams: AuditTrailCustomDataParams,
   auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
   auditCustomElementDataListByAuditIndex: Map<number, any[]> = new Map();
   auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-  auditCustomElementDataObj: any;
-  enums: Enums;
-  userData: any;
+  auditCustomElementDataObj: any,
+  enums: Enums,
+  userData: any,
   moduleAuditTablesMapper: any = {
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ],
     "IM": [ "PART_NUMBER" ]
   };
   tableToScreenName: any = {
     "NonconformHist": "ncIdentification",
-    "NclineHist": 	  "ncDiscrepancy",
-    "NclineDHist": 	  "ncDisposition",
-    "NclineCHist": 	  "ncCauseCorrectiveAction",
-    "NclineClsHist":  "ncClosure",
-    "PART_NUMBER":    "itemMasterPartNumber"
+    "NclineHist": "ncDiscrepancy",
+    "NclineDHist": "ncDisposition",
+    "NclineCHist": "ncCauseCorrectiveAction",
+    "NclineClsHist": "ncClosure",
+    "PART_NUMBER": "itemMasterPartNumber"
   }
   subscriptions: Subscription[] = [];
-  auditTrailGridHelpers: GridHelper[];
-  allAuditTrailsLoaded: boolean;
-  editReversalCommentMemoText: string;
+  auditTrailGridHelpers: GridHelper[],
+  allAuditTrailsLoaded: boolean,
+  editReversalCommentMemoText: string,
   expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
@@ -97,7 +97,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   ngAfterViewInit() {
-    console.log("audit view init: ngAfterViewInit")
+    console.log("audit view init: ngAfterViewInit");
     if (this.auditGridComponents) {
       this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
     }
@@ -139,23 +139,23 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.allAuditTrails = [];
     this.expandedRows = new Map();
     switch(moduleName) {
-      case "GT_CAL_RESULT":
+      case "GT_CAL_RESULT":;
         this.auditTrailModule = "GT";
         break;
-      case "WO_OP":
+      case "WO_OP":;
         this.auditTrailModule = "G";
         break;
-      default:
+      default:;
         this.auditTrailModule = moduleName;
     }
     switch(this.auditTrailModule) {
-      case "CA_SUPREC":
+      case "CA_SUPREC":;
         this.memoAttachModule = "CA";
         break;
-      case "IM":
+      case "IM":;
         this.memoAttachModule = "G";
         break;
-      default:
+      default:;
         this.memoAttachModule = this.auditTrailModule;
     }
     this.auditCustomElementListByScreenName.clear();
@@ -166,7 +166,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         this.loadAuditCustomElements(businessUnit);
     }
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
-      this.allAuditTrailsLoaded = true;
+      this.allAuditTrailsLoaded = true,
       this.initAuditTrailGridHeader();
       this.initAuditTrailGridContainers();
       this.initAuditTrailGridHelpersWithNullValues();
@@ -297,7 +297,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.loadAuditResultRemark(e.selectedRowsData[0]);
       this.loadAuditDataSegments(e, tableName);
       if(e?.selectedRowsData?.length > 0 && e.selectedRowsData[0].editReversalMtsn) {
-        this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit)
+        this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit);
       } else {
         this.editReversalCommentMemoText = '';
       }
@@ -387,7 +387,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[]): AuditTrailColumnDTO[] {
     columnNames = columnNames.map(nameObj => {
-        let column: TipGridColumn = { "dataField": nameObj.dataField, "alignment": 'center' }; // default
+        let column: TipGridColumn = { "dataField": nameObj.dataField, "alignment": 'center' }, // default
 
         if (nameObj.dataField.toLowerCase() === 'rstatus') {
             column.caption = "R Status";
@@ -437,15 +437,15 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   loadEditReversalCommentMemo(editReversalMtsn: number, businessUnit: string) {
     businessUnit = businessUnit || this.userData.businessUnit;
     let params = {
-        "moduleType":   "IP",
-        "rStatus":      "A",
-        "mtsn":         editReversalMtsn,
+        "moduleType": "IP",
+        "rStatus": "A",
+        "mtsn": editReversalMtsn,
         "businessUnit": businessUnit
     };
 
-    this.tipSharedService.angularDataService.getMemoText( params )
+    this.tipSharedService.angularDataService.getMemoText( params );
       .pipe(map(response => response.body)).subscribe( data => {
-        this.editReversalCommentMemoText = data.text;
+        this.editReversalCommentMemoText = data.text
       } );
   }
 
@@ -455,10 +455,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   loadAuditCustomElements(businessUnit: string): void {
 		let params: CustomElementGetRequestDTO = {
-			"moduleFk":     this.customDataParams.moduleFk,
-			"moduleRev":    this.customDataParams.moduleRev,
-			"moduleSn":     this.customDataParams.moduleSn,
-			"moduleName":   this.auditTrailModule,
+			"moduleFk": this.customDataParams.moduleFk,
+			"moduleRev": this.customDataParams.moduleRev,
+			"moduleSn": this.customDataParams.moduleSn,
+			"moduleName": this.auditTrailModule,
 			"businessUnit": businessUnit
 		};
 		this.tipSharedService.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
@@ -514,15 +514,15 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   getAttachmentSettings(): TipAttachmentSettings  {
     return {
-      "isViewOnly": 				 true,
-      "moduleType": 				 this.memoAttachModule,
+      "isViewOnly": true,
+      "moduleType": this.memoAttachModule,
       "canInsertAttachment": false,
-      "maxAttachmentSize": 	 0,
-      "allowProprietary": 	 false,
-      "canShowProprietary":  false,
-      "businessUnit": 			 this.userData.businessUnit,
-      "attachmentGrp": 			 0,
-      "viewingDoc": 				 false
+      "maxAttachmentSize": 0,
+      "allowProprietary": false,
+      "canShowProprietary": false,
+      "businessUnit": this.userData.businessUnit,
+      "attachmentGrp": 0,
+      "viewingDoc": false
     };
   }
 
@@ -539,16 +539,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             return (
 							elementData.elementId != elementId ||
 							elementData.docRevision > selectedAuditRecord.revision ||
-							!this.customDataParams.filterConditions(elementData, selectedAuditRecord)
+							!this.customDataParams.filterConditions(elementData, selectedAuditRecord);
             ) ? -1 : elementData.docRevision;
-          }));
+          });
 
           if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
             let segmentListByCurrentElementId: any[] = this.auditCustomElementDataListByAuditIndex.get(auditTrailIndex).filter(elementData => {
               return (
 								elementData.elementId == elementId &&
 								elementData.docRevision == maxDataSegmentDocRevision &&
-								this.customDataParams.filterConditions(elementData, selectedAuditRecord)
+								this.customDataParams.filterConditions(elementData, selectedAuditRecord);
               );
             });
 
@@ -585,11 +585,11 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 			}
 
 			let params: GenericCustomDataGetRequestDTO = {
-				"elementIdList":  elementIdList,
-				"moduleSn":       this.customDataParams.moduleSn,
-				"screenName":     screenName,
-				"moduleName":     this.auditTrailModule,
-				"businessUnit":   selectedAuditRecord.businessUnit,
+				"elementIdList": elementIdList,
+				"moduleSn": this.customDataParams.moduleSn,
+				"screenName": screenName,
+				"moduleName": this.auditTrailModule,
+				"businessUnit": selectedAuditRecord.businessUnit,
 				"fromAuditTrail": true
 			};
 			return firstValueFrom(this.tipSharedService.angularDataService.getSavedCustomElementData(params).pipe(map(response => response.body))).then(data => {
@@ -606,31 +606,31 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     for (let customData of customElementsData) {
       let element = this.auditCustomElementListByAuditIndex.get(auditTrailIndex).find(element => element.elementId == customData.elementId);
       switch (element.elementType) {
-        case 'input':
-        case 'checkbox':
-        case 'dropdown':
-        case 'radiogroup':
-        case 'receiverInterface':
+        case 'input':;
+        case 'checkbox':;
+        case 'dropdown':;
+        case 'radiogroup':;
+        case 'receiverInterface':;
           this.auditCustomElementDataObj[customData.elementId] = customData.textValue;
           break;
-        case 'textarea':
-        case 'attachmentbarWithTextarea':
+        case 'textarea':;
+        case 'attachmentbarWithTextarea':;
           allPromises.push(this.getMemoTextByMtsn(customData.textMtsn).then(data => {
-              this.auditCustomElementDataObj[customData.elementId] = data.text;
-          }));
+              this.auditCustomElementDataObj[customData.elementId] = data.text
+          });
           if (customData.attachmentGrp && element.attachmentSettings) {
               element.attachmentSettings.attachmentGrp = customData.attachmentGrp;
           }
           break;
-        case 'number':
+        case 'number':;
           this.auditCustomElementDataObj[customData.elementId] = customData.numberValue;
           break;
-        case 'date':
-        case 'datetime':
-        case 'datetimewithstamp':
+        case 'date':;
+        case 'datetime':;
+        case 'datetimewithstamp':;
           this.auditCustomElementDataObj[customData.elementId] = frmtDateToDate(customData.dateValue);
           break;
-        case 'timeControlled':
+        case 'timeControlled':;
           this.auditCustomElementDataObj[customData.elementId] = customData.elapsedTime;
           this.auditCustomElementDataObj[customData.elementId + 'ev2'] = frmtDateToDate(customData.startTime, true);
           this.auditCustomElementDataObj[customData.elementId + 'ev3'] = frmtDateToDate(customData.endTime, true);
@@ -646,11 +646,11 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       }
       let params: MemoRequestDTO = {
         "businessUnit": this.userData.businessUnit,
-        "moduleType":   this.memoAttachModule,
-        "mtsn":         mtsn
+        "moduleType": this.memoAttachModule,
+        "mtsn": mtsn
       };
       return firstValueFrom(this.tipSharedService.angularDataService.getMemoText(params).pipe(map(response => response.body))).then(data => {
-        return data ?? {};
+        return data ?? {}
       });
   }
 }

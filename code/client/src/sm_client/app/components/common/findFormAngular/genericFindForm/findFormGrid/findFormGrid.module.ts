@@ -9,7 +9,7 @@ import { FindFormGridComponent  } from './findFormGrid.component';
     ],
     exports: [
         FindFormGridComponent
-    ],
+    ]
 })
 class FindFormGridModule { }
 

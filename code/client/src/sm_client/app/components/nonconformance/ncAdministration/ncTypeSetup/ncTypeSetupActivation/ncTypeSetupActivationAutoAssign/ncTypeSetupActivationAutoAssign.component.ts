@@ -23,14 +23,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ReassigneeFindFormComponent,
         FormsModule,
         LoginIdFindFormComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    findFormField: string;
-    screenIsViewOnly: boolean;
-    reassignFindFormSettings: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: NcTypeSetupDomain,
+    findFormField: string,
+    screenIsViewOnly: boolean,
+    reassignFindFormSettings: any,
+    messageDialogBoxService: MessageDialogBoxService,
     warningOkAction: Function;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
@@ -213,7 +213,7 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
     validateLoginId(field) {
         if (this.domain.ncType[field]) {
             let params = {
-                "loginId": this.domain.ncType[field],
+                "loginId": this.domain.ncType[field]
             };
             this.ncTypeSetupActivationAutoAssignService.validateAssignToData(params, true).subscribe(data => {
                 if (data.message) {
@@ -240,7 +240,7 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -248,13 +248,13 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

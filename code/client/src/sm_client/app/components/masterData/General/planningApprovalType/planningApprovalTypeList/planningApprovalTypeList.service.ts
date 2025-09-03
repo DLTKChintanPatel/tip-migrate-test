@@ -12,17 +12,17 @@ export class PlanningApprovalTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
-                "caption": lang.APPROVAL_TYPE,
+                "caption": lang.APPROVAL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalDesc',
-                "caption": lang.DESCRIPTION,
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption": lang.REVISED_BY,
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
@@ -44,7 +44,7 @@ export class PlanningApprovalTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT,
+                "caption": lang.BUSINESS_UNIT
             }];
         return columns;
     }

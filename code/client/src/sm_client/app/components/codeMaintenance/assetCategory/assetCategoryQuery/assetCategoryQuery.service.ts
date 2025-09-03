@@ -5,7 +5,7 @@ import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetCategoryQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class AssetCategoryQueryService {
   }
 
   listAssetCategory( params: GtCategoryRequestDTO ) {
-    return this.angularDataService.listAssetCategory(params)
+    return this.angularDataService.listAssetCategory(params);
       .pipe(map(response => response.body));
   }
 }

@@ -13,7 +13,7 @@ import {DefectLocationToDefectRelation} from './defectLocationToDefectRelation.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {DefectLocationToDefectRelation} from './defectLocationToDefectRelation.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/defectlocationtodefectrelation'])
+// this.router.navigate(['/defectlocationtodefectrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('defectLocationToDefectRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('defectLocationToDefectRelation')]);

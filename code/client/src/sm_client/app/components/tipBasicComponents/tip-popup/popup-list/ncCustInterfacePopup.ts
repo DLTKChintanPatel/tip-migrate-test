@@ -47,7 +47,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-6   form-control",
                 "cssClassLabel":        "col-sm-4 no-padding",
-                "cssClassParent":       "col-sm-4  form-inline",
+                "cssClassParent":       "col-sm-4  form-inline"
             },
             {
                 "id":                   "revisedBy",
@@ -64,7 +64,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "drilldownClickEvent":  self.drilldown.bind(self),
                 "cssClass":             "col-sm-7",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncLine2",
@@ -233,7 +233,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "isVisible":            true,
                                                 "cssClassLabel":        "col-sm-12",
                                                 "cssClassParent":       "col-sm-12   form-inline",
-                                                "cssStyleParent":       {'text-align':'center'},
+                                                "cssStyleParent":       {'text-align':'center'}
                                             },
                                             {
                                                 "elementType":          "tippopuplabel",
@@ -413,7 +413,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "cssClass":             "col-sm-7",
                                                 "cssClassLabel":        "col-sm-3 no-padding",
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             },
                                             {
                                                 "id":                   "classCode",
@@ -428,7 +428,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "cssClass":             "col-sm-7",
                                                 "cssClassLabel":        "col-sm-3 no-padding",
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             },
                                             {
                                                 "id":                   "defectClassCode",
@@ -443,7 +443,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "cssClass":             "col-sm-7",
                                                 "cssClassLabel":        "col-sm-3 no-padding",
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div no-padding form-inline",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div no-padding form-inline"
                                             },
                                             {
                                                 "id":                   "frequency",
@@ -461,7 +461,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-3  no-padding",
                                                 "cssStyleLabel":        {'text-align':'right'},
                                                 "cssStyle":             {'width':'16.5%', 'margin-left':'16px'},
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             },
                                             {
                                                 "id":                   "fmeaCil",
@@ -479,7 +479,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-3  no-padding",
                                                 "cssStyleLabel":        {'text-align':'right'},
                                                 "cssStyle":             {'width':'73%', 'margin-left':'16px'},
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             },
                                             {
                                                 "id":                   "field1",
@@ -497,7 +497,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-3  no-padding",
                                                 "cssStyleLabel":        {'text-align':'right'},
                                                 "cssStyle":             {'width':'73%', 'margin-left':'16px'},
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             },
                                             {
                                                 "id":                   "field2",
@@ -515,7 +515,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-3  no-padding",
                                                 "cssStyleLabel":        {'text-align':'right'},
                                                 "cssStyle":             {'width':'73%', 'margin-left':'16px'},
-                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding",
+                                                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline no-padding"
                                             }
                                         ],
                 
@@ -531,5 +531,5 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "cssStyleParent":       {'text-align':'center'},
                 "cssStyle":             {}
             }]
-    },
+    }
 }

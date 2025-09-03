@@ -26,23 +26,23 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'part-group-to-common-list',
 	templateUrl: './partGroupToCommonList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, GridComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, GridComponent]
     
   })
 export class PartGroupToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
    
-    partGroupToCommonListService : PartGroupToCommonListService;
-    domain : PartGroupToCommonRelationDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[];
+    partGroupToCommonListService !: PartGroupToCommonListService;
+    domain !: PartGroupToCommonRelationDomain;
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
 
-    partGroupToCommonListGridConfig: TipGridConfig<any>;
-    partGroupToCommonListGridContainer: string;
-    partGroupToCommonListGenericName: string;
-    partGroupToCommonListGridCanEdit : boolean;
-    partGroupToCommonListGridData : (GPartGroup)[];
+    partGroupToCommonListGridConfig: TipGridConfig<any>,
+    partGroupToCommonListGridContainer: string,
+    partGroupToCommonListGenericName: string,
+    partGroupToCommonListGridCanEdit !: boolean;
+    partGroupToCommonListGridData !: (GPartGroup)[];
     partGroupToCommonListDataSource : TipGridDataSource<any>;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

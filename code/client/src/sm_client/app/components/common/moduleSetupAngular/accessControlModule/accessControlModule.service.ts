@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from 'rxjs/operators';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AccessControlModuleService {
     angularDataService: AngularDataService;
@@ -11,12 +11,12 @@ export class AccessControlModuleService {
     }
 
     getModuleSetupData(params) {
-        return this.angularDataService.getModuleSetupDataForAC(params)
+        return this.angularDataService.getModuleSetupDataForAC(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateAccessControlModule(params) {
-        return this.angularDataService.saveOrUpdateAccessControlModule(params)
+        return this.angularDataService.saveOrUpdateAccessControlModule(params);
             .pipe(map(response => response.body));
     }
 }

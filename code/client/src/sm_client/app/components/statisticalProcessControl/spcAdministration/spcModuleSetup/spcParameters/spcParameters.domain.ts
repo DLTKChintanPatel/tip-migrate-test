@@ -14,23 +14,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ImSetupDomainEventTypes = 'SPC_PARAMETERS_RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (SpcSetupDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SpcSetupDTO;
-    currentSelectedOriginalRecord: SpcSetupDTO;
-    originalGridData: (SpcSetupDTO) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (SpcSetupDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SpcSetupDTO,
+    currentSelectedOriginalRecord: SpcSetupDTO,
+    originalGridData: (SpcSetupDTO) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
     latestSpcSetupSn?: number;
 

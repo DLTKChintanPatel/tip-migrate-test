@@ -15,7 +15,7 @@ type ValueLabelObj = {
     providedIn: 'root'
 })
 export class FmeTaskPlanService {
-    oneToTen: ValueLabelObj[];
+    oneToTen: ValueLabelObj[],
     aToD: ValueLabelObj[];
 
     constructor(private angularDataService: AngularDataService) {
@@ -47,32 +47,32 @@ export class FmeTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'item',
-                "caption":   lang.ITEMS,
-                "width":     300
+                "caption": lang.ITEMS,
+                "width": 300
             },
             {
                 "alignment": 'center',
                 "dataField": 'functions',
-                "caption":   lang.FUNCTIONS,
-                "width":     300
+                "caption": lang.FUNCTIONS,
+                "width": 300
             },
             {
                 "alignment": 'center',
                 "dataField": 'requirements',
-                "caption":   lang.REQUIREMENTS,
-                "width":     300
+                "caption": lang.REQUIREMENTS,
+                "width": 300
             },
             {
                 "alignment": 'center',
                 "dataField": 'failureMode',
-                "caption":   lang.FAILURE_MODE,
-                "width":     300
+                "caption": lang.FAILURE_MODE,
+                "width": 300
             },
             {
                 "alignment": 'center',
                 "dataField": 'effects',
-                "caption":   lang.EFFECTS,
-                "width":     300
+                "caption": lang.EFFECTS,
+                "width": 300
             }
         ];
         return columns;
@@ -81,42 +81,42 @@ export class FmeTaskPlanService {
     getFmeTaskPlanGridColumns( lang, self ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "dataType":     'number',
-                "caption":      lang.LINE_NO,
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType": 'number',
+                "caption": lang.LINE_NO,
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'item',
-                "caption":            lang.ITEM,
-                "allowEditing":       true,
-                "width":              300,
+                "alignment": 'center',
+                "dataField": 'item',
+                "caption": lang.ITEM,
+                "allowEditing": true,
+                "width": 300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).append(`${lang.ITEM} (${self.fmeRecord.fmenumber})`);
-                },
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'functions',
-                "caption":      lang.FUNCTIONS,
+                "alignment": 'center',
+                "dataField": 'functions',
+                "caption": lang.FUNCTIONS,
                 "allowEditing": true,
-                "width":        300
+                "width": 300
             },
             {
-                "alignment":    'center',
-                "dataField":    'requirements',
-                "caption":      lang.REQUIREMENTS,
+                "alignment": 'center',
+                "dataField": 'requirements',
+                "caption": lang.REQUIREMENTS,
                 "allowEditing": true,
-                "width":        300
+                "width": 300
             },
             {
-                "alignment":          'center',
-                "dataField":          'failureMode',
-                "caption":            lang.FAILURE_MODE,
-                "allowEditing":       true,
-                "width":              300,
+                "alignment": 'center',
+                "dataField": 'failureMode',
+                "caption": lang.FAILURE_MODE,
+                "allowEditing": true,
+                "width": 300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     if (self.domain.getFmeType() && self.domain.getFmeType().failureModeVal == 'V') {
                         $(columnHeader).addClass("red-color");
@@ -129,56 +129,56 @@ export class FmeTaskPlanService {
                 "editCellTemplate": 'failureModeEditTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'effects',
-                "caption":      lang.EFFECTS,
+                "alignment": 'center',
+                "dataField": 'effects',
+                "caption": lang.EFFECTS,
                 "allowEditing": true,
-                "width":        300
+                "width": 300
             },
             {
-                "alignment":          'center',
-                "dataField":          'severity',
-                "dataType":           'number',
-                "caption":            lang.SEVERITY,
-                "allowEditing":       true,
+                "alignment": 'center',
+                "dataField": 'severity',
+                "dataType": 'number',
+                "caption": lang.SEVERITY,
+                "allowEditing": true,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).addClass("red-color");
                     $(columnHeader).append(`${lang.SEVERITY} *`);
                 },
                 "lookup": {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
+                    "dataSource": this.oneToTen,
+                    "valueExpr": "value",
                     "displayExpr": "label"
                 }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'klass',
-                "caption":      lang.KLASS,
-                "allowEditing": true,
-                "lookup":       {
-                    "dataSource":  this.aToD,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'causes',
-                "caption":      lang.CAUSES,
-                "allowEditing": true,
-                "width":        300
             },
             {
                 "alignment": 'center',
-                "caption":   lang.CONTROL_METHODS,
-                "columns":   [
+                "dataField": 'klass',
+                "caption": lang.KLASS,
+                "allowEditing": true,
+                "lookup":       {
+                    "dataSource": this.aToD,
+                    "valueExpr": "value",
+                    "displayExpr": "label"
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causes',
+                "caption": lang.CAUSES,
+                "allowEditing": true,
+                "width": 300
+            },
+            {
+                "alignment": 'center',
+                "caption": lang.CONTROL_METHODS,
+                "columns": [,
                     {
-                        "alignment":          'center',
-                        "dataField":          'preventionControl',
-                        "caption":            lang.PREVENTION_CONTROL,
-                        "allowEditing":       true,
-                        "width":              300,
+                        "alignment": 'center',
+                        "dataField": 'preventionControl',
+                        "caption": lang.PREVENTION_CONTROL,
+                        "allowEditing": true,
+                        "width": 300,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             if (self.domain.getFmeType() && self.domain.getFmeType().preventionControlVal == 'V') {
                                 $(columnHeader).addClass("red-color");
@@ -191,27 +191,27 @@ export class FmeTaskPlanService {
                         "editCellTemplate": 'preventionControlEditTemplate'
                     },
                     {
-                        "alignment":          'center',
-                        "dataField":          'occurrence',
-                        "dataType":           'number',
-                        "caption":            lang.OCCURRENCE,
-                        "allowEditing":       true,
+                        "alignment": 'center',
+                        "dataField": 'occurrence',
+                        "dataType": 'number',
+                        "caption": lang.OCCURRENCE,
+                        "allowEditing": true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             $(columnHeader).addClass("red-color");
                             $(columnHeader).append(`${lang.OCCURRENCE} *`);
                         },
                         "lookup": {
-                            "dataSource":  this.oneToTen,
-                            "valueExpr":   "value",
+                            "dataSource": this.oneToTen,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":          'center',
-                        "dataField":          'detectionControl',
-                        "caption":            lang.DETECTION_CONTROL,
-                        "allowEditing":       true,
-                        "width":              300,
+                        "alignment": 'center',
+                        "dataField": 'detectionControl',
+                        "caption": lang.DETECTION_CONTROL,
+                        "allowEditing": true,
+                        "width": 300,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             if (self.domain.getFmeType() && self.domain.getFmeType().detectionControlVal == 'V') {
                                 $(columnHeader).addClass("red-color");
@@ -224,28 +224,28 @@ export class FmeTaskPlanService {
                         "editCellTemplate": 'detectionControlEditTemplate'
                     },
                     {
-                        "alignment":          'center',
-                        "dataField":          'detection',
-                        "dataType":           'number',
-                        "caption":            lang.DETECTION,
-                        "allowEditing":       true,
+                        "alignment": 'center',
+                        "dataField": 'detection',
+                        "dataType": 'number',
+                        "caption": lang.DETECTION,
+                        "allowEditing": true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             $(columnHeader).addClass("red-color");
                             $(columnHeader).append(`${lang.DETECTION} *`);
                         },
                         "lookup": {
-                            "dataSource":  this.oneToTen,
-                            "valueExpr":   "value",
+                            "dataSource": this.oneToTen,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
 
                     },
                     {
-                        "alignment":          'center',
-                        "dataField":          'caRequired',
-                        "dataType":           'boolean',
-                        "caption":            lang.CA_REQUIRED,
-                        "allowEditing":       self.isEditCaRequiredAllowed(),
+                        "alignment": 'center',
+                        "dataField": 'caRequired',
+                        "dataType": 'boolean',
+                        "caption": lang.CA_REQUIRED,
+                        "allowEditing": self.isEditCaRequiredAllowed(),
                         "calculateCellValue": function(data) {
                             let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
                             return cellvalue;
@@ -256,25 +256,25 @@ export class FmeTaskPlanService {
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'canumber',
-                        "caption":      lang.CANUMBER,
+                        "alignment": 'center',
+                        "dataField": 'canumber',
+                        "caption": lang.CANUMBER,
                         "allowEditing": false,
-                        "width":        100
+                        "width": 100
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'caStatus',
-                        "caption":      lang.CA_STATUS,
+                        "alignment": 'center',
+                        "dataField": 'caStatus',
+                        "caption": lang.CA_STATUS,
                         "allowEditing": false,
-                        "width":        100,
+                        "width": 100
                     }]
             },
             {
-                "alignment":    'center',
-                "dataField":    'rpn',
-                "dataType":     'number',
-                "caption":      lang.RPN,
+                "alignment": 'center',
+                "dataField": 'rpn',
+                "dataType": 'number',
+                "caption": lang.RPN,
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     $(container).css('background-color', self.getRpnColor(options.data.rpn));
@@ -283,42 +283,42 @@ export class FmeTaskPlanService {
             },
             {
                 "alignment": 'center',
-                "caption":   lang.RECOMMENDED_ACTION,
-                "columns":   [
+                "caption": lang.RECOMMENDED_ACTION,
+                "columns": [,
                     {
-                        "alignment":    'center',
-                        "dataField":    'action',
-                        "caption":      lang.ACTION,
-                        "width":        300,
+                        "alignment": 'center',
+                        "dataField": 'action',
+                        "caption": lang.ACTION,
+                        "width": 300,
                         "allowEditing": true
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'assignTo',
-                        "caption":      lang.ASSIGNED_TO,
+                        "alignment": 'center',
+                        "dataField": 'assignTo',
+                        "caption": lang.ASSIGNED_TO,
                         "cellTemplate": 'assignToViewTemplate',
                         "editCellTemplate": 'assignToEditTemplate'
                     },
                     {
                         "alignment": 'center',
                         "dataField": 'dateActionDue',
-                        "caption":   lang.DATE_ACTION_DUE,
-                        "dataType":  "date"
+                        "caption": lang.DATE_ACTION_DUE,
+                        "dataType": "date"
                     },
                     {
                         "alignment": 'center',
                         "dataField": 'dateExtended',
-                        "caption":   lang.DATE_EXTENDED,
-                        "dataType":  "date",
+                        "caption": lang.DATE_EXTENDED,
+                        "dataType": "date",
                         "setCellValue": function (rowData, value, currentRowData) {
                             rowData.isDateExtendedUpdated = true;
                             this.defaultSetCellValue(rowData, value, currentRowData);
                         }
                     },
                     {
-                        "alignment":    'left',
-                        "dataField":    'reasonDateExtended',
-                        "caption":      lang.REASON_DATE_EXTENDED,
+                        "alignment": 'left',
+                        "dataField": 'reasonDateExtended',
+                        "caption": lang.REASON_DATE_EXTENDED,
                         "allowEditing": false,
                         "cellTemplate": function(container, options) {
                             viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
@@ -327,82 +327,82 @@ export class FmeTaskPlanService {
             },
             {
                 "alignment": 'center',
-                "caption":   lang.RE_EVALUATION,
-                "columns":   [
+                "caption": lang.RE_EVALUATION,
+                "columns": [,
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalSeverity',
-                        "dataType":     'number',
-                        "caption":      lang.SEVERITY,
+                        "alignment": 'center',
+                        "dataField": 'reEvalSeverity',
+                        "dataType": 'number',
+                        "caption": lang.SEVERITY,
                         "allowEditing": true,
                         "lookup":       {
-                            "dataSource":  this.oneToTen,
-                            "valueExpr":   "value",
+                            "dataSource": this.oneToTen,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalOccurrence',
-                        "dataType":     'number',
-                        "caption":      lang.OCCURRENCE,
+                        "alignment": 'center',
+                        "dataField": 'reEvalOccurrence',
+                        "dataType": 'number',
+                        "caption": lang.OCCURRENCE,
                         "allowEditing": true,
                         "lookup":       {
-                            "dataSource":  this.oneToTen,
-                            "valueExpr":   "value",
+                            "dataSource": this.oneToTen,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalDetection',
-                        "dataType":     'number',
-                        "caption":      lang.DETECTION,
+                        "alignment": 'center',
+                        "dataField": 'reEvalDetection',
+                        "dataType": 'number',
+                        "caption": lang.DETECTION,
                         "allowEditing": true,
                         "lookup":       {
-                            "dataSource":  this.oneToTen,
-                            "valueExpr":   "value",
+                            "dataSource": this.oneToTen,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalRpn',
-                        "dataType":     'number',
-                        "caption":      lang.RPN,
+                        "alignment": 'center',
+                        "dataField": 'reEvalRpn',
+                        "dataType": 'number',
+                        "caption": lang.RPN,
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
                             $(container).css('background-color', self.getRpnColor(options.data.reEvalRpn));
                             $(container).append(options.data.reEvalRpn);
-                        },
+                        }
                     }]
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "caption":      lang.DATE_NEXT_ESCALATION_DUE,
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "caption": lang.DATE_NEXT_ESCALATION_DUE,
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'date'
+                "cssClass": 'readonly',
+                "dataType": 'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_LOGINID,
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption": lang.LAST_ESC_LOGINID,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
-                "dataType":  "date"
+                "caption": lang.DATE_COMPLETED,
+                "dataType": "date"
             },
             {
-                "alignment":    'center',
-                "dataField":    'completedBy',
-                "caption":      lang.COMPLETED_BY,
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'completedBy',
+                "caption": lang.COMPLETED_BY,
+                "cssClass": 'readonly',
                 "allowEditing": false
             }];
         return columns;

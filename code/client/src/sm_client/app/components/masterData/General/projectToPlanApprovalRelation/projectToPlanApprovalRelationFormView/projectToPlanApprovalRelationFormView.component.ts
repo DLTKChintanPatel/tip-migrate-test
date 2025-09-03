@@ -36,20 +36,20 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
-    domain: ProjectToPlanApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newProjectToPlanApprovalRelationRecord: any;
-    record: GdProjectToLoginDTO;
-    vari: any[];
-    readOnly: boolean;
-    loginIdApprovalRelationGridHelper: GridHelper;
-    loginIdApprovalRelationGridContainer: string;
-    loginIdApprovalRelationGridGenericName: string;
-    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>;
+    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService,
+    domain: ProjectToPlanApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newProjectToPlanApprovalRelationRecord: any,
+    record: GdProjectToLoginDTO,
+    vari: any[],
+    readOnly: boolean,
+    loginIdApprovalRelationGridHelper: GridHelper,
+    loginIdApprovalRelationGridContainer: string,
+    loginIdApprovalRelationGridGenericName: string,
+    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>,
     loginIdApprovalGridData: (GdProjectToLoginDTO) [] = [];
-    selectedRelation: GdProjectToLoginDTO;
+    selectedRelation: GdProjectToLoginDTO,
     relationDataEdited: boolean = false;
     isCreatingNewRelation: boolean = false;
     selectMultipleRelation: boolean = false;
@@ -107,13 +107,13 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     loadProjectToApprovalRelation() {
-        let notLoad = this.loginIdApprovalGridData && !this.objectIsEmpty(this.domain.currentSelectedRecord)
+        let notLoad = this.loginIdApprovalGridData && !this.objectIsEmpty(this.domain.currentSelectedRecord);
             && this.loginIdApprovalGridData.length > 0 && this.loginIdApprovalGridData[0].project == this.domain.currentSelectedRecord.project;
         if (!notLoad) {
             let params: GdProjectToLoginListRequestDTO = {
-                "project":      this.domain.currentSelectedRecord.project,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "project": this.domain.currentSelectedRecord.project,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.projectToPlanApprovalRelationFormViewService.getGdProjectToLoginList(params).subscribe(result => {
                 if (result.message) {
@@ -136,8 +136,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -221,18 +221,18 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         rows.forEach(element => {
             if (element.loginId) {
                 let relationRecord: GdProjectToLoginDTO = {
-                    "project":          this.domain.currentSelectedRecord.project,
-                    "loginid":          element.loginId,
+                    "project": this.domain.currentSelectedRecord.project,
+                    "loginid": element.loginId,
                     "origBusinessUnit": element.businessUnit,
-                    "businessUnit":     this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 relationList.push(relationRecord);
             }
         });
         let params: SaveUpdateGdProjectToLoginRequestDTO = {
             "gdProjectToLoginList": relationList,
-            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
 
         return params;
@@ -277,14 +277,14 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     saveRelationChanges() {
         if (this.selectedRelation.loginid) {
             if (this.loginIdApprovalGridData.map(item => {
-                return item.loginid;
+                return item.loginid
             }).indexOf(this.selectedRelation.loginid) == this.loginIdApprovalGridData.map(item => {
-                return item.loginid;
+                return item.loginid
             }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params: SaveUpdateGdProjectToLoginRequestDTO = {
                     "gdProjectToLoginList": [ this.selectedRelation ],
-                    "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                    "queryLbu":             this.domain.userData.usingChildren
+                    "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                    "queryLbu": this.domain.userData.usingChildren
                 };
                 this.saveRelations(params);
             } else {
@@ -301,9 +301,9 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         this.isCreatingNewRelation = true;
         this.relationDataEdited = true;
         let newRelation = {
-            "project":          this.domain.currentSelectedRecord.project,
-            "loginid":          null,
-            "businessUnit":     this.userData.businessUnit,
+            "project": this.domain.currentSelectedRecord.project,
+            "loginid": null,
+            "businessUnit": this.userData.businessUnit,
             "origBusinessUnit": this.userData.businessUnit
         };
         this.loginIdApprovalGridData.push(newRelation);
@@ -314,8 +314,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     deleteRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteloginIdRelation();
                 }
@@ -325,8 +324,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     deleteloginIdRelation() {
         let params: DeleteGdProjectToLoginRequestDTO = {
             "gdProjectToLogin": this.selectedRelation,
-            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
 
         this.projectToPlanApprovalRelationFormViewService.deleteGdProjectToLogin(params).subscribe(data => {
@@ -405,8 +404,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -414,8 +413,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

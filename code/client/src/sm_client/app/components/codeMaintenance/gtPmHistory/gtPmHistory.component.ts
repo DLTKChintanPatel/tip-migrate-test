@@ -36,8 +36,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
-    workCenterMRUValues: string[];
+    vari: any[],
+    workCenterMRUValues: string[],
     record: QueryValues = {};
     reportType: ReportType = {};
 
@@ -191,20 +191,20 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
         
         let params: GtPmHistoryReportRequestDTO = {
             "maintenanceDateFrom": this.record.maintenanceDateFrom,
-            "maintenanceDateTo":   this.record.maintenanceDateTo,
-            "assetNumber":         this.record.assetNumber || "",
-            "description":         this.record.description || "",
-            "categoryCode":        this.record.categoryCode || "",
-            "stockRoomLocation":   this.record.stockRoomlocation  || "",
-            "assetStatusCode":     this.record.gtStatusCode  || "",
-            "workCenter":          this.record.workCenter  || "",
-            "locationCode":        this.record.locationCode  || "",
-            "assetType":           this.record.gtype  || "",
-            "stockRoom":           this.record.stockRoom  || "",
-            "pmTypes":             pmTypes,
-            "groupBy":             this.record.groupBy,
-            "showSqlQuery":        this.record.showSqlQuery,
-            "businessUnit":        this.userData.businessUnit,
+            "maintenanceDateTo": this.record.maintenanceDateTo,
+            "assetNumber": this.record.assetNumber || "",
+            "description": this.record.description || "",
+            "categoryCode": this.record.categoryCode || "",
+            "stockRoomLocation": this.record.stockRoomlocation  || "",
+            "assetStatusCode": this.record.gtStatusCode  || "",
+            "workCenter": this.record.workCenter  || "",
+            "locationCode": this.record.locationCode  || "",
+            "assetType": this.record.gtype  || "",
+            "stockRoom": this.record.stockRoom  || "",
+            "pmTypes": pmTypes,
+            "groupBy": this.record.groupBy,
+            "showSqlQuery": this.record.showSqlQuery,
+            "businessUnit": this.userData.businessUnit,
             "isReportTypePDF":     this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -213,7 +213,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -312,7 +312,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

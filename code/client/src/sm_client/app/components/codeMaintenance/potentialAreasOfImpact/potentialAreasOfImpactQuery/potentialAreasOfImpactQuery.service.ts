@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { PotentialAreasOfImpactRequestDTO } from "src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class PotentialAreasOfImpactQueryService {

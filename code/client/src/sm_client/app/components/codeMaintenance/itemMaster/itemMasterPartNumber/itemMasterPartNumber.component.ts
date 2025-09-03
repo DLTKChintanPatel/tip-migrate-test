@@ -98,26 +98,26 @@ type keyValueType = {
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ItemMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
-    accessType: string;
-    selectedPartNumber: CustomerPartNumberRelDTO;
-    cancelling: boolean;
-    relationNewRecord: boolean;
-    stateInfoService: StateInfoService;
+    accessType: string,
+    selectedPartNumber: CustomerPartNumberRelDTO,
+    cancelling: boolean,
+    relationNewRecord: boolean,
+    stateInfoService: StateInfoService,
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
     partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    sortableOptionsDurationView: TipUiSortableOptions;
-    sortableOptionsTraceView: TipUiSortableOptions;
-    sortableOptionsExtraView: TipUiSortableOptions;
-    sortableOptionsTemperatureControlView: TipUiSortableOptions;
-    sortableOptionsFleetManagementView: TipUiSortableOptions;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    sortableOptionsDurationView: TipUiSortableOptions,
+    sortableOptionsTraceView: TipUiSortableOptions,
+    sortableOptionsExtraView: TipUiSortableOptions,
+    sortableOptionsTemperatureControlView: TipUiSortableOptions,
+    sortableOptionsFleetManagementView: TipUiSortableOptions,
     durationView: TipQaUiElement[] = [];
     temperatureControlView: TipQaUiElement[] = [];
     revisionView: TipQaUiElement[] = [];
@@ -133,37 +133,37 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView: TipQaUiElement[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
-    isFromUIConfiguration: boolean;
-    isDataModified: boolean;
-    itemMasterRecord: GetItemMasterQueryResponseObject;
-    itemMasterRecordOrig: GetItemMasterQueryResponseObject;
-    customElementData: any;
-    isCustomElementUpdated: boolean;
-    hasCustomElement: boolean;
-    isScreenReadOnly: boolean;
-    syncFieldEnabled: boolean;
-    dateModified: Date;
+    isFromUIConfiguration: boolean,
+    isDataModified: boolean,
+    itemMasterRecord: GetItemMasterQueryResponseObject,
+    itemMasterRecordOrig: GetItemMasterQueryResponseObject,
+    customElementData: any,
+    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean,
+    isScreenReadOnly: boolean,
+    syncFieldEnabled: boolean,
+    dateModified: Date,
     dataLoading: boolean;
 
-    intervalControlListGridResults: GItemMasterIntControl[];
-    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
-    gridDataSource: TipGridDataSource<GItemMasterIntControl>
+    intervalControlListGridResults: GItemMasterIntControl[],
+    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>,
+    gridDataSource: TipGridDataSource<GItemMasterIntControl>,
 
-    cureTypeArray: keyValueType[];
-    itemTypeArray: keyValueType[];
-    softwareTypeArray: keyValueType[];
-    shelfLifeCalcDateTypeArray: keyValueType[];
-    gridHelper: GridHelper;
-    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
-    attachmentSetting: TipAttachmentSettings;
+    cureTypeArray: keyValueType[],
+    itemTypeArray: keyValueType[],
+    softwareTypeArray: keyValueType[],
+    shelfLifeCalcDateTypeArray: keyValueType[],
+    gridHelper: GridHelper,
+    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>,
+    attachmentSetting: TipAttachmentSettings,
     zoomElement: TipQaUiElement;
 
-    focusId: string;
-    validData: boolean;
+    focusId: string,
+    validData: boolean,
     intervalControlGridSetting: any;
 
-    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group
-    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
+    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group;
+    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     vari: any[];
@@ -349,7 +349,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isScreenReadOnly,
+            "allowUpdating": !this.isScreenReadOnly
         };
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
@@ -359,10 +359,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -447,7 +447,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "extraView": extraView,
             "temperatureControlView": temperatureControlView,
             "fleetManagementView": fleetManagementView,
-            "adminDrawerView": adminDrawerView,
+            "adminDrawerView": adminDrawerView
         };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -709,19 +709,19 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
             || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsGeneralView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsRevisionView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsDurationView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsTraceView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsExtraView = {
                 "disabled": true
@@ -1916,7 +1916,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "number",
                 "displayLabelID": "MECHANICAL_LIFE_MINUTES",
                 "isVisible": true,
-                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T";
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "roomLifeMinutes",
@@ -1992,7 +1992,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "number",
                 "displayLabelID": "HANDLING_LIFE_MINUTES",
                 "isVisible": true,
-                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T";
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "handlingLifeMinutes",
@@ -2144,7 +2144,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "displayLabelID": "TREAT_INVENTORY_ITEM_NUMBER_AS_SINGLE_ITEM",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": this.itemMasterRecord.temperatureControlledItem == "F",
+                "isReadOnly": this.itemMasterRecord.temperatureControlledItem == "F";
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "treatInventoryAsSingleItem",
                 "ngChangeEvent": this.dataChanged.bind(this),
@@ -2188,14 +2188,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "revision",
-                "elementType":    "input",
+                "id": "revision",
+                "elementType": "input",
                 "displayLabelID": "REVISION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.itemMasterRecord,
-                "bindValue":      "revision",
-                "helpdoc_key":    "REVISION"
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "revision",
+                "helpdoc_key": "REVISION"
             },
             {
                 "id": "dateModified",
@@ -2832,7 +2832,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             let self = this;
             let params: GetCommodityCodesRequestDTO = {
                 "commodityCode": this.itemMasterRecord.commRefNum.toUpperCase(),
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
             this.itemMasterPartNumberService.getCommodityCode(params).subscribe(data => {
                 if (data.message) {
@@ -3010,7 +3010,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             let params: CustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
                 "moduleSn": this.itemMasterRecord.gitemMasterPk,
-                "screenName": this.name,
+                "screenName": this.name;
                 "businessUnit": this.itemMasterRecord.businessUnit
             };
             return firstValueFrom(this.itemMasterPartNumberService.getSavedCustomElementDataForIm(params)).then(data => {
@@ -3029,14 +3029,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 for (let value of this.lookUpUIElementById.values()) {
                     if (value && dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     let params: MemoRequestDTO = {
                                         "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit,
@@ -3045,7 +3045,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                                         "mtsn": dataFromDb[i].textMtsn
                                     };
                                     this.itemMasterPartNumberService.getMemoText(params).subscribe(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementData[dataFromDb[i].elementId] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -3055,20 +3055,20 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
+                            case 'date':;
+                            case 'datetime':;
+                            case 'datetimewithstamp':;
                                 this.customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                         break;
@@ -3086,7 +3086,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
                 "moduleSn": itemMasterRecord.gitemMasterPk,
-                "screenName": this.name,
+                "screenName": this.name
             };
             this.itemMasterPartNumberService.saveImCustomElementData(params).subscribe(data => {
                 let message = this.getVariMessage(data.message);
@@ -3132,15 +3132,15 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                                 data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[data.elementId]);
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             data.dateValue = this.customElementData[data.elementId] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[data.elementId], true) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     data.docRevision = docRevision;
@@ -3240,7 +3240,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     saveIntervalControl(itemMasterRevision: number) : void {
         let intervalControlList = lodash.cloneDeep(this.domain.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
-            intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
+            intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' !: 'F';
             intervalControl.itemMasterRevision = itemMasterRevision;
         });
         let params: SaveUpdateIntervalControlRequestDTO = {
@@ -3293,7 +3293,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "lifeLimitWarnAt": null
             };
             let index = this.domain.intervalControlListGridData.findIndex(item => {
-                return item.controlType == 'Hours';
+                return item.controlType == 'Hours'
             });
             if (index != -1) {
                 item.controlType = 'Use';
@@ -3421,8 +3421,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified || this.domain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -3432,8 +3432,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

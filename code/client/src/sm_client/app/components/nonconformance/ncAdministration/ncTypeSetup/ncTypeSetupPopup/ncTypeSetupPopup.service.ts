@@ -9,7 +9,7 @@ import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTypeSetupPopupService {
 
@@ -55,9 +55,9 @@ export class NcTypeSetupPopupService {
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {
       let columns: TipGridColumn[] = [
           {
-              "alignment":    'center',
-              "dataField":    'sn',
-              "caption":      lang["TRACEABLE_SERIAL_NUMBER"],
+              "alignment": 'center',
+              "dataField": 'sn',
+              "caption": lang["TRACEABLE_SERIAL_NUMBER"],
               "allowEditing": false
           }
       ];
@@ -69,32 +69,32 @@ export class NcTypeSetupPopupService {
           {
               "alignment": 'center',
               "dataField": 'partNumber',
-              "caption":   lang["DETAIL_SUBCOMPONENT_PART_NUMBER"],
+              "caption": lang["DETAIL_SUBCOMPONENT_PART_NUMBER"]
           },
           {
               "alignment": 'center',
               "dataField": 'serialNumber',
-              "caption":   lang["SERIAL_NUMBER"],
+              "caption": lang["SERIAL_NUMBER"]
           },
           {
-              "alignment":    'center',
-              "dataField":    'partDesc',
-              "caption":      lang["PART_DESCRIPTION"],
+              "alignment": 'center',
+              "dataField": 'partDesc',
+              "caption": lang["PART_DESCRIPTION"]
           },
           {
-              "alignment":    'center',
-              "dataField":    'partCritDesc',
-              "caption":      lang["PART_CRITICALITY_DESC"],
+              "alignment": 'center',
+              "dataField": 'partCritDesc',
+              "caption": lang["PART_CRITICALITY_DESC"]
           },
           {
-              "alignment":    'center',
-              "dataField":    'whoModified',
-              "caption":      lang["REVISED_BY"],
+              "alignment": 'center',
+              "dataField": 'whoModified',
+              "caption": lang["REVISED_BY"]
           },
           {
-              "alignment":    'center',
-              "dataField":    'dateModified',
-              "caption":      lang["DATE_REVISED"]
+              "alignment": 'center',
+              "dataField": 'dateModified',
+              "caption": lang["DATE_REVISED"]
           }
       ];
       return columns;

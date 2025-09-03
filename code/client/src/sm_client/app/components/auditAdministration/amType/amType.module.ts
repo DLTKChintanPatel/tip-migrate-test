@@ -38,7 +38,7 @@ import { FormsModule } from '@angular/forms';
         AmTypeUiConfigModule,
         AmTypeRelationsModule,
         AmTypeComponent
-    ],
+    ]
 })
 class AmTypeModule { }
 

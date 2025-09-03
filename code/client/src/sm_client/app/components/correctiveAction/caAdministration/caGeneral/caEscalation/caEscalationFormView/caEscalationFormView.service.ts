@@ -9,10 +9,10 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { CaEscalationDomain } from '../caEscalation.domain';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CaEscalationFormViewService {
-    angularDataService: AngularDataService;
+    angularDataService: AngularDataService,
     domain: CaEscalationDomain;
 
     constructor(angularDataService: AngularDataService, caEscalationDomain: CaEscalationDomain) {
@@ -21,12 +21,12 @@ export class CaEscalationFormViewService {
     }
 
     saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {
-        return this.angularDataService.saveCaEscalationData(params)
+        return this.angularDataService.saveCaEscalationData(params);
             .pipe(map(response => response.body));
     }
 
     getCaTaskPlans(params: CaTaskPlanRequestDTO) {
-        return this.angularDataService.getCaTaskPlans(params)
+        return this.angularDataService.getCaTaskPlans(params);
             .pipe(map(response => response.body));
     }
 
@@ -37,152 +37,152 @@ export class CaEscalationFormViewService {
     getListGridColumns (lang: Map<string, string>, readOnly?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caEscalationFormViewGrid1',
-                "alignment":    'center',
-                "dataField":    'correctCode',
-                "caption":      lang['CORRECTIVE_ACTION_CODE'],
+				"id": 'caEscalationFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption": lang['CORRECTIVE_ACTION_CODE'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'correctLongDesc',
-                "caption":      lang['CORRECTIVE_ACTION_CODE_DESCRIPTION'],
+				"id": 'caEscalationFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption": lang['CORRECTIVE_ACTION_CODE_DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'caLetter',
-                "caption":      lang['CA_LETTER'],
+				"id": 'caEscalationFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'caLetter',
+                "caption": lang['CA_LETTER'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid4',
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang['TASK_SEQUENCE'],
-                "sortOrder":    'asc',
+				"id": 'caEscalationFormViewGrid4',
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption": lang['TASK_SEQUENCE'],
+                "sortOrder": 'asc',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid5',
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "caption":      lang['NEXT_ESC_DATE'],
+				"id": 'caEscalationFormViewGrid5',
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "caption": lang['NEXT_ESC_DATE'],
                 "allowEditing": !readOnly,
-                "dataType":     'date',
+                "dataType": 'date'
             },
             {
-				"id":	'caEscalationFormViewGrid6',
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang['LAST_ESC_LOGINID'],
+				"id": 'caEscalationFormViewGrid6',
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption": lang['LAST_ESC_LOGINID'],
                 "allowEditing": !readOnly,
                 "cellTemplate": "loginIdViewTemplate",
-                "editCellTemplate": "loginIdEditTemplate",
+                "editCellTemplate": "loginIdEditTemplate"
             },
             {
-				"id":	'caEscalationFormViewGrid7',
-                "alignment":    'center',
-                "dataField":    'correctOrPrevent',
-                "caption":      lang['CORRECT_OR_PREVENT'],
+				"id": 'caEscalationFormViewGrid7',
+                "alignment": 'center',
+                "dataField": 'correctOrPrevent',
+                "caption": lang['CORRECT_OR_PREVENT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid8',
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang['ASSIGNED_TO'],
+				"id": 'caEscalationFormViewGrid8',
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption": lang['ASSIGNED_TO'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid9',
-                "alignment":    'center',
-                "dataField":    'daysRequired',
-                "caption":      lang['DAYS_REQUIRED'],
+				"id": 'caEscalationFormViewGrid9',
+                "alignment": 'center',
+                "dataField": 'daysRequired',
+                "caption": lang['DAYS_REQUIRED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid10',
+				"id": 'caEscalationFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'dateActionDue',
-                "caption":   lang['DATE_ACTION_DUE'],
-                "dataType":  "date",
+                "caption": lang['DATE_ACTION_DUE'],
+                "dataType": "date",
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid11',
+				"id": 'caEscalationFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "caption":   lang['DATE_EXTENDED'],
-                "dataType":  "date",
+                "caption": lang['DATE_EXTENDED'],
+                "dataType": "date",
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid12',
-                "alignment":    'center',
-                "dataField":    'dateVerified',
+				"id": 'caEscalationFormViewGrid12',
+                "alignment": 'center',
+                "dataField": 'dateVerified',
                 "allowEditing": false,
-                "caption":      lang['DATE_COMPLETED'],
-                "cssClass":     'readonly'
+                "caption": lang['DATE_COMPLETED'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid13',
-                "alignment":    'center',
-                "dataField":    'verifiedBy',
+				"id": 'caEscalationFormViewGrid13',
+                "alignment": 'center',
+                "dataField": 'verifiedBy',
                 "allowEditing": false,
-                "caption":      lang['COMPLETED_BY'],
-                "cssClass":     'readonly'
+                "caption": lang['COMPLETED_BY'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid14',
-                "alignment":    'center',
-                "dataField":    'extendedBy',
-                "caption":      lang['EXTENDED_BY'],
+				"id": 'caEscalationFormViewGrid14',
+                "alignment": 'center',
+                "dataField": 'extendedBy',
+                "caption": lang['EXTENDED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid15',
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang['REVISION'],
+				"id": 'caEscalationFormViewGrid15',
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption": lang['REVISION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid16',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+				"id": 'caEscalationFormViewGrid16',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid17',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+				"id": 'caEscalationFormViewGrid17',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caEscalationFormViewGrid18',
-                "alignment":    'center',
-                "dataField":    'isTaskPlanTextRevised',
-                "caption":      lang['IS_TEXT_REVISED'],
+				"id": 'caEscalationFormViewGrid18',
+                "alignment": 'center',
+                "dataField": 'isTaskPlanTextRevised',
+                "caption": lang['IS_TEXT_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

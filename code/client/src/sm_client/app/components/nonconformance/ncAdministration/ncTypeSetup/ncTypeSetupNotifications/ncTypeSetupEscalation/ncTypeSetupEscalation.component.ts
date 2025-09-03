@@ -18,13 +18,13 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
         CommonModule,
         FormsModule,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    moduleType: string;
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    moduleType: string,
     templateFindFormDataField: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
@@ -86,7 +86,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
             return;
         }
         let params = {
-            "moduleType":   'NC',
+            "moduleType": 'NC',
             "businessUnit": this.userData.businessUnit
         };
         return this.ncTypeSetupEscalationService.getNotificationTemplates(params).subscribe(data => {
@@ -99,7 +99,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
                         return;
                     }
                 }
-                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'); this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus(dataField);
                 });
             }
@@ -110,7 +110,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -118,13 +118,13 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

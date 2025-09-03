@@ -28,8 +28,8 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
     multiSelect: boolean = false;
-    findFormData: PotentialAreasOfImpactFindFormType;
-    userData: any;
+    findFormData: PotentialAreasOfImpactFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<RskPotAreaOfImpact> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -42,20 +42,20 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "potentialAreasOfImpactListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPotentialAreasOfImpactListGridColumns(), 
                 this.multiSelect, 
-                this.potentialAreasOfImpactGridClickOK.bind(this)
+                this.potentialAreasOfImpactGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'potAreaOfImpactName',
-                "caption":   this.lang.POTENTIAL_AREA_OF_IMPACT
+                "caption": this.lang.POTENTIAL_AREA_OF_IMPACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -83,11 +83,10 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
         }
         let params = {
             "potAreaOfImpactName": this.findFormData.potentialAreasOfImpact,
-            "rStatus":             'A',
-            "businessUnit":        this.userData.businessUnit
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getPotentialAreasOfImpactList(params)
-            .subscribe(data =>{
+        this.angularDataService.getPotentialAreasOfImpactList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -99,7 +98,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     }
 
     potentialAreasOfImpactGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -42,14 +42,14 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
-    charManagementService: CharManagementService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    charManagementService: CharManagementService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CharManagementDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    fromModule: string;
+    fromModule: string,
     usedIp: boolean = false;
    
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
@@ -114,8 +114,7 @@ export class CharManagement extends CharManagementCommonController implements On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHAR_MANAGEMENT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateRecord(true);
                 }
@@ -133,7 +132,7 @@ export class CharManagement extends CharManagementCommonController implements On
     getIpAndCreateTesseractWorker()  {
         if (!this.usedIp) {
             this.getServerIpAddress().then(data => {
-                this.usedIp = true;
+                this.usedIp = true,
                 if (data) {
                     this.createTesseractWorker(data);
                 }
@@ -152,11 +151,11 @@ export class CharManagement extends CharManagementCommonController implements On
 
         Tesseract.createWorker({
             "workerPath": './scripts/worker.min.js',
-            "corePath":   './scripts/tesseract-core.wasm.js',
-            "gzip":       false,
-            "logger":     m => console.log(m)
+            "corePath": './scripts/tesseract-core.wasm.js',
+            "gzip": false,
+            "logger":     m => console.log(m);
         }).then(worker => {
-            this.domain.tesseractWorker = worker;
+            this.domain.tesseractWorker = worker,
             (async () => {
                 this.showLoadPanel();
                 try {

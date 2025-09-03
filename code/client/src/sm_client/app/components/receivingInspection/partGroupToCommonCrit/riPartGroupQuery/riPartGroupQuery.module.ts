@@ -23,7 +23,7 @@ import {RiPartGroupQuery} from './riPartGroupQuery.component';
         RouterModule,
         DxCheckBoxModule,
         RiPartGroupQuery
-    ],
+    ]
 })
 class RiPartGroupQueryModule { }
 

@@ -6,7 +6,7 @@ import { TCMInventoryStatusListRequestDTO } from 'src/sm_client/app/common/datas
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class InventoryStatusListService {
@@ -18,47 +18,47 @@ export class InventoryStatusListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'inventoryStatusListGrid1',
+				"id": 'inventoryStatusListGrid1',
             "alignment": 'center',
             "dataField": 'title',
-            "caption":   'Inventory Status'
+            "caption": 'Inventory Status'
         },
         {
-				"id":	'inventoryStatusListGrid2',
+				"id": 'inventoryStatusListGrid2',
             "alignment": 'center',
             "dataField": 'desc',
-            "caption":   'Description'
+            "caption": 'Description'
         },
         {
-				"id":	'inventoryStatusListGrid3',
+				"id": 'inventoryStatusListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   'Business Unit'
+            "caption": 'Business Unit'
         },
         {
-				"id":	'inventoryStatusListGrid4',
+				"id": 'inventoryStatusListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   'Revised By'
+            "caption": 'Revised By'
         },
         {
-				"id":	'inventoryStatusListGrid5',
+				"id": 'inventoryStatusListGrid5',
             "alignment": 'center',
             "dataField": 'revisedAt',
-            "caption":   'Date Reviesed'
+            "caption": 'Date Reviesed'
         },
         {
-				"id":	'inventoryStatusListGrid6',
+				"id": 'inventoryStatusListGrid6',
             "alignment": 'center',
             "dataField": 'status',
-            "caption":   'Status Type'
+            "caption": 'Status Type'
         },
         {
-				"id":	'inventoryStatusListGrid7',
-            "alignment":          'center',
-            "dataField":          'alwTransAllocLabWorkOnly',
-            "caption":            lang["ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY"],
-            "dataType":           'boolean',
+				"id": 'inventoryStatusListGrid7',
+            "alignment": 'center',
+            "dataField": 'alwTransAllocLabWorkOnly',
+            "caption": lang["ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY"],
+            "dataType": 'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = (data.alwTransAllocLabWorkOnly == "T" || data.alwTransAllocLabWorkOnly == true) ? true : false;
                 return cellvalue;

@@ -25,15 +25,15 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqTypeCommentsService: ApqTypeCommentsService;
-    apqTypeService: ApqTypeService;
-    domain: ApqTypeDomain;
+    apqTypeCommentsService: ApqTypeCommentsService,
+    apqTypeService: ApqTypeService,
+    domain: ApqTypeDomain,
     angularDataService: AngularDataService;
     @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
-    apqTypeAttachmentSettings: TipAttachmentSettings;
+    apqTypeAttachmentSettings: TipAttachmentSettings,
     loading: boolean;
 
     @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;
@@ -74,15 +74,15 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
 
     initializeAttachmentBar() {
         this.apqTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "APQ",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "APQ",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.apqTypeAttachment ];
@@ -96,9 +96,9 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     loadApqTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params = {
-                "moduleType":   "APQ",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {

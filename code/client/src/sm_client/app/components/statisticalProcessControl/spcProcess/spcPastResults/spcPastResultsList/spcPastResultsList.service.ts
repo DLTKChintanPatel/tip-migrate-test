@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsListService {
     angularDataService: AngularDataService;
@@ -17,150 +17,150 @@ export class SpcPastResultsListService {
     getListGridColumns (lang: Map<string, string>) {
         let columns: Array<TipGridColumn>  = [
             {
-				"id":	'spcPastResultsListGrid1',
+				"id": 'spcPastResultsListGrid1',
                 "alignment": 'center',
                 "dataField": 'sessionSn',
-                "caption":   lang["SPC_SESSION"]
+                "caption": lang["SPC_SESSION"]
             },
             {
-				"id":	'spcPastResultsListGrid2',
+				"id": 'spcPastResultsListGrid2',
                 "alignment": 'center',
                 "dataField": 'machine',
-                "caption":   lang["MACHINE_CODE"]
+                "caption": lang["MACHINE_CODE"]
             },
             {
-				"id":	'spcPastResultsListGrid3',
+				"id": 'spcPastResultsListGrid3',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang["WORK_ORDER"]
+                "caption": lang["WORK_ORDER"]
             },
             {
-				"id":	'spcPastResultsListGrid4',
+				"id": 'spcPastResultsListGrid4',
                 "alignment": 'center',
                 "dataField": 'receiverNum',
-                "caption":   lang["RECEIVER"]
+                "caption": lang["RECEIVER"]
             },
             {
-				"id":	'spcPastResultsListGrid5',
+				"id": 'spcPastResultsListGrid5',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'spcPastResultsListGrid6',
+				"id": 'spcPastResultsListGrid6',
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang["PART_DESCRIPTION"]
+                "caption": lang["PART_DESCRIPTION"]
             },
             {
-				"id":	'spcPastResultsListGrid7',
+				"id": 'spcPastResultsListGrid7',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'spcPastResultsListGrid8',
+				"id": 'spcPastResultsListGrid8',
                 "alignment": 'center',
                 "dataField": 'employee',
-                "caption":   lang["EMPLOYEE"]
+                "caption": lang["EMPLOYEE"]
             },
             {
-				"id":	'spcPastResultsListGrid9',
+				"id": 'spcPastResultsListGrid9',
                 "alignment": 'center',
                 "dataField": 'employeeName',
-                "caption":   lang["EMPLOYEE_NAME"]
+                "caption": lang["EMPLOYEE_NAME"]
             },
             {
-				"id":	'spcPastResultsListGrid10',
+				"id": 'spcPastResultsListGrid10',
                 "alignment": 'center',
                 "dataField": 'sessionDate',
-                "dataType":  "datetime",
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_OF_SESSION"]
+                "dataType": "datetime",
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_OF_SESSION"]
             },
             {
-				"id":	'spcPastResultsListGrid11',
+				"id": 'spcPastResultsListGrid11',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang["CRITERIA_CODE"]
+                "caption": lang["CRITERIA_CODE"]
             },
             {
-				"id":	'spcPastResultsListGrid12',
+				"id": 'spcPastResultsListGrid12',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang["CRITERIA_CODE_DESCRIPTION"]
+                "caption": lang["CRITERIA_CODE_DESCRIPTION"]
             },
             {
-				"id":	'spcPastResultsListGrid13',
+				"id": 'spcPastResultsListGrid13',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-				"id":	'spcPastResultsListGrid14',
+				"id": 'spcPastResultsListGrid14',
                 "alignment": 'center',
                 "dataField": 'aql',
-                "caption":   lang["AQL"]
+                "caption": lang["AQL"]
             },
             {
-				"id":	'spcPastResultsListGrid15',
+				"id": 'spcPastResultsListGrid15',
                 "alignment": 'center',
                 "dataField": 'specMin',
-                "caption":   lang["MINIMUM"]
+                "caption": lang["MINIMUM"]
             },
             {
-				"id":	'spcPastResultsListGrid16',
+				"id": 'spcPastResultsListGrid16',
                 "alignment": 'center',
                 "dataField": 'target',
-                "caption":   lang["TARGET"]
+                "caption": lang["TARGET"]
             },
             {
-				"id":	'spcPastResultsListGrid17',
+				"id": 'spcPastResultsListGrid17',
                 "alignment": 'center',
                 "dataField": 'specMax',
-                "caption":   lang["MAXIMUM"]
+                "caption": lang["MAXIMUM"]
             },
             {
-				"id":	'spcPastResultsListGrid18',
+				"id": 'spcPastResultsListGrid18',
                 "alignment": 'center',
                 "dataField": 'units2',
-                "caption":   lang["UNIT_OF_MEASURE"]
+                "caption": lang["UNIT_OF_MEASURE"]
             },
             {
-				"id":	'spcPastResultsListGrid19',
+				"id": 'spcPastResultsListGrid19',
                 "alignment": 'center',
                 "dataField": 'xlcl',
-                "caption":   lang["X_BAR_LOWER_LIMIT"]
+                "caption": lang["X_BAR_LOWER_LIMIT"]
             },
             {
-				"id":	'spcPastResultsListGrid20',
+				"id": 'spcPastResultsListGrid20',
                 "alignment": 'center',
                 "dataField": 'xucl',
-                "caption":   lang["X_BAR_UPPER_LIMIT"]
+                "caption": lang["X_BAR_UPPER_LIMIT"]
             },
             {
-				"id":	'spcPastResultsListGrid21',
+				"id": 'spcPastResultsListGrid21',
                 "alignment": 'center',
                 "dataField": 'rlcl',
-                "caption":   lang["RANGE_LOWER_LIMIT"]
+                "caption": lang["RANGE_LOWER_LIMIT"]
             },
             {
-				"id":	'spcPastResultsListGrid22',
+				"id": 'spcPastResultsListGrid22',
                 "alignment": 'center',
                 "dataField": 'rucl',
-                "caption":   lang["RANGE_UPPER_LIMIT"]
+                "caption": lang["RANGE_UPPER_LIMIT"]
             },
             {
-				"id":	'spcPastResultsListGrid23',
+				"id": 'spcPastResultsListGrid23',
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang["WORK_CENTER"]
+                "caption": lang["WORK_CENTER"]
             },
             {
-				"id":	'spcPastResultsListGrid24',
+				"id": 'spcPastResultsListGrid24',
                 "alignment": 'center',
                 "dataField": 'modLinkSn',
-                "caption":   lang["INSPECTION_SN"],
+                "caption": lang["INSPECTION_SN"],
                 "cellTemplate": "inspectionSnTemplate"
             },
             // {

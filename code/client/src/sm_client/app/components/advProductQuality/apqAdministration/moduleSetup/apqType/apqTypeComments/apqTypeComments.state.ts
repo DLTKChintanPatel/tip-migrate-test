@@ -12,7 +12,7 @@ import {ApqTypeComments} from './apqTypeComments.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ApqTypeComments} from './apqTypeComments.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqtypecomments'])
+// this.router.navigate(['/apqtypecomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeComments')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeComments')]);

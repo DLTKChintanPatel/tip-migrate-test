@@ -25,7 +25,7 @@ import { SfeTraceableElementTransactionsFormViewModule } from './sfeTraceableEle
     FormsModule,
     SfeTraceableElementTransactionsListModule,
     SfeTraceableElementTransactionsFormViewModule
-    ],
+    ]
 })
 class SfeTraceableElementTransactionsModule { }
 

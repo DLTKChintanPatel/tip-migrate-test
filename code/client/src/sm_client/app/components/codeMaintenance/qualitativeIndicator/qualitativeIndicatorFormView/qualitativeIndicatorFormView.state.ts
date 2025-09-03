@@ -12,7 +12,7 @@ import {QualitativeIndicatorFormView} from './qualitativeIndicatorFormView.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {QualitativeIndicatorFormView} from './qualitativeIndicatorFormView.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/qualitativeindicatorformview'])
+// this.router.navigate(['/qualitativeindicatorformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('qualitativeIndicatorFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('qualitativeIndicatorFormView')]);

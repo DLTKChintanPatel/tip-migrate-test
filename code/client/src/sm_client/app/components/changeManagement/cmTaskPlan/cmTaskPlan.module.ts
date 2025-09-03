@@ -41,6 +41,6 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
 ]),
         CmTaskPlanComponent
     ],
-    exports: [],
+    exports: []
 })
 export class CmTaskPlanModule {}

@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiPriorityByProjectDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByProjectDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByProjectDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiPriorityWithNamesDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiPriorityWithNamesDTO;
-    originalGridData: (RiPriorityWithNamesDTO) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiPriorityWithNamesDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiPriorityWithNamesDTO,
+    originalGridData: (RiPriorityWithNamesDTO) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     priorityComboList: string[];
 
     constructor () {

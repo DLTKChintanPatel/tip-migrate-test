@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {CustomerMasterInactivateCustomerRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterService {

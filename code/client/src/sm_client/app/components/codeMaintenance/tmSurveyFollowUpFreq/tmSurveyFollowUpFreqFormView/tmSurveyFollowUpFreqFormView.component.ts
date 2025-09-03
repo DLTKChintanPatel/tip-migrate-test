@@ -26,13 +26,13 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmSurveyFollowUpFreqDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: TmSurveyFreq;
-    vari: any[];
+    tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmSurveyFollowUpFreqDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: TmSurveyFreq,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -73,13 +73,12 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
         }
       
         let params = {
-            "isNew":                this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "surveyFollowUpRecord": this.record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params )
-            .subscribe( data => {
+        this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
@@ -105,8 +104,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -114,8 +113,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

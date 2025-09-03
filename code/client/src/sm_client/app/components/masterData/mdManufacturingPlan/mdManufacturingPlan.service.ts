@@ -16,7 +16,7 @@ import { SaveUpdateManufacturingPlanRequestDTO } from 'src/sm_client/app/common/
 import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdManufacturingPlanService {
     angularDataService: AngularDataService;

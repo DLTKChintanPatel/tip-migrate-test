@@ -16,17 +16,17 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'gage-rr-list',
     templateUrl: './gageRRList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
 })
 
 export class GageRRList extends GageRRCommonController implements OnInit, OnDestroy, AfterViewInit{
-    gageRRListService: GageRRListService;
-    angularDataService: AngularDataService;
-    domain: GageRRDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    gageRRListService: GageRRListService,
+    angularDataService: AngularDataService,
+    domain: GageRRDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GageRRAnalysisObjDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

@@ -6,7 +6,7 @@ import {pwAdminRequestDTO} from "src/sm_client/app/common/dataservice/dto/pwAdmi
 import {InternalCustSerialNumRelUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class InternalCustSerialNumRelService {
     constructor ( public angularDataService: AngularDataService) {}

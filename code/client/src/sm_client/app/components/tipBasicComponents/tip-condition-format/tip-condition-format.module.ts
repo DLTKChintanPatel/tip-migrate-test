@@ -15,7 +15,7 @@ import { TipConditionFormatDetailModule } from "./tip-condition-format-detail/ti
     ],
     exports: [
         TipConditionFormatComponent
-    ],
+    ]
 })
 class TipConditionFormatModule { }
 

@@ -29,14 +29,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class TraceElementStatus extends BaseComponentController {
-    traceElementStatusService: TraceElementStatusService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TraceElementStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    traceElementStatusService: TraceElementStatusService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TraceElementStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    warningYesNoMessage: string;
+    warningYesNoMessage: string,
     softWarningMessageClickYes : any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -91,7 +91,7 @@ export class TraceElementStatus extends BaseComponentController {
         })
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, ()=> {
-            this.saveDataToDb(false)
+            this.saveDataToDb(false);
         })
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, ()=> {
@@ -145,10 +145,10 @@ export class TraceElementStatus extends BaseComponentController {
                 this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
             }
             let params: TraceElementStatusUpdateDeleteRequestDTO = {
-                "snTransCurr":  this.domain.currentSelectedRecord,
+                "snTransCurr": this.domain.currentSelectedRecord,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "isUpdating":   !isDeleting && this.domain.currentSelectedRecord.snTransCurrPk > 0 ? true : false,
-                "isDeleting":   isDeleting ? true : false,
+                "isUpdating": !isDeleting && this.domain.currentSelectedRecord.snTransCurrPk > 0 ? true : false,
+                "isDeleting": isDeleting ? true : false
             };
             if (!params.isUpdating && !params.isDeleting && !this.validateData()) {
                 return;
@@ -186,7 +186,7 @@ export class TraceElementStatus extends BaseComponentController {
                             }
                         }
                         if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                            this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY)
+                            this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
                         }
                         this.domain.dispatchEvent('DELETE_RECORD');
                         return;

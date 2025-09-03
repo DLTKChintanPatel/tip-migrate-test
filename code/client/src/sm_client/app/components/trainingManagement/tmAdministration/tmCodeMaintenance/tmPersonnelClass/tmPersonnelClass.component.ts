@@ -22,14 +22,14 @@ import { NavigationService } from '../../../../../services/navigation.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
-    tmPersonnelClassService: TmPersonnelClassService;
-    vari: any[];
-    domain: TmPersonnelClassDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    tmPersonnelClassService: TmPersonnelClassService,
+    vari: any[],
+    domain: TmPersonnelClassDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
     constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -93,14 +93,13 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":                false,
+            "isNew": false,
             "personnelClassRecord": record,
-            "businessUnit":         this.userData.businessUnit,
-            "reactivating":         isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.personnelClassRecord.RStatus = (isReactivating) ? "A" : "I";
-        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
-        .subscribe( data => {
+        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params ).subscribe( data => {
             // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
             if ( data.message ) {
                 let message = data.message;
@@ -137,8 +136,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_CLASS);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment(true);
                 }

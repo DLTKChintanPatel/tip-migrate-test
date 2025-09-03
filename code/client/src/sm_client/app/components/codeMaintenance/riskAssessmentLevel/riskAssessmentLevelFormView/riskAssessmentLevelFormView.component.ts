@@ -21,15 +21,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;
-    dataSerice: AngularDataService;
-    domain: RiskAssessmentLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    redirectToState: string;
-    segmentRecord: GRiskAssessmentLevel;
-    screenIsViewOnly: boolean;
-    isNew: any;
+    riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService,
+    dataSerice: AngularDataService,
+    domain: RiskAssessmentLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    redirectToState: string,
+    segmentRecord: GRiskAssessmentLevel,
+    screenIsViewOnly: boolean,
+    isNew: any,
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
@@ -120,9 +120,8 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         let params = lodash.cloneDeep(record);
         params.isDeleted = false;
         params.reactivating = false;
-        return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params)
-            .toPromise()
-            .then( data => {
+        return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params);
+            .toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -208,8 +207,8 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -217,8 +216,8 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

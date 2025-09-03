@@ -26,6 +26,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RiPriorityByPartNumberQuery
-    ],
+    ]
 })
 export class RiPriorityByPartNumberQueryModule {}

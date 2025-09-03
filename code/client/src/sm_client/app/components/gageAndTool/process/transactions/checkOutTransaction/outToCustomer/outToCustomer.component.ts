@@ -39,12 +39,12 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     CustomerFindFormComponent,
     ContractFindFormComponent,
     ProgramFindFormComponent,
-  ],
+  ]
     
 })
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerNumberMRUValues: string[];
+    customerNumberMRUValues: string[],
     infoDrillDownCustomerType: INFO_DRILLDOWN_TYPE;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -166,8 +166,8 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDownComponent.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);

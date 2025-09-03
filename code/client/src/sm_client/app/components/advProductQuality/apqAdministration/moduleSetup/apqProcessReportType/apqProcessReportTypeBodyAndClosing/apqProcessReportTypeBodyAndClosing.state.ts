@@ -12,7 +12,7 @@ import {ApqProcessReportTypeBodyAndClosing} from "./apqProcessReportTypeBodyAndC
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ApqProcessReportTypeBodyAndClosing} from "./apqProcessReportTypeBodyAndC
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqprocessreporttypebodyandclosing'])
+// this.router.navigate(['/apqprocessreporttypebodyandclosing']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqProcessReportTypeBodyAndClosing')])
+// this.router.navigate([this.navigationService.getRouteForState('apqProcessReportTypeBodyAndClosing')]);

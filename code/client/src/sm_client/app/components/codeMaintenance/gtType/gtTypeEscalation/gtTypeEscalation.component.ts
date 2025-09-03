@@ -19,10 +19,10 @@ import { GtTypeService } from '../gtType.service';
         FormsModule
     ],  })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean;
-    isScreenReadOnlyGrid: boolean;
-    gridCanEdit: boolean;
-    templateFindFormDataField: string;
+    screenIsViewOnly: boolean,
+    isScreenReadOnlyGrid: boolean,
+    gridCanEdit: boolean,
+    templateFindFormDataField: string,
     alreadySelectedTemplateDescription: string;
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {

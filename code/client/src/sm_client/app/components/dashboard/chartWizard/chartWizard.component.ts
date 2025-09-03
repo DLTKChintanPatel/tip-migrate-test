@@ -29,18 +29,18 @@ import { Observable } from "rxjs";
     ]
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
-    canSaveChart: boolean;
-    addingChart: boolean;
-    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>;
-    chartWizardGridContainer: string;
-    chartWizardGridData: DashboardResponseDTO[];
-    chartWizardConfigGenericName: string;
-    isRstatus: boolean;
-    addChart: ChartType;
-    lastClickedCell: CellClickEvent;
-    queries: DashboardResponseDTO[];
-    dataSetQueries: DashboardResponseDTO[];
-    fieldsForQueryType: QFieldDTO[];
+    canSaveChart: boolean,
+    addingChart: boolean,
+    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>,
+    chartWizardGridContainer: string,
+    chartWizardGridData: DashboardResponseDTO[],
+    chartWizardConfigGenericName: string,
+    isRstatus: boolean,
+    addChart: ChartType,
+    lastClickedCell: CellClickEvent,
+    queries: DashboardResponseDTO[],
+    dataSetQueries: DashboardResponseDTO[],
+    fieldsForQueryType: QFieldDTO[],
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
 
@@ -64,7 +64,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         super.activate();
 
-        this.setLanguage()
+        this.setLanguage();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -72,10 +72,10 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         Globalize.addCultureInfo("en", {
             "messages": {
-                "dxList-selectAll":              "Select all",
-                "dxDataGrid-headerFilterOK":     "Ok",
+                "dxList-selectAll": "Select all",
+                "dxDataGrid-headerFilterOK": "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText":         "No data"
+                "dxDataGrid-noDataText": "No data"
             }
         });
 
@@ -167,7 +167,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                 "chartId": this.lastClickedCell.data.chartId
             })
             .subscribe(data => {
-                var chartDetails = data;
+                var chartDetails = data,
                 // itemId is the queryId
                 if (chartDetails && chartDetails.itemId) {
                     var selectedQuery = this.queries.filter((query) => {
@@ -187,7 +187,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                     this.chartWizardService.getQueryDetails({
                         "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
                     }).subscribe(data => {
-                        let queryDetails = data;
+                        let queryDetails = data,
                         this.fetchFieldsForQueryType(queryDetails.queryType).subscribe( (data) => {
                             this.fieldsForQueryType = data;
                             this.addingChart = false;
@@ -214,9 +214,8 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     loadQueries(): void {
         this
             .chartWizardService
-            .getQueries()
-            .subscribe(data => {
-                this.queries = data;
+            .getQueries().subscribe(data => {
+                this.queries = data,
                 this.dataSetQueries = lodash.cloneDeep(this.queries).sort((a, b) => {
                     if(a.description < b.description) return -1;
                     if(a.description > b.description) return 1;
@@ -234,7 +233,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.chartWizardService.getQueryDetails({
             "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
         }).subscribe(data => {
-            let queryDetails = data;
+            let queryDetails = data,
             this.addChart.chartPointsToPlot = data.pointsToPlot;
             this.fetchFieldsForQueryType(queryDetails.queryType).subscribe((data1) => {
                 this.fieldsForQueryType = data1;
@@ -247,15 +246,15 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.chartTypes = [
             {
                 "displayLabel": 'Bar',
-                "value":        'bar'
+                "value": 'bar'
             },
             {
                 "displayLabel": 'Line',
-                "value":        'line'
+                "value": 'line'
             },
             {
                 "displayLabel": this.getVariMessage('CIRCLE_GAUGE'),
-                "value":        'circleGauge'
+                "value": 'circleGauge'
             }
         ];
     }
@@ -271,14 +270,14 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
     saveUpdateChart(): void {
         var dataToBeSaved: DashboardQueryDTO = {
-            "chartName":         this.addChart.chartName,
-            "chartType":         this.addChart.chartType,
-            "queryId":           this.addChart.queryId,
-            "yAxisColumn":       this.yAxisColumn,
+            "chartName": this.addChart.chartName,
+            "chartType": this.addChart.chartType,
+            "queryId": this.addChart.queryId,
+            "yAxisColumn": this.yAxisColumn,
             "chartPointsToPlot": this.addChart.chartPointsToPlot,
-            "xAxisLabel":        this.addChart.xAxis,
-            "yAxisLabel":        this.addChart.yAxis
-            // yAxisColumn: this.addChart.yAxis,
+            "xAxisLabel": this.addChart.xAxis,
+            "yAxisLabel": this.addChart.yAxis,
+            // yAxisColumn: this.addChart.yAxis
         };
 
         var methodToBeCalled = 'saveChart';
@@ -296,7 +295,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         }
 
         observerCall.subscribe(data => {
-            this.lastClickedCell = null;
+            this.lastClickedCell = null,
             this.loadChartWizardGrid();
         })
        
@@ -320,7 +319,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
     }
 
 }

@@ -11,8 +11,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 export class PlanningTypeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    planningTypeService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    planningTypeService: any,
     domain: PlanningTypeDomain;
  
     constructor(name: string, planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -46,13 +46,12 @@ export class PlanningTypeCommonController extends BaseComponentController {
         let params = {
             "planningType": this.domain.query.planningType,
             "planningDesc": this.domain.query.planningDesc,
-            "rStatus":      this.domain.query.active == true ? "A" : "I",
+            "rStatus":      this.domain.query.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.query.usingChildren
+            "queryLbu": this.domain.query.usingChildren
         };
         // TODO: Fix hlog usage - $log.info('PARAMS = ', params);
-        this.planningTypeService.listPlanningTypes( params )
-            .subscribe( data => {
+        this.planningTypeService.listPlanningTypes( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'planningTypeList: ', data );
                 if ( data.message ) {
                     console.log('THIS IS HERE');

@@ -26,9 +26,9 @@ import * as lodash from 'lodash';
 
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
 
-    binLocationFormViewService: BinLocationFormViewService;
-    domain: BinLocationDomain;
-    record: GBinLocationCodes;
+    binLocationFormViewService: BinLocationFormViewService,
+    domain: BinLocationDomain,
+    record: GBinLocationCodes,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -113,14 +113,13 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
     saveData(record) {
         let params = {
-            "isNew":          this.domain.newRecord,
-            "binRecord":      record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "binRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.binLocationFormViewService.saveUpdateBinLocation( params )
-            .subscribe( data => {
+        this.binLocationFormViewService.saveUpdateBinLocation( params ).subscribe( data => {
                 // $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -147,8 +146,8 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -156,8 +155,8 @@ export class BinLocationFormView extends BinLocationCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

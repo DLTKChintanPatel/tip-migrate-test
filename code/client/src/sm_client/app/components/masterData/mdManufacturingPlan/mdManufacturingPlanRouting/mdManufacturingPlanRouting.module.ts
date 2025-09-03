@@ -35,7 +35,7 @@ import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRou
   }
 ]),
         MdManufacturingPlanRoutingComponent
-    ],
+    ]
 })
 
 class MdManufacturingPlanRoutingModule { }

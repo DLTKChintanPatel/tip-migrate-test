@@ -14,32 +14,32 @@ export type SampleMethodToSampleSizeEventTypes =
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SampleMethodToSampleSizeDomain extends EventQueueService<SampleMethodToSampleSizeEventTypes, any> implements DomainInterface {
-    active: boolean;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: GSamplePlans[];
-    currentSampleMethodListGridData: GSamplePlans[];
-    originalSizeGridData: GAqlSample[];
-    sampleMethodToSampleSizeListData: GAqlSample[];
-    currentSampleMethodToSampleSizeGridResults: GAqlSample[];
-    currentSelectedIndex: number;
-    currentSelectedRecord: GSamplePlans;
-    currentSampleSizeRecord: GAqlSample;
-    currentSampleSizeIndex: number;
-    loadData: boolean;
-    query: SampleMethodListRequestDTO;
-    businessUnit: string;
-    screenReadOnly: boolean;
-    accessType: string;
-    sampleMethodGridComponent: GridComponent;
-    sampleSizeGridComponent: GridComponent;
-    firstLoad: boolean;
-    sampleMethodGridListState: any;
-    sampleSizeGridListState: any;
+    active: boolean,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: GSamplePlans[],
+    currentSampleMethodListGridData: GSamplePlans[],
+    originalSizeGridData: GAqlSample[],
+    sampleMethodToSampleSizeListData: GAqlSample[],
+    currentSampleMethodToSampleSizeGridResults: GAqlSample[],
+    currentSelectedIndex: number,
+    currentSelectedRecord: GSamplePlans,
+    currentSampleSizeRecord: GAqlSample,
+    currentSampleSizeIndex: number,
+    loadData: boolean,
+    query: SampleMethodListRequestDTO,
+    businessUnit: string,
+    screenReadOnly: boolean,
+    accessType: string,
+    sampleMethodGridComponent: GridComponent,
+    sampleSizeGridComponent: GridComponent,
+    firstLoad: boolean,
+    sampleMethodGridListState: any,
+    sampleSizeGridListState: any,
     menuAccessKey: string;
 
     constructor () {

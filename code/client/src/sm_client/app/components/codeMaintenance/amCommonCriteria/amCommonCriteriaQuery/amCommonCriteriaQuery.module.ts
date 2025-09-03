@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AmCommonCriteriaQuery
-    ],
+    ]
 })
 class AmCommonCriteriaQueryModule { }
 

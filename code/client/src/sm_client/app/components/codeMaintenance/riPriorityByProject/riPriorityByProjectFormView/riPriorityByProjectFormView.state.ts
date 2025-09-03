@@ -12,7 +12,7 @@ import {RiPriorityByProjectFormView} from './riPriorityByProjectFormView.compone
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiPriorityByProjectFormView} from './riPriorityByProjectFormView.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/riprioritybyprojectformview'])
+// this.router.navigate(['/riprioritybyprojectformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByProjectFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('riPriorityByProjectFormView')]);

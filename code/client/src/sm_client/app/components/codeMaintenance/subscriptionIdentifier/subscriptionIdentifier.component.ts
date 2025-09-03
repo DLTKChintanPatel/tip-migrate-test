@@ -22,10 +22,10 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
     ]
 })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierService: SubscriptionIdentifierService;
-    dataSerice: AngularDataService;
-    domain: SubscriptionIdentifierDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    subscriptionIdentifierService: SubscriptionIdentifierService,
+    dataSerice: AngularDataService,
+    domain: SubscriptionIdentifierDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -91,8 +91,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -102,16 +101,15 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SUBSCRIPTION_IDENTIFIER);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "subscriptionIdentifierRecord": {
                             ...this.domain.currentSelectedRecord,
                             "tipDefault": this.domain.currentSelectedRecord.tipDefault,
-                            "rstatus":    'A'
+                            "rstatus": 'A'
                         },
-                        "isNew":          false,
+                        "isNew": false,
                         "isReactivating": true
                     };
 
@@ -136,7 +134,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
             "subscriptionIdentifierRecord": {
                 ...this.domain.currentSelectedRecord,
                 "tipDefault": this.domain.currentSelectedRecord.tipDefault,
-                "rstatus":    'I'
+                "rstatus": 'I'
             },
             "isNew": false
         };
@@ -170,7 +168,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     createNewSubscriptionIdentifier() {
         this.domain.newRecord = true;
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]);
         this.domain.dispatchEvent('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
 

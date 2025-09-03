@@ -8,7 +8,7 @@ import { DmAssociatedPartNumbers } from './dmAssociatedPartNumbers.component';
 
   name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedpartnumbers",
   url: "/dmassociatedpartnumbers",
-  component: DmAssociatedPartNumbers,
+  component: DmAssociatedPartNumbers
 };*/
 
 // Angular Router equivalent configured in routing modules

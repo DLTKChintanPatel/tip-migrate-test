@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PotentialAreasOfImpactDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAreasOfImpactDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RskPotAreaOfImpact) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskPotAreaOfImpact;
-    originalGridData: (RskPotAreaOfImpact) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RskPotAreaOfImpact) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RskPotAreaOfImpact,
+    originalGridData: (RskPotAreaOfImpact) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -118,9 +118,9 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit":     queryData.businessUnit,
-            "RStatus":          "A"
+            "revisedBy": queryData.loginId,
+            "businessUnit": queryData.businessUnit,
+            "RStatus": "A"
         };
     }
 
@@ -159,7 +159,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             potentialAreasOfImpact: ""
         };
     }

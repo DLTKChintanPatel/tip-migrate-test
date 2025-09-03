@@ -13,11 +13,11 @@ import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.serv
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    validationTypeArray: string[];
+    validationTypeArray: string[],
     messageValidationArray: validationType[];
 
     constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
@@ -40,13 +40,13 @@ export class IpGlobalParamsValidation extends IpGlobalParamsController implement
 
         this.validationTypeArray = [ "O", "L", "V", "N" ];
         this.messageValidationArray = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }

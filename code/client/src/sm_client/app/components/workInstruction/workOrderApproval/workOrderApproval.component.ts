@@ -21,7 +21,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    gridIsViewOnly: boolean;
+    gridIsViewOnly: boolean,
     thisContext: any;
     
     constructor(public, domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -68,7 +68,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         } else {
             var params = {
                 "businessUnit": this.userData.businessUnit,
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+                "workOrder": this.domain.workInstructions.selectedWo.workOrder
             };
 
             this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {

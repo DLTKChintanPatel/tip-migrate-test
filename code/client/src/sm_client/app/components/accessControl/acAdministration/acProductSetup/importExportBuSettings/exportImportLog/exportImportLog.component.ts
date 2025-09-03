@@ -26,21 +26,21 @@ const ModalId = "exportImportLogModal";
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {
 	@Input() lang: any;
-    queryData: any;
-    exportImportLogList: any;
-    exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    modalActive: boolean;
+    queryData: any,
+    exportImportLogList: any,
+    exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    modalActive: boolean,
     gridLogConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) exportImportLogDataGrid: GridComponent;
-    customStore: CustomStore;
-    userData: any;
-    vari: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    customStore: CustomStore,
+    userData: any,
+    vari: any,
+    messageDialogBoxService: MessageDialogBoxService,
     isExporting : boolean = false;
 
     constructor(public exportImportLogService: ExportImportLogService, public importExportBuSettingsService: ImportExportBuSettingsService,
@@ -63,7 +63,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
 
     initialize(): void {
         this.customStore = new CustomStore({
-            "key":  "gexportImportLogPk",
+            "key": "gexportImportLogPk",
             "load": (loadOptions) => {
                 let params: BaseCursorRequestDTO = {};
                 if (loadOptions.skip) {
@@ -74,7 +74,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
                 }
                 if (!this.userData) {
                     return Promise.resolve({
-                        "data":       [],
+                        "data": [],
                         "totalCount": 0
                     });
                 }
@@ -82,26 +82,25 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.userData.businessUnit
                     };
-                    return firstValueFrom(this.exportImportLogService.getExportImportLogs(params))
-                        .then( (data) => {
+                    return firstValueFrom(this.exportImportLogService.getExportImportLogs(params)).then( (data) => {
                             if (data.message) {
                                 this.messageDialogBoxService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
                                 return Promise.resolve({
-                                    "data":       [],
+                                    "data": [],
                                     "totalCount": 0
                                 });
                             }
                             return {
-                                "data":       data.logs,
+                                "data": data.logs,
                                 "totalCount": data.totalCount
                             };
                         })
                         .catch(err => {
                             console.log(err);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         });
@@ -124,7 +123,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
         $("#" + ModalId).on("hide.bs.modal", () => {
             this.modalActive = false;
             setTimeout(() => {}, 0);
-            $("#" + ModalId).off('hide.bs.modal')
+            $("#" + ModalId).off('hide.bs.modal');
         });
     }
 
@@ -138,14 +137,14 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
         gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 100
         };
         gridConfig.pager = {
             "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-            "showInfo":             true
+            "showInfo": true
         };
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;

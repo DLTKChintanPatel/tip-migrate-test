@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class FindingCodeListService {
  
@@ -12,50 +12,50 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'findingCodeListGrid1',
+				"id": 'findingCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'findingCode',
-                "caption":   lang["FINDING_CODE"]
+                "caption": lang["FINDING_CODE"]
             },
             {
-				"id":	'findingCodeListGrid2',
+				"id": 'findingCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'findingCodeDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'findingCodeListGrid3',
-                "alignment":          'center',
-                "dataField":          'isReplacementFinding',
-                "caption":            lang["REPLACEMENT_FINDING"],
-                "dataType":           'boolean',
+				"id": 'findingCodeListGrid3',
+                "alignment": 'center',
+                "dataField": 'isReplacementFinding',
+                "caption": lang["REPLACEMENT_FINDING"],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => data.isReplacementFinding === 'T'
             },
             {
-				"id":	'findingCodeListGrid4',
-                "alignment":          'center',
-                "dataField":          'isDfltReplacementFinding',
-                "caption":            lang["DEFAULT_MANDATORY_REPLACEMENT"],
-                "dataType":           'boolean',
+				"id": 'findingCodeListGrid4',
+                "alignment": 'center',
+                "dataField": 'isDfltReplacementFinding',
+                "caption": lang["DEFAULT_MANDATORY_REPLACEMENT"],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => data.isDfltReplacementFinding === 'T'
             },
             {
-				"id":	'findingCodeListGrid5',
+				"id": 'findingCodeListGrid5',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'findingCodeListGrid6',
+				"id": 'findingCodeListGrid6',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'findingCodeListGrid7',
+				"id": 'findingCodeListGrid7',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang["DATE_REVISED"]
+                "caption": lang["DATE_REVISED"]
             }
         ];
         return columns;

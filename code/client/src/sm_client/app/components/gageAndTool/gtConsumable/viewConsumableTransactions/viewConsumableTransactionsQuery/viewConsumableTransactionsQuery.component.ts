@@ -35,15 +35,15 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     WorkOrderFindFormComponent,
     ConsumableInventoryFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
-  ],
+  ]
     
   })
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewConsumableTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewConsumableTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -72,7 +72,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     openWorkOrderFindForm() {
-        this.workOrderFindForm.showFindForm()
+        this.workOrderFindForm.showFindForm();
     }
 
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
@@ -93,7 +93,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
         }
         let params : GtInventoryTransListRequestDTO= {
             ...this.domain.userData,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{
             if (data?.message) {

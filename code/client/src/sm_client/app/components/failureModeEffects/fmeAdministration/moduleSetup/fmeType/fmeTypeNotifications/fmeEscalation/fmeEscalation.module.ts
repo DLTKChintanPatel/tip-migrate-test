@@ -26,7 +26,7 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
   }
 ]),
         FmeEscalationComponent
-    ],
+    ]
 })
 class FmeEscalationModule {};
 export { FmeEscalationModule };

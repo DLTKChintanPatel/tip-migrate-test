@@ -44,20 +44,20 @@ import { Router } from '@angular/router';
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
     TipDownloadFileComponent
-  ],
+  ]
     
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRService: GageRRService;
-    angularDataService: AngularDataService;
-    domain: GageRRDomain;
-    dialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    API_BASE_URL: string;
-    processReport: any; 
-    customerNumberMRUValues: any[];
+    gageRRService: GageRRService,
+    angularDataService: AngularDataService,
+    domain: GageRRDomain,
+    dialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    API_BASE_URL: string,
+    processReport: any,
+    customerNumberMRUValues: any[],
     partNumberMRUValues: any[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -182,7 +182,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.router.navigate([this.navigationService.getRouteForState('app.gagerr.gagerranalysis.gagerrappraiser')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.gagerr.gagerranalysis.gagerrappraiser')]);
 
     }
 
@@ -214,10 +214,10 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);
@@ -258,7 +258,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
             this.tipDownloadFileComponent.downloadFileFromServer({
                 method: "POST",
                 name: 'gt/getGtRRAnalysisReport',
-                fields: this.prepParamsForReport()
+                fields: this.prepParamsForReport();
             });
         }
     }
@@ -266,8 +266,8 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     prepParamsForReport() {
         let params:GageRrAnalysisReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
-            'gtrrsn':       this.domain.currentSelectedRecord.gtrrsn
+            'businessUnit'!: this.userData.businessUnit;
+            'gtrrsn'!: this.domain.currentSelectedRecord.gtrrsn;
         };
         return params;
     }

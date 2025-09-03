@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
-    consumableInventoryService: ConsumableInventoryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ConsumableInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    consumableInventoryService: ConsumableInventoryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ConsumableInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -60,8 +60,7 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CONSUMABLE_INVENTORY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -78,7 +77,7 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
                 ...this.domain.currentSelectedRecord, 
                 rstatus: "A"
             },
-            businessUnit:        this.userData.businessUnit
+            businessUnit: this.userData.businessUnit
         };
 
         if(!isReactivating) {

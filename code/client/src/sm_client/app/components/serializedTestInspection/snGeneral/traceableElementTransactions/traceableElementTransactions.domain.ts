@@ -22,44 +22,44 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TraceableElementTransactionsDomain extends EventQueueService<TraceableElementTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TraceElemTransactionsQueryResponseObj) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TraceElemTransactionsQueryResponseObj;
-    originalRecord: TraceElemTransactionsQueryResponseObj;
-    originalGridData: (TraceElemTransactionsQueryResponseObj) [];
-    newRecord: boolean;
-    queryData: any; //Add properties, or create a separate type for queryData
-    userData: any;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (TraceElemTransactionsQueryResponseObj) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TraceElemTransactionsQueryResponseObj,
+    originalRecord: TraceElemTransactionsQueryResponseObj,
+    originalGridData: (TraceElemTransactionsQueryResponseObj) [],
+    newRecord: boolean,
+    queryData: any; //Add properties, or create a separate type for queryData;
+    userData: any,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
-    isShopFloorTransaction : boolean;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
-    snSetupObj: SnSetupDTO;
-    ncPwAdmin: NcPwadmin;
-    accessType: string;
-    siteCodeList: string[];
-    hasCustomElement: any;
-    sfeViewOnly: boolean;
-    isTimeLapseElementInStep: boolean;
-    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
-    timeLapseElementIndex: number;
-    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
-    selectedWorkOrderData: ShopFloorWorkOrderItem;
-    currentOperationInfo: ShopFloorOperationInfo;
-    recordAssetGroupsGridData: any;
-    customElementsUpdated: boolean;
-    recordAssetSavedData: SnAssetCustomData[];
-    currentSelectedBatch: SfeBatchRecords;
+    isShopFloorTransaction !: boolean;
+    allAttachmentBarSettings: TipAttachmentBarComponent[],
+    snSetupObj: SnSetupDTO,
+    ncPwAdmin: NcPwadmin,
+    accessType: string,
+    siteCodeList: string[],
+    hasCustomElement: any,
+    sfeViewOnly: boolean,
+    isTimeLapseElementInStep: boolean,
+    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO,
+    timeLapseElementIndex: number,
+    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[],
+    selectedWorkOrderData: ShopFloorWorkOrderItem,
+    currentOperationInfo: ShopFloorOperationInfo,
+    recordAssetGroupsGridData: any,
+    customElementsUpdated: boolean,
+    recordAssetSavedData: SnAssetCustomData[],
+    currentSelectedBatch: SfeBatchRecords,
     createNewDisable: boolean;
 
     constructor () {
@@ -198,14 +198,14 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     getTabInfoForSfe(listUrl: string, formViewUrl: string): TabInfo[] {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      listUrl,
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": listUrl,
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      formViewUrl,
-                "title":    "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": formViewUrl,
+                "title": "FORM_VIEW"
             }
         ]
     }
@@ -213,7 +213,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             rstatus: "T",
             serialNumber: "",
             dateCode: "",
@@ -266,7 +266,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
             engineering: undefined,
             phantom: undefined,
             manufacturing: undefined,
-            nextWorkCenter: "",
+            nextWorkCenter: ""
         };
     }
 

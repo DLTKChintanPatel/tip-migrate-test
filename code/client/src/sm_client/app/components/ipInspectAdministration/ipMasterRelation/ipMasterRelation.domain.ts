@@ -21,41 +21,41 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IpMasterRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpMaster, IpMasterRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (IpMaster) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ExtendedIpMaster;
-    originalGridData: (IpMaster) [];
-    newRecord: boolean;
-    queryData: IpMasterQueryType; //Add properties, or create a separate type for queryData
-    userData: IpMasterQueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberDisabled: boolean;
-    operationCodeDisabled: boolean;
-    newQueryExecuted: boolean;
-    ipSetup: IpSetup;
-    selectedIpMasterRec: boolean;
-    ipMasterRelGridData: IpMaster[];
-    currentIpMasterRelRecordIndex: number;
-    originalRecord: ExtendedIpMaster;
+    currentRecordIndex: number,
+    currentGridResults: (IpMaster) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ExtendedIpMaster,
+    originalGridData: (IpMaster) [],
+    newRecord: boolean,
+    queryData: IpMasterQueryType; //Add properties, or create a separate type for queryData;
+    userData: IpMasterQueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberDisabled: boolean,
+    operationCodeDisabled: boolean,
+    newQueryExecuted: boolean,
+    ipSetup: IpSetup,
+    selectedIpMasterRec: boolean,
+    ipMasterRelGridData: IpMaster[],
+    currentIpMasterRelRecordIndex: number,
+    originalRecord: ExtendedIpMaster,
     ipPwAdmin: IpPwadmin;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    dataChanged: boolean;
-    recordModified: boolean;
-    saveDataDisable: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    recordCreationInProcess: boolean;
+    dataChanged: boolean,
+    recordModified: boolean,
+    saveDataDisable: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    recordCreationInProcess: boolean,
     lookupParams: any = {};
 
     constructor () {
@@ -75,19 +75,19 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      'app.ipmasterrelation.ipmasterrelationsampling',
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": 'app.ipmasterrelation.ipmasterrelationsampling',
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }
@@ -189,11 +189,11 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         this.enabledDiabledHeaderFldsBasedOnIpSetup();
         this.recordCreationInProcess = true;
         return this.currentSelectedRecord = {
-            "rStatus" : "A",
-            "operationCode" : "",
-            "partNumber" : "",
-            "businessUnit" : userData.businessUnit,
-            "ipMasterPk" : 0,
+            "rStatus" !: "A";
+            "operationCode" !: "";
+            "partNumber" !: "";
+            "businessUnit" !: userData.businessUnit;
+            "ipMasterPk" !: 0;
         };
         
     }
@@ -238,11 +238,11 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 
@@ -256,7 +256,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 export interface IpMasterQueryType extends IpMasterRelationQueryDTO {
     reasonChangedSampling?: string;
     dateRevised?: string;
-    active: boolean; 
+    active: boolean,
     usingChildren: boolean;
 }
 

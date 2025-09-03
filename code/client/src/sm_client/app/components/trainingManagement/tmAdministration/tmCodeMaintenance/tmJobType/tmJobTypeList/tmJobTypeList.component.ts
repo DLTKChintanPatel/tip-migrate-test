@@ -28,18 +28,18 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeListService: TmJobTypeListService;
-    tmJobTypeListGridContainer: string;
-    tmJobTypeListGenericName: string;
-    originalGridData: any[];
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: TmJobTypeDomain;
-    tmJobTypeListGridConfig: TipGridConfig<any>;
-    tmJobTypeGridHelper: GridHelper;
-    navigationService: NavigationService;
+    tmJobTypeListService: TmJobTypeListService,
+    tmJobTypeListGridContainer: string,
+    tmJobTypeListGenericName: string,
+    originalGridData: any[],
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: TmJobTypeDomain,
+    tmJobTypeListGridConfig: TipGridConfig<any>,
+    tmJobTypeGridHelper: GridHelper,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
@@ -84,7 +84,7 @@ import * as lodash from 'lodash';
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -112,11 +112,11 @@ import * as lodash from 'lodash';
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();

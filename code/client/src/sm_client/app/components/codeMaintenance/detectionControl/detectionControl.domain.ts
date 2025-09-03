@@ -12,15 +12,15 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DetectionControlDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DetectionControlDomain extends EventQueueService<DetectionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeDetectionControl, DetectionControlDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (FmeDetectionControl) [];
-    recordEdited: boolean;
-    currentSelectedRecord: FmeDetectionControl;
-    originalGridData: (FmeDetectionControl) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (FmeDetectionControl) [],
+    recordEdited: boolean,
+    currentSelectedRecord: FmeDetectionControl,
+    originalGridData: (FmeDetectionControl) [],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         active: boolean,
@@ -31,12 +31,12 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         active: boolean,
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -74,8 +74,8 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "RStatus":              'A',
+            "businessUnit": userData.businessUnit,
+            "RStatus": 'A',
             "whoModified": userData.loginId
         };
     }

@@ -27,7 +27,7 @@ export const caGenPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-2",
                 "cssClassParent":       "col-sm-12",
                 "cssStyleParent":       {'margin-bottom': '10px'},
-                "cssStyleLabel":        {'padding-top': '5px'},
+                "cssStyleLabel":        {'padding-top': '5px'}
             },
             {
                 "id":                   "caGenPopup2TabGroup",
@@ -37,9 +37,9 @@ export const caGenPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-12 form-inline",
-                "subElements":          getTabsForCaGenPopup(self),
+                "subElements":          getTabsForCaGenPopup(self)
             }];
-    },
+    }
 }
 
 function getTabsForCaGenPopup(self: TipPopupComponent): TipQaUiElement[] {
@@ -51,7 +51,7 @@ function getTabsForCaGenPopup(self: TipPopupComponent): TipQaUiElement[] {
             "isReadOnly":               true,
             "ngClickEvent":             self.navigateToTab.bind(self, 0),
             "tabTitle":                 "GENERAL_INFORMATION",
-            "subElements":              getSubElementsForCaGenPopupGeneralTab(self),
+            "subElements":              getSubElementsForCaGenPopupGeneralTab(self)
         },
         {
             "id":                       "caGenPopup2ChangeTab",
@@ -60,7 +60,7 @@ function getTabsForCaGenPopup(self: TipPopupComponent): TipQaUiElement[] {
             "isReadOnly":               true,
             "ngClickEvent":             self.navigateToTab.bind(self, 1),
             "tabTitle":                 "CHANGE_DOCUMENT_DATA",
-            "subElements":              getSubElementsForCaGenPopupChangeTab(self),
+            "subElements":              getSubElementsForCaGenPopupChangeTab(self)
         }]
 }
 
@@ -81,7 +81,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "form-control",
             "cssClassLabel":            "col-sm-12",
             "cssClassParent":           "col-sm-12",
-            "cssStyle":                 {'margin-left': '15px', 'width': '350px'},
+            "cssStyle":                 {'margin-left': '15px', 'width': '350px'}
         },
         {
             "id":                       "caGenPopup2dateFound",
@@ -97,7 +97,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "tip-pop-up-box-5 form-control",
             "cssClassParent":           "col-sm-3",
             "cssStyleLabel":            {'width': '150px', 'margin-left': '15px'},
-            "cssStyleParent":           {'margin':  '5px 0px'},
+            "cssStyleParent":           {'margin':  '5px 0px'}
         },
         {
             "id":                       "caGenPopup2DateRespCmplt",
@@ -113,7 +113,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "tip-pop-up-box-5 form-control",
             "cssClassParent":           "col-sm-3",
             "cssStyleLabel":            {'width': '165px', 'margin-left': '15px'},
-            "cssStyleParent":           {'margin':  '5px 0px'},
+            "cssStyleParent":           {'margin':  '5px 0px'}
         },
         {
             "id":                       "caGenPopup2DateFlwupCmplt",
@@ -129,7 +129,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "tip-pop-up-box-5 form-control",
             "cssClassParent":           "col-sm-6",
             "cssStyleLabel":            {'width': '170px', 'margin-left': '15px'},
-            "cssStyleParent":           {'margin':  '5px 0px'},
+            "cssStyleParent":           {'margin':  '5px 0px'}
         },
         {
             "id":                       "caGenPopup2PointOfContact",
@@ -146,7 +146,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "form-control",
             "cssClassLabel":            "col-sm-5",
             "cssClassParent":           "col-sm-6",
-            "cssStyle":                 {'margin-left': '15px', 'width': '350px'},
+            "cssStyle":                 {'margin-left': '15px', 'width': '350px'}
         },
         {
             "id":                       "caGenPopup2FlwupAuditor",
@@ -163,7 +163,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "form-control",
             "cssClassLabel":            "col-sm-5",
             "cssClassParent":           "col-sm-6",
-            "cssStyle":                 {'margin-left': '15px', 'width': '350px'},
+            "cssStyle":                 {'margin-left': '15px', 'width': '350px'}
         },
         {
             "id":                       "caGenPopup2CustContact",
@@ -180,7 +180,7 @@ function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUi
             "cssClass":                 "form-control",
             "cssClassLabel":            "col-sm-12",
             "cssClassParent":           "col-sm-12",
-            "cssStyle":                 {'margin-left': '15px', 'width': '350px'},
+            "cssStyle":                 {'margin-left': '15px', 'width': '350px'}
         }
     ]
 }
@@ -202,7 +202,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClassParent":           "col-sm-3",
             "cssStyleParent":           {'margin': '25px 0px 5px 0px', 'padding-right': '0px', 'width': '350px'},
             "cssStyleLabel":            {'margin-left': '15px', 'width': '200px'},
-            "cssStyle":                 {'margin-left': '15px', 'width': '320px'},
+            "cssStyle":                 {'margin-left': '15px', 'width': '320px'}
         },
         {
             "id":                       "caGenPopup2ChrgNbr",
@@ -219,7 +219,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClassParent":           "col-sm-3",
             "cssStyleParent":           {'margin': '25px 0px 5px 0px', 'padding-left': '15px', 'padding-right': '0px', 'width': '210px'},
             "cssStyleLabel":            {'width': '165px'},
-            "cssStyle":                 {'margin-left': '0px', 'width': '195px'},
+            "cssStyle":                 {'margin-left': '0px', 'width': '195px'}
         },
         {
             "id":                       "caGenPopup2ChangeDocStartDate",
@@ -235,7 +235,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '150px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2PlannedDateEngApproval",
@@ -251,7 +251,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '200px'},
-            "cssStyle":                 {'width': '310px'},
+            "cssStyle":                 {'width': '310px'}
         },
         {
             "id":                       "caGenPopup2DateReqRelease",
@@ -267,7 +267,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '25px 0px 5px 15px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '200px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2dateMfgRelease",
@@ -283,7 +283,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '100px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2startEffectivity",
@@ -300,7 +300,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '25px 0px 5px 0px', 'padding-right': '0px', 'width': '365px'},
             "cssStyleLabel":            {'width': '150px'},
-            "cssStyle":                 {'width': '350px'},
+            "cssStyle":                 {'width': '350px'}
         },
         {
             "id":                       "caGenPopup2DateEngApproval",
@@ -316,7 +316,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '120px'},
-            "cssStyle":                 {'width': '310px'},
+            "cssStyle":                 {'width': '310px'}
         },
         {
             "id":                       "caGenPopup2DateCustSubmit",
@@ -332,7 +332,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px 5px 15px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '100px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2DateCustDisp",
@@ -348,7 +348,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '120px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2DateDraftSubmit",
@@ -364,7 +364,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '100px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2DateAdvRelease",
@@ -380,7 +380,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '5px 0px', 'padding-right': '0px', 'width': '300px'},
             "cssStyleLabel":            {'width': '100px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2DateAttachment",
@@ -396,7 +396,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '25px 0px 5px 15px', 'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '200px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2RefDoc1",
@@ -413,7 +413,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '25px 0px 5px 0px', 'padding-right': '0px', 'width': '700px'},
             "cssStyleLabel":            {'width': '180px'},
-            "cssStyle":                 {'width': '350px'},
+            "cssStyle":                 {'width': '350px'}
         },
         {
             "id":                       "caGenPopup2ChngDocStatus",
@@ -430,7 +430,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '0px 0px 5px 15px', 'padding-right': '0px', 'width': '105px'},
             "cssStyleLabel":            {'width': '80px'},
-            "cssStyle":                 {'width': '90px'},
+            "cssStyle":                 {'width': '90px'}
         },
         {
             "id":                       "caGenPopup2NewRevision",
@@ -447,7 +447,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '20px 0px 5px 0px', 'padding-right': '0px', 'width': '135px'},
             "cssStyleLabel":            {'width': '80px'},
-            "cssStyle":                 {'width': '120px'},
+            "cssStyle":                 {'width': '120px'}
         },
         {
             "id":                       "caGenPopup2AffectsIls",
@@ -464,7 +464,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '40px 0px 5px 0px', 'padding-right': '0px', 'width': '85px'},
             "cssStyleLabel":            {'width': '120px'},
-            "cssStyle":                 {'margin-top': '0px', 'width': '20px'},
+            "cssStyle":                 {'margin-top': '0px', 'width': '20px'}
         },
         {
             "id":                       "caGenPopup2dateChngDocCmplt",
@@ -480,7 +480,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'padding-right': '0px', 'width': '180px'},
             "cssStyleLabel":            {'width': '120px'},
-            "cssStyle":                 {'width': '250px'},
+            "cssStyle":                 {'width': '250px'}
         },
         {
             "id":                       "caGenPopup2RefDoc2",
@@ -497,7 +497,7 @@ function getSubElementsForCaGenPopupChangeTab(self: TipPopupComponent): TipQaUiE
             "cssClass":                 "form-control",
             "cssStyleParent":           {'margin': '20px 0px 5px 0px', 'padding-right': '0px', 'width': '365px'},
             "cssStyleLabel":            {'width': '150px'},
-            "cssStyle":                 {'width': '350px'},
+            "cssStyle":                 {'width': '350px'}
         }
     ]
 }

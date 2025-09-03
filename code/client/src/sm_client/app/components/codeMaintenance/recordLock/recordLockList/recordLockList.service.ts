@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { UnlockRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/unlockRecordLockRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RecordLockListService {
@@ -18,54 +18,54 @@ export class RecordLockListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'recordLockListGrid1',
+				"id": 'recordLockListGrid1',
                 alignment: 'center',
                 dataField: 'lockSn',
-                caption:   lang['SEQUENCE_NUMBER']
+                caption: lang['SEQUENCE_NUMBER']
             },
             {
-				"id":	'recordLockListGrid2',
+				"id": 'recordLockListGrid2',
                 alignment: 'center',
                 dataField: 'lockValue',
-                caption:   lang['LOCK_VALUE']
+                caption: lang['LOCK_VALUE']
             },
             {
-				"id":	'recordLockListGrid3',
+				"id": 'recordLockListGrid3',
                 alignment: 'center',
                 dataField: 'lockBy',
-                caption:   lang['LOCKED_BY']
+                caption: lang['LOCKED_BY']
             },
             {
-				"id":	'recordLockListGrid4',
+				"id": 'recordLockListGrid4',
                 alignment: 'center',
                 dataField: 'lockDateValue',
-                dataType:  'datetime',
-                format:    "MM/dd/yyyy hh:mm:ss a",
-                caption:   lang['DATE_LOCKED']
+                dataType: 'datetime',
+                format: "MM/dd/yyyy hh:mm:ss a",
+                caption: lang['DATE_LOCKED']
             },
             {
-				"id":	'recordLockListGrid5',
+				"id": 'recordLockListGrid5',
                 alignment: 'center',
                 dataField: 'moduleCode',
-                caption:   lang['MODULE']
+                caption: lang['MODULE']
             },
             {
-				"id":	'recordLockListGrid6',
+				"id": 'recordLockListGrid6',
                 alignment: 'center',
                 dataField: 'recordLocked',
-                caption:   lang['LOCK_STATUS']
+                caption: lang['LOCK_STATUS']
             },
             {
-				"id":	'recordLockListGrid7',
+				"id": 'recordLockListGrid7',
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang['BUSINESS_UNIT']
+                caption: lang['BUSINESS_UNIT']
             },
             {
-				"id":	'recordLockListGrid8',
+				"id": 'recordLockListGrid8',
                 alignment: 'center',
                 dataField: 'lockedForOffline',
-                caption:   lang['LOCKED_FOR_OFFLINE']
+                caption: lang['LOCKED_FOR_OFFLINE']
             }];
         return columns;
     }

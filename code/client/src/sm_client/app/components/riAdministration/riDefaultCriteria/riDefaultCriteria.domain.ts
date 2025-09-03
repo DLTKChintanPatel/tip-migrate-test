@@ -11,20 +11,20 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiDefaultCriteriaDomain implements DomainInterface {
    
-    recordEdited: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    viewOnly: boolean;
-    riSetup: RiSetup;
-    critRecord: ExtendedRiCriteria;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    recordCreationInProcess: boolean;
+    recordEdited: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    viewOnly: boolean,
+    riSetup: RiSetup,
+    critRecord: ExtendedRiCriteria,
+    allAttachmentBarSettings: TipAttachmentSettings[],
+    recordCreationInProcess: boolean,
     allAttachmentBar: TipAttachmentBarComponent[];
 
     constructor () {

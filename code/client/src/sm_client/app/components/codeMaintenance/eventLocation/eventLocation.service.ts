@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {EventLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventLocationUpdateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EventLocationService {
@@ -17,7 +17,7 @@ export class EventLocationService {
   }
 
   deleteReactiveEventLocation(params: EventLocationUpdateRequestDTO) {
-    return this.angularDataService.saveOrUpdateEventLocation(params)
+    return this.angularDataService.saveOrUpdateEventLocation(params);
         .pipe(map(response => response.body));
   }
 }

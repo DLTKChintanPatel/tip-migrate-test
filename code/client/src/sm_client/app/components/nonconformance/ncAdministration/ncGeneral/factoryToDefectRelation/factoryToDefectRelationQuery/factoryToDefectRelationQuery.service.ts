@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FactoryToDefectRelationQueryService {

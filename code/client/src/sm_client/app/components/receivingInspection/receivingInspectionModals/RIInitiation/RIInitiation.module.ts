@@ -31,7 +31,7 @@ import { ProgramFindFormModule } from "src/sm_client/app/components/common/findF
         ProgramFindFormModule,
         RIInitiation
     ],
-    exports: [RIInitiation],
+    exports: [RIInitiation]
 })
 export class RIInitiationModule {}
 

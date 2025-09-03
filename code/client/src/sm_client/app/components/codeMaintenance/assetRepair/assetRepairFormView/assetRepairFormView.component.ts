@@ -56,11 +56,11 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 })
 
 export class AssetRepairFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetRepairFormViewService: AssetRepairFormViewService;
-    domain: AssetRepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    workOrderMRUValues: string[];
-    record: any;
+    assetRepairFormViewService: AssetRepairFormViewService,
+    domain: AssetRepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    workOrderMRUValues: string[],
+    record: any,
     allowNavigationOnSaveButtonEnabled: boolean;
     commentsAttachmentSettings?: TipAttachmentSettings;
     fieldLabels: any;
@@ -95,7 +95,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
-                "gtype":        self.userData.gtData.gtype
+                "gtype": self.userData.gtData.gtype
             };
             this.initializeAttachmentBar();
             self.domain.createRecord();
@@ -114,7 +114,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         if (this.domain.recordEdited && !this.navigationService.getCurrentParams().ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
-                "gtype":        this.userData.gtData.gtype
+                "gtype": this.userData.gtData.gtype
             };
         }
 
@@ -149,8 +149,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     cleanup(eventType?: string, transitionInfo?: StateTransitionInfo) {
         console.log("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 console.log("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.allowNavigationOnSaveButtonEnabled && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -159,8 +159,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 }
                 this.allowNavigationOnSaveButtonEnabled = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -169,15 +169,15 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     initializeAttachmentBar() {
         this.commentsAttachmentSettings = {
-            "isViewOnly":          this.isDisabled(),
-            "moduleType":          "GT",
+            "isViewOnly": this.isDisabled(),
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars( this.commentsAttachmentSettings );
         this.commentsAttachmentSettings.attachmentGrp = this.record.attachmentGrp || 0;
@@ -186,7 +186,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     validateAssetNumber() {
         if (this.record.toolNum) {
             let params: GtMasterRequestDTO = {
-                "toolNum":      this.record.toolNum,
+                "toolNum": this.record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.assetRepairFormViewService.getGTMasterRecord(params).subscribe(data => {
@@ -252,9 +252,9 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     openToolNumberFindForm() {
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
-            "calStandard":   false,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "calStandard": false,
             "stockRoomList": this.userData.gtData.stockRoomList,
             "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
         };
@@ -314,35 +314,34 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         let params: AssetRepairRequestDTO = {
-            "isNew":                     this.domain.newRecord,
-            "businessUnit":              this.userData.businessUnit,
-            "toolNum":                   this.record.toolNum,
-            "repairStartDate":           dateToFrmtDate(this.record.repairStartDate),
-            "repairHrs":                 this.record.repairHrs,
-            "repairEndDate":             dateToFrmtDate(this.record.repairEndDate),
-            "repairCost":                this.record.repairCost,
-            "repairCode":                this.record.repairCode,
-            "loginid":                   this.record.loginid,
-            "repairMtsn":                this.record.repairMtsn,
-            "ncsn":                      this.record.ncsn,
-            "repairedBy":                this.record.repairedBy,
-            "repairSn":                  this.record.repairSn,
-            "workOrder":                 this.record.workOrder,
-            "attachmentGrp":             this.record.attachmentGrp,
-            "gtype":                     this.record.gtype,
-            "replaceByToolNum":          this.record.replaceByToolNum,
-            "purchaseOrder":             this.record.purchaseOrder,
-            "ncRequired":                this.record.ncRequired,
-            "replaceAction":             this.record.replaceAction,
-            "isCommentModified":         this.record.isCommentModified == "T" ? "T" : "F",
-            "commentText":               this.record.commentText,
-            "stockRoom":                 this.userData.gtData.stockRoom,
-            "warningAccepted":           warningAccepted,
-            "continueWithoutValidation": contDespiteFails,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "toolNum": this.record.toolNum,
+            "repairStartDate": dateToFrmtDate(this.record.repairStartDate),
+            "repairHrs": this.record.repairHrs,
+            "repairEndDate": dateToFrmtDate(this.record.repairEndDate),
+            "repairCost": this.record.repairCost,
+            "repairCode": this.record.repairCode,
+            "loginid": this.record.loginid,
+            "repairMtsn": this.record.repairMtsn,
+            "ncsn": this.record.ncsn,
+            "repairedBy": this.record.repairedBy,
+            "repairSn": this.record.repairSn,
+            "workOrder": this.record.workOrder,
+            "attachmentGrp": this.record.attachmentGrp,
+            "gtype": this.record.gtype,
+            "replaceByToolNum": this.record.replaceByToolNum,
+            "purchaseOrder": this.record.purchaseOrder,
+            "ncRequired": this.record.ncRequired,
+            "replaceAction": this.record.replaceAction,
+            "isCommentModified":         this.record.isCommentModified == "T" ? "T" !: "F";
+            "commentText": this.record.commentText,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "warningAccepted": warningAccepted,
+            "continueWithoutValidation": contDespiteFails
         };
 
-        this.assetRepairFormViewService.saveUpdateAssetRepair(params)
-            .subscribe(data => {
+        this.assetRepairFormViewService.saveUpdateAssetRepair(params).subscribe(data => {
                 console.log('saveUpdateAssetRepair: ', data);
                 this.allowNavigationOnSaveButtonEnabled = false;
                 if (data.message) {
@@ -373,11 +372,10 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     getRepairCodeList() {
         if (isObjectNullOrEmpty(this.domain.repairCodeListFormatted)) {
             let params: GtRepairCdRequestDTO = {
-                "status":       "A",
+                "status": "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.assetRepairFormViewService.getRepairCodeList( params )
-                .subscribe( data => {
+            this.assetRepairFormViewService.getRepairCodeList( params ).subscribe( data => {
                     console.log( 'getRepairCodeList: ', data );
                     if ( !data.message ) {
                         this.domain.repairCodeList = data.gtRepairCdList;
@@ -396,15 +394,14 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     
     getCommentsText() {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         this.record.repairMtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": this.record.repairMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.assetRepairFormViewService.getMemoText(memoTextReqDto)
-                .subscribe(data => {
+            this.assetRepairFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                     if (data?.memoHtml !== null && data?.memoHtml !== "") {
                         this.record.commentText = data.memoHtml;
                     }
@@ -435,7 +432,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     generateNcStart(record) {
         if (record.toolNum) {
             let params: GtMasterRequestDTO = {
-                "toolNum":      record.toolNum,
+                "toolNum": record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.assetRepairFormViewService.getGTMasterRecord(params).subscribe(data => {
@@ -459,9 +456,9 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         let evaluations: any = [];
         if (evaluations.length == 0) {
             evaluations.push({
-                "letter":     'A',
+                "letter": 'A',
                 "defectCode": "",
-                "ncDesc":     ""
+                "ncDesc": ""
             });
         }
         if (evaluations.length == 1) {
@@ -469,22 +466,22 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         }
 
         let params: LinkedNcCreationParams = {
-            "parentRecord":                record, //Object from where you want to copy data to NC identification
-            "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
-            "propertyMap":                 propertyMap, //Map which map properties of two module
-            "currentModule":               'GT', //Module in which you are currently in
+            "parentRecord": record, //Object from where you want to copy data to NC identification,
+            "parentLines": evaluations, //Object(s) from where you want to copy data to NC Discrepancy,
+            "propertyMap": propertyMap, //Map which map properties of two module,
+            "currentModule": 'GT', //Module in which you are currently in,
             //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
-            "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
-            "serialList":                  [],
-            "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                false,
-            "lotControlled":               false,
+            "allowLetterSelect": false, //If you want to create CA using multiple letter then true, else false,
+            "defaultLine": evaluations[0], //allowLetterSelect is false than set the current line as default line,
+            "serialList": [],
+            "ncDataField": 'ncsn', //ncsn or ncnumber in defaultLine/serialList,
+            "isSerialized": false,
+            "lotControlled": false,
             "selectLinesNotSerialNumbers": true,
-            "screenName":                  "GT_REPAIR"
+            "screenName": "GT_REPAIR"
         };
         setTimeout(() => {
-            this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params)
+            this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
         }, 0);
     }
 
@@ -508,7 +505,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         let preventList: any = [];
         this.fieldLabels = {
             "workOrder": this.vari[0].WORK_ORDER,
-            "poNumber" : this.vari[0].PO_NUMBER
+            "poNumber" !: this.vari[0].PO_NUMBER;
         };
 
         for (let field in fails) {

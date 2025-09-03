@@ -15,60 +15,60 @@ export class LoginIdProgramCodeAccessService {
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "id":        'programCode',
+                "id": 'programCode',
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption": lang.PROGRAM_CODE
             },
             {
-                "id":        'programDesc',
+                "id": 'programDesc',
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-                "id":                 'appliesToFracas',
-                "alignment":          'center',
-                "dataField":          'appliesToFracas',
-                "caption":            lang.APPLIES_TO_FRACAS,
+                "id": 'appliesToFracas',
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption": lang.APPLIES_TO_FRACAS,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "id":                 'useAutogenTraceInRi',
-                "alignment":          'center',
-                "dataField":          'useAutogenTraceInRi',
-                "caption":            lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
+                "id": 'useAutogenTraceInRi',
+                "alignment": 'center',
+                "dataField": 'useAutogenTraceInRi',
+                "caption": lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAutogenTraceInRi == 'T' || data.useAutogenTraceInRi == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "id":                 'useProgramMrbAppr',
-                "alignment":          'center',
-                "dataField":          'useProgramMrbAppr',
-                "caption":            lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
+                "id": 'useProgramMrbAppr',
+                "alignment": 'center',
+                "dataField": 'useProgramMrbAppr',
+                "caption": lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "id":        'revisedBy',
+                "id": 'revisedBy',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-                "id":        'dateRevised',
+                "id": 'dateRevised',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang.DATE_REVISED
             }
         ];
         return columns;
@@ -79,28 +79,28 @@ export class LoginIdProgramCodeAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'datetime',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'datetime'
             },
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption": lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'recordStatus',
-                "caption":   lang.RECORD_STATUS
+                "caption": lang.RECORD_STATUS
             }
         ];
 
@@ -112,22 +112,22 @@ export class LoginIdProgramCodeAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'programCodeAccess',
-                "caption":   lang.PROGRAM_CODE_ACCESS
+                "caption": lang.PROGRAM_CODE_ACCESS
             },
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption": lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }
         ];
 
@@ -136,7 +136,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccess(params)
+            .getLoginIdProgramCodeAccess(params);
             .pipe(
                 map(response => response.body)
             );
@@ -144,7 +144,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccessAuditTrail(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccessAuditTrail(params)
+            .getLoginIdProgramCodeAccessAuditTrail(params);
             .pipe(
                 map(response => response.body)
             );
@@ -152,7 +152,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccessAllBusinessUnits(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccessAllBusinessUnits(params)
+            .getLoginIdProgramCodeAccessAllBusinessUnits(params);
             .pipe(
                 map(response => response.body)
             );
@@ -160,7 +160,7 @@ export class LoginIdProgramCodeAccessService {
 
     saveOrUpdateLoginIdProgramCodeAccess(params: LoginIdProgramCodeAccessSaveRequestDTO) {
         return this.angularDataService
-            .saveOrUpdateLoginIdProgramCodeAccess(params)
+            .saveOrUpdateLoginIdProgramCodeAccess(params);
             .pipe(
                 map(response => response.body)
             );

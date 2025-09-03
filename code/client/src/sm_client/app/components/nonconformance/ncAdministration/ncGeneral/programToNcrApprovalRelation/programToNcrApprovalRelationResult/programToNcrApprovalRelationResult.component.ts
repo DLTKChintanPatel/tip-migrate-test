@@ -41,31 +41,31 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
-    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;
-    angularDataService: AngularDataService;
-    domain: ProgramToNcrApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: NcGeneralProgramDataDTO;
-    vari: any[];
-    readOnly: boolean;
-    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[];
-    selectedRelationIndex: number;
-    selectedRelation: ProgramLoginRelDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectloginidFindForm: boolean;
-    newRec: number;
-    gridDataCopyBeforeInserting: ProgramLoginRelDTO[]
-    oldRecord: ProgramLoginRelDTO;
-    selectedRelationCopy: ProgramLoginRelDTO;
-    LocationGridkey: any;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
+    angularDataService: AngularDataService,
+    domain: ProgramToNcrApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: NcGeneralProgramDataDTO,
+    vari: any[],
+    readOnly: boolean,
+    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[],
+    selectedRelationIndex: number,
+    selectedRelation: ProgramLoginRelDTO,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectloginidFindForm: boolean,
+    newRec: number,
+    gridDataCopyBeforeInserting: ProgramLoginRelDTO[],
+    oldRecord: ProgramLoginRelDTO,
+    selectedRelationCopy: ProgramLoginRelDTO,
+    LocationGridkey: any,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     gridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -73,7 +73,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     }
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
+    gridHelper: GridHelper,
     gridConfig: TipGridConfig<ProgramLoginRelDTO>;
     constructor(programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
             programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService,
@@ -134,11 +134,10 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     loadProgramToNcrApprovalData() : void {
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
-            .subscribe(data => {
+        this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -159,8 +158,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params : ProgramLoginRelDTO = {
-            "origBusinessUnit":   this.userData.businessUnit,
-            "businessUnit":       this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "ncProgramToLoginPk": 0
         };
         this.programToNcrApprovalRelationGridData.push(params);
@@ -173,8 +172,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
     deleteLoginIdRelation() : void {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.modelClickYes();
             }
@@ -188,9 +186,9 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     deleteRelation() : void {
         let params : ProgramNcrApprovalRelDeleteRequestDTO = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "programCode":        this.domain.currentSelectedRecord.programCode,
-            "queryLbu":           this.domain.userData.usingChildren,
-            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "queryLbu": this.domain.userData.usingChildren,
+            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
 
         };
         this.programToNcrApprovalRelationResultService.deleteProgramToNcrApprovalCode(params).subscribe(data => {
@@ -220,8 +218,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let data : any[] = [];
         let param : any = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "loginId":            this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
-            "businessUnit":       this.selectedRelation.businessUnit
+            "loginId": this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectloginidFindForm) {
@@ -259,8 +257,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -333,16 +331,14 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.programToNcrApprovalRelationGridData);
         this.oldRecord = this.LocationGridkey;
         this.multiSelectloginidFindForm = false;
-        this.loginIdFindFormComponent.loadComponent()
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null,false);
         });
     }
 
     openLoginIdFindForm() {
         this.multiSelectloginidFindForm = true;
-        this.loginIdFindFormComponent.loadComponent()
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null,true);
         });
     }
@@ -370,7 +366,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
         let params : ProgramNcrApprovalRelSaveRequestDTO = {
             "ncProgramToLoginRel": [],
-            "programCode":         null
+            "programCode": null
         };
 
         let exists = false;
@@ -393,19 +389,18 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                 if (!exists) {
                     var ProgramNcrApprovalRel = {
                         "ncProgramToLoginPk": data[i].ncProgramToLoginPk ? data[i].ncProgramToLoginPk : 0,
-                        "programCode":        this.domain.currentSelectedRecord.programCode,
-                        "loginid":            loginid,
-                        "whoModified":        this.userData.loginId,
-                        "dateModified":       this.getCurrentDate(),
-                        "businessUnit":       this.userData.businessUnit,
-                        "origBusinessUnit":   this.userData.businessUnit,
+                        "programCode": this.domain.currentSelectedRecord.programCode,
+                        "loginid": loginid,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": this.userData.businessUnit
                     };
                     params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
                 } else {
                     let warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex,"loginid");
                         });
                     if (data[i].ncProgramToLoginPk != 0) {
@@ -417,8 +412,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(() => {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                     });
             }
@@ -430,14 +424,12 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
                         let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                             });
                     } else {
                         let warningMessage = this.getVariMessage(result.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                             });
                     }
@@ -462,8 +454,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -471,8 +463,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -493,12 +485,11 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
     getProgramData(programData) {
         let params : ProgramListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
-            "programCode":  programData.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit !: this.userData.businessUnit;
+            "programCode": programData.programCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
-            .subscribe(data => {
+        this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

@@ -8,7 +8,7 @@ import { DmAssociatedCustomers } from './dmAssociatedCustomers.component';
 
   name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedcustomers",
   url: "/dmassociatedcustomers",
-  component: DmAssociatedCustomers,
+  component: DmAssociatedCustomers
 };*/
 
 // Angular Router equivalent configured in routing modules

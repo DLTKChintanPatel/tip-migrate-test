@@ -50,26 +50,26 @@ export type changeApprType = {
     ]
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string;
-	dmApprovalsGridContainer: string;
-	todayDate: Date;
-	internalUser: boolean;
-	dmApprovalsgridCanEdit: boolean;
-	changeAppr: changeApprType;
-	nextOrder: number;
-	commentsAttachSettings: TipAttachmentSettings;
-	updatecommentsAttachSettings: TipAttachmentSettings;
-	isStatusViewOnly: boolean;
-	selectedRowData: DmAppr;
-	selectedRowIndex: number;
-	addApprovalGrp: boolean;
-	showInvalidLogin: boolean;
-	descriptionText: string;
-	memoChanged: boolean;
-	descriptionTextUpdate: string;
-	currentRevision: string;
-	dmApprovalsGridConfig: TipGridConfig<DmAppr>;
-    gridHelper: GridHelper;
+	stateName: string,
+	dmApprovalsGridContainer: string,
+	todayDate: Date,
+	internalUser: boolean,
+	dmApprovalsgridCanEdit: boolean,
+	changeAppr: changeApprType,
+	nextOrder: number,
+	commentsAttachSettings: TipAttachmentSettings,
+	updatecommentsAttachSettings: TipAttachmentSettings,
+	isStatusViewOnly: boolean,
+	selectedRowData: DmAppr,
+	selectedRowIndex: number,
+	addApprovalGrp: boolean,
+	showInvalidLogin: boolean,
+	descriptionText: string,
+	memoChanged: boolean,
+	descriptionTextUpdate: string,
+	currentRevision: string,
+	dmApprovalsGridConfig: TipGridConfig<DmAppr>,
+    gridHelper: GridHelper,
     previousMemoAttachement: number;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
@@ -99,17 +99,17 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
 
 		config({
-			forceIsoDateParsing: false,
+			forceIsoDateParsing: false
 		})
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
 		config({
-			forceIsoDateParsing: true,
+			forceIsoDateParsing: true
 		})
 	}
 	ngAfterViewInit(): void {
@@ -148,27 +148,27 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     deployAttachBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "DM",
+            "isViewOnly": true,
+            "moduleType": "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.updatecommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "DM",
+            "isViewOnly": false,
+            "moduleType": "DM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
@@ -268,8 +268,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             fromModule: "DM_APPROVALS",
             context: this
         }
-        this.domain.reassignFindForm.loadComponent()
-            .then(element => {
+        this.domain.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })
     }
@@ -277,15 +276,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     //mark not applicable
     yesMarkNotAppli(): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     this.userData.loginId,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "dmApprPk": this.selectedRowData.dmApprPk,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "docRev": this.domain.dmData.dmRecord.docRev,
+            "approvedBy": this.userData.loginId,
+            "businessUnit": this.selectedRowData.businessUnit,
+            "presp": this.selectedRowData.presp,
+            "asmntOrder": this.selectedRowData.asmntOrder,
             "approvalStatus": 'N/A',
-            "isNew":          false,
+            "isNew": false
 
         };
         this.saveOrUpdateDmAppr(params);
@@ -294,15 +293,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     //mark as approved
     markAsApproved(approval: string): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     approval,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "dmApprPk": this.selectedRowData.dmApprPk,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "docRev": this.domain.dmData.dmRecord.docRev,
+            "approvedBy": approval,
+            "businessUnit": this.selectedRowData.businessUnit,
+            "presp": this.selectedRowData.presp,
+            "asmntOrder": this.selectedRowData.asmntOrder,
             "approvalStatus": 'ACC',
-            "isNew":          false
+            "isNew": false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -310,15 +309,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     approvalGroupClickOk(newWhoResp: string): void {
         this.incrementOrd();
         let params: DmApprRequestDTO = {
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     null,
-            "businessUnit":   this.userData.businessUnit,
-            "datetimeAppr":   null,
-            "presp":          newWhoResp,
-            "asmntOrder":     this.nextOrder,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "docRev": this.domain.dmData.dmRecord.docRev,
+            "approvedBy": null,
+            "businessUnit": this.userData.businessUnit,
+            "datetimeAppr": null,
+            "presp": newWhoResp,
+            "asmntOrder": this.nextOrder,
             "approvalStatus": "",
-            "isNew":          true
+            "isNew": true
 
         };
         this.saveOrUpdateDmAppr(params);
@@ -332,15 +331,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     //mark as reject
     markAsReject(approval: string): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     approval,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "dmApprPk": this.selectedRowData.dmApprPk,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "docRev": this.domain.dmData.dmRecord.docRev,
+            "approvedBy": approval,
+            "businessUnit": this.selectedRowData.businessUnit,
+            "presp": this.selectedRowData.presp,
+            "asmntOrder": this.selectedRowData.asmntOrder,
             "approvalStatus": 'REJ',
-            "isNew":          false
+            "isNew": false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -355,8 +354,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
                     params.byPassPntControl = true;
-					this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-					.then((response: string) => {
+					this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 						if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 							this.saveOrUpdateDmAppr(params);
 						}
@@ -365,11 +363,11 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.domain.dmData.approvals = data.dmApprGroup;
                     //reset domain copy
                     this.domain.makeDmCopy();
-                    this.domain.dispatchEvent("PROCESS_DM")
+                    this.domain.dispatchEvent("PROCESS_DM");
 
                 } else if (data.message === "ASSIGN_LOGIN") {
                     this.forceLoginIdOpen(data.loginIdList).then(loginId => {
-                        params.reassignTo = loginId;
+                        params.reassignTo = loginId,
                         this.saveOrUpdateDmAppr(params);
                     });
                 } else {
@@ -484,8 +482,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     markNotAppli(): void {
         this.warningMessage = this.vari[0].MARK_NOT_APPLICABLE_WARN;
         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-		this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-		.then((response: string) => {
+		this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.yesMarkNotAppli();
 			}
@@ -494,13 +491,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     markAsApprovedToggle(): void {
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
+            "loginid": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowData.presp,
-            "moduleName":         "DM"
+            "moduleName": "DM"
         };
-        this.dmApprovalsService.validateApprovedGrp( params )
-            .subscribe( data => {
+        this.dmApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -510,8 +506,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-						.then((response: string) => {
+						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.markAsApproved(this.userData.loginId);
 							} else {
@@ -519,7 +514,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 							}
 						});
                     } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-                            this.setItemInLocalStorageAndShowModal('ACC')
+                            this.setItemInLocalStorageAndShowModal('ACC');
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "APP";
@@ -531,13 +526,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     markAsRejectToggle(): void {
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
+            "loginid": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowData.presp,
-            "moduleName":         "DM"
+            "moduleName": "DM"
         };
-        this.dmApprovalsService.validateApprovedGrp( params )
-            .subscribe( data => {
+        this.dmApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -547,8 +541,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-						.then((response: string) => {
+						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.markAsReject(this.userData.loginId);
 							} else {
@@ -586,15 +579,14 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     validateAppr(): void {
         hideModal('#changeApprovalModel');
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.changeAppr.userId,
-            "passwd":             this.changeAppr.password,
-            "businessUnit":       this.userData.businessUnit,
+            "loginid": this.changeAppr.userId,
+            "passwd": this.changeAppr.password,
+            "businessUnit": this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowData.presp,
-            "userChanged":        true,
-            "moduleName":         "DM"
+            "userChanged": true,
+            "moduleName": "DM"
         };
-        this.dmApprovalsService.validateApprovedGrp( params )
-            .subscribe( data => {
+        this.dmApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -605,8 +597,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                             //current user is allowed to approve
                             this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-							.then((response: string) => {
+							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 								if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 									this.markAsApproved(this.changeAppr.userId);
 								} else {
@@ -617,8 +608,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                             //current user is allowed to reject
                             this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-							.then((response: string) => {
+							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
 								if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 									this.markAsReject(this.changeAppr.userId);
 								} else {
@@ -642,15 +632,14 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     setApprovalData(): void {
         this.commentsAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "DM",
-            "rStatus":      "A",
-            "mtsn":         this.domain.dmData.dmRecord.approvalMtsn,
+            "moduleType": "DM",
+            "rStatus": "A",
+            "mtsn": this.domain.dmData.dmRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
-            this.dmApprovalsService.getMemoText( descriptionMemoReqDto )
-                .subscribe( data => {
-                    this.descriptionText = data.text;
+            this.dmApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
+                    this.descriptionText = data.text
                 } );
         } else {
             this.descriptionText = '';
@@ -661,7 +650,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
     }
     assignOrder(): void {
-        for (let i = 0; i < this.domain.dmData.approvals.length; i++ ) {
+        for (let i = 0; i < this.domain.dmData.approvals.length; i++) {
             this.domain.dmData.approvals[i].asmntOrder = this.nextOrder;
             this.nextOrder++;
         }
@@ -711,14 +700,13 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (eventType) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then((response: string) => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                         this.domain.saveDataDisable = true;
@@ -740,7 +728,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockDocument(true);
                 break;
@@ -761,23 +749,21 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     sortApprovals (): void {
         let sortApprovalsReqDto: DmSortApprovalRequestDTO = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.userData.businessUnit,
-            "dmApprList":   this.domain.dmData.approvals
+            "dmApprList": this.domain.dmData.approvals
         };
-        this.dmApprovalsService.sortApprovals( sortApprovalsReqDto )
-            .subscribe( () => {
+        this.dmApprovalsService.sortApprovals( sortApprovalsReqDto ).subscribe( () => {
                 this.loadDMApprovalsGrid();
             } );
     }
 
     loadDMApprovalsGrid (): void {
         let param = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "businessUnit": this.userData.businessUnit,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit
         };
-        this.dmApprovalsService.getDMApprovalsData( param )
-            .subscribe( data => {
+        this.dmApprovalsService.getDMApprovalsData( param ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });

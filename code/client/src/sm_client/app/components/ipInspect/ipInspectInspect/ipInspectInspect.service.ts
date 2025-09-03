@@ -94,7 +94,7 @@ export  class IpInspectInspectService {
 
     doToolValidation(toolNum, gageValidate, lang) {
         return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( response => {
-            let result = response.body;
+            let result = response.body,
             let message = lang[result.message] ? lang[result.message] : result.message;
             return { "validated": result.validated, "message": message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
         });
@@ -103,17 +103,17 @@ export  class IpInspectInspectService {
     saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
         //add tool to grid.
         let newTool:IpToolUsageDTO  = {
-            "usageSn":             0,
-            "ipsn":                ipsn,
-            "toolNum":             toolNum.toolNum,
-            "toolNumDesc":         toolNum.toolNumDesc,
-            "critCode":            currentCriteriaRow.critCode,
-            "critType":            currentCriteriaRow.critType,
-            "critSn":              currentCriteriaRow.critSN,
-            "loginid":             loginId,
-            "businessUnit":        businessUnit,
-            "revision":            1,
-            "reasonModified":      "I",
+            "usageSn": 0,
+            "ipsn": ipsn,
+            "toolNum": toolNum.toolNum,
+            "toolNumDesc": toolNum.toolNumDesc,
+            "critCode": currentCriteriaRow.critCode,
+            "critType": currentCriteriaRow.critType,
+            "critSn": currentCriteriaRow.critSN,
+            "loginid": loginId,
+            "businessUnit": businessUnit,
+            "revision": 1,
+            "reasonModified": "I",
             "ipResultToolUsagePk": 0
         };
         //Save to database
@@ -133,7 +133,7 @@ export  class IpInspectInspectService {
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
-        for (let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0, (i < criteriaToolUsageData.length) && (index == -1); i++) {
             if (criteriaToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -142,7 +142,7 @@ export  class IpInspectInspectService {
             criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
         }
         index = -1;
-        for (let i = 0; (i < ipToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0, (i < ipToolUsageData.length) && (index == -1); i++) {
             if (ipToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -158,213 +158,213 @@ export  class IpInspectInspectService {
     getIpFaiColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>  = [
             {
-				"id":	'ipInspectInspectGrid1',
+				"id": 'ipInspectInspectGrid1',
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'ipInspectInspectGrid2',
+				"id": 'ipInspectInspectGrid2',
                 "alignment": "center",
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
-				"id":	'ipInspectInspectGrid3',
+				"id": 'ipInspectInspectGrid3',
                 "alignment": "center",
                 "dataField": 'supersededPartNumber',
-                "caption":   lang["SUPERSEDED_BY_PART_NUMBER"]
+                "caption": lang["SUPERSEDED_BY_PART_NUMBER"]
             },
             {
-				"id":	'ipInspectInspectGrid4',
+				"id": 'ipInspectInspectGrid4',
                 "alignment": "center",
                 "dataField": 'supersededPartRevision',
-                "caption":   lang["SUPERSEDED_BY_PART_REVISION"]
+                "caption": lang["SUPERSEDED_BY_PART_REVISION"]
             },
             {
-				"id":	'ipInspectInspectGrid5',
-                "alignment": "center", //Reactivate first article
+				"id": 'ipInspectInspectGrid5',
+                "alignment": "center", //Reactivate first article,
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'ipInspectInspectGrid6',
+				"id": 'ipInspectInspectGrid6',
                 "alignment": "center",
                 "dataField": 'firstDate',
-                "dataType":  'date',
-                "caption":   lang["DATE_OF_FIRST_ARTICLE_INSPECTION"]
+                "dataType": 'date',
+                "caption": lang["DATE_OF_FIRST_ARTICLE_INSPECTION"]
             },
             {
-				"id":	'ipInspectInspectGrid7',
+				"id": 'ipInspectInspectGrid7',
                 "alignment": "center",
                 "dataField": 'reasonForReactivation',
-                "caption":   lang["REASON_FOR_REACTIVATE"]
+                "caption": lang["REASON_FOR_REACTIVATE"]
             },
             {
-				"id":	'ipInspectInspectGrid8',
+				"id": 'ipInspectInspectGrid8',
                 "alignment": "center",
                 "dataField": 'revision',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-				"id":	'ipInspectInspectGrid9',
-                "alignment":    "center",
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+				"id": 'ipInspectInspectGrid9',
+                "alignment": "center",
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "cellTemplate": "revisedByViewTemplate"
             },
             {
-				"id":	'ipInspectInspectGrid10',
+				"id": 'ipInspectInspectGrid10',
                 "alignment": "center",
                 "dataField": 'partType',
-                "caption":   lang["PART_TYPE"]
+                "caption": lang["PART_TYPE"]
             },
             {
-				"id":	'ipInspectInspectGrid11',
+				"id": 'ipInspectInspectGrid11',
                 "alignment": "center",
                 "dataField": 'faiType',
-                "caption":   lang["FAI_TYPE"]
+                "caption": lang["FAI_TYPE"]
             },
             {
-				"id":	'ipInspectInspectGrid12',
+				"id": 'ipInspectInspectGrid12',
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang["FAI_FULL_PARTIAL_REASON"]
+                "caption": lang["FAI_FULL_PARTIAL_REASON"]
             },
             {
-				"id":	'ipInspectInspectGrid13',
+				"id": 'ipInspectInspectGrid13',
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
-				"id":	'ipInspectInspectGrid14',
-                "alignment":    "center",
-                "dataField":    'reviewedBy',
-                "caption":      lang["REVIEWED_BY"],
+				"id": 'ipInspectInspectGrid14',
+                "alignment": "center",
+                "dataField": 'reviewedBy',
+                "caption": lang["REVIEWED_BY"],
                 "cellTemplate": "reviewedByViewTemplate"
             },
             {
-				"id":	'ipInspectInspectGrid15',
+				"id": 'ipInspectInspectGrid15',
                 "alignment": "center",
                 "dataField": 'reviewDate',
-                "caption":   lang["REVIEWED_DATE"]
+                "caption": lang["REVIEWED_DATE"]
             },
             {
-				"id":	'ipInspectInspectGrid16',
+				"id": 'ipInspectInspectGrid16',
                 "alignment": "center",
                 "dataField": 'poNumber',
-                "caption":   lang["PO_NUMBER"]
+                "caption": lang["PO_NUMBER"]
             },
             {
-				"id":	'ipInspectInspectGrid17',
+				"id": 'ipInspectInspectGrid17',
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang["FAI_IDENTIFIER"]
+                "caption": lang["FAI_IDENTIFIER"]
             },
             {
-				"id":	'ipInspectInspectGrid18',
+				"id": 'ipInspectInspectGrid18',
                 "alignment": "center",
                 "dataField": 'faiComplete',
-                "caption":   lang["FIRST_ARTICLE_INSPECTION_COMPLETE"]
+                "caption": lang["FIRST_ARTICLE_INSPECTION_COMPLETE"]
             },
             {
-				"id":	'ipInspectInspectGrid19',
-                "alignment":    "center",
-                "dataField":    'completedBy',
-                "caption":      lang["COMPLETED_BY"],
+				"id": 'ipInspectInspectGrid19',
+                "alignment": "center",
+                "dataField": 'completedBy',
+                "caption": lang["COMPLETED_BY"],
                 "cellTemplate": "completedByViewTemplate"
             },
             {
-				"id":	'ipInspectInspectGrid20',
+				"id": 'ipInspectInspectGrid20',
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "dataType":  'date',
-                "caption":   lang["DATE_COMPLETED"]
+                "dataType": 'date',
+                "caption": lang["DATE_COMPLETED"]
             },
             {
-				"id":	'ipInspectInspectGrid21',
+				"id": 'ipInspectInspectGrid21',
                 "alignment": "center",
                 "dataField": 'hardCopy',
-                "caption":   lang["HARD_COPY_PRINTOUT_ON_FILE"]
+                "caption": lang["HARD_COPY_PRINTOUT_ON_FILE"]
             },
             {
-				"id":	'ipInspectInspectGrid22',
+				"id": 'ipInspectInspectGrid22',
                 "alignment": "center",
                 "dataField": 'designChange',
-                "caption":   lang["DESIGN_CHANGE"]
+                "caption": lang["DESIGN_CHANGE"]
             },
             {
-				"id":	'ipInspectInspectGrid23',
+				"id": 'ipInspectInspectGrid23',
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
-                "caption":   lang["CONFIGURATION_EFFECTIVE_DATE"]
+                "caption": lang["CONFIGURATION_EFFECTIVE_DATE"]
             },
             {
-				"id":	'ipInspectInspectGrid24',
+				"id": 'ipInspectInspectGrid24',
                 "alignment": "center",
                 "dataField": 'mfgSources',
-                "caption":   lang["MANUFACTURING_SOURCES"]
+                "caption": lang["MANUFACTURING_SOURCES"]
             },
             {
-				"id":	'ipInspectInspectGrid25',
+				"id": 'ipInspectInspectGrid25',
                 "alignment": "center",
                 "dataField": 'mfgProcesses',
-                "caption":   lang["MANUFACTURING_PROCESSES"]
+                "caption": lang["MANUFACTURING_PROCESSES"]
             },
             {
-				"id":	'ipInspectInspectGrid26',
+				"id": 'ipInspectInspectGrid26',
                 "alignment": "center",
                 "dataField": 'mfgInspMethods',
-                "caption":   lang["MANUFACTURING_INSPECTION_METHODS"]
+                "caption": lang["MANUFACTURING_INSPECTION_METHODS"]
             },
             {
-				"id":	'ipInspectInspectGrid27',
+				"id": 'ipInspectInspectGrid27',
                 "alignment": "center",
                 "dataField": 'mfgLocation',
-                "caption":   lang["MANUFACTURING_LOCATION"]
+                "caption": lang["MANUFACTURING_LOCATION"]
             },
             {
-				"id":	'ipInspectInspectGrid28',
+				"id": 'ipInspectInspectGrid28',
                 "alignment": "center",
                 "dataField": 'toolingMaterials',
-                "caption":   lang["TOOLING_MATERIALS"]
+                "caption": lang["TOOLING_MATERIALS"]
             },
             {
-				"id":	'ipInspectInspectGrid29',
+				"id": 'ipInspectInspectGrid29',
                 "alignment": "center",
                 "dataField": 'naturalManMadeEvent',
-                "caption":   lang["NATURAL_MAN_MADE_EVENT"]
+                "caption": lang["NATURAL_MAN_MADE_EVENT"]
             },
             {
-				"id":	'ipInspectInspectGrid30',
+				"id": 'ipInspectInspectGrid30',
                 "alignment": "center",
                 "dataField": 'productionLapse',
-                "caption":   lang["PRODUCTION_LAPSE"]
+                "caption": lang["PRODUCTION_LAPSE"]
             },
             {
-				"id":	'ipInspectInspectGrid31',
+				"id": 'ipInspectInspectGrid31',
                 "alignment": "center",
                 "dataField": 'faiOther',
-                "caption":   lang["OTHER"]
+                "caption": lang["OTHER"]
             },
             {
-				"id":	'ipInspectInspectGrid32',
+				"id": 'ipInspectInspectGrid32',
                 "alignment": "center",
                 "dataField": 'customerApprovalReq',
-                "caption":   lang["CUSTOMER_APPROVAL_REQUIRED"]
+                "caption": lang["CUSTOMER_APPROVAL_REQUIRED"]
             },
             {
-				"id":	'ipInspectInspectGrid33',
+				"id": 'ipInspectInspectGrid33',
                 "alignment": "center",
                 "dataField": 'customerEngEval',
-                "caption":   lang["CUSTOMER_ENGINEERING_EVALUATION"]
+                "caption": lang["CUSTOMER_ENGINEERING_EVALUATION"]
             },
             {
-				"id":	'ipInspectInspectGrid34',
+				"id": 'ipInspectInspectGrid34',
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
-                "caption":   lang["CUSTOMER_OVERSIGHT_REQUIRED"]
+                "caption": lang["CUSTOMER_OVERSIGHT_REQUIRED"]
             }];
       return columns;
     }
@@ -372,16 +372,16 @@ export  class IpInspectInspectService {
     getIpToolUsageColumns(lang: Map<string, string>){
         let columns : Array<TipGridColumn>  =[
             {
-				"id":	'ipInspectInspectGrid35',
-                "alignment":    "center",
+				"id": 'ipInspectInspectGrid35',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["TOOL_NUMBER"],
-                "dataField":    'toolNum'
+                "caption": lang["TOOL_NUMBER"],
+                "dataField": 'toolNum'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["DESCRIPTION"],
-                "dataField":    'toolNumDesc'
+                "caption": lang["DESCRIPTION"],
+                "dataField": 'toolNumDesc'
             }
         ];
         return columns;
@@ -390,24 +390,24 @@ export  class IpInspectInspectService {
     getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
         let columns: TipGridColumn[] = [
             {
-                "alignment":    "center",
-                "dataField":    'critCode',
-                "caption":      lang["CRITERIA_CODE"],
+                "alignment": "center",
+                "dataField": 'critCode',
+                "caption": lang["CRITERIA_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'critDesc',
-                "caption":      lang["DESCRIPTION"],
+                "alignment": "center",
+                "dataField": 'critDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'serialNumber',
-                "caption":      lang["SERIAL_NUMBER"],
-                "visible":      ipRec.isSerialized == 'T' ? true : false,
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption": lang["SERIAL_NUMBER"],
+                "visible":      ipRec.isSerialized == 'T' ? true !: false;
                 "lookup": {
                     "dataSource": (options) => {
                         let serialList = lodash.cloneDeep(self.inspectionData.serialList);
@@ -417,7 +417,7 @@ export  class IpInspectInspectService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'serialNum',
+                    "valueExpr": 'serialNum',
                     "displayExpr": 'serialNum'
                 },
                 "cellTemplate":  (cellElement, options) => {
@@ -428,27 +428,27 @@ export  class IpInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'piece',
-                "caption":   lang["PIECE"],
+                "caption": lang["PIECE"],
                 //allowEditing: false,
-                //cssClass: 'readonly',
+                //cssClass: 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'measure',
-                "dataType":     'string',
-                "caption":      lang["VARIABLE_ACTUAL"],
+                "alignment": "center",
+                "dataField": 'measure',
+                "dataType": 'string',
+                "caption": lang["VARIABLE_ACTUAL"],
                 "cellTemplate": "variableActualViewTemplate"
             },
             {
-                "alignment":    "center",
-                "dataField":    'attribute',
-                "caption":      lang["PASS_FAIL"],
+                "alignment": "center",
+                "dataField": 'attribute',
+                "caption": lang["PASS_FAIL"],
                 "lookup": {
-                    "dataSource": [
+                    "dataSource": [,
                         { "key": 'PASS', "value": 'PASS' },
                         { "key": 'FAIL', "value": 'FAIL' },
                         { "key": '', "value": '' } ],
-                    "valueExpr":   'key',
+                    "valueExpr": 'key',
                     "displayExpr": 'value'
                 },
                 "cellTemplate":  (cellElement, options) => {
@@ -462,12 +462,12 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "alignment":          "center",
-                "dataField":          'faiComplete',
-                "caption":            lang["FAI_COMPLETE"],
-                "visible":            ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "alignment": "center",
+                "dataField": 'faiComplete',
+                "caption": lang["FAI_COMPLETE"],
+                "visible":            ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true !: false;
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (rdata) {
                     let isCritPassed = false;
                     let isCritFailedOrPassValEmpty = false;
@@ -504,37 +504,37 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'sampleSize',
-                "caption":      lang["SAMPLE_SIZE"],
+                "alignment": "center",
+                "dataField": 'sampleSize',
+                "caption": lang["SAMPLE_SIZE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'specMin',
-                "caption":      lang["MIN"],
+                "alignment": "center",
+                "dataField": 'specMin',
+                "caption": lang["MIN"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'specMax',
-                "caption":      lang["MAX"],
+                "alignment": "center",
+                "dataField": 'specMax',
+                "caption": lang["MAX"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'target',
-                "caption":      lang["TARGET"],
+                "alignment": "center",
+                "dataField": 'target',
+                "caption": lang["TARGET"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'passQty',
-                "caption":      lang["PASS_QUANTITY"],
+                "alignment": "center",
+                "dataField": 'passQty',
+                "caption": lang["PASS_QUANTITY"],
                 "allowEditing": true,
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
@@ -545,10 +545,10 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'failQty',
+                "alignment": "center",
+                "dataField": 'failQty',
                 "allowEditing": true,
-                "caption":      lang["FAIL_QUANTITY"],
+                "caption": lang["FAIL_QUANTITY"],
                 "cellTemplate":  (cellElement, options) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data?.failQty;
@@ -560,7 +560,7 @@ export  class IpInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'operationStatus',
-                "caption":   lang["CRITERIA_STATUS"],
+                "caption": lang["CRITERIA_STATUS"],
                 "lookup": {
                     "dataSource": (options) => {
                         let gOperationStatusList = lodash.cloneDeep(self.inspectionData.gOperationStatusList);
@@ -570,7 +570,7 @@ export  class IpInspectInspectService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'statusCode',
+                    "valueExpr": 'statusCode',
                     "displayExpr": 'statusCode'
                 },
                 // "cellTemplate": function (container, options) {
@@ -583,11 +583,11 @@ export  class IpInspectInspectService {
             },
             {
                 // "id":           'defectCode',
-                "alignment":    "center",
-                "dataField":    'defectCode',
-                "caption":      lang["DEFECT_CODE"],
-                "visible":      (ipType.allowDefectCode == 'T') ? true : false,
-                "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
+                "alignment": "center",
+                "dataField": 'defectCode',
+                "caption": lang["DEFECT_CODE"],
+                "visible":      (ipType.allowDefectCode == 'T') ? true !: false;
+                "allowEditing": (ipType.allowDefectCode == "T") ? true !: false;
                 "lookup": {
                     "dataSource": (options) => {
                         let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodeList);
@@ -597,7 +597,7 @@ export  class IpInspectInspectService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'defectCode',
+                    "valueExpr": 'defectCode',
                     "displayExpr": (item) => {
                         if (item) {
                             return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
@@ -616,9 +616,9 @@ export  class IpInspectInspectService {
             },
             {
                 // "id":           'dataCollection',
-                "alignment":    'center',
-                "dataField":    'dataCollection',
-                "caption":      lang["DATA_COLLECTION"],
+                "alignment": 'center',
+                "dataField": 'dataCollection',
+                "caption": lang["DATA_COLLECTION"],
                 "cellTemplate":  (cellElement, options) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data?.dataCollection;
@@ -636,8 +636,8 @@ export  class IpInspectInspectService {
                 // "id":        'dateCapture',
                 "alignment": 'center',
                 "dataField": 'dateCapture',
-                "dataType":  'date',
-                "caption":   lang["DATE_CAPTURE"]
+                "dataType": 'date',
+                "caption": lang["DATE_CAPTURE"]
             },
             // {
             //     alignment: "center",
@@ -646,154 +646,154 @@ export  class IpInspectInspectService {
             //     visible: ( ipType.allowCauseCode == 'T') ? true : false,
             // },
             {
-                "alignment":    "center",
-                "dataField":    'defectLocation',
-                "caption":      lang["DEFECT_LOCATION"],
+                "alignment": "center",
+                "dataField": 'defectLocation',
+                "caption": lang["DEFECT_LOCATION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'classification',
-                "caption":      lang["CLASSIFICATION_CODE"],
+                "alignment": "center",
+                "dataField": 'classification',
+                "caption": lang["CLASSIFICATION_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'skillLevel',
-                "caption":      lang["SKILL_LEVEL"],
+                "alignment": "center",
+                "dataField": 'skillLevel',
+                "caption": lang["SKILL_LEVEL"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'critType',
-                "caption":      lang["CRITERIA_TYPE"],
+                "alignment": "center",
+                "dataField": 'critType',
+                "caption": lang["CRITERIA_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'kCriterion',
-                "caption":      lang["K_CRITERION"],
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'kCriterion',
+                "caption": lang["K_CRITERION"],
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "format":       formatNumberValue('fixedPoint', 6)
+                "format": formatNumberValue('fixedPoint', 6)
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'fCriterion',
-                "caption":      lang["F_CRITERION"],
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'fCriterion',
+                "caption": lang["F_CRITERION"],
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "format":       formatNumberValue('fixedPoint', 6)
+                "format": formatNumberValue('fixedPoint', 6)
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'kQualityIndex',
-                "caption":      lang["K_QUALITY_INDEX"],
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'kQualityIndex',
+                "caption": lang["K_QUALITY_INDEX"],
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "format":       formatNumberValue('fixedPoint', 6)
+                "format": formatNumberValue('fixedPoint', 6)
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'fValue',
-                "caption":      lang["F_VALUE"],
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'fValue',
+                "caption": lang["F_VALUE"],
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "format":       formatNumberValue('fixedPoint', 6)
+                "format": formatNumberValue('fixedPoint', 6)
             },
             {
-                "alignment":          'center',
-                "minWidth":           100,
-                "dataField":          'critIs100PctRequired',
-                "dataType":           'boolean',
-                "caption":            lang["CRIT_IS_100_PCT_REQUIRED"],
-                "cssClass":           'readonly',
-                "allowEditing":       false,
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'critIs100PctRequired',
+                "dataType": 'boolean',
+                "caption": lang["CRIT_IS_100_PCT_REQUIRED"],
+                "cssClass": 'readonly',
+                "allowEditing": false,
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'units2',
-                "caption":      lang["UOM"],
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'units2',
+                "caption": lang["UOM"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'minimumDecimalPrecision',
-                "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'minimumDecimalPrecision',
+                "caption": lang["MINIMUM_DECIMAL_PRECISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     100,
-                "dataField":    'measurementType',
-                "caption":      lang["AV_TYPE"],
+                "alignment": 'center',
+                "minWidth": 100,
+                "dataField": 'measurementType',
+                "caption": lang["AV_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang["GDT"],
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption": lang["GDT"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "cellTemplate":     "gdtPrimaryTemplate",
-                "editCellTemplate": "gdtPrimaryTemplate",
+                "cssClass": 'readonly',
+                "cellTemplate": "gdtPrimaryTemplate",
+                "editCellTemplate": "gdtPrimaryTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtDescription',
-                "caption":      lang["GDT_DESC"],
+                "alignment": 'center',
+                "dataField": 'gdtDescription',
+                "caption": lang["GDT_DESC"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'negativeTolerance',
-                "caption":      lang["NEGATIVE_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'negativeTolerance',
+                "caption": lang["NEGATIVE_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'bilateralTolerance',
-                "caption":      lang["BILETERAL_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'bilateralTolerance',
+                "caption": lang["BILETERAL_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'positiveTolerance',
-                "caption":      lang["POSITIVE_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'positiveTolerance',
+                "caption": lang["POSITIVE_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'toleranceType',
-                "caption":      lang["TOLERANCE_CONTROL"],
+                "alignment": 'center',
+                "dataField": 'toleranceType',
+                "caption": lang["TOLERANCE_CONTROL"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": "center",
                 "dataField": 'actionCode',
-                "caption":   lang["ACTION"],
+                "caption": lang["ACTION"],
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -801,9 +801,9 @@ export  class IpInspectInspectService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'actionCode',
+                    "valueExpr": 'actionCode',
                     "displayExpr": 'actionCode'
-                },
+                }
             },
             {
                 "alignment": "center",
@@ -821,16 +821,16 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'planCode',
-                "caption":      lang["DELTEK_METHOD"],
+                "alignment": "center",
+                "dataField": 'planCode',
+                "caption": lang["DELTEK_METHOD"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'stddev',
-                "caption":      lang["STANDARD_DEVIATION"],
+                "alignment": "center",
+                "dataField": 'stddev',
+                "caption": lang["STANDARD_DEVIATION"],
                 "allowEditing": false,
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
@@ -841,26 +841,26 @@ export  class IpInspectInspectService {
                         container[0].innerText = '';
                     }
                 },
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'aql',
-                "caption":      lang["AQL"],
+                "alignment": "center",
+                "dataField": 'aql',
+                "caption": lang["AQL"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'inspectionLevel',
-                "caption":      lang["INSPECTION_LEVEL"],
+                "alignment": "center",
+                "dataField": 'inspectionLevel',
+                "caption": lang["INSPECTION_LEVEL"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'ncNumber',
-                "caption":      lang["NC_NUMBER"],
+                "alignment": "center",
+                "dataField": 'ncNumber',
+                "caption": lang["NC_NUMBER"],
                 "allowEditing": false,
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
@@ -872,9 +872,9 @@ export  class IpInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'ncStatus',
-                "caption":      lang["NC_STATUS"],
+                "alignment": "center",
+                "dataField": 'ncStatus',
+                "caption": lang["NC_STATUS"],
                 "allowEditing": false,
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
@@ -886,11 +886,11 @@ export  class IpInspectInspectService {
                 }
 			},
 			{
-				"alignment":    'center',
-				"dataField":    'mean',
-				"caption":      lang['MEAN'],
+				"alignment": 'center',
+				"dataField": 'mean',
+				"caption": lang['MEAN'],
 				"allowEditing": false,
-				"cssClass":     'readonly',
+				"cssClass": 'readonly',
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
@@ -899,7 +899,7 @@ export  class IpInspectInspectService {
                     } else {
                         container[0].innerText = '';
                     }
-                },
+                }
 			}];
 
         return columns;

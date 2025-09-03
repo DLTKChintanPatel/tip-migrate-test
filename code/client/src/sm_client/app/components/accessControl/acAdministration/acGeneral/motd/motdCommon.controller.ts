@@ -21,11 +21,11 @@ export class MotdCommonController extends BaseComponentController {
         }
         return {
             ...record.gMotdExt,
-            "appliesToApq":          record.gMotdExt.appliesToApq == true ? 'T' : 'F',
-            "appliesToRsk":          record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
-            "appliesToFme":          record.gMotdExt.appliesToFme == true ? 'T' : 'F',
-            "appliesToCm":           record.gMotdExt.appliesToCm == true ? 'T' : 'F',
-            "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource),
+            "appliesToApq":          record.gMotdExt.appliesToApq == true ? 'T' !: 'F';
+            "appliesToRsk":          record.gMotdExt.appliesToRsk == true ? 'T' !: 'F';
+            "appliesToFme":          record.gMotdExt.appliesToFme == true ? 'T' !: 'F';
+            "appliesToCm":           record.gMotdExt.appliesToCm == true ? 'T' !: 'F';
+            "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource)
         };
     }
 

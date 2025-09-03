@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FederalSupplyClassificationListService {
@@ -14,38 +14,38 @@ export class FederalSupplyClassificationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'federalSupplyClassificationListGrid1',
+				"id": 'federalSupplyClassificationListGrid1',
             "alignment": 'center',
             "dataField": 'fedSupplyClass',
-            "caption":   lang["FEDERAL_SUPPLY_CLASSIFICATION"]
+            "caption": lang["FEDERAL_SUPPLY_CLASSIFICATION"]
         },
         {
-				"id":	'federalSupplyClassificationListGrid2',
+				"id": 'federalSupplyClassificationListGrid2',
             "alignment": 'center',
             "dataField": 'fedSupplyClassDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
 
         },
         {
-				"id":	'federalSupplyClassificationListGrid3',
+				"id": 'federalSupplyClassificationListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
 
         },
         {
-				"id":	'federalSupplyClassificationListGrid4',
+				"id": 'federalSupplyClassificationListGrid4',
             "alignment": 'center',
-            "dataType":  'date',
-            "caption":   lang["DATE_REVISED"],
+            "dataType": 'date',
+            "caption": lang["DATE_REVISED"],
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
+            "format": 'MM/dd/yyyy HH:mm:ss'
         },
         {
-				"id":	'federalSupplyClassificationListGrid5',
+				"id": 'federalSupplyClassificationListGrid5',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
 
         }
         ]

@@ -38,9 +38,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    customerNumberMRUValues: string[],
     operationFindFormParams: {[key: string]: any;};
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -139,29 +139,29 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
             this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
         }
         let params = {
-            "businessUnit":          this.userData.businessUnit,
-            "operator":              this.domain.queryObject.operator,
-            "internalSerialNumber":  this.domain.queryObject.internalSerialNumber,
-            "assignRevision":        this.domain.queryObject.assignRevision,
-            "partNumber":            this.domain.queryObject.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "operator": this.domain.queryObject.operator,
+            "internalSerialNumber": this.domain.queryObject.internalSerialNumber,
+            "assignRevision": this.domain.queryObject.assignRevision,
+            "partNumber": this.domain.queryObject.partNumber,
             "endUsePartModelNumber": this.domain.queryObject.endUsePartModelNumber,
-            "workOrder":             this.domain.queryObject.workOrder,
-            "customerSerialNumber":  this.domain.queryObject.customerSerialNumber,
-            "assetIdentifier":       this.domain.queryObject.assetIdentifier,
-            "assetNumber":           this.domain.queryObject.assetNumber,
-            "project":               this.domain.queryObject.project,
-            "contract":              this.domain.queryObject.contract,
-            "contractLine":          this.domain.queryObject.contractLine,
-            "customer":              this.domain.queryObject.customer,
-            "lastOperation":         this.domain.queryObject.lastOperation,
-            "locationCode":          this.domain.queryObject.locationCode,
-            "stepOrder":             this.domain.queryObject.stepOrder,
-            "subStepOrder":          this.domain.queryObject.subStepOrder,
-            "dateOfOperationFrom":   this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
-            "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
-            "itemTypeE":             this.domain.queryObject.itemTypeE,
-            "itemTypeM":             this.domain.queryObject.itemTypeM,
-            "itemTypeP":             this.domain.queryObject.itemTypeP,
+            "workOrder": this.domain.queryObject.workOrder,
+            "customerSerialNumber": this.domain.queryObject.customerSerialNumber,
+            "assetIdentifier": this.domain.queryObject.assetIdentifier,
+            "assetNumber": this.domain.queryObject.assetNumber,
+            "project": this.domain.queryObject.project,
+            "contract": this.domain.queryObject.contract,
+            "contractLine": this.domain.queryObject.contractLine,
+            "customer": this.domain.queryObject.customer,
+            "lastOperation": this.domain.queryObject.lastOperation,
+            "locationCode": this.domain.queryObject.locationCode,
+            "stepOrder": this.domain.queryObject.stepOrder,
+            "subStepOrder": this.domain.queryObject.subStepOrder,
+            "dateOfOperationFrom": this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            "dateOfOperationTo": this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            "itemTypeE": this.domain.queryObject.itemTypeE,
+            "itemTypeM": this.domain.queryObject.itemTypeM,
+            "itemTypeP": this.domain.queryObject.itemTypeP
         };
         this.serialNumAssignmentsQueryService.getSerialNumberAssignmentsQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -173,7 +173,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentslist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentslist')]);
             }
         });
     }
@@ -217,7 +217,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
 
     populateWorkOrderFields(): void {
         let params: WorkOrderRequestDTO = {
-            "workOrder":    this.domain.queryObject.workOrder,
+            "workOrder": this.domain.queryObject.workOrder,
             "businessUnit": this.userData.businessUnit
         };
         this.serialNumAssignmentsQueryService.getWorkOrder(params).subscribe(data =>{
@@ -280,8 +280,8 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
 
     populateContract(): void {
         let params: FindFormProjectListRequestDTO = {
-            "project":      this.domain.queryObject.project,
-            "businessUnit": this.userData.businessUnit,
+            "project": this.domain.queryObject.project,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getProjectList(params).subscribe(data =>{
             if (!data.message && data.projectList && data.projectList.length > 0) {
@@ -325,7 +325,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.dataChanged && !transitionInfo.goingToState.includes("serialnumassignments")) {
                     doLogout = false;
@@ -334,14 +334,14 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;

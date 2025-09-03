@@ -59,19 +59,19 @@ export class ProductGroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.productgroup.productgrouplist'], { queryParams: {}, 
-            "reload": 'app.codemaintenance.productgroup.productgrouplist'
+        this.router.navigate(['app.codemaintenance.productgroup.productgrouplist'], { queryParams!: {};
+            reload: 'app.codemaintenance.productgroup.productgrouplist'
         });
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.productgroup.productgroupquery'], { queryParams: {}, 
-            "reload": 'app.codemaintenance.productgroup.productgroupquery'
+        this.router.navigate(['app.codemaintenance.productgroup.productgroupquery'], { queryParams!: {};
+            reload: 'app.codemaintenance.productgroup.productgroupquery'
         });
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.productgroup.productgroupformview'], { queryParams: {}, 
-        "reload": 'app.codemaintenance.action.actionformview' });
+        this.router.navigate(['app.codemaintenance.productgroup.productgroupformview'], { queryParams!: {};
+        reload: 'app.codemaintenance.action.actionformview' });
     }
 }

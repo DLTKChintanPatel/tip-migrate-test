@@ -15,16 +15,16 @@ export default class TaskPlanUtil {
         gridConfig.columns = params.columns;
         gridConfig.editing = {
     mode: "cell",
-            allowUpdating: params.gridCanEdit,
+            allowUpdating: params.gridCanEdit
         };
         gridConfig.selection = {
-            mode: "multiple",
+            mode: "multiple"
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            mode: "standard",
+            mode: "standard"
         };
 
         gridConfig.onRowClick = (e) => {
@@ -35,13 +35,13 @@ export default class TaskPlanUtil {
         };
         gridConfig.rowDragging = {
             allowReordering: params.gridCanEdit,
-            onReorder: this.onReorderTask.bind(
+            onReorder: this.onReorderTask.bind(,
                 params.parentComponent,
                 params.module,
                 params.taskPlanGridDataName,
                 params.taskPlanGridName,
             ),
-            showDragIcons: false,
+            showDragIcons: false
         };
 
         gridConfig.onRowPrepared = (e) => {
@@ -60,7 +60,7 @@ export default class TaskPlanUtil {
         module: string,
         taskPlanGridDataName: string,
         taskPlanGridName: string,
-        e: RowDraggingReorderEvent
+        e: RowDraggingReorderEvent,
     ): void {
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this[taskPlanGridDataName].indexOf(

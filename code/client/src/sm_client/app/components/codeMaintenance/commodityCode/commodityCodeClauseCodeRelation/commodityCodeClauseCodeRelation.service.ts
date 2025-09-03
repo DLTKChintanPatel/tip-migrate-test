@@ -10,7 +10,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class CommodityCodeClauseCodeRelationService {
@@ -48,40 +48,40 @@ export class CommodityCodeClauseCodeRelationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'commodityCodeClauseCodeRelationGrid1',
+				"id": 'commodityCodeClauseCodeRelationGrid1',
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'clauseCode',
-                "caption":      lang['CLAUSE_ID'],
+                "alignment": 'center',
+                "dataField": 'clauseCode',
+                "caption": lang['CLAUSE_ID'],
                 "lookup":    {
-                    "dataSource":  clauseCodeList,
-                    "valueExpr":   "clauseCode",
+                    "dataSource": clauseCodeList,
+                    "valueExpr": "clauseCode",
                     "displayExpr": "clauseCode"
-                },  
+                }  
             },
             {
-				"id":	'commodityCodeClauseCodeRelationGrid2',
+				"id": 'commodityCodeClauseCodeRelationGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'clauseDesc',
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'clauseDesc',
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeClauseCodeRelationGrid3',
+				"id": 'commodityCodeClauseCodeRelationGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeClauseCodeRelationGrid4',
+				"id": 'commodityCodeClauseCodeRelationGrid4',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
+                "cssClass": 'readonly'
             }
 
         ]

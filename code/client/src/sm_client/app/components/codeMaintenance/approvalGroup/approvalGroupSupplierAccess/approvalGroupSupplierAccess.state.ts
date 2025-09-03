@@ -9,12 +9,12 @@ import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAcc
 
   name: "app.approvalgroup.approvalgroupsupplieraccess",
   url: "/approvalgroupsupplieraccess",
-  component: ApprovalGroupSupplierAccessComponent,
+  component: ApprovalGroupSupplierAccessComponent
 
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAcc
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/approvalgroupsupplieraccess'])
+// this.router.navigate(['/approvalgroupsupplieraccess']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('approvalGroupSupplierAccess')])
+// this.router.navigate([this.navigationService.getRouteForState('approvalGroupSupplierAccess')]);

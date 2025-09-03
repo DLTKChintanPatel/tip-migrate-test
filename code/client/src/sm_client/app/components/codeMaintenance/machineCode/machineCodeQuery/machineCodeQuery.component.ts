@@ -27,11 +27,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
-    machineCodeQueryService: MachineCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeQueryService: MachineCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);
@@ -60,9 +60,9 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": '',
-            "machineDesc": '',
+            "machineDesc": ''
         };
     }
 
@@ -73,14 +73,13 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {
-            machine:      this.domain.userData.machine,
-            machineDesc:  this.domain.userData.machineDesc,
-            RStatus:      this.domain.userData.active == true ? "A" : "I",
+            machine: this.domain.userData.machine,
+            machineDesc: this.domain.userData.machineDesc,
+            RStatus:      this.domain.userData.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.userData.allowQueryLbu
+            queryLbu: this.domain.userData.allowQueryLbu
         };
-        this.machineCodeQueryService.listSpcMachines( params )
-            .subscribe( data => {
+        this.machineCodeQueryService.listSpcMachines( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'machineCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -90,7 +89,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]);
                 }
             } );
     }

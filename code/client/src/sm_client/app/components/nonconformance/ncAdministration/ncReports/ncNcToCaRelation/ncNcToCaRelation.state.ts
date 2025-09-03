@@ -8,11 +8,11 @@ import {NcNcToCaRelation} from './ncNcToCaRelation.component';
 
   name: "app.ncreports.ncnctocarelation",
   url: "/ncnctocarelation",
-  component: NcNcToCaRelation,
+  component: NcNcToCaRelation
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcNcToCaRelation} from './ncNcToCaRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncnctocarelation'])
+// this.router.navigate(['/ncnctocarelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncNcToCaRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncNcToCaRelation')]);

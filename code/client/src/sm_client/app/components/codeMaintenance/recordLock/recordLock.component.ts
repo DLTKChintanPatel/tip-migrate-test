@@ -25,12 +25,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
-    recordLockService: RecordLockService;
-    angularDataService: AngularDataService;
-    domain: RecordLockDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    recordLockService: RecordLockService,
+    angularDataService: AngularDataService,
+    domain: RecordLockDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -103,8 +103,7 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }

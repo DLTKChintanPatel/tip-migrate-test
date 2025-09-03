@@ -160,17 +160,17 @@ export class FailureModeEffectsService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.FME_TYPE
+                "caption": lang.FME_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.TYPE_DESC
+                "caption": lang.TYPE_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

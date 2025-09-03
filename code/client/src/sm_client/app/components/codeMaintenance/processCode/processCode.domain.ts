@@ -10,15 +10,15 @@ const AP = new WeakMap();
 export type ProcessCodeDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' |'CANCEL_DATA'| 'CREATE_DATA' |'DELETE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    mapSource: any[];
-    active: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    mapSource: any[],
+    active: boolean,
     queryData: {
         processCode: string,
         processDesc: string,
@@ -35,7 +35,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         processSRev: string,
         processSpec: string,
         specialProcess: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     };
     userData: {
         processCode: string,
@@ -53,15 +53,15 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         processSRev: string,
         processSpec: string,
         specialProcess: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     };
-    originalGridData: (GProcessCode)[];
-    gridSettings: any;
-    gridDataResults: (GProcessCode)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GProcessCode;
-    businessUnit: string;
-    viewOnly: boolean;
+    originalGridData: (GProcessCode)[],
+    gridSettings: any,
+    gridDataResults: (GProcessCode)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GProcessCode,
+    businessUnit: string,
+    viewOnly: boolean,
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -112,7 +112,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
             processSRev: null,
             processSpec: null,
             specialProcess: null,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData ={
             processCode: null,
@@ -130,7 +130,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
             processSRev: null,
             processSpec: null,
             specialProcess: null,
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;

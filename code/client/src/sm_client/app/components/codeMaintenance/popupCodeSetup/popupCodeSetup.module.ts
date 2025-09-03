@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule,
         GenericCodeMaintenanceTabsModule,
         PopupCodeSetup
-    ],
+    ]
 })
 
 export class PopupCodeSetupModule {};

@@ -26,12 +26,12 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     ]
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    riHistoryListGridContainer: string;
-    riNcHistoryListGridContainer: string;
-    showLimitedRecord: boolean;
-    riHistoryListGridData: any[];
-    riNcHistoryListGridData: any[];
-    riHistoryListGridConfig: TipGridConfig<any>;
+    riHistoryListGridContainer: string,
+    riNcHistoryListGridContainer: string,
+    showLimitedRecord: boolean,
+    riHistoryListGridData: any[],
+    riNcHistoryListGridData: any[],
+    riHistoryListGridConfig: TipGridConfig<any>,
     riNcHistoryListGridConfig: TipGridConfig<any>;
     @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
     @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
@@ -65,8 +65,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     loadRiNcHistory(isShowLimitedRecords) {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "partNumber":        this.domain.currentSelectedRI.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.domain.currentSelectedRI.partNumber,
             "showLimitedRecord": isShowLimitedRecords
         };
         this.riNcHistoryService.riGetRiNcHistory(params).subscribe(data => {

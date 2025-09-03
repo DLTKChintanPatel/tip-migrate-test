@@ -21,14 +21,14 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     @Input() lang: any;
     @Output() onOverrideClicked = new EventEmitter<any>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string;
-    angularDataService: AngularDataService;
-    materialExpirationWarningMessagesListGridContainer: string;
-    userData: any;
-    vari: any;
-    thisScope: MaterialExpirationWarningMessagesComponent;
-    materialExpirationWarningMessagesListGridConfig: TipGridConfig<any>;
-    materialExpirationWarningMessagesListGridData: any[];
+    name: string,
+    angularDataService: AngularDataService,
+    materialExpirationWarningMessagesListGridContainer: string,
+    userData: any,
+    vari: any,
+    thisScope: MaterialExpirationWarningMessagesComponent,
+    materialExpirationWarningMessagesListGridConfig: TipGridConfig<any>,
+    materialExpirationWarningMessagesListGridData: any[],
     expirationWarningMessage: string;
 
     @ViewChild('materialExpirationWarningMessagesId') materialExpirationWarningMessagesId: ElementRef; 
@@ -82,38 +82,38 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     getMaterialExpirationWarningMessagesListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                'alignment': 'center',
-                'dataField': 'inventoryItemNumber',
-                'caption':   lang.INVENTORY_ITEM_NUMBER,
+                'alignment'!: 'center';
+                'dataField'!: 'inventoryItemNumber';
+                'caption'!: lang.INVENTORY_ITEM_NUMBER;
             },
             {
-                'alignment': 'center',
-                'dataField': 'partNumber',
-                'caption':   lang.PART_NUMBER,
+                'alignment'!: 'center';
+                'dataField'!: 'partNumber';
+                'caption'!: lang.PART_NUMBER;
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
-                "caption":   lang.SHELF_LIFE_EXPIRATION_DATE,
-                "format":    'MM/dd/yyyy',
-                "dataType":  'date'
+                "caption": lang.SHELF_LIFE_EXPIRATION_DATE,
+                "format": 'MM/dd/yyyy',
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE,
-                "format":    'MM/dd/yyyy hh:mm',
-                "dataType":  'date'
+                "caption": lang.SHELF_LIFE_WIP_EXPIRATION_DATE,
+                "format": 'MM/dd/yyyy hh:mm',
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'remainingRoomExpiration',
-                "caption":   lang.REMAINING_ROOM_EXPIRATION
+                "caption": lang.REMAINING_ROOM_EXPIRATION
             }
         ];
 

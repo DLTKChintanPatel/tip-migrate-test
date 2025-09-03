@@ -37,12 +37,12 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
     ]
 })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
-    valueChanged: boolean;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    newPn: string;
-    newSn: string;
-    newWo: string;
+    valueChanged: boolean,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    newPn: string,
+    newSn: string,
+    newWo: string,
     modifyComment: string;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -89,11 +89,10 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     getPwadmin(): void {
         if (!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            this.serialNumAssignmentsService.getSnPwAdmin(params)
-                .subscribe(data => {
+            this.serialNumAssignmentsService.getSnPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -158,8 +157,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     deleteWarning(): void {
-        this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRecord();
                 }
@@ -282,11 +280,11 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         }
         let params: ModifyKeyDataSnAssignmentsRequestDTO = {
             "gSerialAssignRec": gSerialAssignRecCopy,
-            "newPn":            this.newPn,
-            "newSn":            this.newSn,
-            "newWo":            this.newWo,
-            "commnetText":      this.modifyComment,
-            "businessUnit":     this.domain.selectedListRow.businessUnit
+            "newPn": this.newPn,
+            "newSn": this.newSn,
+            "newWo": this.newWo,
+            "commnetText": this.modifyComment,
+            "businessUnit": this.domain.selectedListRow.businessUnit
         };
         this.serialNumAssignmentsService.modifyKeyDataSnAssignment(params).subscribe(data=>{
             if (data.message) {
@@ -315,22 +313,22 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     recordChanged(field: string, newValue: string): void {
         this.valueChanged = false;
         switch (field) {
-            case "S":
+            case "S":;
                 if (newValue && newValue != this.domain.selectedListRow.serialnum) {
                     this.valueChanged = true;
                 }
                 break;
-            case "P":
+            case "P":;
                 if (newValue && newValue != this.domain.selectedListRow.partNumber) {
                     this.valueChanged = true;
                 }
                 break;
-            case "W":
+            case "W":;
                 if (newValue && newValue != this.domain.selectedListRow.workOrder) {
                     this.valueChanged = true;
                 }
                 break;
-            default:
+            default:;
                 break;
         }
     }

@@ -7,7 +7,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class OutTransactionService {
@@ -36,40 +36,40 @@ export class OutTransactionService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'outTransactionGrid1',
+				"id": 'outTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   lang["CONSUMABLE_ITEM"]
+                "caption": lang["CONSUMABLE_ITEM"]
             },
             {
-				"id":	'outTransactionGrid2',
+				"id": 'outTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'outTransactionGrid3',
+				"id": 'outTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'transQty',
-                "caption":   lang["TRANSACTION_QUANTITY"]
+                "caption": lang["TRANSACTION_QUANTITY"]
             },
             {
-				"id":	'outTransactionGrid4',
+				"id": 'outTransactionGrid4',
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   lang["STOCK_ROOM"]
+                "caption": lang["STOCK_ROOM"]
             },
             {
-				"id":	'outTransactionGrid5',
+				"id": 'outTransactionGrid5',
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "caption":   lang["UNIT_OF_MEASURE"]
+                "caption": lang["UNIT_OF_MEASURE"]
             },
             {
-				"id":	'outTransactionGrid6',
+				"id": 'outTransactionGrid6',
                 "alignment": 'center',
                 "dataField": 'qtyOnHand',
-                "caption":   lang["QUANTITY_ON_HAND"]
+                "caption": lang["QUANTITY_ON_HAND"]
             }
         ];
         return columns;

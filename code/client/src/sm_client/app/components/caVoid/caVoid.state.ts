@@ -13,7 +13,7 @@ import {CaVoid} from './caVoid.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {CaVoid} from './caVoid.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cavoid'])
+// this.router.navigate(['/cavoid']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caVoid')])
+// this.router.navigate([this.navigationService.getRouteForState('caVoid')]);

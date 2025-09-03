@@ -28,16 +28,16 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;
-    copySource: AcSecurityGroupDTO;
-    copyTarget: AcSecurityGroupDTO;
-    securityGroupListGridContainer: string;
-    securityGroupListGenericName: string;
-    securityGroupListGridCanEdit: boolean;
-    securityGroupGridData: AcSecurityGroupDTO[];
+    copySource: AcSecurityGroupDTO,
+    copyTarget: AcSecurityGroupDTO,
+    securityGroupListGridContainer: string,
+    securityGroupListGenericName: string,
+    securityGroupListGridCanEdit: boolean,
+    securityGroupGridData: AcSecurityGroupDTO[],
     securityGroupListGridConfig: TipGridConfig<AcSecurityGroupDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     securityGroupGridHelper: GridHelper;
@@ -89,7 +89,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.loadData();
@@ -111,7 +111,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 } else {
                     if (data.securityGroupList) {
                         this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] !: row.securityDesc;
                             return row;
                         });
                         this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);
@@ -146,7 +146,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -159,13 +159,13 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             }
             this.domain.securityGroupGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.securityGroupGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.securityGroupGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.securityGroupGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -219,8 +219,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     runCopyWizard() {
         // TODO: Fix hlog usage - $log.info("runCopyWizard: ", this.copySource, this.copyTarget);
         let params: CopyMenuItemAccessRequestDTO = {
-            "sourceGroup":   this.copySource.securityGroup,
-            "targetGroup":   this.copyTarget.securityGroup,
+            "sourceGroup": this.copySource.securityGroup,
+            "targetGroup": this.copyTarget.securityGroup,
             "sourceBusUnit": this.copySource.businessUnit,
             "targetBusUnit": this.copyTarget.businessUnit
         };
@@ -249,7 +249,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             "moduleType": this.domain.currentSelectedModule,
             "acGtsn":     lodash.get(this.domain.gtTool, 'menuGtAccessRecord.acGtsn', -1),
             "gtype":      lodash.get(this.domain.gtTool, 'menuGtAccessRecord.gtype', null),
-            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null)
+            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null);
         };
         this.downloadModuleTypeSettingsComponent.showDownloadModuleSettingsModalForMenuItemAccess('MENU_ITEM_ACCESS', businessUnit, params);
     }

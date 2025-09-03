@@ -23,13 +23,13 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     ]
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
-    defectCodeFormViewService: DefectCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: DefectCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDefectCodeRecord: any;
-    record: any;
+    defectCodeFormViewService: DefectCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: DefectCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDefectCodeRecord: any,
+    record: any,
     vari: any[];
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, angularDataService: AngularDataService,
@@ -84,23 +84,23 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
 
     getNewDefectCodeRecord() {
         return {
-            "businessUnit":             this.userData.businessUnit,
-                "appliesToSpr":             "F",
-                "appliesToIp":              "F",
-                "appliesToCh":              "F",
-                "appliesToNc":              "F",
-                "appliesToFracas":          "F",
-                "excludeFromDpm":           "F",
-                "appliesToSn":              "F",
-                "forceFailChain":           "F",
-                "forceNcCreation":          "F",
-                "useForExcessiveRework":    "F",
+            "businessUnit": this.userData.businessUnit,
+                "appliesToSpr": "F",
+                "appliesToIp": "F",
+                "appliesToCh": "F",
+                "appliesToNc": "F",
+                "appliesToFracas": "F",
+                "excludeFromDpm": "F",
+                "appliesToSn": "F",
+                "forceFailChain": "F",
+                "forceNcCreation": "F",
+                "useForExcessiveRework": "F",
                 "useForExcessiveDelidding": "F",
-                "forceCompDetails":         "F",
-                "componentDefect":          "F",
-                "assembly":                 "F",
-                "operErrorDefect":          "F",
-                "appliesToMtbfReporting":   "F",
+                "forceCompDetails": "F",
+                "componentDefect": "F",
+                "assembly": "F",
+                "operErrorDefect": "F",
+                "appliesToMtbfReporting": "F"
         };
     }
 
@@ -111,8 +111,8 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -120,8 +120,8 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

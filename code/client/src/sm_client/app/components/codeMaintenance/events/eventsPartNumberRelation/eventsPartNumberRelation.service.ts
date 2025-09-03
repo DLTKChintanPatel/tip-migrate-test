@@ -11,7 +11,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class EventsPartNumberRelationService {
@@ -40,67 +40,67 @@ export class EventsPartNumberRelationService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'eventsPartNumberRelationGrid1',
+				"id": 'eventsPartNumberRelationGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "dataType":  'string',
-                "caption":   lang['PART_NUMBER']
+                "dataType": 'string',
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'eventsPartNumberRelationGrid2',
+				"id": 'eventsPartNumberRelationGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "dataType":  'string',
-                "caption":   lang['DESCRIPTION']
+                "dataType": 'string',
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'eventsPartNumberRelationGrid3',
-                "alignment":          'center',
-                "dataField":          'controlTypeUse',
-                "dataType":           'boolean',
+				"id": 'eventsPartNumberRelationGrid3',
+                "alignment": 'center',
+                "dataField": 'controlTypeUse',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     return (data.controlTypeUse == 'T' || data.controlTypeUse == true);
                 },
                 "caption": lang['CONTROL_TYPE_USE']
             },
             {
-                "alignment":          'center',
-                "dataField":          'controlTypeHours',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'controlTypeHours',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     return (data.controlTypeHours == 'T' || data.controlTypeHours == true);
                 },
                 "caption": lang['CONTROL_TYPE_HOURS']
             },
             {
-                "alignment":          'center',
-                "dataField":          'lifeLimitUse',
-                "caption":            lang['LIFE_LIMIT_USE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'lifeLimitUse',
+                "caption": lang['LIFE_LIMIT_USE'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     return (data.controlTypeUse == 'T' || data.controlTypeUse == true) && (data.lifeLimitUse == 'T' || data.lifeLimitUse == true);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'lifeLimitHours',
-                "caption":            lang['LIFE_LIMIT_HOURS'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'lifeLimitHours',
+                "caption": lang['LIFE_LIMIT_HOURS'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     return (data.controlTypeHours == 'T' || data.controlTypeHours == true) && (data.lifeLimitHours == 'T' || data.lifeLimitHours == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "dataType":  'string',
-                "caption":   lang['REVISED_BY']
+                "dataType": 'string',
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             }];
         return columns;
     }

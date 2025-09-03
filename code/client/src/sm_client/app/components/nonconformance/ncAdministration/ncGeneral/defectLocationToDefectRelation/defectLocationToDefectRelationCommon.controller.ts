@@ -16,8 +16,8 @@ import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataser
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectLocationToDefectRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    defectLocationToDefectRelationService: DefectLocationToDefectRelationService,
     domain: DefectLocationToDefectRelationDomain;
 
     constructor(name: string, defectLocationToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -43,12 +43,11 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
         } else {
             let params: MdDefectLocationListRequestDTO = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                    defectLocationData.businessUnit : this.userData.businessUnit,
+                    defectLocationData.businessUnit !: this.userData.businessUnit;
                 "defectLocation": defectLocationData.defectLocation,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu": this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
-                .then(data => {
+            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

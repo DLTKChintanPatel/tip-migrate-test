@@ -27,58 +27,58 @@ export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_
     providedIn: "root"
 })
 export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEvents> implements DomainInterface{
-    dmResults: DmDocument[];
-    dmType: DmType;
-    currentDmRecordIndex: number;
-    currentGridResults: DmDocument[];
-    selectedListRow: DmDocument;
-    pwAdmin: DmPwadmin;
-    processEnabled: boolean;
-    reassignEnabled: boolean;
-    isProcessEnable: boolean;
-    createNewDisable: boolean;
-    saveDataDisable: boolean;
-    screenViewOnly: boolean;
-    fracasIdentifierList: string[];
-    lockedDmsn: number;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    sessionVariables: any;
-    gridSettings: any;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    defaultContacts: SupplierContactDTO[];
-    dmData: ExtendedDmData;
-    copyDmData: ExtendedDmData;
-    userData: any;
-    userHasViewAccessDmType: boolean;
-    obsoleteDis: boolean;
-    supplierRestrictionObj: SupplierRestrictionObj;
-    dmCreating: boolean;
-    lockedByOther: boolean;
-    lastQuery: QueryBuilderQueryType;
-    deleteDisable: boolean;
-    sName: string;
-    recordLockStatusMessage: string;
-    startMs: number;
-    qfQuery: QueryBuilderQueryType;
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    dmResults: DmDocument[],
+    dmType: DmType,
+    currentDmRecordIndex: number,
+    currentGridResults: DmDocument[],
+    selectedListRow: DmDocument,
+    pwAdmin: DmPwadmin,
+    processEnabled: boolean,
+    reassignEnabled: boolean,
+    isProcessEnable: boolean,
+    createNewDisable: boolean,
+    saveDataDisable: boolean,
+    screenViewOnly: boolean,
+    fracasIdentifierList: string[],
+    lockedDmsn: number,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    sessionVariables: any,
+    gridSettings: any,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    defaultContacts: SupplierContactDTO[],
+    dmData: ExtendedDmData,
+    copyDmData: ExtendedDmData,
+    userData: any,
+    userHasViewAccessDmType: boolean,
+    obsoleteDis: boolean,
+    supplierRestrictionObj: SupplierRestrictionObj,
+    dmCreating: boolean,
+    lockedByOther: boolean,
+    lastQuery: QueryBuilderQueryType,
+    deleteDisable: boolean,
+    sName: string,
+    recordLockStatusMessage: string,
+    startMs: number,
+    qfQuery: QueryBuilderQueryType,
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: SupplierRestrictionObj;
+        showCCLoginFld?!: boolean;
         parentType?: any;
         context?: any;
     } = {}
-    updateDmType: () => void;
-    openZoomMemoForm: () => void;
-    loginIdFindFormOkMethod: ($event: LoginIdFindFormEvent) => void;
-    auditFindFormOkMethod: ($event: AuditFindFormEvent) => void;
-    receiverFindFormOkMethod: ($event: ReceiverFindFormEvent) => void;
-    poNumberFindFormOkMethod: ($event: PoNumberFindFormEvent) => void;
-    locationFindFormGridClickOKMethod: ($event: LocationFindFormEvent) => void;
-    isFromUIConfiguration: boolean;
-    ignoreUrl: boolean;
+    updateDmType: () => void,
+    openZoomMemoForm: () => void,
+    loginIdFindFormOkMethod: ($event: LoginIdFindFormEvent) => void,
+    auditFindFormOkMethod: ($event: AuditFindFormEvent) => void,
+    receiverFindFormOkMethod: ($event: ReceiverFindFormEvent) => void,
+    poNumberFindFormOkMethod: ($event: PoNumberFindFormEvent) => void,
+    locationFindFormGridClickOKMethod: ($event: LocationFindFormEvent) => void,
+    isFromUIConfiguration: boolean,
+    ignoreUrl: boolean,
     doNotWarnOnCheckout: boolean;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -88,11 +88,11 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    relationDataEdited: boolean;
-    loginIdResolveFunc: Function;
-    viewOnlyMethod: Function;
-    topicSubscribers: any[] = [];
-    isRecordRefreshing: boolean = false;
+    relationDataEdited: boolean,
+    loginIdResolveFunc: Function,
+    viewOnlyMethod: Function,
+    topicSubscribers: any[] = [],
+    isRecordRefreshing: boolean = false,
     isFetchingDmRecord: boolean = false;
     private readonly ROW_KEY = 'dmDocumentPk';
     constructor() {
@@ -101,7 +101,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {
@@ -116,41 +116,41 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     setDefaults(userData: any, dmType: any, filename: string): void {
         this.clearDmData();
         this.dmData.dmRecord = {
-            "allowViewFromPortal":         "F",
-            "alwEditPeriodicReviewC":      "F",
-            "alwReleaseSecdOnly":          "F",
-            "attachGrpAppr":               0,
-            "attachGrpEval":               0,
-            "attachGrpRel":                0,
-            "businessUnit":                userData.businessUnit,
-            "detailTaskPlanReq":           "F",
-            "dmrsn":                       0,
-            "dmrsnSecondary":              0,
-            "dmsn":                        0,
-            "dmDocumentPk":                0,
-            "docLinkActive":               "F",
-            "docRev":                      dmType.docRev,
-            "docSuperseded":               "F",
-            "docTitle":                    dmType.docTitle,
-            "filename":                    filename,
+            "allowViewFromPortal": "F",
+            "alwEditPeriodicReviewC": "F",
+            "alwReleaseSecdOnly": "F",
+            "attachGrpAppr": 0,
+            "attachGrpEval": 0,
+            "attachGrpRel": 0,
+            "businessUnit": userData.businessUnit,
+            "detailTaskPlanReq": "F",
+            "dmrsn": 0,
+            "dmrsnSecondary": 0,
+            "dmsn": 0,
+            "dmDocumentPk": 0,
+            "docLinkActive": "F",
+            "docRev": dmType.docRev,
+            "docSuperseded": "F",
+            "docTitle": dmType.docTitle,
+            "filename": filename,
             "isApprovalAttachmentRevised": "F",
-            "isApprovalTextRevised":       "F",
-            "isFillInTemplate":            dmType.type.useAsFillInTemplate == 'T' ? "T" : "F",
-            "isVerified":                  "F",
-            "parentDocument":              "F",
-            "revision":                    1,
-            "revSupersedesPreRev":         "F",
-            "statusSecondary":             "F",
-            "taskPlanReadyToExecute":      "F",
-            "dmStatus":                    "WE",
-            "dmTypeCode":                  dmType.type.dmTypeCode,
-            "documentRevision":            dmType.documentRevision,
-            "whoResp":                     userData.loginId,
-            "deptNumber":                  userData.deptResp,
-            "factoryCode":                 dmType.factoryCode ? dmType.factoryCode : null,
-            "programCode":                 dmType.programCode ? dmType.programCode : null,
-            "location":                    dmType.location ? dmType.location : null,
-            "dmDocumentToKeywordList":     []
+            "isApprovalTextRevised": "F",
+            "isFillInTemplate":            dmType.type.useAsFillInTemplate == 'T' ? "T" !: "F";
+            "isVerified": "F",
+            "parentDocument": "F",
+            "revision": 1,
+            "revSupersedesPreRev": "F",
+            "statusSecondary": "F",
+            "taskPlanReadyToExecute": "F",
+            "dmStatus": "WE",
+            "dmTypeCode": dmType.type.dmTypeCode,
+            "documentRevision": dmType.documentRevision,
+            "whoResp": userData.loginId,
+            "deptNumber": userData.deptResp,
+            "factoryCode": dmType.factoryCode ? dmType.factoryCode : null,
+            "programCode": dmType.programCode ? dmType.programCode : null,
+            "location": dmType.location ? dmType.location : null,
+            "dmDocumentToKeywordList": []
         };
         if (dmType.type.autoAssignDocAuthor === "T") {
             this.dmData.dmRecord.docAuthor = userData.loginId;
@@ -208,16 +208,16 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         this.defaultContacts = [];
 
         this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
+            "dmRecord": {},
+            "approvals": [],
+            "childDocs": [],
+            "customers": [],
+            "suppliers": [],
+            "items": [],
+            "released": null,
             "releasedList": [],
-            "history":      [],
-            "keyword":      [],
+            "history": [],
+            "keyword": [],
             "dmType":       {}
         };
 
@@ -227,16 +227,16 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
 
     clearDmData(): void {
         this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
+            "dmRecord": {},
+            "approvals": [],
+            "childDocs": [],
+            "customers": [],
+            "suppliers": [],
+            "items": [],
+            "released": null,
             "releasedList": [],
-            "history":      [],
-            "keyword":      [],
+            "history": [],
+            "keyword": [],
             "dmType":       {}
         };
     }

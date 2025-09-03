@@ -56,52 +56,52 @@ type selectType = {
         TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gdtPrimaryList: string[];
-    qtyTypeList: string[];
-    isDataModified: boolean;
-    critRecord: GtCalCriteriaExtendedType;
-    isToolNumberDisable: boolean;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    targetDisable: boolean;
-    negativeToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    dataLoading: boolean;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    inspectionLevelDesc: string;
-    skillLevelDesc: string;
-    numberRowsPerPiece: boolean;
-    getValue: Function;
-    dmTemplateAttachmentSettings: TipAttachmentSettings
-    visibleAttachmentSettings: TipAttachmentSettings;
-    EnableDataCapture: Function;
-    specificCalibrationQueryWarningMessage: string;
-    preloadQtyType: boolean;
-    toleranceControlDisable: boolean;
-    measurementReqDisable: boolean;
-    measurementShowDisable: boolean;
-    critDate: Date;
-    skillLevelElementArrayList: SelectionViewType[];
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: selectType[];
-    classCodeList: GClassCode[];
-    defectLocationList: GDefectLocation[];
-    defectLocationElementArrayList: selectType[];
-    methodList: GSamplePlans[];
-    methodElementArrayList: selectType[];
-    levelList: GSampleLevels[];
-    inspectionLevelList: GSampleLevels[];
-    okExecute: string;
-    isScreenReadOnly: boolean;
-    htmlEditor: dxHtmlEditor;
-    expanded: boolean;
-    drawRedBorder: boolean;
-    isRequired: boolean;
-    defaultCalibrationGridHelper: GridHelper;
+    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gdtPrimaryList: string[],
+    qtyTypeList: string[],
+    isDataModified: boolean,
+    critRecord: GtCalCriteriaExtendedType,
+    isToolNumberDisable: boolean,
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    targetDisable: boolean,
+    negativeToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    dataLoading: boolean,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    inspectionLevelDesc: string,
+    skillLevelDesc: string,
+    numberRowsPerPiece: boolean,
+    getValue: Function,
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    EnableDataCapture: Function,
+    specificCalibrationQueryWarningMessage: string,
+    preloadQtyType: boolean,
+    toleranceControlDisable: boolean,
+    measurementReqDisable: boolean,
+    measurementShowDisable: boolean,
+    critDate: Date,
+    skillLevelElementArrayList: SelectionViewType[],
+    skillLevelList: GInspSkillLevel[],
+    classCodeElementArrayList: selectType[],
+    classCodeList: GClassCode[],
+    defectLocationList: GDefectLocation[],
+    defectLocationElementArrayList: selectType[],
+    methodList: GSamplePlans[],
+    methodElementArrayList: selectType[],
+    levelList: GSampleLevels[],
+    inspectionLevelList: GSampleLevels[],
+    okExecute: string,
+    isScreenReadOnly: boolean,
+    htmlEditor: dxHtmlEditor,
+    expanded: boolean,
+    drawRedBorder: boolean,
+    isRequired: boolean,
+    defaultCalibrationGridHelper: GridHelper,
     defaultCalibrationGridConfig: TipGridConfig<GtCalCriteria>; 
 
     @ViewChild(GridComponent) defaultCalibrationDetailDataGrid: GridComponent;
@@ -168,32 +168,32 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     initAttachmentBars () {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "IP",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -207,9 +207,9 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     loadDataOnScreen () {
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
-            "critCode":     "DFLT",
+            "critCode": "DFLT",
             "businessUnit": this.userData.businessUnit,
-            "active":       true
+            "active": true
         };
         this.defaultCalibrationDetailService.getDefaultCalibrationList(params).subscribe(data=>{
             if (data.message) {
@@ -357,11 +357,11 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     loadInstructionMemoText(): Promise<void> {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.instMtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit,
-            "useHistory":   'T'
+            "useHistory": 'T'
         };
         return new Promise<void>((resolve) => {
             if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -387,7 +387,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
             resultElementArrayList.sort();
@@ -542,10 +542,10 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         //* Number(null) = Number("") = 0
         //* Empty field should not be replaced with 0.
         const processedValues = {
-            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target),
-            bilateralTolerance  : isNullOrEmptyString(this.critRecord.bilateralTolerance) ? NaN : Number(this.critRecord.bilateralTolerance),
-            negativeTolerance   : isNullOrEmptyString(this.critRecord.negativeTolerance) ? NaN : Number(this.critRecord.negativeTolerance),
-            positiveTolerance   : isNullOrEmptyString(this.critRecord.positiveTolerance) ? NaN : Number(this.critRecord.positiveTolerance)
+            target              !: isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target);
+            bilateralTolerance  !: isNullOrEmptyString(this.critRecord.bilateralTolerance) ? NaN : Number(this.critRecord.bilateralTolerance);
+            negativeTolerance   !: isNullOrEmptyString(this.critRecord.negativeTolerance) ? NaN : Number(this.critRecord.negativeTolerance);
+            positiveTolerance   !: isNullOrEmptyString(this.critRecord.positiveTolerance) ? NaN : Number(this.critRecord.positiveTolerance);
         }
 
         this.critRecord.target              = isNaN(processedValues.target) ? this.critRecord.target : this.convertToDecimalPlaces(processedValues.target);
@@ -577,7 +577,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     openDefaultCalibrationHistory () {
         if ( this.critRecord && this.critRecord.critCode ) {
             let params: GtCalCriteriahstRequestDTO = {
-                "critCode":     this.critRecord.critCode,
+                "critCode": this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.defaultCalibrationDetailService.getSpecificCalibrationHist(params).subscribe( data =>{
@@ -613,7 +613,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             "mode": "virtual"
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.defaultCalibrationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -629,7 +629,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
@@ -643,13 +643,13 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 }
 
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 doLogout = false;
                 break;
         }
@@ -658,9 +658,9 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     warnClickOK () {
         switch ( this.okExecute ) {
-            case "methodReset":
+            case "methodReset":;
                 break;
-            default:
+            default:;
                 break;
         }
         this.okExecute = null;

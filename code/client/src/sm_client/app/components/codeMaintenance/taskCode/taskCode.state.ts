@@ -14,7 +14,7 @@ import { TaskCode } from './taskCode.component'
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { TaskCode } from './taskCode.component'
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/taskcode'])
+// this.router.navigate(['/taskcode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('TaskCode')])
+// this.router.navigate([this.navigationService.getRouteForState('TaskCode')]);

@@ -30,17 +30,17 @@ import { Column } from 'devextreme/ui/data_grid';
     ]
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    modalParams: RiAuditTrailModalParams;
-    riIdentAuditGridContainer: string;
-    riIdentAuditGenericName: string;
-    riIdentAuditGridData: RiRecordAudit[];
-    riIdentAuditGridConfig: TipGridConfig<RiRecordAudit>;
-    riTransactAuditGridContainer: string;
-    riTransactAuditGenericName: string;
-    riTransactAuditGridConfig: TipGridConfig<RiTransactHist>;
-    riTransactAuditGridData: RiTransactHist[];
-    riIdentAuditGridHelper: GridHelper;
-    riTransactAuditGridHelper: GridHelper;
+    modalParams: RiAuditTrailModalParams,
+    riIdentAuditGridContainer: string,
+    riIdentAuditGenericName: string,
+    riIdentAuditGridData: RiRecordAudit[],
+    riIdentAuditGridConfig: TipGridConfig<RiRecordAudit>,
+    riTransactAuditGridContainer: string,
+    riTransactAuditGenericName: string,
+    riTransactAuditGridConfig: TipGridConfig<RiTransactHist>,
+    riTransactAuditGridData: RiTransactHist[],
+    riIdentAuditGridHelper: GridHelper,
+    riTransactAuditGridHelper: GridHelper,
     editReversalCommentMemoText: string;
     @ViewChild("riTransactAuditGrid") riTransactAuditGrid: GridComponent;
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
@@ -83,7 +83,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         }
 
         let params = {
-            "risn":         this.modalParams.risn,
+            "risn": this.modalParams.risn,
             "businessUnit": this.modalParams.businessUnit
         };
         this.riAuditTrailService.getRiRecordAuditList(params).subscribe(data => {
@@ -101,7 +101,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                     item.dateModified = item.dateModified ? dateToFrmtDateDetailedWithoutAmPm(item.dateModified) : null;
                 }
                 let params1 = {
-                    "receiverNum":  this.modalParams.receiverNum,
+                    "receiverNum":  this.modalParams.receiverNum;
                     "businessUnit": this.modalParams.businessUnit
                 };
                 this.riAuditTrailService.getRiTransactHistList(params1).subscribe(data1 => {
@@ -217,15 +217,14 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
 
     loadEditReversalCommentMemo(editReversalMtsn: number) {
         let params = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         editReversalMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": editReversalMtsn,
             "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
         };
 
-        this.riAuditTrailService.getMemoText( params )
-        .subscribe( data => {
-            this.editReversalCommentMemoText = data.text;
+        this.riAuditTrailService.getMemoText( params ).subscribe( data => {
+            this.editReversalCommentMemoText = data.text
         } );
     }
 }

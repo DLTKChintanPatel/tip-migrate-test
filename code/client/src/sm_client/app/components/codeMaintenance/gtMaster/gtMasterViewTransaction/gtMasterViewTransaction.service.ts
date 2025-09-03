@@ -13,267 +13,267 @@ export class GtMasterViewTransactionService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.ASSET_NUMBER
+                "caption": lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang.ASSET_TYPE
+                "caption": lang.ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   lang.ASSET_STATUS
+                "caption": lang.ASSET_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'inToolType',
-                "caption":   lang.IN_ASSET_TYPE
+                "caption": lang.IN_ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'outToolType',
-                "caption":   lang.OUT_ASSET_TYPE
+                "caption": lang.OUT_ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumStatus',
-                "caption":   lang.TRANSACTION_STATUS
+                "caption": lang.TRANSACTION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'outDate',
-                "dataType":  'datetime',
-                "caption":   lang.DATE_CHECKED_OUT
+                "dataType": 'datetime',
+                "caption": lang.DATE_CHECKED_OUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inDate',
-                "dataType":  'datetime',
-                "caption":   lang.DATE_CHECKED_IN
+                "dataType": 'datetime',
+                "caption": lang.DATE_CHECKED_IN
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   lang.CUSTODIAN
+                "caption": lang.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'inEmployee',
-                "caption":   lang.IN_EMP
+                "caption": lang.IN_EMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'inEmployeeWorkShift',
-                "caption":   lang.IN_EMP_WORK_SHIFT
+                "caption": lang.IN_EMP_WORK_SHIFT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployee',
-                "caption":   lang.OUT_EMP
+                "caption": lang.OUT_EMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployeeWorkShift',
-                "caption":   lang.OUT_EMP_WORK_SHIFT
+                "caption": lang.OUT_EMP_WORK_SHIFT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployeeSupervisor',
-                "caption":   lang.OUT_EMP_SUPERVISOR
+                "caption": lang.OUT_EMP_SUPERVISOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   lang.LAST_NAME
+                "caption": lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'outStockRoom',
-                "caption":   lang.OUT_STOCK_ROOM
+                "caption": lang.OUT_STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'inStockRoom',
-                "caption":   lang.IN_STOCK_ROOM
+                "caption": lang.IN_STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'outLocation',
-                "caption":   lang.OUT_STOCK_ROOM_LOCATION
+                "caption": lang.OUT_STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'inLocation',
-                "caption":   lang.IN_STOCK_ROOM_LOCATION
+                "caption": lang.IN_STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  'datetime',
-                "caption":   lang.DATE_OF_EXPECTED_RETURN
+                "dataType": 'datetime',
+                "caption": lang.DATE_OF_EXPECTED_RETURN
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   lang.MANUFACTURER
+                "caption": lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE
+                "caption": lang.FACTORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   lang.LOCATION
+                "caption": lang.LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'parentToolNum',
-                "caption":   lang.PARENT_TOOL_NUMBER
+                "caption": lang.PARENT_TOOL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'vNumber',
-                "caption":   lang.SUPPLIER
+                "caption": lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'vName',
-                "caption":   lang.SUPPLIER_NAME
+                "caption": lang.SUPPLIER_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption": lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
+                "caption": lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption": lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'inPrimaryLocContact',
-                "caption":   lang.IN_PRIMARY_LOC_CONTACT
+                "caption": lang.IN_PRIMARY_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inSecondaryLocContact',
-                "caption":   lang.IN_SECONDARY_LOC_CONTACT
+                "caption": lang.IN_SECONDARY_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inAlternateLocContact',
-                "caption":   lang.IN_ALTERNATE_LOC_CONTACT
+                "caption": lang.IN_ALTERNATE_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inPrimaryGtLocContact',
-                "caption":   lang.IN_PRIMARY_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.IN_PRIMARY_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inSecondaryGtLocContact',
-                "caption":   lang.IN_SECONDARY_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.IN_SECONDARY_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'inAlternateGtLocContact',
-                "caption":   lang.IN_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.IN_ALTERNATE_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outPrimaryLocContact',
-                "caption":   lang.OUT_PRIMARY_LOC_CONTACT
+                "caption": lang.OUT_PRIMARY_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outSecondaryLocContact',
-                "caption":   lang.OUT_SECONDARY_LOC_CONTACT
+                "caption": lang.OUT_SECONDARY_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outAlternateLocContact',
-                "caption":   lang.OUT_ALTERNATE_LOC_CONTACT
+                "caption": lang.OUT_ALTERNATE_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outPrimaryGtLocContact',
-                "caption":   lang.OUT_PRIMARY_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.OUT_PRIMARY_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outSecondaryGtLocContact',
-                "caption":   lang.OUT_SECONDARY_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.OUT_SECONDARY_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'outAlternateGtLocContact',
-                "caption":   lang.OUT_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+                "caption": lang.OUT_ALTERNATE_STOCK_ROOM_LOC_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   lang.CUSTOMER_NAME
+                "caption": lang.CUSTOMER_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   lang.OWNING_CONTRACT
+                "caption": lang.OWNING_CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDoc',
-                "caption":   lang.AUTHORIZING_DOCUMENT_NO
+                "caption": lang.AUTHORIZING_DOCUMENT_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_OF_AUTHORIZING_DOCUMENT
+                "dataType": 'date',
+                "caption": lang.DATE_OF_AUTHORIZING_DOCUMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_CONTRACT_POSTED
+                "dataType": 'date',
+                "caption": lang.DATE_CONTRACT_POSTED
             },
             {
                 "alignment": 'center',
                 "dataField": 'receivingDocument',
-                "caption":   lang.RECEIVING_DOCUMENT
+                "caption": lang.RECEIVING_DOCUMENT
             }
         ];
         return columns;

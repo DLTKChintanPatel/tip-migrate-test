@@ -27,17 +27,17 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         FormsModule,
         LocationFindFormComponent,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncNcToChRelationService: NcNcToChRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
+    ncNcToChRelationService: NcNcToChRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
     findFormLoaded : {
-        locateCode?: boolean,
+        locateCode?!: boolean;
     } = {};
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -47,7 +47,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         this.locationFindFormComponent.componentSetter(element);
     }
 
-    record: NCToCHRelationRequestDTO;
+    record: NCToCHRelationRequestDTO,
     ncNumberMRUValues: string[];
     constructor(ncNcToChRelationService: NcNcToChRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -115,9 +115,8 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent()
-        .then( component => {
-            component.showFindForm(findFormParams)
+        this.locationFindFormComponent.loadComponent().then( component => {
+            component.showFindForm(findFormParams);
         })
     }
 

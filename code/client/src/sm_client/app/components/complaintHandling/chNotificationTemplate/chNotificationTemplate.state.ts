@@ -9,11 +9,11 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 
   name: "app.chnotificationtemplate",
   url: "/chnotificationtemplate",
-  component: ChNotificationTemplate,
+  component: ChNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chnotificationtemplate'])
+// this.router.navigate(['/chnotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('chNotificationTemplate')]);

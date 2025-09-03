@@ -42,14 +42,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    displaySpecInstDetail: boolean;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    detailsState: string;
-    listState: string;
-    customDataCaptureView: any;
-    elementsToSuppress: any;
-    updatedOpSteps: any;
+    displaySpecInstDetail: boolean,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    detailsState: string,
+    listState: string,
+    customDataCaptureView: any,
+    elementsToSuppress: any,
+    updatedOpSteps: any,
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -196,15 +196,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     getInstructionText() {
         if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.workInstructions.specificInstructions.specInstMtsn,
                 "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
-                    .subscribe(data => {
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)).subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
@@ -232,20 +231,20 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     createSpecInstruction() {
         this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedOperationStep.workOrder;
         let params: any = {
-            "operationCode":         this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.operationCode : null,
-            "stepOrder":             this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrder : null,
-            "stepOrderSub":          this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrderSub : null,
-            "partNumber":            this.domain.workInstructions.header.partNumber ? this.domain.workInstructions.header.partNumber : null,
-            "workOrder":             this.domain.workInstructions.header.workOrder ? this.domain.workInstructions.header.workOrder : null,
-            "partRevision":          this.domain.workInstructions.header.partRevision  ? this.domain.workInstructions.header.partRevision : null,
-            "attachmentGrp":         ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrp) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            "operationCode": this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.operationCode : null,
+            "stepOrder": this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrder : null,
+            "stepOrderSub": this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrderSub : null,
+            "partNumber": this.domain.workInstructions.header.partNumber ? this.domain.workInstructions.header.partNumber : null,
+            "workOrder": this.domain.workInstructions.header.workOrder ? this.domain.workInstructions.header.workOrder : null,
+            "partRevision": this.domain.workInstructions.header.partRevision  ? this.domain.workInstructions.header.partRevision : null,
+            "attachmentGrp": ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrp) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
             "attachmentGrpViewable": ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
-            "businessUnit":          this.userData.businessUnit,
-            "snSpecInstructionsPk":  0,
-            "RStatus":               "A",
-            "planNumber":            this.domain.workInstructions.header.planNumber ? this.domain.workInstructions.header.planNumber : null,
-            "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
-            "changeEventNum":        this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0,
+            "businessUnit": this.userData.businessUnit,
+            "snSpecInstructionsPk": 0,
+            "RStatus": "A",
+            "planNumber": this.domain.workInstructions.header.planNumber ? this.domain.workInstructions.header.planNumber : null,
+            "planRevision": this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
+            "changeEventNum": this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0
         };
 
         this.domain.workInstructions.specificInstructionsHeader = params;
@@ -255,7 +254,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (this.domain.workInstructions.queryType == 'routing') {
             params = {
                 ...params,
-                "routeCode":   this.domain.workInstructions.header.routeCode ? this.domain.workInstructions.header.routeCode : null,
+                "routeCode": this.domain.workInstructions.header.routeCode ? this.domain.workInstructions.header.routeCode : null,
                 "routeNumber": this.domain.workInstructions.header.routingNumber ? this.domain.workInstructions.header.routingNumber : null
             };
             this.concatenateAllSpecificInstructions();
@@ -273,14 +272,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 0) {
             let requestDTOs = this.domain.workInstructions.specificInstructionList.map(inst => {
                 return {
-                    "moduleFk":   inst.snSpecInstructionsPk,
-                    "moduleRev":  inst.specInstRev,
+                    "moduleFk": inst.snSpecInstructionsPk,
+                    "moduleRev": inst.specInstRev,
                     "moduleName": "SNS",
                     "screenName": "specificInstructions"
-                };
+                }
             });
             let params = {
-                "requestDTOs":  requestDTOs,
+                "requestDTOs": requestDTOs,
                 "businessUnit": this.userData.businessUnit
             };
             if (params.requestDTOs && params.requestDTOs.length > 0) {
@@ -298,7 +297,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             data.responseDTOList.forEach(response => {
                                 if (response.elements && response.elements.length > 0) {
                                     response.elements.forEach(element => {
-                                        element.embeddedHtml = true;
+                                        element.embeddedHtml = true,
                                         element.isVisible = true;
                                         element.isReadOnly = true;
                                         this.domain.customDataCaptureView.findIndex(cust => cust.elementId == element.elementId);
@@ -306,7 +305,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                                             this.domain.customDataCaptureView.push(element);
                                         } else {
                                             this.elementsToSuppress.push({
-                                                "elementId":          element.elementId,
+                                                "elementId": element.elementId,
                                                 "firstInstanceAdded": false
                                             });
                                         }
@@ -340,7 +339,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
-        && this.isEditableBasedOnHoldStep()
+        && this.isEditableBasedOnHoldStep();
         && this.isEditableBasedOnOpStep();
     }
 
@@ -359,8 +358,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                  || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
                  || (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.header && (this.domain.workInstructions.specificInstructionsHeader.workOrder && this.domain.workInstructions.specificInstructionsHeader.workOrder === this.domain.workInstructions.header.workOrder && this.domain.workInstructions.queryType != 'routing'))
                  || (this.domain.workInstructions.queryType == 'routing' && this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber !== 0)
-                 || this.hasChangeEventParent()
-                 || !this.isEditableBasedOnHoldStep()
+                 || this.hasChangeEventParent();
+                 || !this.isEditableBasedOnHoldStep();
                  || !this.isEditableBasedOnOpStep();
     }
 
@@ -386,19 +385,19 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     copyHeaderSpecificInstruction() {
         let params = {
-            "operationCode":         this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.operationCode : null,
-            "stepOrder":             this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrder : null,
-            "stepOrderSub":          this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrderSub : null,
-            "partNumber":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.partNumber : null,
-            "workOrder":             this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.workOrder : null,
-            "partRevision":          this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.partRevision : null,
-            "routeCode":             this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeCode : null,
-            "routeNumber":           this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeNumber : null,
-            "attachmentGrp":         0,
+            "operationCode": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.operationCode : null,
+            "stepOrder": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrder : null,
+            "stepOrderSub": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrderSub : null,
+            "partNumber": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.partNumber : null,
+            "workOrder": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.workOrder : null,
+            "partRevision": this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.partRevision : null,
+            "routeCode": this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeCode : null,
+            "routeNumber": this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeNumber : null,
+            "attachmentGrp": 0,
             "attachmentGrpViewable": 0,
-            "businessUnit":          this.userData.businessUnit,
-            "snSpecInstructionsPk":  0,
-            "RStatus":               "A"
+            "businessUnit": this.userData.businessUnit,
+            "snSpecInstructionsPk": 0,
+            "RStatus": "A"
         };
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.specificInstructionsHeaderText = "";
@@ -420,12 +419,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             }
 
             let params: any = {
-                "isSpecificInstructionDetailUpdated":  true,
-                "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true : false,
-                "specificInstructionCommentText":      this.updateHtml5ToSave(),
-                "snSpecificInstruction":               this.domain.workInstructions.specificInstructionsHeader,
-                "attachmentGrpList":                   this.domain.attachmentGrpList,
-                "visibleAttachmentGrpList":            this.domain.visibleAttachmentGrpList,
+                "isSpecificInstructionDetailUpdated": true,
+                "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true !: false;
+                "specificInstructionCommentText": this.updateHtml5ToSave(),
+                "snSpecificInstruction": this.domain.workInstructions.specificInstructionsHeader,
+                "attachmentGrpList": this.domain.attachmentGrpList,
+                "visibleAttachmentGrpList": this.domain.visibleAttachmentGrpList
             };
 
             this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body))
@@ -529,7 +528,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     requestServerToDeleteSpecificInstruction() {
         let params = {
-            "specInstructions": this.domain.workInstructions.specificInstructions,
+            "specInstructions": this.domain.workInstructions.specificInstructions
         };
         this.angularDataService.deletespecificinstructiondata(params).pipe(map(response => response.body))
             .subscribe(data => {
@@ -561,7 +560,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     openOperationFindForm() {
         this.findFormParams =  {
-            "appliesTo": [ "APPLIES_TO_ROUTING" ],
+            "appliesTo": [ "APPLIES_TO_ROUTING" ]
         }
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -614,15 +613,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.domain.workInstructions.selectedOperationStep.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
         this.updatedOpSteps.push(this.domain.workInstructions.selectedOperationStep);
         let params = {
-            "businessUnit":         this.userData.businessUnit,
-            "isNew":                false,
-            "workOrderRecord":      this.convertDatesForServer(lodash.cloneDeep(this.domain.workInstructions.selectedWo)),
+            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
+            "workOrderRecord": this.convertDatesForServer(lodash.cloneDeep(this.domain.workInstructions.selectedWo)),
             "woOperationStepsList": this.updatedOpSteps,
-            "skipSpecificRouting":  true,
+            "skipSpecificRouting": true
         };
         params.workOrderRecord.workOrderRevision = -1;
-        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -682,7 +680,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     updateWorkOrder() {
         if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
             let params = {
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
+                "workOrder": this.domain.workInstructions.selectedWo.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getWorkOrder(params).pipe(map(response => response.body)).subscribe(data => {
@@ -759,13 +757,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.specificInstructionList.forEach(instruction => {
                 if (instruction.specInstMtsn && instruction.specInstMtsn != 0 ) {
                     let memoTextReqDto = {
-                        "moduleType":   "SN",
-                        "rStatus":      "A",
-                        "mtsn":         instruction.specInstMtsn,
+                        "moduleType": "SN",
+                        "rStatus": "A",
+                        "mtsn": instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)))
-                        .then(data => {
+                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))).then(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?
                                     data.memoHtml : this.suppressElementIfNeeded(data.memoHtml);

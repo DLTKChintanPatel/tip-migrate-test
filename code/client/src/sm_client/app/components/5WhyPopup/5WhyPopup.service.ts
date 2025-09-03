@@ -6,7 +6,7 @@ import { Common5WhyPopupResponseDTO } from 'src/sm_client/app/common/dataservice
 import { Get5WhyPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class Popup5WhyService {
 

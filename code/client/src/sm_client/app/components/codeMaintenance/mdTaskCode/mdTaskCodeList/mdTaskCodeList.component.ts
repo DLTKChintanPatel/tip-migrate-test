@@ -24,16 +24,16 @@ import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, DxRadioGroupModule]
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    mdTaskCodeListService: MdTaskCodeListService;
-    domain: MdTaskCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    mdTaskCodeListService: MdTaskCodeListService,
+    domain: MdTaskCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GTaskCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     taskPlanCompletionRadioItems: BasicDropdownElement[];
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
-        mdTaskCodeDomain: MdTaskCodeDomain, 
+        mdTaskCodeDomain: MdTaskCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("mdTaskCodeList", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 
@@ -54,11 +54,11 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
         this.taskPlanCompletionRadioItems = [
             {
                 "id": "P",
-                "name": this.getVariMessage('PRE_APPROVAL')
+                "name": this.getVariMessage('PRE_APPROVAL');
             }, 
             {
                 "id": "T",
-                "name": this.getVariMessage('POST_APPROVAL')
+                "name": this.getVariMessage('POST_APPROVAL');
             }
     ];
     }

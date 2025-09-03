@@ -41,7 +41,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,        FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -58,26 +58,26 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsActionPendingService: CaReportsActionPendingService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    caNumberMRUValues: string [];
-    partNumberMRUValues: string [];
-    commodityCodeMRUValues: string [];
-    locationMRUValues: string [];
-    supplierMRUValues: string [];
-    customerNumberMRUValues: string [];
-    poNumberMRUValues: string [];
-    contractMRUValues: string [];
-    factoryCodeMRUValues: string [];
-    assignedToMRUValues: string [];
-    projectMRUValues: string [];
-    workCenterMRUValues: string [];
-    programCodeMRUValues: string [];
-    caTypes: string[];
+    caReportsActionPendingService: CaReportsActionPendingService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    caNumberMRUValues: string [],
+    partNumberMRUValues: string [],
+    commodityCodeMRUValues: string [],
+    locationMRUValues: string [],
+    supplierMRUValues: string [],
+    customerNumberMRUValues: string [],
+    poNumberMRUValues: string [],
+    contractMRUValues: string [],
+    factoryCodeMRUValues: string [],
+    assignedToMRUValues: string [],
+    projectMRUValues: string [],
+    workCenterMRUValues: string [],
+    programCodeMRUValues: string [],
+    caTypes: string[],
     record: QueryValues = {};
 
     locationFindFormComponent: LocationFindFormComponent;
@@ -228,8 +228,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
 
     validateDate() {
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });
             return false;
@@ -304,32 +303,32 @@ export class CaReportsActionPending extends CaReportsCommonController implements
             status.push(this.record.caStatus[i].value);
         }
         let params: CaReportsActionPendingRequestDTO = {
-            "caTypes":             this.record.caType,
-            "dateCreatedFrom":     this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
-            "dateCreatedTo":       this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
-            "caNumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caSupplierPn":        this.record.caSupplierPn != undefined ? this.record.caSupplierPn : "",
-            "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":         this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caPartStandardCost":  this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : null,
-            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caPo":                this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":          this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":           this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":            status,
-            "reportOption":        this.record.reportOption,
-            "showSqlQuery":        this.record.showSqlQuery,
-            "includeInactive":     this.record.includeInactive,
-            "businessUnit":        this.userData.businessUnit,
-            "isReportTypePDF":     this.domain.reportType == "EXCEL" ? false : true,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "caTypes": this.record.caType,
+            "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "dateCreatedTo": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
+            "caNumber":            this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "caSupplierPn":        this.record.caSupplierPn != undefined ? this.record.caSupplierPn !: "";
+            "caPn":                this.record.caPn != undefined ? this.record.caPn !: "";
+            "caCommodity":         this.record.caCommodity != undefined ? this.record.caCommodity !: "";
+            "caPartStandardCost":  this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost !: null;
+            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "caPo":                this.record.caPo != undefined ? this.record.caPo !: "";
+            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "caContract":          this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":           this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "caStatus": status,
+            "reportOption": this.record.reportOption,
+            "showSqlQuery": this.record.showSqlQuery,
+            "includeInactive": this.record.includeInactive,
+            "businessUnit": this.userData.businessUnit,
+            "isReportTypePDF":     this.domain.reportType == "EXCEL" ? false !: true;
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

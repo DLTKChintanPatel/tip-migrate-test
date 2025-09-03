@@ -15,7 +15,7 @@ import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegrat
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeIntegrationIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

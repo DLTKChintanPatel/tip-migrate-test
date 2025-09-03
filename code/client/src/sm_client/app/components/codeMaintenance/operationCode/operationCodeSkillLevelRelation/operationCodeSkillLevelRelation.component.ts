@@ -38,23 +38,23 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         InspectionSkillLevelFindFormComponent
     ],  })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
-    angularDataService : AngularDataService; 
-    vari : any[];
-    domain : OperationCodeDomain;
-    messageDialogBoxService : MessageDialogBoxService;
-    navigationService : NavigationService;
-    tipSharedService : TipSharedService;
-    qyeryButton: boolean;
-    isDataModified: boolean;
-    operationCodeSkillLevelRelationListGridContainer: string;
-    operationCodeSkillLevelRelationListGenericName: string;
-    operationCodeSkillRelationListData: OperationSkillRelationDTO[];
-    currentBuData: ParentChileBuListResponseDTO;
-    deleteDisbaleForSkillLevelBu: boolean;
-    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>;
-    gridHelper: GridHelper;
-    screenIsViewOnly: boolean;
+    operationCodeSkillLevelRelationService !: OperationCodeSkillLevelRelationService;
+    angularDataService !: AngularDataService;
+    vari !: any[];
+    domain !: OperationCodeDomain;
+    messageDialogBoxService !: MessageDialogBoxService;
+    navigationService !: NavigationService;
+    tipSharedService !: TipSharedService;
+    qyeryButton: boolean,
+    isDataModified: boolean,
+    operationCodeSkillLevelRelationListGridContainer: string,
+    operationCodeSkillLevelRelationListGenericName: string,
+    operationCodeSkillRelationListData: OperationSkillRelationDTO[],
+    currentBuData: ParentChileBuListResponseDTO,
+    deleteDisbaleForSkillLevelBu: boolean,
+    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>,
+    gridHelper: GridHelper,
+    screenIsViewOnly: boolean,
     originalSkillRelationData: OperationSkillRelationDTO[];
     @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
@@ -233,9 +233,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-                "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
-                "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
-                "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
+                "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit,
+                "planNumber": this.domain.currentSelectedOperationRecord.planNumber,
+                "planRevision": this.domain.currentSelectedOperationRecord.planRevision
             };
             this.operationCodeSkillLevelRelationService.getOperationSkillRelationList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -269,8 +269,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
            // self = this;
             let isSkillLevelExist = false;
             let duplicateSkill = "";
-            parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
+            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
+                for (let i = 0; i < this.operationCodeSkillRelationListData.length; i++) {
                     if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel
                         && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.businessUnit) {
                         isSkillLevelExist = true;
@@ -286,18 +286,18 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                showModal("#operationCodeSkillRelationWarningModal");
             } else {
                 //save grid data
-                for ( let i = 0;i < selectedRows.length;i++ ) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let opCodeToSkillRel = {
-                        "skillLevel":          selectedRows[i].skillLevel,
-                        "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-                        "businessUnit":        this.userData.businessUnit,
-                        "origBusinessUnit":    selectedRows[i].businessUnit,
+                        "skillLevel": selectedRows[i].skillLevel,
+                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": selectedRows[i].businessUnit,
                         "GOperationToSkillPk": 0
                     };
                     let desc = selectedRows[i].skillDesc;
                     let element = {
                         "gOperationToSkill": opCodeToSkillRel,
-                        "skillDesc":         desc
+                        "skillDesc": desc
                     };
                     this.operationCodeSkillRelationListData.push( element );
                 }
@@ -310,12 +310,12 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         if ( this.isDataModified ) {
             this.domain.currentSelectedOperationRecord.operationCode = this.domain.currentSelectedOperationRecord.operationCode.toUpperCase();
             let params = {
-                "isOperationCodeDetailUpdated":   false,
+                "isOperationCodeDetailUpdated": false,
                 "isOpCodeToSkillLevelRelUpdated": true,
                 "isOpCodeToDefectCodeRelUpdated": false,
-                "operationRecord":                this.domain.currentSelectedOperationRecord,
-                "opeartionCodeToSkillLevelList":  this.operationCodeSkillRelationListData,
-                "operationCodeToDefectCodeList":  []
+                "operationRecord": this.domain.currentSelectedOperationRecord,
+                "opeartionCodeToSkillLevelList": this.operationCodeSkillRelationListData,
+                "operationCodeToDefectCodeList": []
             };
             this.operationCodeSkillLevelRelationService.saveOrUpdateOperationCodeData( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -370,8 +370,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -382,8 +382,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 this.saveData();
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {

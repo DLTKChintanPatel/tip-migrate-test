@@ -22,6 +22,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ],
     exports: [
         FactoryFindFormComponent
-    ],
+    ]
 })
 export class FactoryFindFormModule { }

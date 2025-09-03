@@ -185,59 +185,59 @@ export type WorkFlowDataType = {
     reworkStepOrderSub?: number;
 }
 export class NonconformanceCommonController extends BaseComponentController {
-    siState: string;
+    siState: string,
     ncRecord: ExtendedNonconform = {};
-    ncLineItem: NcLineItem;
-    gDllFormsRec: GDllForms;
-    popup67Obj: NcCostPopup;
-    goingToStateWithoutSaving: string;
-    goingToStateParam: any;
-    alreadyWarnedForClockOn: boolean;
-    doExtendChecks: boolean;
-    currentWorkflow: WorkFlowDataType;
-	customElementData: any;
+    ncLineItem: NcLineItem,
+    gDllFormsRec: GDllForms,
+    popup67Obj: NcCostPopup,
+    goingToStateWithoutSaving: string,
+    goingToStateParam: any,
+    alreadyWarnedForClockOn: boolean,
+    doExtendChecks: boolean,
+    currentWorkflow: WorkFlowDataType,
+	customElementData: any,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    customElementMemoUpdating: boolean;
-    saveCustomDataFromOtherModule: boolean;
-    customDataDivArray: TipQaUiElementId[];
-    ncType: NcTypeExtDTO;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    NCDrawerView: TipQaUiElement[] = [];
-    popupView: TipQaUiElement[] = [];
-	isFromNcUIConfig: boolean;
-    refToMemoText: string;
+    customElementMemoUpdating: boolean,
+    saveCustomDataFromOtherModule: boolean,
+    customDataDivArray: TipQaUiElementId[],
+    ncType: NcTypeExtDTO,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    NCDrawerView: TipQaUiElement[] = [],
+    popupView: TipQaUiElement[] = [],
+	isFromNcUIConfig: boolean,
+    refToMemoText: string,
     customElementDataByLetter: Map<string, any>;
-    validData: boolean;
-    focusId: string
-    originalNCDrawerView: TipQaUiElement[] = [];
-	ncTypeSetupDomain: NcTypeSetupDomain;
-    hasDestroyedSerial: boolean;
-    ncData: ExtendedNonconformanceDTO;
-    ncDataCopy: ExtendedNonconformanceDTO;
-    ncPwAdmin: NcPwadmin;
-    sortableOptionsNCDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
+    validData: boolean,
+    focusId: string,
+    originalNCDrawerView: TipQaUiElement[] = [],
+	ncTypeSetupDomain: NcTypeSetupDomain,
+    hasDestroyedSerial: boolean,
+    ncData: ExtendedNonconformanceDTO,
+    ncDataCopy: ExtendedNonconformanceDTO,
+    ncPwAdmin: NcPwadmin,
+    sortableOptionsNCDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictOptions,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: SupplierRestrictOptions;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
-	internalUser: boolean;
+	internalUser: boolean,
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    fiveWhyPopUpTitle: string;
-    moduleName: string;
-    dmWhereUsedDataChanged: boolean;
-    recordLockIsProcessing: boolean = false;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
-	ncLineItemOrig: NcLineItem;
+    fiveWhyPopUpTitle: string,
+    moduleName: string,
+    dmWhereUsedDataChanged: boolean,
+    recordLockIsProcessing: boolean = false,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
+	ncLineItemOrig: NcLineItem,
     combinedArrayOfAllSection: TipQaUiElement[][];    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private router: Router) {
@@ -269,7 +269,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return Promise.resolve(true);
         }
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -289,7 +289,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     getCAPwAdmin(): void {
         if (this.objectIsEmpty(this.domain.caPwAdmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
@@ -303,7 +303,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getUserHasEditAccess(): boolean {
-        return (!this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
+        return (!this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
             && !this.isShopFloorNcViewOnly();
     }
 
@@ -340,8 +340,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (ncsn) {
             let params: NonconformanceGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "ncsn":         ncsn,
+                "loginId": this.userData.loginId,
+                "ncsn": ncsn
             };
 
             return firstValueFrom(this.nonconformanceService.nonconformanceLock(params)).then( data => {
@@ -377,9 +377,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.nonconformanceService.updateRecordLockWithNewSession(params)).then(data => {
@@ -441,16 +441,16 @@ export class NonconformanceCommonController extends BaseComponentController {
             if (!row.isNcViewOnly) {
                 row.isNcViewOnly = (
                     !this.domain.userHasEditAccess ||
-                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true : false ||
+                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true !: false ||;
                     !this.domain.relatedNcTypeAllowsEdit;
             }
             let request: NonconformanceGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           row.ncsn,
-                "ncnumber":       row.ncNumber,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "ncsn": row.ncsn,
+                "ncnumber": row.ncNumber,
                 "securityGroups": this.userData.securityGroups,
-                "isNcViewOnly":   row.isNcViewOnly
+                "isNcViewOnly": row.isNcViewOnly
             };
             return firstValueFrom(this.nonconformanceService.getNcRecord(request));
         }
@@ -545,9 +545,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (ncsn != 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "ncsn":         ncsn,
-                "moduleCode":   "NC"
+                "loginId": this.userData.loginId,
+                "ncsn": ncsn,
+                "moduleCode": "NC"
             };
 
             this.nonconformanceService.unlockNc(params, cleanup).subscribe();
@@ -561,9 +561,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       ncsn,
-            "moduleCode":   "NC"
+            "loginId": this.userData.loginId,
+            "lockSN": ncsn,
+            "moduleCode": "NC"
         };
         return firstValueFrom(this.nonconformanceService.recordLockStatus(params)).then( data => {
             if (data) {
@@ -610,12 +610,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             }, true);
         }
     }
@@ -731,9 +731,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     getNcPopup67Data() {
         let params: NcCostPopupRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "ncLetter":     this.ncLineItem.ncLetter,
-            "lineNumber":   this.ncLineItem.lineNumber
+            "ncsn": this.ncRecord.ncsn,
+            "ncLetter": this.ncLineItem.ncLetter,
+            "lineNumber": this.ncLineItem.lineNumber
         };
         this.nonconformanceService.getNcPopup67Data(params)
             .subscribe(data => {
@@ -753,8 +753,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -763,8 +762,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent()
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
     }
@@ -819,7 +817,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
-        for (let i = 0; i < dataToSave.length; ++i) {
+        for (let i = 0, i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
         let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
@@ -827,12 +825,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (ncsn && this.domain.isCustomDataLoading != true) {
             let params: NcCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "ncsn":               ncsn,
-                "screenName":         this.name,
-                "ncLetter":           ncLetter,
-                "ncLine":             ncLine
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "ncsn": ncsn,
+                "screenName": this.name,
+                "ncLetter": ncLetter,
+                "ncLine": ncLine
             };
             return firstValueFrom(this.nonconformanceService.saveCustomElementDataForNc(params)).then(data => {
                 if (data.message) {
@@ -889,20 +887,20 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled'://TODO
+                        case 'timeControlled'!: //TODO;
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                             // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                             // data.elapsedTime = this.customElementData.get(key)? this.frmtDateDetailedToDate( this.customElementData.get(key), true ) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -924,13 +922,13 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             });
             let params: NcWorkflowHoldStatusRequestDTO = {
-                "workOrder":     ncRecord.workOrder,
+                "workOrder": ncRecord.workOrder,
                 "operationCode": ncRecord.operationCode,
-                "stepOrder":     ncRecord.stepOrder,
-                "stepOrderSub":  ncRecord.stepOrderSub,
-                "serialList":    serialList,
-                "moduleType":    "NC",
-                "businessUnit":  this.userData.businessUnit
+                "stepOrder": ncRecord.stepOrder,
+                "stepOrderSub": ncRecord.stepOrderSub,
+                "serialList": serialList,
+                "moduleType": "NC",
+                "businessUnit": this.userData.businessUnit
             };
             return this.domain.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
@@ -953,12 +951,12 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Load custom element in screen */
     loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void>  {
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     this.ncType.ncTypePk,
-            "moduleRev":    this.ncType.typeRev,
-            "moduleSn":     this.ncRecord ? this.ncRecord.ncsn : 0,
+            "moduleFk": this.ncType.ncTypePk,
+            "moduleRev": this.ncType.typeRev,
+            "moduleSn": this.ncRecord ? this.ncRecord.ncsn : 0,
             "businessUnit": this.ncRecord ? this.ncRecord.businessUnit : "",
-            "moduleName":   "NC",
-            "screenName":   this.name
+            "moduleName": "NC",
+            "screenName": this.name
         };
         // this.customDataCaptureView = [];
         this.customElementData = {};
@@ -1114,11 +1112,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         //No need to call if there are no custom elements in screen
         if (this.ncRecord && this.ncRecord.ncsn && !listNullOrEmpty(elementIdList)) {
             let params: NcCustomDataGetRequestDTO = {
-                "elementId":    elementIdList,
-                "ncsn":         this.ncRecord.ncsn,
-                "screenName":   this.name,
-                "ncLetter":     ncLetter,
-                "ncLine":       ncLine,
+                "elementId": elementIdList,
+                "ncsn": this.ncRecord.ncsn,
+                "screenName": this.name,
+                "ncLetter": ncLetter,
+                "ncLine":       ncLine;
                 "businessUnit": this.ncRecord.businessUnit
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
@@ -1149,35 +1147,35 @@ export class NonconformanceCommonController extends BaseComponentController {
             for (let value of this.lookUpUIElementById.values()) {
                 if (elementIdList[i] == value.elementId) {
                     switch (value.elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
-                        case 'receiverInterface':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
+                        case 'receiverInterface':;
                             this.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.customElementData[elementIdList[i]] = "";
                             if (value.attachmentSettings) {
                                 value.attachmentSettings.attachmentGrp = 0;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.customElementData[elementIdList[i]] = "";
                             this.customElementData[elementIdList[i] + 'ev2'] = "";
                             this.customElementData[elementIdList[i] + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -1215,7 +1213,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                             });
                                         } else {
                                             this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                customElementData[dataFromDb[i].elementId] = data.text,
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating = false;
                                             });
@@ -1231,7 +1229,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                         if (isfromOtherModule) {
                                             this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                 "NC", this.userData.businessUnit).then(data => {
-                                                value.attachmentSettings.attachmentGrp = data;
+                                                value.attachmentSettings.attachmentGrp = data
                                             });
                                         } else {
                                             value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
@@ -1239,20 +1237,20 @@ export class NonconformanceCommonController extends BaseComponentController {
                                     }
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
+                            case 'date':;
+                            case 'datetime':;
+                            case 'datetimewithstamp':;
                                 customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -1266,9 +1264,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     getMemoTextByMtsnFromOtheModule(mtsn: number, moduleName: string): Promise<MemoResponseDTO> {
         let ncParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   moduleName,
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": moduleName,
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.nonconformanceService.getMemoText(ncParams)).then(data => {
             if (data) {
@@ -1281,26 +1279,26 @@ export class NonconformanceCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let ncParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'NC',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'NC',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.nonconformanceService.getMemoText(ncParams)).then(data => {
-            return data ? data : null;
+            return data ? data !: null;
         });
     }
 
     getAttachmentSettings(isFieldsReadOnly: boolean): TipAttachmentSettings  {
         let attachmentSetting: TipAttachmentSettings = {
-            "isViewOnly":          isFieldsReadOnly,
-            "moduleType":          "NC",
+            "isViewOnly": isFieldsReadOnly,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -1317,7 +1315,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         this.customElementDataByLetter = new Map();
-        for ( let i = 0; i < ncLines.length;i++ ) {
+        for (let i = 0; i < ncLines.length; i++) {
             let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push(promise);
         }
@@ -1340,11 +1338,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         //No need to call if there are no custom elements in screen
         if (this.ncRecord && this.ncRecord.ncsn && !listNullOrEmpty(elementIdList)) {
             let params: NcCustomDataGetRequestDTO = {
-                "elementId":    elementIdList,
-                "ncsn":         this.ncRecord.ncsn,
-                "screenName":   this.name,
-                "ncLetter":     ncLetter,
-                "ncLine":       ncLine,
+                "elementId": elementIdList,
+                "ncsn": this.ncRecord.ncsn,
+                "screenName": this.name,
+                "ncLetter": ncLetter,
+                "ncLine": ncLine,
                 "businessUnit": this.ncRecord.businessUnit
             };
             return firstValueFrom(this.nonconformanceService.getSavedCustomElementDataForNc(params)).then(data => {
@@ -1364,7 +1362,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     isCustomElementValid(element: TipQaUiElement): void {
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
         let customElementData = this.customElementDataByLetter.get(key);
-        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1401,13 +1399,13 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.ncType.ncTypePk,
-                "moduleRev":         this.ncType.typeRev,
-                "moduleName":        "NC",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": this.ncType.ncTypePk,
+                "moduleRev": this.ncType.typeRev,
+                "moduleName": "NC",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.nonconformanceService.updateRecordsToElementsRelation(params).subscribe(data => {
                 if (data.message) {
@@ -1491,11 +1489,10 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "NC"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -1523,9 +1520,9 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
         let request: NCTypeTaskPLanTemplateRequestDTO = {
-            "ncType":           this.ncData.ncType,
+            "ncType": this.ncData.ncType,
             "dispositionCodes": [],
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
             request.dispositionCodes.push(dispCodes.disCode);
@@ -1569,7 +1566,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
         this.ncRecord = this.domain.getNcData().ncRecord;
-        return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F')
+        return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F');
         && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
     }
 
@@ -1614,7 +1611,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     isEligibleToInitUpdateTC(ncLineItem: NcLineItem, dispCodeList: GDispCodes[]): boolean  {
-        return this.checkCommonEligibilityToUpdateConfig()
+        return this.checkCommonEligibilityToUpdateConfig();
         && ncLineItem && ncLineItem.dispPn && ncLineItem.dispPnSn
         && this.isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList);
     }
@@ -1636,11 +1633,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         let upperLevels = [];
         let isSuccess = false;
         let params: GetUpperLevelForUpdateFromNcRequestDTO = {
-            "serialNumberList":    serialList,
-            "partNumber":          ncPartNumber,
-            "subAssyPartNumber":   subAssyPartNumber,
+            "serialNumberList": serialList,
+            "partNumber": ncPartNumber,
+            "subAssyPartNumber": subAssyPartNumber,
             "subAssySerialNumber": subAssySerialNumber,
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.nonconformanceService.getUpperLevelListForUpdateFromNc(params)).then(data => {
             if (data.message) {
@@ -1652,7 +1649,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
             return {
                 "upperLevels": upperLevels,
-                "isSuccess":   isSuccess
+                "isSuccess": isSuccess
             };
         });
     }
@@ -1675,7 +1672,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     getSnPwAdmin(): Promise<boolean> {
         let isSuccess = false;
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.nonconformanceService.getSnPwAdmin(params)).then(data => {
@@ -1739,9 +1736,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     async updateTraceableConfiguration(upperLevel: SnUpperLevel): Promise<boolean> {
         let isSuccess = true;
         let params: UpdateTraceableConfigurationFromNcRequestDTO = {
-            "ulsn":                upperLevel.ulsn,
-            "ulRev":               upperLevel.ulRev,
-            "subAssyPartNumber":   this.domain.subAssyPartNumberForTcUpdate,
+            "ulsn": upperLevel.ulsn,
+            "ulRev": upperLevel.ulRev,
+            "subAssyPartNumber": this.domain.subAssyPartNumberForTcUpdate,
             "subAssySerialNumber": this.domain.subAssySerialNumberForTcUpdate,
             "replacePartNumber":   lodash.get(this, 'domain.updateTcModalRecord.replacePartNumber'),
             "replaceSerialNumber": lodash.get(this, 'domain.updateTcModalRecord.replaceSerialNumber'),
@@ -1750,7 +1747,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             "ncTypeRev":           lodash.get(this, 'domain.ncData.ncTypeRev'),
             "ncBusinessUnit":      lodash.get(this, 'domain.ncData.businessUnit'),
             "updateOption":        lodash.get(this, 'domain.updateTcModalRecord.updateOption'),
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         let data = await firstValueFrom(this.nonconformanceService.updateTraceableConfigurationFromNc(params)).then(res => res);
         if (data.message) {
@@ -1774,13 +1771,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (isNullOrEmptyString(this.domain.updateTcModalRecord.replaceSerialNumber) && this.isReplaceSerialNumEnabled()) {
             isPopulated = false;
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => $('#replaceSerialId').trigger('focus'));
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $('#replaceSerialId').trigger('focus'));
         } else if (isNullOrEmptyString(this.domain.updateTcModalRecord.replacePartNumber) && this.isReplacePartNumEnabled()) {
             isPopulated = false;
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => $('#replacePartId').trigger('focus'));
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $('#replacePartId').trigger('focus'));
         }
         return isPopulated;
     }
@@ -1814,8 +1809,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     getTaskPlanTemplates(disposition: string): Promise<NcTaskPlanTemplateResponseDTO[]> {
         this.ncRecord = this.domain.getNcData().ncRecord;
         let request: NcBaseDTO = {
-            "ncType":       this.ncRecord.ncType,
-            "disposition":  disposition,
+            "ncType": this.ncRecord.ncType,
+            "disposition": disposition,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.nonconformanceService.getTaskPlanTemplate(request))
@@ -1886,7 +1881,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
             this.nonconformanceService.saveNcIdentification(ncRecordParams)
                 .subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         if (handleValidationErrors) {
                             handleValidationErrors(message);
@@ -1929,12 +1924,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.ncRecord = this.domain.getNcData().ncRecord;
         if (!isNullOrEmpty( this.ncRecord.ncsn)) {
             let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    event.newWhoResp,
-                "supplier":                   this.ncRecord.ncSupplier,
-                "siteCode":                   this.ncRecord.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": event.newWhoResp,
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": this.ncRecord.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  event.ccLoginId
+                "ccLoginId": event.ccLoginId
             };
             this.nonconformanceService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                 if ( data?.message ) {
@@ -1944,13 +1939,13 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params: ReassignNcRequestDTO = {
-                        "businessUnit":      this.userData.businessUnit,
-                        "supplierNumber":    this.ncRecord.ncSupplier,
-                        "ncsn":              this.ncRecord.ncsn,
+                        "businessUnit": this.userData.businessUnit,
+                        "supplierNumber": this.ncRecord.ncSupplier,
+                        "ncsn": this.ncRecord.ncsn,
                         "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
-                        "newNcWhoResp":       event.newWhoResp,
-                        "isSupplier":        this.userData.restrictSupplier ? true : false,
-                        "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
+                        "newNcWhoResp": event.newWhoResp,
+                        "isSupplier": this.userData.restrictSupplier ? true : false,
+                        "ccLoginId": event.ccLoginId ? event.ccLoginId : ""
                     };
                     this.nonconformanceService.reassignNc(params).subscribe(data => {
                         if (data?.message) {
@@ -2017,11 +2012,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly : isScreenViewOnly,
-                    moduleSn : ncRecord.ncsn,
-                    letter : letter,
-                    record : ncRecord,
-                    isRequired : isRequired
+                    screenIsViewOnly !: isScreenViewOnly;
+                    moduleSn !: ncRecord.ncsn;
+                    letter !: letter;
+                    record !: ncRecord;
+                    isRequired !: isRequired;
                 };
                 element.openPopup5Why(params);
                 resolve('');
@@ -2034,11 +2029,11 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
                     popupId: popupId,
-                    screenIsViewOnly : isScreenViewOnly,
-                    moduleSn : ncRecord.ncsn,
-                    letter : letter,
-                    record : ncRecord,
-                    isRequired : isRequired,
+                    screenIsViewOnly !: isScreenViewOnly;
+                    moduleSn !: ncRecord.ncsn;
+                    letter !: letter;
+                    record !: ncRecord;
+                    isRequired !: isRequired;
                     lineNumber: lineNumber,
                     additionalParams: additionalParams ? additionalParams : {}	
                 };
@@ -2064,7 +2059,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return true;
         }
         if (frcCmplt == 'T') {
-            let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
+            let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F');
                 .map((ncLine) => {
                    if(!isNullOrUndefined(ncLine.letterAndLine) && ncLine.letterAndLine != '') {
                         return ncLine.letterAndLine;
@@ -2098,49 +2093,49 @@ export class NonconformanceCommonController extends BaseComponentController {
     populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.modalWidth = "1150px";
         additionalParams.dropDownData = {
-            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
+            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
+            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
+            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A');
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} })
         };
     }
 
     populateDropdownDataForNcClosurePop4(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
-            "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A')
+            "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "activityCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A')
+            "activityCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A')
+            "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
+            "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A');
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  })
         };
     }
 
     populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
-            "endCategoryList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
+            "endCategoryList": this.domain.popupCodeSetupData?.gDllCodes,
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A');
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "classCodeList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
+            "classCodeList": this.domain.popupCodeSetupData?.gDllCodes,
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A');
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "defectClassCodeList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
-                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "defectClassCodeList": this.domain.popupCodeSetupData?.gDllCodes,
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A');
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
 
@@ -2166,20 +2161,20 @@ export class NonconformanceCommonController extends BaseComponentController {
     populateDropDownDataForNcPredisp9(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
             "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A').map((code) => {
-                return {"name": code.codeId, "description": code.codeDesc}}),
+                return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
 
     populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
-            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
+            "clifscodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
@@ -2191,14 +2186,14 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isRecordRefreshing = true;
 
         let request: NonconformanceGetRequestDTO = {
-            "loginId":        self.userData.loginId,
-            "businessUnit":   self.userData.businessUnit,
-            "ncsn":           this.domain.ncData.ncRecord.ncsn,
-            "ncnumber":       this.domain.ncData.ncRecord.ncNumber,
+            "loginId": self.userData.loginId,
+            "businessUnit": self.userData.businessUnit,
+            "ncsn": this.domain.ncData.ncRecord.ncsn,
+            "ncnumber": this.domain.ncData.ncRecord.ncNumber,
             "securityGroups": this.userData.securityGroups,
-            "siteCode":       this.userData.restrictSupplierSite,
+            "siteCode": this.userData.restrictSupplierSite,
             "supplierNumber": this.userData.restrictSupplier,
-            "isNcViewOnly":   true,
+            "isNcViewOnly": true
         };
 
         this.nonconformanceService.getNcRecord(request)
@@ -2221,12 +2216,12 @@ export class NonconformanceCommonController extends BaseComponentController {
     
     populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
-            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
+            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes,
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A');
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} })
         };
     }
 
@@ -2239,17 +2234,17 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
             let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
+                "relation": "AND",
+                "conditions": [,
                     {
-                        "columnValue":    121,
+                        "columnValue": 121,
                         "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                        "criteriaValue": [ this.domain.sfeWorkOrder.workOrder ]
                     },
                     {
-                        "columnValue":    132,
+                        "columnValue": 132,
                         "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
+                        "criteriaValue": [ "VD" ]
                     }
                 ]
             };
@@ -2273,7 +2268,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     loadPartNumberDetailsForChildNc(ncRecord: ExtendedNonconform): Promise<void> {
         if (ncRecord.ncPn) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   ncRecord.ncPn,
+                "partNumber": ncRecord.ncPn,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.nonconformanceService.getItemMaster(params)).then(data => {
@@ -2323,26 +2318,26 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     saveParentNcInfo(): void {
         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {
-            "parentNcData":         lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData),
-            "ncsn":                 this.ncRecord.ncsn,
-            "ncnumber":             this.ncRecord.ncnumber,
-            "ncFailChain":          this.ncRecord.ncFailChain,
-            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+            "parentNcData": lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData),
+            "ncsn": this.ncRecord.ncsn,
+            "ncnumber": this.ncRecord.ncnumber,
+            "ncFailChain": this.ncRecord.ncFailChain,
+            "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
             "ncLineDCompSerialNum": this.ncRecord.ncLineDCompSerialNum,
-            "ncLineItem":           this.ncLineItem,
-            "ncLineItemOrig":       this.ncLineItemOrig,
-            "ncLetter":             this.ncLineItem.ncLetter,
-            "lineNumber":           this.ncLineItem.lineNumber,
-            "docRevision":          this.ncLineItem.revision,
-            "isTextRevised":        this.ncLineItem.isTextRevised,
-            "dispMtsn":             this.ncLineItem.dispMtsn,
-            "dispDescription":      this.ncLineItem.dispDescription,
-            "isInvestTextRevised":  this.ncLineItem.isInvestTextRevised,
-            "investigationMtsn":    this.ncLineItem.investigationMtsn,
-            "ncInvestigation":      this.ncLineItem.ncInvestigation,
-            "nclines":              this.ncData.nclines,
-            "nclinesD":             this.ncData.nclinesD,
-            "previousState":        this.tipSharedService.stateInfoService.getCurrentState(),
+            "ncLineItem": this.ncLineItem,
+            "ncLineItemOrig": this.ncLineItemOrig,
+            "ncLetter": this.ncLineItem.ncLetter,
+            "lineNumber": this.ncLineItem.lineNumber,
+            "docRevision": this.ncLineItem.revision,
+            "isTextRevised": this.ncLineItem.isTextRevised,
+            "dispMtsn": this.ncLineItem.dispMtsn,
+            "dispDescription": this.ncLineItem.dispDescription,
+            "isInvestTextRevised": this.ncLineItem.isInvestTextRevised,
+            "investigationMtsn": this.ncLineItem.investigationMtsn,
+            "ncInvestigation": this.ncLineItem.ncInvestigation,
+            "nclines": this.ncData.nclines,
+            "nclinesD": this.ncData.nclinesD,
+            "previousState": this.tipSharedService.stateInfoService.getCurrentState()
         }
     }
 
@@ -2353,22 +2348,22 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.ncData.ncnumber = ncType.typeCode + "-NEW";
         this.ncData.ncStatus = "NEW";
         let newNcRecord: ExtendedNonconform = {
-            "ncsn":                 0,
-            "ncnumber":             ncType.typeCode + "-NEW",
-            "ncType":               ncType.typeCode,
-            "ncFailChain":          this.ncRecord.ncFailChain,
-            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
-            "ncLocation":           this.ncRecord.ncLocation,
-            "ncProject":            this.ncRecord.ncProject,
-            "ncContract":           this.ncRecord.ncContract,
-            "ncPriority":           this.ncRecord.ncPriority,
-            "modLinkFrom":          'NC',
-            "modLinkSn":            this.ncRecord.ncsn,
+            "ncsn": 0,
+            "ncnumber": ncType.typeCode + "-NEW",
+            "ncType": ncType.typeCode,
+            "ncFailChain": this.ncRecord.ncFailChain,
+            "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
+            "ncLocation": this.ncRecord.ncLocation,
+            "ncProject": this.ncRecord.ncProject,
+            "ncContract": this.ncRecord.ncContract,
+            "ncPriority": this.ncRecord.ncPriority,
+            "modLinkFrom": 'NC',
+            "modLinkSn": this.ncRecord.ncsn,
             "originatingWorkOrder": this.ncRecord.workOrder,
-            "ncEndItemSn":          this.ncRecord.ncEndItemSn,
-            "ncLotQty":             this.ncLineItem.lineQty,
-            "ncQtyInsp":            this.ncLineItem.lineQty,
-            "ncQtyNc":              this.ncLineItem.lineQty,
+            "ncEndItemSn": this.ncRecord.ncEndItemSn,
+            "ncLotQty": this.ncLineItem.lineQty,
+            "ncQtyInsp": this.ncLineItem.lineQty,
+            "ncQtyNc": this.ncLineItem.lineQty
         };
         this.ncData.ncRecord = newNcRecord;
         this.ncData.serialMaster = [];
@@ -2419,9 +2414,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     getChildNc(): void {
         if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
             let params: NonconformanceGetRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.ncLineItem.businessUnit,
-                "ncsn":         this.ncLineItem.childDocNcsn
+                "ncsn": this.ncLineItem.childDocNcsn
             };
             this.nonconformanceService.getNcRecord(params).subscribe(data => {
                 if (data.message) {

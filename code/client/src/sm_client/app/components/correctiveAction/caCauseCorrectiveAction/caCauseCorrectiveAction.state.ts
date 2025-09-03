@@ -11,12 +11,12 @@ import { CaCauseCorrectiveActionComponent } from "./caCauseCorrectiveAction.comp
   component: CaCauseCorrectiveActionComponent,
   params: {
     "caTaskPlanSaved":	null,
-    "autoDisplayPopup82": false,
+    "autoDisplayPopup82": false
   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import { CaCauseCorrectiveActionComponent } from "./caCauseCorrectiveAction.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cacausecorrectiveaction'])
+// this.router.navigate(['/cacausecorrectiveaction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caCauseCorrectiveAction')])
+// this.router.navigate([this.navigationService.getRouteForState('caCauseCorrectiveAction')]);

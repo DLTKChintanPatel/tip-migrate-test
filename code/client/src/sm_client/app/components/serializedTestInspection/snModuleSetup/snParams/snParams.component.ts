@@ -59,7 +59,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -116,14 +116,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
             } else {
                 this.dataChanged();
                 if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
+                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
             if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
+                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
             }
         }
     }
@@ -160,9 +160,9 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
                 let params: UpdateSnSetupRequestDTO = {
-                    "snSetupRecord":   this.domain.selectedListRow,
+                    "snSetupRecord": this.domain.selectedListRow,
                     "uiConfigChanges": this.domain.isFromUIConfig ? "T" : "F",
-                    "businessUnit":    this.domain.selectedListRow.businessUnit
+                    "businessUnit": this.domain.selectedListRow.businessUnit
                 };
                 this.snParamsService.updateSnSetup(params).subscribe(data =>{
                     if (data.message) {
@@ -192,13 +192,13 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.selectedListRow = data.snSetupRecord;
                         this.domain.selectedListRow.isActive = "T";
                         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', {
-                            payload : true
+                            payload !: true;
                         });
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
-                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {},  { reload: this.tipSharedService.stateInfoService.getCurrentState() } );
                         }
                     }
                 });
@@ -244,7 +244,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("SN", null,
                 null, "Parameter Comments", null);

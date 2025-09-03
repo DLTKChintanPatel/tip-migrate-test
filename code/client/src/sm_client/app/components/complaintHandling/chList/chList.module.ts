@@ -30,6 +30,6 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         ChListComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ChListModule {}

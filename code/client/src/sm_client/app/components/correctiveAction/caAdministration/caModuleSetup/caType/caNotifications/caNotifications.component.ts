@@ -20,12 +20,12 @@ import { CaTypeNotificationsService } from './caNotifications.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaTypeNotifications extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeNotificationsService: CaTypeNotificationsService;
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
+    caTypeNotificationsService: CaTypeNotificationsService,
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
     angularDataService: AngularDataService;
 
     constructor(caTypeNotificationsService: CaTypeNotificationsService, 

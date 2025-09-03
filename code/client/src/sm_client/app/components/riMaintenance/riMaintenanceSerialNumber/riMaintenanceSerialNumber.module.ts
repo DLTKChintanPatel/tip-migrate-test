@@ -13,7 +13,7 @@ import { RiMaintenanceSerialNumber } from './riMaintenanceSerialNumber.component
         GridModule,
         RiMaintenanceSerialNumber
     ],
-    exports: [RiMaintenanceSerialNumber],
+    exports: [RiMaintenanceSerialNumber]
 })
 class RiMaintenanceSerialNumberModule { }
 

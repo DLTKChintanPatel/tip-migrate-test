@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetNumberFindFormModule,
         SpecificCalibrationCopyWizardModalComponent
     ],
-    exports: [SpecificCalibrationCopyWizardModalComponent],
+    exports: [SpecificCalibrationCopyWizardModalComponent]
 })
 
 export class SpecificCalibrationCopyWizardModalModule {}

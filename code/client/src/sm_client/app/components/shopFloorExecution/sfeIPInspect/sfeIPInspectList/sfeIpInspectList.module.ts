@@ -24,7 +24,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         TipPivotGridModule,
         QueryBuilderModule
-    ],
+    ]
 })
 
 export class SfeIpInspectListModule {};

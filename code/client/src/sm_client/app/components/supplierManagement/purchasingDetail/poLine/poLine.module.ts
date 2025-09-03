@@ -30,7 +30,7 @@ import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/fin
         TipZoomMemoFormModule,
         DxCheckBoxModule,
         ClauseIdFindFormModule,
-        RouteCodeFindFormModule, PoLine],
+        RouteCodeFindFormModule, PoLine]
 })
 
 export class PoLineModule {};

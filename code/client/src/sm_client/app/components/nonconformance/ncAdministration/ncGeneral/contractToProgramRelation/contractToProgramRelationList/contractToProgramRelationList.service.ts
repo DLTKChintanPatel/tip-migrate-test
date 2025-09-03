@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ContractToProgramRelationListService {
@@ -13,16 +13,16 @@ export class ContractToProgramRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'contractToProgramRelationListGrid1',
+				"id": 'contractToProgramRelationListGrid1',
             "alignment": 'center',
             "dataField": 'contract',
-            "caption":   lang['CONTRACT']
+            "caption": lang['CONTRACT']
           },
           {
-				"id":	'contractToProgramRelationListGrid2',
+				"id": 'contractToProgramRelationListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
           }
         ]
         return columns;

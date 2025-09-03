@@ -31,8 +31,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    vari: any[],
     domain: GtEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
@@ -56,15 +56,14 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         let params: GtListEscalationRequestDTO = {
-            "gtype":        this.userData.gtData.gtype,
-            "stockRoom":    this.userData.gtData.stockRoom,
-            "toolNum":      this.domain.userData.toolNum ? this.domain.userData.toolNum : null,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "toolNum": this.domain.userData.toolNum ? this.domain.userData.toolNum : null,
             "escCalibDate": this.domain.userData.escCalibDate ? dateToFrmtDate(this.domain.userData.escCalibDate) : null,
             "escTransDate": this.domain.userData.escTransDate ? dateToFrmtDate(this.domain.userData.escTransDate) : null,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
-        this.gtEscalationQueryService.getGtEscalationResultList(params)
-            .subscribe( data => {
+        this.gtEscalationQueryService.getGtEscalationResultList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'gtEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -89,8 +88,8 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);

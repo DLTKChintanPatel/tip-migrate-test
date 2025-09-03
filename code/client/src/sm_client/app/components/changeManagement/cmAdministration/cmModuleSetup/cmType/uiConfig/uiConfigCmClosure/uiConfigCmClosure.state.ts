@@ -8,12 +8,12 @@ import { CmClosureComponent } from "src/sm_client/app/components/changeManagemen
 
   name: "app.cmtype.cmtypeuiconfig.cmclosure",
   url: "/cmclosure",
-  component: CmClosureComponent,
+  component: CmClosureComponent
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CmClosureComponent } from "src/sm_client/app/components/changeManagemen
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmclosure'])
+// this.router.navigate(['/cmclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeUiConfigCmClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeUiConfigCmClosure')]);

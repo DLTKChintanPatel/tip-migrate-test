@@ -9,11 +9,11 @@ import { RecordLock } from './recordLock.component';
     name: 'app.codemaintenance.recordlock',
     url: '/recordlock',
     component: RecordLock,
-    abstract: true,
+    abstract: true
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RecordLock } from './recordLock.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/recordlock'])
+// this.router.navigate(['/recordlock']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('recordLock')])
+// this.router.navigate([this.navigationService.getRouteForState('recordLock')]);

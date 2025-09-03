@@ -13,7 +13,7 @@ import {WorkCenter} from './workCenter.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {WorkCenter} from './workCenter.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/workcenter'])
+// this.router.navigate(['/workcenter']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workCenter')])
+// this.router.navigate([this.navigationService.getRouteForState('workCenter')]);

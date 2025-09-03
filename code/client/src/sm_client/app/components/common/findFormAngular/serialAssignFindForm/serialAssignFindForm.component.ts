@@ -37,10 +37,10 @@ export class SerialAssignFindFormComponent implements OnInit {
     @Input() woValue: string;
     @Output() onOkClicked= new EventEmitter<SerialAssignFindFormEventType>();
     multiSelect: boolean = false;
-    findForm: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findForm: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GSerialAssign> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -49,7 +49,7 @@ export class SerialAssignFindFormComponent implements OnInit {
 
     partNumberMRUValues?: string[];
     workOrderMRUValues?: string[];
-    isPnDisabled: boolean = false;
+    isPnDisabled: boolean = false,
     isWoDisabled: boolean = false;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -69,10 +69,10 @@ export class SerialAssignFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'serialAssignFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -82,48 +82,48 @@ export class SerialAssignFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   this.lang.INTERNAL_SERIAL_NUMBER,
+                "caption": this.lang.INTERNAL_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption": this.lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.lang.WORK_ORDER,
+                "caption": this.lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   this.lang.OPERATOR,
+                "caption": this.lang.OPERATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_OF_OPERATION,
+                "dataType": 'date',
+                "caption": this.lang.DATE_OF_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastOperation',
-                "caption":   this.lang.LAST_OPERATION,
+                "caption": this.lang.LAST_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'custSerialNumber',
-                "caption":   this.lang.CUSTOMER_SERIAL_NUMBER,
+                "caption": this.lang.CUSTOMER_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'assetNumber',
-                "caption":   this.lang.ASSET_NUMBER,
+                "caption": this.lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -142,15 +142,15 @@ export class SerialAssignFindFormComponent implements OnInit {
         }
 
         let params = {
-            "internalSn":           this.findForm.serialNumber,
-            "partNumber":           this.findForm.partNumber,
-            "workOrder":            this.findForm.workOrder,
-            "operator":             this.findForm.operator,
-            "dateOfOperation":      this.findForm.dateOfOperation,
-            "lastOperation":        this.findForm.lastOperation,
+            "internalSn": this.findForm.serialNumber,
+            "partNumber": this.findForm.partNumber,
+            "workOrder": this.findForm.workOrder,
+            "operator": this.findForm.operator,
+            "dateOfOperation": this.findForm.dateOfOperation,
+            "lastOperation": this.findForm.lastOperation,
             "customerSerialNumber": this.findForm.customerSn,
-            "assetNumber":          this.findForm.assetNumber,
-            "businessUnit":         this.userData.businessUnit
+            "assetNumber": this.findForm.assetNumber,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.findSerialAssignList( params ).subscribe( data =>{
@@ -165,7 +165,7 @@ export class SerialAssignFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

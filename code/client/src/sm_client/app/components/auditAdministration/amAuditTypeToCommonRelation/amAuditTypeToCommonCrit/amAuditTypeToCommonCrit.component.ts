@@ -34,23 +34,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
-    angularDataService: AngularDataService;
-    domain: AmAuditTypeToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService,
+    angularDataService: AngularDataService,
+    domain: AmAuditTypeToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
 
     amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER;
     amAuditTypeToCommonCritGridGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME;
-    gridListConfig: TipGridConfig<AmAuditToCrit>;
-    gridListHelper: GridHelper;
+    gridListConfig: TipGridConfig<AmAuditToCrit>,
+    gridListHelper: GridHelper,
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
 
     queryInactiveCriterias: boolean = false;
     originalCommonCritGridData: AmAuditToCrit[] = [];
-    selectedRelationRecord: AmAuditToCrit;
+    selectedRelationRecord: AmAuditToCrit,
     gridDataCopyBeforeInserting: AmAuditToCrit[] = [];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
@@ -97,7 +97,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.amAuditTypeToCommonCritListGridData.slice(),
+            "store": this.amAuditTypeToCommonCritListGridData.slice(),
             "paginate": false
         });
     }
@@ -109,12 +109,12 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         this.multiSelectCommonCritFindForm = false;
         if (currentAuditTypeCode) {
             let params: AuditTypeCommonCritRequestDTO = {
-                "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
-                "rStatus":            "A",
+                "auditTypeCode": currentAuditTypeCode.auditTypeCode,
+                "rStatus": "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      true,
-                "queryLbu":           this.domain.userData.usingChildren,
-                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
+                "getAllRecords": true,
+                "queryLbu": this.domain.userData.usingChildren,
+                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit !: this.userData.businessUnit;
             };
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {
@@ -139,8 +139,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !this.domain.isViewOnly()
         };
 
         gridConfig.rowDragging = {
@@ -166,9 +166,9 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.auditTypeCritList = this.mapSource.store()_array;
+            this.domain.auditTypeCritList = this.mapSource.store()._array;
             if (filter || sortOptions) {
-                this.mapSource.load()
+                this.mapSource.load();
                     .done((items) => {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this.domain.auditTypeCritList = items;
@@ -226,7 +226,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         const changedCriterias: AmAuditToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
             if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
-                && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) 
+                && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence)));
             {
                 this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amAuditTypeToCommonCritListGridData[dataIndex]);
@@ -274,15 +274,15 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj: AmAuditToCrit = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    (selectedCriterias[i] as AmCommCrit).critCodeOrder,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCodeOrder": (selectedCriterias[i] as AmCommCrit).critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "auditTypeCode":    this.domain.currentSelectedRecord.auditTypeCode,
-                        "rStatus":          "A"
+                        "businessUnit": this.userData.businessUnit,
+                        "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+                        "rStatus": "A"
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -307,9 +307,9 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     saveAuditTypeToCommonCritList(criteriaList: AmAuditToCrit[]) {
         let params: AuditTypeCommCritSaveRequestDTO = {
             "auditAuditTypeToCommonCritList": criteriaList,
-            "auditTypeCode":                  this.domain.currentSelectedRecord.auditTypeCode,
-            "loginId":                        this.userData.loginId,
-            "activateCriterias":              true
+            "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+            "loginId": this.userData.loginId,
+            "activateCriterias": true
         };
         this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).subscribe(data =>{
             if (data.message) {
@@ -328,24 +328,24 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         let selectedCriterias = dataGrid.getSelectedRowsData();
         let criteriasToBeActivated: AmAuditToCrit[] = [];
         if (selectedCriterias && selectedCriterias.length > 0) {
-            for (let i = 0;i < selectedCriterias.length ; i++) {
+            for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj: AmAuditToCrit = {
-                    "amAuditToCritPk":  selectedCriterias[i].amCommToCritPk,
-                    "critCode":         selectedCriterias[i].critCode,
-                    "critDesc":         selectedCriterias[i].critDesc,
-                    "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
+                    "critCode": selectedCriterias[i].critCode,
+                    "critDesc": selectedCriterias[i].critDesc,
+                    "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,
-                    "businessUnit":     selectedCriterias[i].businessUnit,
-                    "auditTypeCode":    this.domain.currentSelectedRecord.auditTypeCode,
-                    "rStatus":          "A"
+                    "businessUnit": selectedCriterias[i].businessUnit,
+                    "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+                    "rStatus": "A"
                 };
                 criteriasToBeActivated.push(criteriaObj);
             }
             let params: AuditTypeCommCritSaveRequestDTO = {
                 "auditAuditTypeToCommonCritList": criteriasToBeActivated,
-                "auditTypeCode":                  this.domain.currentSelectedRecord.auditTypeCode,
-                "loginId":                        this.userData.loginId,
-                "activateCriterias":              true
+                "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+                "loginId": this.userData.loginId,
+                "activateCriterias": true
             };
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -359,8 +359,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateAuditTypeToCommonCritData();
                 }
@@ -373,9 +372,9 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         if (selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params: AuditTypeCommCritSaveRequestDTO = {
                 "auditAuditTypeToCommonCritList": selectedCriteriaRelationToBeDeactivated,
-                "auditTypeCode":                  this.domain.currentSelectedRecord.auditTypeCode,
-                "loginId":                        this.userData.loginId,
-                "activateCriterias":              false
+                "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+                "loginId": this.userData.loginId,
+                "activateCriterias": false
             };
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -389,11 +388,11 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     addAuditTypeCommonCrit() {
         let newAuditTypeToCommonCrit: AmAuditToCrit = {
-            "critCode":           '',
-            "critDesc":           '',
-            "businessUnit":       this.userData.businessUnit,
-            "origBusinessUnit":   this.userData.businessUnit,
-            "auditTypeCode":      this.domain.currentSelectedRecord.auditTypeCode,
+            "critCode": '',
+            "critDesc": '',
+            "businessUnit": this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode
         };
         this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
         this.refreshMapSource();
@@ -430,12 +429,12 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     }
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || (this.selectedRelationRecord && this.userData.businessUnit != this.selectedRelationRecord.businessUnit);
     }
 
@@ -446,8 +445,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -455,8 +454,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

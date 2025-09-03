@@ -9,11 +9,11 @@ const AP = new WeakMap();
 export type DayOfWeekTypes = '';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DayOfWeekDomain extends EventQueueService<DayOfWeekTypes, any> implements DomainInterface{
-    businessUnit: string;
+    businessUnit: string,
     screenReadOnly: boolean;
     constructor(){
         super();

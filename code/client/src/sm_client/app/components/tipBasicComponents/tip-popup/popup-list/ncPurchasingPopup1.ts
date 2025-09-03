@@ -23,7 +23,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-1 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -40,7 +40,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-2 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -57,7 +57,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-3 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -74,7 +74,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-2  form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -91,7 +91,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -108,7 +108,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-2 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
             //
             {
@@ -125,7 +125,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 //"cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-md-3 offset-md-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":             { 'width' : '100%' },
-                "cssStyleParent":       {'margin-left': '25%', 'margin-right': '50%', 'margin-top' : '0.5%'},
+                "cssStyleParent":       {'margin-left': '25%', 'margin-right': '50%', 'margin-top' : '0.5%'}
             },
             {
                 "id":                   "ncPdPopup1BuyersMemo",
@@ -142,7 +142,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":             { 'width' : '100%' },
-                "cssStyleParent":       {'margin-left': '5%'},
+                "cssStyleParent":       {'margin-left': '5%'}
             },
             {
                 "id":                   "ncPdPopup1BuyersAuth",
@@ -158,7 +158,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
             {
                 "id":                   "ncPdPopup1Date",
@@ -173,7 +173,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-3 form-control",
                 "cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '100%' },
+                "cssStyle":             { 'width' : '100%' }
             },
 
             {
@@ -191,7 +191,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-2",
                 "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '80%' },
+                "cssStyle":             { 'width' : '80%' }
             },
             
             {
@@ -209,7 +209,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-2",
                 "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'width' : '70%' },
+                "cssStyle":             { 'width' : '70%' }
             },
 
             {
@@ -221,7 +221,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 // "helpdoc_key":             "B_L",
                 "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-6",
-                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline"
             },
 
             {
@@ -239,7 +239,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-3",
                 "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'margin-left' : '16.5%', 'width' : '70%' },
+                "cssStyle":             { 'margin-left' : '16.5%', 'width' : '70%' }
             },
 
             {
@@ -256,7 +256,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 // "helpdoc_key":             "B_L",
                 "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline"
             },
 
             {
@@ -274,7 +274,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-3",
                 "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
-                "cssStyle":             { 'margin-left' : '16.5%', 'width' : '70%' },
+                "cssStyle":             { 'margin-left' : '16.5%', 'width' : '70%' }
             },
 
             {
@@ -291,7 +291,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 // "helpdoc_key":             "B_L",
                 "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline"
             }];
     }
 }

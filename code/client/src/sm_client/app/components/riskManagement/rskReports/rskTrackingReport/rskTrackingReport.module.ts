@@ -46,7 +46,7 @@ import {TipDateFieldModule} from 'src/sm_client/app/components/tipBasicComponent
         ReassigneeFindFormModule,
         TipDownloadFileModule,
         RskTrackingReport
-    ],
+    ]
 })
 export class RskTrackingReportModule {}
 

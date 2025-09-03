@@ -24,8 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
-    criteriaClassificationQueryService: CriteriaClassificationQueryService;
-    domain: CriteriaClassificationDomain;
+    criteriaClassificationQueryService: CriteriaClassificationQueryService,
+    domain: CriteriaClassificationDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {        
@@ -47,7 +47,7 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
     }
@@ -55,12 +55,12 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "classification":       this.domain.userData.classification,
-            "description":          this.domain.userData.description,
+            "classification": this.domain.userData.classification,
+            "description": this.domain.userData.description,
             "classCriticalityCode": this.domain.userData.classCriticalityCode,
-            "rStatus":              this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "rStatus":              this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .subscribe( data => {

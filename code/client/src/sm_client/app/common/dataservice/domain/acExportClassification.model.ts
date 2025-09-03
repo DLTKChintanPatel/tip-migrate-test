@@ -6,5 +6,5 @@ export class AcExportClassification implements BaseInterface{
     exportClassificationDesc?: string;
     RStatus?: string;
     revisedBy?: string;
-    dateRevised? : Date
+    dateRevised? !: Date;
 }

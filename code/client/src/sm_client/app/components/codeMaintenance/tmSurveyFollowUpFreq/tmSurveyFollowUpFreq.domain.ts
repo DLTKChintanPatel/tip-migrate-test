@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmSurveyFollowUpFreqDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollowUpFreqDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmSurveyFreq, TmSurveyFollowUpFreqDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TmSurveyFreq) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TmSurveyFreq;
-    originalGridData: (TmSurveyFreq) [];
-    newRecord: boolean;
-    queryData: QueryType; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (TmSurveyFreq) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TmSurveyFreq,
+    originalGridData: (TmSurveyFreq) [],
+    newRecord: boolean,
+    queryData: QueryType; //Add properties, or create a separate type for queryData;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -158,7 +158,7 @@ export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollow
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

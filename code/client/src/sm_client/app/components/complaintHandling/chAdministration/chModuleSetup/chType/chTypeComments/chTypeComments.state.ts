@@ -12,7 +12,7 @@ import { ChTypeCommentsComponent } from "./chTypeComments.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeCommentsComponent } from "./chTypeComments.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtypecomments'])
+// this.router.navigate(['/chtypecomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeComments')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeComments')]);

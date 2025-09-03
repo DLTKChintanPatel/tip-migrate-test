@@ -49,7 +49,7 @@ export class TipGanttComponent implements OnInit {
   }
 
   static getGanttDefaultConfig(
-    tipGanttComponentGetter: () => TipGanttComponent,
+    tipGanttComponentGetter: () => TipGanttComponent;
     angularDataService: AngularDataService,
     { showProgressLine, currentProgressDate, exportConfig }: TipGanttDefaultConfigOptions = {
       "showProgressLine": false,
@@ -101,13 +101,13 @@ export class TipGanttComponent implements OnInit {
       "editing": {
         "enabled": false
       },
-      "taskTitlePosition": 'none', // 'inside' | 'outside'| 'none'
+      "taskTitlePosition": 'none', // 'inside' | 'outside'| 'none',
       "showRowLines": false,
       "height": 500,
       "toolbar": {
         "items": toolbarItems
       },
-      "columns": [],
+      "columns": []
     };
     if (showProgressLine) {
       ganttDefaultConfig.stripLines = [{
@@ -138,7 +138,7 @@ export class TipGanttComponent implements OnInit {
     };
   }
 
-  static exportGanttToPdf(ganttComponent: TipGanttComponent,
+  static exportGanttToPdf(ganttComponent!: TipGanttComponent;
     exportConfig: TipGanttExportConfig = {
       "headerFields": [],
       "footerFields": [],
@@ -154,7 +154,7 @@ export class TipGanttComponent implements OnInit {
       let params = TipGanttComponent.getRequestParamsForExport(taskListWithUniqueTaskTitle, exportConfig.headerFields, exportConfig.footerFields);
       angularDataService.exportGanttChart(params).subscribe(result => {
         let contentDispositionHeader = result.headers.get('Content-Disposition');
-        let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+        let fileName = contentDispositionHeader.split(',')[1].trim().split('=')[1].slice(1, -1);
         let file = result.body;
         let dllink = document.createElement('a');
         dllink.href = window.URL.createObjectURL(file);
@@ -202,29 +202,29 @@ export class TipGanttComponent implements OnInit {
         id,
         parentId,
         title,
-        'start': undefined,
-        'end': undefined,
+        'start'!: undefined;
+        'end'!: undefined;
         progress,
-        'color': undefined,
+        'color'!: undefined;
       };
     } else if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
       return {
         id,
         parentId,
         title,
-        'start': new Date(startTime),
-        'end': endTime ? new Date(endTime) : undefined,
+        'start'!: new Date(startTime);
+        'end'!: endTime ? new Date(endTime) : undefined;
         progress,
-        'color': color,
+        'color'!: color;
       };
     } else if (milestoneTime || (startTime && endTime && moment(startTime).isSame(endTime))) {
       return {
         id,
         parentId,
         title,
-        'start': milestoneTime ? new Date(milestoneTime) : new Date(startTime),
-        'end': milestoneTime ? new Date(milestoneTime) : new Date(endTime),
-        'color': completed ? '#000000' : '#3693F8',
+        'start'!: milestoneTime ? new Date(milestoneTime) : new Date(startTime);
+        'end'!: milestoneTime ? new Date(milestoneTime) : new Date(endTime);
+        'color'!: completed ? '#000000' : '#3693F8';
       };
     }
   }

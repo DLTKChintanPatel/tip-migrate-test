@@ -27,13 +27,13 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListGridHelper: GridHelper;
-    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
+    rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTypeListGridHelper: GridHelper,
+    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>,
     rskTypeListGridConfig: TipGridConfig<RskTypeHist>;
     @ViewChild(GridComponent) dataGrid: GridComponent;    
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -77,7 +77,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setRskTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -137,13 +137,13 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
             }
             this.rskTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.rskTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -154,7 +154,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.rskTypeGridResults.findIndex(row => {
-                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
+                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit
                     });
                     this.changeSelectedRow();
                 }

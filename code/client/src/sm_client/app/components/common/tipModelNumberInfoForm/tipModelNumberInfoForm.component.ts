@@ -18,8 +18,8 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 
   @ViewChild('modelNumberInfoModal', { static: false }) modelNumberInfoModal: ElementRef;
-  loginIdListGridConfig: any;
-  loginIdListGridContainer: string;
+  loginIdListGridConfig: any,
+  loginIdListGridContainer: string,
   modelNumberInfo: ModelNumberInfoResponseDTO;
 
   constructor() { 
@@ -36,7 +36,7 @@ export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
 			($(this.modelNumberInfoModal.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
       $(this.modelNumberInfoModal.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
       $(this.modelNumberInfoModal.nativeElement).on('shown.bs.modal', function () {

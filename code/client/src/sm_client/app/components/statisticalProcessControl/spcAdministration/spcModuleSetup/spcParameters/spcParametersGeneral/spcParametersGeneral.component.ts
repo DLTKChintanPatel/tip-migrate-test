@@ -12,7 +12,7 @@ import {SpcParametersCommonController} from "../spcParametersCommon.controller";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpcParametersGeneral extends SpcParametersCommonController implements OnInit, OnDestroy {
 

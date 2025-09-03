@@ -12,7 +12,7 @@ import { FmeProcessingComponent } from "./fmeProcessing.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeProcessingComponent } from "./fmeProcessing.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmeprocessing'])
+// this.router.navigate(['/fmeprocessing']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeProcessing')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeProcessing')]);

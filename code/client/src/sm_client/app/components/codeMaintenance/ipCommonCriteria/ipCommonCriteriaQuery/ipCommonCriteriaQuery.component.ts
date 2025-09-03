@@ -40,12 +40,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    skillLevelMRUValues: string[];
-    defectLocationMRUValues: string[];
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    ipCommonCriteriaQueryService: IpCommonCriteriaQueryService;
-    critStatusArray: string[];
-    accountabilityArray: string[];
+    skillLevelMRUValues: string[],
+    defectLocationMRUValues: string[],
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    ipCommonCriteriaQueryService: IpCommonCriteriaQueryService,
+    critStatusArray: string[],
+    accountabilityArray: string[],
     fieldToUpdate: string;
 
     defectLocationFindForm = new LazyLoadedChildHelper<DefectLocationFindFormComponent>();
@@ -113,31 +113,31 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]);
             }
         } );
     }
 
     queryClear () {
         this.ipCommonCriteriaDomain.query = {
-            "critCode":              "",
-            "skillLevel":            "",
-            "defectLocation":        "",
-            "referenceLocation":     "",
-            "critDate":              null,
-            "whoModified":           "",
-            "critStatus":            "",
-            "critDesc":              "",
-            "classification":        "",
+            "critCode": "",
+            "skillLevel": "",
+            "defectLocation": "",
+            "referenceLocation": "",
+            "critDate": null,
+            "whoModified": "",
+            "critStatus": "",
+            "critDesc": "",
+            "classification": "",
             "prvntIfPriorCritIncmp": undefined,
-            "approved":              undefined,
-            "completed":             undefined,
-            "revisionRequired":      undefined,
-            "dateApproved":          null,
-            "approvedBy":            "",
-            "dateCompleted":         null,
-            "completedBy":           "",
-            "accountabilityType":    ""
+            "approved": undefined,
+            "completed": undefined,
+            "revisionRequired": undefined,
+            "dateApproved": null,
+            "approvedBy": "",
+            "dateCompleted": null,
+            "completedBy": "",
+            "accountabilityType": ""
         };
         this.ipCommonCriteriaDomain.usingChildren = false;
     }

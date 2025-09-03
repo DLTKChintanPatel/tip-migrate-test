@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         DispositionCode
-    ],
+    ]
 })
 class DispositionCodeModule { }
 

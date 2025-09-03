@@ -5,7 +5,7 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
 import { SaveWarehouseRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WarehouseFormViewService {

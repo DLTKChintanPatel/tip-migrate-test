@@ -27,7 +27,7 @@ import {ImSetup} from './imSetup.component';
         GenericCodeMaintenanceTabsModule,
         DownloadModuleTypeSettingsModule,
         ImSetup
-    ],
+    ]
 })
 class ImSetupModule {
 }

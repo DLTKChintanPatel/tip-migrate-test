@@ -25,41 +25,41 @@ export interface TmTrainingClassRecord extends Omit<TmClassScheduleDTO, DateType
     isInstCommentsRevised?: string;
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmClassSchedulingDomain extends EventQueueService<TmClassSchedulingDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    originalGridData: TmTrainingClassRecord[];
-    currentGridResults: TmTrainingClassRecord[];
-    currentSelectedRecord: TmTrainingClassRecord;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    lastQuery: QueryRequestDTO;
+    businessUnit: string,
+    originalGridData: TmTrainingClassRecord[],
+    currentGridResults: TmTrainingClassRecord[],
+    currentSelectedRecord: TmTrainingClassRecord,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    newRecord: boolean,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    lastQuery: QueryRequestDTO,
     addCol: {[key: string]: QueryBuilderField;};
-    startMs: number;
-    tmSetup: TmSetup;
-    tmPwadmin: TmPwadmin;
-    qfQuery: QueryBuilderQueryType;
-    allAttachmentBars: TipAttachmentBarComponent[];
-    originalRecord: TmTrainingClassRecord;
-    accessType: string;
-    classAccessType: string;
-    schedulingAccessType: string;
-    deptNumList: string[];
-    skillLevelList: GInspSkillLevel[];
-    trainingMethodList: string[];
-    roomSetupList: string[];
-    followUpFrequencyList: string[];
-    classPurposeAttachment: TipAttachmentBarComponent;
-    instructorCommentsAttachment: TipAttachmentBarComponent;
-    canViewInstructorComment: boolean;
+    startMs: number,
+    tmSetup: TmSetup,
+    tmPwadmin: TmPwadmin,
+    qfQuery: QueryBuilderQueryType,
+    allAttachmentBars: TipAttachmentBarComponent[],
+    originalRecord: TmTrainingClassRecord,
+    accessType: string,
+    classAccessType: string,
+    schedulingAccessType: string,
+    deptNumList: string[],
+    skillLevelList: GInspSkillLevel[],
+    trainingMethodList: string[],
+    roomSetupList: string[],
+    followUpFrequencyList: string[],
+    classPurposeAttachment: TipAttachmentBarComponent,
+    instructorCommentsAttachment: TipAttachmentBarComponent,
+    canViewInstructorComment: boolean,
     userPersonnelInfo: TmPersonnelMasterQueryListResponseDTO;
     
     constructor() {
@@ -176,21 +176,21 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
 
     getNewRecord(userData: any): TmTrainingClassRecord {
         return {
-            "businessUnit":                 userData.businessUnit,
-            "updatePersonnelToSkillRel":    'F',
-            "followupSurveyReq":            'F',
-            "refresherCourseOnly":          'F',
-            "certificateReq":               'F',
-            "gradeReq":                     'F',
-            "testingReq":                   'F',
+            "businessUnit": userData.businessUnit,
+            "updatePersonnelToSkillRel": 'F',
+            "followupSurveyReq": 'F',
+            "refresherCourseOnly": 'F',
+            "certificateReq": 'F',
+            "gradeReq": 'F',
+            "testingReq": 'F',
             "registrationNotificationSent": 'F',
-            "attachmentGrp2":               0,
-            "budgetApproved":               'F',
-            "trainingClassSn":              0,
-            "tmTrainingClassPk":            0,
-            "attachmentGrp":                0,
-            "surveyReq":                    'F',
-            "RStatus":                      'A'
+            "attachmentGrp2": 0,
+            "budgetApproved": 'F',
+            "trainingClassSn": 0,
+            "tmTrainingClassPk": 0,
+            "attachmentGrp": 0,
+            "surveyReq": 'F',
+            "RStatus": 'A'
         };
     }
 

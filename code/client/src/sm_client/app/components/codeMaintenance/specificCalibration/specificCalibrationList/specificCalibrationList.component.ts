@@ -28,19 +28,19 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     ],})
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationList: GtCalCriteriaExt[];
-    gridCanEdit: boolean;
-    queryButton: boolean;
-    repaintGrid: boolean;
-    firstLoad: boolean;
-    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>;
-    angularDataService: AngularDataService;
-    gridHelper: GridHelper;
-    dataSource: TipGridDataSource<GtCalCriteriaExt>;
+    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationList: GtCalCriteriaExt[],
+    gridCanEdit: boolean,
+    queryButton: boolean,
+    repaintGrid: boolean,
+    firstLoad: boolean,
+    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>,
+    angularDataService: AngularDataService,
+    gridHelper: GridHelper,
+    dataSource: TipGridDataSource<GtCalCriteriaExt>,
     critRowData: GtCalCriteriaExt;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -95,7 +95,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             this.domain.getSelectedRowIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setSelectedRowIndex.bind(this.domain)
+            this.domain.setSelectedRowIndex.bind(this.domain);
         );
         
         this.specificCalibrationListGridConfig = this.listGetGridConfig();
@@ -139,10 +139,10 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
                 this.firstLoad = false;
                 this.dataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 this.dataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 e.component.endUpdate();
                 this.dataSource.storeState(e.component, this.domain.setGridState.bind(this.domain));

@@ -11,23 +11,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FederalSupplyCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtFedSupplyCodeResponseDTO, FederalSupplyCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtFedSupplyCodeResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtFedSupplyCodeResponseDTO;
-    originalGridData: (GtFedSupplyCodeResponseDTO) [];
-    newRecord: boolean;
-    queryData: FederalSupplyCodeQueryData;
-    userData: FederalSupplyCodeQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtFedSupplyCodeResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtFedSupplyCodeResponseDTO,
+    originalGridData: (GtFedSupplyCodeResponseDTO) [],
+    newRecord: boolean,
+    queryData: FederalSupplyCodeQueryData,
+    userData: FederalSupplyCodeQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -118,7 +118,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

@@ -22,8 +22,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    frequencyTypeList: string[];
-    templateFindFormDataField: string;
+    frequencyTypeList: string[],
+    templateFindFormDataField: string,
     moduleType: string;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

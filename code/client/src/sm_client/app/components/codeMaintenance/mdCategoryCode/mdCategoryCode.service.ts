@@ -17,7 +17,7 @@ export class MDCategoryCodeService {
     }
   
     saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateGCategory(params)
+        return this.angularDataService.saveUpdateGCategory(params);
         .pipe(map(response => response.body));
     }
 }

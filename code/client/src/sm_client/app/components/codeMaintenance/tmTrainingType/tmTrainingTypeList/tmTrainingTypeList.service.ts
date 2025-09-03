@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TmTrainingTypeListService {
@@ -13,36 +13,36 @@ export class TmTrainingTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'tmTrainingTypeListGrid1',
+				"id": 'tmTrainingTypeListGrid1',
             "alignment": 'center',
             "dataField": 'trainingType',
-            "caption":   lang['TRAINING_TYPE']
+            "caption": lang['TRAINING_TYPE']
         },
         {
-				"id":	'tmTrainingTypeListGrid2',
+				"id": 'tmTrainingTypeListGrid2',
             "alignment": 'center',
             "dataField": 'trainingTypeDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         },
         {
-				"id":	'tmTrainingTypeListGrid3',
+				"id": 'tmTrainingTypeListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         },
         {
-				"id":	'tmTrainingTypeListGrid4',
+				"id": 'tmTrainingTypeListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'tmTrainingTypeListGrid5',
+				"id": 'tmTrainingTypeListGrid5',
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
-            "caption":   lang['DATE_REVISED']
+            "format": 'MM/dd/yyyy HH:mm:ss',
+            "caption": lang['DATE_REVISED']
         }
         ]
         return columns;

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ExportLicenseListService {
     constructor() {
@@ -12,90 +12,90 @@ export class ExportLicenseListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseListGrid1',
+				"id": 'exportLicenseListGrid1',
                 "alignment": 'center',
                 "dataField": 'exportLicense',
-                "caption":   lang['EXPORT_LICENSE']
+                "caption": lang['EXPORT_LICENSE']
             },
             {
-				"id":	'exportLicenseListGrid2',
+				"id": 'exportLicenseListGrid2',
                 "alignment": 'center',
                 "dataField": 'exportLicenseDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'exportLicenseListGrid3',
+				"id": 'exportLicenseListGrid3',
                 "alignment": 'center',
                 "dataField": 'exportAgency',
-                "caption":   lang['ISSUING_AGENCY']
+                "caption": lang['ISSUING_AGENCY']
             },
             {
-				"id":	'exportLicenseListGrid4',
+				"id": 'exportLicenseListGrid4',
                 "alignment": 'center',
                 "dataField": 'exportDestCountry',
-                "caption":   lang['DESTINATION_COUNTRY']
+                "caption": lang['DESTINATION_COUNTRY']
             },
             {
-				"id":	'exportLicenseListGrid5',
+				"id": 'exportLicenseListGrid5',
                 "alignment": 'center',
                 "dataField": 'exportDatePrepared',
-                "caption":   lang['DATE_PREPARED'],
-                "dataType":  'date'
+                "caption": lang['DATE_PREPARED'],
+                "dataType": 'date'
             },
             {
-				"id":	'exportLicenseListGrid6',
+				"id": 'exportLicenseListGrid6',
                 "alignment": 'center',
                 "dataField": 'exportDateValid',
-                "caption":   lang['LICENSE_VALID_UNTIL']
+                "caption": lang['LICENSE_VALID_UNTIL']
             },
             {
-				"id":	'exportLicenseListGrid7',
+				"id": 'exportLicenseListGrid7',
                 "alignment": 'center',
                 "dataField": 'exportType',
-                "caption":   lang['LICENSE_TYPE']
+                "caption": lang['LICENSE_TYPE']
             },
             {
-				"id":	'exportLicenseListGrid8',
+				"id": 'exportLicenseListGrid8',
                 "alignment": 'center',
                 "dataField": 'pmddtcCode',
-                "caption":   lang['PM_DDTC_APPLICANT_REGISTRANT_CODE']
+                "caption": lang['PM_DDTC_APPLICANT_REGISTRANT_CODE']
             },
             {
-				"id":	'exportLicenseListGrid9',
+				"id": 'exportLicenseListGrid9',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'exportLicenseListGrid10',
+				"id": 'exportLicenseListGrid10',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang['DATE_REVISED'],
-                "dataType":  'date'
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date'
             },
             {
-				"id":	'exportLicenseListGrid11',
+				"id": 'exportLicenseListGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY'],
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'exportLicenseListGrid12',
+				"id": 'exportLicenseListGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'exportLicenseListGrid13',
+				"id": 'exportLicenseListGrid13',
                 "alignment": 'center',
                 "dataField": 'exportClassificationUs',
-                "caption":   lang['EXPORT_CLASSIFICATION_US']
+                "caption": lang['EXPORT_CLASSIFICATION_US']
             },
             {
-				"id":	'exportLicenseListGrid14',
+				"id": 'exportLicenseListGrid14',
                 "alignment": 'center',
                 "dataField": 'exportClassificationUk',
-                "caption":   lang['EXPORT_CLASSIFICATION_UK']
+                "caption": lang['EXPORT_CLASSIFICATION_UK']
             }
         ]
         return columns;

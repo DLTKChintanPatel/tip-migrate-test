@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SourceCodeQuery extends BaseComponentController {
-    sourceCodeQueryService: SourceCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SourceCodeDomain;
+    sourceCodeQueryService: SourceCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SourceCodeDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 
@@ -47,8 +47,7 @@ export class SourceCodeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.sourceCodeQueryService.getSourceCodeList(params)
-            .subscribe(data => {
+        this.sourceCodeQueryService.getSourceCodeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { SpcMachinesUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MachineCodeFormViewService {

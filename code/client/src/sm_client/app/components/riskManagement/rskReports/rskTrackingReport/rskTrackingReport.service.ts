@@ -8,7 +8,7 @@ import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RskTrackingReportService {

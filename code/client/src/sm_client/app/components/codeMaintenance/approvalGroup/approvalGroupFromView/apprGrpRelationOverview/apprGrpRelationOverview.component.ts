@@ -23,10 +23,10 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 })
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<ApprGroupsOverviewDTO>;
+    apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<ApprGroupsOverviewDTO>,
     gridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -71,12 +71,11 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
     loadApprGrpRelationOverviewGridData() {
         let params: ApprGroupsRequestDTO = {
-            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-            "queryLbu":      this.domain.usingChildren
+            "queryLbu": this.domain.usingChildren
         };
-        this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params)
-            .subscribe(data => {
+        this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('apprGrpRelationOverviewGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;

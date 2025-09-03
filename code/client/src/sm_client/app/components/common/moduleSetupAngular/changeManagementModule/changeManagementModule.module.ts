@@ -13,7 +13,7 @@ import { ChangeManagementModuleComponent  } from './changeManagementModule.compo
     ],
     exports: [
         ChangeManagementModuleComponent
-    ],
+    ]
 })
 class ChangeManagementModuleModule { }
 export {ChangeManagementModuleModule }

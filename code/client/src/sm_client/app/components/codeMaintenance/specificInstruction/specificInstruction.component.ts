@@ -54,27 +54,27 @@ export interface StateInfoObjectType  {
     ]
 })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
-  mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-  messageDialogBoxService: any;
-  tipSharedService: TipSharedService;
-  angularDataService: AngularDataService;
-  domain: SpecificInstructionDomain;
-  specificInstructionService: SpecificInstructionService;
-  displayDetail: boolean;
-  partNumberMRUValues: string[];
-  workOrderMRUValues: string[];
-  isFromMfgPlan: boolean;
-  approvalStateUrl: string;
-  hideRefreshBtn: boolean;
-  hideAddToPlan: boolean;
-  hideCurrentOpFilter: boolean;
-  urlNavigateToQuery: string;
-  urlNavigateToList: string;
-  urlNavigateToDetails: string;
+  mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+  messageDialogBoxService: any,
+  tipSharedService: TipSharedService,
+  angularDataService: AngularDataService,
+  domain: SpecificInstructionDomain,
+  specificInstructionService: SpecificInstructionService,
+  displayDetail: boolean,
+  partNumberMRUValues: string[],
+  workOrderMRUValues: string[],
+  isFromMfgPlan: boolean,
+  approvalStateUrl: string,
+  hideRefreshBtn: boolean,
+  hideAddToPlan: boolean,
+  hideCurrentOpFilter: boolean,
+  urlNavigateToQuery: string,
+  urlNavigateToList: string,
+  urlNavigateToDetails: string,
   findFormParams: any = {};
-  showSpecificInstruction: boolean;
-  operationStepsGridContainer: string;
-  operationStepsGridGenericName: string;
+  showSpecificInstruction: boolean,
+  operationStepsGridContainer: string,
+  operationStepsGridGenericName: string,
   operationStepsGridConfig: any;
   @ViewChild('operationStepsGridComponent') operationStepsGridComponent: GridComponent;
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -100,7 +100,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         let currentAccessVariable = this.userData.moduleId === 'SFE'
-            ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented
+            ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented;
 
         this.domain.accessType = currentAccessVariable && currentAccessVariable.accessType === "E" ? 'E' : 'V';
         this.domain.isNew = false;
@@ -219,12 +219,11 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     getSfeSetup() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
-            .pipe(map(response => response.body )))
-            .then(data => {
+        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);)
+            .pipe(map(response => response.body ))).then(data => {
                 // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -418,17 +417,17 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         let { state, accessType } = stateInfoObj;
         if (this.domain.selectedStep && this.domain.selectedStep.operationCode) {
             stateParams = {
-                "accessType":    accessType,
+                "accessType": accessType,
                 "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
-                "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
+                "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null)
             };
         } else {
             stateParams = {
-                "accessType":    accessType,
+                "accessType": accessType,
                 "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
-                "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
+                "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null)
             };
         }
         this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: stateParams });
@@ -444,7 +443,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     getMfgPlanOpCodeStateInfo() {
         return {
-            "state":      "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
+            "state": "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
             "accessType": this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
         };
     }
@@ -474,12 +473,12 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     disableAddToPlan () {
         let isDisable = (
             (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) || !this.domain.currentSelectedSpecificInstructionRecord.businessUnit)
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain));
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord));
         || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));
 
         if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain);
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == this.domain.currentSelectedSpecificInstructionRecord.planNumber) {
             isDisable = true;
         }
@@ -490,7 +489,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]);
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -624,7 +623,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
     // }
 
     // setCurrentOpFilter(flag) {
@@ -698,19 +697,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     goToQuery(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]);
     }
 
     goToList(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]);
     }
 
     goToDetails(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
     }
 
     goToApprovals(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]);
     }
  }
 

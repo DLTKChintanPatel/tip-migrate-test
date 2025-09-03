@@ -48,20 +48,20 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiMaintainLocByInspectionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiMaintainLocByInspectionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    poNumberMRUValues: string[];
-    locationMRUValues: string[];
-    warehouseMRUValues: string[];
-    factoryCodeMRUValues: string[];
-    receiverNumberMRUValues: string[];
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    poNumberMRUValues: string[],
+    locationMRUValues: string[],
+    warehouseMRUValues: string[],
+    factoryCodeMRUValues: string[],
+    receiverNumberMRUValues: string[],
     siteCodes: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -106,20 +106,19 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
         this.updateMRUs();
         let params : RiMaintainLocByInspListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "receiverNum":  this.domain.userData.receiverNum,
-            "poNumber":     this.domain.userData.poNumber,
-            "partNumber":   this.domain.userData.partNumber,
-            "supplier":     this.domain.userData.supplier,
-            "siteCode":     this.domain.userData.siteCode,
-            "location":     this.domain.userData.location,
-            "warehouse":    this.domain.userData.warehouse,
-            "factoryCode":  this.domain.userData.factoryCode,
-            "dateRecFrom":  dateToFrmtDate(this.domain.userData.dateRecFrom),
-            "dateRecTo":    dateToFrmtDate(this.domain.userData.dateRecTo)
+            "receiverNum": this.domain.userData.receiverNum,
+            "poNumber": this.domain.userData.poNumber,
+            "partNumber": this.domain.userData.partNumber,
+            "supplier": this.domain.userData.supplier,
+            "siteCode": this.domain.userData.siteCode,
+            "location": this.domain.userData.location,
+            "warehouse": this.domain.userData.warehouse,
+            "factoryCode": this.domain.userData.factoryCode,
+            "dateRecFrom": dateToFrmtDate(this.domain.userData.dateRecFrom),
+            "dateRecTo": dateToFrmtDate(this.domain.userData.dateRecTo)
         };
 
-        this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params )
-            .subscribe( data => {
+        this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params ).subscribe( data => {
                 if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -174,10 +173,10 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
         if (this.domain.userData && this.domain.userData.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier": this.domain.userData.supplier
             };
             this.riMaintainLocByInspectionQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodes = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodes && this.domain?.userData?.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

@@ -22,15 +22,15 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
     CommonModule,
-  ],
+  ]
     
   })
 export class RskEscalation extends BaseComponentController {
-    rskEscalationService: RskEscalationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    rskEscalationService: RskEscalationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RskEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class RskEscalation extends BaseComponentController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RSK_ESCALATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -115,7 +114,7 @@ export class RskEscalation extends BaseComponentController {
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

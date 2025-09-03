@@ -11,7 +11,7 @@ import { ChTypeSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice
 import { ChTypeSaveUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ChTypeService {
@@ -19,17 +19,17 @@ export class ChTypeService {
     }
 
     getChTypeHistory(params: ChTypeListRequestDTO): Observable<ChTypeListResponseDTO> {
-        return this.angularDataService.getChTypeHistory(params)
+        return this.angularDataService.getChTypeHistory(params);
             .pipe(map(response => response.body));
     }
 
     saveUpdateChType(params: ChTypeSaveUpdateRequestDTO): Observable<ChTypeSaveUpdateResponseDTO> {
-        return this.angularDataService.saveUpdateChType(params)
+        return this.angularDataService.saveUpdateChType(params);
             .pipe(map(response => response.body));
     }
 
     deleteChType(params: ChTypeSaveUpdateRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChType(params)
+        return this.angularDataService.deleteChType(params);
             .pipe(map(response => response.body));
     }
 }

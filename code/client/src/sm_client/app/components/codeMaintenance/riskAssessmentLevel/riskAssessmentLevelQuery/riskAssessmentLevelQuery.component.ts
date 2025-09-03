@@ -20,10 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         DxCheckBoxModule,        FormsModule
     ],  })
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
-    dataSerice: AngularDataService;
-    domain: RiskAssessmentLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService,
+    dataSerice: AngularDataService,
+    domain: RiskAssessmentLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -52,14 +52,13 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
 
     performQuery() {
         let params = {
-            "riskAssessmentLevel":       this.domain.userData.riskAssessmentLevel,
+            "riskAssessmentLevel": this.domain.userData.riskAssessmentLevel,
             "riskAssessmentDescription": this.domain.userData.riskAssessmentDescription,
-            "businessUnit":              this.userData.businessUnit,
-            "RStatus":                   this.domain.active == true ? "A" : "I",
-            "queryLbu":                  this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":                   this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
-            .subscribe(data =>{
+        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params).subscribe(data =>{
                 // TODO: Fix hlog usage - $log.info("getRiskAssessmentLevelListByQuery: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -72,7 +71,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevellist')]);
                 }
             });
     }

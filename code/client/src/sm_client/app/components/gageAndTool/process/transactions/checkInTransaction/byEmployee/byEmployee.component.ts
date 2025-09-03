@@ -32,13 +32,13 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     AssetCriticalityFindFormComponent,
     StockRoomFindFormComponent
-  ],
+  ]
     
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
-    priorityList: number[];
-    assetStatusList: GtStatus[];
+    priorityList: number[],
+    assetStatusList: GtStatus[],
     assetStatusCodeList: string[];
     assetCriticalityFindFormComponent = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
@@ -95,9 +95,9 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
 
     getDefaultCriticalityAndPriority() {
         let params: GtToolCriticalityRequestDTO = {
-            "status":       "A",
+            "status": "A",
             "businessUnit": this.userData.businessUnit,
-            "isDefault":    "T"
+            "isDefault": "T"
         }
         this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
             console.log( 'assetCriticalitCode:', data );
@@ -118,8 +118,8 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     getPriority() {
         if (this.domain.currentSelectedRecord.toolCriticalityCode.length > 0) {
             let params: GtToolCriticalityRequestDTO = {
-                "status":              "A",
-                "businessUnit":        this.userData.businessUnit,
+                "status": "A",
+                "businessUnit": this.userData.businessUnit,
                 "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode 
             }
             this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
@@ -173,7 +173,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         gridRow.priority = this.domain.currentSelectedRecord.priority;
         gridRow.maintenanceDetailsUpdated = true;
         this.domain.selectedRows.forEach(row => {
-            row.location = this.domain.currentSelectedRecord.location;
+            row.location = this.domain.currentSelectedRecord.location,
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
         });

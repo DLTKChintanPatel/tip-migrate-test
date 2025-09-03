@@ -70,121 +70,121 @@ export class TcmTransactionInService {
     getGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":     'center',
-                "dataField":     'transactionIn',
-                "dataType":      'boolean',
-                "caption":       lang.TRANSACTION_IN,
-                "allowEditing":  true,
-                "fixed":         true,
+                "alignment": 'center',
+                "dataField": 'transactionIn',
+                "dataType": 'boolean',
+                "caption": lang.TRANSACTION_IN,
+                "allowEditing": true,
+                "fixed": true,
                 "fixedPosition": 'left'
             },
             {
-                "alignment":    'center',
-                "dataField":    'parentWorkOrder',
+                "alignment": 'center',
+                "dataField": 'parentWorkOrder',
                 "allowEditing": false,
-                "caption":      lang.WORK_ORDER,
-                "visible":      false
+                "caption": lang.WORK_ORDER,
+                "visible": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
+                "alignment": 'center',
+                "dataField": 'workOrder',
                 "allowEditing": false,
-                "caption":      lang.CHILD_WORK_ORDER,
-                "visible":      false
+                "caption": lang.CHILD_WORK_ORDER,
+                "visible": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'allocationStatus',
+                "alignment": 'center',
+                "dataField": 'allocationStatus',
                 "allowEditing": false,
-                "caption":      lang.ALLOCATION_STATUS,
-                "visible":      false
+                "caption": lang.ALLOCATION_STATUS,
+                "visible": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'inventoryItemNumber',
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
                 "allowEditing": false,
-                "caption":      lang.INVENTORY_ITEM_NUMBER
+                "caption": lang.INVENTORY_ITEM_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'inventoryStatus',
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
                 "allowEditing": false,
-                "caption":      lang.INVENTORY_STATUS
+                "caption": lang.INVENTORY_STATUS
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
+                "alignment": 'center',
+                "dataField": 'partNumber',
                 "allowEditing": false,
-                "caption":      lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDesc',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
+                "alignment": 'center',
+                "dataField": 'lotCode',
                 "allowEditing": false,
-                "caption":      lang.LOT_CODE
+                "caption": lang.LOT_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'container',
+                "alignment": 'center',
+                "dataField": 'container',
                 "allowEditing": false,
-                "caption":      lang.CONTAINER
+                "caption": lang.CONTAINER
             },
             {
-                "alignment":    'center',
-                "dataField":    'shelfLifeExpirationDate',
-                "caption":      lang.SHELF_EXPIRATION_DATE,
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "caption": lang.SHELF_EXPIRATION_DATE,
                 "allowEditing": false,
-                "format":       'MM/dd/yyyy hh:mm',
-                "dataType":     'date'
+                "format": 'MM/dd/yyyy hh:mm',
+                "dataType": 'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'remainingRoomMinutes',
+                "alignment": 'center',
+                "dataField": 'remainingRoomMinutes',
                 "allowEditing": false,
-                "caption":      lang.REMAINING_MECHANICAL_LIFE_MINUTES
+                "caption": lang.REMAINING_MECHANICAL_LIFE_MINUTES
             },
             {
-                "alignment":    'center',
-                "dataField":    'preReleaseNumber',
+                "alignment": 'center',
+                "dataField": 'preReleaseNumber',
                 "allowEditing": false,
-                "caption":      lang.PRE_RELEASE_NUMBER
+                "caption": lang.PRE_RELEASE_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'shelfLifeWipExpirationDate',
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType": 'date',
                 "allowEditing": false,
-                "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+                "caption": lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
-                "alignment":    'center',
-                "dataField":    'stockRoomLocation',
+                "alignment": 'center',
+                "dataField": 'stockRoomLocation',
                 "allowEditing": false,
-                "caption":      lang.STOCK_ROOM_LOCATION
+                "caption": lang.STOCK_ROOM_LOCATION
             },
             {
-                "alignment":    'center',
-                "dataField":    'initialContainerQty',
+                "alignment": 'center',
+                "dataField": 'initialContainerQty',
                 "allowEditing": false,
-                "caption":      lang["INITIAL_CONTAINER_QTY"]
+                "caption": lang["INITIAL_CONTAINER_QTY"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'remainingContainerQty',
+                "alignment": 'center',
+                "dataField": 'remainingContainerQty',
                 "allowEditing": false,
-                "caption":      lang["REMAINING_CONTAINER_QTY"]
+                "caption": lang["REMAINING_CONTAINER_QTY"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'remainingHandlingLifeMinutes',
+                "alignment": 'center',
+                "dataField": 'remainingHandlingLifeMinutes',
                 "allowEditing": false,
-                "caption":      lang.REMAINING_HANDLING_LIFE_MINUTES
+                "caption": lang.REMAINING_HANDLING_LIFE_MINUTES
             }];
         return columns;
     }
@@ -192,17 +192,17 @@ export class TcmTransactionInService {
     getSplitRecordListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    'center',
-                "dataField":    'inventoryItemNumber',
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
                 "allowEditing": false,
-                "caption":      lang["INVENTORY_ITEM_NUMBER"]
+                "caption": lang["INVENTORY_ITEM_NUMBER"]
             },
             {
-                "alignment":     'center',
-                "dataField":     'initialContainerQty',
-                "dataType":      'number',
-                "allowEditing":  true,
-                "caption":       lang["INITIAL_RECORD_QUANTITY"]
+                "alignment": 'center',
+                "dataField": 'initialContainerQty',
+                "dataType": 'number',
+                "allowEditing": true,
+                "caption": lang["INITIAL_RECORD_QUANTITY"]
             }
         ];
     }

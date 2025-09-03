@@ -27,19 +27,19 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],})
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    scheduledTypes: string[];
-    interfaceServer: string[];
-    daysList: string[];
-    loggingLevel: string[];
-    monthList: number[];
+    scheduledTypes: string[],
+    interfaceServer: string[],
+    daysList: string[],
+    loggingLevel: string[],
+    monthList: number[],
     queryData: AgentInfoDTO = {};
-    agentServer: string;
-    interfaceAgentOptionsData: InterfaceAgentOptions;
-    clonedInterfaceAgentOptionsData: InterfaceAgentOptions;
-    ScheduleIntervalNumber: number;
-    ScheduleTime: string;
-    ScheduleDate: number;
-    ScheduleDay: string;
+    agentServer: string,
+    interfaceAgentOptionsData: InterfaceAgentOptions,
+    clonedInterfaceAgentOptionsData: InterfaceAgentOptions,
+    ScheduleIntervalNumber: number,
+    ScheduleTime: string,
+    ScheduleDate: number,
+    ScheduleDay: string,
     defaultIntervalTime: number;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -296,13 +296,13 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         const suffix = (hours > 11) ? 'PM' : 'AM';
         hours = (hours % 12) ? hours % 12 : 12;
         return '' +
-            (hours < 10 ? '0' : '') +
+            (hours < 10 ? '0' !: '') +;
             hours +
-            ':' +
-            (minutes < 10 ? '0' : '') +
+            '!: ' +;
+            (minutes < 10 ? '0' !: '') +;
             minutes +
-            ':' +
-            (seconds < 10 ? '0' : '') +
+            '!: ' +;
+            (seconds < 10 ? '0' !: '') +;
             seconds +
             '' +
             suffix;
@@ -319,15 +319,14 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
                     agentOptionsString = JSON.stringify(agentOptionsJson);
                     let params: UpdateAgentStatusViewRequestDTO = {
-                        "agentStatusPk":  this.userData.agentStatusPk,
-                        "businessUnit":   this.domain.originalGridDataFromInterface.businessUnit,
-                        "agentOptions":   agentOptionsString,
+                        "agentStatusPk": this.userData.agentStatusPk,
+                        "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
+                        "agentOptions": agentOptionsString,
                         "updateSchedule": true,
-                        "updateOptions":  false,
-                        "agentServer":    this.userData.agentServer
+                        "updateOptions": false,
+                        "agentServer": this.userData.agentServer
                     };
-                    this.scheduleService.saveAgentsInfo(params)
-                        .subscribe(data => {
+                    this.scheduleService.saveAgentsInfo(params).subscribe(data => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                             } else {
@@ -380,10 +379,9 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     refreshDataFields() {
         let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.userData.agentStatusPk,
-            "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
-        this.scheduleService.getAgentInfo(params)
-            .subscribe(data => {
+        this.scheduleService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -422,7 +420,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             return Promise.resolve(false);
         } else {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      adminLoginId,
+                "loginId": adminLoginId,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.scheduleService.getLoginIdList(params)).then(data => {

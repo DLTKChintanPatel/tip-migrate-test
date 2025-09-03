@@ -26,7 +26,7 @@ export class RskSubscriptionDataSource implements TipProcessSubscriptionDataSour
             "rsksn": parentInfo.rsksn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getRskSubscriptionList(params))
+        const result = await firstValueFrom(this.angularDataService.getRskSubscriptionList(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

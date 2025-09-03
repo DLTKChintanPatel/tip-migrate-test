@@ -24,14 +24,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
-    repairFormViewService: RepairFormViewService;
-    angularDataService: AngularDataService;
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRepairRecord: any;
-    record: any;
-    vari: any[];
+    repairFormViewService: RepairFormViewService,
+    angularDataService: AngularDataService,
+    domain: RepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRepairRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -72,11 +72,11 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
         }
 
         let params = {
-            "isNew":        this.domain.newRecord,
-            "repairCode":   this.record.repairCode,
-            "repairDesc":   this.record.repairDesc,
+            "isNew": this.domain.newRecord,
+            "repairCode": this.record.repairCode,
+            "repairDesc": this.record.repairDesc,
             "businessUnit": this.userData.businessUnit,
-            "status":       "A"
+            "status": "A"
         };
         this.repairFormViewService.saveUpdateRepair(params).subscribe(data => {
             if (data.message) {
@@ -106,8 +106,8 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -115,8 +115,8 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

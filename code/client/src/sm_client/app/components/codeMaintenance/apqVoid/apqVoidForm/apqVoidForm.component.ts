@@ -34,19 +34,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidFormService: ApqVoidFormService;
-    angularDataService: AngularDataService;
-    domain: ApqVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: anyarray;
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
-    userData: any;
-    query: any;
+    apqVoidFormService: ApqVoidFormService,
+    angularDataService: AngularDataService,
+    domain: ApqVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: anyarray,
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
+    dataChanged: boolean,
+    userData: any,
+    query: any,
     criticalView: TipQaUiElementarray;
     commentsAttachSettings?: TipAttachmentSettings;
     apqType?: ApqTypeHist;
@@ -88,23 +88,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
 
         this.apqVoidFormService.getApqTypeHist(params).subscribe(data => {
-            this.apqType = data.apqTypeHist;
+            this.apqType = data.apqTypeHist
         });
     }
 
     canVoidApq(): boolean {
         switch(this.domain.currentSelectedRecord.apqStatus) {
-            case "NEW":
+            case "NEW":;
                 return this.apqType?.alwVdFromNew === "T";
-            case "WP":
+            case "WP":;
                 return this.apqType?.alwVdFromWp === "T";
-            case "WA":
+            case "WA":;
                 return this.apqType?.alwVdFromWa === "T";
-            case "WCL":
+            case "WCL":;
                 return this.apqType?.alwVdFromWcl === "T";
-            case "CLS":
+            case "CLS":;
                 return this.apqType?.alwVdFromCls === "T";
-            default:
+            default:;
                 return false;
         }
     }
@@ -136,151 +136,150 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "apqNumber",
-                "elementType":    "input",
+                "id": "apqNumber",
+                "elementType": "input",
                 "displayLabelID": "APQ_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "apqnumber",
-                "helpdoc_key":    "APQ_NUMBER"
+                "maxlength": 10,
+                "bindValue": "apqnumber",
+                "helpdoc_key": "APQ_NUMBER"
             },
             {
-                "id":             "apqType",
-                "elementType":    "input",
+                "id": "apqType",
+                "elementType": "input",
                 "displayLabelID": "APQ_TYPE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "apqType",
-                "helpdoc_key":    "APQ_TYPE"
+                "maxlength": 10,
+                "bindValue": "apqType",
+                "helpdoc_key": "APQ_TYPE"
             },
             {
-                "id":             "apqStatus",
-                "elementType":    "input",
+                "id": "apqStatus",
+                "elementType": "input",
                 "displayLabelID": "APQ_STATUS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "apqStatus",
-                "helpdoc_key":    "APQ_STATUS"
+                "maxlength": 3,
+                "bindValue": "apqStatus",
+                "helpdoc_key": "APQ_STATUS"
             },
             {
-                "id":             "apqPn",
-                "elementType":    "input",
+                "id": "apqPn",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      50,
-                "bindValue":      "apqPn",
-                "helpdoc_key":    "PART_NUMBER"
+                "maxlength": 50,
+                "bindValue": "apqPn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "apqPo",
-                "elementType":    "input",
+                "id": "apqPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "apqPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "apqPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "apqSummary",
-                "elementType":    "input",
+                "id": "apqSummary",
+                "elementType": "input",
                 "displayLabelID": "SUMMARY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      255,
-                "bindValue":      "apqSummary",
-                "helpdoc_key":    "SUMMARY"
+                "maxlength": 255,
+                "bindValue": "apqSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":             "apqWhoResp",
-                "elementType":    "input",
+                "id": "apqWhoResp",
+                "elementType": "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "apqWhoResp",
-                "helpdoc_key":    "ASSIGNED_TO"
+                "maxlength": 10,
+                "bindValue": "apqWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "whoModified",
-                "elementType":    "input",
+                "id": "whoModified",
+                "elementType": "input",
                 "displayLabelID": "REVISED_BY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "whoModified",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "maxlength": 10,
+                "bindValue": "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "dateModified",
-                "elementType":    "input",
+                "id": "dateModified",
+                "elementType": "input",
                 "displayLabelID": "DATE_REVISED",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "businessUnit",
-                "helpdoc_key":    "BUSINESS_UNIT"
+                "maxlength": 3,
+                "bindValue": "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }
 
     confirmVoid() {
         let warningMessage = this.vari[0].APQ_VOID_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
                     showModal('#voidCommentModal');
@@ -290,15 +289,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "APQ",
+            "isViewOnly": false,
+            "moduleType": "APQ",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -308,16 +307,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.query.voidComment = "";
             })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
             });

@@ -34,11 +34,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    tmEscalationQueryService: TmEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmEscalationQueryService: TmEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -72,8 +72,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
             nextEscDateTo: this.domain.userData.nextEscDateTo,
             businessUnit: this.userData.businessUnit
         };
-        this.tmEscalationQueryService.getTmEscalationList(params)
-            .subscribe( data => {
+        this.tmEscalationQueryService.getTmEscalationList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('tmEscalationList: ', data);
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

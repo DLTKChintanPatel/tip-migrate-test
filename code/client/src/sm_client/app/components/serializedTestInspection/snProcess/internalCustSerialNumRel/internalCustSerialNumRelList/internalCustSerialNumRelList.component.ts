@@ -25,16 +25,16 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     ]
 })
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: InternalCustSerialNumRelDomain;
-    internalCustSerialNumRelListService: InternalCustSerialNumRelListService;
-    gridCanEdit: boolean;
-    qyeryButton: boolean;
-    repaintGrid: boolean;
-    multipleSelection: boolean;
-    internalCustSerialNumRelListGenericName: string;
-    internalCustSerialNumRelListGridContainer: string;
-    internalCustSerialNumRelListGridConfig: TipGridConfig<InternalCustSerialNumRelQueryResponseObj>;
-    internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
+    domain: InternalCustSerialNumRelDomain,
+    internalCustSerialNumRelListService: InternalCustSerialNumRelListService,
+    gridCanEdit: boolean,
+    qyeryButton: boolean,
+    repaintGrid: boolean,
+    multipleSelection: boolean,
+    internalCustSerialNumRelListGenericName: string,
+    internalCustSerialNumRelListGridContainer: string,
+    internalCustSerialNumRelListGridConfig: TipGridConfig<InternalCustSerialNumRelQueryResponseObj>,
+    internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>,
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, private router: Router) {
@@ -71,7 +71,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             this.domain.getCurrentSelectedIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentSelectedIndex.bind(this.domain)
+            this.domain.setCurrentSelectedIndex.bind(this.domain);
         );
         this.internalCustSerialNumRelListGridConfig = this.listGetGridConfig();
     }
@@ -83,7 +83,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 7
         };
         gridConfig.scrolling = {
@@ -101,7 +101,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             });
 
             this.internalCustSerialNumRelGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -144,7 +144,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]);
     }
 
 }

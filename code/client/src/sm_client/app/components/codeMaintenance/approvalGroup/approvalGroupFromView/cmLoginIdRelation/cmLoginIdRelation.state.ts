@@ -8,11 +8,11 @@ import { CmLoginIdRelationComponent } from './cmLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.cmloginidrelation",
   url: "/cmloginidrelation",
-  component: CmLoginIdRelationComponent,
+  component: CmLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmLoginIdRelationComponent } from './cmLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmloginidrelation'])
+// this.router.navigate(['/cmloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('cmLoginIdRelation')]);

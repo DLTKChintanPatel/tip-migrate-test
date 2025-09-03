@@ -27,18 +27,18 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
         FormsModule
     ],})
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
-    vmrQueryBuildService: VmrQueryBuildService;
-    angularDataService: AngularDataService;
-    domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    partNumber: any;
-    supplierCategoryList: SrCategoryDTO[];
-    supplierTypeList: SrVendorType[];
-    isParentSupplier: boolean;
-    supplierMRUValues: any
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    vmrQueryBuildService: VmrQueryBuildService,
+    angularDataService: AngularDataService,
+    domain: ViewMonthlyResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    partNumber: any,
+    supplierCategoryList: SrCategoryDTO[],
+    supplierTypeList: SrVendorType[],
+    isParentSupplier: boolean,
+    supplierMRUValues: any,
+    viewMonthlyResultsService: ViewMonthlyResultsService,
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -88,8 +88,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
 
     getSetupData() {
         let params1: SrCategoryListRequestDTO = this.getParamBase();
-        this.vmrQueryBuildService.getSupplierList(params1)
-            .subscribe(data => {
+        this.vmrQueryBuildService.getSupplierList(params1).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -100,8 +99,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
             });
         
         let params2: CodeRequestDTO = this.getParamBase();
-        this.vmrQueryBuildService.getSupplierTypeList(params2)
-            .subscribe(data => {
+        this.vmrQueryBuildService.getSupplierTypeList(params2).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -115,9 +113,9 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":      userData.loginId,
+            "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber
+            "partNumber": this.partNumber
         };
     }
 

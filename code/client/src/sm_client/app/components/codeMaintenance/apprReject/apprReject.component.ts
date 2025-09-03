@@ -26,12 +26,12 @@ import { map } from 'rxjs/operators';
 })
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
-    domain: ApprRejectDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    userData: any;
+    domain: ApprRejectDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    userData: any,
     apprRejectService: ApprRejectService;
    
     constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -106,15 +106,14 @@ import { map } from 'rxjs/operators';
 
     deleteOrReactivateSegment(rStatus: string) {
         let params = {
-            "isNew":          false,
-            "apprReject":     this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "apprReject": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.apprReject.rStatus = rStatus;
 
-        this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body))
-            .subscribe( data => {
+        this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);

@@ -27,11 +27,11 @@ import { FormsModule } from '@angular/forms';
   ]
   })
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
-    partGroupService: PartGroupService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    partGroupService: PartGroupService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -118,8 +118,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -132,15 +131,14 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: PartGroupUpdateRequestDTO = {
-            "isNew":           false,
+            "isNew": false,
             "partGroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit,
-            "reactivating":    isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.partGroupRecord.RStatus = isReactivating ? "A" : "I";
 
-        this.partGroupService.saveUpdatePartGroup( params )
-            .subscribe( data => {
+        this.partGroupService.saveUpdatePartGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     if(isReactivating) {

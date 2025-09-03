@@ -12,7 +12,7 @@ import { CmTaskPlanComponent } from "./cmTaskPlan.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTaskPlanComponent } from "./cmTaskPlan.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtaskplan'])
+// this.router.navigate(['/cmtaskplan']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTaskPlan')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTaskPlan')]);

@@ -6,10 +6,10 @@ import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 import { CriteriaStatusHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusHistRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CriteriaStatusFormViewService {
-  angularDataService: AngularDataService
+  angularDataService: AngularDataService,
 
   constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;

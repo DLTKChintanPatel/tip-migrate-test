@@ -23,12 +23,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeFormViewService: WorkOrderTypeFormViewService;
-    angularDataService: AngularDataService;
-    domain: WorkOrderTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    workOrderTypeFormViewService: WorkOrderTypeFormViewService,
+    angularDataService: AngularDataService,
+    domain: WorkOrderTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -54,7 +54,7 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
                 businessUnit: this.userData.businessUnit,
                 autoAssignSerialNumbers: "F",
                 suppressAutoCreateTc: "F",
-                updateUidOnReassign: "F",
+                updateUidOnReassign: "F"
             }
         }
 
@@ -81,7 +81,7 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
                 businessUnit: this.userData.businessUnit,
                 autoAssignSerialNumbers: "F",
                 suppressAutoCreateTc: "F",
-                updateUidOnReassign: "F",
+                updateUidOnReassign: "F"
             };
         })
 
@@ -97,8 +97,8 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -106,8 +106,8 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

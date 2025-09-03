@@ -24,8 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
    
-    binLocationQueryService: BinLocationQueryService;
-    domain: BinLocationDomain;
+    binLocationQueryService: BinLocationQueryService,
+    domain: BinLocationDomain,
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -58,14 +58,13 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "binLocationCode":     this.domain.userData.binLocationCode,
+            "binLocationCode": this.domain.userData.binLocationCode,
             "binLocationCodeDesc": this.domain.userData.binLocationCodeDesc,
-            "rStatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "rStatus":             this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.binLocationQueryService.getBinLocationList( params )
-            .subscribe( data => {
+        this.binLocationQueryService.getBinLocationList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'binLocationList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});

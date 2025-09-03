@@ -19,19 +19,19 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ca-void-list',
 	templateUrl: './caVoidList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class CaVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caVoidListService: CaVoidListService;
-    domain: CaVoidDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    caVoidListService: CaVoidListService,
+    domain: CaVoidDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(caVoidListService: CaVoidListService, angularDataService: AngularDataService,
-        caVoidDomain: CaVoidDomain, 
+        caVoidDomain: CaVoidDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caVoidList", angularDataService, navigationService, caVoidDomain, tipSharedService);
 

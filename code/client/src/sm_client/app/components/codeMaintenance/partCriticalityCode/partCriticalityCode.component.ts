@@ -24,12 +24,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeService: PartCriticalityCodeService;
-    angularDataService: AngularDataService;
-    domain: PartCriticalityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    partCriticalityCodeService: PartCriticalityCodeService,
+    angularDataService: AngularDataService,
+    domain: PartCriticalityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     accessType: String;
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
@@ -86,8 +86,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
                 }
@@ -97,8 +96,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     reactivatePartCriticality() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
                     this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
@@ -109,7 +107,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     deleteOrReactivatePartCriticality() {
         let params : PartCriticalityUpdateRequestDTO = {
             partCriticality: this.domain.currentSelectedRecord,
-            businessUnit:    this.domain.currentSelectedRecord.businessUnit,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit,
             isReactivating:  this.domain.currentSelectedRecord.RStatus === "I" ? true : false
         };
         if (this.domain.currentSelectedRecord.RStatus === "A") {
@@ -153,7 +151,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
     }
 
     cancelChanges() {

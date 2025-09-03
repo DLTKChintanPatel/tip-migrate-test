@@ -28,14 +28,14 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 })
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>;
+	stateParams: any,
+	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>,
 	snParamsListGridData: ExtendedSnSetupDTO[];
 	@ViewChild("snParamsListDataGrid") dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>,
 	screenIsViewOnly: boolean;
 	
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService, private router: Router) {
@@ -55,7 +55,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', ( ) => {
-            this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
+            this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( ) => {
@@ -122,10 +122,10 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             if (this.domain.snParamsGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				});
 			}
             e.component.endUpdate();
@@ -156,7 +156,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     navigateToValidationPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.snparams.snparamsvalidation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.snparams.snparamsvalidation')]);
     }
 
     getLatestSnSetupSn() {
@@ -179,7 +179,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {

@@ -14,17 +14,17 @@ export type CountryCodeDomainEventTypes =
     'VALIDATE_SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
 
-    currentRecordIndex: number;
-    gridDataResults: (GDefectLocation) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GDefectLocation;
-    originalGridData: (GDefectLocation) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
+    currentRecordIndex: number,
+    gridDataResults: (GDefectLocation) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GDefectLocation,
+    originalGridData: (GDefectLocation) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
@@ -33,10 +33,10 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
         usingChildren : boolean;
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    active: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    active: boolean,
     viewOnly: boolean;
 
     constructor () {
@@ -55,10 +55,10 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
-            usingChildren : false
+            usingChildren !: false;
         };
         this.recordEdited = false;
         this.newRecord = false;

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ProjectToPlanApprovalRelationListService {
@@ -14,34 +14,34 @@ export class ProjectToPlanApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'projectToPlanApprovalRelationListGrid1',
+				"id": 'projectToPlanApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'project',
-            "caption":   lang['PROJECT'],
+            "caption": lang['PROJECT']
           },
           {
-				"id":	'projectToPlanApprovalRelationListGrid2',
+				"id": 'projectToPlanApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'contract',
-            "caption":   lang['CONTRACT'],
+            "caption": lang['CONTRACT']
           },
           {
-				"id":	'projectToPlanApprovalRelationListGrid3',
+				"id": 'projectToPlanApprovalRelationListGrid3',
             "alignment": 'center',
             "dataField": 'priorityRating',
-            "caption":   lang['PRIORITY_RATING']
+            "caption": lang['PRIORITY_RATING']
           },
           {
-				"id":	'projectToPlanApprovalRelationListGrid4',
+				"id": 'projectToPlanApprovalRelationListGrid4',
             "alignment": 'center',
             "dataField": 'dateRevised',
-            "caption":   lang['DATE_REVISED'],
+            "caption": lang['DATE_REVISED']
           },
           {
-				"id":	'projectToPlanApprovalRelationListGrid5',
+				"id": 'projectToPlanApprovalRelationListGrid5',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT'],
+            "caption": lang['BUSINESS_UNIT']
           }
         ]
         return columns;

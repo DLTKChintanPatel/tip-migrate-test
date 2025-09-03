@@ -93,7 +93,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]);
     }
 
     openDeleteConfirmModal() {
@@ -106,9 +106,9 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
 
     deleteSelectedRecord(override: boolean = false) {
         let params: FmeTypeDeleteRequestDTO = {
-            "type":         this.domain.currentSelectedRecord.type,
+            "type": this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "override":     override
+            "override": override
         };
         this.fmeTypeService.deleteFmeType(params).subscribe(data => {
             if (data.message) {
@@ -153,7 +153,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
 
     getLatestFromHistory () {
         let params: FmeTypeRequestDTO = {
-            "type":         this.domain.currentSelectedRecord.type,
+            "type": this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         return firstValueFrom(this.fmeTypeService.getFmeTypeHistList(params)).then(data => {
@@ -207,10 +207,10 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
             let params: FmeTypeSaveOrUpdateRequestDTO = {
-                "fmeType":           this.domain.currentSelectedRecord as FmeType,
-                "isNew":             this.domain.newRecord,
+                "fmeType": this.domain.currentSelectedRecord as FmeType,
+                "isNew": this.domain.newRecord,
                 "isCommentsUpdated": this.domain.isCommentsUpdated,
-                "comments":          this.domain.comments
+                "comments": this.domain.comments
             };
             if (!isNullOrEmpty(params.fmeType.type)) {
                 this.fmeTypeService.saveOrUpdateFmeType(params).subscribe(data => {
@@ -288,7 +288,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         if (!this.domain.showHistory) {
             if (this.domain.currentSelectedRecord) {
                 let params: FmeTypeRequestDTO = {
-                    "type":         this.domain.currentSelectedRecord.type,
+                    "type": this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.fmeTypeService.getFmeTypeHistList(params).subscribe(data => {
@@ -332,99 +332,99 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
 
     getNewFmeType() {
         return {
-            "type":                      "",
-            "typeRev":                   0,
-            "typeDesc":                  null,
-            "typeOrder":                 null,
-            "autoAssignAuthorWa":        false,
-            "autoAssignAuthorWcl":       false,
-            "alwVdFromNew":              true,
-            "alwVdFromWp":               true,
-            "alwVdFromWa":               true,
-            "alwVdFromWcl":              true,
-            "alwVdFromCls":              true,
-            "restrictTaskCompletion":    false,
-            "editTaskPlanDateComplete":  false,
-            "activateParallelEmails":    false,
-            "restrictCls":               false,
-            "alwRvrsFromCls":            false,
-            "rvrsCmntPrmpt":             false,
-            "forceReverseComment":       false,
-            "reasCmntPrmpt":             false,
-            "forceReassignComment":      false,
-            "resetEscIfReassign":        true,
-            "limitReassignToAuthor":     false,
-            "sendEmailReassigned":       true,
-            "notifiTempltReassigned":    'Default FME Reassignment Template',
-            "notifiTempltWarnUser":      'Default FME Warn User Template',
-            "notifiTempltEscalation":    'Default FME Escalation Template',
+            "type": "",
+            "typeRev": 0,
+            "typeDesc": null,
+            "typeOrder": null,
+            "autoAssignAuthorWa": false,
+            "autoAssignAuthorWcl": false,
+            "alwVdFromNew": true,
+            "alwVdFromWp": true,
+            "alwVdFromWa": true,
+            "alwVdFromWcl": true,
+            "alwVdFromCls": true,
+            "restrictTaskCompletion": false,
+            "editTaskPlanDateComplete": false,
+            "activateParallelEmails": false,
+            "restrictCls": false,
+            "alwRvrsFromCls": false,
+            "rvrsCmntPrmpt": false,
+            "forceReverseComment": false,
+            "reasCmntPrmpt": false,
+            "forceReassignComment": false,
+            "resetEscIfReassign": true,
+            "limitReassignToAuthor": false,
+            "sendEmailReassigned": true,
+            "notifiTempltReassigned": 'Default FME Reassignment Template',
+            "notifiTempltWarnUser": 'Default FME Warn User Template',
+            "notifiTempltEscalation": 'Default FME Escalation Template',
             "notifiTempltTaskCompleted": 'Default FME Task Plan Template',
-            "escNotifyNew":              null,
-            "escOverdueNew":             null,
-            "escNotifyWp":               null,
-            "escOverdueWp":              null,
-            "escNotifyWa":               null,
-            "escOverdueWa":              null,
-            "escNotifyWcl":              null,
-            "escOverdueWcl":             null,
-            "reqTaskActionDueDate":      'F',
-            "sendTaskEmailAssigned":     'T',
-            "sendTaskEmailPrior":        'T',
-            "commentsMtsn":              0,
-            "attachmentGrp":             0,
-            "forceFmeSummary":           false,
-            "lockSupplierFld":           false,
-            "lockPnFld":                 false,
-            "lockContractFld":           false,
-            "lockProjectFld":            false,
-            "lockPoFld":                 false,
-            "lockPlannerFld":            false,
-            "lockProgramFld":            false,
-            "lockCustomerNumber":        false,
-            "lockPoLineFld":             false,
-            "lockSiteCode":              false,
-            "lockBuyerFld":              false,
-            "lockCustomerName":          false,
-            "poNumberValidate":          'O',
-            "snValidate":                'O',
-            "pnValidate":                'O',
-            "contractValidate":          'O',
-            "projectValidate":           'O',
-            "customerNumberValidate":    'O',
-            "programValidate":           'O',
-            "ownerValidate":             'O',
-            "customerNameValidate":      'O',
-            "businessUnit":              this.userData.businessUnit,
-            "useEmailForFme":            'T',
-            "riskPriorityMedThres":      null,
-            "riskPriorityHighThres":     null,
-            "riskPriorityExtrThres":     null,
-            "riskPriorityLowColor":      '#00ff00',
-            "riskPriorityMedColor":      '#ffff00',
-            "riskPriorityHighColor":     '#ff7f7f',
-            "riskPriorityExtrColor":     '#ff0000',
-            "riskPriorityLowCaReq":      'F',
-            "riskPriorityMedCaReq":      'F',
-            "riskPriorityHighCaReq":     'T',
-            "riskPriorityExtrCaReq":     'T',
-            "limitTaskPlanComplete":     'N',
-            "specifiedRpn":              0,
-            "reqAllLinkedCaCls":         'F',
-            "alwTaskPlanCompleteWoCa":   'N',
-            "reqClsCaForTaskPlanComp":   'N',
-            "transferTextForCa":         'T',
-            "useFmeTypeToCaTypeRel":     'F',
-            "detectionControlVal":       'O',
-            "preventionControlVal":      'O',
-            "failureModeVal":            'O',
-            "usingCaTrace":              'F',
+            "escNotifyNew": null,
+            "escOverdueNew": null,
+            "escNotifyWp": null,
+            "escOverdueWp": null,
+            "escNotifyWa": null,
+            "escOverdueWa": null,
+            "escNotifyWcl": null,
+            "escOverdueWcl": null,
+            "reqTaskActionDueDate": 'F',
+            "sendTaskEmailAssigned": 'T',
+            "sendTaskEmailPrior": 'T',
+            "commentsMtsn": 0,
+            "attachmentGrp": 0,
+            "forceFmeSummary": false,
+            "lockSupplierFld": false,
+            "lockPnFld": false,
+            "lockContractFld": false,
+            "lockProjectFld": false,
+            "lockPoFld": false,
+            "lockPlannerFld": false,
+            "lockProgramFld": false,
+            "lockCustomerNumber": false,
+            "lockPoLineFld": false,
+            "lockSiteCode": false,
+            "lockBuyerFld": false,
+            "lockCustomerName": false,
+            "poNumberValidate": 'O',
+            "snValidate": 'O',
+            "pnValidate": 'O',
+            "contractValidate": 'O',
+            "projectValidate": 'O',
+            "customerNumberValidate": 'O',
+            "programValidate": 'O',
+            "ownerValidate": 'O',
+            "customerNameValidate": 'O',
+            "businessUnit": this.userData.businessUnit,
+            "useEmailForFme": 'T',
+            "riskPriorityMedThres": null,
+            "riskPriorityHighThres": null,
+            "riskPriorityExtrThres": null,
+            "riskPriorityLowColor": '#00ff00',
+            "riskPriorityMedColor": '#ffff00',
+            "riskPriorityHighColor": '#ff7f7f',
+            "riskPriorityExtrColor": '#ff0000',
+            "riskPriorityLowCaReq": 'F',
+            "riskPriorityMedCaReq": 'F',
+            "riskPriorityHighCaReq": 'T',
+            "riskPriorityExtrCaReq": 'T',
+            "limitTaskPlanComplete": 'N',
+            "specifiedRpn": 0,
+            "reqAllLinkedCaCls": 'F',
+            "alwTaskPlanCompleteWoCa": 'N',
+            "reqClsCaForTaskPlanComp": 'N',
+            "transferTextForCa": 'T',
+            "useFmeTypeToCaTypeRel": 'F',
+            "detectionControlVal": 'O',
+            "preventionControlVal": 'O',
+            "failureModeVal": 'O',
+            "usingCaTrace": 'F',
             "requireCommentOnDateExtended": 'F'
         };
     }
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null, 
                 null, "Type Comments", null);

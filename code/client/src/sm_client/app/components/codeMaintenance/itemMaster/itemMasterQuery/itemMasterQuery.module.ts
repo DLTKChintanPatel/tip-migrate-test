@@ -45,7 +45,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         DxCheckBoxModule,
         TipUiSortableModule,
         TipQaUiModule,
-        ItemMasterQuery],
+        ItemMasterQuery]
 })
 class ItemMasterQueryModule {
 }

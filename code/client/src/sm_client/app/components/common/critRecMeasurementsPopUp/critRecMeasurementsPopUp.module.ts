@@ -13,7 +13,7 @@ import { TipCritRecMeasurementPopUpComponent  } from './critRecMeasurementsPopUp
     ],
     exports: [
         TipCritRecMeasurementPopUpComponent
-    ],
+    ]
 })
 class CritRecMeasurementPopUpModule { }
 

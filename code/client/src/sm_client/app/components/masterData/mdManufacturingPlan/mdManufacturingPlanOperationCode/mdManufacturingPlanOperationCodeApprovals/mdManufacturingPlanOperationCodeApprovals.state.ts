@@ -10,7 +10,7 @@ import { OperationCodeApprovalsComponent } from "src/sm_client/app/components/co
   url: "/mdmanufacturingplanoperationcodeapprovals",
   component: OperationCodeApprovalsComponent,
   params: {
-    "moduleName":       'SFE',
+    "moduleName":       'SFE'
   }
 };*/
 

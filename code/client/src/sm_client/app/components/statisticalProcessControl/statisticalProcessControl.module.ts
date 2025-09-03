@@ -18,7 +18,7 @@ import { StatisticalProcessControlComponent  } from './statisticalProcessControl
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StatisticalProcessControlComponent
-    ],
+    ]
 })
 class StatisticalProcessControlModule { }
 

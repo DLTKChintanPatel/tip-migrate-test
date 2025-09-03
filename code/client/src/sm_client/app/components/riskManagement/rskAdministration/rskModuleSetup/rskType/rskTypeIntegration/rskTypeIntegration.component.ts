@@ -15,7 +15,7 @@ import { RskTypeIntegrationService } from "./rskTypeIntegration.svc";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeIntegrationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];
@@ -27,13 +27,13 @@ export class RskTypeIntegrationComponent extends RskTypeCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }

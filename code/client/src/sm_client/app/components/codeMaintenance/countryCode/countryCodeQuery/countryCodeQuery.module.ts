@@ -28,7 +28,7 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         RouterModule,
         DxCheckBoxModule,
         CountryCodeQuery
-    ],
+    ]
 })
 class CountryCodeQueryModule { }
 

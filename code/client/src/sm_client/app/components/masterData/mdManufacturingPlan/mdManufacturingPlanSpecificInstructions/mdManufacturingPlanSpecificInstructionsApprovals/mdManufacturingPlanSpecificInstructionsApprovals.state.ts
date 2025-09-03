@@ -8,7 +8,7 @@ import { SpecificInstructionApprovalsComponent } from "src/sm_client/app/compone
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals",
   url: "/mdmanufacturingplanspecificsnstructionapprovals",
-  component: SpecificInstructionApprovalsComponent,
+  component: SpecificInstructionApprovalsComponent
 };
 
 */

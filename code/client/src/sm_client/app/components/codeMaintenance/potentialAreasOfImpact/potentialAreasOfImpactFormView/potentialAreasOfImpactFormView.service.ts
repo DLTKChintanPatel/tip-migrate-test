@@ -5,7 +5,7 @@ import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "src/sm_client/app/comm
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class PotentialAreasOfImpactFormViewService {
@@ -16,7 +16,7 @@ export class PotentialAreasOfImpactFormViewService {
     }
 
     saveRskPotentialAreasOfImpactRecord(params : PotentialAreasOfImpactSaveUpdateRequestDTO) {
-        return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params)
+        return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params);
             .pipe(map(response => response.body));
     }
 }

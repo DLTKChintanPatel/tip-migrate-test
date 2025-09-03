@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -42,35 +42,35 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
         
         let columns: TipGridColumn[] = [
             {
-                "id":        'amloginid',
+                "id": 'amloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 // "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'amfirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'amfirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'amlastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'amlastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'amuseAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_AM_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'amuseAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_AM_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -81,24 +81,24 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'amwhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'amwhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'amdateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'amdateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -106,12 +106,12 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'ambusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'ambusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

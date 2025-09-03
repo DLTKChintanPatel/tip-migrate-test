@@ -5,6 +5,6 @@ import { SpecInstWithNoDataSegmentComponent  } from './specInstWithNoDataSegment
 
 @NgModule({
     imports: [CommonModule, FormsModule, SpecInstWithNoDataSegmentComponent],
-    exports: [SpecInstWithNoDataSegmentComponent],
+    exports: [SpecInstWithNoDataSegmentComponent]
 })
 export class SpecInstWithNoDataSegmentModule {};

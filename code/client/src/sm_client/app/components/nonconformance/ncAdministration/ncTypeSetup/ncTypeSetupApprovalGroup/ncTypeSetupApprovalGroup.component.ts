@@ -35,31 +35,31 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         FormsModule,
         TipTwoPaneFormComponent,
         LocationFindFormComponent
-    ],    
+    ]    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {
 
-    domain: NcTypeSetupDomain;
-    relationService: NcTypeSetupApprovalGroupService;
-    selectedRelationIndex: number;
-    selectedRelation: NcApprovals;
-    selectedRelationOriginalData: NcApprovals;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: NcApprovals[];
-    originalGridData: NcApprovals[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<NcApprovals>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    messageDialogBoxService: MessageDialogBoxService;
-    lastChangedMinMax: string;
-    dispositionOrApprovalGrpChanged: boolean;
-    fromModuleScreen: string;
-    moduleType: string;
+    domain: NcTypeSetupDomain,
+    relationService: NcTypeSetupApprovalGroupService,
+    selectedRelationIndex: number,
+    selectedRelation: NcApprovals,
+    selectedRelationOriginalData: NcApprovals,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: NcApprovals[],
+    originalGridData: NcApprovals[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<NcApprovals>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    messageDialogBoxService: MessageDialogBoxService,
+    lastChangedMinMax: string,
+    dispositionOrApprovalGrpChanged: boolean,
+    fromModuleScreen: string,
+    moduleType: string,
     parentScope: NcTypeSetupApprovalGroup;
     @ViewChild("ncTypeSetupApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild("activateApprovalRelationCheckedModal") approvalRelationCheckedModal : ElementRef;
@@ -166,7 +166,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.domain);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals;
             NcTypeSetupDomain, NcTypeSetupApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.scrolling = {
@@ -187,12 +187,11 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? this.dataGrid.getGridInstance().getDataSource().sort() : null;
-            this.gridData  = this.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : [];
+            this.gridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : [];
             if (filter || sortOptions) {
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.mapSource.load()
-                    .then((items) => {
+                this.mapSource.load().then((items) => {
                         this.gridData = items;
                         this.selectedRelationIndex = this.gridData.indexOf(this.selectedRelation);
                         if (this.selectedRelationIndex == -1) {
@@ -421,7 +420,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     isApprovalGridInvalid() {
         let error = false;
         let warningMessage = null;
-        for (let i = 0;i < this.gridData.length;i++) {
+        for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].disposition) {
                 warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
                 error = true;

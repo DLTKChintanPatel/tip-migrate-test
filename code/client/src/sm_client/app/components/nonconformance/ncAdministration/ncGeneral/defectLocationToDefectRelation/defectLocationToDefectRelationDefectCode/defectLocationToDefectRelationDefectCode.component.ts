@@ -35,29 +35,29 @@ interface DefectCodeToSave extends GDefectCodes {
         GridComponent,
         FormsModule,
         DefectCodeFindFormComponent
-    ],    
+    ]    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
-    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;
-    angularDataService: AngularDataService;
-    domain: DefectLocationToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>;
-    gridListHelper: GridHelper;
-    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[];
-    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectDefectCodeFindForm: boolean;
-    oldRecord: DefectLocationDefectRelDTO;
-    selectedRelation: DefectLocationDefectRelDTO;
-    selectedRelationCopy: DefectLocationDefectRelDTO;
-    selectedRelationIndex: number;
+    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService,
+    angularDataService: AngularDataService,
+    domain: DefectLocationToDefectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>,
+    gridListHelper: GridHelper,
+    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[],
+    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectDefectCodeFindForm: boolean,
+    oldRecord: DefectLocationDefectRelDTO,
+    selectedRelation: DefectLocationDefectRelDTO,
+    selectedRelationCopy: DefectLocationDefectRelDTO,
+    selectedRelationIndex: number,
     defectGridkey: DefectLocationDefectRelDTO;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -113,8 +113,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -197,8 +197,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "gdefectLocRelPk":  0
+            "businessUnit": this.userData.businessUnit,
+            "gdefectLocRelPk": 0
         };
         this.defectLocationToDefectRelationGridData.push(params);
         this.selectedRelation = params;
@@ -207,8 +207,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     }
 
     deleteDefectCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -218,9 +217,9 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     deleteRelation() {
         let params: DefectLocationDefectRelDeleteRequestDTO = {
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
-            "defectLocation":  this.domain.currentSelectedRecord.defectLocation,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "defectLocation": this.domain.currentSelectedRecord.defectLocation,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectLocationToDefectRelationDefectCodeService.deleteDefectLocationToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -238,8 +237,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         let data: DefectCodeToSave[] = [];
         let param: DefectCodeToSave = {
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
-            "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
-            "businessUnit":    this.selectedRelation.origBusinessUnit
+            "defectCode": lodash.toUpper(this.selectedRelation.defectCode),
+            "businessUnit": this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -295,13 +294,13 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     let defectLocationProgramRel = {
-                        "gdefectLocRelPk":        recordsToSave[i].gdefectLocRelPk ? recordsToSave[i].gdefectLocRelPk : 0,
-                        "defectLocation":         this.domain.currentSelectedRecord.defectLocation,
-                        "defectCode":             recordsToSave[i].defectCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "gdefectLocRelPk": recordsToSave[i].gdefectLocRelPk ? recordsToSave[i].gdefectLocRelPk : 0,
+                        "defectLocation": this.domain.currentSelectedRecord.defectLocation,
+                        "defectCode": recordsToSave[i].defectCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gDefectLocationDefectRel.push(defectLocationProgramRel);
                     params.oldRecordKey = this.oldRecord.gdefectLocRelPk ? this.oldRecord.gdefectLocRelPk : 0;
@@ -328,7 +327,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.defectLocationToDefectRelationDefectCodeService.saveDefectLocationToDefectCode(params).subscribe(data => {
                 if (data.message) {
@@ -366,12 +365,12 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 	}
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
         || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || this.disableDeleteButton || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
@@ -438,8 +437,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -447,8 +446,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -10,21 +10,21 @@ export type RskProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RskProcessReportTypeDomain extends EventQueueService<RskProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (RskProcessReport) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskProcessReport;
-    originalGridData: (RskProcessReport) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (RskProcessReport) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RskProcessReport,
+    originalGridData: (RskProcessReport) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {
@@ -117,42 +117,42 @@ export class RskProcessReportTypeDomain extends EventQueueService<RskProcessRepo
 
     getNewRecord(userData: any) {
         return {
-            "rskRptType":              null,
-            "rskRptTypeOrder":         null,
-            "showProcessing":         false,
-            "showApprovals":          false,
-            "showClosure":            false,
-            "showActionHist":         false,
-            "dfltLinesHeader":        null,
-            "dfltLinesBody":          null,
-            "dfltLinesFooter":        null,
-            "attention":              null,
-            "showAttention":          false,
-            "reportTitle":            null,
-            "showReportTitle":        false,
-            "introMtsn":              0,
-            "showIntroMtsn":          false,
-            "closeMtsn":              0,
-            "showCloseMtsn":          false,
-            "author":                 null,
-            "showAuthor":             false,
-            "authTitle":              null,
-            "showAuthTitle":          false,
-            "businessUnit":           userData.businessUnit,
-            "showBlankApproval":      false,
-            "showBlankClosure":       false,
-            "pageHeaderMtsn":         0,
-            "pageFooterMtsn":         0,
-            "addPageHeader":          false,
-            "addPageFooter":          false,
-            "introText":              null,
-            "introTextUpdated":       false,
-            "closeText":              null,
-            "closeTextUpdated":       false,
-            "pageHeaderText":         null,
-            "pageHeaderTextUpdated":  false,
-            "pageFooterText":         null,
-            "pageFooterTextUpdated":  false
+            "rskRptType": null,
+            "rskRptTypeOrder": null,
+            "showProcessing": false,
+            "showApprovals": false,
+            "showClosure": false,
+            "showActionHist": false,
+            "dfltLinesHeader": null,
+            "dfltLinesBody": null,
+            "dfltLinesFooter": null,
+            "attention": null,
+            "showAttention": false,
+            "reportTitle": null,
+            "showReportTitle": false,
+            "introMtsn": 0,
+            "showIntroMtsn": false,
+            "closeMtsn": 0,
+            "showCloseMtsn": false,
+            "author": null,
+            "showAuthor": false,
+            "authTitle": null,
+            "showAuthTitle": false,
+            "businessUnit": userData.businessUnit,
+            "showBlankApproval": false,
+            "showBlankClosure": false,
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
+            "addPageHeader": false,
+            "addPageFooter": false,
+            "introText": null,
+            "introTextUpdated": false,
+            "closeText": null,
+            "closeTextUpdated": false,
+            "pageHeaderText": null,
+            "pageHeaderTextUpdated": false,
+            "pageFooterText": null,
+            "pageFooterTextUpdated": false
         };
     }
 

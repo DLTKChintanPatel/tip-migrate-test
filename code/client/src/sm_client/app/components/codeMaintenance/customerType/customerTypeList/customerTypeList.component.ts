@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerTypeList extends CustomerTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerTypeListService: CustomerTypeListService;
-    angularDataService: AngularDataService;
-    domain: CustomerTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    customerTypeListGridContainer: string;
-    customerTypeListGridGenericName: string;
-    currentCustomerTypeGridResults: any[];
-    customerTypeGridConfig: TipGridConfig<any>;
-    customerTypeGridDataSource: TipGridDataSource<any>;
+    customerTypeListService: CustomerTypeListService,
+    angularDataService: AngularDataService,
+    domain: CustomerTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    customerTypeListGridContainer: string,
+    customerTypeListGridGenericName: string,
+    currentCustomerTypeGridResults: any[],
+    customerTypeGridConfig: TipGridConfig<any>,
+    customerTypeGridDataSource: TipGridDataSource<any>,
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -123,10 +123,10 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
                 if (this.domain.originalGridData.length > 0) {
                     this.customerTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                         forceSelection: true,
-                        changeRecordSelection: this.changeSelectedRow.bind(this)
+                        changeRecordSelection: this.changeSelectedRow.bind(this);
                     });
                     this.customerTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                        changeRecordSelection: this.changeSelectedRow.bind(this)
+                        changeRecordSelection: this.changeSelectedRow.bind(this);
                     });
                 }
             }
@@ -140,7 +140,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);

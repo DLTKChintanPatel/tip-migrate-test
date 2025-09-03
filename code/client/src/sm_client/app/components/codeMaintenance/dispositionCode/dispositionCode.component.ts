@@ -21,9 +21,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DispositionCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DispositionCodeDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -50,8 +50,7 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -64,14 +63,13 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":             false,
+            "isNew": false,
             "dispositionRecord": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit,
-            "isReactivating":    isReactivating,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.dispositionRecord.RStatus = isReactivating ? "A" : "I";
-        this.dispositionCodeService.saveUpdateDispositionCode(params)
-            .subscribe(data => {
+        this.dispositionCodeService.saveUpdateDispositionCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

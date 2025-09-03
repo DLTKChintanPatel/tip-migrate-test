@@ -24,9 +24,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardClosureDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardClosureDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 
@@ -47,13 +47,12 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "shortDesc":    this.domain.userData.shortDesc,
-            "rStatus":      this.domain.userData.active == true ? "A" : "I",
+            "shortDesc": this.domain.userData.shortDesc,
+            "rStatus":      this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.standardClosureQueryService.getStandardClosureList(params)
-            .subscribe( data => {
+        this.standardClosureQueryService.getStandardClosureList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'standardClosureList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

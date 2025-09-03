@@ -9,7 +9,7 @@ import { DmNotificationTemplate } from "./dmNotificationTemplate.component";
 
   name: "app.dmnotificationtemplate",
   url: "/dmnotificationtemplate",
-  component: DmNotificationTemplate,
+  component: DmNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

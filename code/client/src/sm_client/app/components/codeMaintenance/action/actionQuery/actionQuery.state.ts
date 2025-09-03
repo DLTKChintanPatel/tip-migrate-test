@@ -12,7 +12,7 @@ import {ActionQuery} from './actionQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ActionQuery} from './actionQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/actionquery'])
+// this.router.navigate(['/actionquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('actionQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('actionQuery')]);

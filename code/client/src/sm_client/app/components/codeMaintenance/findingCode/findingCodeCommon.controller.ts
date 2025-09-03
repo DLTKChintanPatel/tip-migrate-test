@@ -10,8 +10,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class FindingCodeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    findingCodeService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    findingCodeService: any,
     domain: FindingCodeDomain;
  
     constructor(name: string, findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -69,8 +69,7 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteorReactivateSelectedRecord();
                 }
@@ -80,8 +79,7 @@ export class FindingCodeCommonController extends BaseComponentController {
     openReactiveConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FINDING_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteorReactivateSelectedRecord();
                 }
@@ -90,7 +88,7 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     deleteorReactivateSelectedRecord() {
         let params = {
-            "findingCode":  this.domain.currentSelectedRecord.findingCode,
+            "findingCode": this.domain.currentSelectedRecord.findingCode,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
@@ -108,13 +106,13 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     removeFromGrid() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.originalGridDataResults.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
         });
         if (index != -1) {
             this.domain.originalGridDataResults.splice(index, 1);

@@ -31,16 +31,16 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ],  })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidListService: ApqVoidListService;
-    apqVoidListGridContainer: string;
-    apqVoidListGenericName: string;
-    originalGridData: anyarray;
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: ApqVoidDomain;
-    apqVoidListGridConfig: TipGridConfig<any>;
-    apqVoidGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    apqVoidListService: ApqVoidListService,
+    apqVoidListGridContainer: string,
+    apqVoidListGenericName: string,
+    originalGridData: anyarray,
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: ApqVoidDomain,
+    apqVoidListGridConfig: TipGridConfig<any>,
+    apqVoidGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: anyarray;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
@@ -78,7 +78,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -113,11 +113,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();

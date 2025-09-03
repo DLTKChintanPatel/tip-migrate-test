@@ -44,39 +44,39 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
     ]
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain;
-    itemMasterControlService: ItemMasterControlService
+    domain: ItemMasterDomain,
+    itemMasterControlService: ItemMasterControlService,
 
-    itemMasterControlListGridContainer: string;
-    itemMasterControlListGenericName: string;
-    itemMasterControlAuditListGridContainer: string;
-    itemMasterControlAuditListGenericName: string;
-    gridHelper: GridHelper;
-    auditTrailGridHelper: GridHelper;
-    itemMasterControlListGridConfig: TipGridConfig<GItemMasterHold>;
+    itemMasterControlListGridContainer: string,
+    itemMasterControlListGenericName: string,
+    itemMasterControlAuditListGridContainer: string,
+    itemMasterControlAuditListGenericName: string,
+    gridHelper: GridHelper,
+    auditTrailGridHelper: GridHelper,
+    itemMasterControlListGridConfig: TipGridConfig<GItemMasterHold>,
     itemMasterControlAuditListGridConfig: TipGridConfig<GItemMasterHoldAudit>;
 
-    currentRecord: GItemMasterHold;
-    isDataModified: boolean;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    currentRecord: GItemMasterHold,
+    isDataModified: boolean,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
-    itemHoldAuditAttachSettings: TipAttachmentSettings;
+    itemHoldAuditAttachSettings: TipAttachmentSettings,
     itemHoldAttachSettings: TipAttachmentSettings;
 
-    currentAuditRecord: GItemMasterHoldAudit;
+    currentAuditRecord: GItemMasterHoldAudit,
     reasonForHoldAudit: string;
 
-    dateReleased: string;
-    dateHeld: string;
-    dateModified: string;
+    dateReleased: string,
+    dateHeld: string,
+    dateModified: string,
     reasonForHold: string;
 
-    itemMasterControlList: GItemMasterHold[];
+    itemMasterControlList: GItemMasterHold[],
     itemMasterControlAuditList: GItemMasterHoldAudit[];
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    auditTrailGridSetting: any;
+    auditTrailGridSetting: any,
     itemMasterControlGridSetting: any;
 
     @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
@@ -293,9 +293,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto)
-                    .subscribe(data => {
-                        this.reasonForHold = data.memoHtml;
+                this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
+                        this.reasonForHold = data.memoHtml
                     });
             } else {
                 this.reasonForHold = "";
@@ -358,9 +357,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto)
-                    .subscribe(data => {
-                        this.reasonForHoldAudit = data.memoHtml;
+                this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
+                        this.reasonForHoldAudit = data.memoHtml
                     });
             } else {
                 this.reasonForHoldAudit = "";
@@ -377,7 +375,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             this.currentAuditRecord = {};
             let params: ItemMasterHoldRequestDTO = {
                 "holdsn": this.currentRecord.holdsn,
-                "businessUnit": this.currentRecord.businessUnit,
+                "businessUnit": this.currentRecord.businessUnit
             };
             this.itemMasterControlService.getItemMasterAuditTrail(params).subscribe(data => {
                 if (data.message) {
@@ -419,7 +417,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption": lang['REVISION'],
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
@@ -456,7 +454,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'whoReleased',
-                "caption": lang['RELEASED_BY'],
+                "caption": lang['RELEASED_BY']
             },
             {
                 "alignment": 'center',
@@ -496,13 +494,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
 
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

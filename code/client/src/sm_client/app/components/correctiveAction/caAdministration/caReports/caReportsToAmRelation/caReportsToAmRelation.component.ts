@@ -24,15 +24,15 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;
         partNumber?: boolean;
     } = {};
-    domain: CaReportsDomain;
-    record: QueryValues;
+    domain: CaReportsDomain,
+    record: QueryValues,
     partNumberMRUValues: string[];
 
     locationFindFormComponent: LocationFindFormComponent;
@@ -78,10 +78,10 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
 
     clearReport() {
         this.record = {
-            "caNumber":     "",
-            "caLocation":   "",
+            "caNumber": "",
+            "caLocation": "",
             "caPartNumber": "",
-            "showSqlQuery": false,
+            "showSqlQuery": false
         };
         this.domain.reportType =  "PDF";
     }

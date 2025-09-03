@@ -28,14 +28,14 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         TipAttachmentBarComponent
     ],  })
 export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	gtTypeHistoryListGridContainer: string;
-	gtTypeHistoryListGenericName: string;
-	gtTypeHistoryList: GtTypeHist[];
-	gtTypeHistoryListGridConfig: TipGridConfig<GtTypeHist>;
-	commentAttachmentSetting: TipAttachmentSettings;
-	commentsForType: string;
-    certificationReportForType: string;
-	gridHelper: GridHelper;
+	gtTypeHistoryListGridContainer: string,
+	gtTypeHistoryListGenericName: string,
+	gtTypeHistoryList: GtTypeHist[],
+	gtTypeHistoryListGridConfig: TipGridConfig<GtTypeHist>,
+	commentAttachmentSetting: TipAttachmentSettings,
+	commentsForType: string,
+    certificationReportForType: string,
+	gridHelper: GridHelper,
     firstload: boolean;
 	@ViewChild("gtTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("gtTypeHistoryAttachment") gtTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
@@ -86,7 +86,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         if (this.domain.gtType && this.domain.gtType.businessUnit && this.domain.gtType.gtype) {
             let params = {
                 "businessUnit": this.domain.gtType.businessUnit,
-                "gtype":        this.domain.gtType.gtype,
+                "gtype": this.domain.gtType.gtype
             };
             this.gtTypeHistoryService.gtTypeHistoryList(params).subscribe(data => {
                 if (data.message) {
@@ -101,15 +101,15 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 
     initAttachmentBars(): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
+            "isViewOnly": true,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentAttachmentSetting);
@@ -122,7 +122,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.paging = {
-			pageSize: 10,
+			pageSize: 10
 		};
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -158,14 +158,13 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
     loadCommentData(gridData: GtTypeHist): void {
         if (gridData && gridData.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" : "",
-                "mtsn":         gridData.commentsMtsn,
+                "moduleType": "GT",
+                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" !: "";
+                "mtsn": gridData.commentsMtsn,
                 "businessUnit": gridData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtTypeHistoryService.getMemo(memoRequestDto)
-                    .subscribe(data => {
+                this.gtTypeHistoryService.getMemo(memoRequestDto).subscribe(data => {
                         $("#commentsText").html(data.memoHtml);
                         this.commentsForType = data.memoHtml;
                     });
@@ -180,15 +179,14 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
     loadCertReportCommentData(gridData: GtTypeHist): void {
         if (gridData && gridData.certReportMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" : "",
-                "mtsn":         gridData.certReportMtsn,
+                "moduleType": "GT",
+                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" !: "";
+                "mtsn": gridData.certReportMtsn,
                 "businessUnit": gridData.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeHistoryService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.certificationReportForType = data.memoHtml;
+                this.gtTypeHistoryService.getMemo( memoRequestDto ).subscribe( data => {
+                        this.certificationReportForType = data.memoHtml
                     } );
             } else {
                 this.certificationReportForType = "";

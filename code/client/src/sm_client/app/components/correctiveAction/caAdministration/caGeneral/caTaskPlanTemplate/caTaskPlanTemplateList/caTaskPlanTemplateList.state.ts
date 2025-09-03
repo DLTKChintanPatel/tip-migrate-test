@@ -12,7 +12,7 @@ import {CaTaskPlanTemplateList} from './caTaskPlanTemplateList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaTaskPlanTemplateList} from './caTaskPlanTemplateList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cataskplantemplatelist'])
+// this.router.navigate(['/cataskplantemplatelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTaskPlanTemplateList')])
+// this.router.navigate([this.navigationService.getRouteForState('caTaskPlanTemplateList')]);

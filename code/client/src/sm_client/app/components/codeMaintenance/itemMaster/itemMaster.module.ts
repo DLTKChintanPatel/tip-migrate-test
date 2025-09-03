@@ -49,7 +49,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         TipInfoDrilldownModule,
         TipAuditTrailModule,
         ItemMaster
-    ],
+    ]
 })
 class ItemMasterModule {
 }

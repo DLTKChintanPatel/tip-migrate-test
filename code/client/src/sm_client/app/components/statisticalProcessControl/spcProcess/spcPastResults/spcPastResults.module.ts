@@ -33,7 +33,7 @@ import { SpcPastResultsDetailsModule } from './spcPastResultsDetails/spcPastResu
   }
 ]),
         SpcPastResultsComponent
-    ],
+    ]
 })
 
 class SpcPastResultsModule { }

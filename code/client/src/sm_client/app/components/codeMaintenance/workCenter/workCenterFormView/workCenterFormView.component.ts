@@ -22,14 +22,14 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
         FormsModule
     ],  })
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterFormViewService: WorkCenterFormViewService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    workCenterMRUValues: any;
-    record: GWorkCenter;
-    newRecord: GWorkCenter;
+    workCenterFormViewService: WorkCenterFormViewService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    workCenterMRUValues: any,
+    record: GWorkCenter,
+    newRecord: GWorkCenter,
     readOnly: boolean;
 
     constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
@@ -82,7 +82,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.newRecord = {
             workCenter: null,
             wcDesc: null,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {
             this.setRecord(this.newRecord);
@@ -98,8 +98,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "workRecord":   record,
+            "isNew": this.domain.newRecord,
+            "workRecord": record,
             "businessUnit": this.userData.businessUnit,
             "reactivating": false
         };
@@ -108,8 +108,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
             this.angularDataService.addMRUEntry('workCenterMRU', record.workCenter);
         }
 
-        this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise()
-            .then( data => {
+        this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -139,8 +138,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -148,8 +147,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -8,11 +8,11 @@ import { DayOfWeek } from './dayOfWeek.component';
 
     name: 'app.dayofweek',
     url: '/dayofweek',
-    component: DayOfWeek,
+    component: DayOfWeek
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { DayOfWeek } from './dayOfWeek.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/dayofweek'])
+// this.router.navigate(['/dayofweek']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dayOfWeek')])
+// this.router.navigate([this.navigationService.getRouteForState('dayOfWeek')]);

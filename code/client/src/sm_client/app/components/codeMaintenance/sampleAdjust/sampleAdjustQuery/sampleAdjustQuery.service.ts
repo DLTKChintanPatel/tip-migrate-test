@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {SampleAdjustRequestDTO} from "src/sm_client/app/common/dataservice/dto/sampleAdjustRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SampleAdjustQueryService {

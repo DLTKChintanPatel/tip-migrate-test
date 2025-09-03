@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GetWarehouseListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getWarehouseListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WarehouseQueryService {

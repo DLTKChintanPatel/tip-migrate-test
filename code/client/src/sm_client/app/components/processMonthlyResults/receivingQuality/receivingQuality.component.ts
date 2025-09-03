@@ -21,12 +21,12 @@ import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/sup
     ]
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ProcessMonthlyResultsDomain;
+    domain: ProcessMonthlyResultsDomain,
     receivingQualityService: ReceivingQualityService;
 
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridHelper: GridHelper;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridHelper: GridHelper,
     gridListConfig: TipGridConfig<SupplierRIQuality>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

@@ -39,7 +39,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "desChgReq",
                 "cssClassLabel":        "col-sm-10",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline margin-top-100",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline margin-top-100"
             },
             {
                 "id":                   "majorMinor",
@@ -58,7 +58,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "maxlength":            7,
                 "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWoReq",
@@ -71,7 +71,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "woreq",
                 "cssClassLabel":        "col-sm-10",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWoNum",
@@ -87,7 +87,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "maxlength":            20,
                 "cssClass":             "col-sm-7 tip-pop-up-box-3 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPurchaseReq",
@@ -100,7 +100,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "sketchReq",
                 "cssClassLabel":        "col-sm-10",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPoNum",
@@ -116,7 +116,7 @@ export const ncDispopup4: TipPopupUiElement = {
                 "maxlength":            16,
                 "cssClass":             "col-sm-7 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncRfactor",
@@ -168,7 +168,7 @@ function getSubElementForNcDisPopup4(self: TipPopupComponent) {
             "maxlength":            2,
             "cssClass":             "col-sm-6 tip-pop-up-box-1  form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "hours",
@@ -185,7 +185,7 @@ function getSubElementForNcDisPopup4(self: TipPopupComponent) {
             "floatLen":             2,
             "cssClass":             "col-sm-6 tip-pop-up-box-1  form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "cost",
@@ -202,7 +202,7 @@ function getSubElementForNcDisPopup4(self: TipPopupComponent) {
             "floatLen":             4,
             "cssClass":             "col-sm-6 tip-pop-up-box-1  form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         }
     ];
     return subElements;

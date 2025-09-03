@@ -28,7 +28,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         RiWarningRecipient
-    ],
+    ]
 })
 class RiWarningRecipientModule { }
 

@@ -42,6 +42,6 @@ import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelSt
   }
 ]),
         CaTypeRelations
-    ],
+    ]
 })
 export class CaTypeRelationsModule { }

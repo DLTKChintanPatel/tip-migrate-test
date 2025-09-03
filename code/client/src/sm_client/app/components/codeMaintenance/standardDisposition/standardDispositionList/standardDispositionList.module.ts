@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
   }
 ]),
         StandardDispositionList
-    ],
+    ]
 })
 class StandardDispositionListModule { }
 

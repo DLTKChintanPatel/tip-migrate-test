@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -14,34 +14,34 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.getTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.getTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.updateTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.updateTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.updateTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.updateTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     getDispositionCodeListForNcType(request) {
-        return this.angularDataService.getDispositionCodeListForNcType(request)
+        return this.angularDataService.getDispositionCodeListForNcType(request);
             .pipe(map(response => response.body));
     }
 
     getTaskPlanTemplate(request) {
-        return this.angularDataService.getNcTaskPlanTemplateList(request)
+        return this.angularDataService.getNcTaskPlanTemplateList(request);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request) {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 
@@ -49,11 +49,11 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid1',
-                "alignment":    'center',
-                "dataField":    'disposition',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid1',
+                "alignment": 'center',
+                "dataField": 'disposition',
                 "allowEditing": true,
-                "caption":      lang.DISPOSITION_CODE,
+                "caption": lang.DISPOSITION_CODE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -61,46 +61,46 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'disCode',
+                    "valueExpr": 'disCode',
                     "displayExpr": 'disCode'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'templateName',
+                "alignment": 'center',
+                "dataField": 'templateName',
                 "allowEditing": true,
-                "caption":      lang.TASK_PLAN_TEMPLATE_NAME,
+                "caption": lang.TASK_PLAN_TEMPLATE_NAME,
                 "cellTemplate": "templateNameViewTemplate",
-                "editCellTemplate": "templateNameEditTemplate",
+                "editCellTemplate": "templateNameEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang.DATE_REVISED,
-                "dataType":     "date",
-                "cssClass":     'readonly'
+                "caption": lang.DATE_REVISED,
+                "dataType": "date",
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang.REVISED_BY,
-                "cssClass":     'readonly'
+                "caption": lang.REVISED_BY,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -109,22 +109,22 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
     getTaskPlanGridTemplateUpperColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid2',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid2',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+                "caption": lang.TASK_PLAN_TEMPLATES_NAME
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid3',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid3',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
-                "caption":   lang.TASK_PLAN_DESCRIPTION
+                "caption": lang.TASK_PLAN_DESCRIPTION
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid4',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid4',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -133,40 +133,40 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
     getTaskPlanGridTemplateLowerColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid5',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid5',
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   lang.CORRECTIVE_ACTION_CODE
+                "caption": lang.CORRECTIVE_ACTION_CODE
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid6',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid6',
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   lang.CORRECTIVE_ACTION_CODE_DESC
+                "caption": lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid7',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid7',
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   lang.TASK_SEQUENCE
+                "caption": lang.TASK_SEQUENCE
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid8',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid8',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.TASK_SEQUENCE
+                "caption": lang.TASK_SEQUENCE
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid9',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid9',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang.TASK_SEQUENCE
+                "caption": lang.TASK_SEQUENCE
             },
             {
-				"id":	'ncTypeSetupTaskPlanTemplateGrid10',
+				"id": 'ncTypeSetupTaskPlanTemplateGrid10',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

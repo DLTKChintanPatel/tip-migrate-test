@@ -15,6 +15,6 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         TipDownloadFileModule,
         SupplierMasterAuditTrailComponent
     ],
-    exports: [SupplierMasterAuditTrailComponent],
+    exports: [SupplierMasterAuditTrailComponent]
 })
 export class SupplierMasterAuditTrailModule {};

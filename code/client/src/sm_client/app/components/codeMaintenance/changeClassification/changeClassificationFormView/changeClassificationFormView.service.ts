@@ -5,7 +5,7 @@ import {ChangeClassificationUpdateRequestDTO} from "src/sm_client/app/common/dat
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ChangeClassificationFormViewService {

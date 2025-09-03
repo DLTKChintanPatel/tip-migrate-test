@@ -47,19 +47,19 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     ]
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    validationTypes: string[];
-    tabViewOnly: boolean;
-    sortableOptionsGTDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsContractView: TipUiSortableOptions;
-    sortableOptionsInventoryView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    contractView: TipQaUiElement[];
-    inventoryView: TipQaUiElement[];
-    receiving: boolean;
-    isStatusViewOnly: boolean;
-    dataLoading: boolean;
+    stateName: string,
+    validationTypes: string[],
+    tabViewOnly: boolean,
+    sortableOptionsGTDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsContractView: TipUiSortableOptions,
+    sortableOptionsInventoryView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    contractView: TipQaUiElement[],
+    inventoryView: TipQaUiElement[],
+    receiving: boolean,
+    isStatusViewOnly: boolean,
+    dataLoading: boolean,
     goingToStateWithoutSaving: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -185,7 +185,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
+            }
         };
         this.sortableOptionsCriticalView = {
             "stop":        () => {
@@ -250,16 +250,16 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsContractView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsInventoryView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -282,7 +282,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.updateViews();
-        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]));
+        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]);
         // super.navigateToPage('chlist');
     }
 
@@ -379,10 +379,10 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.currentScreenName,
-                "typeCode":     gtType.gtype,
-                "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
+                "loginId": this.userData.loginId,
+                "screenName": this.currentScreenName,
+                "typeCode": gtType.gtype,
+                "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout,
                 "businessUnit": gtType.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -601,399 +601,399 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         this.criticalView = [
             {
-                "id":                      "unitOfMeasure",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "UNIT_OF_MEASURE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "unitOfMeasure",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "unitOfMeasure",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "UNIT_OF_MEASURE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "unitOfMeasure",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "UNIT_OF_MEASURE"
+                "helpdoc_key": "UNIT_OF_MEASURE"
             },
             {
-                "id":                      "weight",
-                "elementType":             "input",
-                "displayLabelID":          "WEIGHT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "weight",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "weight",
+                "elementType": "input",
+                "displayLabelID": "WEIGHT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "weight",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "WEIGHT"
+                "helpdoc_key": "WEIGHT"
             },
             {
-                "id":                      "toolClass",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "ASSET_CLASSIFICATION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "assetClassificationList",
-                "bindValue":               "toolClass",
-                "codePropertyName":        "toolClass",
+                "id": "toolClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "ASSET_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "assetClassificationList",
+                "bindValue": "toolClass",
+                "codePropertyName": "toolClass",
                 "descriptionPropertyName": "toolClassDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "ASSET_CLASSIFICATION"
+                "helpdoc_key": "ASSET_CLASSIFICATION"
             },
             {
-                "id":                      "natoStockroomNumber",
-                "elementType":             "input",
-                "displayLabelID":          "NATO_STOCK_NUMBER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "natoStockroomNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "natoStockroomNumber",
+                "elementType": "input",
+                "displayLabelID": "NATO_STOCK_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "natoStockroomNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NATO_STOCK_NUMBER"
+                "helpdoc_key": "NATO_STOCK_NUMBER"
             },
             {
-                "id":                      "loantype",
-                "elementType":             "input",
-                "displayLabelID":          "UK_MD_LOAN_TYPE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "loantype",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "loantype",
+                "elementType": "input",
+                "displayLabelID": "UK_MD_LOAN_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "loantype",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "UK_MD_LOAN_TYPE"
+                "helpdoc_key": "UK_MD_LOAN_TYPE"
             },
             {
-                "id":                      "industrialSecClass",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "INDUSTRIAL_SECURITY_CLASSIFICATION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "securityClassificationList",
-                "bindValue":               "industrialSecClass",
-                "codePropertyName":        "industrialSecClass",
+                "id": "industrialSecClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "INDUSTRIAL_SECURITY_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "securityClassificationList",
+                "bindValue": "industrialSecClass",
+                "codePropertyName": "industrialSecClass",
                 "descriptionPropertyName": "industrialSecClassDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "INDUSTRIAL_SECURITY_CLASSIFICATION"
+                "helpdoc_key": "INDUSTRIAL_SECURITY_CLASSIFICATION"
             },
             {
-                "id":                      "toolQuantity",
-                "elementType":             "number",
-                "displayLabelID":          "QUANTITY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "toolQuantity",
-                "ngChangeEvent":           this.updateExtendedCost.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "toolQuantity",
+                "elementType": "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "toolQuantity",
+                "ngChangeEvent": this.updateExtendedCost.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "QUANTITY"
+                "helpdoc_key": "QUANTITY"
             },
             {
-                "id":                      "cost",
-                "elementType":             "number",
-                "displayLabelID":          "COST",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "cost",
-                "ngChangeEvent":           this.updateExtendedCost.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cost",
+                "elementType": "number",
+                "displayLabelID": "COST",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "cost",
+                "ngChangeEvent": this.updateExtendedCost.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COST"
+                "helpdoc_key": "COST"
             },
             {
-                "id":                      "extendedCost",
-                "elementType":             "number",
-                "displayLabelID":          "EXTENDED_COST",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "extendedCost",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "extendedCost",
+                "elementType": "number",
+                "displayLabelID": "EXTENDED_COST",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "extendedCost",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "EXTENDED_COST"
+                "helpdoc_key": "EXTENDED_COST"
             },
             {
-                "id":                      "fedSupplyCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "FEDERAL_SUPPLY_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "fedSupplyCodeList",
-                "bindValue":               "fedSupplyCode",
-                "codePropertyName":        "fedSupplyCode",
+                "id": "fedSupplyCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "FEDERAL_SUPPLY_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "fedSupplyCodeList",
+                "bindValue": "fedSupplyCode",
+                "codePropertyName": "fedSupplyCode",
                 "descriptionPropertyName": "fedSupplyCodeDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "FEDERAL_SUPPLY_CODE"
+                "helpdoc_key": "FEDERAL_SUPPLY_CODE"
             },
             {
-                "id":                      "fedSupplyClass",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "FEDERAL_SUPPLY_CLASSIFICATION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "fedSupplyClassificationList",
-                "bindValue":               "fedSupplyClass",
-                "codePropertyName":        "fedSupplyClass",
+                "id": "fedSupplyClass",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "FEDERAL_SUPPLY_CLASSIFICATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "fedSupplyClassificationList",
+                "bindValue": "fedSupplyClass",
+                "codePropertyName": "fedSupplyClass",
                 "descriptionPropertyName": "fedSupplyClassDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "FEDERAL_SUPPLY_CLASSIFICATION"
+                "helpdoc_key": "FEDERAL_SUPPLY_CLASSIFICATION"
             }
         ];
 
         this.contractView = [
             {
-                "id":                      "owningContract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "OWNING_CONTRACT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "owningContract",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openOwningContractFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "owningContract",
+                "elementType": "searchableinput",
+                "displayLabelID": "OWNING_CONTRACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "owningContract",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openOwningContractFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "OWNING_CONTRACT"
+                "helpdoc_key": "OWNING_CONTRACT"
             },
             {
-                "id":                      "owningDepartment",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "OWNING_DEPARTMENT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "owningDepartment",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openOwningDepartmentFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "owningDepartment",
+                "elementType": "searchableinput",
+                "displayLabelID": "OWNING_DEPARTMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "owningDepartment",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openOwningDepartmentFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "OWNING_DEPARTMENT"
+                "helpdoc_key": "OWNING_DEPARTMENT"
             },
             {
-                "id":                      "contractAuthDoc",
-                "elementType":             "input",
-                "displayLabelID":          "AUTHORIZING_DOCUMENT_NUMBER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "contractAuthDoc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "contractAuthDoc",
+                "elementType": "input",
+                "displayLabelID": "AUTHORIZING_DOCUMENT_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "contractAuthDoc",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "AUTHORIZING_DOCUMENT_NUMBER"
+                "helpdoc_key": "AUTHORIZING_DOCUMENT_NUMBER"
             },
             {
-                "id":                      "owningOrganization",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "owningOrganization",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openCustomerFind.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "owningOrganization",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "owningOrganization",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openCustomerFind.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CUSTOMER"
+                "helpdoc_key": "CUSTOMER"
             },
             {
-                "id":                      "contractPostDate",
-                "elementType":             "date",
-                "displayLabelID":          "CONTRACT_POST_DATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "contractPostDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "contractPostDate",
+                "elementType": "date",
+                "displayLabelID": "CONTRACT_POST_DATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "contractPostDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CONTRACT_POSTED"
+                "helpdoc_key": "DATE_CONTRACT_POSTED"
             },
             {
-                "id":                      "contractAuthDate",
-                "elementType":             "date",
-                "displayLabelID":          "CONTRACT_AUTH_DATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "contractAuthDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "contractAuthDate",
+                "elementType": "date",
+                "displayLabelID": "CONTRACT_AUTH_DATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "contractAuthDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_OF_AUTHORIZING_DOCUMENT"
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             }
         ];
 
         this.inventoryView = [
             {
-                "id":                      "invDate",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_OF_INVENTORY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "invDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "invDate",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_OF_INVENTORY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "invDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_OF_INVENTORY"
+                "helpdoc_key": "DATE_OF_INVENTORY"
             },
             {
-                "id":                      "invPostDate",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_INVENTORY_POSTED",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "invPostDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "invPostDate",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_INVENTORY_POSTED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "invPostDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_INVENTORY_POSTED"
+                "helpdoc_key": "DATE_INVENTORY_POSTED"
             },
             {
-                "id":                      "invRefDoc",
-                "elementType":             "input",
-                "displayLabelID":          "INVENTORY_AUTHORIZING_DOCUMENT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "invRefDoc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "invRefDoc",
+                "elementType": "input",
+                "displayLabelID": "INVENTORY_AUTHORIZING_DOCUMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "invRefDoc",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "INVENTORY_AUTHORIZING_DOCUMENT"
+                "helpdoc_key": "INVENTORY_AUTHORIZING_DOCUMENT"
             },
             {
-                "id":                      "invRefDocDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_OF_AUTHORIZING_DOCUMENT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "invRefDocDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "invRefDocDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_OF_AUTHORIZING_DOCUMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "invRefDocDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_OF_AUTHORIZING_DOCUMENT"
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             },
             {
-                "id":                      "invLastAccounted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "ACCOUNT_DURING_LAST_INV",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "invLastAccounted",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "invLastAccounted",
+                "elementType": "checkbox",
+                "displayLabelID": "ACCOUNT_DURING_LAST_INV",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "invLastAccounted",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ACCOUNT_DURING_LAST_INV"
+                "helpdoc_key": "ACCOUNT_DURING_LAST_INV"
             }
         ];
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
@@ -1014,7 +1014,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
+    /** bindDataToScreen binds the CH information to the UI!: Fields, grids and the CH Objective attachment bar. */;
     bindDataToScreen() {
         this.populateCodes();
         // getDefaultContacts
@@ -1058,10 +1058,10 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.currentScreenName,
-            "typeCode":     gtType,
-            "typeRev":      1,
+            "loginId": this.userData.loginId,
+            "screenName": this.currentScreenName,
+            "typeCode": gtType,
+            "typeRev": 1,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1095,7 +1095,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
                                 (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
@@ -1113,14 +1113,14 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
@@ -1136,7 +1136,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openOwningContractFindForm() {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1149,7 +1149,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openCustomerFind() {
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1162,7 +1162,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openOwningDepartmentFindForm() {
         this.departmentFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1175,7 +1175,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     showWarningMessageWithFocus(message: string) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.warningClickOk()
+            this.warningClickOk();
         });
     }
 }// Missing CommonModule export

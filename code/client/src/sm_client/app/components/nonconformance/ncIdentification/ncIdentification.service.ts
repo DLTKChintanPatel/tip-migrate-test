@@ -243,84 +243,84 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'receiverNum',
-                "caption":   lang["RECEIVER_NUM"],
+                "caption": lang["RECEIVER_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang["PO_NUMBER"],
+                "caption": lang["PO_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   lang["RELEASE_NUM"],
+                "caption": lang["RELEASE_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang["LINE_NUMBER"],
+                "caption": lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"],
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdsProject',
-                "caption":   lang["PROJECT"],
+                "caption": lang["PROJECT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang["SUPPLIER"],
+                "caption": lang["SUPPLIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang["SITE_CODE"],
+                "caption": lang["SITE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspBy',
-                "caption":   lang["INSPECTED_BY"],
+                "caption": lang["INSPECTED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType":  "datetime",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang["DATE_RECEIVED"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang["DATE_RECEIVED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType":  "datetime",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang["DATE_INSPECTED"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang["DATE_INSPECTED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  'date',
-                "caption":   lang["DUE_DATE"],
+                "dataType": 'date',
+                "caption": lang["DUE_DATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  "datetime",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang["DATE_COMPLETED"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang["DATE_COMPLETED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":   lang["LOT_QUANTITY"],
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"],
+                "caption": lang["BUSINESS_UNIT"]
             }];
         return columns;
     }
@@ -328,142 +328,142 @@ export class NcIdentificationService {
     getAssociatedWoGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang["WORK_ORDER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang["WORK_ORDER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang["PART_NUMBER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang["PART_NUMBER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partRevision',
-                "caption":      lang["PART_REVISION"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption": lang["PART_REVISION"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'orderQty',
-                "caption":      lang["ORDER_QTY"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption": lang["ORDER_QTY"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'project',
-                "caption":      lang["PROJECT"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption": lang["PROJECT"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'planner',
-                "caption":      lang["PLANNER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'planner',
+                "caption": lang["PLANNER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'subjobNum',
-                "caption":      lang["SUBJOB_NUM"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'subjobNum',
+                "caption": lang["SUBJOB_NUM"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'customerId',
-                "caption":      lang["CUSTOMER_ID"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'customerId',
+                "caption": lang["CUSTOMER_ID"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'acctClassCode',
-                "caption":      lang["ACCT_CLASS_CODE"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'acctClassCode',
+                "caption": lang["ACCT_CLASS_CODE"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrderType',
-                "caption":      lang["WORK_ORDER_TYPE"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workOrderType',
+                "caption": lang["WORK_ORDER_TYPE"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'woOffset',
-                "caption":      lang["WO_OFFSET"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'woOffset',
+                "caption": lang["WO_OFFSET"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'woPriority',
-                "caption":      lang["WO_PRIORITY"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'woPriority',
+                "caption": lang["WO_PRIORITY"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workSupervisor',
-                "caption":      lang["WORK_SUPERVISOR"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workSupervisor',
+                "caption": lang["WORK_SUPERVISOR"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'adddate',
-                "caption":      lang["ADDDATE"],
-                "dataType":     "datetime",
-                "format":       "MM/dd/yyyy hh:mm:ss a",
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'adddate',
+                "caption": lang["ADDDATE"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'jobdate',
-                "caption":      lang["JOBDATE"],
-                "dataType":     "datetime",
-                "format":       "MM/dd/yyyy hh:mm:ss a",
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'jobdate',
+                "caption": lang["JOBDATE"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'schCompleteDate',
-                "caption":      lang["SCH_COMPLETE_DATE"],
-                "dataType":     "datetime",
-                "format":       "MM/dd/yyyy hh:mm:ss a",
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'schCompleteDate',
+                "caption": lang["SCH_COMPLETE_DATE"],
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             }];
         return columns;
@@ -472,9 +472,9 @@ export class NcIdentificationService {
     getTraceBySerialGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang["SERIAL_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption": lang["SERIAL_NUMBER"],
                 "allowEditing": false
             }
         ];
@@ -485,37 +485,37 @@ export class NcIdentificationService {
         let columns: TipGridColumn[] = [
 
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang["SERIAL_NUMBER"],
-                "visible":      isTraceBySerial,
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption": lang["SERIAL_NUMBER"],
+                "visible": isTraceBySerial,
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "caption":      lang["LOT_CODE"],
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption": lang["LOT_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "caption":      lang["HEAT_CODE"],
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption": lang["HEAT_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "caption":      lang["DATE_CODE"],
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption": lang["DATE_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":       'center',
-                "dataField":       'quantity',
-                "caption":         lang["QUANTITY"],
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption": lang["QUANTITY"],
                 "validationRules": [ { "type": "required", "message": lang["QUANTITY_NOT_EMPTY"] } ],
-                "dataType":        'number',
-                "allowEditing":    !isTraceBySerial
+                "dataType": 'number',
+                "allowEditing": !isTraceBySerial
             }];
         return columns;
     }
@@ -525,47 +525,47 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'supplierNumber',
-                "caption":   lang["NUMBER"],
+                "caption": lang["NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vName',
-                "caption":   lang["NAME"],
+                "caption": lang["NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subtierType',
-                "caption":   lang["SM_SUPPLIER_TYPE"],
+                "caption": lang["SM_SUPPLIER_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vStatus',
-                "caption":   lang["MRP_STATUS"],
+                "caption": lang["MRP_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'parentVNumber',
-                "caption":   lang["PARENT_SUPPLIER_ID"],
+                "caption": lang["PARENT_SUPPLIER_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolMfgOnly',
-                "caption":   lang["SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY"],
+                "caption": lang["SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'issuingAgencyCode',
-                "caption":   lang["ISSUING_AGENCY_CODE"],
+                "caption": lang["ISSUING_AGENCY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'enterprizeIdentifier',
-                "caption":   lang["ENTERPRISE_IDENTIFIER"],
+                "caption": lang["ENTERPRISE_IDENTIFIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"],
+                "caption": lang["BUSINESS_UNIT"]
             }];
 
         return columns;
@@ -576,32 +576,32 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
 
         ];
@@ -613,8 +613,8 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             }
 
         ];
@@ -626,14 +626,14 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   lang["NC_LETTER"],
-                "width":     80
+                "caption": lang["NC_LETTER"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "caption":   lang["QUANTITY"],
-                "width":     110
+                "caption": lang["QUANTITY"],
+                "width": 110
             }];
         return columns;
     }
@@ -643,35 +643,35 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "dataType":  'string',
+                "dataType": 'string',
                 "sortOrder": 'asc',
-                "caption":   lang["NC_NUMBER"],
-                "cellTemplate": "NcNumberViewTemplate",
+                "caption": lang["NC_NUMBER"],
+                "cellTemplate": "NcNumberViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPn',
-                "dataType":  'string',
-                "caption":   lang["PART_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "dataType":  'string',
-                "caption":   lang["STATUS"]
+                "dataType": 'string',
+                "caption": lang["STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'sn',
-                "dataType":  'string',
-                "caption":   lang["SERIAL_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
-                "dataType":  "datetime",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang["DATE_CREATED"]
+                "dataType": "datetime",
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang["DATE_CREATED"]
             }
 
         ];

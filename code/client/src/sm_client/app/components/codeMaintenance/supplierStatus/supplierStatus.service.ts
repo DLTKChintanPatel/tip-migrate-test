@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SupplierStatusService {
@@ -16,12 +16,12 @@ export class SupplierStatusService {
   }
 
   reactivateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-    return this.angularDataService.reactivateSupplierStatus(params)
+    return this.angularDataService.reactivateSupplierStatus(params);
         .pipe(map(response => response.body));
   }
 
   deleteSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-    return this.angularDataService.deleteSupplierStatus(params)
+    return this.angularDataService.deleteSupplierStatus(params);
         .pipe(map(response => response.body));
   }
 }

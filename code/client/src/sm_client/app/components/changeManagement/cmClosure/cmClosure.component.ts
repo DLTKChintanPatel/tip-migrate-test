@@ -25,7 +25,7 @@ import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSe
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
-    closureComment?: string,
+    closureComment?: string
 }
 
 @Component({
@@ -43,12 +43,12 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
     ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmRecord: CmClosureApqRecord;
-    closureAttachSettings: TipAttachmentSettings;
+    cmRecord: CmClosureApqRecord,
+    closureAttachSettings: TipAttachmentSettings,
     generalView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    receiving: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    receiving: boolean,
     updating: boolean;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -237,15 +237,15 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     initAttachmentBars (): void {
         let isViewOnly = this.isClosureViewOnly();
         this.closureAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "CM",
+            "isViewOnly": isViewOnly,
+            "moduleType": "CM",
             "canInsertAttachment": !isViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.cmRecord?.closureAttachmentGrp ? this.cmRecord.closureAttachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.cmRecord?.closureAttachmentGrp ? this.cmRecord.closureAttachmentGrp : 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.closureAttachSettings );
@@ -261,10 +261,10 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getCmType().type,
-                    "typeRev":      this.domain.getCmType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getCmType().type,
+                    "typeRev": this.domain.getCmType().typeRev,
                     "businessUnit": this.domain.getCmType().businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -301,10 +301,10 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getCmType().type,
-            "typeRev":      this.domain.getCmType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getCmType().type,
+            "typeRev": this.domain.getCmType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -324,7 +324,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     loadMemoTextOfClosureTab(): void {
         this.cmRecord.closureComment = null;
         this.getMemoTextByMtsn(this.cmRecord.closureMtsn).then(data => {
-            this.cmRecord.closureComment = data.text;
+            this.cmRecord.closureComment = data.text
         });
     }
 
@@ -344,8 +344,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     }
 
     openAddDataSegment(fromEngr?: boolean): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element, fromEngr))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element, fromEngr));
     }
 
     saveData(userAcceptedAllWarnings): void {
@@ -354,14 +353,14 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
 
         let cmRecordParams = {
-            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
-            "isCreating":              this.domain.isCmCreating,
-            "isUpdating":              this.domain.isCmUpdating,
-            "isDeleting":              false,
+            "cmRecord": this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
+            "isCreating": this.domain.isCmCreating,
+            "isUpdating": this.domain.isCmUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "closureCommentText":      this.cmRecord.closureComment
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "closureCommentText": this.cmRecord.closureComment
         };
         this.formatDatesToString(cmRecordParams.cmRecord);
 
@@ -377,13 +376,12 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             } else {
                 this.updateDmWhereUsedList();
 				let cmData = data?.cmData?.cmRecord ? lodash.cloneDeep(data.cmData.cmRecord) : this.domain.getCmRecord();
-                this.saveCustomElementsData(cmData)
-                    .then( () => {
+                this.saveCustomElementsData(cmData).then( () => {
                         this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
                         this.domain.doNotCheckRecordLockStatus = true;
                         this.subscribeForRecordLockNotification();
                         this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                        this.initializeCmClosureFields() 
+                        this.initializeCmClosureFields();
                     });
             }
         });
@@ -422,7 +420,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     getRemoveableFieldsFromAdminDrawer(): any {
         return {
-            'cmDocumentCompleted': 'generalView'
+            'cmDocumentCompleted'!: 'generalView';
         };
     }
 
@@ -433,14 +431,13 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent()
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
-                    };
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }
@@ -450,78 +447,78 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "whoModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.cmRecord,
+                "bindValue": "whoModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "dateModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.cmRecord,
+                "bindValue": "dateModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "cmDocumentCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "CM_DOCUMENT_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmDocumentCompleted",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDocumentCompleted",
+                "elementType": "checkbox",
+                "displayLabelID": "CM_DOCUMENT_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmDocumentCompleted",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 // "drawRedBorder":           true,
-                "isRequired":              true,
-                "helpdoc_key":             "CM_DOCUMENT_COMPLETE"
+                "isRequired": true,
+                "helpdoc_key": "CM_DOCUMENT_COMPLETE"
             },
             {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isClosureViewOnly(),
-                "attachmentSettings":      this.closureAttachSettings,
-                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":              this.cmRecord,
-                "dataSourceName":          "cmRecord", 
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateClosureComment.bind(this),
-                "zoomMemoEvent":            this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isClosureViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "closureComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLOSURE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isClosureViewOnly(),
+                "attachmentSettings": this.closureAttachSettings,
+                "attachmentSaveEvent": this.saveClosureAttachments.bind(this),
+                "dataSource": this.cmRecord,
+                "dataSourceName": "cmRecord",
+                "bindValue": "closureComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateClosureComment.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isClosureViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {

@@ -34,7 +34,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         ProcedureCodeQuery
-    ],
+    ]
 })
 class ProcedureCodeQueryModule { }
 

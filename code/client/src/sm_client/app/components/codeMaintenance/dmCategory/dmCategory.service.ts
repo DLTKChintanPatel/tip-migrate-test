@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DmCategoryDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmCategoryService {
   angularDataService: AngularDataService;

@@ -22,7 +22,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     ],
     exports: [
         RouteCodeFindFormComponent
-    ],
+    ]
 })
 class RouteCodeFindFormModule { }
 

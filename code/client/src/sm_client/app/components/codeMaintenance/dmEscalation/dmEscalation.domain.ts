@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (DmDocument) [];
-    recordEdited: boolean;
-    currentSelectedRecord: DmDocument;
-    originalGridData: (DmDocument) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (DmDocument) [],
+    recordEdited: boolean,
+    currentSelectedRecord: DmDocument,
+    originalGridData: (DmDocument) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     toggleBtn: number;
 
     constructor () {

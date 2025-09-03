@@ -25,11 +25,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    tmEscalationService: TmEscalationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmEscalationService: TmEscalationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

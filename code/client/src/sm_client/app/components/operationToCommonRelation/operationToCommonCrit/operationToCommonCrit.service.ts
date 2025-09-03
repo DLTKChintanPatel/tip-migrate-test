@@ -7,7 +7,7 @@ import {OperationToCommonCriteriaListRequestDTO} from "src/sm_client/app/common/
 import {OperationCodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
 import {Injectable} from "@angular/core";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationToCommonCritService {
     constructor (public angularDataService: AngularDataService) {}
@@ -15,67 +15,67 @@ export class OperationToCommonCritService {
     getOperationToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>  = [
             {
-				"id":	'operationToCommonCritGrid1',
-                "alignment":     'center',
-                "dataField":     'criteriaCode',
-                "caption":       lang["COMMON_CRITERIA_CODE"],
-                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : null,
+				"id": 'operationToCommonCritGrid1',
+                "alignment": 'center',
+                "dataField": 'criteriaCode',
+                "caption": lang["COMMON_CRITERIA_CODE"],
+                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() !: null;
                 "cellTemplate": "critCodeViewTemplate",
-                "editCellTemplate": "criteCodeEditTemplate",
+                "editCellTemplate": "criteCodeEditTemplate"
             },
             {
-				"id":	'operationToCommonCritGrid2',
+				"id": 'operationToCommonCritGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang["DESCRIPTION"],
-                "cssClass":  'readonly'
+                "caption": lang["DESCRIPTION"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'operationToCommonCritGrid3',
-                "alignment":    'center',
-                "dataField":    'critCodeOrder',
-                "caption":      lang["DISPLAY_ORDER"],
+				"id": 'operationToCommonCritGrid3',
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption": lang["DISPLAY_ORDER"],
                 "allowEditing": true,
-                "editCellTemplate": "criteCodeOrderEditTemplate",
+                "editCellTemplate": "criteCodeOrderEditTemplate"
             },
             {
-				"id":	'operationToCommonCritGrid4',
-                "alignment":    'center',
-                "dataField":    'warehouse',
+				"id": 'operationToCommonCritGrid4',
+                "alignment": 'center',
+                "dataField": 'warehouse',
                 "allowEditing": true,
-                "caption":      lang["WAREHOUSE"],
+                "caption": lang["WAREHOUSE"],
                 "cellTemplate": "warehouseViewTemplate",
-                "editCellTemplate": "warehouseEditTemplate",
+                "editCellTemplate": "warehouseEditTemplate"
             },
             {
-				"id":	'operationToCommonCritGrid5',
+				"id": 'operationToCommonCritGrid5',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"],
-                "cssClass":  'readonly'
+                "caption": lang["REVISED_BY"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'operationToCommonCritGrid6',
+				"id": 'operationToCommonCritGrid6',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang["DATE_REVISED"],
-                "dataType":  'date',
-                "format":    'M/d/yyyy',
-                "cssClass":  'readonly'
+                "caption": lang["DATE_REVISED"],
+                "dataType": 'date',
+                "format": 'M/d/yyyy',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'operationToCommonCritGrid7',
+				"id": 'operationToCommonCritGrid7',
                 "alignment": 'center',
                 "dataField": 'originatingBusinessUnit',
-                "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'operationToCommonCritGrid8',
+				"id": 'operationToCommonCritGrid8',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             }
         ];
         return columns;

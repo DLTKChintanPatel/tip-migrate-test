@@ -49,22 +49,22 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceElementStatusFormViewService: TraceElementStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: TraceElementStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    readOnly: boolean;
-    historyListGridContainer: string;
-    historyListGenericName: string;
-    historyList: SnTransCurrAudit[];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    fldType: string;
-    operationFindFormParams: any;
-    gridHelper: GridHelper;
+    traceElementStatusFormViewService: TraceElementStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: TraceElementStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    readOnly: boolean,
+    historyListGridContainer: string,
+    historyListGenericName: string,
+    historyList: SnTransCurrAudit[],
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    fldType: string,
+    operationFindFormParams: any,
+    gridHelper: GridHelper,
     traceElementStatusHistoryListGridConfig: TipGridConfig<SnTransCurrAudit>;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -229,7 +229,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     openFactoryFindFormModal() {
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -241,8 +241,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     openLocationFindFormModal() {
-        this.locationFindForm.loadComponent()
-        .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
             element.showFindForm({ "moduleType": "SN" },false);
         });
     }
@@ -270,7 +269,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     openAuditTrail() {
         if (this.domain.currentSelectedRecord) {
             let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
-                "snsn":         this.domain.currentSelectedRecord.snsn,
+                "snsn": this.domain.currentSelectedRecord.snsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.traceElementStatusFormViewService.getTraceElementStatusHistory(params).subscribe(data =>{
@@ -306,9 +305,9 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 			pageSize: 10
 		};
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding':   false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -323,8 +322,8 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -332,8 +331,8 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

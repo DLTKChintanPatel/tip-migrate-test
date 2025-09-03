@@ -6,7 +6,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { CmListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmListEscalationRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CmEscalationQueryService {
   angularDataService: AngularDataService;
@@ -21,7 +21,7 @@ export class CmEscalationQueryService {
   }
 
   getCmListForEscCm( params: CmListEscalationRequestDTO ) {
-    return this.angularDataService.getCmListForEscCm(params)
+    return this.angularDataService.getCmListForEscCm(params);
       .pipe(map(response => response.body));
   }
 }

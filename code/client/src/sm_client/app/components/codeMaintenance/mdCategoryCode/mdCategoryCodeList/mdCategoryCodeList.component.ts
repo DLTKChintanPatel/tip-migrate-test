@@ -31,16 +31,16 @@ import * as lodash from 'lodash';
         GridComponent,        FormsModule
     ],  })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeListService: MDCategoryCodeListService;
-    mdCategoryCodeListGridContainer: string;
-    mdCategoryCodeListGenericName: string;
-    originalGridData: any[];
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: MDCategoryCodeDomain;
-    mdCategoryCodeListGridConfig: TipGridConfig<any>;
-    mdCategoryCodeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    mdCategoryCodeListService: MDCategoryCodeListService,
+    mdCategoryCodeListGridContainer: string,
+    mdCategoryCodeListGenericName: string,
+    originalGridData: any[],
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: MDCategoryCodeDomain,
+    mdCategoryCodeListGridConfig: TipGridConfig<any>,
+    mdCategoryCodeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -78,7 +78,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentMDCategoryCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -110,11 +110,11 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();

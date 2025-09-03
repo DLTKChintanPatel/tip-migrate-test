@@ -25,11 +25,11 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
-    assetInventoryService: AssetInventoryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetInventoryService: AssetInventoryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
@@ -151,9 +151,9 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     openToolNumberFindForm() {
         let gtData = {
-            "readOnly":      true,
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "readOnly": true,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);

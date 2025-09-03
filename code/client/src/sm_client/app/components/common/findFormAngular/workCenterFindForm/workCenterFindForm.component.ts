@@ -31,10 +31,10 @@ export class WorkCenterFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<WorkCenterFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GWorkCenter> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -53,16 +53,16 @@ export class WorkCenterFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'workCenterFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.workCenterGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -72,17 +72,17 @@ export class WorkCenterFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'workCenter',
-                caption:   this.lang.WORK_CENTER,
+                caption: this.lang.WORK_CENTER
             },
             {
                 alignment: 'center',
                 dataField: 'wcDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -97,10 +97,10 @@ export class WorkCenterFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params: FindFormWorkCenterRequestDTO = {
-            "workCenter":   this.findFormData.workCenter,
-            "description":  this.findFormData.description,
+            "workCenter": this.findFormData.workCenter,
+            "description": this.findFormData.description,
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.locateCode,
+            "locateCode": this.locateCode
         };
 
         this.angularDataService.findWorkCenterListFindForm(params).subscribe(data =>{
@@ -115,7 +115,7 @@ export class WorkCenterFindFormComponent implements OnInit {
     }
 
     workCenterGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

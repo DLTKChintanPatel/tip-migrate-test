@@ -10,7 +10,7 @@ import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice
 import { DmCategoryDomain } from '../dmCategory.domain';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmCategoryFormViewService {
     angularDataService: AngularDataService;
@@ -46,50 +46,50 @@ export class DmCategoryFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'dmCategoryFormViewGrid1',
-                "dataField":           'dmCategory',
-                "visible":             false,
-                "allowEditing":        false,
+				"id": 'dmCategoryFormViewGrid1',
+                "dataField": 'dmCategory',
+                "visible": false,
+                "allowEditing": false,
                 "showInColumnChooser": false
             },
             {
-				"id":	'dmCategoryFormViewGrid2',
-                "dataField":           'businessUnit',
-                "visible":             false,
-                "allowEditing":        false,
+				"id": 'dmCategoryFormViewGrid2',
+                "dataField": 'businessUnit',
+                "visible": false,
+                "allowEditing": false,
                 "showInColumnChooser": false
             },
             {
-				"id":	'dmCategoryFormViewGrid3',
-                "dataField":           'dmCatToAprovalsPk',
-                "visible":             false,
-                "allowEditing":        false,
+				"id": 'dmCategoryFormViewGrid3',
+                "dataField": 'dmCatToAprovalsPk',
+                "visible": false,
+                "allowEditing": false,
                 "showInColumnChooser": false
             },
             {
-				"id":	'dmCategoryFormViewGrid4',
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "caption":      lang['PERSON_APPROVAL_GROUP'],
+				"id": 'dmCategoryFormViewGrid4',
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption": lang['PERSON_APPROVAL_GROUP'],
                 "allowEditing": true,
                 "cellTemplate": "approvalGroupViewTemplate",
                 "editCellTemplate": "approvalGroupEditTemplate"
             },
             {
-				"id":	'dmCategoryFormViewGrid5',
-                "alignment":    'center',
-                "dataType":     'number',
-                "dataField":    'asmntOrder',
-                "caption":      lang['ASSIGNMENT_ORDER'],
+				"id": 'dmCategoryFormViewGrid5',
+                "alignment": 'center',
+                "dataType": 'number',
+                "dataField": 'asmntOrder',
+                "caption": lang['ASSIGNMENT_ORDER'],
                 "allowEditing": true
             },
             {
-				"id":	'dmCategoryFormViewGrid6',
-                "alignment":          'center',
-                "dataField":          'approvals',
-                "caption":            lang['APPROVAL'],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+				"id": 'dmCategoryFormViewGrid6',
+                "alignment": 'center',
+                "dataField": 'approvals',
+                "caption": lang['APPROVAL'],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
                     return cellvalue;
@@ -100,11 +100,11 @@ export class DmCategoryFormViewService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'notification',
-                "caption":            lang['NOTIFICATION'],
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'notification',
+                "caption": lang['NOTIFICATION'],
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
                     return cellvalue;

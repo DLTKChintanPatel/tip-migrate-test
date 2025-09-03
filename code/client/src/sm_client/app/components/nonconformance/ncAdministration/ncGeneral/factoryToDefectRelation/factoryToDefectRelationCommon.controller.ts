@@ -15,8 +15,8 @@ import { FactoryToDefectRelationService } from './factoryToDefectRelation.servic
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
  
 export class FactoryToDefectRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    factoryToDefectRelationService: FactoryToDefectRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    factoryToDefectRelationService: FactoryToDefectRelationService,
     domain: FactoryToDefectRelationDomain;
 
     constructor(name: string, factoryToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -41,12 +41,11 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
             return Promise.resolve(false);
         } else {
             let params: FactoryListRequestDTO = {
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
-                "factoryCode":  factoryData.factoryCode,
-                "queryLbu":     this.domain.userData.usingChildren
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit !: this.userData.businessUnit;
+                "factoryCode": factoryData.factoryCode,
+                "queryLbu": this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params))
-                .then(data => {
+            return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

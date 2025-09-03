@@ -11,24 +11,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type GtEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtMasterResponseDTO, GtEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtMasterResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtMasterResponseDTO;
-    originalGridData: (GtMasterResponseDTO) [];
-    newRecord: boolean;
-    queryData: GtEscalationQueryData;
-    userData: GtEscalationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtMasterResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtMasterResponseDTO,
+    originalGridData: (GtMasterResponseDTO) [],
+    newRecord: boolean,
+    queryData: GtEscalationQueryData,
+    userData: GtEscalationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     dateFields: string[];
 
     constructor () {
@@ -106,7 +106,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
 
     getNewRecord(userData: any): Object {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         }
     }
 

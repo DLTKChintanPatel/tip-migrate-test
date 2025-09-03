@@ -6,7 +6,7 @@ import { WorkShiftListRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { TmPersonnelJobListDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelJobListDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmBusinessUnitService {
     angularDataService: AngularDataService;

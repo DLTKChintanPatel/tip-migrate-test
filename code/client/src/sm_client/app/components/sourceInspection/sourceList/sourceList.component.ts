@@ -40,41 +40,41 @@ import { Router } from '@angular/router';
     ]
 })
 export class SourceListComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
-    sourceListGridContainer: string;
-    internalUser: boolean;
-    currentPageNumber: number;
-    samePage: boolean;
-    queryButton: boolean;
-    fromState: string;
-    pivotGridConfig: TipPivotGridConfig;
-    sourceListGenericName: string;
+    sourceListGridContainer: string,
+    internalUser: boolean,
+    currentPageNumber: number,
+    samePage: boolean,
+    queryButton: boolean,
+    fromState: string,
+    pivotGridConfig: TipPivotGridConfig,
+    sourceListGenericName: string,
     mapSource: DataSource<any, any>;
-    siListGridData: RiRecordListDTO[];
-    sourceListGridConfig: TipGridConfig<RiRecordListDTO>;
-    sourceListgridCanEdit: boolean;
-    gridCanEdit: boolean;
-    poNumber: string;
-    poLineNumber: string;
-    siPoPartNumber: string;
-    supplier: string;
-    siteCode: string;
-    results: any;
-    siUserAuth: any;
-    queryArg: QueryBuilderConfig;
-    siResultData: SiIdentificationResponseDTO;
-    siRowData: RiRecordListDTO;
-    riPwadmin:  RiPwadmin;
-    firstLoad: boolean;
-    sourceListGridHelper: GridHelper;
-    pivotGridHelper: TipPivotGridHelper;
+    siListGridData: RiRecordListDTO[],
+    sourceListGridConfig: TipGridConfig<RiRecordListDTO>,
+    sourceListgridCanEdit: boolean,
+    gridCanEdit: boolean,
+    poNumber: string,
+    poLineNumber: string,
+    siPoPartNumber: string,
+    supplier: string,
+    siteCode: string,
+    results: any,
+    siUserAuth: any,
+    queryArg: QueryBuilderConfig,
+    siResultData: SiIdentificationResponseDTO,
+    siRowData: RiRecordListDTO,
+    riPwadmin: RiPwadmin,
+    firstLoad: boolean,
+    sourceListGridHelper: GridHelper,
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
 
     @ViewChild(GridComponent) sourceListGridComponent: GridComponent; 
     @ViewChild('pivotGrid') pivotGridComponent: TipPivotGridComponent;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     ncRowData: any;
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -121,7 +121,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.queryButton = false;
         this.sourceListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.mapSource = new DataSource({
-            "store":    this.siListGridData,
+            "store": this.siListGridData,
             "paginate": false
         });
        
@@ -138,10 +138,10 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         }
 
         this.queryArg = {
-            "queryType":    'SI',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     true,
+            "queryType": 'SI',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": true
         };
 
         // this.loadSIListGrid();
@@ -149,7 +149,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     querySIList($event: QueryParamsType) {
-        this.loadSIListGrid($event.params, $event.querySource)
+        this.loadSIListGrid($event.params, $event.querySource);
     }
 
     setPivotGridConfig() {
@@ -168,7 +168,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             "mode": 'row'
         };
         gridConfig.paging = {
-            "pageSize":  10,
+            "pageSize": 10
            
         };
 
@@ -176,7 +176,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
-            GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
+            GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow);
         };
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
@@ -192,7 +192,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                         this.siResultData = data;
                         this.changeSelectedRow();
                         this.domain.setResultData(this.siResultData);
-                        this.setHeaderInfo(this.siResultData.riRecord)
+                        this.setHeaderInfo(this.siResultData.riRecord);
                         this.navigateBasedOnStatus(e.data,);
                     }
                 });
@@ -238,19 +238,18 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 this.setHeaderInfo(lastSelectedRow);
                 if(this.firstLoad) {
                     this.firstLoad = false;
-                    GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
+                    GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow);
                 }
             }
 
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
 
-            this.domain.setCurrentGridResults((this.mapSource.store() as any)_array);
+            this.domain.setCurrentGridResults((this.mapSource.store() as any)._array);
 
             let this_ = this;
             if (filter || sortOptions) {
-                this_.mapSource.load()
-                    .then((items) => {
+                this_.mapSource.load().then((items) => {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this_.domain.setCurrentGridResults(items);
                         if (this.samePage) {
@@ -297,11 +296,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 type = "number";
             }
             let column = {
-                "name":      name,
+                "name": name,
                 "alignment": 'center',
                 "dataField": field,
-                "dataType":  type,
-                "caption":   display
+                "dataType": type,
+                "caption": display
             };
             columns.push(column);
         }
@@ -341,12 +340,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
 
-        this.sourceListService.querySIList(params)
-            .subscribe(data => {
+        this.sourceListService.querySIList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
      
                 } else {
                     this.siListGridData = data.siRecords;
@@ -358,7 +356,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                     }
                     this.siUserAuth = this.domain.getSIAuth();
                     this.mapSource = new DataSource({
-                        "store":    this.siListGridData,
+                        "store": this.siListGridData,
                         "paginate": false
                     });
                     this.firstLoad = true;
@@ -387,16 +385,16 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     navigateBasedOnStatus(rowData) {
         var status = rowData.inspStatus.toLowerCase();
         switch (status) {
-            case 'w':
+            case 'w':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 's':
+            case 's':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 'c':
+            case 'c':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
                 break;
         }

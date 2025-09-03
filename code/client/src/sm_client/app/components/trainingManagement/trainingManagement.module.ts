@@ -27,7 +27,7 @@ import { TrainingManagementComponent } from './trainingManagement.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TrainingManagementComponent
-    ],
+    ]
 })
 class TrainingManagementModule { }
 

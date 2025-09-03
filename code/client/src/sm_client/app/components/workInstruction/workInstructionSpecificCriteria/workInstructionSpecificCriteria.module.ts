@@ -27,7 +27,7 @@ import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsa
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     component: workInstructionSpecificCriteriaState
   }
 ])

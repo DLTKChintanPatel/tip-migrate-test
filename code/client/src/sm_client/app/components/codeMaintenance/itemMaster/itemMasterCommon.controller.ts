@@ -13,10 +13,10 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 export class ItemMasterCommonController extends BaseComponentController {
-    domain: ItemMasterDomain;
-    receiving: boolean;
-    isFromUIConfig: boolean;
-    uiConfig: AcItemMasterUiConfig;
+    domain: ItemMasterDomain,
+    receiving: boolean,
+    isFromUIConfig: boolean,
+    uiConfig: AcItemMasterUiConfig,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     uiConfigPromise: Promise<void>;
 
@@ -39,7 +39,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         let params: GetItemMasterUiConfigRequestDTO = {
             "securityGroup": this.userData.primarySecurityGroup
         };
-        this.uiConfigPromise = firstValueFrom(this.angularDataService.getItemMasterUiConfig(params)
+        this.uiConfigPromise = firstValueFrom(this.angularDataService.getItemMasterUiConfig(params);)
             .pipe(map(response => response.body))).then(data => {
             if (data.itemMasterUiConfig) {
                 this.uiConfig = data.itemMasterUiConfig;
@@ -112,7 +112,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             "lockCustomerReportable": "F",
             "lockSoftwareRequired": "F",
             "lockSoftwareType": "F",
-            "lockPartType": "F",
+            "lockPartType": "F"
         };
     }
 
@@ -190,7 +190,7 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     disableValidationIcons(elements): void {
         elements.forEach(element => {
-            element.isValidationIconDisabled = true;
+            element.isValidationIconDisabled = true
         });
     }
 

@@ -26,7 +26,7 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
   }
 ]),
         FmeNotificationComponent
-    ],
+    ]
 })
 class FmeNotificationModule {};
 export { FmeNotificationModule };

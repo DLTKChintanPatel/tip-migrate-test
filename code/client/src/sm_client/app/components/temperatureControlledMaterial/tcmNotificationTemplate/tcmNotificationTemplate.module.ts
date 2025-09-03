@@ -16,7 +16,7 @@ import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TcmNotificationTemplate
-    ],
+    ]
 })
 class TcmNotificationTemplateModule { }
 

@@ -17,7 +17,7 @@ import { FailureModeList } from './failureModeList.component';
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FailureModeList
-    ],
+    ]
 })
 class FailureModeListModule { }
 

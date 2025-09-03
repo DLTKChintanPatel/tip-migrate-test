@@ -7,7 +7,7 @@ import { IpCommodityToCommonCritRequestDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CommodityToCommonCriteriaService {
     angularDataService: AngularDataService;
@@ -33,63 +33,63 @@ export class CommodityToCommonCriteriaService {
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['COMMON_CRITERIA_CODE'],
+                "caption": lang['COMMON_CRITERIA_CODE'],
                 "cellTemplate": "commonCriteriaViewTemplate",
                 "editCellTemplate": "commonCriteriaEditTemplate",
-                "allowEditing": true,
+                "allowEditing": true
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang['DESCRIPTION'],
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'critCodeOrder',
-                "caption":      lang['DISPLAY_ORDER'],
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption": lang['DISPLAY_ORDER'],
                 "cellTemplate": "displayOrderViewTemplate",
-                "editCellTemplate": "displayOrderEditTemplate",
+                "editCellTemplate": "displayOrderEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
+                "alignment": 'center',
+                "dataField": 'operationCode',
                 "allowEditing": true,
-                "caption":      lang['OPERATION_CODE'],
+                "caption": lang['OPERATION_CODE'],
                 "cellTemplate": "operationCodeViewTemplate",
                 "editCellTemplate": "operationCodeEditTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'warehouse',
-                "caption":   lang['WAREHOUSE'],
+                "caption": lang['WAREHOUSE'],
                 "cellTemplate": "wareHouseViewTemplate",
                 "editCellTemplate": "wareHouseEditTemplate",
-                // "allowEditing": true,
+                // "allowEditing": true
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY'],
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'originatingBusinessUnit',
-                "caption":   lang['ORIGINATING_BUSINESS_UNIT'],
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT'],
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false
             }];
         return columns;

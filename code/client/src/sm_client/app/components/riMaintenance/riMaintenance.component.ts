@@ -47,16 +47,16 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
     ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
-    riMaintenanceService: ReceivingMaintenanceService;
-    findFormLoaded:any;
-    createInspOrigin:string;
-    canCreateSiModule:boolean;
-    userAcceptedWarnings:string[];
-    validData:boolean;
-    confirmMessage:string;
-    thisContext: any;
-    documentReversalWarning: string;
-    documentReversalCommentModel: string;
+    riMaintenanceService: ReceivingMaintenanceService,
+    findFormLoaded: any,
+    createInspOrigin: string,
+    canCreateSiModule: boolean,
+    userAcceptedWarnings: string[],
+    validData: boolean,
+    confirmMessage: string,
+    thisContext: any,
+    documentReversalWarning: string,
+    documentReversalCommentModel: string,
     documentReversalAskComments: boolean;
   
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
@@ -251,8 +251,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.riMaintenanceService.getSIConfig(params)
-            .subscribe(result => {
+        this.riMaintenanceService.getSIConfig(params).subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
                         "data": result.message
@@ -265,12 +264,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
     getPwAdmin() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params))
-            .then(data => {
+        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -303,7 +301,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
                     doLogout = false;
@@ -311,14 +309,14 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                     this.openSaveCancelWarningModal();
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
@@ -352,7 +350,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]), { queryParams: params, { "reload": 'app.rimaintenance.rimaintenanceidentification' } });
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]), { queryParams: params, { reload: 'app.rimaintenance.rimaintenanceidentification' } });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -423,8 +421,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
             if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(() => {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.documentReversalCommentsContainer.instance.focus();
                     });
                 return;

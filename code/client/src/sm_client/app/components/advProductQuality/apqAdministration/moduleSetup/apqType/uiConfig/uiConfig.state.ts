@@ -13,7 +13,7 @@ import { ApqTypeUiConfig } from './uiConfig.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ApqTypeUiConfig } from './uiConfig.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqtypeuiconfig'])
+// this.router.navigate(['/apqtypeuiconfig']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfig')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfig')]);

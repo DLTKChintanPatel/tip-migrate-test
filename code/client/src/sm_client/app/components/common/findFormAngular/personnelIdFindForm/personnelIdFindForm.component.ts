@@ -33,18 +33,18 @@ export class PersonnelIdFindFormComponent implements OnInit {
     @Output() onOkClicked = new EventEmitter<PersonnelIdFindFormEvent>();
 
     multiSelect: boolean = false;
-    findForm: PersonnelIdFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findForm: PersonnelIdFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<PersonnelIdResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    supplierMRUValues: any;
-    ignoreFld: string;
-    isInstructor: boolean;
-    stateInfoService: StateInfoService;
-    moduleName: string;
+    supplierMRUValues: any,
+    ignoreFld: string,
+    isInstructor: boolean,
+    stateInfoService: StateInfoService,
+    moduleName: string,
     allowOnlyDepartment: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, stateInfoService: StateInfoService) {
 		this.findForm = {}
@@ -67,10 +67,10 @@ export class PersonnelIdFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'personnelIdFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.personnelIdGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -80,62 +80,62 @@ export class PersonnelIdFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
-                "caption":   this.lang.PERSONNEL_ID,
+                "caption": this.lang.PERSONNEL_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang.LOGIN_ID,
+                "caption": this.lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   this.lang.FIRST_NAME,
+                "caption": this.lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   this.lang.LAST_NAME,
+                "caption": this.lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstInitial',
-                "caption":   this.lang.MIDDLE_INITIAL,
+                "caption": this.lang.MIDDLE_INITIAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang.DEPT_NUM,
+                "caption": this.lang.DEPT_NUM
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
-                "caption":   this.lang.SUPERVISOR,
+                "caption": this.lang.SUPERVISOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'pisn',
-                "caption":   this.lang.PERSONNEL_NUMBER,
+                "caption": this.lang.PERSONNEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'instructor',
-                "caption":   this.lang.INSTRUCTOR,
+                "caption": this.lang.INSTRUCTOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'instructorType',
-                "caption":   this.lang.INSTRUCTOR_TYPE,
+                "caption": this.lang.INSTRUCTOR_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   this.lang.SUPPLIER,
+                "caption": this.lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -145,19 +145,19 @@ export class PersonnelIdFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params = {
-            "personnelId":    this.findForm.personnelId,
-            "loginId":        this.findForm.loginId,
-            "firstName":      this.findForm.firstName,
-            "lastName":       this.findForm.lastName,
-            "deptNum":        this.findForm.deptNumber,
-            "supervisor":     this.findForm.supervisor,
-            "jobCode":        this.findForm.jobCode,
-            "instructor":     this.isInstructor === true ? "T" : undefined,
+            "personnelId": this.findForm.personnelId,
+            "loginId": this.findForm.loginId,
+            "firstName": this.findForm.firstName,
+            "lastName": this.findForm.lastName,
+            "deptNum": this.findForm.deptNumber,
+            "supervisor": this.findForm.supervisor,
+            "jobCode": this.findForm.jobCode,
+            "instructor":     this.isInstructor === true ? "T" !: undefined;
             "instructorType": this.findForm.instructorType,
-            "supplier":       this.findForm.supplier,
-            "pIdExist":       this.findForm.pIdExist == true ? "T" : this.findForm.pIdExist == false ? "F" : undefined,
-            "businessUnit":   this.userData.businessUnit,
-            "ignoreFld":      this.ignoreFld
+            "supplier": this.findForm.supplier,
+            "pIdExist":       this.findForm.pIdExist == true ? "T" : this.findForm.pIdExist == false ? "F" !: undefined;
+            "businessUnit": this.userData.businessUnit,
+            "ignoreFld": this.ignoreFld
         };
         this.angularDataService.findPersonnelIdList(params).subscribe(data => {
             if (data.message) {
@@ -177,7 +177,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     personnelIdGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -224,8 +224,8 @@ type PersonnelIdFindFormDataType = {
 }
 
 type ModuleInfo = {
-    allowOnlyDepartment: boolean;
-    moduleName: string;
+    allowOnlyDepartment: boolean,
+    moduleName: string,
     deptNumber: string;
 }
 

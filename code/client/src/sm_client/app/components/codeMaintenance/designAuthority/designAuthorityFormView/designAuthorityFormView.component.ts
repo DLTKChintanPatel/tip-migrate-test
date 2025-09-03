@@ -26,14 +26,14 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityFormViewService: DesignAuthorityFormViewService;
-    angularDataService: AngularDataService;
-    domain: DesignAuthorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    record: GDesignAuthority;
-    newRecord: GDesignAuthority;
+    designAuthorityFormViewService: DesignAuthorityFormViewService,
+    angularDataService: AngularDataService,
+    domain: DesignAuthorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    record: GDesignAuthority,
+    newRecord: GDesignAuthority,
     readOnly: boolean;
 
     constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -86,7 +86,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         this.newRecord = {
             designAuthority: null,
             description: null,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {
             this.setRecord(this.newRecord);
@@ -97,14 +97,13 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
     saveData(record) {
         let params = {
-            "isNew":         this.domain.newRecord,
-            "designRecord":  record,
-            "businessUnit":  this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "designRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReacivating": false
         };
 
-        this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise()
-            .then( data => {
+        this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -140,8 +139,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -149,8 +148,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -43,6 +43,6 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         MaterialAllocation
-    ],
+    ]
 })
 export class MaterialAllocationModule { }

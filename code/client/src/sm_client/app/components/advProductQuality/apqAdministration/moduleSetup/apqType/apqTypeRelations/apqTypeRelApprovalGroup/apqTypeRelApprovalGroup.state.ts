@@ -8,11 +8,11 @@ import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 
   name: "app.apqtype.apqtyperelations.apqtyperelapprovalgroup",
   url: "/apqtyperelapprovalgroup",
-  component: ApqTypeRelApprovalGroup,
+  component: ApqTypeRelApprovalGroup
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqtyperelapprovalgroup'])
+// this.router.navigate(['/apqtyperelapprovalgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelApprovalGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelApprovalGroup')]);

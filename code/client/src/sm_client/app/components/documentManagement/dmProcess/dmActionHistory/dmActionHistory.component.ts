@@ -40,20 +40,20 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     ]
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    screenIsViewOnly: boolean;
-    firstLoad: boolean;
-    repaintGrid: boolean;
-    selectedListRow: DmAging;
-    dmActionHistoryData: DmAging[];
-    dmActionHistoryGridContainer: string;
-    dmActionHistoryGenericName: string;
-    currentDmHistRecordIndex: number;
-    dmRowData: DmAging;
-    dmActionHistoryGridConfig: TipGridConfig<DmAging>;
+    stateName: string,
+    screenIsViewOnly: boolean,
+    firstLoad: boolean,
+    repaintGrid: boolean,
+    selectedListRow: DmAging,
+    dmActionHistoryData: DmAging[],
+    dmActionHistoryGridContainer: string,
+    dmActionHistoryGenericName: string,
+    currentDmHistRecordIndex: number,
+    dmRowData: DmAging,
+    dmActionHistoryGridConfig: TipGridConfig<DmAging>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    commentsAttachSettings:TipAttachmentSettings;
+    commentsAttachSettings: TipAttachmentSettings,
     currentActionHistoryComments: string;
     @ViewChild("dmActionHistoryComments") dmActionHistoryCommentsComponent: DxHtmlEditorComponent;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
@@ -100,11 +100,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 } );
             }
            this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
             });
         }
        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
     }
 
@@ -227,8 +227,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             "rStatus":      "A"
         };
         this.currentActionHistoryComments = '';
-        this.dmActionHistoryService.getComments( params )
-            .subscribe( data => {
+        this.dmActionHistoryService.getComments( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -263,8 +262,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent()
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -283,8 +281,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

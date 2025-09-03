@@ -32,11 +32,11 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     StockRoomFindFormComponent
-  ],
+  ]
     
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     angularDataService: AngularDataService;
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
     @ViewChild(StockRoomFindFormComponent) set stockroomFindFormInit(element: StockRoomFindFormComponent) {
@@ -101,7 +101,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         gridRow.inDateCompleted = this.domain.currentSelectedRecord.inDateCompleted;
         gridRow.maintenanceDetailsUpdated = true;
         this.domain.selectedRows.forEach(row => {
-            row.location = this.domain.currentSelectedRecord.location;
+            row.location = this.domain.currentSelectedRecord.location,
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
         });
@@ -155,7 +155,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
 
     calculateCalDueDate(gridRow: GridRecordInterface, dateParam: Date): void {
-        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam)
+        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam);)
             .add(this.domain.currentSelectedRecord.frequency, 
                  this.domain.currentSelectedRecord.frequencyType as DurationInputArg2)
             .toDate());

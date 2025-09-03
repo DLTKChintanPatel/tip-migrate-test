@@ -24,7 +24,7 @@ import { FmeTypeUiConfigFmeProcessingModule } from './fmeTypeUiConfigFmeProcessi
         FmeTypeUiConfigFmeClosureModule,
         FmeTypeUiConfigFmeProcessingModule,
         FmeTypeUiConfigComponent
-    ],
+    ]
 })
 class FmeTypeUiConfigModule { }
 

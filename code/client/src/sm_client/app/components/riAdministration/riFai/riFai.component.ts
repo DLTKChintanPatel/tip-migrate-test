@@ -38,11 +38,11 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     ]
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: any;
-    supplierMRUValues: any;
-    warningMessage: string;
-    currentModified: boolean;
-    isNewRecord: boolean;
+    partNumberMRUValues: any,
+    supplierMRUValues: any,
+    warningMessage: string,
+    currentModified: boolean,
+    isNewRecord: boolean,
     faiWarningMessage: any;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -173,7 +173,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
                 this.domain.currentRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
             } else {
                 this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
@@ -195,7 +195,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.isNewRecord = true;
             this.domain.siteCodeList = [];
-            this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]);
         }
     }
 
@@ -229,9 +229,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                             this.domain.riFaiListIdx = -1;
                             this.domain.selectedRow = null;
                             if ( this.domain.riFaiListData.length > 0 ) {
-                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]);
                             } else {
-                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
                             }
                         }
                     } else {
@@ -291,7 +291,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     getPartRevision(partRevision: string): string {
-        return this.domain.riSetup.ignorePartRev == "T" || !partRevision?.trim()
+        return this.domain.riSetup.ignorePartRev == "T" || !partRevision?.trim();
             ? this.domain.riSetup.substPartRev
             : partRevision;
     }
@@ -306,7 +306,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             return;
         }
         const params: ItemMasterRequestDTO = {
-            "partNumber":   this.domain.currentRecord.partNumber,
+            "partNumber": this.domain.currentRecord.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.riFaiService.getItemMaster(params).subscribe(data => {
@@ -329,8 +329,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail('RI_FAI', this.domain.selectedRow.riFirstArticleId, this.domain.selectedRow.businessUnit);
             })
     }
@@ -338,22 +337,20 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDown
-                .loadComponent()
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.domain.currentRecord.businessUnit,
-                        "drilldownType":   type
-                    };
+                        "businessUnit": this.domain.currentRecord.businessUnit,
+                        "drilldownType": type
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }
     }
 
     showYesNoWarningMessage(message: string, onYesClick: Function, onNoClick?: Function): void {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     onYesClick();
                 } else{
@@ -373,15 +370,15 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     runReport () {
         if ( this.domain.currentRecord.risn ) {
             let params: RiFaiReportRequestDTO = {
-                'risn': this.domain.currentRecord.risn,
-                'businessUnit': this.userData.businessUnit,
-                'loginId': this.userData.loginId
+                'risn'!: this.domain.currentRecord.risn;
+                'businessUnit'!: this.userData.businessUnit;
+                'loginId'!: this.userData.loginId;
             };
             
             this.tipDowloadFileComponent.downloadFileFromServer( 
             {
-                method: "PUT", 
-                name: 'ri/getFaiReport', 
+                method: "PUT",
+                name: 'ri/getFaiReport',
                 fields: params
             });
         }

@@ -12,7 +12,7 @@ import { FmeIdentificationComponent } from "./fmeIdentification.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeIdentificationComponent } from "./fmeIdentification.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmeidentification'])
+// this.router.navigate(['/fmeidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeIdentification')]);

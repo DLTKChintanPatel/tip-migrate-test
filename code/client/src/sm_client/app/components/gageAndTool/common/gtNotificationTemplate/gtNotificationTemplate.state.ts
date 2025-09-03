@@ -9,11 +9,11 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 
   name: "app.gtnotificationtemplate",
   url: "/gtnotificationtemplate",
-  component: GtNotificationTemplate,
+  component: GtNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/gtnotificationtemplate'])
+// this.router.navigate(['/gtnotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('gtNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('gtNotificationTemplate')]);

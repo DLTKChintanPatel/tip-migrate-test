@@ -44,23 +44,23 @@ import { Router } from '@angular/router';
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gtTypeList: string[];
-    stockroomList: string[];
-    gtype: string;
-    stockRoom: string;
+    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gtTypeList: string[],
+    stockroomList: string[],
+    gtype: string,
+    stockRoom: string,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
-    gtProcessGridHelper: GridHelper;
+    queryArg: QueryBuilderConfig,
+    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>,
+    gtProcessGridHelper: GridHelper,
     gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
-    gtStockRoomListWithDups: AcGtAccess[];
+    gtStockRoomListWithDups: AcGtAccess[],
     stockRoomMap: {[key: string]: number[]};
-    gtStockRoomList: AcGtAccess[];
-    pivotDataSource: PivotGridDataSource;
-    clickTimer: any;
+    gtStockRoomList: AcGtAccess[],
+    pivotDataSource: PivotGridDataSource,
+    clickTimer: any,
     lastRowCLickedId: number;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
@@ -78,36 +78,36 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         this.addCol = {};
         this.addCol.gtTypeStockroom = {
-            "display":        true,
-            "gtType":         this.domain.gtData.gtype,
-            "stockroom":      this.domain.gtData.stockroom,
-            "gtTypeList":     this.gtTypeList,
-            "stockroomList":  this.stockroomList,
-            "gtTypeLabel":    'GTYPE',
+            "display": true,
+            "gtType": this.domain.gtData.gtype,
+            "stockroom": this.domain.gtData.stockroom,
+            "gtTypeList": this.gtTypeList,
+            "stockroomList": this.stockroomList,
+            "gtTypeLabel": 'GTYPE',
             "stockroomLabel": 'STOCK_ROOM'
         };
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.addCol.scheduledAssetsOnly = {
             "display": true,
-            "label":   'SCHEDULED_ASSETS_ONLY',
-            "val":     true
+            "label": 'SCHEDULED_ASSETS_ONLY',
+            "val": true
         };
 
         this.queryArg = {
-            "queryType":    'GT_PR',
-            "accessName":   '',
-            "useDefault":   true,
+            "queryType": 'GT_PR',
+            "accessName": '',
+            "useDefault": true,
             // "loadFunction": this.loadGTProcessGrid,
-            "autoLoad":     (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
+            "autoLoad": (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
             // "ctx":          this,
-            "addCol":       this.addCol
+            "addCol": this.addCol
         };
 
         this.domain.gtMapSource = new DataSource( {
-            "store":    this.domain.gtProcessListGridData,
+            "store": this.domain.gtProcessListGridData,
             "paginate": false
         } );
 
@@ -344,7 +344,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         // gridConfig.paginate = false;
         gridConfig.paging /* TODO: insted of paginate */ = {
-            "enabled": false,
+            "enabled": false
         }
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
@@ -371,7 +371,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array.slice();
 
             if ( filter || sortOptions ) {
-                this.domain.gtMapSource.load()
+                this.domain.gtMapSource.load();
                     .done( function ( items ) {
                         // TODO: Fix hlog usage - $log.info( 'My filtered datasource', items );
                         self.domain.currentGtGridResults = items;
@@ -455,7 +455,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 }
                 this.domain.currentProcessChoice = this.domain.processChoice;
                 this.domain.gtMapSource = new DataSource( {
-                    "store":    this.domain.gtProcessListGridData,
+                    "store": this.domain.gtProcessListGridData,
                     "paginate": false
                 } );
                 if ( lodash.size(this.domain.gtProcessListGridData) > 0 ) {
@@ -481,10 +481,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             let request: GtProcessRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "gtsn":         rowData.gtsn,
+                "gtsn": rowData.gtsn
             };
-            this.gtProcessListService.getgtProcessData(request)
-                .subscribe(data => {
+            this.gtProcessListService.getgtProcessData(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getgtProcessData: ", data);
                     if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -521,7 +520,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                     this.clearStatusList();
@@ -564,9 +563,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
         let params : RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "GT"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "GT"
         };
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
             map(response => response.body)

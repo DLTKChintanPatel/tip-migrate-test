@@ -23,12 +23,12 @@ import { WOPickListService } from "./woPickList.service";
     ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    woPickListGridContainer: string;
-    woPickListGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    woPickListGridConfig: TipGridConfig<GWorkOrdersPickList>;
-    woPickListGridData: GWorkOrdersPickList[];
-    woPickListGridGenericName: string;
+    woPickListGridContainer: string,
+    woPickListGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    woPickListGridConfig: TipGridConfig<GWorkOrdersPickList>,
+    woPickListGridData: GWorkOrdersPickList[],
+    woPickListGridGenericName: string,
     woPickListGridHelper: GridHelper;
 
     @ViewChild(GridComponent) woPickListGridComponent: GridComponent;
@@ -42,7 +42,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
        this.onConstructor();
 
        this.subscribeToEventQueueService(this.domain,"WO_RECORD_CHANGED", () => {
-           this.loadPickList()
+           this.loadPickList();
         })
 
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
@@ -91,8 +91,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
                 "businessUnit": this.userData.businessUnit
             }
 
-            this.woPickListService.getWoPickList(request)
-                .subscribe(data => {
+            this.woPickListService.getWoPickList(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { data: data.message } });

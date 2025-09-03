@@ -23,11 +23,11 @@ import { GtTypeService } from '../gtType.service';
         TipAttachmentBarComponent
     ],  })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean;
-    commentAttachmentSetting: TipAttachmentSettings;
-    screenIsViewOnly: boolean;
-    gridCanEdit: boolean;
-    isScreenReadOnlyGrid: boolean;
+	hasSavedAttachmentBars: boolean,
+    commentAttachmentSetting: TipAttachmentSettings,
+    screenIsViewOnly: boolean,
+    gridCanEdit: boolean,
+    isScreenReadOnlyGrid: boolean,
     commentsForType: string;
     @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -81,15 +81,15 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
 
     initAttachmentBars(): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "GT",
+            "isViewOnly": this.screenIsViewOnly,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
@@ -101,15 +101,14 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
         this.commentAttachmentSetting.businessUnit = gtType.businessUnit;
         if (gtType && gtType.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         gtType.commentsMtsn,
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": gtType.commentsMtsn,
                 "businessUnit": gtType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeCommentsService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.commentsForType = data.memoHtml;
+                this.gtTypeCommentsService.getMemo( memoRequestDto ).subscribe( data => {
+                        this.commentsForType = data.memoHtml
                     } );
             } else {
                 this.commentsForType = "";

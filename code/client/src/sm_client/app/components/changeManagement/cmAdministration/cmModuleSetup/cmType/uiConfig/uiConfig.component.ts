@@ -20,7 +20,7 @@ import { CmTypeCommonController } from "../cmTypeCommon.controller";
         FormsModule,
         TipZoomMemoFormComponent,
         LanguageOptionsComponent
-    ],    
+    ]    
   })
 export class CmTypeUiConfig extends CmTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

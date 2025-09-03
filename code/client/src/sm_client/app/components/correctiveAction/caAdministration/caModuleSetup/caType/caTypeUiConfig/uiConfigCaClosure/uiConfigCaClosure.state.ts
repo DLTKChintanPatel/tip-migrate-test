@@ -8,11 +8,11 @@ import { CaClosureComponent } from "../../../../../caClosure/caClosure.component
 
   name: "app.catype.catypeuiconfig.caclosure",
   url: "/caclosure",
-  component: CaClosureComponent,
+  component: CaClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaClosureComponent } from "../../../../../caClosure/caClosure.component
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caclosure'])
+// this.router.navigate(['/caclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaClosure')]);

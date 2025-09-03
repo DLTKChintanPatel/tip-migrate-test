@@ -28,10 +28,10 @@ export class ComplaintCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: ComplaintCodeFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: ComplaintCodeFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -45,16 +45,16 @@ export class ComplaintCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'complaintCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.complaintGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class ComplaintCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'complaintCode',
-                "caption":   this.lang.COMPLAINT_CODE,
+                "caption": this.lang.COMPLAINT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'complaintDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -88,7 +88,7 @@ export class ComplaintCodeFindFormComponent implements OnInit {
         let params = {
             "complaintCode": this.findFormData.complaintCode,
             "complaintDesc": this.findFormData.complaintDesc,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.findComplaintCodeList(params).subscribe(data => {
             if (data.message) {
@@ -103,7 +103,7 @@ export class ComplaintCodeFindFormComponent implements OnInit {
     }
 
     complaintGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -27,19 +27,19 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     ]
 })
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain;
+    domain: ItemMasterDomain,
     itemMasterAlternatePartsService: ItemMasterAlternatePartsService;
 
-    alternatePartsListGridContainer: string;
-    alternatePartsListGenericName: string;
-    gridHelper: GridHelper;
-    alternatePartsListGridConfig: TipGridConfig<GAltItem>
-    alternatePartsList: GAltItem[];
+    alternatePartsListGridContainer: string,
+    alternatePartsListGenericName: string,
+    gridHelper: GridHelper,
+    alternatePartsListGridConfig: TipGridConfig<GAltItem>,
+    alternatePartsList: GAltItem[],
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
-    isDataModified: boolean;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    isDataModified: boolean,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     alternatePartGridSetting: any;
 
     @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
@@ -108,7 +108,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     listGetGridConfig(): TipGridConfig<GAltItem> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer);
         gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -167,8 +167,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -176,8 +176,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

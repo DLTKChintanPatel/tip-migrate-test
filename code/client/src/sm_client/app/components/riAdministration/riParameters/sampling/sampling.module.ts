@@ -27,7 +27,7 @@ import { GeneralModule } from './general/general.module';
   }
 ]),
         Sampling
-    ],
+    ]
 })
 class SamplingModule { }
 

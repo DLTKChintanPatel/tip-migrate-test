@@ -6,7 +6,7 @@ import {Injectable} from "@angular/core";
 import {WorkOrderTypeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkOrderTypeService {

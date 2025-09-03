@@ -13,6 +13,6 @@ import { TmTrainingMethodList } from './tmTrainingMethodList.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmTrainingMethodList
-    ],
+    ]
 })
 export class TmTrainingMethodListModule {}

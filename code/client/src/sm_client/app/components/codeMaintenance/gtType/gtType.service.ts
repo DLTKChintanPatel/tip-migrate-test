@@ -5,7 +5,7 @@ import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class GtTypeService {
 

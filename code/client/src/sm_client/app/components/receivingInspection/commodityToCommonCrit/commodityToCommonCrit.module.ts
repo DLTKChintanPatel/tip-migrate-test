@@ -28,7 +28,7 @@ import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommo
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CommodityToCommonCrit
-    ],
+    ]
 })
 class CommodityToCommonCritModule { }
 

@@ -26,9 +26,9 @@ import * as lodash from 'lodash';
 
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
 
-    productGroupFormViewService: ProductGroupFormViewService;
-    domain: ProductGroupDomain;
-    record: ChProductGroup;
+    productGroupFormViewService: ProductGroupFormViewService,
+    domain: ProductGroupDomain,
+    record: ChProductGroup,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -105,14 +105,13 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
     saveData(record) {
         let params = {
-            "isNew":              this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "productGroupRecord": record,
-            "businessUnit":       this.userData.businessUnit,
-            "isReactivating":     false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
-        this.productGroupFormViewService.saveUpdateProductGroup( params )
-            .subscribe( data => {
+        this.productGroupFormViewService.saveUpdateProductGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -146,8 +145,8 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -155,8 +154,8 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

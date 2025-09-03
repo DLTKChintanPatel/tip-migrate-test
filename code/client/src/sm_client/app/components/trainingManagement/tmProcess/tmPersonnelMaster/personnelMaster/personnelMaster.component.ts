@@ -42,7 +42,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PersonnelTypeFindFormComponent,
         WorkCenterFindFormComponent,
         TipInfoDrilldownComponent
-    ],    
+    ]    
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -66,7 +66,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         this.infoDrillDownComponent.componentSetter(element);
     }
     @ViewChild("commentsTextContainer") commentsTextContainerComponent: DxHtmlEditorComponent;
-    personnelMasterService: PersonnelMasterService;
+    personnelMasterService: PersonnelMasterService,
     workCenterMRUValues: string[];
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService) {
@@ -128,8 +128,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openLoginIdFindFormModal() {
         this.loginIdFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -141,8 +140,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openWorkCenterFindFormModal() {
         this.workCenterFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -156,8 +154,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelTypeFindFormModal() {
         this.personnelTypeFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -171,8 +168,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelClassFindFormModal() {
         this.personnelClassFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -204,12 +200,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         if (!isNullOrEmpty(fieldData) && type != null) {
             let  params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDownComponent
-                .loadComponent()
-                .then(element => {
+                .loadComponent().then(element => {
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -218,8 +213,8 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
@@ -227,8 +222,8 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

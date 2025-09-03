@@ -27,31 +27,31 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
-    tcLowerLevelGridContainer: string;
-    tcLowerLevelConfigGenericName: string;
-    snUpperLevelFilter: any;
-    oldSnUpperLevelFilter: any;
-    tcLowerLevelListCanEdit: boolean;
-    tcModifiedLowerLevelList: any[];
-    snLowerLevelEntry: any;
-    tcdomain: TraceableConfigurationDomain;
-    otherFilter: any;
+    tcLowerLevelGridContainer: string,
+    tcLowerLevelConfigGenericName: string,
+    snUpperLevelFilter: any,
+    oldSnUpperLevelFilter: any,
+    tcLowerLevelListCanEdit: boolean,
+    tcModifiedLowerLevelList: any[],
+    snLowerLevelEntry: any,
+    tcdomain: TraceableConfigurationDomain,
+    otherFilter: any,
     tiOnly: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tiMissing: boolean;
-    partNumFilter: string;
-    massEntrytGridDataSource: TipGridDataSource<any>;
-    massEntryGridHelper: GridHelper;
-    userCanEditLower: boolean;
-    mapSource: any;
-    upperLevelFilterElements: any;
-    lowerLevelEntryElements: any;
+    tiMissing: boolean,
+    partNumFilter: string,
+    massEntrytGridDataSource: TipGridDataSource<any>,
+    massEntryGridHelper: GridHelper,
+    userCanEditLower: boolean,
+    mapSource: any,
+    upperLevelFilterElements: any,
+    lowerLevelEntryElements: any,
     isScreenViewOnly: boolean;
   
     lowerRowData: any;
 
-    tcLowerLevelGridConfig: TipGridConfig<any>;
-    upperLevelAttachSettings: any;
+    tcLowerLevelGridConfig: TipGridConfig<any>,
+    upperLevelAttachSettings: any,
     lowerLevelAttachSettings: any;
   
     constructor(public tcMassDataEntryService: MassEntryDataService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, private router: Router) {
@@ -69,24 +69,24 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.tcLowerLevelConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
         this.snUpperLevelFilter = {
-            "ulLotCode":        null,
-            "ulSerialNumber":   null,
-            "ulHeatCode":       null,
-            "ulDateCode":       null,
-            "workOrder":        null,
+            "ulLotCode": null,
+            "ulSerialNumber": null,
+            "ulHeatCode": null,
+            "ulDateCode": null,
+            "workOrder": null,
             "ulReceiverNumber": null,
-            "ulTraceCode":      null,
-            "ulPartNumber":     null
+            "ulTraceCode": null,
+            "ulPartNumber": null
         };
         this.oldSnUpperLevelFilter = {
-            "ulLotCode":        null,
-            "ulSerialNumber":   null,
-            "ulHeatCode":       null,
-            "ulDateCode":       null,
-            "workOrder":        null,
+            "ulLotCode": null,
+            "ulSerialNumber": null,
+            "ulHeatCode": null,
+            "ulDateCode": null,
+            "workOrder": null,
             "ulReceiverNumber": null,
-            "ulTraceCode":      null,
-            "ulPartNumber":     null
+            "ulTraceCode": null,
+            "ulPartNumber": null
         };
         this.domain.massEntryLowerLevelList = [];
         this.tcModifiedLowerLevelList = [];
@@ -124,7 +124,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.domain.massEntryLowerLevelList = [];
         this.mapSource = new DataSource( {
-            "store":    this.domain.massEntryLowerLevelList,
+            "store": this.domain.massEntryLowerLevelList,
             "paginate": false
         } );
 
@@ -154,151 +154,151 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.upperLevelFilterElements = [
             {
-                "id":             1,
-                "elementType":    "sectionHeader",
+                "id": 1,
+                "elementType": "sectionHeader",
                 "displayLabelID": "UPPER_LEVEL_FILTERS",
-                "isVisible":      true,
+                "isVisible": true
             }, {
-                "id":             2,
-                "elementType":    "input",
+                "id": 2,
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snUpperLevelFilter,
-                "bindValue":      "ulLotCode",
+                "bindValue": "ulLotCode"
             }, {
-                "id":              3,
-                "elementType":     "checkbox",
-                "displayLabelID":  "CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes,
-                "dataSource":  this.otherFilter,
-                "bindValue":       "opStepSub",
-                "changeEvent": this.filterChange.bind(this)
+                "id": 3,
+                "elementType": "checkbox",
+                "displayLabelID": "CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.otherFilter,
+                "bindValue": "opStepSub",
+                "changeEvent": this.filterChange.bind(this);
             }, {
-                "id":             4,
-                "elementType":    "input",
+                "id": 4,
+                "elementType": "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snUpperLevelFilter,
-                "bindValue":      "ulSerialNumber",
+                "bindValue": "ulSerialNumber"
             }, {
-                "id":             5,
-                "elementType":    "input",
+                "id": 5,
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snUpperLevelFilter,
-                "bindValue":      "ulHeatCode",
+                "bindValue": "ulHeatCode"
             }, {
-                "id":             6,
-                "elementType":    "input",
+                "id": 6,
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snUpperLevelFilter,
-                "bindValue":      "ulDateCode",
+                "bindValue": "ulDateCode"
             }, {
-                "id":             7,
-                "elementType":    "input",
+                "id": 7,
+                "elementType": "input",
                 "displayLabelID": "WORK_ORDER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snUpperLevelFilter,
-                "bindValue":      "workOrder",
+                "bindValue": "workOrder"
             }, {
-                "id":             8,
-                "elementType":    "input",
+                "id": 8,
+                "elementType": "input",
                 "displayLabelID": "RECEIVER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":      "ulReceiverNumber",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulReceiverNumber"
             }, {
-                "id":             9,
-                "elementType":    "input",
+                "id": 9,
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":      "ulTraceCode",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulTraceCode"
             }, {
-                "id":             19,
-                "elementType":    "input",
+                "id": 19,
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":      "ulPartNumber",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulPartNumber"
             }
         ];
 
         this.lowerLevelEntryElements = [
             {
-                "id":             10,
-                "elementType":    "sectionHeader",
+                "id": 10,
+                "elementType": "sectionHeader",
                 "displayLabelID": "LOWER_LEVEL_DATA_ENTRY",
-                "isVisible":      true,
+                "isVisible": true
             }, {
-                "id":               11,
-                "elementType":      "button",
-                "displayLabelID":   "DEFAULT_ALL_SELECTED",
-                "isVisible":        true,
-                "isDisabled":       false,
+                "id": 11,
+                "elementType": "button",
+                "displayLabelID": "DEFAULT_ALL_SELECTED",
+                "isVisible": true,
+                "isDisabled": false,
                 "ngClickEventName": "defaultAllSelected"
             }, {
-                "id":          12,
+                "id": 12,
                 "elementType": "filler",
-                "isVisible":   true
+                "isVisible": true
             }, {
-                "id":             13,
-                "elementType":    "input",
+                "id": 13,
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "lotCode",
+                "bindValue": "lotCode"
             }, {
-                "id":             14,
-                "elementType":    "input",
+                "id": 14,
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "heatCode",
+                "bindValue": "heatCode"
             }, {
-                "id":             15,
-                "elementType":    "input",
+                "id": 15,
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snLowerLevelEntry,
-                "bindValue":      "dateCode",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snLowerLevelEntry,
+                "bindValue": "dateCode"
             }, {
-                "id":             16,
-                "elementType":    "input",
+                "id": 16,
+                "elementType": "input",
                 "displayLabelID": "WORK_ORDER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
                 "dataSourceName": "snLowerLevelEntry",
-                "bindValue":      "workOrder",
+                "bindValue": "workOrder"
             }, {
-                "id":             17,
-                "elementType":    "input",
+                "id": 17,
+                "elementType": "input",
                 "displayLabelID": "RECEIVER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snLowerLevelEntry,
-                "bindValue":      "receiverNumber",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snLowerLevelEntry,
+                "bindValue": "receiverNumber"
             }, {
-                "id":             18,
-                "elementType":    "input",
+                "id": 18,
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes,
-                "dataSource":  this.snLowerLevelEntry,
-                "bindValue":      "traceCode",
+                "isVisible": showTraceCodes,
+                "isReadOnly": !showTraceCodes,
+                "dataSource": this.snLowerLevelEntry,
+                "bindValue": "traceCode"
             }
         ];
 
@@ -492,7 +492,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower, this.tcdomain );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.tcLowerLevelListCanEdit
         };
         gridConfig.selection = {
@@ -504,10 +504,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             superOnContentReady( e );
             this.massEntrytGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.massEntrytGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             
         };
@@ -583,11 +583,11 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         gridConfig.onRowUpdating = ( e ) => {
             if ( e.newData.llPartNumber ) {
                 let params = {
-                    "partNumber":   e.newData.llPartNumber,
+                    "partNumber": e.newData.llPartNumber,
                     "businessUnit": e.key.businessUnit
                 };
                 self.tcMassDataEntryService.getPartData( params ).subscribe( data => {
-                    let message = data.message;
+                    let message = data.message,
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
@@ -631,18 +631,18 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     getLowerLevelList () {
         
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "ulLotCode":        this.snUpperLevelFilter.ulLotCode ? this.snUpperLevelFilter.ulLotCode : null,
-            "ulSerialNumber":   this.snUpperLevelFilter.ulSerialNumber ? this.snUpperLevelFilter.ulSerialNumber : null,
-            "ulHeatCode":       this.snUpperLevelFilter.ulHeatCode ? this.snUpperLevelFilter.ulHeatCode : null,
-            "ulDateCode":       this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
-            "workOrder":        this.snUpperLevelFilter.workOrder ? this.snUpperLevelFilter.workOrder : null,
+            "businessUnit": this.userData.businessUnit,
+            "ulLotCode": this.snUpperLevelFilter.ulLotCode ? this.snUpperLevelFilter.ulLotCode : null,
+            "ulSerialNumber": this.snUpperLevelFilter.ulSerialNumber ? this.snUpperLevelFilter.ulSerialNumber : null,
+            "ulHeatCode": this.snUpperLevelFilter.ulHeatCode ? this.snUpperLevelFilter.ulHeatCode : null,
+            "ulDateCode": this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
+            "workOrder": this.snUpperLevelFilter.workOrder ? this.snUpperLevelFilter.workOrder : null,
             "ulReceiverNumber": this.snUpperLevelFilter.ulReceiverNumber ? this.snUpperLevelFilter.ulReceiverNumber : null,
-            "ulTraceCode":      this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null,
-            "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
+            "ulTraceCode": this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null,
+            "ulPartNumber": this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
         };
         this.tcMassDataEntryService.filterTraceableConfiguration(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 //.element('#warningMessageTcMassDataEntry').modal('show');
@@ -654,7 +654,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 for (let item of data.itemList) {
                     for (let snLowerLevel of item.lowerConfigurationList) {
                         let entry = {
-                            "ulSerialNumber":   item.snUpperLevel.ulSerialNumber,
+                            "ulSerialNumber": item.snUpperLevel.ulSerialNumber,
                             "isConfigComplete": item.snUpperLevel.isConfigComplete
                         };
                         for (let key in snLowerLevel) {
@@ -670,7 +670,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     }
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.massEntryLowerLevelList,
+                    "store": this.domain.massEntryLowerLevelList,
                     "paginate": false
                 });
                 //if (this.snUpperLevel.isConfigComplete == 'T') {
@@ -690,11 +690,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     getIndenturedList () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
+            "ulsn": this.tcdomain.tcSelectedRow.ulsn
         };
 
-        this.tcMassDataEntryService.getTcManageIndentureList( params )
-            .subscribe( data => {
+        this.tcMassDataEntryService.getTcManageIndentureList( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     
@@ -727,21 +726,21 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     cleanup ( eventType ) {
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
                     this.upperLevelAttachSettings.viewingDoc = false;
                     doLogout = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -910,10 +909,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             }
         }
         let upperLevel = {
-            "loginId":                this.userData.loginId,
-            "businessUnit":           businessUnit,
-            "ulsn":                   ulsn,
-            "ulRev":                  ulRev,
+            "loginId": this.userData.loginId,
+            "businessUnit": businessUnit,
+            "ulsn": ulsn,
+            "ulRev":                  ulRev;
             "lowerConfigurationList": []
         };
         upperLevels.push(upperLevel);

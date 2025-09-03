@@ -69,7 +69,7 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
   }
 ]),
         SupplierMasterComponent
-    ],
+    ]
 })
 
 export class SupplierMasterModule {};

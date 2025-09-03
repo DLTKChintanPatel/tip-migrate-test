@@ -29,10 +29,10 @@ export class TrainingTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<TmTrainingType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class TrainingTypeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'trainingTypeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class TrainingTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE,
+                "caption": this.lang.TRAINING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -86,9 +86,9 @@ export class TrainingTypeFindFormComponent implements OnInit {
         
         this.gridInfo.gridData = [];
         let params = {
-            "trainingType":     this.findFormData.trainingType,
+            "trainingType": this.findFormData.trainingType,
             "trainingTypeDesc": this.findFormData.trainingTypeDesc,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getTmTrainingTypeList(params).subscribe(data =>{
@@ -104,7 +104,7 @@ export class TrainingTypeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

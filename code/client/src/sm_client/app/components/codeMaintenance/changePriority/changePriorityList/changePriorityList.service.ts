@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChangePriorityListService {
@@ -13,36 +13,36 @@ export class ChangePriorityListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'changePriorityListGrid1',
+				"id": 'changePriorityListGrid1',
                 "alignment": 'center',
                 "dataField": 'changePriority',
-                "caption":   lang['CHANGE_PRIORITY']
+                "caption": lang['CHANGE_PRIORITY']
             },
             {
-				"id":	'changePriorityListGrid2',
+				"id": 'changePriorityListGrid2',
                 "alignment": 'center',
                 "dataField": 'changePriorityDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'changePriorityListGrid3',
+				"id": 'changePriorityListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'changePriorityListGrid4',
+				"id": 'changePriorityListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'changePriorityListGrid5',
+				"id": 'changePriorityListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             }
         ];
         return columns;

@@ -30,15 +30,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     ],})
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 
-    apprRejectListService: ApprRejectListService;
-    apprRejectGridContainer: string;
-    apprRejectListGridGenericName: string;
+    apprRejectListService: ApprRejectListService,
+    apprRejectGridContainer: string,
+    apprRejectListGridGenericName: string,
     apprRejectListGridData: GApprReject[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    apprRejectGridConfig: TipGridConfig<any>;
-    apprRejectGridHelper: GridHelper;
-    domain: ApprRejectDomain;
-    apprRejectGridDataSource: any;
+    apprRejectGridConfig: TipGridConfig<any>,
+    apprRejectGridHelper: GridHelper,
+    domain: ApprRejectDomain,
+    apprRejectGridDataSource: any,
     firstLoad: boolean;
 
     constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -76,7 +76,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -129,7 +129,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
                 forceSelection: true
             });
             this.apprRejectGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.apprRejectGridDataSource.storeState(e.component, this.domain.setApprRejectGridState.bind(this.domain));
@@ -148,8 +148,8 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
             }
         };
 
-        gridConfig.stateStoring = this.apprRejectGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.apprRejectGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.apprRejectGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.apprRejectGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

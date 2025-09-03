@@ -33,15 +33,15 @@ export class NcTypeListModal implements AfterViewInit {
 
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
-    angularDataService: AngularDataService;
-    firstLoad: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    modalTitle: string;
-	ncTypeListGenericName: string;
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
-	ncTypeListGridContainer: string;
+    angularDataService: AngularDataService,
+    firstLoad: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    modalTitle: string,
+	ncTypeListGenericName: string,
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+	ncTypeListGridContainer: string,
     ncTypeListGridData: NcTypeExtDTO[] = [];
-    ncTypeListGridHelper: GridHelper;
+    ncTypeListGridHelper: GridHelper,
     userData: any;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -77,8 +77,8 @@ export class NcTypeListModal implements AfterViewInit {
     getNcTypeList(ncTypeListParams: NcTypeListParams): Promise<boolean> {
         let request: NcTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  ncTypeListParams.modLinkFrom,
-            "typeSrClass":  ncTypeListParams.typeSrClass
+            "modLinkFrom": ncTypeListParams.modLinkFrom,
+            "typeSrClass": ncTypeListParams.typeSrClass
         };
         return firstValueFrom(this.angularDataService.getNcTypeList(request).pipe(map(response => response.body))).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -153,17 +153,17 @@ export class NcTypeListModal implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   this.lang.NC_TYPE
+                "caption": this.lang.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   this.lang.NC_TYPE_DESCRIPTION
+                "caption": this.lang.NC_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
-                "caption":   this.lang.TYPE_CLASSIFICATION
+                "caption": this.lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;
@@ -181,7 +181,7 @@ export class NcTypeListModal implements AfterViewInit {
     typeSelectOkEnabled(): boolean {
         return (
             (!listNullOrEmpty(this.ncTypeListGridData)) || 
-            (!listNullOrEmpty(this.ncTypeListGrid?.getGridInstance().getSelectedRowsData()))
+            (!listNullOrEmpty(this.ncTypeListGrid?.getGridInstance().getSelectedRowsData()));
         );
 
     }

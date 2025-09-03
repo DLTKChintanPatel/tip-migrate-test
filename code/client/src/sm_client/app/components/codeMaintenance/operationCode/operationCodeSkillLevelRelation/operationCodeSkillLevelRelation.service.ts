@@ -10,7 +10,7 @@ import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class OperationCodeSkillLevelRelationService {
@@ -36,33 +36,33 @@ export class OperationCodeSkillLevelRelationService {
     getSkillRelationGridColumns ( lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCodeSkillLevelRelationGrid1',
+				"id": 'operationCodeSkillLevelRelationGrid1',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'gOperationToSkill.skillLevel',
-                "caption":      lang["SKILL_LEVEL"]
+                "alignment": 'center',
+                "dataField": 'gOperationToSkill.skillLevel',
+                "caption": lang["SKILL_LEVEL"]
             },
             {
-				"id":	'operationCodeSkillLevelRelationGrid2',
+				"id": 'operationCodeSkillLevelRelationGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'skillDesc',
-                "caption":      lang["DESCRIPTION"]
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'operationCodeSkillLevelRelationGrid3',
+				"id": 'operationCodeSkillLevelRelationGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'gOperationToSkill.businessUnit',
-                "caption":      lang["BUSINESS_UNIT"]
+                "alignment": 'center',
+                "dataField": 'gOperationToSkill.businessUnit',
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'operationCodeSkillLevelRelationGrid4',
-                "alignment":    'center',
-                "dataField":    'gOperationToSkill.origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+				"id": 'operationCodeSkillLevelRelationGrid4',
+                "alignment": 'center',
+                "dataField": 'gOperationToSkill.origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TmSurveyFollowUpFreqListService {
@@ -14,36 +14,36 @@ export class TmSurveyFollowUpFreqListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'tmSurveyFollowUpFreqListGrid1',
+				"id": 'tmSurveyFollowUpFreqListGrid1',
             "alignment": 'center',
             "dataField": 'surveyFreq',
-            "caption":   lang['SURVEY_FOLLOWUP_FREQUENCY']
+            "caption": lang['SURVEY_FOLLOWUP_FREQUENCY']
         },
         {
-				"id":	'tmSurveyFollowUpFreqListGrid2',
+				"id": 'tmSurveyFollowUpFreqListGrid2',
             "alignment": 'center',
             "dataField": 'surveyFreqDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         },
         {
-				"id":	'tmSurveyFollowUpFreqListGrid3',
+				"id": 'tmSurveyFollowUpFreqListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         },
         {
-				"id":	'tmSurveyFollowUpFreqListGrid4',
+				"id": 'tmSurveyFollowUpFreqListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'tmSurveyFollowUpFreqListGrid5',
+				"id": 'tmSurveyFollowUpFreqListGrid5',
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
-            "caption":   lang['DATE_REVISED']
+            "format": 'MM/dd/yyyy HH:mm:ss',
+            "caption": lang['DATE_REVISED']
         }
         ]
         return columns;

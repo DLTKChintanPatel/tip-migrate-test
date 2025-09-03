@@ -30,6 +30,6 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
   }
 ]),
         DmAssociatedPartNumbers
-    ],
+    ]
 })
 export class DmAssociatedPartNumbersModule {}

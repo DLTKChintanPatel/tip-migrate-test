@@ -16,10 +16,10 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsDefault extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain;
+    domain: IpTypeParamsDomain,
     defaultInspTypeArray: BasicDropdownElement[];
 
     constructor(ipTypeParamsDefaultService: IpTypeParamsDefaultService, ipTypeParamsDomain: IpTypeParamsDomain, 
@@ -32,19 +32,19 @@ export class IpTypeParamsDefault extends IpTypeParamsCommonController implements
         super.onInit();
         
         this.defaultInspTypeArray = [ {
-            "id":   '',
+            "id": '',
             "name": ''
         }, {
-            "id":   'L',
+            "id": 'L',
             "name": this.vari[0].INSP_LOT_BY_LOT
         }, {
-            "id":   'F',
+            "id": 'F',
             "name": this.vari[0].INSP_FIRST_ARTICLE
         }, {
-            "id":   'R',
+            "id": 'R',
             "name": this.vari[0].INSP_REWORK
         }, {
-            "id":   'E',
+            "id": 'E',
             "name": this.vari[0].INSP_ENGINEERING
         } ];
 

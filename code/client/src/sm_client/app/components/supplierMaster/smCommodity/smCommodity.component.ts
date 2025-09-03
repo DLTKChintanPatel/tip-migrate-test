@@ -31,22 +31,22 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smCommodityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smCommodityGridConfig: TipGridConfig<SrCommodityStatusResponseDTO>;
-    smCommodityGridHelper: GridHelper;
-    smCommodityGridData: SrCommodityStatusResponseDTO[];
-    originalCommodityGridData: SrCommodityStatusResponseDTO[];
-    commodityCodeList: GCommCode[];
-    supplierStatusCodeList: SrValidStatus[];
-    suppliermasterSelectedRow: any;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmCommodityViewOnly: boolean;
+    smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smCommodityGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smCommodityGridConfig: TipGridConfig<SrCommodityStatusResponseDTO>,
+    smCommodityGridHelper: GridHelper,
+    smCommodityGridData: SrCommodityStatusResponseDTO[],
+    originalCommodityGridData: SrCommodityStatusResponseDTO[],
+    commodityCodeList: GCommCode[],
+    supplierStatusCodeList: SrValidStatus[],
+    suppliermasterSelectedRow: any,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmCommodityViewOnly: boolean,
     gridCancelDisable: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
@@ -91,7 +91,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -102,7 +102,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();
@@ -113,7 +113,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -124,7 +124,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();
@@ -174,16 +174,16 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         this.loadSMCommodityGrid();
         await Promise.all([
             this.loadSupplierStatusList(),
-            this.loadCommCodeList()
+            this.loadCommCodeList();
         ]);
     }
 
     loadSMCommodityGrid(): void {
         let commodityRequestDTO: SrCommodityStatusRequestDTO = {
-            "businessUnit":             this.domain.supplierBusinessUnit,
-            "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
         };
         
         this.smCommodityService.getCommodityStatusList(commodityRequestDTO).subscribe(data => {
@@ -204,11 +204,11 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     async loadSupplierStatusList(): Promise<void> {
         let baseSupplierRequestDTO: CodeRequestDTO = {
-            "loginId":            this.userData.loginId,
-            "statusCodeType":     STATUS_CODE_TYPE.SUPPLIER,
-            "businessUnit":       this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "statusCodeType": STATUS_CODE_TYPE.SUPPLIER,
+            "businessUnit": this.userData.businessUnit,
             "appliesToCommodity": 'T',
-            "RStatus":            'A'
+            "RStatus": 'A'
         };
         const data = await firstValueFrom(this.smCommodityService.getSupplierStatusList(baseSupplierRequestDTO));
          // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -222,7 +222,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     async loadCommCodeList(): Promise<void> {
         let codeRequestDTO: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smCommodityService.getCommCodeList(codeRequestDTO));
@@ -244,8 +244,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         gridConfig.columns = this.smCommodityService.getListGridColumns(this.vari[0], this);
         gridConfig.selection =  { "mode": 'multiple' };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "mode": 'cell',
+            "allowUpdating": this.isGridEditable.bind(this);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
@@ -375,9 +375,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     deleteGridRows(rowToDelete: SrCommodityStatusResponseDTO): void {
         let commodityDeleteRequestDTO: SrCommodityStatusSaveRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "commRefNum":     rowToDelete.commRefNum,
-            "siteCode":       rowToDelete.siteCode,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": rowToDelete.commRefNum,
+            "siteCode": rowToDelete.siteCode,
             "supplierNumber": rowToDelete.supplierNumber
         };
         this.smCommodityService.deleteCommodityStatus(commodityDeleteRequestDTO).subscribe(data => {
@@ -399,16 +399,16 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             if (rowData) {
                 rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
                 let request: SrCommodityStatusSaveRequestDTO = {
-                    "srCommodityStatusPk":      rowData.srCommodityStatusPk,
-                    "supplierNumber":           this.suppliermasterSelectedRow.supplier,
-                    "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                    "businessUnit":             this.userData.businessUnit,
-                    "commRefNum":               rowData.commRefNum,
-                    "supplierStatus":           rowData.supplierStatus,
-                    "dateModified":             rowData.dateModified,
-                    "whoModified":              rowData.whoModified,
-                    "isSmUpdating":             'T',
-                    "isSmCreating":             'F'
+                    "srCommodityStatusPk": rowData.srCommodityStatusPk,
+                    "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                    "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+                    "businessUnit": this.userData.businessUnit,
+                    "commRefNum": rowData.commRefNum,
+                    "supplierStatus": rowData.supplierStatus,
+                    "dateModified": rowData.dateModified,
+                    "whoModified": rowData.whoModified,
+                    "isSmUpdating": 'T',
+                    "isSmCreating": 'F'
                 };
                 return this.smCommodityService.saveCommodityStatus(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -427,7 +427,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 

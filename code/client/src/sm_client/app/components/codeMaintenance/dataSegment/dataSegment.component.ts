@@ -25,14 +25,14 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
     ]
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
-    dataSegmentService: DataSegmentService;
-    domain: DataSegmentDomain;
+    dataSegmentService: DataSegmentService,
+    domain: DataSegmentDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(
         domain: DataSegmentDomain,
         tipSharedService: TipSharedService,
-        dataSegmentService: DataSegmentService
+        dataSegmentService: DataSegmentService,
     ) {
         super('dataSegment', tipSharedService, domain);
         this.domain = domain;
@@ -76,8 +76,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -85,8 +85,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -118,8 +118,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     deleteCustomElement(confirm: boolean) {
         let params: CustomElementDeleteReactivateRequestDTO = {
             "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
-            "loginId":       this.userData.loginId,
-            "businessUnit":  this.userData.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         if (confirm) {
             this.dataSegmentService.deleteCustomElement(params).subscribe(data => {
@@ -162,8 +162,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params: CustomElementDeleteReactivateRequestDTO = {
                     "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
-                    "loginId":       this.userData.loginId,
-                    "businessUnit":  this.userData.businessUnit
+                    "loginId": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.dataSegmentService.reactivateCustomElement(params).subscribe(data => {
                     if (data.message) {

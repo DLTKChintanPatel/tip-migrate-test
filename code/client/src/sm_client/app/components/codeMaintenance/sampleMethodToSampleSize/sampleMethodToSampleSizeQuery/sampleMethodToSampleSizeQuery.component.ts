@@ -27,11 +27,11 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
     ]
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
-    domain: SampleMethodToSampleSizeDomain;
-    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService;
+    domain: SampleMethodToSampleSizeDomain,
+    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService,
     messageDialogBoxService: MessageDialogBoxService;
 
-    appliesToRi: TipTriStateCheckbox;
+    appliesToRi: TipTriStateCheckbox,
     appliesToIp: TipTriStateCheckbox;
 
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
@@ -64,14 +64,13 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.domain.query.appliesToIp = getStringValueForTriStateCheckbox(this.appliesToIp);
         this.domain.query.appliesToRi = getStringValueForTriStateCheckbox(this.appliesToRi);
         let params: SampleMethodListRequestDTO = {
-            "planCode":     this.domain.query.planCode,
-            "planName":     this.domain.query.planName,
-            "appliesToRi":  this.domain.query.appliesToRi,
-            "appliesToIp":  this.domain.query.appliesToIp,
+            "planCode": this.domain.query.planCode,
+            "planName": this.domain.query.planName,
+            "appliesToRi": this.domain.query.appliesToRi,
+            "appliesToIp": this.domain.query.appliesToIp,
             "businessUnit": this.userData.businessUnit
         };
-        this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params)
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

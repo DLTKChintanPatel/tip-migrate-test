@@ -38,19 +38,19 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain;
-    messageDialogBoxService: any;
-    angularDataService: AngularDataService;
-    mdRoutingOpStepService: MdRoutingOpStepService;
-    operationCodes: any[];
-    opStepListGridData: any[];
-    gridListContainer: string;
-    opStepListGenericName: string;
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: any[];
-    forceNavigateToRouteTab: boolean;
+    domain: MdRoutingDomain,
+    messageDialogBoxService: any,
+    angularDataService: AngularDataService,
+    mdRoutingOpStepService: MdRoutingOpStepService,
+    operationCodes: any[],
+    opStepListGridData: any[],
+    gridListContainer: string,
+    opStepListGenericName: string,
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: any[],
+    forceNavigateToRouteTab: boolean,
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -66,13 +66,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.workCenterFindFormComponent.componentSetter(element);
     }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
-    opStepGridHelper: GridHelper;
-    selectedStepIndex: number;
-    selectedStep: any;
-    selectedStepCopy: any;
-    oldRouteCode: any;
-    gridListConfig: TipGridConfig<any>;
-    gridKey: any;
+    opStepGridHelper: GridHelper,
+    selectedStepIndex: number,
+    selectedStep: any,
+    selectedStepCopy: any,
+    oldRouteCode: any,
+    gridListConfig: TipGridConfig<any>,
+    gridKey: any,
     opFindFormParams: any;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService, private router: Router){
@@ -240,20 +240,20 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             this.opNewRecord = true;
             //gridAddRow(this.gridListContainer);
             let params = {
-                "stepOrderSub":           1,
-                "routeNumber":            self.domain.routingData.routeCode.routeNumber,
-                "altOperation":           "N",
-                "launchExternalType":     !self.domain.alwEditRouteInspStepOnly ? "N" : "I",
-                "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
-                "opControlInspection":    'F',
+                "stepOrderSub": 1,
+                "routeNumber": self.domain.routingData.routeCode.routeNumber,
+                "altOperation": "N",
+                "launchExternalType": !self.domain.alwEditRouteInspStepOnly ? "N" : "I",
+                "routingSequenceId": self.domain.routingData.routeCode.routingSequenceId,
+                "opControlInspection": 'F',
                 "opControlManufacturing": 'F',
-                "opControlOsp":           'F',
-                "fromHost":               'F',
-                "reworkStep":             'F',
-                "operationCode":          "",
-                "planNumber":             0,
-                "planRevision":           0,
-                "operator":               ""
+                "opControlOsp": 'F',
+                "fromHost": 'F',
+                "reworkStep": 'F',
+                "operationCode": "",
+                "planNumber": 0,
+                "planRevision": 0,
+                "operator": ""
             };
             this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
             if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -272,7 +272,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         if (data.stepOrder) {
             if (data.operationCode) {
                 var duplicate = 0;
-                for (var i = 0; i < this.opStepListGridData.length;i++) {
+                for (var i = 0; i < this.opStepListGridData.length; i++) {
                     if ((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
                     ((this.opStepListGridData[i].stepOrderSub == data.stepOrderSub))) {
                         duplicate++;
@@ -399,7 +399,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     applyStepRelation() {
         var allowSave = true;
-        for (var i = 0; i < this.opStepListGridData.length;i++) {
+        for (var i = 0; i < this.opStepListGridData.length; i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
@@ -408,15 +408,14 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":   this.userData.businessUnit,
-                "isNew":          false,
-                "routeCode":      this.domain.routingData.routeCode,
+                "businessUnit": this.userData.businessUnit,
+                "isNew": false,
+                "routeCode": this.domain.routingData.routeCode,
                 "operationSteps": this.opStepListGridData
             };
             this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
-            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
-                .subscribe(data => {
+            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -570,7 +569,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {
-                        dataSource: [
+                        dataSource: [,
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
@@ -582,11 +581,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
                 if ( col.dataField === 'altOperation' ) {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'Y', "value": 'Y' },
                             { "key": 'N', "value": 'N' }
     ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -713,7 +712,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         self.recordEdited();
                         e.row.data.workCenter = args.value.toUpperCase();
                         let params = {
-                            "workCenter":   e.row.data.workCenter,
+                            "workCenter": e.row.data.workCenter,
                             "businessUnit": self.userData.businessUnit
                         };
                         self.angularDataService.findWorkCenterList(params).pipe(map(response => response.body )).subscribe(data =>{
@@ -845,11 +844,10 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -865,54 +863,54 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     getListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment":     'center',
-                "dataField":     'stepOrder',
-                "dataType":      'number',
-                "caption":       lang["STEP_ORDER"],
-                "allowEditing":  !this.domain.isRouteReadOnly,
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType": 'number',
+                "caption": lang["STEP_ORDER"],
+                "allowEditing": !this.domain.isRouteReadOnly,
                 "editorOptions": positiveIntegerValidation
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderDesc',
-                "caption":      lang["STEP_ORDER_DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption": lang["STEP_ORDER_DESCRIPTION"],
                 "allowEditing": !this.domain.isRouteReadOnly,
                 "editCellTemplate": "stepOrderDescEditCellTemplate"
             },
             {
-                "alignment":     'center',
-                "dataField":     'stepOrderSub',
-                "dataType":      'number',
-                "caption":       lang["SUB_STEP_ORDER"],
-                "allowEditing":  !this.domain.isRouteReadOnly,
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "dataType": 'number',
+                "caption": lang["SUB_STEP_ORDER"],
+                "allowEditing": !this.domain.isRouteReadOnly,
                 "editorOptions": positiveIntegerValidation
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang["OPERATION_CODE"],
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": lang["OPERATION_CODE"],
                 "allowEditing": false,
                 "cellTemplate": "operationCodeViewTemplate",
                 "editCellTemplate": "operationCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationDesc',
-                "caption":      lang["DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'launchExternalType',
-                "caption":      lang["OPERATION_METHOD"],
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption": lang["OPERATION_METHOD"],
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang["INSPECTION"],
-                "allowEditing":       !this.domain.isRouteReadOnly,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang["INSPECTION"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
@@ -923,11 +921,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang["MANUFACTURING"],
-                "allowEditing":       !this.domain.isRouteReadOnly,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang["MANUFACTURING"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
@@ -938,11 +936,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang["OSP"],
-                "allowEditing":       !this.domain.isRouteReadOnly,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang["OSP"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
@@ -953,153 +951,153 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptCode',
-                "caption":      lang["DEPARTMENT_CODE"],
+                "alignment": 'center',
+                "dataField": 'deptCode',
+                "caption": lang["DEPARTMENT_CODE"],
                 "allowEditing": !this.domain.isRouteReadOnly,
                 "cellTemplate": "deptCodeViewTemplate",
                 "editCellTemplate": "deptCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'workCenter',
-                "caption":      lang["WORK_CENTER"],
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption": lang["WORK_CENTER"],
                 "allowEditing": !this.domain.isRouteReadOnly,
                 "cellTemplate": "workCenterViewTemplate",
                 "editCellTemplate": "workCenterEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'workCenterDesc',
-                "caption":      lang["WORK_CENTER_DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'workCenterDesc',
+                "caption": lang["WORK_CENTER_DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang["REWORK_STEP"],
-                "allowEditing":       !this.domain.isRouteReadOnly,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang["REWORK_STEP"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'reworkType',
-                "caption":      lang["REWORK_TYPE"],
+                "alignment": 'center',
+                "dataField": 'reworkType',
+                "caption": lang["REWORK_TYPE"],
                 "editCellTemplate": "reworkTypeEditCellTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationHours',
-                "caption":      lang["OPERATION_HOURS"],
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption": lang["OPERATION_HOURS"],
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'altOperation',
-                "caption":      lang["ALTERNATE_OPERATION"],
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption": lang["ALTERNATE_OPERATION"],
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'priorityOverrideType',
-                "caption":      lang["PRIORITY_OVERRIDE_TYPE"],
+                "alignment": 'center',
+                "dataField": 'priorityOverrideType',
+                "caption": lang["PRIORITY_OVERRIDE_TYPE"],
                 "editCellTemplate": "priorityOverrideTypeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'opcodeRevision',
-                "caption":      lang["OPERATION_CODE_REVISION"],
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption": lang["OPERATION_CODE_REVISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":          'center',
-                "dataField":          'fromHost',
-                "caption":            lang["FROM_HOST"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'fromHost',
+                "caption": lang["FROM_HOST"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostMrpType',
-                "caption":      lang["HOST_MRP_TYPE"],
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption": lang["HOST_MRP_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang["HOST_ORG"],
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang["HOST_ORG"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostLastImportDate',
-                "dataType":     'date',
-                "caption":      lang["HOST_IMPORT_DATE"],
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "dataType": 'date',
+                "caption": lang["HOST_IMPORT_DATE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeNumber',
-                "caption":      lang["ROUTING_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption": lang["ROUTING_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'routingSequenceId',
-                "caption":      lang["ROUTE_SEQ_ID"],
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption": lang["ROUTE_SEQ_ID"],
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":     'center',
-                "dataField":     'alternateGrp',
-                "caption":       lang["ALTERNATE_GROUP"],
-                "allowEditing":  !this.domain.isRouteReadOnly,
-                "dataType":      'number',
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption": lang["ALTERNATE_GROUP"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType": 'number',
                 "editorOptions": {
                     "max": 9999999999,
                     "min": -9999999999
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'operator',
-                "caption":      lang["OPERATOR"],
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption": lang["OPERATOR"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'goperationHistPk',
-                "caption":      lang["PRIMARY_KEY_PK"],
+                "alignment": 'center',
+                "dataField": 'goperationHistPk',
+                "caption": lang["PRIMARY_KEY_PK"],
                 "allowEditing": false,
-                "dataType":     'number'
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
                 "allowEditing": false,
-                "caption":      lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
                 "allowEditing": false,
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"]
             }
         ];
         return columns;
@@ -1127,9 +1125,9 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             datagrid.selectRows(this.selectedStep, false);
            // this.findFormLoaded.operationFindForm = true;
              this.opFindFormParams= {
-                "unsetAll":        true,
+                "unsetAll": true,
                 "fixedPlanNumber": true,
-                "planNumber":      0,
+                "planNumber": 0
             };
             if (this.domain.alwEditRouteInspStepOnly) {
                 this.opFindFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
@@ -1250,7 +1248,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1261,14 +1259,14 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
@@ -1292,7 +1290,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 ; index >= 0; index--) {
+            for (let index = currentPos - 2 , index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1315,7 +1313,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
-            :
+            :;
             this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
 
         let currentPos = this.opStepListGridData

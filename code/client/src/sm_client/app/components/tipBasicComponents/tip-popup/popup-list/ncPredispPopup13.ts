@@ -117,7 +117,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2  form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncGenericPop13DepartmentResponsibleList",
@@ -136,7 +136,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13RespForDefect1",
                         "elementType":          "tippopupinput",
@@ -152,7 +152,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncGenericPop13MachineNumber",
@@ -169,7 +169,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13RespForDefect2",
                         "elementType":          "tippopupinput",
@@ -185,7 +185,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncLincGenericPop13OperationNumber",
@@ -202,7 +202,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6  form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13Optional1",
                         "elementType":          "tippopupinput",
@@ -219,7 +219,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     }, {
                         "id":                   "ncGenericPop13WorkCenterResp",
                         "elementType":          "tippopupinput",
@@ -235,7 +235,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13Optional2",
                         "elementType":          "tippopupinput",
@@ -252,7 +252,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13EmailSent",
                         "elementType":          "tippopupcheckboxWithTextRight",
@@ -271,7 +271,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
                         "cssStyleLabel" :       {'padding-top': '10px'},
-                        "cssStyleLabelRight" :       {'padding-top': '10px'},
+                        "cssStyleLabelRight" :       {'padding-top': '10px'}
                     },
                     {
                         "id":                   "ncGenericPop13DateEmailSent",
@@ -288,7 +288,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px', 'float' : 'right'},
+                        "cssStyleParent":       {'margin-top': '2px', 'float' : 'right'}
                     }] : 
                 
                 [ 
@@ -311,7 +311,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-4  form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncGenericPop13RespForDefect1",
@@ -330,7 +330,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-4   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncGenericPop13RespForDefect2",
@@ -349,7 +349,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-4   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     
                     },{
                         "id":                   "ncGenericPop13Optional1",
@@ -366,7 +366,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-3   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },  
                     {
                         "id":                   "ncGenericPop13Optional2",
@@ -383,7 +383,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-3   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13DepartmentResponsibleList",
                         "elementType":          "tippopupDropdownWithDescription",
@@ -402,7 +402,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-4   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13MachineNumber",
                         "elementType":          "tippopupinput",
@@ -418,7 +418,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-3   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncLincGenericPop13OperationNumber",
                         "elementType":          "tippopupinput",
@@ -434,7 +434,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-2   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13WorkCenterResp",
                         "elementType":          "tippopupinput",
@@ -450,7 +450,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-4   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     },{
                         "id":                   "ncGenericPop13EmailSent",
                         "elementType":          "tippopupcheckboxWithTextRight",
@@ -469,7 +469,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
                         "cssStyleLabel" :       {'padding-top': '10px'},
-                        "cssStyleLabelRight" :  {'padding-top': '10px'},
+                        "cssStyleLabelRight" :  {'padding-top': '10px'}
                         
                     },
                     {
@@ -487,7 +487,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-8 tip-pop-up-box-3   form-control",
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
-                        "cssStyleParent":       {'margin-top': '2px'},
+                        "cssStyleParent":       {'margin-top': '2px'}
                     }],
                 "cssStyleParent":       {'padding': '10px', 'margin-top': '2px'},
                  "cssClassParent":       "col-sm-12  form-inline"

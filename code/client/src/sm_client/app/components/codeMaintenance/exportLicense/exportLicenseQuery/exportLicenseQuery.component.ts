@@ -30,10 +30,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
-    domain: ExportLicenseDomain;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any[],
+    domain: ExportLicenseDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     siteCodeList: string[];
@@ -62,25 +62,24 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
         let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
-            "exportLicense":          queryDataCopy.exportLicense,
-            "exportLicenseDesc":      queryDataCopy.exportLicenseDesc,
-            "exportAgency":           queryDataCopy.exportAgency,
-            "exportDestCountry":      queryDataCopy.exportDestCountry,
+            "exportLicense": queryDataCopy.exportLicense,
+            "exportLicenseDesc": queryDataCopy.exportLicenseDesc,
+            "exportAgency": queryDataCopy.exportAgency,
+            "exportDestCountry": queryDataCopy.exportDestCountry,
             "exportDatePreparedFrom": queryDataCopy.exportDatePreparedFrom,
-            "exportDatePreparedTo":   queryDataCopy.exportDatePreparedTo,
-            "exportDateValidTo":      queryDataCopy.exportDateValidTo,
-            "exportDateValidFrom":    queryDataCopy.exportDateValidFrom,
-            "exportType":             queryDataCopy.exportType,
-            "pmddtcCode":             queryDataCopy.pmddtcCode,
-            "RStatus":                queryDataCopy.active == true ? "A" : "I",
-            "businessUnit":           this.userData.businessUnit,
-            "includeChildBU":         queryDataCopy.usingChildren,
+            "exportDatePreparedTo": queryDataCopy.exportDatePreparedTo,
+            "exportDateValidTo": queryDataCopy.exportDateValidTo,
+            "exportDateValidFrom": queryDataCopy.exportDateValidFrom,
+            "exportType": queryDataCopy.exportType,
+            "pmddtcCode": queryDataCopy.pmddtcCode,
+            "RStatus":                queryDataCopy.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "includeChildBU": queryDataCopy.usingChildren,
             "exportClassificationUs": queryDataCopy.exportClassificationUs,
             "exportClassificationUk": queryDataCopy.exportClassificationUk
         };
 
-        this.exportLicenseQueryService.getExportLicenseQueryResult(params)
-            .subscribe( data => {
+        this.exportLicenseQueryService.getExportLicenseQueryResult(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'exportLicenseList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

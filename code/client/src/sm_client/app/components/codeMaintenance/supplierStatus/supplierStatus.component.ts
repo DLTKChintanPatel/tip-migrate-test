@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class SupplierStatus extends BaseComponentController implements OnInit, OnDestroy{
-    supplierStatusService: SupplierStatusService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SupplierStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    supplierStatusService: SupplierStatusService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SupplierStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -84,12 +83,11 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     deleteRecord() {
         let params : SupplierStatusCodeUpdateRequestDTO = {
             "supplierStatus": this.domain.currentSelectedRecord.supplierStatus,
-            "statusDesc":     this.domain.currentSelectedRecord.statusDesc,
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
             "isCodeDeleting": true,
-            "businessUnit":   this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.supplierStatusService.deleteSupplierStatus( params )
-            .subscribe( data => {
+        this.supplierStatusService.deleteSupplierStatus( params ).subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -104,12 +102,11 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     reactivateRecord() {
         let params : SupplierStatusCodeUpdateRequestDTO = {
             "supplierStatus": this.domain.currentSelectedRecord.supplierStatus,
-            "statusDesc":     this.domain.currentSelectedRecord.statusDesc,
-            "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
-            "reactivating":   true
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
-        this.supplierStatusService.reactivateSupplierStatus( params )
-            .subscribe( data => {
+        this.supplierStatusService.reactivateSupplierStatus( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);

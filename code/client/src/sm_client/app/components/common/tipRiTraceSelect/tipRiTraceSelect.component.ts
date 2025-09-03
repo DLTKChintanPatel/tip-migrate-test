@@ -26,13 +26,13 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Output() onEditReceiverNumber = new EventEmitter<any>();
     @ViewChild('riTraceSelect', { static: false }) riTraceSelect: ElementRef;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    enums: Enums;
-    riTraceListGridContainer: string;
-    messageDialogBoxService: MessageDialogBoxService;
-    tipRiTraceSelectService: TipRiTraceSelectService
-    riTraceListGridConfig: TipGridConfig<RiTransact>;
-    riTraceListGridData: RiTransact[];
-    receiverNum: string;
+    enums: Enums,
+    riTraceListGridContainer: string,
+    messageDialogBoxService: MessageDialogBoxService,
+    tipRiTraceSelectService: TipRiTraceSelectService,
+    riTraceListGridConfig: TipGridConfig<RiTransact>,
+    riTraceListGridData: RiTransact[],
+    receiverNum: string,
     userData: any;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
@@ -55,7 +55,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         ($(this.riTraceSelect.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
         $(this.riTraceSelect.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
         $(this. riTraceSelect.nativeElement).on('shown.bs.modal', function () {
@@ -70,15 +70,15 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         this.receiverNum = receiverNum;
         let params: RiRecordRequestDTO = {
             "receiverNumber": receiverNum,
-            "partNumber":     partNumber,
-            "useAllMbuCbu":   true,
-            "businessUnit":   this.userData.businessUnit
+            "partNumber": partNumber,
+            "useAllMbuCbu": true,
+            "businessUnit": this.userData.businessUnit
         };
         this.tipRiTraceSelectService.getRiRecord(params).subscribe(data => {
             if (data.riRecord) {
                 let params1: GetRiTransactListRequestDTO = {
-                    "receiverNum":  receiverNum,
-                    "partNumber":   partNumber,
+                    "receiverNum": receiverNum,
+                    "partNumber": partNumber,
                     "useAllMbuCbu": true,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -166,7 +166,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
         if (rows.length > 0) {
             this.clearFields();
-            this.riTraceSelectGridClickOK(rows[0])
+            this.riTraceSelectGridClickOK(rows[0]);
             this.hideRiTraceSelect();
         } else {
             this.messageDialogBoxService.show(this.lang.PLEASE_SELECT_A_ROW_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);

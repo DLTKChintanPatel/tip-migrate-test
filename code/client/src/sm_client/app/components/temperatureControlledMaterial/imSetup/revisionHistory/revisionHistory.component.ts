@@ -23,16 +23,16 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    revisionHistoryService: RevisionHistoryService;
-    domain: ImSetupDomain;
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<ImSetup>;
-    gridDataSource: TipGridDataSource<ImSetup>;
+    revisionHistoryService: RevisionHistoryService,
+    domain: ImSetupDomain,
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<ImSetup>,
+    gridDataSource: TipGridDataSource<ImSetup>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -107,10 +107,10 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             // this.setRecord(this.domain.currentSelectedRecord);

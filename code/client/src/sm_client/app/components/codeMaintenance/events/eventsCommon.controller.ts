@@ -10,7 +10,7 @@ import {map} from "rxjs/operators";
 import {firstValueFrom} from "../../../utils/observableUtils";
 
 export class EventsCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     domain: EventsDomain;
     constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService);
@@ -65,12 +65,11 @@ export class EventsCommonController extends BaseComponentController {
 
     saveData(record) : Promise<boolean|void> {
         let params : EventUpdateRequestDTO = {
-            "isNew":        this.domain.newRecord,
-            "event":        record,
+            "isNew": this.domain.newRecord,
+            "event": record,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.saveUpdateEvent( params ).pipe(map(response => response.body)))
-            .then( data => {
+        return firstValueFrom(this.tipSharedService.angularDataService.saveUpdateEvent( params ).pipe(map(response => response.body))).then( data => {
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE" ) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

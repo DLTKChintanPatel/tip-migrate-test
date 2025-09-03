@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ContractFindFormModule,
         StockRoomFindFormModule,
         CheckInTransactionFromCustomerComponent
-    ],
+    ]
 })
 export class FromCustomerModule {}
 

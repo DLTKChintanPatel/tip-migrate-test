@@ -46,7 +46,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
   }
 ]),
         SpecificInstructionDetailsComponent
-    ],
+    ]
 })
 
 class SpecificInstructionDetailsModule { }

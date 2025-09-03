@@ -12,7 +12,7 @@ import {TransactionLogQuery} from './transactionLogQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TransactionLogQuery} from './transactionLogQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/transactionlogquery'])
+// this.router.navigate(['/transactionlogquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('transactionLogQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('transactionLogQuery')]);

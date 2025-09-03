@@ -19,11 +19,11 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpTypeParamsDomain;
-    reportHeaderCommentsText: string;
+    domain: IpTypeParamsDomain,
+    reportHeaderCommentsText: string,
     reportFooterCommentsText: string;
     @ViewChild("reportHeaderComments") reportHeaderComments: DxHtmlEditorComponent;
     @ViewChild("reportFooterComments") reportFooterComments: DxHtmlEditorComponent;
@@ -69,15 +69,14 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
     loadIpTypeReportMemoData(elementId: string, modelProperty: string, mtsn: number) {
         if (this.domain.selectedListRow) {
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "IP",
-                "rStatus":      "A",
-                "mtsn":         mtsn,
+                "moduleType": "IP",
+                "rStatus": "A",
+                "mtsn": mtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.ipTypeParamsReportSetupService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.ipTypeParamsReportSetupService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this[modelProperty] = data.memoHtml;
                             this.domain.selectedListRow[modelProperty] = this[modelProperty];

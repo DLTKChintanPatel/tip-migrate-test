@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelComplaintCodeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -20,37 +20,37 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
     }
 
     getRelationRecordList(params: ChTypeToComplaintListRequestDTO): Observable<ChTypeToComplaintListResponseDTO> {
-        return this.angularDataService.getChTypeToComplaintCodeList(params)
+        return this.angularDataService.getChTypeToComplaintCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToComplaintSaveUpdateRequestDTO): Observable<ChTypeToComplaintListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToComplaintCode(params)
+        return this.angularDataService.saveUpdateChTypeToComplaintCode(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToComplaintDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToComplaintCode(params)
+        return this.angularDataService.deleteChTypeToComplaintCode(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelComplaintCodeGrid1',
+				"id": 'ChTypeRelComplaintCodeGrid1',
                 alignment: 'center',
                 dataField: 'complaintCode',
                 caption: lang['COMPLAINT_CODE'],
                 "cellTemplate": "complaintCodeViewTemplate",
                 "editCellTemplate": "complaintCodeEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_COMPLAINT_CODE']
                     }]
             },
             {
-				"id":	'ChTypeRelComplaintCodeGrid2',
+				"id": 'ChTypeRelComplaintCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,20 +58,20 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
                 cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelComplaintCodeGrid3',
+				"id": 'ChTypeRelComplaintCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelComplaintCodeGrid4',
+				"id": 'ChTypeRelComplaintCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

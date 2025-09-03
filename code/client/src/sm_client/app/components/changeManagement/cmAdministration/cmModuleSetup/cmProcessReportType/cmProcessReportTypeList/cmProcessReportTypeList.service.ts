@@ -6,7 +6,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CmProcessReportTypeListService {
@@ -25,124 +25,124 @@ export class CmProcessReportTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'cmProcessReportTypeListGrid1',
+				"id": 'cmProcessReportTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'cmRptType',
-                "caption":   lang['REPORT_SETUP_TYPE']
+                "caption": lang['REPORT_SETUP_TYPE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid2',
+				"id": 'cmProcessReportTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'cmRptTypeOrder',
-                "caption":   lang['REPORT_SETUP_ORDER']
+                "caption": lang['REPORT_SETUP_ORDER']
             },
             {
-				"id":	'cmProcessReportTypeListGrid3',
+				"id": 'cmProcessReportTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'showReportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE_APP']
+                "caption": lang['SHOW_REPORT_TITLE_APP']
             },
             {
-				"id":	'cmProcessReportTypeListGrid4',
+				"id": 'cmProcessReportTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE']
+                "caption": lang['SHOW_REPORT_TITLE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid5',
+				"id": 'cmProcessReportTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'showAttention',
-                "caption":   lang['SHOW_ATTENTION_LINE']
+                "caption": lang['SHOW_ATTENTION_LINE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid6',
+				"id": 'cmProcessReportTypeListGrid6',
                 "alignment": 'center',
                 "dataField": 'attention',
-                "caption":   lang['ATTENTION_LINE']
+                "caption": lang['ATTENTION_LINE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid7',
+				"id": 'cmProcessReportTypeListGrid7',
                 "alignment": 'center',
                 "dataField": 'showIntroMtsn',
-                "caption":   lang['SHOW_INTRODUCTION_APP']
+                "caption": lang['SHOW_INTRODUCTION_APP']
             },
             {
-				"id":	'cmProcessReportTypeListGrid8',
+				"id": 'cmProcessReportTypeListGrid8',
                 "alignment": 'center',
                 "dataField": 'dfltLinesHeader',
-                "caption":   lang['LINES_AFTER_TITLE']
+                "caption": lang['LINES_AFTER_TITLE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid9',
+				"id": 'cmProcessReportTypeListGrid9',
                 "alignment": 'center',
                 "dataField": 'dfltLinesBody',
-                "caption":   lang['LINES_AFTER_BODY']
+                "caption": lang['LINES_AFTER_BODY']
             },
             {
-				"id":	'cmProcessReportTypeListGrid10',
+				"id": 'cmProcessReportTypeListGrid10',
                 "alignment": 'center',
                 "dataField": 'dfltLinesFooter',
-                "caption":   lang['LINES_AFTER_CLOSE']
+                "caption": lang['LINES_AFTER_CLOSE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid11',
+				"id": 'cmProcessReportTypeListGrid11',
                 "alignment": 'center',
                 "dataField": 'showProcessing',
-                "caption":   lang['SHOW_PROCESSING']
+                "caption": lang['SHOW_PROCESSING']
             },
             {
-				"id":	'cmProcessReportTypeListGrid12',
+				"id": 'cmProcessReportTypeListGrid12',
                 "alignment": 'center',
                 "dataField": 'showApprovals',
-                "caption":   lang['SHOW_APPROVALS']
+                "caption": lang['SHOW_APPROVALS']
             },
             {
-				"id":	'cmProcessReportTypeListGrid13',
+				"id": 'cmProcessReportTypeListGrid13',
                 "alignment": 'center',
                 "dataField": 'showClosure',
-                "caption":   lang['SHOW_CLOSURE']
+                "caption": lang['SHOW_CLOSURE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid14',
+				"id": 'cmProcessReportTypeListGrid14',
                 "alignment": 'center',
                 "dataField": 'showActionHist',
-                "caption":   lang['SHOW_ACTION_HISTORY']
+                "caption": lang['SHOW_ACTION_HISTORY']
             },
             {
-				"id":	'cmProcessReportTypeListGrid15',
+				"id": 'cmProcessReportTypeListGrid15',
                 "alignment": 'center',
                 "dataField": 'showCloseMtsn',
-                "caption":   lang['SHOW_CLOSING']
+                "caption": lang['SHOW_CLOSING']
             },
             {
-				"id":	'cmProcessReportTypeListGrid16',
+				"id": 'cmProcessReportTypeListGrid16',
                 "alignment": 'center',
                 "dataField": 'showAuthor',
-                "caption":   lang['SHOW_AUTHOR_APP']
+                "caption": lang['SHOW_AUTHOR_APP']
             },
             {
-				"id":	'cmProcessReportTypeListGrid17',
+				"id": 'cmProcessReportTypeListGrid17',
                 "alignment": 'center',
                 "dataField": 'author',
-                "caption":   lang['AUTHOR']
+                "caption": lang['AUTHOR']
             },
             {
-				"id":	'cmProcessReportTypeListGrid18',
+				"id": 'cmProcessReportTypeListGrid18',
                 "alignment": 'center',
                 "dataField": 'showAuthTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE_APP']
+                "caption": lang['SHOW_AUTHORS_TITLE_APP']
             },
             {
-				"id":	'cmProcessReportTypeListGrid19',
+				"id": 'cmProcessReportTypeListGrid19',
                 "alignment": 'center',
                 "dataField": 'authTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE']
+                "caption": lang['SHOW_AUTHORS_TITLE']
             },
             {
-				"id":	'cmProcessReportTypeListGrid20',
+				"id": 'cmProcessReportTypeListGrid20',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

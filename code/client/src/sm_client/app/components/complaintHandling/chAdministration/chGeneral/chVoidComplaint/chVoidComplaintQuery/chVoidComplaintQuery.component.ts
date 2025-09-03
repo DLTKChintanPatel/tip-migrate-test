@@ -40,15 +40,15 @@ import { CommonModule } from '@angular/common';
     SourceCodeFindFormComponent,
     CustomerFindFormComponent,
     ComplaintFindFormComponent
-  ],
+  ]
     
   })
 export class ChVoidComplaintQuery extends BaseComponentController {
-    chVoidComplaintQueryService: ChVoidComplaintQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chVoidComplaintQueryService: ChVoidComplaintQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -119,23 +119,22 @@ export class ChVoidComplaintQuery extends BaseComponentController {
         }
 
         let params : GetChVoidComplaintRequestDTO = {
-            chnumber:           this.domain.userData.chnumber,
-            sourceCode:         this.domain.userData.sourceCode,
-            customerNumber:     this.domain.userData.customerNumber,
-            customerType:       this.domain.userData.customerType,
-            partNumber:         this.domain.userData.partNumber,
-            productModelNum:    this.domain.userData.productModelNum,
-            lotNumber:          this.domain.userData.lotNumber,
-            serialNum:          this.domain.userData.serialNum,
-            chDateAwareFrom:    chDateAwareFrom,
-            chDateAwareTo:      chDateAwareTo,
+            chnumber: this.domain.userData.chnumber,
+            sourceCode: this.domain.userData.sourceCode,
+            customerNumber: this.domain.userData.customerNumber,
+            customerType: this.domain.userData.customerType,
+            partNumber: this.domain.userData.partNumber,
+            productModelNum: this.domain.userData.productModelNum,
+            lotNumber: this.domain.userData.lotNumber,
+            serialNum: this.domain.userData.serialNum,
+            chDateAwareFrom: chDateAwareFrom,
+            chDateAwareTo: chDateAwareTo,
             dateOfIncidentFrom: dateOfIncidentFrom,
-            dateOfIncidentTo:   dateOfIncidentTo,
-            selectedStatus:     this.domain.userData.selectedStatus,
-            businessUnit:       this.userData.businessUnit,
+            dateOfIncidentTo: dateOfIncidentTo,
+            selectedStatus: this.domain.userData.selectedStatus,
+            businessUnit: this.userData.businessUnit
         };
-        this.chVoidComplaintQueryService.chGetVoidComplaintList(params)
-            .subscribe(data => {
+        this.chVoidComplaintQueryService.chGetVoidComplaintList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('chVoidComplaintList: ', data);
                 if (data?.message) {
                     this.warningMessage = this.getVariMessage(data.message);

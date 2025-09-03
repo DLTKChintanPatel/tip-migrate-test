@@ -42,7 +42,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipDownloadFileModule,
         TipDateFieldModule,
         InventoryComponent
-    ],
+    ]
 })
 class InventoryModule {};
 export {InventoryModule};

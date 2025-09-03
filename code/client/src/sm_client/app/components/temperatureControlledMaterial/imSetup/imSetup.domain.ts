@@ -12,33 +12,33 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ImSetupDomainEventTypes = 'IM_REVISION_HISTORY_RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (ImSetup) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ImSetup;
-    lastSelectedRecord: ImSetup;
-    originalGridData: (ImSetup) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (ImSetup) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ImSetup,
+    lastSelectedRecord: ImSetup,
+    originalGridData: (ImSetup) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
 
     mtsnMap: {};
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    actualCommentsText: string;
-    commentsText: string;
-    commentsTextUpdated: boolean;
-    excludedLocationGridData: ExcludeLocationType[];
-    previousExcludedLocationGridData: ExcludeLocationType[];
-    isAddingNewLocateCode: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    actualCommentsText: string,
+    commentsText: string,
+    commentsTextUpdated: boolean,
+    excludedLocationGridData: ExcludeLocationType[],
+    previousExcludedLocationGridData: ExcludeLocationType[],
+    isAddingNewLocateCode: boolean,
     isRevisionNew: boolean;
     latestRevisionSn?: number;
     activeSelectedRevision?: number;

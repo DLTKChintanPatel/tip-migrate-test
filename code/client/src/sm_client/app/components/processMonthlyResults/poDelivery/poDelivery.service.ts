@@ -3,7 +3,7 @@ import {Injectable} from "@angular/core";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PoDeliveryService {
@@ -13,18 +13,18 @@ export class PoDeliveryService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'poDeliveryGrid1',
+				"id": 'poDeliveryGrid1',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'daysEarlyLate',
-                "caption":      lang['DAYS_EARLY_LATE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'daysEarlyLate',
+                "caption": lang['DAYS_EARLY_LATE']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'scaleFactor',
-                "caption":      lang['SCALE_FACTOR']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'scaleFactor',
+                "caption": lang['SCALE_FACTOR']
             }
         ];
         return columns;
@@ -33,7 +33,7 @@ export class PoDeliveryService {
     getPODeliveryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'poDeliveryGrid2',
+				"id": 'poDeliveryGrid2',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -41,7 +41,7 @@ export class PoDeliveryService {
                 caption: lang['SUPPLIER']
             },
             {
-				"id":	'poDeliveryGrid3',
+				"id": 'poDeliveryGrid3',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -49,7 +49,7 @@ export class PoDeliveryService {
                 caption: lang['SITE_CODE']
             },
             {
-				"id":	'poDeliveryGrid4',
+				"id": 'poDeliveryGrid4',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -78,21 +78,21 @@ export class PoDeliveryService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateMrpPromised',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_MRP_NEEDED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scheduleDate',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_SCHEDULED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_ORIGINALLY_PROMISED']
             }, {
                 allowEditing: false,

@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {GetAmProccessCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAmProccessCodeListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AmProcessToCommonRelationQueryService {
@@ -16,7 +16,7 @@ export class AmProcessToCommonRelationQueryService {
   }
 
   getProcessListForCommToCommonRel(params : GetAmProccessCodeListRequestDTO){
-    return this.angularDataService.getProcessListForProcessToCommonRel(params)
+    return this.angularDataService.getProcessListForProcessToCommonRel(params);
         .pipe(map(response => response.body));
   }
 }

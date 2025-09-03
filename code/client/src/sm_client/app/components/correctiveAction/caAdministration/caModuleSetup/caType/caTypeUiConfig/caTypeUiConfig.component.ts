@@ -20,7 +20,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
-    ],    
+    ]    
   })
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

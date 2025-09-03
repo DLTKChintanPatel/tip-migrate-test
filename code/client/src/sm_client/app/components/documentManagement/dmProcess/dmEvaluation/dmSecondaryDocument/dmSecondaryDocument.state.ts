@@ -8,7 +8,7 @@ import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 
   name: "app.documentmanagement.dmprocess.dmevaluation.dmsecondarydocument",
   url: "/dmsecondarydocument",
-  component: DmSecondaryDocumentComponent,
+  component: DmSecondaryDocumentComponent
 };
 */
 

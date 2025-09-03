@@ -10,7 +10,7 @@ type EventType = "INITIALIZE_PO_DETAIL_CRON" | "SAVE_PO_DETAIL_CHANGES" | "CANCE
 })
 export class BusinessUnitPoDetailDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    recordEdited: boolean;
+    recordEdited: boolean,
     agentData: AgentInfoDTO;
     
     constructor() {

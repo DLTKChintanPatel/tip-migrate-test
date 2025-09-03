@@ -25,13 +25,13 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
         TipDownloadFileComponent
     ]})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
-    riLotCertificationLetterService: RiLotCertificationLetterService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    riLotCertificationLetterService: RiLotCertificationLetterService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
-    lotCertLetterReportParam: RiRecordRequestDTO;
+    lotCertLetterReportParam: RiRecordRequestDTO,
     receiverNumberMRUValues: string[];
     @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
         this.receiverFindFormComponent.componentSetter(element);
@@ -78,8 +78,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         }
         if (!isValid) {
             this.messageDialogBoxService
-                .show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => this.setFocus('receiverNum'));
+                .show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.setFocus('receiverNum'));
         }
         return isValid;
     }
@@ -89,7 +88,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         let warnMessage;
         let params :RiRecordRequestDTO = {
             "receiverNumber": this.lotCertLetterReportParam.receiverNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         let data = await this.riLotCertificationLetterService.getRiRecord(params).toPromise();
         if (data.message || isNullOrUndefined(data.riRecord)) {
@@ -124,8 +123,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     }
 
     openReceiverFindForm () {
-        this.receiverFindFormComponent.loadComponent()
-        .then(component => {
+        this.receiverFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

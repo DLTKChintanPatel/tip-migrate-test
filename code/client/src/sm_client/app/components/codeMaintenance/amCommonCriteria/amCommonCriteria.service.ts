@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
 
 @Injectable({
-    providedIn: "root",
+    providedIn: "root"
 })
 export class AmCommonCriteriaService {
     angularDataService: AngularDataService;
@@ -17,13 +17,13 @@ export class AmCommonCriteriaService {
 
     deleteAmCommonCriteria(params: AuditCommonCriteriaUpdateRequestDTO) {
         return this.angularDataService
-            .updateAmCommonCriteria(params)
+            .updateAmCommonCriteria(params);
             .pipe(map((response) => response.body));
     }
 
     getAmCommonCriteriaList(params: GetAuditCommonCriteriaListRequestDTO) {
         return this.angularDataService
-            .findCommonCritForAudit(params)
+            .findCommonCritForAudit(params);
             .pipe(map((response) => response.body));
     }
 }

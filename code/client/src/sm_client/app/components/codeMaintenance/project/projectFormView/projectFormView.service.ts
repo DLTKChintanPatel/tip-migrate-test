@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { ProjectUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pojectUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class ProjectFormViewService {
     angularDataService: AngularDataService;

@@ -18,10 +18,10 @@ import { RouterOutlet } from '@angular/router';
     imports: [RouterOutlet  RouterModule]
 })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
-    tmReportsService: any;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmReportsDomain;
+    tmReportsService: any,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmReportsDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent), headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     constructor(tmReportsService: TmReportsService,

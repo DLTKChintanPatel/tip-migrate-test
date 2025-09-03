@@ -9,7 +9,7 @@ import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GtRepairCdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AssetRepairFormViewService {

@@ -6,7 +6,7 @@ import { Injectable } from "@angular/core";
 import {InternalCustSerialNumRelQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
 import {map} from "rxjs/operators";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class InternalCustSerialNumRelQueryService {
     constructor ( public angularDataService: AngularDataService) {}

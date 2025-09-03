@@ -38,24 +38,24 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     TipConditionFormatComponent,
     TipAttachmentBarComponent,
     TipDownloadFileComponent
-  ],
+  ]
      
 })
 
 export class ViewTransactionsListComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    viewTransactionsListGridHelper: GridHelper;
-    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
-    materialExpirViewOverrideGridContainer: string;
-    materialExpirViewOverrideGridGenericName: string;
-    materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
-    currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
-    gridListContainer: string;
-    gridListGenericName: string;
-    colsrc: any;
-    valsrc: any;
-    currentDate: Date;
-    viewOverrideAttachSettings: TipAttachmentSettings;
-    gridListConfig: TipGridConfig<ViewTransactionDTO>; 
+    viewTransactionsListGridHelper: GridHelper,
+    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>,
+    materialExpirViewOverrideGridContainer: string,
+    materialExpirViewOverrideGridGenericName: string,
+    materialExpirViewOverrideGridData: MaterialExpirSupOverride[],
+    currentSelectedViewOverrideRecord: MaterialExpirSupOverride,
+    gridListContainer: string,
+    gridListGenericName: string,
+    colsrc: any,
+    valsrc: any,
+    currentDate: Date,
+    viewOverrideAttachSettings: TipAttachmentSettings,
+    gridListConfig: TipGridConfig<ViewTransactionDTO>,
     viewTransactionMapSource: TipGridDataSource<ViewTransactionDTO>;
     @ViewChild(GridComponent) viewTransactionsListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -69,10 +69,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.domain.queryArg = {
-            "queryType":           'TCM_VIEW_TRANS',
-            "accessName":          '',
-            "useDefault":          true,
-            "autoLoad":            false,
+            "queryType": 'TCM_VIEW_TRANS',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": false
         };
     }
 
@@ -108,7 +108,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setViewTransactionsListGridDataResult.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs();
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig();
@@ -137,12 +137,12 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     getTcmImSetup(e: any): void  {
             let params: ModuleSetupRequestDTO = {
-                "businessUnit":  this.userData.businessUnit,
-                "moduleType":    'TCM'
+                "businessUnit": this.userData.businessUnit,
+                "moduleType": 'TCM'
             };
             let self = this;
             this.viewTransactionsListService.getModuleSetupData(params).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data) {
                     self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
     
@@ -216,10 +216,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             superContentReady(e);
             this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.viewTransactionMapSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.viewTransactionMapSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -236,7 +236,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
-        }));
+        });
         gridConfig.onRowPrepared = (e) => {
             this.formatRows(e);
         };
@@ -289,7 +289,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     printSheet() {
         let params = {
             "transactionSn": this.domain.currentSelectedRecord.transactionSn,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printBondingMaterialLabel', fields: params});
@@ -298,9 +298,9 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     printLabel() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk.toString(),
-            "rStatus":       null,
+            "rStatus": null
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printMaterialLabel', fields: params});
@@ -308,15 +308,15 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     initViewOverrideAttachmentBar() {
         this.viewOverrideAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.viewOverrideAttachSettings);
     }
@@ -329,10 +329,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         gridConfig.scrolling = {
             "mode": 'infinite',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 200;
 
@@ -359,9 +359,9 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         this.materialExpirViewOverrideGridData = [];
         this.viewOverrideAttachSettings.attachmentGrp = 0;
         let params: MaterialExpirSupOverrideRequestDTO = {
-            "modLinkFrom":      "TCM_INVENTORY",
+            "modLinkFrom": "TCM_INVENTORY",
             "matAllocSnsnList": [ this.domain.currentSelectedRecord.tcmTransactionPk ],
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.viewTransactionsListService.getMaterialExpirViewOverrideList(params).subscribe(res => {
             if (res.message) {

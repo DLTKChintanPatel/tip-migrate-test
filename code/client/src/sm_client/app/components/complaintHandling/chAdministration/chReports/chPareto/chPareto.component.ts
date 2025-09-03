@@ -29,47 +29,47 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chParetoService: ChParetoService;
-    statusList: statusType[];
-    openStati: string[];
-    chTypeListAll: ChType[];
-    chTypeListActive: ChType[];
-    chType: string[];
-    chTypes: ChType[];
-    status: string[];
-    chNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    customerMRUValues: string[];
-    includeInactive: boolean;
-    toDate: Date;
-    fromDate: Date;
-    groupBy: string;
-    partNumber: string;
-    customer: string;
-    assignedTo: string;
-    department: string;
-    showSql: boolean;
-    showChNumberRead: boolean;
-    reportOption: string;
-    domain: ChReportsDomain;
-    loginIdFindFormComponent: LoginIdFindFormComponent;
-    customerFindFormComponent: CustomerFindFormComponent;
-    partNumberFindFormComponent: PartNumberFindFormComponent;
-    departmentFindFormComponent: DepartmentFindFormComponent;
+    chParetoService: ChParetoService,
+    statusList: statusType[],
+    openStati: string[],
+    chTypeListAll: ChType[],
+    chTypeListActive: ChType[],
+    chType: string[],
+    chTypes: ChType[],
+    status: string[],
+    chNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    customerMRUValues: string[],
+    includeInactive: boolean,
+    toDate: Date,
+    fromDate: Date,
+    groupBy: string,
+    partNumber: string,
+    customer: string,
+    assignedTo: string,
+    department: string,
+    showSql: boolean,
+    showChNumberRead: boolean,
+    reportOption: string,
+    domain: ChReportsDomain,
+    loginIdFindFormComponent: LoginIdFindFormComponent,
+    customerFindFormComponent: CustomerFindFormComponent,
+    partNumberFindFormComponent: PartNumberFindFormComponent,
+    departmentFindFormComponent: DepartmentFindFormComponent,
     findFormLoaded: { 
         loginId: boolean,
         partNumber: boolean,
         customer: boolean,
-        department: boolean,
+        department: boolean
     } = {
         loginId: false,
         partNumber: false,
         customer: false,
-        department: false,
+        department: false
     }
 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
@@ -128,31 +128,31 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     getStatusList() {
        return [
             {
-                "id":      "NEW",
+                "id": "NEW",
                 "display": "NEW New,Add Detail"
             },
             {
-                "id":      "WE",
+                "id": "WE",
                 "display": "WE  Waiting Evaluation"
             },
             {
-                "id":      "WCA",
+                "id": "WCA",
                 "display": "WCA Waiting Corrective Acton"
             },
             {
-                "id":      "WA",
+                "id": "WA",
                 "display": "WA  Waiting Approval"
             },
             {
-                "id":      "WCL",
+                "id": "WCL",
                 "display": "WCL Waiting Close"
             },
             {
-                "id":      "CLS",
+                "id": "CLS",
                 "display": "CLS Closed"
             },
             {
-                "id":      "VD",
+                "id": "VD",
                 "display": "VD  Void"
             }
         ];
@@ -205,7 +205,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         }
         for (let i = (this.chType.length - 1); i >= 0; i--) {
             let idx = this.chTypes.findIndex( item => {
-                return item.chType == this.chType[i];
+                return item.chType == this.chType[i]
             } );
             if (idx < 0) {
                 this.chType.splice(idx, 1);
@@ -243,8 +243,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         let res = this.validate();
         if (res.success) {
             if(!isNullOrEmpty(this.domain.chNumber)) {
-                this.validateChNumber()
-                    .then(pass => {
+                this.validateChNumber().then(pass => {
                         if (pass) {
                             this.showChNumberRead = false;
                             this.updateMRUs();
@@ -297,7 +296,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
             "customer": this.customer,
             "assignedTo": this.assignedTo,
             "department": this.department,
-            "dateFrom":  this.fromDate ? dateToFrmtDate(this.fromDate) : null,
+            "dateFrom": this.fromDate ? dateToFrmtDate(this.fromDate) : null,
             "dateTo": this.toDate ? dateToFrmtDate(this.toDate.getTime()) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,

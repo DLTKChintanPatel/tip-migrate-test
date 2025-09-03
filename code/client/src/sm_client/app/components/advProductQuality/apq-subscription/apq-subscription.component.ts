@@ -21,11 +21,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 })
 export class ApqSubscriptionComponent {
     enums = new Enums();
-    apqSubscriptionGridContainer: string;
-    apqSubscriptionGridGenericName: string;
+    apqSubscriptionGridContainer: string,
+    apqSubscriptionGridGenericName: string,
     userData: any;
     @Input() vari: any;
-    parentInfo: ApqSubscriptionParentInfo;
+    parentInfo: ApqSubscriptionParentInfo,
     apqProcessSubscriptionDataSource: ApqSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

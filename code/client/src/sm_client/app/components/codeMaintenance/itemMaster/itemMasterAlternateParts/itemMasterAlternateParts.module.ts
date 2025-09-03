@@ -19,7 +19,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule,
         GridModule,
         ItemMasterAlternateParts
-    ],
+    ]
 })
 class ItemMasterAlternatePartsModule {
 }

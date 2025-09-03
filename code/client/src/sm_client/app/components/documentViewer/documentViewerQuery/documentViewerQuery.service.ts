@@ -9,7 +9,7 @@ import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAd
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DocumentViewerQueryService {
@@ -35,25 +35,25 @@ export class DocumentViewerQueryService {
   getBusinessUnitListGridColumns(lang: Map<string, string>): TipGridColumn[] {
       let columns: TipGridColumn[]  = [
           {
-              "alignment":       'center',
-              "dataField":       'businessUnit',
-              "caption":         lang["BUSINESS_UNIT"],
+              "alignment": 'center',
+              "dataField": 'businessUnit',
+              "caption": lang["BUSINESS_UNIT"],
               "allowReordering": false
           },
           {
               "alignment": 'center',
               "dataField": 'businessUnitDesc',
-              "caption":   lang["DESCRIPTION"]
+              "caption": lang["DESCRIPTION"]
           },
           {
-              "alignment":          'center',
-              "dataField":          'buIsMasterBu',
-              "caption":            lang["MASTER_BUSINESS_UNIT"],
-              "dataType":           'boolean',
+              "alignment": 'center',
+              "dataField": 'buIsMasterBu',
+              "caption": lang["MASTER_BUSINESS_UNIT"],
+              "dataType": 'boolean',
               "calculateCellValue": function (data) {
                   let cellvalue = (data.buIsMasterBu == 'T' || data.buIsMasterBu == true) ? true : false;
                   return cellvalue;
-              },
+              }
           }];
       return columns;
   }

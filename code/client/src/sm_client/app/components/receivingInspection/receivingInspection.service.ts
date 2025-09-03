@@ -42,7 +42,7 @@ import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoRe
 import { CombineAttachmentResponseDTO } from "src/sm_client/app/common/dataservice/dto/combineAttachmentResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ReceivingInspectionService {
     constructor(public angularDataService: AngularDataService) {}
@@ -229,70 +229,70 @@ export class ReceivingInspectionService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO): Observable<CombineAttachmentResponseDTO> {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'clauseCode',
-            "caption":   lang['CLAUSE_ID']
+            "caption": lang['CLAUSE_ID']
         },
         {
-				"id":	'receivingInspectionGrid1',
+				"id": 'receivingInspectionGrid1',
             "alignment": 'center',
             "dataField": 'clauseDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         }];
         return columns;
     }
 
     getModifyKeyDataColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
-            "alignment":        "center",
-            "dataField":        "beginningSn",
-            "caption":          lang['SERIAL_NUMBER'],
-            "allowEditing":     true,
+            "alignment": "center",
+            "dataField": "beginningSn",
+            "caption": lang['SERIAL_NUMBER'],
+            "allowEditing": true,
             "editCellTemplate": "keyDataSerialNumberEditTemplate"
         },
         {
-				"id":	'receivingInspectionGrid2',
-            "alignment":        "center",
-            "dataField":        "dateCode",
-            "caption":          lang['DATE_CODE'],
-            "allowEditing":     true,
+				"id": 'receivingInspectionGrid2',
+            "alignment": "center",
+            "dataField": "dateCode",
+            "caption": lang['DATE_CODE'],
+            "allowEditing": true,
             "editCellTemplate": "keyDataDateCodeEditTemplate"
         },
         {
-				"id":	'receivingInspectionGrid3',
-            "alignment":        "center",
-            "dataField":        "lotCode",
-            "caption":          lang['LOT_CODE'],
-            "allowEditing":     true,
+				"id": 'receivingInspectionGrid3',
+            "alignment": "center",
+            "dataField": "lotCode",
+            "caption": lang['LOT_CODE'],
+            "allowEditing": true,
             "editCellTemplate": "keyDataLotCodeEditTemplate"
         },
         {
-				"id":	'receivingInspectionGrid4',
-            "alignment":        "center",
-            "dataField":        "heatCode",
-            "caption":          lang['HEAT_CODE'],
-            "allowEditing":     true,
+				"id": 'receivingInspectionGrid4',
+            "alignment": "center",
+            "dataField": "heatCode",
+            "caption": lang['HEAT_CODE'],
+            "allowEditing": true,
             "editCellTemplate": "keyDataHeatCodeEditTemplate"
         },
         {
-				"id":	'receivingInspectionGrid5',
-            "alignment":        "center",
-            "dataField":        "manufacturer",
-            "caption":          lang['MANUFACTURER'],
-            "allowEditing":     true,
-            "cellTemplate":     "manufacturerViewTemplate",
+				"id": 'receivingInspectionGrid5',
+            "alignment": "center",
+            "dataField": "manufacturer",
+            "caption": lang['MANUFACTURER'],
+            "allowEditing": true,
+            "cellTemplate": "manufacturerViewTemplate",
             "editCellTemplate": "keyDataManufacturerEditTemplate"
         },
         {
-				"id":	'receivingInspectionGrid6',
-            "alignment":    "center",
-            "dataField":    "manufacturerDesc",
-            "caption":      lang['MANUFACTURER_DESCRIPTION'],
+				"id": 'receivingInspectionGrid6',
+            "alignment": "center",
+            "dataField": "manufacturerDesc",
+            "caption": lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
         }];
         return columns;
@@ -302,23 +302,23 @@ export class ReceivingInspectionService {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
-            "caption":   lang['INVENTORY_ITEM_NUMBER']
+            "caption": lang['INVENTORY_ITEM_NUMBER']
         }, {
             "alignment": 'center',
             "dataField": 'shelfLifeExpirationDate',
-            "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
+            "caption": lang['SHELF_LIFE_EXPIRATION_DATE']
         }, {
             "alignment": 'center',
             "dataField": 'lotCode',
-            "caption":   lang['LOT_CODE']
+            "caption": lang['LOT_CODE']
         }, {
             "alignment": 'center',
             "dataField": 'receiverNum',
-            "caption":   lang['RECEIVER_NUMBER']
+            "caption": lang['RECEIVER_NUMBER']
         }, {
             "alignment": 'center',
             "dataField": 'receiverShelfLife',
-            "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
+            "caption": lang['SHELF_LIFE_EXPIRATION_DATE']
         }];
         return columns;
     }

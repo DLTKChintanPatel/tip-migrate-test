@@ -37,18 +37,18 @@ import { Router } from '@angular/router';
   ]
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    cmVoidQueryService: CmVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CmVoidDomain;
+    cmVoidQueryService: CmVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CmVoidDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ChangeManagementFindFormComponent) changeManagementFindFormComponent : ChangeManagementFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent : PoNumberFindFormComponent;
-    query: any;
-    lookUpUIElementById: any;
+    query: any,
+    lookUpUIElementById: any,
     criticalView: TipQaUiElement[];
 
     constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -96,65 +96,65 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     defaultUiFields() {
         this.criticalView = [
             {
-                "id":               "cmNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "CM_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":   this.query,
-                "bindValue":        "cmnumber",
-                "maxlength":        12,
+                "id": "cmNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CM_NUMBER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
+                "bindValue": "cmnumber",
+                "maxlength": 12,
                 "ngClickEvent": this.lookupChangeManagement.bind(this),
-                "helpdoc_key":      "CM_Number"
+                "helpdoc_key": "CM_Number"
             },
             {
-                "id":                "cmStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "CM_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":    this.query,
+                "id": "cmStatus",
+                "elementType": "dropdownMultiButtons",
+                "displayLabelID": "CM_STATUS",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
                 "dropdownselection": "statusList",
-                "bindValue":         "cmStatus",
-                "allOpenEvent":  this.allOpenCmStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":    this.clearCmStatus.bind(this)
+                "bindValue": "cmStatus",
+                "allOpenEvent": this.allOpenCmStatus.bind(this),
+                "maxlength": 3,
+                "clearEvent":    this.clearCmStatus.bind(this);
             },
             {
-                "id":               "cmPn",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":   this.query,
-                "maxlength":        50,
-                "bindValue":        "cmPn",
+                "id": "cmPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
+                "maxlength": 50,
+                "bindValue": "cmPn",
                 "ngClickEvent": this.lookupPartNumber.bind(this),
-                "helpdoc_key":      "PART_NUMBER"
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":               "cmPo",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PO_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":   this.query,
-                "maxlength":        20,
-                "bindValue":        "cmPo",
+                "id": "cmPo",
+                "elementType": "searchableinput",
+                "displayLabelID": "PO_NUMBER",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
+                "maxlength": 20,
+                "bindValue": "cmPo",
                 "ngClickEvent": this.lookupPoNumber.bind(this),
-                "helpdoc_key":      "PO_NUMBER"
+                "helpdoc_key": "PO_NUMBER"
             }
     ];
     }
@@ -167,7 +167,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
         }
         let params = {
             ...this.query,
-            "businessUnit":        this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.domain.query = lodash.cloneDeep(this.query);
@@ -244,7 +244,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

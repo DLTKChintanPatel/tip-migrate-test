@@ -25,14 +25,14 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ]
 })
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
-    fmeProcessReportTypeService: FmeProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FmeProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    fmeProcessReportTypeService: FmeProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FmeProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -105,21 +105,20 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
         let params: FmeProcessReportUpdateSaveRequestDTO = {
             "fmeProcessReportRecord": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
+                ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
-        this.fmeProcessReportTypeService.updateSaveFmeProcessReportRecord( params )
-            .subscribe( data => {
+        this.fmeProcessReportTypeService.updateSaveFmeProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let fmeProcessReportRecord = data.fmeProcessReportRecord;
                     this.updateFmeProcessReportTypeGridData(fmeProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(fmeProcessReportRecord)
+                    this.setRecord(fmeProcessReportRecord);
                 }
             } );
     }
@@ -148,8 +147,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -158,12 +156,11 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     deleteSegment() {
         let params: FmeProcessReportDeleteRequestDTO = {
-            "fmeRptType":   this.domain.currentSelectedRecord.fmeRptType,
+            "fmeRptType": this.domain.currentSelectedRecord.fmeRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params )
-            .subscribe( data => {
+        this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

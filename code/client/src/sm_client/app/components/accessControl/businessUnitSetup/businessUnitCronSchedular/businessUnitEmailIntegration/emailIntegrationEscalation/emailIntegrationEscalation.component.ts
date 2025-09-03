@@ -16,7 +16,7 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements
 OnInit, OnDestroy {

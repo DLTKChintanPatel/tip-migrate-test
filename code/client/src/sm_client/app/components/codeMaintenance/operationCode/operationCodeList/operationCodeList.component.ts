@@ -33,24 +33,24 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
         GridComponent,        FormsModule
     ],  })
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
-    operationCodeListService : OperationCodeListService;
-    angularDataService : AngularDataService;
-    vari : any[];
-    domain : OperationCodeDomain;
-    messageDialogBoxService : MessageDialogBoxService;
-    navigationService : NavigationService;
-    operationCodeQueryService: OperationCodeQueryService;
-    qyeryButton: boolean;
-    operationCodeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    operationCodeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    operationCodeListGridCanEdit: boolean;
-    warningMessage: string;
-    filter: any;
-    sortOptions: any;
+    operationCodeListService !: OperationCodeListService;
+    angularDataService !: AngularDataService;
+    vari !: any[];
+    domain !: OperationCodeDomain;
+    messageDialogBoxService !: MessageDialogBoxService;
+    navigationService !: NavigationService;
+    operationCodeQueryService: OperationCodeQueryService,
+    qyeryButton: boolean,
+    operationCodeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    operationCodeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    operationCodeListGridCanEdit: boolean,
+    warningMessage: string,
+    filter: any,
+    sortOptions: any,
     mapSource: DataSource<any, any>;
-    operationCodeListGridConfig: TipGridConfig<any>;
-    tipSharedService : TipSharedService;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    operationCodeListGridConfig: TipGridConfig<any>,
+    tipSharedService !: TipSharedService;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
     gridHelper: GridHelper;
     @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
     
@@ -126,7 +126,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
     getMapsource(): DataSource<any, any> {
         return new DataSource({
-            "store":    this.domain.operationCodeGridData.slice(),
+            "store": this.domain.operationCodeGridData.slice(),
             "paginate": false
         });
     }
@@ -145,11 +145,11 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
     getOperationCodeForPlan() {
         let params: OperationCodeQueryRequestDTO = {
-            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            "planNumber": this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
             "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
-            "rStatus":      "A",
-            "queryLbu":     false,
+            "rStatus": "A",
+            "queryLbu": false
         };
         //added queryLbu
         this.operationCodeQueryService.getOperationCodeQueryResult(params).subscribe(data => {
@@ -185,7 +185,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         gridConfig['height'] = 500;
 
         gridConfig['paging'] = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 

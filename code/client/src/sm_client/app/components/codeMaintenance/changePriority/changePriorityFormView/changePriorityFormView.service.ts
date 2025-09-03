@@ -5,7 +5,7 @@ import {ChangePriorityUpdateRequestDTO} from "src/sm_client/app/common/dataservi
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ChangePriorityFormViewService {
@@ -16,7 +16,7 @@ export class ChangePriorityFormViewService {
     }
 
     saveChangePriority(params: ChangePriorityUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateChangePriority(params)
+        return this.angularDataService.saveUpdateChangePriority(params);
             .pipe(map(response => response.body));
     }
 }

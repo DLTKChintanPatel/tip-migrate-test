@@ -19,12 +19,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    
-    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService;
-    domain: TmPersonnelTypeDomain;
+    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService,
+    domain: TmPersonnelTypeDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -57,14 +57,13 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "personnelType":     this.domain.userData.personnelType,
+            "personnelType": this.domain.userData.personnelType,
             "personnelTypeDesc": this.domain.userData.personnelTypeDesc,
-            "rStatus":           this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit,
-            "queryLbu":          this.domain.userData.usingChildren
+            "rStatus":           this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.tmPersonnelTypeQueryService.getPersonnelTypeList( params )
-            .subscribe( data => {
+        this.tmPersonnelTypeQueryService.getPersonnelTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmPersonnelTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

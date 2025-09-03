@@ -44,9 +44,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmSpecificCriteriaDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmSpecificCriteriaDomain,
     navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
@@ -82,8 +82,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -98,12 +97,12 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
        let record: AmCriteria = lodash.cloneDeep(this.domain.currentSelectedRecord);
        record.critDate = dateToFrmtDateDetailedWithoutAmPm( record.critDate);
         let params = {
-            "amCriteria":     record,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
+            "amCriteria": record,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting":     !isReactivating,
-            "histReactivate": isReactivating ? "Y" : "N",
+            "isDeleting": !isReactivating,
+            "histReactivate": isReactivating ? "Y" : "N"
         };
         this.amSpecificCriteriaService.updateAmSpecificCriteria(params)
             .subscribe(data => {
@@ -125,11 +124,11 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     validateSupplierAndGetSiteCodes() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.record.supplier
+            "supplier": this.domain.record.supplier
         };
         this.amSpecificCriteriaService.getSupplierName(params)
             .subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.domain.siteCodeList && this.domain.currentSelectedRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentSelectedRecord.siteCode) < 0) {
                     this.domain.record.siteCode = "";
                 }

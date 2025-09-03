@@ -35,27 +35,27 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: ExportLicenseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    multiSelectLoginIdFindForm: boolean;
-    loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
-    loginIdRelationListGridHelper: GridHelper;
-    selectedRelation: AcExportLicenseDetailDTO;
-    selectedRelationCopy: AcExportLicenseDetailDTO;
-    loginIdRelationList: AcExportLicenseDetailDTO[];
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
-    oldRecord: AcExportLicenseDetailDTO;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
+    angularDataService: AngularDataService,
+    domain: ExportLicenseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    multiSelectLoginIdFindForm: boolean,
+    loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
+    loginIdRelationListGridHelper: GridHelper,
+    selectedRelation: AcExportLicenseDetailDTO,
+    selectedRelationCopy: AcExportLicenseDetailDTO,
+    loginIdRelationList: AcExportLicenseDetailDTO[],
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
+    oldRecord: AcExportLicenseDetailDTO,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
     loginIdGridkey: AcExportLicenseDetailDTO;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, exportLicenseLoginIdRelDomain: ExportLicenseDomain, 
@@ -128,8 +128,8 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -219,8 +219,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     }
 
     deleteLoginIdRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -260,18 +259,18 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             if (recordsToSave[i].loginId) {
                 let row: AcExportLicenseDetailDTO = {
                     "acExportLicenseDetailPk": 0,
-                    "detailElsn":              0,
-                    "elsn":                    this.domain.currentSelectedRecord.elsn,
-                    "revision":                0,
-                    "recordType":              "L",
-                    "partNumber":              null,
-                    "partType":                null,
-                    "permission":              "T",
-                    "loginid":                 recordsToSave[i].loginId,
-                    "countryName":             recordsToSave[i].countryName,
-                    "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified":            null,
-                    "whoModified":             this.userData.loginId,
+                    "detailElsn": 0,
+                    "elsn": this.domain.currentSelectedRecord.elsn,
+                    "revision": 0,
+                    "recordType": "L",
+                    "partNumber": null,
+                    "partType": null,
+                    "permission": "T",
+                    "loginid": recordsToSave[i].loginId,
+                    "countryName": recordsToSave[i].countryName,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "dateModified": null,
+                    "whoModified": this.userData.loginId
                 };
                 if (!this.isNewLoginIdAlreadyExists(recordsToSave[i].loginId)) {
                     this.loginIdRelationList.push(row);
@@ -301,7 +300,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
-            for (let i = 0;i < this.loginIdRelationList.length;i++) {
+            for (let i = 0; i < this.loginIdRelationList.length; i++) {
                 if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0 && this.loginIdRelationList[i].loginid && !alreadyAdded.get(this.loginIdRelationList[i].loginid)) {
                     this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
                     alreadyAdded.set(this.loginIdRelationList[i].loginid, true);

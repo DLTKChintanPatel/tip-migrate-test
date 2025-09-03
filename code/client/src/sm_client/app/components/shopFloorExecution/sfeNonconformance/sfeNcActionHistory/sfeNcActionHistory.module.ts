@@ -18,6 +18,6 @@ import { GenericHistoryModule } from "../../../tipTypeParameterComponents/generi
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
   
-  ],
+  ]
 })
 export class SfeNcActionHistoryModule {}

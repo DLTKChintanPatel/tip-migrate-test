@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
-    capabilityCodeService: CapabilityCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CapabilityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    capabilityCodeService: CapabilityCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CapabilityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -81,13 +80,12 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.statusCode,
-            "description":  this.domain.currentSelectedRecord.statusDesc,
+            "code": this.domain.currentSelectedRecord.statusCode,
+            "description": this.domain.currentSelectedRecord.statusDesc,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.capabilityCodeService.deleteCapability( params )
-            .subscribe( data => {
+        this.capabilityCodeService.deleteCapability( params ).subscribe( data => {
                 if ( data.message && data.message == "CAPABILITY_CODE_BEING_USED") {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE_BEING_USED);
@@ -105,14 +103,13 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.statusCode,
-            "description":  this.domain.currentSelectedRecord.statusDesc,
-            "loginId":      this.userData.loginId,
+            "code": this.domain.currentSelectedRecord.statusCode,
+            "description": this.domain.currentSelectedRecord.statusDesc,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.capabilityCodeService.reactivateCapability( params )
-            .subscribe( data => {
+        this.capabilityCodeService.reactivateCapability( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);

@@ -21,38 +21,38 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
-    dayOfWeekService: DayOfWeekService;
-    angularDataService: AngularDataService;
-    domain: DayOfWeekDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    dayOfWeekService: DayOfWeekService,
+    angularDataService: AngularDataService,
+    domain: DayOfWeekDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     confirmDelete: any;
 
-    dayDataEdited: boolean;
-    recordEdited: boolean;
-    disabledNavigationBar: boolean;
-    screenIsViewOnly: boolean;
-    tempDayArray: number[];
-    selectedDayOfWeekIndex: number;
+    dayDataEdited: boolean,
+    recordEdited: boolean,
+    disabledNavigationBar: boolean,
+    screenIsViewOnly: boolean,
+    tempDayArray: number[],
+    selectedDayOfWeekIndex: number,
     objectData: {
         currentSelectedData: GAgeHours,
         currentSelectedDay: { 
-            day?: string,
-            dow?: number,
-        },
+            day?!: string;
+            dow?!: number;
+        }
     };
-    dayOfWeekListData: any;
-    dayOfWeekListDataInDb: any;
-    currentSelectedDay: any;
-    copyCurrentSelectedDay: any;
-    copyDayOfWeekListData: any;
-    copyListOfDays: any;
-    listOfDays: any;
+    dayOfWeekListData: any,
+    dayOfWeekListDataInDb: any,
+    currentSelectedDay: any,
+    copyCurrentSelectedDay: any,
+    copyDayOfWeekListData: any,
+    copyListOfDays: any,
+    listOfDays: any,
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -105,9 +105,9 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 h21: "",
                 h23: "",
                 h24: "",
-                hrs:0
+                hrs: 0
             },
-            currentSelectedDay: {},
+            currentSelectedDay!: {};
         };
         this.dayOfWeekListData = [];
         this.loadDayOfWeek();
@@ -117,8 +117,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.getDayOfWeekData(params)
-            .subscribe(data => {
+        this.dayOfWeekService.getDayOfWeekData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
@@ -182,11 +181,10 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 this.objectData.currentSelectedData.gageHoursPk = 0;
             }
             let params = {
-                "gAgeHours":    this.objectData.currentSelectedData,
+                "gAgeHours": this.objectData.currentSelectedData,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dayOfWeekService.saveDayData(params)
-                .subscribe(data => {
+            this.dayOfWeekService.saveDayData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                     if (data?.message) {
                         this.warningMessage = data.message;
@@ -205,11 +203,10 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     deleteDayData() {
         let params = {
-            "dow":          this.objectData.currentSelectedData.dow,
+            "dow": this.objectData.currentSelectedData.dow,
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.deleteDayData(params)
-            .subscribe(data => {
+        this.dayOfWeekService.deleteDayData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
@@ -267,25 +264,25 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     setDow(currentSelectedDay) {
         switch(currentSelectedDay.day) {
-            case this.vari[0].SUNDAY:
+            case this.vari[0].SUNDAY:;
                 currentSelectedDay.dow = 1;
                 break;
-            case this.vari[0].MONDAY:
+            case this.vari[0].MONDAY:;
                 currentSelectedDay.dow = 2;
                 break;
-            case this.vari[0].TUESDAY:
+            case this.vari[0].TUESDAY:;
                 currentSelectedDay.dow = 3;
                 break;
-            case this.vari[0].WEDNESDAY:
+            case this.vari[0].WEDNESDAY:;
                 currentSelectedDay.dow = 4;
                 break;
-            case this.vari[0].THURSDAY:
+            case this.vari[0].THURSDAY:;
                 currentSelectedDay.dow = 5;
                 break;
-            case this.vari[0].FRIDAY:
+            case this.vari[0].FRIDAY:;
                 currentSelectedDay.dow = 6;
                 break;
-            case this.vari[0].SATURDAY:
+            case this.vari[0].SATURDAY:;
                 currentSelectedDay.dow = 7;
                 break;
         }
@@ -294,34 +291,34 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     getWeekDay(dow) {
         let data = {
             day: null,
-            dow: null,
+            dow: null
         };
         switch (dow) {
-            case 1:
+            case 1:;
                 data.day = this.vari[0].SUNDAY;
                 data.dow = dow;
                 break;
-            case 2:
+            case 2:;
                 data.day = this.vari[0].MONDAY;
                 data.dow = dow;
                 break;
-            case 3:
+            case 3:;
                 data.day = this.vari[0].TUESDAY;
                 data.dow = dow;
                 break;
-            case 4:
+            case 4:;
                 data.day = this.vari[0].WEDNESDAY;
                 data.dow = dow;
                 break;
-            case 5:
+            case 5:;
                 data.day = this.vari[0].THURSDAY;
                 data.dow = dow;
                 break;
-            case 6:
+            case 6:;
                 data.day = this.vari[0].FRIDAY;
                 data.dow = dow;
                 break;
-            case 7:
+            case 7:;
                 data.day = this.vari[0].SATURDAY;
                 data.dow = dow;
         }

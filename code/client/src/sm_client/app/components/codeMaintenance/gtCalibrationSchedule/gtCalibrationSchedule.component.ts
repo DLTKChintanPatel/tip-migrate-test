@@ -39,12 +39,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDownloadFileComponent
     ],  })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
-    siteCodeList: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
+    vari: any[],
+    siteCodeList: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
     record: QueryValues = {};
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -162,25 +162,25 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
     prepParamsForReport () {
         let params: GtCalibrationScheduleDTO = {
             "dateCreatedFrom": dateToFrmtDate(this.record.dateCreatedFrom),
-            "dateCreatedTo":   dateToFrmtDate(this.record.dateCreatedTo),
-            "toolNum":         this.record.toolNum ? this.record.toolNum : "",
-            "category":        this.record.category ? this.record.category : "",
-            "location":        this.record.location ? this.record.location : "",
-            "gtStatusCode":    this.record.gtStatusCode ? this.record.gtStatusCode : "",
-            "commRefNum":      this.record.commRefNum ? this.record.commRefNum : "",
-            "workCenter":      this.record.workCenter ? this.record.workCenter : "",
-            "locationCode":    this.record.locationCode ? this.record.locationCode : "",
-            "technician":      this.record.technician ? this.record.technician : "",
-            "supplier":        this.record.supplier ? this.record.supplier : "",
-            "siteCode":        this.record.siteCode ? this.record.siteCode : "",
-            "gtype":           this.record.gtype ? this.record.gtype : "",
-            "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
-            "useToolFilter":   this.record.useToolFilter,
-            "groupBy":         this.record.groupBy,
+            "dateCreatedTo": dateToFrmtDate(this.record.dateCreatedTo),
+            "toolNum": this.record.toolNum ? this.record.toolNum : "",
+            "category": this.record.category ? this.record.category : "",
+            "location": this.record.location ? this.record.location : "",
+            "gtStatusCode": this.record.gtStatusCode ? this.record.gtStatusCode : "",
+            "commRefNum": this.record.commRefNum ? this.record.commRefNum : "",
+            "workCenter": this.record.workCenter ? this.record.workCenter : "",
+            "locationCode": this.record.locationCode ? this.record.locationCode : "",
+            "technician": this.record.technician ? this.record.technician : "",
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "siteCode": this.record.siteCode ? this.record.siteCode : "",
+            "gtype": this.record.gtype ? this.record.gtype : "",
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "useToolFilter": this.record.useToolFilter,
+            "groupBy": this.record.groupBy,
             "reportSelection": this.record.reportSelection,
-            "reportOption":    this.record.reportOption,
-            "orderBy":         this.record.orderBy,
-            "businessUnit":    this.userData.businessUnit,
+            "reportOption": this.record.reportOption,
+            "orderBy": this.record.orderBy,
+            "businessUnit": this.userData.businessUnit,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -190,10 +190,10 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
     validateSupplierAndGetSiteCodes() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         this.gtCalibrationScheduleService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             this.siteCodeList.sort();
         });
     }
@@ -208,7 +208,7 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -330,7 +330,7 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

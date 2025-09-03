@@ -39,25 +39,25 @@ import { RskCustomData } from "src/sm_client/app/common/dataservice/domain/rskCu
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
-    rsksn: number;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    focusId: string;
-    isFromUIConfig: boolean;
-    goingToStateWithoutSaving: string;
-    customElementData: any;
-    requireGroupForProcess: boolean;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    dmWhereUsedDataChanged: boolean;
+    rsksn: number,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    focusId: string,
+    isFromUIConfig: boolean,
+    goingToStateWithoutSaving: string,
+    customElementData: any,
+    requireGroupForProcess: boolean,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    dmWhereUsedDataChanged: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: TipQaUiElement[];
-    zoomElement: TipQaUiElement;
-    zoomMemoForm: TipZoomMemoFormComponent;
+    adminDrawerView: TipQaUiElement[],
+    zoomElement: TipQaUiElement,
+    zoomMemoForm: TipZoomMemoFormComponent,
     BROADCAST_MESSAGES: any = {
-        "CREATE_RSK":            'RSK_RECORD_CREATE',
-        "SAVE_RSK":              'RSK_RECORD_SAVE',
-        "RSK_RECORD_CHANGED":    'RSK_RECORD_CHANGED',
+        "CREATE_RSK": 'RSK_RECORD_CREATE',
+        "SAVE_RSK": 'RSK_RECORD_SAVE',
+        "RSK_RECORD_CHANGED": 'RSK_RECORD_CHANGED',
         "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
     };
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -127,7 +127,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     resetRskRecordTextAttachmentEditFlags(rskRecord: ExtendedRskRecord): void {
-        let textAttachmentEditFlags: string[] = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+        let textAttachmentEditFlags: string[] = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised";
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
         textAttachmentEditFlags.forEach(flagName => rskRecord[flagName] = 'F');
     }
@@ -162,13 +162,12 @@ export class RiskManagementCommonController extends BaseComponentController {
             }
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "RSK",
+                "loginId": this.userData.loginId,
+                "lockSN": lockSn,
+                "moduleCode": "RSK"
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
-                .then(result => result.body)
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params)).then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -181,9 +180,9 @@ export class RiskManagementCommonController extends BaseComponentController {
         if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "RSK"
+                "loginId": this.userData.loginId,
+                "lockSN": lockSn,
+                "moduleCode": "RSK"
             };
             this.riskManagementService.unLockRecord( params, cleanup ).subscribe();
             this.resetRecordLockInformation();
@@ -237,8 +236,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.setOriginalCurrentRskRecord();
         this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf(record);
         this.domain.setRskData({});
-        return firstValueFrom(this.getRskData( record ))
-            .then( data => {
+        return firstValueFrom(this.getRskData( record )).then( data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {
@@ -252,7 +250,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     getRskData(record: ExtendedRskRecord) {
         let params: RiskManagementRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rsksn":        record.rsksn,
+            "rsksn": record.rsksn
         };
         return this.riskManagementService.getRskData( params );
     }
@@ -276,11 +274,10 @@ export class RiskManagementCommonController extends BaseComponentController {
     getPotentialAreasOfImpactList(): void {
         let params: PotentialAreasOfImpactRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A",
-            "rskType":      lodash.get(this.domain,"rskData.rskType.type", "")
+            "rStatus": "A",
+            "rskType":      lodash.get(this.domain,"rskData.rskType.type", "");
         };
-        this.angularDataService.getPotentialAreasOfImpactList( params )
-            .subscribe( data => {
+        this.angularDataService.getPotentialAreasOfImpactList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -305,8 +302,8 @@ export class RiskManagementCommonController extends BaseComponentController {
     getDefaultContacts( rskRecord): void {
         if ( rskRecord && rskRecord.rskSupplier ) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     rskRecord.rskSupplier,
-                "siteCode":     isNullOrEmpty( rskRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : rskRecord.siteCode,
+                "supplier": rskRecord.rskSupplier,
+                "siteCode": isNullOrEmpty( rskRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : rskRecord.siteCode,
                 "businessUnit": rskRecord.businessUnit
             };
             this.riskManagementService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -331,12 +328,11 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "RSK"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "RSK"
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
-            .then(result => result.body)
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params)).then(result => result.body);
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
@@ -361,8 +357,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO): Promise<any> {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRskRecordLockWithNewSession("RSK", lockSn);
                     } else {
@@ -382,11 +377,11 @@ export class RiskManagementCommonController extends BaseComponentController {
         } else {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
+                "messageDialogBoxService": this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -394,12 +389,11 @@ export class RiskManagementCommonController extends BaseComponentController {
     updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
-        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params))
-            .then(data => {
+        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params)).then(data => {
                 if (data) {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -437,7 +431,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean): void {
         let findFormParams = {
             "appliesTo": "RSK",
-            "fromEngr":  fromEng
+            "fromEngr": fromEng
         };
         findFormComponent.showFindForm(findFormParams);
     }
@@ -541,7 +535,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
     
     textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
@@ -556,15 +550,15 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          isReadOnly,
-            "moduleType":          "RSK",
+            "isViewOnly": isReadOnly,
+            "moduleType": "RSK",
             "canInsertAttachment": isReadOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -576,17 +570,17 @@ export class RiskManagementCommonController extends BaseComponentController {
         let moduleRev = this.domain.getRskType()?.typeRev;
         let moduleSn = 0;
         let params : CustomElementGetRequestDTO = {
-            "moduleFk":     moduleFk,
-            "moduleRev":    moduleRev,
-            "moduleSn":     moduleSn,
+            "moduleFk": moduleFk,
+            "moduleRev": moduleRev,
+            "moduleSn": moduleSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   "RSK",
-            "screenName":   this.name
+            "moduleName": "RSK",
+            "screenName": this.name
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.riskManagementService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -621,12 +615,12 @@ export class RiskManagementCommonController extends BaseComponentController {
         if (rskRecord && rskRecord.rsksn && elementIdList.length > 0) {
             let params : RskCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
-                "rsksn":         rskRecord.rsksn,
-                "screenName":    this.name,
-                "businessUnit":  rskRecord.businessUnit
+                "rsksn": rskRecord.rsksn,
+                "screenName":    this.name;
+                "businessUnit": rskRecord.businessUnit
             };
             return firstValueFrom(this.riskManagementService.getSavedCustomElementDataForRsk( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.showWarningMessage(message);
                 } else {
@@ -641,21 +635,21 @@ export class RiskManagementCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb: RskCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for ( let value of this.lookUpUIElementById.values() ) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -665,19 +659,19 @@ export class RiskManagementCommonController extends BaseComponentController {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
                                 this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -689,9 +683,9 @@ export class RiskManagementCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<any> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'RSK',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'RSK',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.riskManagementService.getMemoText(params)).then(data => {
             if (data) {
@@ -706,10 +700,10 @@ export class RiskManagementCommonController extends BaseComponentController {
         if (rskRecord && rskRecord.rsksn) {
             let params: RskCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "rsksn":              rskRecord.rsksn,
-                "screenName":         this.name
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "rsksn": rskRecord.rsksn,
+                "screenName": this.name
             };
             return firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
                 if (data.message) {
@@ -759,16 +753,16 @@ export class RiskManagementCommonController extends BaseComponentController {
                                 data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -793,16 +787,16 @@ export class RiskManagementCommonController extends BaseComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          moduleFk,
-                "moduleRev":         moduleRev,
-                "moduleName":        "RSK",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": moduleFk,
+                "moduleRev": moduleRev,
+                "moduleName": "RSK",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.riskManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -824,8 +818,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
-                .then( () => {
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true).then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
                         this.subscribeRskRecord();
                     }
@@ -867,11 +860,10 @@ export class RiskManagementCommonController extends BaseComponentController {
     updateTaskPlanData (): void {
         let params: RskTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rsksn":        this.domain.headerInfo.rsksn
+            "rsksn": this.domain.headerInfo.rsksn
         };
         let self = this;
-        this.riskManagementService.getRskTaskPlanList( params )
-            .subscribe( data => {
+        this.riskManagementService.getRskTaskPlanList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     self.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -890,7 +882,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 const goingToState = transitionInfo.goingToState
                 if (transitionInfo) {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
@@ -909,9 +901,9 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.unsubscribeRskRecord();
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.getCurrentRecordSn() ) {
                     this.unlockRsk( this.getCurrentRecordSn() );
@@ -967,8 +959,8 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     getEmptyRskData(): RskData {
         return {
-            "rskRecord":      {},
-            "rskType":        {},
+            "rskRecord": {},
+            "rskType": {},
             "additionalInfo": {
                 "partDescription": null
             },
@@ -1160,21 +1152,21 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel(): any {
         return {
-            'rskSummary':           'RSK_SUMMARY',
-            'rskPo':                'PO_NUMBER',
-            'rskSupplier':          'SUPPLIER',
-            'siteCode':             'SITE_CODE',
-            'rskPn':                'PART_NUMBER',
-            'rskProgramcode':       'PROGRAM_CODE',
-            'rskProject':           'PROJECT',
-            'rskContract':          'CONTRACT',
-            'customerNumber':       'CUSTOMER',
-            'customerName':         'CUSTOMER_NAME',
-            'owner':                'OWNER',
-            'dueDate':              'DATE_DUE',
-            'category':             'CATEGORY_CODE',
-            'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
-            'rskDocumentCompleted': 'RSKP_DOCUMENT_COMPLETE'
+            'rskSummary'!: 'RSK_SUMMARY';
+            'rskPo'!: 'PO_NUMBER';
+            'rskSupplier'!: 'SUPPLIER';
+            'siteCode'!: 'SITE_CODE';
+            'rskPn'!: 'PART_NUMBER';
+            'rskProgramcode'!: 'PROGRAM_CODE';
+            'rskProject'!: 'PROJECT';
+            'rskContract'!: 'CONTRACT';
+            'customerNumber'!: 'CUSTOMER';
+            'customerName'!: 'CUSTOMER_NAME';
+            'owner'!: 'OWNER';
+            'dueDate'!: 'DATE_DUE';
+            'category'!: 'CATEGORY_CODE';
+            'riskAssessmentLevel'!: 'RISK_ASSESSMENT_LEVEL';
+            'rskDocumentCompleted'!: 'RSKP_DOCUMENT_COMPLETE';
         };
     }
 
@@ -1258,11 +1250,10 @@ export class RiskManagementCommonController extends BaseComponentController {
 
         let request: RiskManagementRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rsksn":        this.domain.rskData.rskRecord.rsksn,
+            "rsksn": this.domain.rskData.rskRecord.rsksn
         };
 
-        this.riskManagementService.getRskData(request)
-            .subscribe(data => {
+        this.riskManagementService.getRskData(request).subscribe(data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {

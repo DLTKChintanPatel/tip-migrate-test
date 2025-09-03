@@ -9,8 +9,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmPersonnelClassCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    tmPersonnelClassService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    tmPersonnelClassService: any,
     domain: TmPersonnelClassDomain;
  
     constructor(name: string, tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -55,13 +55,12 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":                this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "personnelClassRecord": record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
-            .subscribe( data => {
+        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

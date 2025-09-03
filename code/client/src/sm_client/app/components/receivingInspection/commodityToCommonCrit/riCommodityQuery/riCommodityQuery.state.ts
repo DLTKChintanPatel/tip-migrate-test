@@ -12,7 +12,7 @@ import { RiCommodityQuery } from "./riCommodityQuery.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiCommodityQuery } from "./riCommodityQuery.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ricommodityquery'])
+// this.router.navigate(['/ricommodityquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riCommodityQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riCommodityQuery')]);

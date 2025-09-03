@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralContractDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralContractDataDTO;
-    originalGridData: (NcGeneralContractDataDTO) [];
-    newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralContractDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralContractDataDTO,
+    originalGridData: (NcGeneralContractDataDTO) [],
+    newRecord: boolean,
+    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; contract: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     contractLocationData: ContractLocationRelDTO[];
 
     constructor () {
@@ -167,12 +167,12 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             contract: ''
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             contract: ''
         };
     }
@@ -182,19 +182,19 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "locationcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "locationcode",
+                "title": formViewTitle
             }
         ]
     }

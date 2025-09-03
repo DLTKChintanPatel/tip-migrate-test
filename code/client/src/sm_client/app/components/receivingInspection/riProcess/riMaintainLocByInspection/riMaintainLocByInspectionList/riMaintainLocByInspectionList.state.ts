@@ -12,7 +12,7 @@ import {RiMaintainLocByInspectionList} from './riMaintainLocByInspectionList.com
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiMaintainLocByInspectionList} from './riMaintainLocByInspectionList.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rimaintainlocbyinspectionlist'])
+// this.router.navigate(['/rimaintainlocbyinspectionlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riMaintainLocByInspectionList')])
+// this.router.navigate([this.navigationService.getRouteForState('riMaintainLocByInspectionList')]);

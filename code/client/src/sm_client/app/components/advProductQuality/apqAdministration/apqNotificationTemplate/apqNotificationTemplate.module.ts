@@ -16,7 +16,7 @@ import { ApqNotificationTemplate } from "./apqNotificationTemplate.component";
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ApqNotificationTemplate
-    ],
+    ]
 })
 class ApqNotificationTemplateModule { }
 

@@ -35,7 +35,7 @@ import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         EventsComponent
-    ],
+    ]
 })
 class EventsModule { }
 

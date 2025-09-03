@@ -17,7 +17,7 @@ import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class OperationCustomDataCaptureService {
@@ -58,218 +58,218 @@ export class OperationCustomDataCaptureService {
     getAuditTrailListGridColumns ( lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCustomDataCaptureGrid1',
+				"id": 'operationCustomDataCaptureGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid2',
+				"id": 'operationCustomDataCaptureGrid2',
                 "alignment": 'center',
                 "dataField": 'operationDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid3',
+				"id": 'operationCustomDataCaptureGrid3',
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang["ROUTE_CODE"]
+                "caption": lang["ROUTE_CODE"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid4',
-                "alignment":          'center',
-                "dataField":          'appliesToRouting',
-                "caption":            lang["APPLIES_TO_SN"],
-                "dataType":           'boolean',
+				"id": 'operationCustomDataCaptureGrid4',
+                "alignment": 'center',
+                "dataField": 'appliesToRouting',
+                "caption": lang["APPLIES_TO_SN"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToRouting == 'T' || data.appliesToRouting == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'passFail',
-                "caption":            lang["PASS_OR_FAILED_STATUS_USED"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'passFail',
+                "caption": lang["PASS_OR_FAILED_STATUS_USED"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.passFail == 'T' || data.passFail == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnOfOpenNc',
-                "caption":            lang["WARN_OF_OPEN_NC"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'warnOfOpenNc',
+                "caption": lang["WARN_OF_OPEN_NC"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.warnOfOpenNc == 'T' || data.warnOfOpenNc == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowProWOpennc',
-                "caption":            lang["ALLOW_PROCESS_WITH_OPEN_NC"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowProWOpennc',
+                "caption": lang["ALLOW_PROCESS_WITH_OPEN_NC"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.allowProWOpennc == 'T' || data.allowProWOpennc == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationOrder',
-                "caption":   lang["DISPLAY_ORDER"]
+                "caption": lang["DISPLAY_ORDER"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'limitConfigAccess',
-                "caption":            lang["LIMIT_ACCESS_TO_CONFIGURATION_RECORDS_USING_THIS_OPERATION_CODE"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'limitConfigAccess',
+                "caption": lang["LIMIT_ACCESS_TO_CONFIGURATION_RECORDS_USING_THIS_OPERATION_CODE"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.limitConfigAccess == 'T' || data.limitConfigAccess == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'reqToolUsage',
-                "caption":            lang["REQUIRE_TOOL_NUMBER_ENTRY"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'reqToolUsage',
+                "caption": lang["REQUIRE_TOOL_NUMBER_ENTRY"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.reqToolUsage == 'T' || data.reqToolUsage == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'minToolsRequired',
-                "caption":   lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"]
+                "caption": lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            lang["APPLIES_TO_IP"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption": lang["APPLIES_TO_IP"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToIp == 'T' || data.appliesToIp == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'useAsDevhistRec',
-                "caption":            lang["USE_AS_DEVICE_HISTORY_RECORD"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'useAsDevhistRec',
+                "caption": lang["USE_AS_DEVICE_HISTORY_RECORD"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNc',
-                "caption":            lang["APPLIES_TO_NC"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption": lang["APPLIES_TO_NC"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToNc == 'T' || data.appliesToNc == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSpc',
-                "caption":            lang["APPLIES_TO_SPC"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSpc',
+                "caption": lang["APPLIES_TO_SPC"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToSpc == 'T' || data.appliesToSpc == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang["OPERATION_METHOD"]
+                "caption": lang["OPERATION_METHOD"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlFromHost',
-                "caption":            lang["FROM_HOST"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlFromHost',
+                "caption": lang["FROM_HOST"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlFromHost == 'T' || data.opControlFromHost == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang["INSPECTION"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang["INSPECTION"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang["MANUFACTURING"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang["MANUFACTURING"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang["OSP"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang["OSP"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang["REWORK_STEP"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang["REWORK_STEP"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": '',
-                "caption":   lang["CUSTOM_DATA_CAPTURE"],
+                "caption": lang["CUSTOM_DATA_CAPTURE"],
                 // dataType: 'boolean',
                 // calculateCellValue: function (data) {
                 //     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
                 //     return cellvalue;
-                // },
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": '',
-                "caption":   lang["USE_FOR_FAI_PROCESSING"],
+                "caption": lang["USE_FOR_FAI_PROCESSING"],
                 // dataType: 'boolean',
                 // calculateCellValue: function (data) {
                 //     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
                 //     return cellvalue;
-                // },
+                // }
             }];
         return columns;
     }
@@ -277,11 +277,11 @@ export class OperationCustomDataCaptureService {
     getOpenWoListGridColumns ( lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCustomDataCaptureGrid5',
-                "alignment":          'center',
-                "dataField":          'selected',
-                "caption":            lang["SELECTED"],
-                "dataType":           'boolean',
+				"id": 'operationCustomDataCaptureGrid5',
+                "alignment": 'center',
+                "dataField": 'selected',
+                "caption": lang["SELECTED"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true : false;
                     return cellvalue;
@@ -293,9 +293,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": true
             },
             {
-                "alignment":          'center',
-                "dataField":          'updated',
-                "caption":            lang["UPDATED"],
+                "alignment": 'center',
+                "dataField": 'updated',
+                "caption": lang["UPDATED"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true : false;
                     return cellvalue;
@@ -303,63 +303,63 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang["WORK_ORDER"],
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang["WORK_ORDER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang["PART_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang["PART_NUMBER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "alignment": 'center',
+                "dataField": 'routeRev',
+                "caption": lang["ROUTE_REVISION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang["STEP_ORDER"],
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption": lang["STEP_ORDER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderDesc',
-                "caption":      lang["STEP_ORDER_DESC"],
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption": lang["STEP_ORDER_DESC"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang["STEP_ORDER_SUB"],
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption": lang["STEP_ORDER_SUB"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang["OPERATION_CODE"],
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": lang["OPERATION_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'launchExternalType',
-                "caption":      lang["LAUNCH_EXTERNAL_TYPE"],
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption": lang["LAUNCH_EXTERNAL_TYPE"],
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang["OP_CONTROL_INSPECTION"],
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang["OP_CONTROL_INSPECTION"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
@@ -367,9 +367,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang["OP_CONTROL_MANUFACTURING"],
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang["OP_CONTROL_MANUFACTURING"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
@@ -377,9 +377,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang["OP_CONTROL_OSP"],
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang["OP_CONTROL_OSP"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
@@ -387,9 +387,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang["REWORK_STEP"],
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang["REWORK_STEP"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
@@ -402,11 +402,11 @@ export class OperationCustomDataCaptureService {
     getRouteCodeListGridColumns ( lang: Map<string, string> ) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'operationCustomDataCaptureGrid6',
-                "alignment":          'center',
-                "dataField":          'selected',
-                "caption":            lang["SELECTED"],
-                "dataType":           'boolean',
+				"id": 'operationCustomDataCaptureGrid6',
+                "alignment": 'center',
+                "dataField": 'selected',
+                "caption": lang["SELECTED"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true : false;
                     return cellvalue;
@@ -414,9 +414,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": true
             },
             {
-                "alignment":          'center',
-                "dataField":          'updated',
-                "caption":            lang["UPDATED"],
+                "alignment": 'center',
+                "dataField": 'updated',
+                "caption": lang["UPDATED"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true : false;
                     return cellvalue;
@@ -424,69 +424,69 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeCode',
-                "caption":      lang["ROUTE_CODE"],
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption": lang["ROUTE_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeDesc',
-                "caption":      lang["ROUTE_DESC"],
+                "alignment": 'center',
+                "dataField": 'routeDesc',
+                "caption": lang["ROUTE_DESC"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "alignment": 'center',
+                "dataField": 'routeRev',
+                "caption": lang["ROUTE_REVISION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeNumber',
-                "caption":      lang["ROUTE_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption": lang["ROUTE_NUMBER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang["STEP_ORDER"],
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption": lang["STEP_ORDER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderDesc',
-                "caption":      lang["STEP_ORDER_DESC"],
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption": lang["STEP_ORDER_DESC"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang["STEP_ORDER_SUB"],
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption": lang["STEP_ORDER_SUB"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang["OPERATION_CODE"],
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": lang["OPERATION_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'launchExternalType',
-                "caption":      lang["LAUNCH_EXTERNAL_TYPE"],
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption": lang["LAUNCH_EXTERNAL_TYPE"],
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang["OP_CONTROL_INSPECTION"],
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang["OP_CONTROL_INSPECTION"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
@@ -494,9 +494,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang["OP_CONTROL_MANUFACTURING"],
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang["OP_CONTROL_MANUFACTURING"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
@@ -504,9 +504,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang["OP_CONTROL_OSP"],
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang["OP_CONTROL_OSP"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
@@ -514,9 +514,9 @@ export class OperationCustomDataCaptureService {
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang["REWORK_STEP"],
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang["REWORK_STEP"],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
@@ -529,20 +529,20 @@ export class OperationCustomDataCaptureService {
     getTimeLapseEventListColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCustomDataCaptureGrid7',
-                "alignment":    'center',
-                "dataField":    'label',
-                "cssClass":     'readonly',
+				"id": 'operationCustomDataCaptureGrid7',
+                "alignment": 'center',
+                "dataField": 'label',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang["SEGMENT_NAME"],
+                "caption": lang["SEGMENT_NAME"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid8',
-                "alignment":          'center',
-                "dataField":          'elementType',
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "caption":            lang["SEGMENT_TYPE"],
+				"id": 'operationCustomDataCaptureGrid8',
+                "alignment": 'center',
+                "dataField": 'elementType',
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "caption": lang["SEGMENT_TYPE"],
                 "calculateCellValue": function (data) {
                     let cellvalue = null;
                     if (data.elementType == 'datetime')
@@ -554,78 +554,78 @@ export class OperationCustomDataCaptureService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnPriorToFailure',
-                "caption":            lang["WARN_PRIOR_TO_FAILURE"],
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'warnPriorToFailure',
+                "caption": lang["WARN_PRIOR_TO_FAILURE"],
+                "cssClass": 'readonly',
+                "allowEditing": false,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnMinutes',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["WARN_MINUTES"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["WARN_MINUTES"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.warnMinutes ? data.warnMinutes : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'minDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["MINIMUM_DURATION"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["MINIMUM_DURATION"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.minDuration ? data.minDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'maxDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang["MAXIMUM_DURATION"],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang["MAXIMUM_DURATION"],
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.maxDuration ? data.maxDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeCollectionPk',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'operationCodeCollectionPk',
+                "dataType": 'string',
                 "allowEditing": true,
-                "caption":      lang["OPERATION_CODE_COLLECTION"],
+                "caption": lang["OPERATION_CODE_COLLECTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang["STEP_ORDER"]
+                "dataType": 'number',
+                "caption": lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang["SUB_STEP_ORDER"]
+                "dataType": 'number',
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeEvaluated',
-                "dataType":     'string',
-                "cssClass":     'readonly',
-                "caption":      lang["OPERATION_CODE_EVALUATED"],
+                "alignment": 'center',
+                "dataField": 'operationCodeEvaluated',
+                "dataType": 'string',
+                "cssClass": 'readonly',
+                "caption": lang["OPERATION_CODE_EVALUATED"],
                 "allowEditing": false
             }
         ];
@@ -635,41 +635,41 @@ export class OperationCustomDataCaptureService {
     getInvItemNumberGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCustomDataCaptureGrid9',
+				"id": 'operationCustomDataCaptureGrid9',
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":   lang["INVENTORY_ITEM_NUMBER"]
+                "caption": lang["INVENTORY_ITEM_NUMBER"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid10',
+				"id": 'operationCustomDataCaptureGrid10',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid11',
+				"id": 'operationCustomDataCaptureGrid11',
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid12',
+				"id": 'operationCustomDataCaptureGrid12',
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
-                "dataType":  'date',
-                "caption":   lang["EXPIRATION_DATE"]
+                "dataType": 'date',
+                "caption": lang["EXPIRATION_DATE"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid13',
+				"id": 'operationCustomDataCaptureGrid13',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'operationCustomDataCaptureGrid14',
+				"id": 'operationCustomDataCaptureGrid14',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang["DATE_REVISED"]
+                "caption": lang["DATE_REVISED"]
             }
         ];
         return columns;

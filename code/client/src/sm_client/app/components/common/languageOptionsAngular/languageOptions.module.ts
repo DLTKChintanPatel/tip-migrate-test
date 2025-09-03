@@ -11,7 +11,7 @@ import { LanguageOptionsComponent  } from './languageOptions.component';
     ],
     exports: [
         LanguageOptionsComponent
-    ],
+    ]
 })
 class LanguageOptionsModule { }
 

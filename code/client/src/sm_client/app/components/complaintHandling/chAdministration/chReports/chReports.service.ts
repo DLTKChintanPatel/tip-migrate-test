@@ -6,7 +6,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class ChReportsService {
 
@@ -29,7 +29,7 @@ export class ChReportsService {
     }
     
     addMRUEntry(params: string, value: string) {
-        return this.angularDataService.addMRUEntry(params,value)
+        return this.angularDataService.addMRUEntry(params,value);
     }
 }
 

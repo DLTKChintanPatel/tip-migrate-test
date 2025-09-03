@@ -32,14 +32,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleAdjustFormViewService: SampleAdjustFormViewService;
-    angularDataService: AngularDataService;
-    domain: SampleAdjustDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSampleAdjustRecord: GAutoLevelDTO;
-    record: GAutoLevelDTO;
-    vari: any[];
+    sampleAdjustFormViewService: SampleAdjustFormViewService,
+    angularDataService: AngularDataService,
+    domain: SampleAdjustDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSampleAdjustRecord: GAutoLevelDTO,
+    record: GAutoLevelDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -114,17 +114,17 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         if (this.domain.sampleLevels) {
             let filterFunc;
             switch (this.record.sampleType) {
-                case 'Z1.4':
+                case 'Z1.4':;
                     filterFunc = (item) => {
                         return item.planCode == 'Z14';
                     };
                     break;
-                case '1916':
+                case '1916':;
                     filterFunc = (item) => {
                         return item.planCode == '1916';
                     };
                     break;
-                default:
+                default:;
                     filterFunc = (item) => {
                         return !item.planCode || item.planCode == this.record.planCode;
                     };
@@ -142,9 +142,9 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         this.domain.aqlChoices = [];
         if (this.domain.aqlSample) {
             let filtList = this.domain.aqlSample.filter( item => {
-                return item.planCode == this.record.planCode;
+                return item.planCode == this.record.planCode
             }).map( item => {
-                return item.aql;
+                return item.aql
             });
             this.domain.aqlChoices = lodash.sortedUniq(filtList);
         }
@@ -232,8 +232,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -241,8 +241,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

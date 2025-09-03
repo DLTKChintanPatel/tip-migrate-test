@@ -18,10 +18,10 @@ import { CheckInTransactionService } from "./checkInTransaction.service";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckInTransactionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -42,7 +42,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             if (this.name != 'checkInTransaction') {
                 this.domain.selectAll = true;
                 this.domain.transactionTreeData = this.domain.transactionTreeData.map(item => {
-                    item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && this.domain.gtSetup.calculateToolUsage != 'I';
+                    item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && this.domain.gtSetup.calculateToolUsage != 'I',
                     item.maintenanceDetailsUpdated = false;
                     return item;
                 });
@@ -173,7 +173,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode": 'multiple',
+            "mode": 'multiple'
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
@@ -241,9 +241,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.commentsOutMemoText = "";
         if (record && record.outMtsn) {
             let getOutMtsnParams: MemoRequestDTO = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         record.outMtsn,
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": record.outMtsn,
                 "businessUnit": record.businessUnit
             };
 

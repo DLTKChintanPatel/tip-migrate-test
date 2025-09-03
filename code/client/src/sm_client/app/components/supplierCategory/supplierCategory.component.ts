@@ -67,66 +67,66 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
-    goingToState: string;
-    uiConfigTabActive: boolean;
-    isSrCategroyUpdated: boolean;
-    isCategoryUpdating: boolean;
-    isCategoryDeleting: boolean;
-    isNcScaleUpdating: boolean;
-    isRecScaleUpdating: boolean;
-    isPoScaleUpdating: boolean;
-    isQicWeightsUpdating: boolean;
-    isCommentsUpdating: boolean;
-    isAttachmentUpdating: boolean;
-    insertingNewRow: boolean;
-    shouldPreventProcessError: boolean;
-    updatePnCert: boolean;
-    errorWindowDirector: string;
-    lastCheckedSupplierCategory: string;
-    UpdateWarningMessage: string;
-    loginIdFindFromData: string;
-    srCategoryRevision: number;
-    dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO;
+    goingToState: string,
+    uiConfigTabActive: boolean,
+    isSrCategroyUpdated: boolean,
+    isCategoryUpdating: boolean,
+    isCategoryDeleting: boolean,
+    isNcScaleUpdating: boolean,
+    isRecScaleUpdating: boolean,
+    isPoScaleUpdating: boolean,
+    isQicWeightsUpdating: boolean,
+    isCommentsUpdating: boolean,
+    isAttachmentUpdating: boolean,
+    insertingNewRow: boolean,
+    shouldPreventProcessError: boolean,
+    updatePnCert: boolean,
+    errorWindowDirector: string,
+    lastCheckedSupplierCategory: string,
+    UpdateWarningMessage: string,
+    loginIdFindFromData: string,
+    srCategoryRevision: number,
+    dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO,
     srCategorySpecificData: SrCategoryResponseDTO;
 
     // listTab
-    categoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    categoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    categoryListGridConfig: TipGridConfig<SrCategoryDTO>;
-    categoryListGridHelper: GridHelper;
+    categoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    categoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    categoryListGridConfig: TipGridConfig<SrCategoryDTO>,
+    categoryListGridHelper: GridHelper,
     categoryListGridDataSource: TipGridDataSource<SrCategoryDTO>;
 
     // generalTab
-    srCategory: string;
-    srCategoryDesc: string;
-    calcActiveOrCal: string;
-    dormantInactiveMonths: number;
-    srCertFromSmPn: string;
-    srCategoryRevisionBy: string;
-    srCategoryDateRevised: string;
-    defaultInternalContact1: string;
-    defaultInternalContact2: string;
-    certCreditAmount: number;
-    certCreditPercnt: number;
-    bidcalcUseRate: string;
-    useInSkipLot: string;
-    useInSkipLotOriginal: string;
-    setResetCategoryForSkipLot: boolean;
-    setOrResetFlag: string;
-    skipLotRequiredRating: number;
-    skipLotUseRating: string;
-    skipFrequency: number;
-    qualLotsReq: number;
-    overrideDays: number;
-    lowRatingDisableSkipLot: string;
-    lowRatingResetQualLots: string;
-    carryoverForNoActiv: string;
-    valueForNoActiv: number;
-    carryoverForNoRecpt: string;
-    valueForNoRecpt: number;
-    caStatusRate: string;
-    useCaCcaCode: string;
-    ncAllowNegative: string;
+    srCategory: string,
+    srCategoryDesc: string,
+    calcActiveOrCal: string,
+    dormantInactiveMonths: number,
+    srCertFromSmPn: string,
+    srCategoryRevisionBy: string,
+    srCategoryDateRevised: string,
+    defaultInternalContact1: string,
+    defaultInternalContact2: string,
+    certCreditAmount: number,
+    certCreditPercnt: number,
+    bidcalcUseRate: string,
+    useInSkipLot: string,
+    useInSkipLotOriginal: string,
+    setResetCategoryForSkipLot: boolean,
+    setOrResetFlag: string,
+    skipLotRequiredRating: number,
+    skipLotUseRating: string,
+    skipFrequency: number,
+    qualLotsReq: number,
+    overrideDays: number,
+    lowRatingDisableSkipLot: string,
+    lowRatingResetQualLots: string,
+    carryoverForNoActiv: string,
+    valueForNoActiv: number,
+    carryoverForNoRecpt: string,
+    valueForNoRecpt: number,
+    caStatusRate: string,
+    useCaCcaCode: string,
+    ncAllowNegative: string,
     activeOrCalendarMonths: Record<string, string>;
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
@@ -134,130 +134,130 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     integrateSmPartStatusDm: string;
 
     // correctiveActionTab
-    caPoints: number;
-    caLatePoints: number;
-    caLateFlwPnts: number;
-    includeLateTasks: string;
+    caPoints: number,
+    caLatePoints: number,
+    caLateFlwPnts: number,
+    includeLateTasks: string,
     caStatusRates: Record<string, string>;
 
     // receivingTab
-    recDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    recDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    recDeliveryScaleGridConfig: TipGridConfig<SrDelScale>;
-    recDeliveryScaleData: SrDelScale[];
-    winOrScaleDel: string;
-    recPurchaseTypes: string;
-    riWeightPieces: number;
-    riWeightLots: number;
-    riDelivPieces: number;
-    riDelivLots: number;
-    earlyShipDays: number;
-    lateShipDays: number;
-    useRecDateScheduled: string;
-    useRecDatePromised: string;
-    useRecDateMRP: string;
-    nullDateOntime: string;
-    qualUsesDateRec: string;
-    useWorkDays: string;
+    recDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    recDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    recDeliveryScaleGridConfig: TipGridConfig<SrDelScale>,
+    recDeliveryScaleData: SrDelScale[],
+    winOrScaleDel: string,
+    recPurchaseTypes: string,
+    riWeightPieces: number,
+    riWeightLots: number,
+    riDelivPieces: number,
+    riDelivLots: number,
+    earlyShipDays: number,
+    lateShipDays: number,
+    useRecDateScheduled: string,
+    useRecDatePromised: string,
+    useRecDateMRP: string,
+    nullDateOntime: string,
+    qualUsesDateRec: string,
+    useWorkDays: string,
     RateMethod: Record<string, string>;
     checkForDupInRecScale: (options: any) => boolean;
 
     // nonconformanceTab
-    ncScaleGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ncScaleGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    ncScaleGridConfig: TipGridConfig<SrNcScale>;
-    ncScaleData: SrNcScale[];
-    ncScaleGridHelper: GridHelper;
-    ncWeightPieces: number;
-    ncWeightLots: number;
-    useNcScales: string;
-    includeDpmoCalc: string;
-    alwNcpcsGtNcqty: string;
-    ncDispositionCodes: GDispositionCodeResponseDTO[];
+    ncScaleGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ncScaleGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    ncScaleGridConfig: TipGridConfig<SrNcScale>,
+    ncScaleData: SrNcScale[],
+    ncScaleGridHelper: GridHelper,
+    ncWeightPieces: number,
+    ncWeightLots: number,
+    useNcScales: string,
+    includeDpmoCalc: string,
+    alwNcpcsGtNcqty: string,
+    ncDispositionCodes: GDispositionCodeResponseDTO[],
     checkForDupInNcScale: (options: any) => boolean;
 
     // blendedRatingTab
-    receivingDeliveryWeight: number;
-    poLineDeliveryWeight: number;
-    qualitativeAnalysisWeight: number;
-    qriQual: number;
-    finalNcRatingWeight: number;
-    qca: number;
-    dpmoWeight: number;
-    rriDel: number;
-    poLineDeliveryWeightOverall: number;
-    qualitativeAnalysisWeightOverall: number;
-    rriQual: number;
-    finalNcRatingWeightOverall: number;
-    rca: number;
-    dpmoWeightOverall: number;
-    deliveryTotal: number;
-    qualityTotal: number;
+    receivingDeliveryWeight: number,
+    poLineDeliveryWeight: number,
+    qualitativeAnalysisWeight: number,
+    qriQual: number,
+    finalNcRatingWeight: number,
+    qca: number,
+    dpmoWeight: number,
+    rriDel: number,
+    poLineDeliveryWeightOverall: number,
+    qualitativeAnalysisWeightOverall: number,
+    rriQual: number,
+    finalNcRatingWeightOverall: number,
+    rca: number,
+    dpmoWeightOverall: number,
+    deliveryTotal: number,
+    qualityTotal: number,
     overallTotal: number;
 
     // validationTab
-    pnValidate: string;
-    capabilityValidate: string;
-    vendorTypeValidate: string;
-    commodityValidate: string;
-    partStatusEffectiveFrom: string;
-    partStatusEffectiveTo: string;
-    partNumberValidations: string[];
-    capabilityValidations: string[];
-    commodityCodeValidations: string[];
-    parentVNumberValidate: string;
-    lockParentVNumberFld: string;
+    pnValidate: string,
+    capabilityValidate: string,
+    vendorTypeValidate: string,
+    commodityValidate: string,
+    partStatusEffectiveFrom: string,
+    partStatusEffectiveTo: string,
+    partNumberValidations: string[],
+    capabilityValidations: string[],
+    commodityCodeValidations: string[],
+    parentVNumberValidate: string,
+    lockParentVNumberFld: string,
     surveyByValidate: string; 
 
     // reportingTab
-    ratingAlertUser: string;
-    alertRatingPercnt: number;
-    alertUseRate: string;
-    gblDlvrPrfmTrgt: number;
-    gblQltyPrfmTrgt: number;
+    ratingAlertUser: string,
+    alertRatingPercnt: number,
+    alertUseRate: string,
+    gblDlvrPrfmTrgt: number,
+    gblQltyPrfmTrgt: number,
     alertUseRateOptions: Record<string, string>;
 
     // poTab
-    poDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    poDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    poDeliveryGridConfig: TipGridConfig<SrPoScale>;
-    poDeliveryScaleData: SrPoScale[];
-    poDeliveryGridHelper: GridHelper;
-    poRateMethod: string;
-    poPurchaseTypes: string;
-    poEarlyShipDays: number;
-    poLateShipDays: number;
-    usePoDateScheduled: string;
-    usePoDatePromised: string;
-    usePoDateMRP: string;
-    poNullDateOntime: string;
+    poDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    poDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    poDeliveryGridConfig: TipGridConfig<SrPoScale>,
+    poDeliveryScaleData: SrPoScale[],
+    poDeliveryGridHelper: GridHelper,
+    poRateMethod: string,
+    poPurchaseTypes: string,
+    poEarlyShipDays: number,
+    poLateShipDays: number,
+    usePoDateScheduled: string,
+    usePoDatePromised: string,
+    usePoDateMRP: string,
+    poNullDateOntime: string,
     PoRateMethods: Record<string, string>;
     checkForDupInPoScale: (options: any) => boolean;
 
     // qualitativeTab
-    qicWeightsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    qicWeightsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    qicWeightsGridConfig: TipGridConfig<SrQicWeights>;
-    qicWeightsData: SrQicWeights[];
-    qicWeightsGridHelper: GridHelper;
-    qiTotal: number;
-    qualitativeQicCode: SrQICCodes[];
+    qicWeightsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    qicWeightsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    qicWeightsGridConfig: TipGridConfig<SrQicWeights>,
+    qicWeightsData: SrQicWeights[],
+    qicWeightsGridHelper: GridHelper,
+    qiTotal: number,
+    qualitativeQicCode: SrQICCodes[],
     checkForDupInQicWeights: (options: any) => boolean;
 
     // commentsTab
-    comment: string;
-    commentOriginal: string;
-    commentsMtsn: number;
-    commentAttachSettings: TipAttachmentSettings;
+    comment: string,
+    commentOriginal: string,
+    commentsMtsn: number,
+    commentAttachSettings: TipAttachmentSettings,
     prevAttachmentGrp: number;
 
     // historyTab
-    historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    historyGridConfig: TipGridConfig<SrSetupHist>;
-    historyGridData: SrSetupHist[];
-    historyGridHelper: GridHelper;
-    historyAttachSettings: TipAttachmentSettings;
+    historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    historyGridConfig: TipGridConfig<SrSetupHist>,
+    historyGridData: SrSetupHist[],
+    historyGridHelper: GridHelper,
+    historyAttachSettings: TipAttachmentSettings,
     historyCommentsData: string;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -387,7 +387,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -418,21 +418,21 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     setLanguageAfterInit(): void {
         this.activeOrCalendarMonths = {
             "A": this.getVariMessage('ACTIVE'),
-            "C": this.getVariMessage('CALENDAR'),
+            "C": this.getVariMessage('CALENDAR')
         };
         this.certValue = {
             "S": this.getVariMessage('SUPPLIER_MASTER'),
             "P": this.getVariMessage('PART_NUMBER'),
-            "B": this.getVariMessage('BOTH')
+            "B": this.getVariMessage('BOTH');
         };
         this.RateMethod = {
             "Window": this.getVariMessage('WINDOW'),
-            "Scale":  this.getVariMessage('SCALE')
+            "Scale":  this.getVariMessage('SCALE');
         };
         this.PoRateMethods = {
-            "":       "",
+            ""!: "";
             "Window": this.getVariMessage('WINDOW'),
-            "Scale":  this.getVariMessage('SCALE')
+            "Scale":  this.getVariMessage('SCALE');
         };
         this.ratingOptions = {
             "O03": this.getVariMessage('OVERALL_3_MONTH'),
@@ -443,7 +443,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "Q12": this.getVariMessage('QUALITY_12_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
         this.SkipLotRatingOptions = {
             "O03": this.getVariMessage('OVERALL_3_MONTH'),
@@ -454,7 +454,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "Q12": this.getVariMessage('QUALITY_12_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
 
         this.alertUseRateOptions = {
@@ -469,41 +469,41 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "D01": this.getVariMessage('DELIVERY_1_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
 
         this.caStatusRates = {
             "WCA": this.getVariMessage('WCA'),
-            "WA":  this.getVariMessage('WA'),
+            "WA": this.getVariMessage('WA'),
             "WFL": this.getVariMessage('WFL'),
             "WCL": this.getVariMessage('WCL'),
-            "CLS": this.getVariMessage('CLS')
+            "CLS": this.getVariMessage('CLS');
         };
     }
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.domain.isSrSetupReadOnly,
-            "moduleType":          "SR",
+            "isViewOnly": this.domain.isSrSetupReadOnly,
+            "moduleType": "SR",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    true,
-            "canShowProprietary":  true,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": true,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.historyAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SR",
+            "isViewOnly": true,
+            "moduleType": "SR",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.historyAttachSettings);
@@ -542,14 +542,14 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let gridConfig: TipGridConfig<SrCategoryDTO> = GridComponent.getGridDefaultConfig(this.categoryListGridContainer);  // Load default config from Grid Component
         gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":'row',
+            "mode": 'row'
         };
         gridConfig.scrolling = {
-            "mode":            "standard",
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "mode": "standard",
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrCategoryDTO, SrCategoryDTO>) => {
@@ -558,10 +558,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             superOnContentReady(e);
             this.categoryListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.categoryListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.categoryListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -597,10 +597,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let receivingGridConfig: TipGridConfig<SrDelScale> = GridComponent.getGridDefaultConfig(this.recDeliveryGridContainer);
         receivingGridConfig.columns = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], this.checkForDupInRecScale);
         receivingGridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": this.isGridEditable.bind(this),
-            'allowDeleting': this.isGridEditable.bind(this),
-            'allowAdding':   this.isGridEditable.bind(this),
+            'allowDeleting'!: this.isGridEditable.bind(this);
+            'allowAdding'!: this.isGridEditable.bind(this);
         };
         receivingGridConfig.onEditingStart = (e: EditingStartEvent<SrDelScale, SrDelScale>) => {
             // TODO: Fix hlog usage - $log.info('onEditingStart', e);
@@ -637,10 +637,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let gridConfig: TipGridConfig<SrNcScale> = GridComponent.getGridDefaultConfig(this.ncScaleGridContainer);
         gridConfig.columns = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], this.checkForDupInNcScale);
         gridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": this.isGridEditable.bind(this),
-            'allowDeleting': this.isGridEditable.bind(this),
-            'allowAdding':   this.isGridEditable.bind(this),
+            'allowDeleting'!: this.isGridEditable.bind(this);
+            'allowAdding'!: this.isGridEditable.bind(this);
         };
         gridConfig.customizeColumns = (columns) => {
             $.each(columns, (index, col) => {
@@ -652,7 +652,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'disCode',
+                        "valueExpr": 'disCode',
                         "displayExpr": 'disCode'
                     };
                 }
@@ -695,10 +695,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let poGridConfig: TipGridConfig<SrPoScale> = GridComponent.getGridDefaultConfig(this.poDeliveryGridContainer);
         poGridConfig.columns = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], this.checkForDupInPoScale);
         poGridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": this.isGridEditable.bind(this),
-            'allowDeleting': this.isGridEditable.bind(this),
-            'allowAdding':   this.isGridEditable.bind(this),
+            'allowDeleting'!: this.isGridEditable.bind(this);
+            'allowAdding'!: this.isGridEditable.bind(this);
         };
         poGridConfig.onEditingStart = (e: EditingStartEvent<SrPoScale, SrPoScale>) => {
             // TODO: Fix hlog usage - $log.info('onEditingStart', e);
@@ -736,10 +736,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let qualitativeGridConfig: TipGridConfig<SrQicWeights> = GridComponent.getGridDefaultConfig(this.qicWeightsGridContainer);
         qualitativeGridConfig.columns = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], this.checkForDupInQicWeights);
         qualitativeGridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": this.isGridEditable.bind(this),
-            'allowDeleting': this.isGridEditable.bind(this),
-            'allowAdding':   this.isGridEditable.bind(this),
+            'allowDeleting'!: this.isGridEditable.bind(this);
+            'allowAdding'!: this.isGridEditable.bind(this);
             'texts': {}
         };
         qualitativeGridConfig.customizeColumns = (columns) => {
@@ -752,7 +752,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'qicCode',
+                        "valueExpr": 'qicCode',
                         "displayExpr": 'qicCode'
                     };
                 }
@@ -834,7 +834,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let historyGridConfig: TipGridConfig<SrSetupHist> = GridComponent.getGridDefaultConfig(this.historyGridContainer);
         historyGridConfig.columns = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
         historyGridConfig.editing = {
-            "mode": 'row',
+            "mode": 'row'
         };
         let superOnContentReady = historyGridConfig.onContentReady;
         historyGridConfig.onContentReady = (e: ContentReadyEvent<SrSetupHist, SrSetupHist>) => {
@@ -877,8 +877,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     getHistoryComments(histInfo: SrSetupHist): void {
         let params: MemoRequestDTO = {
-            "moduleType":   "SR",
-            "mtsn":         histInfo.commentsMtsn,
+            "moduleType": "SR",
+            "mtsn": histInfo.commentsMtsn,
             "businessUnit": histInfo.businessUnit
         };
         if (histInfo.commentsMtsn != 0) {
@@ -902,13 +902,13 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
     }
 
     loadListGrid(): void {
         let params: SrCategoryListRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.supplierCategoryService.getSupplierCategoryListData(params).subscribe(data => {
@@ -932,8 +932,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         let params: SrCategoryRequestDTO = {
-            "loginId":          this.userData.loginId,
-            "businessUnit":     categoryInfo.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": categoryInfo.businessUnit,
             "supplierCategory": categoryInfo.srCategory
         };
 
@@ -1255,7 +1255,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('suppliercategoryuiconfig')) {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
         }
         setTimeout(()=> {
             $('#generalTab').trigger('click');
@@ -1274,9 +1274,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     deleteSrCategory(row: SrCategoryDTO): void {
         let params: SrCategoryUpdateRequestDTO = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "srCategory":         row.srCategory,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "srCategory": row.srCategory,
             "isCategoryDeleting": true
         };
         this.supplierCategoryService.deleteSrCategory(params).subscribe(data => {
@@ -1376,112 +1376,112 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.setSrCategoryInQicWeight();
 
         let params: SrCategoryUpdateRequestDTO = {
-            "businessUnit":                     this.userData.businessUnit,
-            "loginId":                          this.userData.loginId,
-            "srCategoryRev":                    this.srCategoryRevision,
-            "isCategoryCreating":               this.domain.isCategoryCreating,
-            "isCategoryUpdating":               this.isCategoryUpdating,
-            "isCategoryDeleting":               this.isCategoryDeleting,
-            "isRecScaleUpdating":               this.isRecScaleUpdating,
-            "isNcScaleUpdating":                this.isNcScaleUpdating,
-            "isPoScaleUpdating":                this.isPoScaleUpdating,
-            "isQicWeightsUpdating":             this.isQicWeightsUpdating,
-            "isCommentsUpdating":               this.commentOriginal != this.comment ? true : false,
-            "srCategory":                       this.srCategory.toUpperCase(),
-            "srCategoryDesc":                   this.srCategoryDesc,
-            "calcActiveOrCal":                  this.calcActiveOrCal,
-            "dormantInactiveMonths":            this.dormantInactiveMonths,
-            "srCertFromSmPn":                   this.srCertFromSmPn,
-            "certCreditAmount":                 this.certCreditAmount,
-            "certCreditPercnt":                 this.certCreditPercnt,
-            "bidcalcUseRate":                   this.bidcalcUseRate,
-            "useInSkipLot":                     this.useInSkipLot,
-            "updatePnCert":                     this.updatePnCert,
-            "setResetCategoryForSkipLot":       this.setResetCategoryForSkipLot,
-            "setOrResetFlag":                   this.setOrResetFlag,
-            "skipLotRequiredRating":            this.skipLotRequiredRating,
-            "skipLotUseRating":                 this.skipLotUseRating,
-            "skipFrequency":                    this.skipFrequency,
-            "qualLotsReq":                      this.qualLotsReq,
-            "overrideDays":                     this.overrideDays,
-            "lowRatingDisableSkipLot":          this.lowRatingDisableSkipLot,
-            "lowRatingResetQualLots":           this.lowRatingResetQualLots,
-            "caPoints":                         this.caPoints,
-            "caStatusRate":                     this.caStatusRate,
-            "caLatePoints":                     this.caLatePoints,
-            "caLateFlwPnts":                    this.caLateFlwPnts,
-            "includeLateTasks":                 this.includeLateTasks,
-            "winOrScaleDel":                    this.winOrScaleDel,
-            "recPurchaseTypes":                 this.recPurchaseTypes,
-            "earlyShipDays":                    this.earlyShipDays,
-            "lateShipDays":                     this.lateShipDays,
-            "useRecDateScheduled":              this.useRecDateScheduled,
-            "useRecDatePromised":               this.useRecDatePromised,
-            "useRecDateMRP":                    this.useRecDateMRP,
-            "nullDateOntime":                   this.nullDateOntime,
-            "recDeliveryScale":                 this.recDeliveryScaleData,
-            "poDelScale":                       this.poDeliveryScaleData,
-            "qicWeights":                       this.qicWeightsData,
-            "riWeightLots":                     this.riWeightLots,
-            "riWeightPieces":                   this.riWeightPieces,
-            "riDelivPieces":                    this.riDelivPieces,
-            "riDelivLots":                      this.riDelivLots,
-            "ncScale":                          this.ncScaleData,
-            "useNcScales":                      this.useNcScales,
-            "includeDpmoCalc":                  this.includeDpmoCalc,
-            "ncWeightPieces":                   this.ncWeightPieces,
-            "ncWeightLots":                     this.ncWeightLots,
-            "receivingDeliveryWeight":          this.receivingDeliveryWeight,
-            "poLineDeliveryWeight":             this.poLineDeliveryWeight,
-            "qualitativeAnalysisWeight":        this.qualitativeAnalysisWeight,
-            "finalNcRatingWeight":              this.finalNcRatingWeight,
-            "dpmoWeight":                       this.dpmoWeight,
-            "poLineDeliveryWeightOverall":      this.poLineDeliveryWeightOverall,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "srCategoryRev": this.srCategoryRevision,
+            "isCategoryCreating": this.domain.isCategoryCreating,
+            "isCategoryUpdating": this.isCategoryUpdating,
+            "isCategoryDeleting": this.isCategoryDeleting,
+            "isRecScaleUpdating": this.isRecScaleUpdating,
+            "isNcScaleUpdating": this.isNcScaleUpdating,
+            "isPoScaleUpdating": this.isPoScaleUpdating,
+            "isQicWeightsUpdating": this.isQicWeightsUpdating,
+            "isCommentsUpdating":               this.commentOriginal != this.comment ? true !: false;
+            "srCategory": this.srCategory.toUpperCase(),
+            "srCategoryDesc": this.srCategoryDesc,
+            "calcActiveOrCal": this.calcActiveOrCal,
+            "dormantInactiveMonths": this.dormantInactiveMonths,
+            "srCertFromSmPn": this.srCertFromSmPn,
+            "certCreditAmount": this.certCreditAmount,
+            "certCreditPercnt": this.certCreditPercnt,
+            "bidcalcUseRate": this.bidcalcUseRate,
+            "useInSkipLot": this.useInSkipLot,
+            "updatePnCert": this.updatePnCert,
+            "setResetCategoryForSkipLot": this.setResetCategoryForSkipLot,
+            "setOrResetFlag": this.setOrResetFlag,
+            "skipLotRequiredRating": this.skipLotRequiredRating,
+            "skipLotUseRating": this.skipLotUseRating,
+            "skipFrequency": this.skipFrequency,
+            "qualLotsReq": this.qualLotsReq,
+            "overrideDays": this.overrideDays,
+            "lowRatingDisableSkipLot": this.lowRatingDisableSkipLot,
+            "lowRatingResetQualLots": this.lowRatingResetQualLots,
+            "caPoints": this.caPoints,
+            "caStatusRate": this.caStatusRate,
+            "caLatePoints": this.caLatePoints,
+            "caLateFlwPnts": this.caLateFlwPnts,
+            "includeLateTasks": this.includeLateTasks,
+            "winOrScaleDel": this.winOrScaleDel,
+            "recPurchaseTypes": this.recPurchaseTypes,
+            "earlyShipDays": this.earlyShipDays,
+            "lateShipDays": this.lateShipDays,
+            "useRecDateScheduled": this.useRecDateScheduled,
+            "useRecDatePromised": this.useRecDatePromised,
+            "useRecDateMRP": this.useRecDateMRP,
+            "nullDateOntime": this.nullDateOntime,
+            "recDeliveryScale": this.recDeliveryScaleData,
+            "poDelScale": this.poDeliveryScaleData,
+            "qicWeights": this.qicWeightsData,
+            "riWeightLots": this.riWeightLots,
+            "riWeightPieces": this.riWeightPieces,
+            "riDelivPieces": this.riDelivPieces,
+            "riDelivLots": this.riDelivLots,
+            "ncScale": this.ncScaleData,
+            "useNcScales": this.useNcScales,
+            "includeDpmoCalc": this.includeDpmoCalc,
+            "ncWeightPieces": this.ncWeightPieces,
+            "ncWeightLots": this.ncWeightLots,
+            "receivingDeliveryWeight": this.receivingDeliveryWeight,
+            "poLineDeliveryWeight": this.poLineDeliveryWeight,
+            "qualitativeAnalysisWeight": this.qualitativeAnalysisWeight,
+            "finalNcRatingWeight": this.finalNcRatingWeight,
+            "dpmoWeight": this.dpmoWeight,
+            "poLineDeliveryWeightOverall": this.poLineDeliveryWeightOverall,
             "qualitativeAnalysisWeightOverall": this.qualitativeAnalysisWeightOverall,
-            "finalNcRatingWeightOverall":       this.finalNcRatingWeightOverall,
-            "dpmoWeightOverall":                this.dpmoWeightOverall,
-            "pnValidate":                       this.pnValidate,
-            "capabilityValidate":               this.capabilityValidate,
-            "vendorTypeValidate":               this.vendorTypeValidate,
-            "commodityValidate":                this.commodityValidate,
-            "partStatusEffectiveFrom":          this.partStatusEffectiveFrom,
-            "partStatusEffectiveTo":            this.partStatusEffectiveTo,
-            "ratingAlertUser":                  this.ratingAlertUser,
-            "alertUseRate":                     this.alertUseRate,
-            "alertRatingPercnt":                this.alertRatingPercnt,
-            "gblDlvrPrfmTrgt":                  this.gblDlvrPrfmTrgt,
-            "gblQltyPrfmTrgt":                  this.gblQltyPrfmTrgt,
-            "poRateMethod":                     this.poRateMethod && this.poRateMethod != "" ? this.poRateMethod : null,
-            "poPurchaseTypes":                  this.poPurchaseTypes,
-            "poEarlyShipDays":                  this.poEarlyShipDays,
-            "poLateShipDays":                   this.poLateShipDays,
-            "usePoDateScheduled":               this.usePoDateScheduled,
-            "usePoDatePromised":                this.usePoDatePromised,
-            "usePoDateMRP":                     this.usePoDateMRP,
-            "poNullDateOntime":                 this.poNullDateOntime,
-            "commentsMtsn":                     this.commentsMtsn,
-            "commentsText":                     this.comment,
-            "attachmentGrp":                    this.commentAttachSettings.attachmentGrp,
-            "rriDel":                           this.rriDel,
-            "qca":                              this.qca,
-            "qriQual":                          this.qriQual,
-            "rca":                              this.rca,
-            "rriQual":                          this.rriQual,
-            "defaultInternalContact1":          this.defaultInternalContact1,
-            "defaultInternalContact2":          this.defaultInternalContact2,
-            "carryoverForNoActiv":              this.carryoverForNoActiv,
-            "valueForNoActiv":                  this.valueForNoActiv,
-            "carryoverForNoRecpt":              this.carryoverForNoRecpt,
-            "valueForNoRecpt":                  this.valueForNoRecpt,
-            "qualUsesDateRec":                  this.qualUsesDateRec,
-            "useWorkDays":                      this.useWorkDays,
-            "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
-            "ncAllowNegative":                  this.ncAllowNegative,
-            "integrateSmPartStatusDm":          this.integrateSmPartStatusDm,
-            "useCaCcaCode":                     this.useCaCcaCode,
-            "parentVNumberValidate":            this.parentVNumberValidate,
-            "lockParentVNumberFld":             this.lockParentVNumberFld,
-            "surveyByValidate":                 this.surveyByValidate
+            "finalNcRatingWeightOverall": this.finalNcRatingWeightOverall,
+            "dpmoWeightOverall": this.dpmoWeightOverall,
+            "pnValidate": this.pnValidate,
+            "capabilityValidate": this.capabilityValidate,
+            "vendorTypeValidate": this.vendorTypeValidate,
+            "commodityValidate": this.commodityValidate,
+            "partStatusEffectiveFrom": this.partStatusEffectiveFrom,
+            "partStatusEffectiveTo": this.partStatusEffectiveTo,
+            "ratingAlertUser": this.ratingAlertUser,
+            "alertUseRate": this.alertUseRate,
+            "alertRatingPercnt": this.alertRatingPercnt,
+            "gblDlvrPrfmTrgt": this.gblDlvrPrfmTrgt,
+            "gblQltyPrfmTrgt": this.gblQltyPrfmTrgt,
+            "poRateMethod":                     this.poRateMethod && this.poRateMethod != "" ? this.poRateMethod !: null;
+            "poPurchaseTypes": this.poPurchaseTypes,
+            "poEarlyShipDays": this.poEarlyShipDays,
+            "poLateShipDays": this.poLateShipDays,
+            "usePoDateScheduled": this.usePoDateScheduled,
+            "usePoDatePromised": this.usePoDatePromised,
+            "usePoDateMRP": this.usePoDateMRP,
+            "poNullDateOntime": this.poNullDateOntime,
+            "commentsMtsn": this.commentsMtsn,
+            "commentsText": this.comment,
+            "attachmentGrp": this.commentAttachSettings.attachmentGrp,
+            "rriDel": this.rriDel,
+            "qca": this.qca,
+            "qriQual": this.qriQual,
+            "rca": this.rca,
+            "rriQual": this.rriQual,
+            "defaultInternalContact1": this.defaultInternalContact1,
+            "defaultInternalContact2": this.defaultInternalContact2,
+            "carryoverForNoActiv": this.carryoverForNoActiv,
+            "valueForNoActiv": this.valueForNoActiv,
+            "carryoverForNoRecpt": this.carryoverForNoRecpt,
+            "valueForNoRecpt": this.valueForNoRecpt,
+            "qualUsesDateRec": this.qualUsesDateRec,
+            "useWorkDays": this.useWorkDays,
+            "alwNcpcsGtNcqty": this.alwNcpcsGtNcqty,
+            "ncAllowNegative": this.ncAllowNegative,
+            "integrateSmPartStatusDm": this.integrateSmPartStatusDm,
+            "useCaCcaCode": this.useCaCcaCode,
+            "parentVNumberValidate": this.parentVNumberValidate,
+            "lockParentVNumberFld": this.lockParentVNumberFld,
+            "surveyByValidate": this.surveyByValidate
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
@@ -1515,7 +1515,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         if (this.domain.isCategoryCreating) {
                             this.domain.categoryListGridData = this.domain.categoryListGridData ? this.domain.categoryListGridData : [];
                             let categoryObj: SrCategoryDTO = {
-                                "srCategory":   this.srCategory.toUpperCase(),
+                                "srCategory": this.srCategory.toUpperCase(),
                                 "businessUnit": params.businessUnit
                             };
                             this.domain.categoryListGridData.push(categoryObj);
@@ -1614,8 +1614,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         if (this.domain.lastCheckedSupplierCategory != category) {
             this.domain.lastCheckedSupplierCategory = category;
             let params: SrCategoryRequestDTO = {
-                "loginId":          this.userData.loginId,
-                "businessUnit":     this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "supplierCategory": category
             };
             this.supplierCategoryService.checkForDupplicateCategory(params).subscribe(data => {
@@ -1757,17 +1757,17 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     updateRecDate(id: string): void {
         switch (id) {
-            case "dateScheduled":
+            case "dateScheduled":;
                 this.useRecDateScheduled = 'T';
                 this.useRecDatePromised = 'F';
                 this.useRecDateMRP = 'F';
                 break;
-            case "datePromised":
+            case "datePromised":;
                 this.useRecDateScheduled = 'F';
                 this.useRecDatePromised = 'T';
                 this.useRecDateMRP = 'F';
                 break;
-            case "dateMRP":
+            case "dateMRP":;
                 this.useRecDateScheduled = 'F';
                 this.useRecDatePromised = 'F';
                 this.useRecDateMRP = 'T';
@@ -1778,15 +1778,15 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     updatePoDate(id: string): void {
         switch (id) {
-            case "dateScheduled":
+            case "dateScheduled":;
                 this.usePoDatePromised = 'F';
                 this.usePoDateMRP = 'F';
                 break;
-            case "datePromised":
+            case "datePromised":;
                 this.usePoDateScheduled = 'F';
                 this.usePoDateMRP = 'F';
                 break;
-            case "dateMRP":
+            case "dateMRP":;
                 this.usePoDateScheduled = 'F';
                 this.usePoDatePromised = 'F';
                 break;
@@ -1796,17 +1796,17 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     openClickedTab(event: Event, tabId: string): void {
         switch (tabId) {
-            case 'list':
+            case 'list':;
                 this.openListTab(event);
                 break;
-            case 'history':
+            case 'history':;
                 this.openHistoryTab(event);
                 break;
-            case 'uiConfig':
+            case 'uiConfig':;
                 if(this.domain.saveDataDisable) {
                     this.uiConfigTabActive = true;
                     $('#generalUiConfig').trigger('click');
-                    this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory.suppliercategoryuiconfig.general')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory.suppliercategoryuiconfig.general')]);
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
@@ -1814,14 +1814,14 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                 }
                 break;
-            default:
+            default:;
                 if(!this.domain.generalUILayoutChanged) {
                     this.uiConfigTabActive = false;
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
                 }
-                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
                 break;
         }
     }
@@ -1844,7 +1844,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             showModal('#SrCatUpdateWarningMess');
         } else {
             this.uiConfigTabActive = false;
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
             setTimeout(()=> {
                 this.openTab(event, 'list');
             }, 300);
@@ -1878,7 +1878,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openTab(event, 'history');
             }, 300);
         }
-        this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
     }
 
     openTab(event: Event, tabId: string): void {
@@ -1964,7 +1964,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     allowNext(): boolean {
-        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited()
+        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited();
             && this.domain.currentRecordIndex < (this.domain.categoryListGridData.length - 1) && this.domain.categoryListGridData.length > 1;
     }
 
@@ -1975,7 +1975,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
@@ -1986,8 +1986,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

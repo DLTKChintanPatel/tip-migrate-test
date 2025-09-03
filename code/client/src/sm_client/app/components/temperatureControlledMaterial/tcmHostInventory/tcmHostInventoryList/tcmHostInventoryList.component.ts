@@ -16,20 +16,20 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tcm-host-inventory-list',
     templateUrl: './tcmHostInventoryList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent],
+    imports: [QueryBuilderComponent, GridComponent]
     
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    mapSource: any;
-    sortOptions: any;
-    filter: any;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    mapSource: any,
+    sortOptions: any,
+    filter: any,
     firstLoad: boolean;
     @ViewChild('tcmHostInvListGrid') tcmHostInvListDataGrid: GridComponent;
-    gridDataSource: TipGridDataSource<GLotTransactions>;
-    gridHelper: GridHelper;
-    gridListConfig: TipGridConfig<GLotTransactions>;
+    gridDataSource: TipGridDataSource<GLotTransactions>,
+    gridHelper: GridHelper,
+    gridListConfig: TipGridConfig<GLotTransactions>,
     queryArg: QueryBuilderConfig;
 
     constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService, private tcmHostInventoryListService: TcmHostInventoryListService) {
@@ -44,10 +44,10 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
         this.domain.clear();
 
         this.queryArg = {
-            "queryType":    'TCM_HOST_INV',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     false,
+            "queryType": 'TCM_HOST_INV',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": false
         };
 
     }
@@ -101,7 +101,7 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superContentReady = gridConfig.onContentReady;
@@ -110,10 +110,10 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
             superContentReady(e);
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

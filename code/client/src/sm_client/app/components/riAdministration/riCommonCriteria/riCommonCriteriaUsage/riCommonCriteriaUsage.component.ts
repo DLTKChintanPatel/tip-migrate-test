@@ -25,26 +25,26 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     ]
 })
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    critRecord: RiCommCrit;
-    noListExpanded: boolean;
-    commodityCodeListExpanded: boolean;
-    partGroupListExpanded: boolean;
-    clauseCodeListExpanded: boolean;
-    riCommonCommodityRelList: RiCommonCritUsageResponse[];
-    riCommonPartGroupRelList: RiCommonCritUsageResponse[];
+    critRecord: RiCommCrit,
+    noListExpanded: boolean,
+    commodityCodeListExpanded: boolean,
+    partGroupListExpanded: boolean,
+    clauseCodeListExpanded: boolean,
+    riCommonCommodityRelList: RiCommonCritUsageResponse[],
+    riCommonPartGroupRelList: RiCommonCritUsageResponse[],
     riCommonClauseRelList: RiCommonCritUsageResponse[];
 
-    riCommonCommodityRelListGridContainer: string;
-    riCommonCommodityRelListGenericName: string;
-    riCommonPartGroupRelListGridContainer: string;
-    riCommonPartGroupRelListGenericName: string;
-    riCommonClauseRelListGridContainer: string;
-    riCommonClauseRelListGenericName: string;
-    riCommonCommodityUsageGridHelper: GridHelper;
-    riCommonPartGroupUsageGridHelper: GridHelper;
-    riCommonClauseUsageGridHelper: GridHelper;
-    riCommonCommodityUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
-    riCommonPartGroupUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
+    riCommonCommodityRelListGridContainer: string,
+    riCommonCommodityRelListGenericName: string,
+    riCommonPartGroupRelListGridContainer: string,
+    riCommonPartGroupRelListGenericName: string,
+    riCommonClauseRelListGridContainer: string,
+    riCommonClauseRelListGenericName: string,
+    riCommonCommodityUsageGridHelper: GridHelper,
+    riCommonPartGroupUsageGridHelper: GridHelper,
+    riCommonClauseUsageGridHelper: GridHelper,
+    riCommonCommodityUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>,
+    riCommonPartGroupUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>,
     riCommonClauseUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
     @ViewChild(GridComponent) riCommonCommodityUsageGrid: GridComponent;
     @ViewChild(GridComponent) riCommonPartGroupUsageGrid: GridComponent;
@@ -107,10 +107,9 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         if (this.critRecord && this.critRecord.riCommCritPk > 0) {
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
-                "critCode":     this.critRecord.critCode
+                "critCode": this.critRecord.critCode
             };
-            this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params)
-                .subscribe(data =>{
+            this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params).subscribe(data =>{
                     if (data.message) {
                         this.showOkWarningMessage(data.message);
                     } else {
@@ -139,7 +138,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.commodityCodeListExpanded = true;
         this.partGroupListExpanded = false;
         this.clauseCodeListExpanded = false;
-        this.riCommonCommodityUsageGrid.getGridInstance().option('height', 750)
+        this.riCommonCommodityUsageGrid.getGridInstance().option('height', 750);
     }
     
     partGroupRelExpandList(): void {
@@ -147,7 +146,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.commodityCodeListExpanded = false;
         this.partGroupListExpanded = true;
         this.clauseCodeListExpanded = false;
-        this.riCommonPartGroupUsageGrid.getGridInstance().option('height', 750)
+        this.riCommonPartGroupUsageGrid.getGridInstance().option('height', 750);
     }
     
     cluaseCodeRelExpandList(): void {
@@ -155,7 +154,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.commodityCodeListExpanded = false;
         this.partGroupListExpanded = false;
         this.clauseCodeListExpanded = true;
-        this.riCommonClauseUsageGrid.getGridInstance().option('height', 750)
+        this.riCommonClauseUsageGrid.getGridInstance().option('height', 750);
     }
 
     showAllLists(): void {

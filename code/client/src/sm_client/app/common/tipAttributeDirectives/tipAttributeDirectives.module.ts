@@ -31,7 +31,7 @@ import { TrimCommaSeparatedDirective } from './trimCommaSeparatedString/trimComm
         NgInitDirective,
         AlphabetOnlyDirective,
         TrimCommaSeparatedDirective
-    ],
+    ]
 })
 class TipAttributeDirectivesModule { }
 

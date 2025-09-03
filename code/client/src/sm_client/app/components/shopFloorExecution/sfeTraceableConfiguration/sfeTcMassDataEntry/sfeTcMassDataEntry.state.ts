@@ -8,11 +8,11 @@ import { TcMassDataEntry } from "../../../traceableConfiguration/tcMassDataEntry
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmassdataentry',
   url:  '/sfetcmassdataentry',
-  component: TcMassDataEntry,
+  component: TcMassDataEntry
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { TcMassDataEntry } from "../../../traceableConfiguration/tcMassDataEntry
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetcmassdataentry'])
+// this.router.navigate(['/sfetcmassdataentry']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTcMassDataEntry')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTcMassDataEntry')]);

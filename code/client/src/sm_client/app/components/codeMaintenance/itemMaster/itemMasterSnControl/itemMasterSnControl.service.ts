@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterSnControlService {

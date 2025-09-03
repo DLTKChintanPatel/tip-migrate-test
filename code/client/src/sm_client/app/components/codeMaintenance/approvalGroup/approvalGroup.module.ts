@@ -32,7 +32,7 @@ import { ApprovalGroupSupplierAccessModule } from './approvalGroupSupplierAccess
   }
 ]),
         ApprovalGroupComponent
-    ],
+    ]
 })
 class ApprovalGroupModule {};
 

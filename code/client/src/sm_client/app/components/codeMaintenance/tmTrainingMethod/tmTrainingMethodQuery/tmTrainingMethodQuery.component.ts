@@ -30,11 +30,11 @@ import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservi
     ]
     })
 export class TmTrainingMethodQuery extends BaseComponentController {
-    tmTrainingMethodQueryService: TmTrainingMethodQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmTrainingMethodDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmTrainingMethodQueryService: TmTrainingMethodQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmTrainingMethodDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(tmTrainingMethodQueryService: TmTrainingMethodQueryService, angularDataService: AngularDataService, 
@@ -55,8 +55,7 @@ export class TmTrainingMethodQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.tmTrainingMethodQueryService.getTmTrainingMethodList(params)
-            .subscribe(data => {
+        this.tmTrainingMethodQueryService.getTmTrainingMethodList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

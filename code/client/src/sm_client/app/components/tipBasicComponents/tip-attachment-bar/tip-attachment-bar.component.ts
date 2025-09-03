@@ -24,7 +24,7 @@ export interface TipAttachmentCoreSetting {
   /**
    * To show multiple attachment grp in the same attachment bar
    */
-  attachmentGrpList?: number[],
+  attachmentGrpList?: number[]
 }
 
 export interface AdditionalDmWhereUsedData {
@@ -47,7 +47,7 @@ export interface AdditionalDmWhereUsedData {
     /**
    * Module Sn or Supplier Number, generally stored in the DM_WHERE_USED data
    */
-  seqSuppNum?: string,
+  seqSuppNum?: string
 }
 
 export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
@@ -160,7 +160,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   /**
    * additional data for DM where used like part number, asset number, attachbar name
    */
-  additionalDmWhereUsedData?: AdditionalDmWhereUsedData,
+  additionalDmWhereUsedData?: AdditionalDmWhereUsedData
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
@@ -236,19 +236,19 @@ export class TipAttachmentBarComponent implements OnChanges {
           dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
         } else {
           dmWhereUsedDTOList.push({
-            attachmentGrp:   att.settings.attachmentGrp ?? 0,
-            prevAttachGrp:   att.settings.prevAttachGrp ?? 0,
+            attachmentGrp: att.settings.attachmentGrp ?? 0,
+            prevAttachGrp: att.settings.prevAttachGrp ?? 0,
             whereUsedModule: att.settings.whereUsedModule,
-            moduleType:      att.settings.moduleType,
-            businessUnit:    att.settings.businessUnit,
-            planNumber:      att.settings.planNumber,
-            planRevision:    att.settings.planRevision,
-            operationCode:   att.settings.operationCode,
-            partAssetNum:    att.settings.additionalDmWhereUsedData?.partAssetNum,
-            critTaskSerial:  att.settings.additionalDmWhereUsedData?.critTaskSerial,
-            paramTypeCode:   att.settings.additionalDmWhereUsedData?.paramTypeCode,
-            attachBarName:   att.settings.additionalDmWhereUsedData?.attachBarName,
-            seqSuppNum:      att.settings.additionalDmWhereUsedData?.seqSuppNum,
+            moduleType: att.settings.moduleType,
+            businessUnit: att.settings.businessUnit,
+            planNumber: att.settings.planNumber,
+            planRevision: att.settings.planRevision,
+            operationCode: att.settings.operationCode,
+            partAssetNum: att.settings.additionalDmWhereUsedData?.partAssetNum,
+            critTaskSerial: att.settings.additionalDmWhereUsedData?.critTaskSerial,
+            paramTypeCode: att.settings.additionalDmWhereUsedData?.paramTypeCode,
+            attachBarName: att.settings.additionalDmWhereUsedData?.attachBarName,
+            seqSuppNum: att.settings.additionalDmWhereUsedData?.seqSuppNum
           });
         }
       }

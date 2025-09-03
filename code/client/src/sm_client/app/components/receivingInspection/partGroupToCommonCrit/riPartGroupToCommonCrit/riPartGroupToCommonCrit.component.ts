@@ -34,27 +34,27 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class RiPartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
-    domain : PartGroupToCommonRelationDomain;
-    angularDataService : AngularDataService;
-    riPartGroupToCommonCritListGridContainer:string;
-    riPartGroupToCommonCritListGenericName:string;
-    queryInactiveCriterias:boolean;
-    isScreenReadOnly:boolean;
-    riPartGroupToCommonCritService: RiPartGroupToCommonCritService;
-    originalGridData: RiPgrpToComCritDTO[];
-    relationDataEdited:boolean;
-    gridcanupdate:boolean;
-    relationNewRecord:boolean;
-    commonCritDescription:string;
-    commonCritCode:string;
-    multiSelectCommonCritFindForm:boolean;
-    oldData: RiPgrpToComCritDTO;
-    commonCritListGridContainer:string;
-    riPGCritGridDataSource: TipGridDataSource<any>;
-    riPGCritGridHelper:GridHelper;
-    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>;
-    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[];
-    locationGridKey: RiPgrpToComCritDTO;
+    domain !: PartGroupToCommonRelationDomain;
+    angularDataService !: AngularDataService;
+    riPartGroupToCommonCritListGridContainer: string,
+    riPartGroupToCommonCritListGenericName: string,
+    queryInactiveCriterias: boolean,
+    isScreenReadOnly: boolean,
+    riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
+    originalGridData: RiPgrpToComCritDTO[],
+    relationDataEdited: boolean,
+    gridcanupdate: boolean,
+    relationNewRecord: boolean,
+    commonCritDescription: string,
+    commonCritCode: string,
+    multiSelectCommonCritFindForm: boolean,
+    oldData: RiPgrpToComCritDTO,
+    commonCritListGridContainer: string,
+    riPGCritGridDataSource: TipGridDataSource<any>,
+    riPGCritGridHelper: GridHelper,
+    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>,
+    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[],
+    locationGridKey: RiPgrpToComCritDTO,
     oldRecord: RiPgrpToComCritDTO;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
@@ -93,7 +93,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         this.loadCommonCritList();
         var self = this;
         this.subscribeToEventQueueService(this.domain, "PART_GROUP_RECORD_CHANGED", (event) => {
-            self.loadCommonCritList()
+            self.loadCommonCritList();
         });
     }
 
@@ -111,7 +111,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             this.domain.getCurrentPGCritIndex.bind(this.domain),
             this.domain.setPartGroupCritList.bind(this.domain),
             this.domain.setCurrentPGCritData.bind(this.domain),
-            this.domain.setCurrentPGCritIndex.bind(this.domain)
+            this.domain.setCurrentPGCritIndex.bind(this.domain);
         );
         this.riPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
         this.loadCommonCritList();
@@ -127,9 +127,9 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let currentPartGroupCode = this.domain.getCurrentPartGroupData();
         if (!isObjectNullOrEmpty(currentPartGroupCode) ){
             let params = {
-                "partGroup":    currentPartGroupCode.partGroup,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "partGroup": currentPartGroupCode.partGroup,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.usingChildren
             };
             this.riPartGroupToCommonCritService.getRIPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {
@@ -162,8 +162,8 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         gridConfig['height'] = 500;
 
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.isScreenReadOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.isScreenReadOnly
         };
         gridConfig['onInitialized'] = (e) =>{
             if (!this.domain.partGroupToCommonRelationGridState) {
@@ -184,7 +184,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             });
 
             this.riPGCritGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
            this.domain.partGroupToCommonRelationGridState = e.component.state();
             e.component.endUpdate();
@@ -243,7 +243,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig.rowDragging = {
-            allowReordering:!this.isScreenReadOnly ,
+            allowReordering: !this.isScreenReadOnly ,
             onReorder: this.handleCommonCriteriaReorder.bind(this),
             showDragIcons: false
         };
@@ -328,16 +328,16 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "partGroup":        this.domain.getCurrentPartGroupData().partGroup,
-                        "rStatus":          "A",
-                        "isCreating":       true
+                        "businessUnit": this.userData.businessUnit,
+                        "partGroup": this.domain.getCurrentPartGroupData().partGroup,
+                        "rStatus": "A",
+                        "isCreating": true
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -355,8 +355,8 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         if (criteriaList && criteriaList.length > 0) {
             let params = {
                 "partGrpToCommCritList": criteriaList,
-                "partGroup":             this.domain.getCurrentPartGroupData().partGroup,
-                "businessUnit":          this.userData.businessUnit
+                "partGroup": this.domain.getCurrentPartGroupData().partGroup,
+                "businessUnit": this.userData.businessUnit
             };
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -371,8 +371,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivatePartGroupToCommonCritData();
                 }
@@ -384,13 +383,13 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true;
+            crit.isDeleting = true
         });
         if (selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {
                 "partGrpToCommCritList": selectedCriteriaRelationToBeDeactivated,
-                "partGroup":             this.domain.getCurrentPartGroupData().partGroup,
-                "businessUnit":          this.userData.businessUnit,
+                "partGroup": this.domain.getCurrentPartGroupData().partGroup,
+                "businessUnit": this.userData.businessUnit
             };
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).subscribe(data =>{
                 if (data.message) {
@@ -406,13 +405,13 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     addPartGroupCommonCrit() {
         const newPartGroupToCommonCrit = {
-            "critCode":           '',
-            "critDesc":           '',
+            "critCode": '',
+            "critDesc": '',
             "passFailedRequired": false,
-            "businessUnit":       this.userData.businessUnit,
-            "origBusinessUnit":   this.userData.businessUnit,
-            "partGroup":          this.domain.getCurrentPartGroupData().partGroup,
-            "isCreating":         true
+            "businessUnit": this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "partGroup": this.domain.getCurrentPartGroupData().partGroup,
+            "isCreating": true
         };
         this.domain.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.riPGCritGridDataSource.refreshMapSource();

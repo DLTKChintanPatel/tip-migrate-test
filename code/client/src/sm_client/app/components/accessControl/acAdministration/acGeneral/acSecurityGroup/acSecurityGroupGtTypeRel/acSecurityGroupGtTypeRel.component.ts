@@ -32,28 +32,28 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToGtTypeRelationGridData: AcGtAccess[];
-    gridDataCopyBeforeInserting: AcGtAccess[];
-    gridListContainer: string;
-    oldRecord: AcGtAccess;
-    gridListConfig: TipGridConfig<AcGtAccess>;
-    gtypeList: GtType[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
-    messageDialogBoxService: MessageDialogBoxService;
-    selectedRelationIndex: number;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToGtTypeRelationGridData: AcGtAccess[],
+    gridDataCopyBeforeInserting: AcGtAccess[],
+    gridListContainer: string,
+    oldRecord: AcGtAccess,
+    gridListConfig: TipGridConfig<AcGtAccess>,
+    gtypeList: GtType[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
+    messageDialogBoxService: MessageDialogBoxService,
+    selectedRelationIndex: number,
     selectedRelation: AcGtAccess;
     @ViewChild('secGrpToGtTypeGridComponent') secGrpToGtTypeGridComponent: GridComponent;
-    selectedRelationCopy: AcGtAccess;
+    selectedRelationCopy: AcGtAccess,
     stockRoomList: GtStockRoomResponseDTO[];
 
     constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -120,12 +120,11 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToGtTypeRelationGridData() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "securityGroup":     this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
             "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
-        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToGtTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -148,9 +147,9 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.relationNewRecord = true;
         let params:AcGtAccess = {
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "acGtAccessPk":  0,
-            "acGtsn":        0
+            "businessUnit": this.userData.businessUnit,
+            "acGtAccessPk": 0,
+            "acGtsn": 0
         };
         this.secGrpToGtTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToGtTypeRelationGridData.length - 1;
@@ -161,8 +160,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -176,10 +174,10 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params:SecGrpToGtTypeRelSaveRequestDTO = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ],
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ],
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToGtTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -246,8 +244,8 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -355,7 +353,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'gtype',
+                        "valueExpr": 'gtype',
                         "displayExpr": 'gtype'
                     };
                 }
@@ -367,7 +365,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'stockRoom',
+                        "valueExpr": 'stockRoom',
                         "displayExpr": 'stockRoom'
                     };
                 }
@@ -390,9 +388,9 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     saveSecGrpToGtTypeRel(data) {
         let params: SecGrpToGtTypeRelSaveRequestDTO = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit,
-            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ]
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit,
+            "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
         var exists;
         for (var i = 0; i < data.length; i++) {
@@ -437,8 +435,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
         }
         if (!exists) {
-            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body ))
-            .subscribe(result => {
+            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body )).subscribe(result => {
                 if (result.message) {
                     if (result.message == "WARN_ENTER_VALID_GT_TYPE" || result.message == "WARN_ENTER_VALID_STOCK_ROOM") {
                         let warningMessage = this.vari[0][result.message];
@@ -469,8 +466,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params: GtTypeRequestDTO= {
             "businessUnit": this.userData.businessUnit
         };
-         return firstValueFrom(this.angularDataService.getGTTypeList(params))
-        .then( result => {
+         return firstValueFrom(this.angularDataService.getGTTypeList(params)).then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
@@ -485,8 +481,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params:GtStockRoomRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.listStockRoom(params))
-        .then( result => {
+        return firstValueFrom(this.angularDataService.listStockRoom(params)).then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
@@ -512,7 +507,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

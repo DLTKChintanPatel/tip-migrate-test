@@ -24,9 +24,9 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         FormsModule
     ],  })
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    endUsePartModelService: EndUsePartModelService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    endUsePartModelService: EndUsePartModelService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -126,8 +126,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     }
 
     openDeleteConfirmModal() {
-        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
                 }
@@ -137,8 +136,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].END_USE_PARTMODEL);
-        this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
+        this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord(true);
             }
@@ -150,10 +148,10 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             "endUsePartModel": {
                 ...this.domain.currentSelectedRecord,
 
-                "rstatus": reactivate ? 'A' : 'I',
+                "rstatus": reactivate ? 'A' : 'I'
             },
-            "isNew":          false,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": reactivate == true
         };
 
@@ -168,7 +166,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             }
         });
@@ -191,7 +189,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
 
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
-            this.showWarningMessage("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showWarningMessage("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;

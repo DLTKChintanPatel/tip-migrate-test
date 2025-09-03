@@ -12,7 +12,7 @@ import { CaTypeRelCauseCode } from "./caTypeRelCauseCode.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaTypeRelCauseCode } from "./caTypeRelCauseCode.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/catyperelcausecode'])
+// this.router.navigate(['/catyperelcausecode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelCauseCode')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeRelCauseCode')]);

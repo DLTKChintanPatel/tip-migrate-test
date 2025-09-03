@@ -32,7 +32,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
   }
 ]),
         ChLoginIdRelationComponent
-    ],
+    ]
 })
 class ChLoginIdRelationModule { }
 

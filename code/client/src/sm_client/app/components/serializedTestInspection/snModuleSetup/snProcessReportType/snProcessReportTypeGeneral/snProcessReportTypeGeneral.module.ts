@@ -14,7 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        SnProcessReportTypeGeneral],
+        SnProcessReportTypeGeneral]
 })
 class SnProcessReportTypeGeneralModule { }
 

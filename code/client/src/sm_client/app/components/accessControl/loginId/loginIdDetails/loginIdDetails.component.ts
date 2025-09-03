@@ -37,36 +37,36 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
         GridComponent,
         TipInfoDrilldownComponent,
         CountryCodeFindFormComponent
-    ],    
+    ]    
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdCountryCodeListGridContainer: string;
-    loginIdCountryCodeListGenericName: string;
+    loginIdCountryCodeListGridContainer: string,
+    loginIdCountryCodeListGenericName: string,
     loginIdCountryCodeListGridHelper: GridHelper;
     @ViewChild('loginIdCountryCodeListGrid') countryCodeDataGrid: GridComponent;
     loginIdCountryCodeGridConfig: TipGridConfig<GCountryCode>;
 
-    loginIdAssociationListGridContainer: string;
-    loginIdAssociationListGenericName: string;
+    loginIdAssociationListGridContainer: string,
+    loginIdAssociationListGenericName: string,
     loginIdAssociationListGridHelper: GridHelper;
     @ViewChild('loginIdAssociationListGrid') loginIdAssociationDataGrid: GridComponent;
     loginIdAssociationGridConfig: TipGridConfig<AcIdAssociation>;
 
-    loginIdCountryCodeAuditTrailListGridContainer: string;
-    loginIdCountryCodeAuditTrailListGenericName: string;
+    loginIdCountryCodeAuditTrailListGridContainer: string,
+    loginIdCountryCodeAuditTrailListGenericName: string,
     countryCodeAuditTrailListGridHelper: GridHelper;
     @ViewChild('loginIdCountryCodeAuditTrailListGrid') countryCodeAuditTrailDataGrid: GridComponent;
     loginIdCountryCodeAuditTrailListGridConfig: TipGridConfig<AcIdCountryCodeRelAuditDTO>;
 
-    loginIdAuditTrailListGridContainer: string;
-    loginIdAuditTrailListGenericName: string;
+    loginIdAuditTrailListGridContainer: string,
+    loginIdAuditTrailListGenericName: string,
     loginIdAuditTrailGridHelper: GridHelper;
     @ViewChild('loginIdAuditTrailListGrid') loginIdAuditTrailDataGrid: GridComponent;
     loginIdAuditTrailListGridConfig: TipGridConfig<AcIdsDTO>;
 
-    loginIdAssociationAuditTrailListGridContainer: string;
-    loginIdAssociationAuditTrailListGenericName: string;
+    loginIdAssociationAuditTrailListGridContainer: string,
+    loginIdAssociationAuditTrailListGenericName: string,
     associationAuditTrailGridHelper: GridHelper;
     @ViewChild('loginIdAssociationAuditTrailListGrid') associationAuditTrailDataGrid: GridComponent;
     loginIdAssociationAuditTrailListGridConfig: TipGridConfig<AcIdAssociationAudit>;
@@ -83,16 +83,16 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     this.countryCodeFindForm.componentSetter(element);
     }
 
-    isScreenReadOnly: boolean;
+    isScreenReadOnly: boolean,
     loginIdCountryCodeGridCanEdit: boolean;
  
-    loginIdCountryCodeAuditTrailGridCanEdit: boolean;
-    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[];
-    qyeryButton: boolean;
-    loginIdAuditTrailGridCanEdit: boolean;
-    loginIdAuditTrailGridData: AcIdsDTO[];
-    loginIdAssociationAuditTrailGridCanEdit: boolean;
-    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
+    loginIdCountryCodeAuditTrailGridCanEdit: boolean,
+    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[],
+    qyeryButton: boolean,
+    loginIdAuditTrailGridCanEdit: boolean,
+    loginIdAuditTrailGridData: AcIdsDTO[],
+    loginIdAssociationAuditTrailGridCanEdit: boolean,
+    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[],
     selectedAssociation: AcIdAssociation;
 
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer) {
@@ -198,18 +198,18 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     initAttachmentBars() {
         this.domain.digitalSignatureAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "AC",
-            "canInsertAttachment":    true,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "???",
-            "attachmentGrp":          0,
-            "viewingDoc":             true,
+            "isViewOnly": false,
+            "moduleType": "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "???",
+            "attachmentGrp": 0,
+            "viewingDoc": true,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
-            "invalidFileMessage":     this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
+            "invalidFileMessage": this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
@@ -371,8 +371,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     showClearFailedLoginConfirmation() {
         let message = this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION ? this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION : 'CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION';
-        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clearFailedLoginCount();
                 }
@@ -453,8 +452,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
-                "drilldownType":  type
+                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -476,8 +475,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'infinite'

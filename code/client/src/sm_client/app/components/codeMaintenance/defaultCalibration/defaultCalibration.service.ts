@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GtCalCriteriaSpecificCalibrationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
 
 @Injectable({
-    providedIn: "root",
+    providedIn: "root"
 })
 export class DefaultCalibrationService {
     constructor(private angularDataService: AngularDataService) {}

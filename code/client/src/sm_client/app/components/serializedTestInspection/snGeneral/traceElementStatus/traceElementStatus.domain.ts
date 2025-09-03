@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TraceElementQueryResponseObj) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TraceElementQueryResponseObj;
-    originalSelectedRecord: TraceElementQueryResponseObj;
-    originalGridData: (TraceElementQueryResponseObj) []; 
-    newRecord: boolean;
-    queryData: any;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TraceElementQueryResponseObj) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TraceElementQueryResponseObj,
+    originalSelectedRecord: TraceElementQueryResponseObj,
+    originalGridData: (TraceElementQueryResponseObj) [],
+    newRecord: boolean,
+    queryData: any,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     accessType: string;
 
     constructor () {
@@ -193,7 +193,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             dateCompSchedTo: null,
             workOrderStatus: "",
             priority: "",
-            nextWorkCenter: "",
+            nextWorkCenter: ""
         };
     }
 

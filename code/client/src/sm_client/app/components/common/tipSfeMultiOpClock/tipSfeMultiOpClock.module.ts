@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipSfeMultiOpClockComponent
     ],
-    exports: [TipSfeMultiOpClockComponent],
+    exports: [TipSfeMultiOpClockComponent]
 })
 class TipSfeMultiOpClockModule {};
 export { TipSfeMultiOpClockModule };

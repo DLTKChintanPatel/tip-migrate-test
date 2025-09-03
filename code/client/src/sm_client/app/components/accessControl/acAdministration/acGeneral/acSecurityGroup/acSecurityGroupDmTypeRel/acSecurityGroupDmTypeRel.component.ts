@@ -25,29 +25,29 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupDmTypeRelService: AcSecurityGroupDmTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToDmTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    dmTypeCodeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupDmTypeRelService: AcSecurityGroupDmTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToDmTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    dmTypeCodeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToDmTypeGridComponent') secGrpToDmTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
     
     constructor(acSecurityGroupDmTypeRelService : AcSecurityGroupDmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -112,11 +112,10 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToDmTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToDmTypeRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToDmTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToDmTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -138,13 +137,13 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
             "gsecToDmTypePk": 0
         };
         this.secGrpToDmTypeRelationGridData.push(params);
@@ -157,8 +156,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -172,9 +170,9 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToDmTypeRelSaveRequestDTO = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToDmTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToDmTypeRel(params).pipe(map(response => response.body )).
@@ -243,8 +241,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -369,7 +367,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'dmTypeCode',
+                        "valueExpr": 'dmTypeCode',
                         "displayExpr": 'dmTypeCode'
                     };
                 }
@@ -400,8 +398,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToDmTypeRelSaveRequestDTO = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists; 
         for (var i = 0; i < data.length; i++) {
@@ -469,12 +467,11 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     getDmTypeList() {
         let params: GetActiveTypeListRequestDTO = {
-            "typeIdentifier": "DmType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "DmType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
-            .then( result => {
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
@@ -501,7 +498,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

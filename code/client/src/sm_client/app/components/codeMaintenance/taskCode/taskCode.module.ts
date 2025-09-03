@@ -19,7 +19,7 @@ import { TaskCodeQueryModule } from './taskCodeQuery/taskCodeQuery.module';
         TaskCodeListModule,
         TaskCodeQueryModule,
         TaskCode
-    ],
+    ]
 })
 class TaskCodeModule { }
 

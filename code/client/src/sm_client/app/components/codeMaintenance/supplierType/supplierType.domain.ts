@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SupplierTypeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrVendorType, SupplierTypeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (SrVendorType) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SrVendorType;
-    originalGridData: (SrVendorType) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (SrVendorType) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SrVendorType,
+    originalGridData: (SrVendorType) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; vendorType: string; vendorTypeDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -119,8 +119,8 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit" :    queryData.businessUnit
+            "revisedBy": queryData.loginId,
+            "businessUnit" !: queryData.businessUnit;
         };
     }
 
@@ -159,7 +159,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             vendorType: "",
             vendorTypeDesc: ""
         };

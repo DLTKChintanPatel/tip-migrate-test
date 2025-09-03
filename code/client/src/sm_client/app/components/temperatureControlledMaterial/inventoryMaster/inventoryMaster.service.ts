@@ -81,26 +81,26 @@ export class InventoryMasterService {
     getCopyGeneratorGridListGridColumns(lang): TipGridColumn[] {
         return [
             {
-                "alignment":    'center',
-                "dataField":    'recordNumber',
+                "alignment": 'center',
+                "dataField": 'recordNumber',
                 "allowEditing": false,
-                "caption":      lang.NEW_RECORD_COUNT,
-                "dataType":     'number',
+                "caption": lang.NEW_RECORD_COUNT,
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'initialContainerQty',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'initialContainerQty',
+                "dataType": 'number',
                 "allowEditing": true,
-                "caption":      lang.INITIAL_RECORD_QUANTITY
+                "caption": lang.INITIAL_RECORD_QUANTITY
             },
             {
-                "alignment":    'center',
-                "dataField":    'container',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'container',
+                "dataType": 'string',
                 "allowEditing": true,
-                "caption":      lang.CONTAINER,
-                "cellTemplate":     "copyRecordGeneratorGridViewTemplate",
+                "caption": lang.CONTAINER,
+                "cellTemplate": "copyRecordGeneratorGridViewTemplate",
                 "editCellTemplate": "copyRecordGeneratorGridEditTemplate"
             }
         ];

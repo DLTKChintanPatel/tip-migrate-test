@@ -14,12 +14,12 @@ import { CaTypeDomain } from './caType.domain';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class CaTypeCommonController extends BaseComponentController {
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    templateList: any[];
-    stateInfoService: StateInfoService;
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    templateList: any[],
+    stateInfoService: StateInfoService,
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -221,7 +221,7 @@ class CaTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params = {
-                "moduleType":   'CA',
+                "moduleType": 'CA',
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getNotificationTemplates(params).subscribe(data => {
@@ -244,8 +244,7 @@ class CaTypeCommonController extends BaseComponentController {
 
         this.domain.currentSelectedRecord.caTypeExt[field] =  "";
         this.dataModified();
-        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK)
-            .then(() => {
+        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.doFocus(field);
                 }, 0);
@@ -255,15 +254,14 @@ class CaTypeCommonController extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
                 } else if (this.navigationService.getCurrentState().name.includes('catypecomments')) {
@@ -282,8 +280,8 @@ class CaTypeCommonController extends BaseComponentController {
                     this.domain.caTypeGridData = [];
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

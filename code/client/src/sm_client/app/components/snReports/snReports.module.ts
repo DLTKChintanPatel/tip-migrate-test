@@ -19,7 +19,7 @@ import { SnReports }  from './snReports.component';
         RouterModule,
         MtbfReportingModule,
         SnReports
-    ],
+    ]
 })
 class SnReportsModule { }
 

@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         InspectionLevelToLotQty
-    ],
+    ]
 })
 export class InspectionLevelToLotQtyModule {}
 

@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
-    mdTaskCodeService: MdTaskCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: MdTaskCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    mdTaskCodeService: MdTaskCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: MdTaskCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -77,9 +76,9 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
                 ...this.domain.currentSelectedRecord,
                 rstatus: 'A'
             },
-            businessUnit:   this.userData.businessUnit,
-            isNew:          false,
-            isReactivating: isReactivating,
+            businessUnit: this.userData.businessUnit,
+            isNew: false,
+            isReactivating: isReactivating
         };
 
         if(!isReactivating) {

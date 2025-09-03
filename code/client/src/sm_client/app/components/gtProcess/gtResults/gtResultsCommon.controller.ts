@@ -26,21 +26,21 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 // For handling the common functionality
 
 export class GtResultsCommonController extends GtProcessCommonController {
-    auditListGridConfig: TipGridConfig<any>;
-    currentPrevMaintRec: any;
-    currentCalibRec: any;
-    stdToolNumGridData: StandardToolUsedObj[];
-    origStdToolNumGridData: StandardToolUsedObj[];
-    gridDataModified: boolean;
-    gtCalResultList: GtCalResultExt[];
-    stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGridHelper: GridHelper;
-    auditListGridHelper: GridHelper;
-    stdToolNumGridConfig: TipGridConfig<any>;
-    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
+    auditListGridConfig: TipGridConfig<any>,
+    currentPrevMaintRec: any,
+    currentCalibRec: any,
+    stdToolNumGridData: StandardToolUsedObj[],
+    origStdToolNumGridData: StandardToolUsedObj[],
+    gridDataModified: boolean,
+    gtCalResultList: GtCalResultExt[],
+    stdToolNumGridContainer !: GRID_CONTAINERS_GENERIC_NAMES;
+    stdToolNumGenericName !: GRID_CONTAINERS_GENERIC_NAMES;
+    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    stdToolNumGridHelper: GridHelper,
+    auditListGridHelper: GridHelper,
+    stdToolNumGridConfig: TipGridConfig<any>,
+    stdToolNumHistoryListGridConfig: TipGridConfig<any>,
     parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, private router: Router) {
@@ -132,7 +132,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
         if (!lodash.isEmpty(supplier)) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": businessUnit,
-                "supplier":     supplier
+                "supplier": supplier
             };
             this.gtResultsService.getSupplierName(params).subscribe(data => {
                 if (data.message && data.message != "Supplier Name") {
@@ -173,7 +173,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     openStdToolNumAuditTrail(self): void { 
         if (self.domain.gtSelectRow && self.domain.gtSelectRow.toolNum) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         self.domain.gtSelectRow.gtsn,
+                "gtsn": self.domain.gtSelectRow.gtsn,
                 "businessUnit": self.domain.gtSelectRow.businessUnit
             };
             this.gtResultsService.getGtStdToolsUsedHistoryList(params).subscribe(data =>{
@@ -232,7 +232,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     getStandardToolNumbers(): void {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "gtsn": this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit
             };
             this.gtResultsService.getGtStdToolsUsed(params).subscribe(data =>{
@@ -252,7 +252,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
             let bu: string = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
             let params: GtCalResultRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "gtsn": this.domain.gtSelectRow.gtsn,
                 "businessUnit": bu
             };
             this.gtResultsService.getGtCalResultList(params).subscribe(data => {
@@ -276,10 +276,10 @@ export class GtResultsCommonController extends GtProcessCommonController {
     
     getResultsText(calResult: any): Promise<void> {
         let params: MemoRequestDTO = {
-            "moduleType":   'GT',
+            "moduleType": 'GT',
             "businessUnit": calResult.businessUnit,
-            "rStatus":      'A',
-            "mtsn":         calResult.calResultMtsn
+            "rStatus": 'A',
+            "mtsn": calResult.calResultMtsn
         };
         return firstValueFrom(this.gtResultsService.getMemoText(params)).then( data => {
             // TODO: Fix hlog usage - $log.info("getMemoText result: ", data);
@@ -299,9 +299,9 @@ export class GtResultsCommonController extends GtProcessCommonController {
             }
             if (this.userData) {
                 let gtMemoTextRequestDTO: MemoRequestDTO = {
-                    "moduleType":   "GT",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "GT",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (gtMemoTextRequestDTO.mtsn != null && gtMemoTextRequestDTO.mtsn != 0) {

@@ -11,7 +11,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterOpportunityCountService {
@@ -43,7 +43,7 @@ export class ItemMasterOpportunityCountService {
         let trueFalseDropdownDataSource = this.getGridTrueFalseEmptyDataSource();
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'itemMasterOpportunityCountGrid1',
+				"id": 'itemMasterOpportunityCountGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "allowEditing": false,
@@ -52,7 +52,7 @@ export class ItemMasterOpportunityCountService {
                 "editCellTemplate": "operationCodeEditTemplate"
             },
             {
-				"id":	'itemMasterOpportunityCountGrid2',
+				"id": 'itemMasterOpportunityCountGrid2',
                 "alignment": 'center',
                 "dataField": 'processCode',
                 "allowEditing": false,
@@ -61,15 +61,15 @@ export class ItemMasterOpportunityCountService {
                 "editCellTemplate": "processCodeEditTemplate"
             },
             {
-				"id":	'itemMasterOpportunityCountGrid3',
+				"id": 'itemMasterOpportunityCountGrid3',
                 "alignment": 'center',
                 "dataField": 'opportunityCount',
                 "allowEditing": true,
                 "caption": lang['OPPORTUNITY_COUNT'],
-                "dataType": 'number',
+                "dataType": 'number'
             },
             {
-				"id":	'itemMasterOpportunityCountGrid4',
+				"id": 'itemMasterOpportunityCountGrid4',
                 "alignment": 'center',
                 "dataField": 'applyToDpm',
                 "allowEditing": true,
@@ -108,21 +108,21 @@ export class ItemMasterOpportunityCountService {
                 "dataField": 'groupSize',
                 "allowEditing": true,
                 "caption": lang['CALCULATION_GROUP_SIZE'],
-                "dataType": 'number',
+                "dataType": 'number'
             },
             {
                 "alignment": 'center',
                 "dataField": 'calcFrequency',
                 "allowEditing": true,
                 "caption": lang['CALCULATION_FREQUENCY'],
-                "dataType": 'number',
+                "dataType": 'number'
             },
             {
                 "alignment": 'center',
                 "dataField": 'cpv',
                 "allowEditing": true,
                 "caption": lang['CONTROL_POINT_VALUE'],
-                "dataType": 'number',
+                "dataType": 'number'
             },
             {
                 "alignment": 'center',
@@ -157,7 +157,7 @@ export class ItemMasterOpportunityCountService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION'],
+                "caption": lang['REVISION'],
                 "allowEditing": false
             }
         ];
@@ -168,7 +168,7 @@ export class ItemMasterOpportunityCountService {
         let dropdownDataSource: TipGridDropdownDTO[] = [
             {"key": 'T', "value": 'T'},
             {"key": 'F', "value": 'F'},
-            {"key": '', "value": ''}]
+            {"key": '', "value": ''}],
         return dropdownDataSource;
     }
 

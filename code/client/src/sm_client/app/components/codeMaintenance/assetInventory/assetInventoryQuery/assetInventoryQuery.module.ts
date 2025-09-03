@@ -37,7 +37,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
   }
 ]),
         AssetInventoryQuery
-    ],
+    ]
 })
 class AssetInventoryQueryModule { }
 

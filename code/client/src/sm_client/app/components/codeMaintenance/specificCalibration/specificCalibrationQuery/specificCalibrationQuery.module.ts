@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetNumberFindFormModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         SpecificCalibrationQueryComponent
-    ],
+    ]
 })
 
 export class SpecificCalibrationQueryModule {}

@@ -24,8 +24,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ],})
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {
-    ipLotCertificationLetterService: IpLotCertificationLetterService;
-    messageDialogBoxService: MessageDialogBoxService;
+    ipLotCertificationLetterService: IpLotCertificationLetterService,
+    messageDialogBoxService: MessageDialogBoxService,
     sequenceNumber: number;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
@@ -57,7 +57,7 @@ export class IpLotCertificationLetter extends BaseComponentController implements
         }
         let params: IpRecordRequestDTO = {
             "sequenceNumber": this.sequenceNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.ipLotCertificationLetterService.getIpRecord(params).subscribe(data => {
             if (!data || (data && !data.ipRecord)) {
@@ -73,19 +73,18 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     showWarningAndFosucToSequenceNumberField(warningMessage) {
         warningMessage = this.getVariMessage(warningMessage);
         this.messageDialogBoxService
-            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-            .then(() => $("#sequenceNum").trigger("focus"));
+            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $("#sequenceNum").trigger("focus"));
     }
 
     downloadReport() {
         let params = {
             "sequenceNumber": this.sequenceNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.tipDownloadReportComponent.downloadFileFromServer( 
             {
-              method: "PUT", 
-              name: 'ip/getIpLotCertificationLetterReport', 
+              method: "PUT",
+              name: 'ip/getIpLotCertificationLetterReport',
               fields: params
             });
     }

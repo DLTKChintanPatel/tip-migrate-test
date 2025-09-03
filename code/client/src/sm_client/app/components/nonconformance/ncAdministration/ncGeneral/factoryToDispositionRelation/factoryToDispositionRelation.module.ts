@@ -30,7 +30,7 @@ import { FactoryToDispositionRelation } from './factoryToDispositionRelation.com
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         FactoryToDispositionRelation
-    ],
+    ]
 })
 
 class FactoryToDispositionRelationModule {}

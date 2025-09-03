@@ -20,15 +20,15 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chToCaRelationService: ChToCaRelationService;
-    chNumberMRUValues: string[];
-    location: string;
-    showSql: boolean;
-    domain: ChReportsDomain;
+    chToCaRelationService: ChToCaRelationService,
+    chNumberMRUValues: string[],
+    location: string,
+    showSql: boolean,
+    domain: ChReportsDomain,
     findFormLoaded: {
         location: boolean;
     } = { location: false }
@@ -70,8 +70,7 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
     }
 
     triggerReport() {
-        this.validateChNumber()
-            .then(pass => {
+        this.validateChNumber().then(pass => {
                 if (pass) {
                     this.updateMRUs();
                     this.doReportDownload();

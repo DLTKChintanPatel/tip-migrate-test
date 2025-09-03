@@ -10,28 +10,28 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierCommAdminDomain implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (SrVendorLetter) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SrVendorLetter;
-    originalGridData: (SrVendorLetter) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    commAdminMemoData: (CommAdminMemoDataType);
-    letterSetupQmData: (LetterSetupQmDataType);
-    origCommAdminData: any;
-    letterSetupData: any;
-    origCommAdminMemoData: any;
-    origLetterSetupQmData: any;
+    currentRecordIndex: number,
+    currentGridResults: (SrVendorLetter) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SrVendorLetter,
+    originalGridData: (SrVendorLetter) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    commAdminMemoData: (CommAdminMemoDataType),
+    letterSetupQmData: (LetterSetupQmDataType),
+    origCommAdminData: any,
+    letterSetupData: any,
+    origCommAdminMemoData: any,
+    origLetterSetupQmData: any,
     customTabSettings: CustomTabInfoListSettings;
     mtsnFlagMap = new Map<string, string>();
 

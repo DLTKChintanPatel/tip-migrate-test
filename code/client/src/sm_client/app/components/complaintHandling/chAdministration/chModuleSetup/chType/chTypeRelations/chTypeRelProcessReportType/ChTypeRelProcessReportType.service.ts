@@ -15,58 +15,58 @@ import { ChProcessReportListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { ChProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportListResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelProcessReportTypeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
 
     }
     getChProcessReportList(params: ChProcessReportListRequestDTO): Observable<ChProcessReportListResponseDTO> {
-        return this.angularDataService.getChProcessReportList(params)
+        return this.angularDataService.getChProcessReportList(params);
             .pipe(map(response => response.body));
     }
     getRelationRecordList(params: ChTypeToProcessReportTypeListRequestDTO): Observable<ChTypeToProcessReportTypeListResponseDTO> {
-        return this.angularDataService.getChTypeToProcessReportTypeList(params)
+        return this.angularDataService.getChTypeToProcessReportTypeList(params);
             .pipe(map(response => response.body));
     }
     updateSaveRelationRecord(params: ChTypeToProcessReportTypeSaveUpdateRequestDTO): Observable<ChTypeToProcessReportTypeSaveUpdateResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToProcessReportType(params)
+        return this.angularDataService.saveUpdateChTypeToProcessReportType(params);
             .pipe(map(response => response.body));
     }
     deleteRelationRecord(params: ChTypeToProcessReportTypeDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToProcessReportType(params)
+        return this.angularDataService.deleteChTypeToProcessReportType(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang: Map<string, string>, processReportTypesLookUpData: string[]): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelProcessReportTypeGrid1',
+				"id": 'ChTypeRelProcessReportTypeGrid1',
                 "alignment": 'center',
                 "dataField": 'chRptType',
-                "caption":   lang['REPORT_SETUP_TYPE'],
+                "caption": lang['REPORT_SETUP_TYPE'],
                 "lookup":     {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
                             "store": processReportTypesLookUpData
                         };
                         return dataSourceConfiguration;
-                    },
+                    }
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

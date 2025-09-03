@@ -12,7 +12,7 @@ import {TmSkillClassificationFormView} from './tmSkillClassificationFormView.com
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TmSkillClassificationFormView} from './tmSkillClassificationFormView.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmskillclassificationformview'])
+// this.router.navigate(['/tmskillclassificationformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmSkillClassificationFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('tmSkillClassificationFormView')]);

@@ -13,7 +13,7 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
         CommonModule,
         FormsModule,
         GenericNotificationTemplate
-    ],    
+    ]    
 })
 export class RskNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

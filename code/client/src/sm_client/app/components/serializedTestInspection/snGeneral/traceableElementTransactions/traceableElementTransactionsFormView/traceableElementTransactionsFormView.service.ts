@@ -17,7 +17,7 @@ import { TimeLapseOperationDataRequestDTO } from 'src/sm_client/app/common/datas
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class TraceableElementTransactionsFormViewService {
@@ -108,331 +108,331 @@ export class TraceableElementTransactionsFormViewService {
     getListGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'traceableElementTransactionsFormViewGrid1',
+				"id": 'traceableElementTransactionsFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'snsn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption": lang.SEQUENCE_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid2',
+				"id": 'traceableElementTransactionsFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid3',
+				"id": 'traceableElementTransactionsFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption":   lang.DEFECT_QUANTITY
+                "caption": lang.DEFECT_QUANTITY
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid4',
+				"id": 'traceableElementTransactionsFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'defectnum',
-                "caption":   lang.DEFECT_CODE
+                "caption": lang.DEFECT_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid5',
+				"id": 'traceableElementTransactionsFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'retestInsp',
-                "caption":   lang.RETEST_INSPECTION
+                "caption": lang.RETEST_INSPECTION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid6',
+				"id": 'traceableElementTransactionsFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid7',
+				"id": 'traceableElementTransactionsFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'partRev',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid8',
+				"id": 'traceableElementTransactionsFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid9',
+				"id": 'traceableElementTransactionsFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR,
+                "caption": lang.OPERATOR
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid10',
+				"id": 'traceableElementTransactionsFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "caption":   lang.DATE_OF_OPERATION,
-                "dataType":  'date'
+                "caption": lang.DATE_OF_OPERATION,
+                "dataType": 'date'
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid11',
+				"id": 'traceableElementTransactionsFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   lang.NC_SEQUENCE_NUMBER
+                "caption": lang.NC_SEQUENCE_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid12',
+				"id": 'traceableElementTransactionsFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption": lang.NC_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid13',
+				"id": 'traceableElementTransactionsFormViewGrid13',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
+                "caption": lang.REVISED_BY
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid14',
+				"id": 'traceableElementTransactionsFormViewGrid14',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
 
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid15',
+				"id": 'traceableElementTransactionsFormViewGrid15',
                 "alignment": 'center',
                 "dataField": 'operation',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid16',
+				"id": 'traceableElementTransactionsFormViewGrid16',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid17',
+				"id": 'traceableElementTransactionsFormViewGrid17',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid18',
+				"id": 'traceableElementTransactionsFormViewGrid18',
                 "alignment": 'center',
                 "dataField": 'queTimeHrs',
-                "caption":   lang.ELAPSED_TIME
+                "caption": lang.ELAPSED_TIME
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid19',
+				"id": 'traceableElementTransactionsFormViewGrid19',
                 "alignment": 'center',
                 "dataField": 'operresp',
-                "caption":   lang.OPERATOR_RESPONSIBLE,
+                "caption": lang.OPERATOR_RESPONSIBLE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid20',
+				"id": 'traceableElementTransactionsFormViewGrid20',
                 "alignment": 'center',
                 "dataField": 'nextOperation',
-                "caption":   lang.NEXT_OPERATION
+                "caption": lang.NEXT_OPERATION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid21',
+				"id": 'traceableElementTransactionsFormViewGrid21',
                 "alignment": 'center',
                 "dataField": 'nextOperationStepOrder',
-                "caption":   lang.NEXT_OPERATION_STEP_ORDER
+                "caption": lang.NEXT_OPERATION_STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid22',
+				"id": 'traceableElementTransactionsFormViewGrid22',
                 "alignment": 'center',
                 "dataField": 'nextOperationStepOrderSub',
-                "caption":   lang.NEXT_OPERATION_SUB_STEP_ORDER
+                "caption": lang.NEXT_OPERATION_SUB_STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid23',
+				"id": 'traceableElementTransactionsFormViewGrid23',
                 "alignment": 'center',
                 "dataField": 'prevWorkOrder',
-                "caption":   lang.PREVIOUS_WORK_ORDER
+                "caption": lang.PREVIOUS_WORK_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid24',
+				"id": 'traceableElementTransactionsFormViewGrid24',
                 "alignment": 'center',
                 "dataField": 'designate',
-                "caption":   lang.REFERENCE_DESIGNATOR
+                "caption": lang.REFERENCE_DESIGNATOR
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid25',
+				"id": 'traceableElementTransactionsFormViewGrid25',
                 "alignment": 'center',
                 "dataField": 'component',
-                "caption":   lang.COMPONENT_PART_NUMBER
+                "caption": lang.COMPONENT_PART_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid26',
+				"id": 'traceableElementTransactionsFormViewGrid26',
                 "alignment": 'center',
                 "dataField": 'compvend',
-                "caption":   lang.COMPONENT_SUPPLIER
+                "caption": lang.COMPONENT_SUPPLIER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid27',
+				"id": 'traceableElementTransactionsFormViewGrid27',
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption": lang.SITE_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid28',
+				"id": 'traceableElementTransactionsFormViewGrid28',
                 "alignment": 'center',
                 "dataField": 'inspectPartRevision',
-                "caption":   lang.INSPECTION_PART_REVISION
+                "caption": lang.INSPECTION_PART_REVISION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid29',
+				"id": 'traceableElementTransactionsFormViewGrid29',
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid30',
+				"id": 'traceableElementTransactionsFormViewGrid30',
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE
+                "caption": lang.FACTORY_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid31',
+				"id": 'traceableElementTransactionsFormViewGrid31',
                 "alignment": 'center',
                 "dataField": 'locateCode',
-                "caption":   lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid32',
+				"id": 'traceableElementTransactionsFormViewGrid32',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid33',
+				"id": 'traceableElementTransactionsFormViewGrid33',
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid34',
+				"id": 'traceableElementTransactionsFormViewGrid34',
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":   lang.CONCATENATED_UID
+                "caption": lang.CONCATENATED_UID
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid35',
+				"id": 'traceableElementTransactionsFormViewGrid35',
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "caption": lang.DATE_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid36',
+				"id": 'traceableElementTransactionsFormViewGrid36',
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "caption": lang.LOT_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid37',
+				"id": 'traceableElementTransactionsFormViewGrid37',
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "caption": lang.HEAT_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid38',
+				"id": 'traceableElementTransactionsFormViewGrid38',
                 "alignment": 'center',
                 "dataField": 'traceCode',
-                "caption":   lang.TRACE_CODE
+                "caption": lang.TRACE_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid39',
+				"id": 'traceableElementTransactionsFormViewGrid39',
                 "alignment": 'center',
                 "dataField": 'dateCodeQuantity',
-                "caption":   lang.QUANTITY
+                "caption": lang.QUANTITY
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid40',
+				"id": 'traceableElementTransactionsFormViewGrid40',
                 "alignment": 'center',
                 "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
+                "caption": lang.ITEM_TYPE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid41',
+				"id": 'traceableElementTransactionsFormViewGrid41',
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.WORK_ORDER_PROJECTS
+                "caption": lang.WORK_ORDER_PROJECTS
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid42',
+				"id": 'traceableElementTransactionsFormViewGrid42',
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
+                "caption": lang.WORK_ORDER_ROUTING_TEMPLATE_USED
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid43',
+				"id": 'traceableElementTransactionsFormViewGrid43',
                 "alignment": 'center',
                 "dataField": 'templateRouteRevUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_REVISION
+                "caption": lang.WORK_ORDER_ROUTING_TEMPLATE_REVISION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid44',
+				"id": 'traceableElementTransactionsFormViewGrid44',
                 "alignment": 'center',
                 "dataField": 'planner',
-                "caption":   lang.WORK_ORDER_PLANNER
+                "caption": lang.WORK_ORDER_PLANNER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid45',
+				"id": 'traceableElementTransactionsFormViewGrid45',
                 "alignment": 'center',
                 "dataField": 'jobDate',
-                "dataType":  'date',
-                "caption":   lang.WORK_ORDER_DATE_RELEASED
+                "dataType": 'date',
+                "caption": lang.WORK_ORDER_DATE_RELEASED
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid46',
+				"id": 'traceableElementTransactionsFormViewGrid46',
                 "alignment": 'center',
                 "dataField": 'schCompleteDate',
-                "dataType":  'date',
-                "caption":   lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
+                "dataType": 'date',
+                "caption": lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid47',
-                "alignment":          'center',
-                "dataField":          'workOrderStatus',
-                "caption":            lang.WORK_ORDER_STATUS,
+				"id": 'traceableElementTransactionsFormViewGrid47',
+                "alignment": 'center',
+                "dataField": 'workOrderStatus',
+                "caption": lang.WORK_ORDER_STATUS,
                 //This function will be reformed to a util in migration time
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
-                        case "REL":
+                        case "REL":;
                             return lang.RELEASED;
-                        case "WIP":
+                        case "WIP":;
                             return lang.STARTED;
-                        case "CMP":
+                        case "CMP":;
                             return lang.COMPLETE;
-                        case "CLS":
+                        case "CLS":;
                             return lang.CANCELLED;
-                        default:
+                        default:;
                             return "";
                     }
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.WORK_ORDER_PRIORITY
+                "caption": lang.WORK_ORDER_PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'opcodeRevision',
-                "caption":   lang.OPERATION_CODE_REVISION
+                "caption": lang.OPERATION_CODE_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlInspection',
-                "caption":   lang.INSPECTION
+                "caption": lang.INSPECTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlManufacturing',
-                "caption":   lang.MANUFACTURING
+                "caption": lang.MANUFACTURING
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlOsp',
-                "caption":   lang.OSP
+                "caption": lang.OSP
             },
             // need more info
             // {
@@ -453,7 +453,7 @@ export class TraceableElementTransactionsFormViewService {
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
-                "caption":   lang.WORK_SHIFT
+                "caption": lang.WORK_SHIFT
             }];
 
         return columns;
@@ -462,37 +462,37 @@ export class TraceableElementTransactionsFormViewService {
     getTimeLapseInfoGridColumns(lang) {
         var columns: Array<TipGridColumn> = [
             {
-				"id":	'traceableElementTransactionsFormViewGrid48',
+				"id": 'traceableElementTransactionsFormViewGrid48',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid49',
+				"id": 'traceableElementTransactionsFormViewGrid49',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang.STEP_ORDER
+                "dataType": 'number',
+                "caption": lang.STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid50',
+				"id": 'traceableElementTransactionsFormViewGrid50',
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang.SUB_DASH_STEP_ORDER
+                "dataType": 'number',
+                "caption": lang.SUB_DASH_STEP_ORDER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid51',
+				"id": 'traceableElementTransactionsFormViewGrid51',
                 "alignment": 'center',
                 "dataField": 'segmentName',
-                "caption":   lang.SEGMENT_NAME
+                "caption": lang.SEGMENT_NAME
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid52',
-                "alignment":    'center',
-                "dataField":    'duration',
-                "dataType":     'number',
-                "caption":      lang.DURATION_IN_MINUTES,
+				"id": 'traceableElementTransactionsFormViewGrid52',
+                "alignment": 'center',
+                "dataField": 'duration',
+                "dataType": 'number',
+                "caption": lang.DURATION_IN_MINUTES,
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
@@ -501,25 +501,25 @@ export class TraceableElementTransactionsFormViewService {
                 }
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid53',
+				"id": 'traceableElementTransactionsFormViewGrid53',
                 "alignment": 'center',
                 "dataField": 'warnMinutes',
-                "dataType":  'number',
-                "caption":   lang.WARN_MINUTES
+                "dataType": 'number',
+                "caption": lang.WARN_MINUTES
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid54',
+				"id": 'traceableElementTransactionsFormViewGrid54',
                 "alignment": 'center',
                 "dataField": 'minDuration',
-                "dataType":  'number',
-                "caption":   lang.MIN_DURATION
+                "dataType": 'number',
+                "caption": lang.MIN_DURATION
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid55',
+				"id": 'traceableElementTransactionsFormViewGrid55',
                 "alignment": 'center',
                 "dataField": 'maxDuration',
-                "dataType":  'number',
-                "caption":   lang.MAX_DURATION
+                "dataType": 'number',
+                "caption": lang.MAX_DURATION
             }
         ];
 
@@ -555,16 +555,16 @@ export class TraceableElementTransactionsFormViewService {
     getShopDataCollectionGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'traceableElementTransactionsFormViewGrid56',
+				"id": 'traceableElementTransactionsFormViewGrid56',
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.TOOL_NUMBER
+                "caption": lang.TOOL_NUMBER
             },
             {
-				"id":	'traceableElementTransactionsFormViewGrid57',
+				"id": 'traceableElementTransactionsFormViewGrid57',
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }];
         return columns;
     }

@@ -27,7 +27,7 @@ import {GenericCodeMaintenanceTabsModule} from "src/sm_client/app/components/cod
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ContractToProgramRelation
-    ],
+    ]
 })
 class ContractToProgramRelationModule { }
 

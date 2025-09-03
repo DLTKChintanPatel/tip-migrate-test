@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    reportSetupService: ReportSetupService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    reportSetupService: ReportSetupService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
-    pageHeaderLoading: boolean;
-    pageFooterLoading: boolean;
-    unusedHeaderModel2: string;
+    pageHeaderLoading: boolean,
+    pageFooterLoading: boolean,
+    unusedHeaderModel2: string,
     unusedHeaderModel3: string;
     constructor(reportSetupService: ReportSetupService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,

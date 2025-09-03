@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChangeClassification extends BaseComponentController implements OnInit, OnDestroy{
-    changeClassificationService: ChangeClassificationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChangeClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    changeClassificationService: ChangeClassificationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChangeClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class ChangeClassification extends BaseComponentController implements OnI
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -75,10 +74,10 @@ export class ChangeClassification extends BaseComponentController implements OnI
         let params : ChangeClassificationUpdateRequestDTO = {
             "changeClassificationRecord": {
                 ...this.domain.currentSelectedRecord,
-                "RStatus" : isReactivating ? "A" : "I"
+                "RStatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":                 this.userData.businessUnit,
-            "isReactivating" :              isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating" !: isReactivating;
         };
         this.changeClassificationService.deleteReactiveChangeClassification(params)
             .subscribe(data => {

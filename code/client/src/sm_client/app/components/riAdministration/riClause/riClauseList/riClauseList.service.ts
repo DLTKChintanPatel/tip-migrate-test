@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiClauseListService {
@@ -13,36 +13,36 @@ export class RiClauseListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riClauseListGrid1',
+				"id": 'riClauseListGrid1',
                 "alignment": 'center',
                 "dataField": 'clauseCode',
-                "caption":   lang['CLAUSE_ID']
+                "caption": lang['CLAUSE_ID']
             },
             {
-				"id":	'riClauseListGrid2',
+				"id": 'riClauseListGrid2',
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'riClauseListGrid3',
+				"id": 'riClauseListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'riClauseListGrid4',
+				"id": 'riClauseListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'riClauseListGrid5',
+				"id": 'riClauseListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang['DATE_REVISED']
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang['DATE_REVISED']
             }
         ];
         return columns;

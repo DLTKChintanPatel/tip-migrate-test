@@ -42,28 +42,28 @@ export class GtProcessToolCriteriaService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'gtProcessToolCriteriaGrid1',
-                "alignment":    "center",
-                "dataField":    'gtsn',
-                "caption":      lang["SEQUENCE_NUMBER"],
+				"id": 'gtProcessToolCriteriaGrid1',
+                "alignment": "center",
+                "dataField": 'gtsn',
+                "caption": lang["SEQUENCE_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid2',
-                "alignment":    "center",
-                "dataField":    'critCode',
-                "caption":      lang["CRITERIA_CODE"],
+				"id": 'gtProcessToolCriteriaGrid2',
+                "alignment": "center",
+                "dataField": 'critCode',
+                "caption": lang["CRITERIA_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid3',
-                "alignment":    "center",
-                "dataField":    'critDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'gtProcessToolCriteriaGrid3',
+                "alignment": "center",
+                "dataField": 'critDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             //Cant find serial number in Db
             // {
@@ -74,34 +74,34 @@ export class GtProcessToolCriteriaService {
             //     "cssClass":     'readonly',
             // },
             {
-                "alignment":    "center",
-                "dataField":    'piece',
-                "caption":      lang["PIECE"],
-                "allowEditing": true,
+                "alignment": "center",
+                "dataField": 'piece',
+                "caption": lang["PIECE"],
+                "allowEditing": true
             },
             {
-				"id":	'gtProcessToolCriteriaGrid4',
-                "alignment":    "center",
-                "dataField":    'minimumNumberToolsRequired',
-                "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
+				"id": 'gtProcessToolCriteriaGrid4',
+                "alignment": "center",
+                "dataField": 'minimumNumberToolsRequired',
+                "caption": lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid5',
-                "alignment":    "center",
-                "dataField":    'minimumDecimalPrecision',
-                "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
+				"id": 'gtProcessToolCriteriaGrid5',
+                "alignment": "center",
+                "dataField": 'minimumDecimalPrecision',
+                "caption": lang["MINIMUM_DECIMAL_PRECISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid6',
-                "alignment":    "center",
-                "dataField":    'specMin',
-                "caption":      lang["MIN"],
+				"id": 'gtProcessToolCriteriaGrid6',
+                "alignment": "center",
+                "dataField": 'specMin',
+                "caption": lang["MIN"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
@@ -112,12 +112,12 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid7',
-                "alignment":    "center",
-                "dataField":    'target',
-                "caption":      lang["TARGET"],
+				"id": 'gtProcessToolCriteriaGrid7',
+                "alignment": "center",
+                "dataField": 'target',
+                "caption": lang["TARGET"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "dataType": 'number',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
@@ -126,15 +126,15 @@ export class GtProcessToolCriteriaService {
                     } else {
                         cellElement[0].innerText = options.data.target;
                     }
-                },
+                }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid8',
-                "alignment":    "center",
-                "dataField":    'specMax',
-                "caption":      lang["MAX"],
+				"id": 'gtProcessToolCriteriaGrid8',
+                "alignment": "center",
+                "dataField": 'specMax',
+                "caption": lang["MAX"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
@@ -145,12 +145,12 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid9',
-                "alignment":    "center",
-                "dataField":    'units2',
-                "caption":      lang["UOM"],
+				"id": 'gtProcessToolCriteriaGrid9',
+                "alignment": "center",
+                "dataField": 'units2',
+                "caption": lang["UOM"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             //duplicate measure required
             // {
@@ -161,18 +161,18 @@ export class GtProcessToolCriteriaService {
             //     "cssClass":     'readonly',
             // },
             {
-                "alignment":    "center",
-                "dataField":    'measurementType',
-                "caption":      lang["AV_TYPE"],
+                "alignment": "center",
+                "dataField": 'measurementType',
+                "caption": lang["AV_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid10',
-                "alignment":    "center",
-                "dataField":    'measure',
-                "caption":      lang["VARIABLE_ACTUAL"],
-                "dataType":     'string',
+				"id": 'gtProcessToolCriteriaGrid10',
+                "alignment": "center",
+                "dataField": 'measure',
+                "caption": lang["VARIABLE_ACTUAL"],
+                "dataType": 'string',
                 "cellTemplate": function (container, options) {
                     let cellElement = $(container);
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
@@ -214,16 +214,16 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid11',
-                "alignment":    "center",
-                "dataField":    'attribute',
-                "caption":      lang["ATTRIBUTE"],
+				"id": 'gtProcessToolCriteriaGrid11',
+                "alignment": "center",
+                "dataField": 'attribute',
+                "caption": lang["ATTRIBUTE"],
                 "lookup" : {
-                    "dataSource": [
+                    "dataSource": [,
                         { "key": 'PASS', "value": 'PASS' },
                         { "key": 'FAIL', "value": 'FAIL' },
                         { "key": '', "value": '' } ],
-                    "valueExpr":   'key',
+                    "valueExpr": 'key',
                     "displayExpr": 'value'
                 },
                 "cellTemplate": function (container, options) {
@@ -243,10 +243,10 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid12',
+				"id": 'gtProcessToolCriteriaGrid12',
                 "alignment": "center",
                 "dataField": 'actionCode',
-                "caption":   lang["ACTION"],
+                "caption": lang["ACTION"],
                 "lookup" : {
                     "dataSource": function (options) {
                         let dataSourceConfiguration = {
@@ -254,14 +254,14 @@ export class GtProcessToolCriteriaService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'actionCode',
+                    "valueExpr": 'actionCode',
                     "displayExpr": 'actionCode'
                 }
             },
             {
                 "alignment": "center",
                 "dataField": 'findingCode',
-                "caption":   lang["FINDING"],
+                "caption": lang["FINDING"],
                 "lookup" : {
                     "dataSource": function (options) {
                         let dataSourceConfiguration = {
@@ -269,105 +269,105 @@ export class GtProcessToolCriteriaService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'findingCode',
+                    "valueExpr": 'findingCode',
                     "displayExpr": 'findingCode'
-                },
+                }
             },
             {
-                "alignment":    "center",
-                "dataField":    'skillLevel',
-                "caption":      lang["SKILL_LEVEL"],
+                "alignment": "center",
+                "dataField": 'skillLevel',
+                "caption": lang["SKILL_LEVEL"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
                 "alignment": "center",
                 "dataField": 'beforeCal',
-                "caption":   lang["BEFORE"],
+                "caption": lang["BEFORE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'afterCal',
-                "caption":   lang["AFTER"],
+                "caption": lang["AFTER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'operationStatus',
-                "caption":   lang["CRITERIA_STATUS"],
+                "caption": lang["CRITERIA_STATUS"],
                 "lookup" : {
-                    "dataSource":  self.domain.operationStatusList,
-                    "valueExpr":   'statusCode',
+                    "dataSource": self.domain.operationStatusList,
+                    "valueExpr": 'statusCode',
                     "displayExpr": 'statusCode'
-                },
+                }
             },
             {
                 "alignment": "center",
                 "dataField": 'passFail',
-                "caption":   lang["PASS_FAIL"],
+                "caption": lang["PASS_FAIL"],
                 "lookup" : {
-                    "dataSource": [
+                    "dataSource": [,
                         { "key": 'P', "value": 'P' },
                         { "key": 'F', "value": 'F' },
                         { "key": '', "value": '' } ],
-                    "valueExpr":   'key',
+                    "valueExpr": 'key',
                     "displayExpr": 'value'
-                },
+                }
             },
             {
-                "alignment":    "center",
-                "dataField":    'measurementReq',
-                "caption":      lang["MEASUREMENT_REQUIRED_FIELD"],
+                "alignment": "center",
+                "dataField": 'measurementReq',
+                "caption": lang["MEASUREMENT_REQUIRED_FIELD"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'critRev',
-                "caption":      lang["CRITERIA_REVISION"],
+                "alignment": "center",
+                "dataField": 'critRev',
+                "caption": lang["CRITERIA_REVISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'critType',
-                "caption":      lang["CRITERIA_TYPE"],
+                "alignment": "center",
+                "dataField": 'critType',
+                "caption": lang["CRITERIA_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+                "alignment": "center",
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'dateModified',
-                "caption":      lang["DATE_REVISED"],
+                "alignment": "center",
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'revision',
-                "caption":      lang["REVISION"],
+                "alignment": "center",
+                "dataField": 'revision',
+                "caption": lang["REVISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    "center",
-                "dataField":    'componentPartNumber',
-                "caption":      lang["COMPONENT_PART_NUMBER"],
+                "alignment": "center",
+                "dataField": 'componentPartNumber',
+                "caption": lang["COMPONENT_PART_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'negativeTolerance',
-                "caption":      lang["NEGATIVE_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'negativeTolerance',
+                "caption": lang["NEGATIVE_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
@@ -378,11 +378,11 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'bilateralTolerance',
-                "caption":      lang["BILETERAL_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'bilateralTolerance',
+                "caption": lang["BILETERAL_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
@@ -393,11 +393,11 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'positiveTolerance',
-                "caption":      lang["POSITIVE_TOLERANCE"],
+                "alignment": 'center',
+                "dataField": 'positiveTolerance',
+                "caption": lang["POSITIVE_TOLERANCE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
@@ -408,22 +408,22 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang["GDT"],
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption": lang["GDT"],
                 "cellTemplate": function (cellElement, cellInfo) {
-                    $(cellElement).append("<div>" + cellInfo.text + "</div>")
+                    $(cellElement).append("<div>" + cellInfo.text + "</div>");
                         .css("font-family", "verisurfgdt");
                 },
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtDescription',
-                "caption":      lang["GDT_DESC"],
+                "alignment": 'center',
+                "dataField": 'gdtDescription',
+                "caption": lang["GDT_DESC"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly';
             }
             // {
             //     "alignment":    "center",
@@ -440,54 +440,54 @@ export class GtProcessToolCriteriaService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'gtProcessToolCriteriaGrid13',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid13',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["GTSN"],
-                "dataField":    'gtsn'
+                "caption": lang["GTSN"],
+                "dataField": 'gtsn'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid14',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid14',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["ASSET_NUMBER"],
-                "dataField":    'toolNum'
+                "caption": lang["ASSET_NUMBER"],
+                "dataField": 'toolNum'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid15',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid15',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["CRITERIA_CODE"],
-                "dataField":    'critCode'
+                "caption": lang["CRITERIA_CODE"],
+                "dataField": 'critCode'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid16',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid16',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["CRITERIA_TYPE"],
-                "dataField":    'critType'
+                "caption": lang["CRITERIA_TYPE"],
+                "dataField": 'critType'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid17',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid17',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["RECORDED_BY"],
-                "dataField":    'loginid'
+                "caption": lang["RECORDED_BY"],
+                "dataField": 'loginid'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid18',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid18',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["DATE_RECORDED"],
-                "dataField":    'dateUsed',
-                "dataType":     'datetime'
+                "caption": lang["DATE_RECORDED"],
+                "dataField": 'dateUsed',
+                "dataType": 'datetime'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid19',
-                "alignment":    "center",
+				"id": 'gtProcessToolCriteriaGrid19',
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["BUSINESS_UNIT"],
-                "dataField":    'businessUnit'
+                "caption": lang["BUSINESS_UNIT"],
+                "dataField": 'businessUnit'
             }
         ]
         return columns;
@@ -497,35 +497,35 @@ export class GtProcessToolCriteriaService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'gtProcessToolCriteriaGrid20',
-                "alignment":    "center",
-                "dataField":    'critCode',
-                "caption":      lang["CRITERIA_CODE"],
+				"id": 'gtProcessToolCriteriaGrid20',
+                "alignment": "center",
+                "dataField": 'critCode',
+                "caption": lang["CRITERIA_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid21',
-                "alignment":    "center",
-                "dataField":    'piece',
-                "caption":      lang["PIECE"],
-                "allowEditing": true,
+				"id": 'gtProcessToolCriteriaGrid21',
+                "alignment": "center",
+                "dataField": 'piece',
+                "caption": lang["PIECE"],
+                "allowEditing": true
             },
             {
-				"id":	'gtProcessToolCriteriaGrid22',
-                "alignment":    "center",
-                "dataField":    'critType',
-                "caption":      lang["CRITERIA_TYPE"],
+				"id": 'gtProcessToolCriteriaGrid22',
+                "alignment": "center",
+                "dataField": 'critType',
+                "caption": lang["CRITERIA_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid23',
-                "alignment":    "center",
-                "dataField":    'specMin',
-                "caption":      lang["MIN"],
+				"id": 'gtProcessToolCriteriaGrid23',
+                "alignment": "center",
+                "dataField": 'specMin',
+                "caption": lang["MIN"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": ( container, options ) => {
                     let cellElement = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
@@ -536,28 +536,28 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
-				"id":	'gtProcessToolCriteriaGrid24',
-                "alignment":    "center",
-                "dataField":    'critDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'gtProcessToolCriteriaGrid24',
+                "alignment": "center",
+                "dataField": 'critDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid25',
-                "alignment":    "center",
-                "dataField":    'minimumNumberToolsRequired',
-                "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
+				"id": 'gtProcessToolCriteriaGrid25',
+                "alignment": "center",
+                "dataField": 'minimumNumberToolsRequired',
+                "caption": lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'gtProcessToolCriteriaGrid26',
-                "alignment":    "center",
-                "dataField":    'minimumDecimalPrecision',
-                "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
+				"id": 'gtProcessToolCriteriaGrid26',
+                "alignment": "center",
+                "dataField": 'minimumDecimalPrecision',
+                "caption": lang["MINIMUM_DECIMAL_PRECISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
         ]
         return columns;

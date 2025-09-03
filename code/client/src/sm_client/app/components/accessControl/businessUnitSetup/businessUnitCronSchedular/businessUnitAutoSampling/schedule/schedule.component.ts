@@ -25,20 +25,20 @@ const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController implements  OnInit, OnDestroy {
     
-    interfaceAgentOptionsData: TAutoSampOptions;
-    ScheduleDay: string;
-    daysList: string[];
-    ScheduleTime: String;
-    ScheduleDate: number;
-    ScheduleIntervalNumber: number;
-    queryData: AgentInfoDTO;
-    interfaceServer: string[];
-    scheduledTypes: string[];
-    monthList: number[];
+    interfaceAgentOptionsData: TAutoSampOptions,
+    ScheduleDay: string,
+    daysList: string[],
+    ScheduleTime: String,
+    ScheduleDate: number,
+    ScheduleIntervalNumber: number,
+    queryData: AgentInfoDTO,
+    interfaceServer: string[],
+    scheduledTypes: string[],
+    monthList: number[],
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -174,13 +174,13 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         const suffix = (hours > 11) ? 'PM' : 'AM';
         hours = (hours % 12) ? hours % 12 : 12;
         return '' +
-            (hours < 10 ? '0' : '') +
+            (hours < 10 ? '0' !: '') +;
             hours +
-            ':' +
-            (minutes < 10 ? '0' : '') +
+            '!: ' +;
+            (minutes < 10 ? '0' !: '') +;
             minutes +
-            ':' +
-            (seconds < 10 ? '0' : '') +
+            '!: ' +;
+            (seconds < 10 ? '0' !: '') +;
             seconds +
             '' +
             suffix;
@@ -193,15 +193,14 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         agentOptionsJson[AGENT_OPTION_KEY].ScheduleInterval = this.convertScheduleTimeToString();
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.userData.agentServer
+            "updateOptions": false,
+            "agentServer": this.userData.agentServer
         };
-        this.scheduleService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.scheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -261,10 +260,9 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.userData.agentStatusPk,
-            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.scheduleService.getAgentInfo(params)
-            .subscribe(data => {
+        this.scheduleService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

@@ -25,7 +25,7 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqNotification
-    ],
+    ]
 })
 class ApqNotificationModule { }
 

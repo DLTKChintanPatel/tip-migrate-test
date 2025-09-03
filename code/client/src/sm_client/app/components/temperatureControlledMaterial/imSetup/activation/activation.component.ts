@@ -20,10 +20,10 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
         CommonModule,
         FormsModule,
         StockRoomFindFormComponent
-    ],    
+    ]    
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
-    domain: ImSetupDomain;
+    domain: ImSetupDomain,
     gtLocations: GtLocationResponseDTO[];
 
     toolTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();

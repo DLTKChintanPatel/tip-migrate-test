@@ -8,11 +8,11 @@ import { TraceableConfiguration } from "../../traceableConfiguration/traceableCo
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration',
   url:  '/sfetraceableconfiguration',
-  component: TraceableConfiguration,
+  component: TraceableConfiguration
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { TraceableConfiguration } from "../../traceableConfiguration/traceableCo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetraceableconfiguration'])
+// this.router.navigate(['/sfetraceableconfiguration']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableConfiguration')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableConfiguration')]);

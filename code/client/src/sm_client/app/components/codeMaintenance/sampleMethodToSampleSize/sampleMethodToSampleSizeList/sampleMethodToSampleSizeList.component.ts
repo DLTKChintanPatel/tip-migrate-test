@@ -26,12 +26,12 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     ]
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: SampleMethodToSampleSizeDomain;
-    sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService;
-    sampleMethodGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleMethodGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleMethodGridConfig: TipGridConfig<GSamplePlans>;
-    sampleMethodGridHelper: GridHelper;
+    domain: SampleMethodToSampleSizeDomain,
+    sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService,
+    sampleMethodGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleMethodGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleMethodGridConfig: TipGridConfig<GSamplePlans>,
+    sampleMethodGridHelper: GridHelper,
     sampleMethodGridDataSource: TipGridDataSource<GSamplePlans>;
 
     @ViewChild(GridComponent) sampleMethodDataGrid: GridComponent;
@@ -65,7 +65,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             this.domain.getCurrentSelectedIndex.bind(this.domain),
             this.domain.setCurrentSampleMethodListGridData.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentSelectedIndex.bind(this.domain)
+            this.domain.setCurrentSelectedIndex.bind(this.domain);
         )
         this.loadGridData();
     }
@@ -93,7 +93,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig['bindingOptions'] = {
@@ -107,10 +107,10 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             this.domain.firstLoad = false;
             this.sampleMethodGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleMethodGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.sampleMethodGridDataSource.storeState(e.component, this.domain.setSampleMethodGridListState.bind(this.domain));

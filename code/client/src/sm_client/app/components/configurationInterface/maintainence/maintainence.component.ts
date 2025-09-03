@@ -31,23 +31,23 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     ],})
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    queryData: AgentInfoDTO;
-    interfaceServer: string[];
-    maintainencedTypes: string[];
-    daysList: string[];
-    monthList: number[];
+    queryData: AgentInfoDTO,
+    interfaceServer: string[],
+    maintainencedTypes: string[],
+    daysList: string[],
+    monthList: number[],
     gridLabel: Map<string,string>;
     totalCountList: Map<string, number>;
     allSelected: boolean;
     preventAutoSelectAll = false;
     editedGridRows: Map<string,number>;
     agentStatFilter: {fieldName: string, filterType: string}[];
-    showPendingRecords: boolean;
-    agentStatSort: any;
-    showSentRecords: boolean;
-    showErrorRecords: boolean;
-    showAllRecords: boolean;
-    basicGridContainerName: string;
+    showPendingRecords: boolean,
+    agentStatSort: any,
+    showSentRecords: boolean,
+    showErrorRecords: boolean,
+    showAllRecords: boolean,
+    basicGridContainerName: string,
     arrayOfGridColumns: Map<String,any>;
     agentGrids: {grid: string}[];
     agentParentGrids: {grid: string}[];
@@ -57,8 +57,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridAgentMaintenanceContainer: Map<string,string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any> >;
     gridAgentMaintenanceHelper: Map<string, GridHelper>;
-    boundType: string;
-    editedNow: boolean;
+    boundType: string,
+    editedNow: boolean,
     isExporting: boolean = false;
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
@@ -77,8 +77,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         let promises = [];
                         let gridComponentList = this.gridComponents.toArray();
@@ -158,14 +157,14 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             return;
         }
         let params: GetAgentMaintenanceGridColumnsRequestDTO = {
-            "agentType":    this.userData.agentType,
+            "agentType": this.userData.agentType,
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-            "hostMrpType":  this.userData.mrpType,
-            "boundType":    this.getBoundType(),
+            "hostMrpType": this.userData.mrpType,
+            "boundType": this.getBoundType()
         };
 
         this.maintainenceService.getAgentMaintenanceGridColumns(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -174,7 +173,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     if (this.agentGrids.length == agentClasses.length) {
                         for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {};
+                                let columnJson: any = {},
                                 columnJson.alignment = 'center';
                                 if (column.columnName == 'VNumber') {
                                     column.columnName = 'vnumber';
@@ -202,7 +201,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                                                 let existIndex = result.findIndex(element => element.text === text);
                                                 if (existIndex == -1) {
                                                     result.push({
-                                                        "text":  text,
+                                                        "text": text,
                                                         "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority // to do
                                                     });
                                                 }
@@ -235,17 +234,17 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         gridConfig.scrolling.mode = 'standard';
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 50
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 50, 100, 200 ],
-            "showInfo":             true
+            "showInfo": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent,
+            "mode": 'cell',
+            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent
         };
         if (agent != this.agentGrids[0].grid) {
             gridConfig.columnChooser = {
@@ -262,7 +261,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
         gridConfig.onCellClick = ( e ) => {
             if (this.editedGridRows.get(agent) != null) {
-                let index = this.editedGridRows.get(agent)
+                let index = this.editedGridRows.get(agent);
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
@@ -343,7 +342,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.boundType = this.getBoundType();
         let agent;
         switch (agentType) {
-            case "ASL":
+            case "ASL":;
                 agent = {
                     "grid": "asl"
                 };
@@ -363,7 +362,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].ASL_STATUS;
                 }
                 break;
-            case "BOM":
+            case "BOM":;
                 agent = {
                     "grid": "bomUpper"
                 };
@@ -382,7 +381,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
                 break;
-            case "Commodity":
+            case "Commodity":;
                 agent = {
                     "grid": "commCode"
                 };
@@ -392,8 +391,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].COMMODITY_CODE;
                 break;
-            case "Contract":
-            case "Project":
+            case "Contract":;
+            case "Project":;
                 agent = {
                     "grid": "project"
                 };
@@ -403,7 +402,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PROJECT;
                 break;
-            case "Customer":
+            case "Customer":;
                 agent = {
                     "grid": "customer"
                 };
@@ -431,7 +430,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
                 }
                 break;
-            case "Department":
+            case "Department":;
                 agent = {
                     "grid": "department"
                 };
@@ -441,7 +440,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].DEPARTMENT;
                 break;
-            case "ItemMaster":
+            case "ItemMaster":;
                 agent = {
                     "grid": "itemMaster"
                 };
@@ -462,7 +461,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 }
 
                 break;
-            case "Inventory":
+            case "Inventory":;
                 agent = {
                     "grid": "inventory"
                 };
@@ -472,7 +471,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].INVENTORY;
                 break;
-            case "Personnel":
+            case "Personnel":;
                 agent = {
                     "grid": "personnel"
                 };
@@ -500,7 +499,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM_JOB;
                 }
                 break;
-            case "POLine":
+            case "POLine":;
                 agent = {
                     "grid": "poLineItem"
                 };
@@ -520,7 +519,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM_CLAUSE;
                 }
                 break;
-            case "Receiver":
+            case "Receiver":;
                 agent = {
                     "grid": "receiver"
                 };
@@ -548,7 +547,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].RECEIVER_DATES;
                 }
                 break;
-            case "ReceiverStock":
+            case "ReceiverStock":;
                 agent = {
                     "grid": "receiverStock"
                 };
@@ -558,7 +557,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].RECEIVER_STOCK;
                 break;
-            case "RepairOrder":
+            case "RepairOrder":;
                 agent = {
                     "grid": "repairOrder"
                 };
@@ -568,7 +567,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].REPAIR_ORDER;
                 break;
-            case "SNAssign":
+            case "SNAssign":;
                 agent = {
                     "grid": "snAssign"
                 };
@@ -578,7 +577,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_TRANS_STAMP;
                 break;
-            case "Routing":
+            case "Routing":;
                 agent = {
                     "grid": "routing"
                 };
@@ -596,7 +595,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 break;
-            case "SpecificCriteria":
+            case "SpecificCriteria":;
                 agent = {
                     "grid": "specificCriteria"
                 };
@@ -606,7 +605,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SPECIFIC_CRITERIA;
                 break;
-            case "Vendor":
+            case "Vendor":;
                 agent = {
                     "grid": "vendor"
                 };
@@ -624,7 +623,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_SITES;
                 break;
-            case "WorkCenter":
+            case "WorkCenter":;
                 agent = {
                     "grid": "workCenter"
                 };
@@ -634,7 +633,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_CENTER;
                 break;
-            case "WorkOrder":
+            case "WorkOrder":;
                 agent = {
                     "grid": "workOrder"
                 };
@@ -692,7 +691,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
                 break;
-            case "ASLOut":
+            case "ASLOut":;
                 agent = {
                     "grid": "vendorPartStatus"
                 };
@@ -702,7 +701,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_PART_STATUS;
                 break;
-            case "ReceiverOut":
+            case "ReceiverOut":;
                 agent = {
                     "grid": "gHostTrans"
                 };
@@ -724,7 +723,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
                 break;
-            case "MaterialTransactions":
+            case "MaterialTransactions":;
                 agent = {
                     "grid": "gHostTrans"
                 };
@@ -742,7 +741,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
                 break;
-            case "Operation":
+            case "Operation":;
                 if (this.boundType === "out") {
                     agent = {
                         "grid": "gHostTrans"
@@ -765,7 +764,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 }
                 break;
-            case "GtCalibration":
+            case "GtCalibration":;
                 agent = {
                     "grid": "gtCalibration"
                 };
@@ -791,7 +790,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_STD_USED;
                 break;
-            case "SNConfig":
+            case "SNConfig":;
                 agent = {
                     "grid": "snConfig"
                 };
@@ -801,7 +800,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_CONFIG;
                 break;
-            case "NC":
+            case "NC":;
                 agent = {
                     "grid": "ncHeader"
                 };
@@ -827,7 +826,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
                 break;
-            case "Gage":
+            case "Gage":;
                 agent = {
                     "grid": "gage"
                 };
@@ -845,7 +844,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_TST_STATION;
                 break;
-            case "VendorApproval":
+            case "VendorApproval":;
                 agent = {
                     "grid": "gHostVendorStatus"
                 };
@@ -855,7 +854,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_VENDOR_STATUS;
                 break;
-            case "Manufacturing":
+            case "Manufacturing":;
                 agent = {
                     "grid": "gHostTrans"
                 };
@@ -865,7 +864,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
                 break;
-            case "SNAssignOut":
+            case "SNAssignOut":;
                 agent = {
                     "grid": "gHostSerialAssignments"
                 };
@@ -875,7 +874,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_SERIAL_ASSIGNMENTS;
                 break;
-            case "POClause":
+            case "POClause":;
                 agent = {
                     "grid": "poClause"
                 };
@@ -885,7 +884,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PO_CLAUSE;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -897,7 +896,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.angularDataService,
                 this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
                 this.basicGridContainerName + this.agentGrids[i].grid,
-                gridComponentList[i].getGridInstance()
+                gridComponentList[i].getGridInstance();
             );
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
@@ -954,80 +953,80 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         let boundType = this.getBoundType();
         switch (this.userData.agentType) {
-            case "ASL":
+            case "ASL":;
                 saveRequest.stgAslData = toBeSavedOrUpdatedRows[0];
                 if (this.userData.mrpType === "ORACLE") {
                     saveRequest.stgAslStatusData = toBeSavedOrUpdatedRows[1];
                 }
                 break;
-            case "BOM":
+            case "BOM":;
                 saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[1];
                 break;
-            case "Commodity":
+            case "Commodity":;
                 saveRequest.stgCommCodeData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Contract":
-            case "Project":
+            case "Contract":;
+            case "Project":;
                 saveRequest.stgProjectData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Customer":
+            case "Customer":;
                 saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
                 if (this.userData.mrpType !== "DELTEK" ) {
                     saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
-            case "Department":
+            case "Department":;
                 saveRequest.stgDepartmentsData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "ItemMaster":
+            case "ItemMaster":;
                 saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
                 if (!(this.userData.mrpType === "ORACLE")) {
                     saveRequest.stgAltItemData = toBeSavedOrUpdatedRows[1];
                 }
                 break;
-            case "Inventory":
+            case "Inventory":;
                 saveRequest.stgInvTransactionData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Personnel":
+            case "Personnel":;
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
                 if (this.userData.mrpType === "TIPQA" || this.userData.mrpType === "SAP") {
                     saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
-            case "POLine":
+            case "POLine":;
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
                 if (!(this.userData.mrpType === "SAP")) {
                     saveRequest.stgPoLineItemClauseData = toBeSavedOrUpdatedRows[1];
                 }
                 break;
-            case "Receiver":
+            case "Receiver":;
                 saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
                 if (this.userData.mrpType === "TIPQA" || this.userData.mrpType === "SAP") {
                     saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
-            case "RepairOrder":
+            case "RepairOrder":;
                 saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Routing":
+            case "Routing":;
                 saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "SNAssign":
+            case "SNAssign":;
                 saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Vendor":
+            case "Vendor":;
                 saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgVendorSitesData = toBeSavedOrUpdatedRows[1];
                 break;
-            case "WorkCenter":
+            case "WorkCenter":;
                 saveRequest.stgWorkCenterData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "WorkOrder":
+            case "WorkOrder":;
                 saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
@@ -1036,70 +1035,70 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[5];
                 saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[6];
                 break;
-            case "ASLOut":
+            case "ASLOut":;
                 saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "ReceiverOut":
+            case "ReceiverOut":;
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
                 break;
-            case "MaterialTransactions":
+            case "MaterialTransactions":;
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
                 break;
-            case "Operation":
+            case "Operation":;
                 if (boundType === "out") {
                     saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 } else {
                     saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
                 }
                 break;
-            case "ReceiverStock":
+            case "ReceiverStock":;
                 saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "SpecificCriteria":
+            case "SpecificCriteria":;
                 saveRequest.stgSpecificCriteriaData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "GtCalibration":
+            case "GtCalibration":;
                 saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgGtCalResultData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgGtCalStdUsedData = toBeSavedOrUpdatedRows[2];
                 break;
-            case "SNConfig":
+            case "SNConfig":;
                 saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "NC":
+            case "NC":;
                 saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
                 break;
-            case "Gage":
+            case "Gage":;
                 saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgGtTstStationData = toBeSavedOrUpdatedRows[1];
                 break;
-            case "VendorApproval":
+            case "VendorApproval":;
                 saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "Manufacturing":
+            case "Manufacturing":;
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 break;
-            case "SNAssignOut":
+            case "SNAssignOut":;
                 saveRequest.gHostSerialAssignments = toBeSavedOrUpdatedRows[0];
                 break;
-            case "POClause":
+            case "POClause":;
                 saveRequest.stgClauseCodeData = toBeSavedOrUpdatedRows[0];
                 break;
-            default:
+            default:;
                 break;
         }
         let params: SaveAgentGridMaintenanceDataRequestDTO = {
             "savedOrUpdatedObj": saveRequest,
-            "agentType":         this.userData.agentType,
-            "businessUnit":      this.domain.originalGridDataFromInterface.businessUnit
+            "agentType": this.userData.agentType,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
 
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1216,16 +1215,16 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
-                        "type":      'RStatus',
-                        "value":     row[j].rStatus,
+                        "type": 'RStatus',
+                        "value": row[j].rStatus,
                         "validData": validRStatus
                     };
                 }
             } else if (row[j].transtat) {
                 if (!validTranStat.includes(row[j].transtat)) {
                     return {
-                        "type":      'Transtat',
-                        "value":     row[j].transtat,
+                        "type": 'Transtat',
+                        "value": row[j].transtat,
                         "validData": validTranStat
                     };
                 }
@@ -1248,7 +1247,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
-                    .width($originalRow.width())
+                    .width($originalRow.width());
                     .addClass('drag-helper');
             }
         });
@@ -1331,7 +1330,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 "load": (loadOptions) => {
                     if (this.objectIsEmpty(this.userData)) {
                         return Promise.resolve({
-                            "data":       [],
+                            "data": [],
                             "totalCount": 0
                         });
                     }
@@ -1341,7 +1340,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         }
                    
                         return Promise.resolve({
-                            "data":       this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
+                            "data": this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
                             "totalCount": this.totalCountList[this.agentParentGrids[i].grid]
                         });
                     }
@@ -1397,7 +1396,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     let dataGrid = gridComponentList[i].getGridInstance();
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource().items();
                     let editedIndex = dataGrid.getRowIndexByKey(key);
-                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex)
+                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex);
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex] = { ...this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve([]);
@@ -1426,11 +1425,11 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         let params: GetAgentMaintenanceGridDataRequestDTO = {
             ...paginateParams,
-            "agentType":        this.userData ? this.userData.agentType : "",
-            "hostMrpType":      this.userData.mrpType,
+            "agentType": this.userData ? this.userData.agentType : "",
+            "hostMrpType": this.userData.mrpType,
             "filteredStatuses": filteredStatuses,
-            "boundType":        this.boundType,
-            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit
+            "boundType": this.boundType,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
 
 		if (params.filterOptions) {
@@ -1442,11 +1441,11 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 		}
 
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
-                    "data":       [],
+                    "data": [],
                     "totalCount": 0
                 });
             } else {
@@ -1469,7 +1468,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         this.agentStatSort = null;
                     }
                     return Promise.resolve({
-                        "data":       dataSource,
+                        "data": dataSource,
                         "totalCount": data.totalCount
                     });
                 }
@@ -1481,7 +1480,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         let agentType = this.userData.agentType;
         let boundType = this.getBoundType();
         switch (agentType) {
-            case "ASL":
+            case "ASL":;
                 if (parentGrid == 'asl') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1490,29 +1489,29 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
                 }
                 break;
-            case "BOM":
+            case "BOM":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgBomLowerData ?
                     agentGridData.stgBomLowerData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Commodity":
+            case "Commodity":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Contract":
-            case "Project":
+            case "Contract":;
+            case "Project":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Customer":
+            case "Customer":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
                 if (this.userData.mrpType !== "DELTEK") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Department":
+            case "Department":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "ItemMaster":
+            case "ItemMaster":;
                 if (parentGrid == 'itemMaster') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData || [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1521,14 +1520,14 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "Personnel":
+            case "Personnel":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
                 if (this.userData.mrpType === "TIPQA" || this.userData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "POLine":
+            case "POLine":;
                 if (parentGrid == 'poLineItem') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1537,23 +1536,23 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "Inventory":
+            case "Inventory":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgInvTransactionData ? agentGridData.stgInvTransactionData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Receiver":
+            case "Receiver":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
                 if (this.userData.mrpType === "TIPQA" || this.userData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "ReceiverStock":
+            case "ReceiverStock":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "RepairOrder":
+            case "RepairOrder":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Routing":
+            case "Routing":;
                 if (parentGrid == 'routing') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1562,17 +1561,17 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "SNAssign":
+            case "SNAssign":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransStampData ? agentGridData.stgSnTransStampData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Vendor":
+            case "Vendor":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "WorkCenter":
+            case "WorkCenter":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "WorkOrder":
+            case "WorkOrder":;
                 if (parentGrid == 'workOrder') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
                     this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
@@ -1586,10 +1585,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[3].grid];
                 }
                 break;
-            case "ASLOut":
+            case "ASLOut":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "ReceiverOut":
+            case "ReceiverOut":;
                 if (parentGrid == 'gHostTrans') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
                     if (this.userData.mrpType === "DELTEK") {
@@ -1601,7 +1600,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "MaterialTransactions":
+            case "MaterialTransactions":;
                 if (parentGrid == 'gHostTrans') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1610,7 +1609,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "Operation":
+            case "Operation":;
                 if (boundType === "out") {
                     this.agentMaintenanceGrid[
                         this.agentGrids[0].grid
@@ -1621,23 +1620,23 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "SpecificCriteria":
+            case "SpecificCriteria":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "GtCalibration":
+            case "GtCalibration":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "SNConfig":
+            case "SNConfig":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "NC":
+            case "NC":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Gage":
+            case "Gage":;
                 if (parentGrid == 'gage') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1646,19 +1645,19 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
-            case "VendorApproval":
+            case "VendorApproval":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "Manufacturing":
+            case "Manufacturing":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "SNAssignOut":
+            case "SNAssignOut":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            case "POClause":
+            case "POClause":;
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgClauseCodeData ? agentGridData.stgClauseCodeData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-            default:
+            default:;
                 break;
         }
         return [];
@@ -1667,7 +1666,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     prepareFilterOptionsList(gridFilters: any, filterOptionsList: any, agentGrid: string, dataGrid: dxDataGrid) {
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
-                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
+                for (let i = 0, i < gridFilters[1].length; i = i + 2) {
                     gridFilters[1][i][1] = "<>";
                 }
             } else {
@@ -1686,7 +1685,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 }
             }
             let newFilter: any = {
-                "fieldName":  gridFilters[0],
+                "fieldName": gridFilters[0],
                 "filterType": gridFilters[1]
             };
             newFilter.filterDataType = dataGrid.columnOption(gridFilters[0], "dataType");
@@ -1712,15 +1711,15 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     addFilterValue(filterOption: any, value: any) {
         switch (filterOption.filterDataType) {
-            case "string":
+            case "string":;
                 filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
                 filterOption.stringValues.push(value);
                 break;
-            case "number":
+            case "number":;
                 filterOption.numberValues = filterOption.numberValues ? filterOption.numberValues : [];
                 filterOption.numberValues.push(value);
                 break;
-            case "date":
+            case "date":;
                 filterOption.dateValues = filterOption.dateValues ? filterOption.dateValues : [];
                 filterOption.dateValues.push(value);
                 break;
@@ -1738,25 +1737,25 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         filterOptions.forEach(option => {
             if (dataSource.length > 0) {
                 switch (option.filterType) {
-                    case "contains":
+                    case "contains":;
                         dataSource = dataSource.filter(row => row.agentStat.includes( option.stringValues[0]));
                         break;
-                    case "notcontains":
+                    case "notcontains":;
                         dataSource = dataSource.filter(row => !row.agentStat.includes( option.stringValues[0]));
                         break;
-                    case "startswith":
+                    case "startswith":;
                         dataSource = dataSource.filter(row => row.agentStat.startsWith( option.stringValues[0]));
                         break;
-                    case "endswith":
+                    case "endswith":;
                         dataSource = dataSource.filter(row => row.agentStat.endsWith( option.stringValues[0]));
                         break;
                     case "=":
                         dataSource = dataSource.filter(row => row.agentStat === option.stringValues[0]);
                         break;
-                    case "<>":
+                    case "<>":;
                         dataSource = dataSource.filter(row => row.agentStat !== option.stringValues[0]);
                         break;
-                    default:
+                    default:;
                         break;
                 }
             }

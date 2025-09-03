@@ -8,11 +8,11 @@ import { CaFollowUpComponent } from "../../../../../caFollowUp/caFollowUp.compon
 
   name: "app.catype.catypeuiconfig.cafollowup",
   url: "/cafollowup",
-  component: CaFollowUpComponent,
+  component: CaFollowUpComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaFollowUpComponent } from "../../../../../caFollowUp/caFollowUp.compon
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cafollowup'])
+// this.router.navigate(['/cafollowup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaFollowUp')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaFollowUp')]);

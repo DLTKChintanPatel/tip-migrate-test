@@ -20,16 +20,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeFormViewService: FindingCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: FindingCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
+    findingCodeFormViewService: FindingCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: FindingCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
     dataChanged: boolean;
     constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -66,10 +66,10 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
 
     getNewFindingCodeRecord() {
         return {
-            "businessUnit":                  this.userData.businessUnit,
-            "isReplacementFindingValue":     false,
+            "businessUnit": this.userData.businessUnit,
+            "isReplacementFindingValue": false,
             "isDfltReplacementFindingValue": false,
-            "RStatus":                       "A"
+            "RStatus": "A"
         };
     }
 
@@ -116,7 +116,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
                 ...this.record
             },
             "businessUnit": this.record.businessUnit,
-            "isNew":        this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
         this.findingCodeFormViewService.saveOrUpdateFindingCode(params).subscribe(data => {
@@ -158,8 +158,8 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -167,8 +167,8 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

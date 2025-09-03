@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workShiftUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkShiftFormViewService {

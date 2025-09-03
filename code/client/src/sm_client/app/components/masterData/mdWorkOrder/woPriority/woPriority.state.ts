@@ -9,7 +9,7 @@ import { WOPriorityComponent } from "./woPriority.component";
 
   name: "app.masterdata.mdworkorder.wopriority",
   url: "/wopriority",
-  component: WOPriorityComponent,
+  component: WOPriorityComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

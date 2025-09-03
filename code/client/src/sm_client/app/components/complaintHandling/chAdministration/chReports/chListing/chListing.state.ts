@@ -8,11 +8,11 @@ import { ChListing } from "./chListing.component";
 
   name: "app.chreports.chlisting",
   url: "/chlisting",
-  component: ChListing,
+  component: ChListing
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChListing } from "./chListing.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chlisting'])
+// this.router.navigate(['/chlisting']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chListing')])
+// this.router.navigate([this.navigationService.getRouteForState('chListing')]);

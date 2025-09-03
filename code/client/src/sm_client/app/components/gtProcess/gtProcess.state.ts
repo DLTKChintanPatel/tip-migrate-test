@@ -9,7 +9,7 @@ import {GtProcess} from './gtProcess.component';
   name: "app.gtprocess",
   url: "/gtprocess",
   params: {
-    "accessType": null,
+    "accessType": null
   },
   component: GtProcess,
   abstract: true

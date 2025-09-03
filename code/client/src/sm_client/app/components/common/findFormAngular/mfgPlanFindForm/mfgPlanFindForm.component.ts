@@ -30,10 +30,10 @@ export class MfgPlanFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GManufacturingPlan[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class MfgPlanFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'mfgPlanFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,42 +65,42 @@ export class MfgPlanFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption": this.lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION,
+                "caption": this.lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrbRevision',
-                "caption":   this.lang.MRB_REVISION,
+                "caption": this.lang.MRB_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   this.lang.ALTERNATE,
+                "caption": this.lang.ALTERNATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   this.lang.PLAN_NUMBER,
+                "caption": this.lang.PLAN_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   this.lang.PLAN_REVISION,
+                "caption": this.lang.PLAN_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
-                "caption":   this.lang.PLANNING_APPROVAL_TYPE,
+                "caption": this.lang.PLANNING_APPROVAL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -110,17 +110,17 @@ export class MfgPlanFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params : ManufacturingPlanListRequestDTO = {
-            "partNumber":           this.findFormData.partNumber,
-            "partRevision":         this.findFormData.partRevision,
-            "mrbRevision":          this.findFormData.mrbRevision,
-            "alternate":            this.findFormData.alternate,
-            "planNumber":           this.findFormData.planNumber,
-            "planRevision":         this.findFormData.planRevision,
+            "partNumber": this.findFormData.partNumber,
+            "partRevision": this.findFormData.partRevision,
+            "mrbRevision": this.findFormData.mrbRevision,
+            "alternate": this.findFormData.alternate,
+            "planNumber": this.findFormData.planNumber,
+            "planRevision": this.findFormData.planRevision,
             "planningApprovalType": this.findFormData.planningApprovalType,
-            "rStatus":              'A',
-            "businessUnit":         this.userData.businessUnit,
-            "planApprovalStatus":   this.findFormData.planApprovalStatus,
-            "useCase":              this.findFormData.useCase
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "planApprovalStatus": this.findFormData.planApprovalStatus,
+            "useCase": this.findFormData.useCase
         };
         this.angularDataService.getManufacturingPlanList(params).subscribe(data => {
             if (data.message) {
@@ -134,7 +134,7 @@ export class MfgPlanFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -53,34 +53,34 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderQueryResultMod;
-    partNumberMRUValues: string[]; 
-    customerNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    isDataLoading: boolean;
-    pnChanged: boolean;
-    isPnMessageFromSave: boolean;
-    skipPartValidation: boolean;
-    duplicateWO : boolean;
-    isOrderQtyBlank : boolean;
-    skipSpecificRouting: boolean;
-    mfgPlan: WorkOrderManufacturingDTO;
-    workOrderStatusList: StatusType[];
-    fracasIdentifierList: string[];
-    gWarehouseList: string[];
-    typeList: TypeList[];
-    specificRoutingInit: boolean; 
-    opStepListGridData: WoOpStepResultTextDTO[];
-    viewOnlyState: boolean;
-    woStatusReadOnly: boolean;
-    useWorkOrderRouting: boolean;
-    useRoutingTemp: boolean;
-    useRoutingTemplate: boolean;
-    useWORouting: boolean;
-    queryWO: boolean;
-    queryWOTemplateUsed: boolean;
-    dateModifiedRouting: string;
-    orderCloseValidationResultsList: string[];
+    workOrderData: WorkOrderQueryResultMod,
+    partNumberMRUValues: string[],
+    customerNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    isDataLoading: boolean,
+    pnChanged: boolean,
+    isPnMessageFromSave: boolean,
+    skipPartValidation: boolean,
+    duplicateWO !: boolean;
+    isOrderQtyBlank !: boolean;
+    skipSpecificRouting: boolean,
+    mfgPlan: WorkOrderManufacturingDTO,
+    workOrderStatusList: StatusType[],
+    fracasIdentifierList: string[],
+    gWarehouseList: string[],
+    typeList: TypeList[],
+    specificRoutingInit: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    viewOnlyState: boolean,
+    woStatusReadOnly: boolean,
+    useWorkOrderRouting: boolean,
+    useRoutingTemp: boolean,
+    useRoutingTemplate: boolean,
+    useWORouting: boolean,
+    queryWO: boolean,
+    queryWOTemplateUsed: boolean,
+    dateModifiedRouting: string,
+    orderCloseValidationResultsList: string[],
     woCanClose: string;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -129,7 +129,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
     ngOnInit(): void {
         super.onInit();
-        this.onConstructor()
+        this.onConstructor();
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
             this.loadWorkOrder();
         })
@@ -304,13 +304,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             })
         } else {
             let params: SaveWorkOrderDataRequestDTO = {
-                "businessUnit":         this.userData.businessUnit,
-                "isNew":                this.domain.newRecord,
-                "specificRoutingInit":  this.specificRoutingInit,
-                "skipSpecificRouting":  this.skipSpecificRouting,
-                "workOrderRecord":      this.convertDatesForServer(this.workOrderData), 
+                "businessUnit": this.userData.businessUnit,
+                "isNew": this.domain.newRecord,
+                "specificRoutingInit": this.specificRoutingInit,
+                "skipSpecificRouting": this.skipSpecificRouting,
+                "workOrderRecord": this.convertDatesForServer(this.workOrderData),
                 "woOperationStepsList": this.opStepListGridData,
-                "priority":             this.workOrderData.priority
+                "priority": this.workOrderData.priority
             };
             if (this.domain.newRecord && this.workOrderData.workOrder) {
                 this.angularDataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
@@ -366,7 +366,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
                     let params1: WorkOrderRequestDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "workOrder":    this.workOrderData.workOrder
+                        "workOrder": this.workOrderData.workOrder
                     };
                     this.workOrderService.getWorkOrder(params1).subscribe(data1 => {
                         if (data1.message) {
@@ -561,8 +561,8 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     validatePartNumAndPopulateData(): void {
         let params: validatePartNumAndPopulateRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.workOrderData.partNumber ? this.workOrderData.partNumber.toUpperCase() : "",
-            "workOrder":    this.workOrderData.workOrder ? this.workOrderData.workOrder.toUpperCase() : ""
+            "partNumber": this.workOrderData.partNumber ? this.workOrderData.partNumber.toUpperCase() : "",
+            "workOrder": this.workOrderData.workOrder ? this.workOrderData.workOrder.toUpperCase() : ""
         };
         this.workOrderService.validatePartNumAndPopulateData(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('partValidateAndData: ', data);
@@ -647,7 +647,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         } else {
             if (data.workOrder) {
                 let params: WorkOrderRequestDTO = {
-                    "workOrder":    data.workOrder,
+                    "workOrder": data.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.workOrderService.getWorkOrder(params).subscribe(data => {
@@ -740,15 +740,15 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
     routeCodeFindFormGridClickOK(rows: RouteCodeFindFormEvent): void {
         let request: NonconformanceGetRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "workOrder":      this.workOrderData.workOrder,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.workOrderData.workOrder
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for (var i = 0; i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -800,8 +800,8 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             let userData = this.angularDataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -813,13 +813,12 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         this.opStepListGridData = [];
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
             let params: WoOpStepRelRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
-                "routeRev":     this.domain.selectedListRow.routeRev,
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev": this.domain.selectedListRow.routeRev,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
-            this.workOrderService.getWoOpStepRel(params)
-                .subscribe(data => {
+            this.workOrderService.getWoOpStepRel(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -835,12 +834,11 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
     orderCloseValidation(completeWorkOrder?: boolean): void {
         let params: WorkOrderCompleteRequest = {
-            "orderNum":     this.domain.selectedListRow.workOrder,
+            "orderNum": this.domain.selectedListRow.workOrder,
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
 
-        this.workOrderService.woCloseValidation(params)
-            .subscribe(data => {
+        this.workOrderService.woCloseValidation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('operationList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -895,7 +893,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         return (
             (this.workOrderData.workOrder && !this.isManufacturingPlanRequired()) ||
             (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus === 'APPROVED') ||
-            (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold !== 'T')
+            (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold !== 'T');
         );
     }
 
@@ -905,7 +903,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.domain.newRecord ||
             !this.workOrderData.workOrder ||
             (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold === 'T') ||
-            !this.enableRoutingTemplateAndWoRoutingBtn()
+            !this.enableRoutingTemplateAndWoRoutingBtn();
         );
     }
 
@@ -916,10 +914,10 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         }
 
         let params: WorkOrderAssociatedPlanRequestDTO = {
-            "partNumber":   this.workOrderData.partNumber,
+            "partNumber": this.workOrderData.partNumber,
             "partRevision": this.workOrderData.partRevision,
-            "alternate":    this.workOrderData.alternate,
-            "mrpRouteRev":  this.workOrderData.mrpRouteRev,
+            "alternate": this.workOrderData.alternate,
+            "mrpRouteRev": this.workOrderData.mrpRouteRev,
             "routeNumber":  lodash.get(this, "workOrderData.routeNumber", 1),
             "businessUnit": this.userData.businessUnit
         };
@@ -935,8 +933,8 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -944,8 +942,8 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

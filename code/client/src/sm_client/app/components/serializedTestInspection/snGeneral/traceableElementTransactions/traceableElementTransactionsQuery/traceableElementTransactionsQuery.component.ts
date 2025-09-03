@@ -68,17 +68,17 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TraceableElementTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    ncNumberMRUValues: string[];
-    supplierMRUValues: string[];
+    traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TraceableElementTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    ncNumberMRUValues: string[],
+    supplierMRUValues: string[],
     fldName: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     lookupParams: any;
@@ -242,60 +242,60 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.nextWorkCenter);
         }
         let params:TraceElemTransactionsQueryRequestDTO = {
-            "businessUnit":                this.userData.businessUnit,
-            "rStatus":                     this.domain.queryData.active ? "A" : "I",
-            "serialNumber":                this.domain.queryData.serialNumber,
-            "dateCode":                    this.domain.queryData.dateCode,
-            "lotCode":                     this.domain.queryData.lotCode,
-            "heatCode":                    this.domain.queryData.heatCode,
-            "traceCode":                   this.domain.queryData.traceCode,
-            "partNumber":                  this.domain.queryData.partNumber,
-            "workOrder":                   this.domain.queryData.workOrder,
-            "prevWorkOrder":               this.domain.queryData.prevWorkOrder,
-            "workCenter":                  this.domain.queryData.workCenter,
-            "factoryCode":                 this.domain.queryData.factoryCode,
-            "locationCode":                this.domain.queryData.locationCode,
-            "toolNumber":                  this.domain.queryData.toolNumber,
-            "sequenceNumber":              this.domain.queryData.sequenceNumber,
-            "operator":                    this.domain.queryData.operator,
-            "queueHours":                  this.domain.queryData.queueHours,
-            "partRevision":                this.domain.queryData.partRevision,
-            "inspectionPartRevision":      this.domain.queryData.inspectionPartRevision,
-            "operationCode":               this.domain.queryData.operationCode,
-            "stepOrder":                   this.domain.queryData.stepOrder,
-            "subStepOrder":                this.domain.queryData.subStepOrder,
-            "engineering":                 this.domain.queryData.engineering == true ? "T" : (this.domain.queryData.engineering == false) ? "F" : undefined,
-            "manufacturing":               this.domain.queryData.manufacturing == true ? "T" : (this.domain.queryData.manufacturing == false) ? "F" : undefined,
-            "phantom":                     this.domain.queryData.phantom == true ? "T" : (this.domain.queryData.phantom == false) ? "F" : undefined,
-            "inspection":                  this.domain.queryData.inspection == true ? "T" : (this.domain.queryData.inspection == false) ? "F" : undefined,
-            "manuf":                       this.domain.queryData.manuf == true ? "T" : (this.domain.queryData.manuf == false) ? "F" : undefined,
-            "osp":                         this.domain.queryData.osp == true ? "T" : (this.domain.queryData.osp == false) ? "F" : undefined,
-            "nextOperationCode":           this.domain.queryData.nextOperationCode,
-            "nextOperationStepOrder":      this.domain.queryData.nextOperationStepOrder,
-            "nextOperationSubStepOrder":   this.domain.queryData.nextOperationSubStepOrder,
-            "dateOfOperationFrom":         this.domain.queryData.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryData.dateOfOperationFrom) : this.domain.queryData.dateOfOperationFrom,
-            "dateOfOperationTo":           this.domain.queryData.dateOfOperationTo ? dateToFrmtDate(this.domain.queryData.dateOfOperationTo) : this.domain.queryData.dateOfOperationTo,
-            "ncNumber":                    this.domain.queryData.ncNumber,
-            "operatorResponsible":         this.domain.queryData.operatorResponsible,
-            "defectCode":                  this.domain.queryData.defectCode,
-            "referenceDesignator":         this.domain.queryData.referenceDesignator,
-            "defectQuantity":              this.domain.queryData.defectQuantity,
-            "component":                   this.domain.queryData.component,
-            "supplier":                    this.domain.queryData.supplier,
-            "siteCode":                    this.domain.queryData.siteCode,
-            "project":                     this.domain.queryData.project,
-            "routingTempUsed":             this.domain.queryData.routingTempUsed,
-            "routingTempRev":              this.domain.queryData.routingTempRev,
-            "planner":                     this.domain.queryData.planner,
-            "dateReleasedFrom":            this.domain.queryData.dateReleasedFrom ? dateToFrmtDate(this.domain.queryData.dateReleasedFrom) : this.domain.queryData.dateReleasedFrom,
-            "dateReleasedTo":              this.domain.queryData.dateReleasedTo ? dateToFrmtDate(this.domain.queryData.dateReleasedTo) : this.domain.queryData.dateReleasedTo,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": this.domain.queryData.active ? "A" : "I",
+            "serialNumber": this.domain.queryData.serialNumber,
+            "dateCode": this.domain.queryData.dateCode,
+            "lotCode": this.domain.queryData.lotCode,
+            "heatCode": this.domain.queryData.heatCode,
+            "traceCode": this.domain.queryData.traceCode,
+            "partNumber": this.domain.queryData.partNumber,
+            "workOrder": this.domain.queryData.workOrder,
+            "prevWorkOrder": this.domain.queryData.prevWorkOrder,
+            "workCenter": this.domain.queryData.workCenter,
+            "factoryCode": this.domain.queryData.factoryCode,
+            "locationCode": this.domain.queryData.locationCode,
+            "toolNumber": this.domain.queryData.toolNumber,
+            "sequenceNumber": this.domain.queryData.sequenceNumber,
+            "operator": this.domain.queryData.operator,
+            "queueHours": this.domain.queryData.queueHours,
+            "partRevision": this.domain.queryData.partRevision,
+            "inspectionPartRevision": this.domain.queryData.inspectionPartRevision,
+            "operationCode": this.domain.queryData.operationCode,
+            "stepOrder": this.domain.queryData.stepOrder,
+            "subStepOrder": this.domain.queryData.subStepOrder,
+            "engineering":                 this.domain.queryData.engineering == true ? "T" : (this.domain.queryData.engineering == false) ? "F" !: undefined;
+            "manufacturing":               this.domain.queryData.manufacturing == true ? "T" : (this.domain.queryData.manufacturing == false) ? "F" !: undefined;
+            "phantom":                     this.domain.queryData.phantom == true ? "T" : (this.domain.queryData.phantom == false) ? "F" !: undefined;
+            "inspection":                  this.domain.queryData.inspection == true ? "T" : (this.domain.queryData.inspection == false) ? "F" !: undefined;
+            "manuf":                       this.domain.queryData.manuf == true ? "T" : (this.domain.queryData.manuf == false) ? "F" !: undefined;
+            "osp":                         this.domain.queryData.osp == true ? "T" : (this.domain.queryData.osp == false) ? "F" !: undefined;
+            "nextOperationCode": this.domain.queryData.nextOperationCode,
+            "nextOperationStepOrder": this.domain.queryData.nextOperationStepOrder,
+            "nextOperationSubStepOrder": this.domain.queryData.nextOperationSubStepOrder,
+            "dateOfOperationFrom": this.domain.queryData.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryData.dateOfOperationFrom) : this.domain.queryData.dateOfOperationFrom,
+            "dateOfOperationTo": this.domain.queryData.dateOfOperationTo ? dateToFrmtDate(this.domain.queryData.dateOfOperationTo) : this.domain.queryData.dateOfOperationTo,
+            "ncNumber": this.domain.queryData.ncNumber,
+            "operatorResponsible": this.domain.queryData.operatorResponsible,
+            "defectCode": this.domain.queryData.defectCode,
+            "referenceDesignator": this.domain.queryData.referenceDesignator,
+            "defectQuantity": this.domain.queryData.defectQuantity,
+            "component": this.domain.queryData.component,
+            "supplier": this.domain.queryData.supplier,
+            "siteCode": this.domain.queryData.siteCode,
+            "project": this.domain.queryData.project,
+            "routingTempUsed": this.domain.queryData.routingTempUsed,
+            "routingTempRev": this.domain.queryData.routingTempRev,
+            "planner": this.domain.queryData.planner,
+            "dateReleasedFrom": this.domain.queryData.dateReleasedFrom ? dateToFrmtDate(this.domain.queryData.dateReleasedFrom) : this.domain.queryData.dateReleasedFrom,
+            "dateReleasedTo": this.domain.queryData.dateReleasedTo ? dateToFrmtDate(this.domain.queryData.dateReleasedTo) : this.domain.queryData.dateReleasedTo,
             "dateCompletionScheduledFrom": this.domain.queryData.dateCompletionScheduledFrom ? dateToFrmtDate(this.domain.queryData.dateCompletionScheduledFrom) : this.domain.queryData.dateCompletionScheduledFrom,
-            "dateCompletionScheduledTo":   this.domain.queryData.dateCompletionScheduledTo ? dateToFrmtDate(this.domain.queryData.dateCompletionScheduledTo) : this.domain.queryData.dateCompletionScheduledTo,
-            "workOrderStatus":             this.domain.queryData.workOrderStatus,
-            "priority":                    this.domain.queryData.priority,
-            "workShift":                   this.domain.queryData.workShift,
-            "groupNumber":                 this.domain.queryData.groupNumber,
-            "nextWorkCenter":              this.domain.queryData.nextWorkCenter,
+            "dateCompletionScheduledTo": this.domain.queryData.dateCompletionScheduledTo ? dateToFrmtDate(this.domain.queryData.dateCompletionScheduledTo) : this.domain.queryData.dateCompletionScheduledTo,
+            "workOrderStatus": this.domain.queryData.workOrderStatus,
+            "priority": this.domain.queryData.priority,
+            "workShift": this.domain.queryData.workShift,
+            "groupNumber": this.domain.queryData.groupNumber,
+            "nextWorkCenter": this.domain.queryData.nextWorkCenter
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -358,7 +358,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     workOrderUpdated () {
         if (this.domain.queryData.workOrder) {
             let params: WorkOrderRequestDTO = {
-                "workOrder":    this.domain.queryData.workOrder,
+                "workOrder": this.domain.queryData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsQueryService.getWorkOrder(params).subscribe(data => {
@@ -418,7 +418,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     openProjectFindFormModal() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -505,7 +505,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -529,11 +529,11 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         if (this.domain.userData && this.domain.queryData.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.queryData.supplier
+                "supplier": this.domain.queryData.supplier
             };
             this.traceableElementTransactionsQueryService.validateSupplier(params).subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList || [];
-                this.domain.queryData.siteCode = "";
+                this.domain.siteCodeList = data.siteCodeList || [],
+                this.domain.queryData.siteCode = "",
                 if (this.domain.siteCodeList && this.domain.queryData.siteCode && this.domain.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }

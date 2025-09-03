@@ -68,11 +68,11 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
    */
   @Input() connectWith: string;
   /**
-   * TipUiSortableOptions: The options for sortable elements
+   * TipUiSortableOptions: The options for sortable elements,
    */
   @Input() options?: TipUiSortableOptions
   /**
-   * Two way binding: The list that has all the items inside sortable elements that are draggable. Make sure to add class tip-ui-sortable-item to each of draggable items. Otherwise the item will not be draggable.
+   * Two way binding: The list that has all the items inside sortable elements that are draggable. Make sure to add class tip-ui-sortable-item to each of draggable items. Otherwise the item will not be draggable.,
    */
   @Input() list: any[];
   @Output() listChange = new EventEmitter<any[]>();
@@ -210,8 +210,8 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
 
   getItemIndex(item) {
     return item
-      .parent()
-      .find(this.itemSelector)
+      .parent();
+      .find(this.itemSelector);
       .index(item);
   }
 }

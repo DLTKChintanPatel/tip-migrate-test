@@ -37,19 +37,19 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmDepartmentToApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: GDepartments;
-    vari: any[];
-    readOnly: boolean;
+    dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmDepartmentToApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: GDepartments,
+    vari: any[],
+    readOnly: boolean,
     relationGridInfo: CodeMaintenanceGridInfo<GDepartmentToAprovalRelationsDetailsDTO> = {};
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    editorPrepared: boolean;
-    gridConfig: TipGridConfig<GDepartmentToAprovalRelationsDetailsDTO>;
-    oldData: GDepartmentToAprovalRelationsDetailsDTO;
+    editorPrepared: boolean,
+    gridConfig: TipGridConfig<GDepartmentToAprovalRelationsDetailsDTO>,
+    oldData: GDepartmentToAprovalRelationsDetailsDTO,
     insertMultiple: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     mapSource: DataSource<GDepartmentToAprovalRelationsDetailsDTO, GDepartmentToAprovalRelationsDetailsDTO>;
@@ -93,7 +93,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     loadData() {
         if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord)) {
             let params : GDepartmentsRequestDTO = {
-                "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
+                "deptNumber": this.domain.currentSelectedRecord.deptNumber,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.dmDepartmentToApprovalRelationFormViewService.getGDepartmentToApprovalList(params).subscribe(data => {
@@ -122,7 +122,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     
     getMapsource(): DataSource<GDepartmentToAprovalRelationsDetailsDTO, GDepartmentToAprovalRelationsDetailsDTO> {
         return new DataSource({
-            "store":    this.domain.originalRelationGridData.slice(),
+            "store": this.domain.originalRelationGridData.slice(),
             "paginate": false
         });
     }
@@ -146,8 +146,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !self.domain.isViewOnly()
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -178,8 +178,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                 this.domain.currentRelationGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then(function (items) {
+                    this.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRelationGridResults = items;
                             if (!this.firstLoad) {
@@ -320,8 +319,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         // TODO: Fix hlog usage - $log.info("openInsertMultiple");
         this.insertMultiple = true;
         this.reassignFindForm
-        .loadComponent()
-        .then(element => {
+        .loadComponent().then(element => {
             element.showPersonApprovalFindForm(this.insertMultiple);
         });
     }
@@ -343,8 +341,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             this.insertMultiple = false;
             // TODO: Fix hlog usage - $log.info("insertMultiple: ", this.insertMultiple);
             this.reassignFindForm
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showPersonApprovalFindForm(this.insertMultiple);
             });
             this.domain.currentSelectedRelation = this.domain.currentRelationGridResults[rowIndex];
@@ -359,7 +356,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
 
     approvalGroupInsertMultiple(approvalGroupList) {
         approvalGroupList = approvalGroupList.map(row => {
-            row.approvalGroup = row.approver;
+            row.approvalGroup = row.approver,
             row.origBusinessUnit = row.businessUnit;
             row.deptNumber = this.domain.currentSelectedRecord.deptNumber;
             row.businessUnit = this.userData.businessUnit;
@@ -369,8 +366,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         });
         let params = {
             "relationList": approvalGroupList,
-            "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
-            "isNew":        true,
+            "deptNumber": this.domain.currentSelectedRecord.deptNumber,
+            "isNew": true,
             "businessUnit": this.userData.businessUnit
         };
         this.dmDepartmentToApprovalRelationFormViewService.updateGDepartmentToApprovalList(params).subscribe(data => {
@@ -413,9 +410,9 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     createNewRelation() {
         let newRecord = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "approvals":        'T',
-            "notification":     'T',
+            "businessUnit": this.userData.businessUnit,
+            "approvals": 'T',
+            "notification": 'T'
         };
         this.domain.originalRelationGridData.push(newRecord);
         this.domain.currentRelationGridResults.push(newRecord);
@@ -440,7 +437,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     deleteRelation() {
         let params = {
             "gdepartmentToAprovalsPk": this.domain.currentSelectedRelation.gdepartmentToAprovalsPk,
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         let gdepartmentToAprovalsPk = this.domain.currentSelectedRelation.gdepartmentToAprovalsPk;
         this.dmDepartmentToApprovalRelationFormViewService.deleteGDeptToApprovalRecord(params).subscribe(data => {
@@ -469,8 +466,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     saveChanges() {
         let params = {
             "relationList": [ this.domain.currentSelectedRelation ],
-            "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
-            "isNew":        this.domain.newRecord ? true : false,
+            "deptNumber": this.domain.currentSelectedRecord.deptNumber,
+            "isNew": this.domain.newRecord ? true : false,
             "businessUnit": this.userData.businessUnit
         };
 

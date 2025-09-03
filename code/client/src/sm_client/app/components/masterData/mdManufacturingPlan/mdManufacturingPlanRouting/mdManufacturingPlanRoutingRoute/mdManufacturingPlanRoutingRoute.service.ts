@@ -7,7 +7,7 @@ import { RoutingUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdManufacturingPlanRoutingRouteService {
     angularDataService: AngularDataService;

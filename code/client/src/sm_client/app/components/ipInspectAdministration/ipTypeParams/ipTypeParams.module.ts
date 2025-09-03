@@ -39,7 +39,7 @@ import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsU
         IpTypeParamsReportSetupModule,
         IpTypeParamsUiConfigModule,
         IpTypeParams
-    ],
+    ]
 })
 class IpTypeParamsModule { }
 

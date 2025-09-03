@@ -34,7 +34,7 @@ import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransa
   }
 ]),
         AssetTransactionComponent
-    ],
+    ]
 })
 
 class AssetTransactionModule { }

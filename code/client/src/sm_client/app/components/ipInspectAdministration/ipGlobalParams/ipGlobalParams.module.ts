@@ -39,7 +39,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
   }
 ]),
         IpGlobalParams
-    ],
+    ]
 })
 class IpGlobalParamsModule {};
 

@@ -16,52 +16,52 @@ export class SecurityGroupListService {
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
         {
-            "id":        'securityGroup',
+            "id": 'securityGroup',
             "alignment": 'center',
             "dataField": 'securityGroup',
-            "caption":   lang.SECURITY_GROUP
+            "caption": lang.SECURITY_GROUP
         },
         {
-            "id":        'securityDesc',
+            "id": 'securityDesc',
             "alignment": 'center',
             "dataField": 'securityDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         },
         {
-            "id":        'allowMaintainPublicGrids',
+            "id": 'allowMaintainPublicGrids',
             "alignment": 'center',
             "dataField": 'allowMaintainPublicGrids',
-            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS,
-            "dataType":  'boolean'
+            "caption": lang.MANAGE_PUBLIC_GRID_SETTINGS,
+            "dataType": 'boolean'
         },
         {
-            "id":                 'primarySecGroup',
-            "alignment":          'center',
-            "dataField":          'primarySecGroup',
-            "caption":            lang.PRIMARY_ITEM_MASTER_UI,
+            "id": 'primarySecGroup',
+            "alignment": 'center',
+            "dataField": 'primarySecGroup',
+            "caption": lang.PRIMARY_ITEM_MASTER_UI,
             "calculateCellValue": (data) => {
                 let cellValue = (data.primarySecGroup == 'T') ? true : false;
                 return cellValue;
-            },
+            }
         },
         {
-            "id":        'whoModified',
+            "id": 'whoModified',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY
+            "caption": lang.REVISED_BY
         },
         {
-            "id":        'dateModified',
+            "id": 'dateModified',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "caption":   lang.DATE_REVISED,
-            "dataType":  'datetime'
+            "caption": lang.DATE_REVISED,
+            "dataType": 'datetime'
         },
         {
-            "id":        'licForViewOnlyAccess',
+            "id": 'licForViewOnlyAccess',
             "alignment": 'center',
             "dataField": 'licForViewOnlyAccess',
-            "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS
+            "caption": lang.LICENSED_FOR_VIEW_ONLY_ACCESS
         }];
         return columns;
     }
@@ -70,22 +70,22 @@ export class SecurityGroupListService {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption": lang.BUSINESS_UNIT
         },
         {
             "alignment": 'center',
             "dataField": 'allowAccess',
-            "caption":   lang.ALLOW_ACCESS
+            "caption": lang.ALLOW_ACCESS
         },
         {
             "alignment": 'center',
             "dataField": 'securityGroup',
-            "caption":   lang.SECURITY_GROUP
+            "caption": lang.SECURITY_GROUP
         },
         {
             "alignment": 'center',
             "dataField": 'securityDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         }
         ];
         return columns;
@@ -95,42 +95,42 @@ export class SecurityGroupListService {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang.REVISED_BY
+            "caption": lang.REVISED_BY
         },
         {
             "alignment": 'center',
             "dataField": 'dateRevised',
-            "caption":   lang.DATE_REVISED,
-            "dataType":  'datetime'
+            "caption": lang.DATE_REVISED,
+            "dataType": 'datetime'
         },
         {
             "alignment": 'center',
             "dataField": 'securityGroup',
-            "caption":   lang.SECURITY_GROUP
+            "caption": lang.SECURITY_GROUP
         },
         {
             "alignment": 'center',
             "dataField": 'securityDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'managePublicGridSettings',
-            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS
+            "caption": lang.MANAGE_PUBLIC_GRID_SETTINGS
         },
         {
-            "alignment":          'center',
-            "dataField":          'primarySecGroup',
-            "caption":            lang.PRIMARY_ITEM_MASTER_UI,
+            "alignment": 'center',
+            "dataField": 'primarySecGroup',
+            "caption": lang.PRIMARY_ITEM_MASTER_UI,
             "calculateCellValue": (data) => {
                 let cellValue = (data.primarySecGroup == 'T') ? true : false;
                 return cellValue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'recordStatus',
-            "caption":   lang.RECORD_STATUS
+            "caption": lang.RECORD_STATUS
         }
         ];
         return columns;

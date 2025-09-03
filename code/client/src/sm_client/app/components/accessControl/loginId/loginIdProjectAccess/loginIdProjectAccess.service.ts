@@ -17,40 +17,40 @@ export class LoginIdProjectAccessService {
 
         let columns: TipGridColumn[] = [
             {
-                "id":           'project',
-                "alignment":    'center',
-                "dataField":    'project',
-                "caption":      lang.PROJECT,
+                "id": 'project',
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption": lang.PROJECT,
                 "allowEditing": false
             },
             {
-                "id":           'contract',
-                "alignment":    'center',
-                "dataField":    'contract',
-                "caption":      lang.CONTRACT,
+                "id": 'contract',
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption": lang.CONTRACT,
                 "allowEditing": false
             },
             {
-                "id":           'priorityRating',
-                "alignment":    'center',
-                "dataField":    'priorityRating',
-                "caption":      lang.PRIORITY,
+                "id": 'priorityRating',
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption": lang.PRIORITY,
                 "allowEditing": false
             },
             {
-                "id":           'whoModified',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "id": 'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false
             },
             {
-                "id":                 'dateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "dataType":           'datetime'
+                "id": 'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "dataType": 'datetime'
             }
         ];
         return columns;
@@ -62,33 +62,33 @@ export class LoginIdProjectAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "dataType":           'datetime',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'datetime'
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "caption": lang.PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'recordStatus',
-                "caption":   lang.RECORD_STATUS
+                "caption": lang.RECORD_STATUS
             }
         ];
 
@@ -100,27 +100,27 @@ export class LoginIdProjectAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectAccess',
-                "caption":   lang.PROJECT_ACCESS
+                "caption": lang.PROJECT_ACCESS
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   lang.PRIORITY
+                "caption": lang.PRIORITY
             }
         ];
 
@@ -129,7 +129,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccess(params)
+            .getLoginIdProjectAccess(params);
              .pipe(
                 map(response => response.body)
              )
@@ -137,7 +137,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccessAuditTrail(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccessAuditTrail(params)
+            .getLoginIdProjectAccessAuditTrail(params);
             .pipe(
                 map(response => response.body)
              )
@@ -145,7 +145,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccessAllBusinessUnits(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccessAllBusinessUnits(params)
+            .getLoginIdProjectAccessAllBusinessUnits(params);
             .pipe(
                 map(response => response.body)
              )
@@ -154,8 +154,8 @@ export class LoginIdProjectAccessService {
     addProjectAccess(newProjectAccessList: ProjectAccessLoginIdDTO[], loginId: string) {
         const promises = newProjectAccessList.map(projectAccess => {
             return firstValueFrom(this.angularDataservice.addLoginIdProjectAccess({
-                "loginId":       loginId,
-                "project":      projectAccess.project
+                "loginId": loginId,
+                "project": projectAccess.project
             }).pipe( map(response => response.body)));
         });
 

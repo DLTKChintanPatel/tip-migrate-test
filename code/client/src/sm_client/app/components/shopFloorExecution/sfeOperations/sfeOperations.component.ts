@@ -163,7 +163,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     // priorStepOrdersIncomplete ( row ) {
     //     if ( row && this.workOrderOperationsList && this.workOrderOperationsList.length > 1 ) {
     //         let selectedRowIndex = this.workOrderOperationsList.indexOf( row );
-    //         for ( let i = 0;i < selectedRowIndex;i++ ) {
+    //         for (let i = 0; i < selectedRowIndex; i++) {
     //             if ( this.workOrderOperationsList[i].operationStatus != "C" ) {
     //                 break;
     //             }
@@ -186,7 +186,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
                 }
                 break;
             }
-            default:
+            default:;
                 break;
         }
         return true;

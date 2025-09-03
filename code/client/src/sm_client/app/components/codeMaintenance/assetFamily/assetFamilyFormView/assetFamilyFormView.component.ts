@@ -30,14 +30,14 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetFamilyFormViewService: AssetFamilyFormViewService;
-    angularDataService: AngularDataService;
-    domain: AssetFamilyDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAssetFamilyRecord: any;
-    record: any;
-    vari: any[];
+    assetFamilyFormViewService: AssetFamilyFormViewService,
+    angularDataService: AngularDataService,
+    domain: AssetFamilyDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAssetFamilyRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -56,13 +56,13 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         this.record = {};
 
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }
@@ -101,7 +101,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 ...this.record,
                 activateFreqAdj: this.activateFreqAdj ? 'T' : 'F',
                 rstatus: this.domain.newRecord ? "A" : this.record.status,
-                isNew:  this.domain.newRecord,
+                isNew: this.domain.newRecord
             };
             if (params.revision) {
                  params.revision++;
@@ -114,7 +114,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 params.reqCalAdjustment = 'N';
             }
             this.assetFamilyFormViewService.saveOrUpdateAssetFamily(params).subscribe(data => {
-                let self = this;
+                let self = this,
                 console.log(data);
                 if (data?.message) {
                     let message = data.message;
@@ -145,8 +145,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -154,8 +154,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

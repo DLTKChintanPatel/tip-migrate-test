@@ -86,67 +86,67 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
-    vari: any;
-    thisScope: CopyMultiNcFormComponent;
-    fromModuleScreen: string;
-    enums: Enums;
-    cmnfMainGrid: any;
-    cmnfLineGrid: any;
-    copyMultiNcListGridContainer: string;
-    copyMultiNcListLineGridContainer: string;
-    copyMultiNcListGridConfig: TipGridConfig<any>;
-    copyMultiNcListLineGridConfig: TipGridConfig<any>;
-    readyToExit: boolean;
-    purchasingDetailGridContainer: string;
-    purchasingDetailGenericName: string;
-    purchasingDetailGridConfig: TipGridConfig<any>;
-    workOrderMRUValues: any[];
-    partNumberMRUValues: any[];
-    customerNumberMRUValues: any[];
-    receiverNumberMRUValues: any[];
-    workCenterMRUValues: any[];
+    name: string,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
+    vari: any,
+    thisScope: CopyMultiNcFormComponent,
+    fromModuleScreen: string,
+    enums: Enums,
+    cmnfMainGrid: any,
+    cmnfLineGrid: any,
+    copyMultiNcListGridContainer: string,
+    copyMultiNcListLineGridContainer: string,
+    copyMultiNcListGridConfig: TipGridConfig<any>,
+    copyMultiNcListLineGridConfig: TipGridConfig<any>,
+    readyToExit: boolean,
+    purchasingDetailGridContainer: string,
+    purchasingDetailGenericName: string,
+    purchasingDetailGridConfig: TipGridConfig<any>,
+    workOrderMRUValues: any[],
+    partNumberMRUValues: any[],
+    customerNumberMRUValues: any[],
+    receiverNumberMRUValues: any[],
+    workCenterMRUValues: any[],
     supplierMRUValues: any[];
     ncCounter = 1;
-    newNcList: any[];
-    typeCodeList: any[];
+    newNcList: any[],
+    typeCodeList: any[],
     newNcListLines: Map<any, any>;
-    cmnfListIdx: number;
-    newNc: any;
+    cmnfListIdx: number,
+    newNc: any,
     newNcLines: any[];
     redBorder = {};
-    cmnfSelectedRow: any;
-    changed: boolean;
-    userAcceptedAllWarnings: boolean;
-    pheight: any;
-    ncDateCreat: any;
-    dueDate: any;
+    cmnfSelectedRow: any,
+    changed: boolean,
+    userAcceptedAllWarnings: boolean,
+    pheight: any,
+    ncDateCreat: any,
+    dueDate: any,
     idDisplayMap: Map<string, string>;
-    wh: number;
-    domain: any;
-    processCodeList: any;
-    typeCode: NcTypeExtDTO;
-    lastType: string;
-    useDisToTypRel: string;
-    dispCodeList: DispositionCodeResponseDTO[];
-    useCcToTypeRel: string;
-    causeCodeList: GCauseCodes[];
-    defectUse: string;
-    lastDefectUse: string;
-    defRes: Observable<HttpResponse<GDefectCodesListDTO>>;
-    useDefToTypRel: string;
-    warningMessage: string;
-    defectCodeList: GDefectCodes[];
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[];
-    yesnoChoice: string;
-    cmnfCurrentLines: any;
-    typeCodeValue: string;
-    purchasingDetailsData: PurchasingDetailReceipt[];
+    wh: number,
+    domain: any,
+    processCodeList: any,
+    typeCode: NcTypeExtDTO,
+    lastType: string,
+    useDisToTypRel: string,
+    dispCodeList: DispositionCodeResponseDTO[],
+    useCcToTypeRel: string,
+    causeCodeList: GCauseCodes[],
+    defectUse: string,
+    lastDefectUse: string,
+    defRes: Observable<HttpResponse<GDefectCodesListDTO>>,
+    useDefToTypRel: string,
+    warningMessage: string,
+    defectCodeList: GDefectCodes[],
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[],
+    yesnoChoice: string,
+    cmnfCurrentLines: any,
+    typeCodeValue: string,
+    purchasingDetailsData: PurchasingDetailReceipt[],
     operationFindFormParams: any;
     @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
     @ViewChild('copyMultiNcWarningMess') copyMultiNcWarningMess: ElementRef;
@@ -158,7 +158,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
     @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    siteCodeList: string[];
+    siteCodeList: string[],
     partCriticalityList: { id: string; name: string; }[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
@@ -267,8 +267,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.changed = false;
         this.userAcceptedAllWarnings = false;
         this.pheight = {
-            'height': '500px',
-            'overflow': 'auto'
+            'height'!: '500px';
+            'overflow'!: 'auto';
         };
         this.ncDateCreat = null;
         this.dueDate = null;
@@ -293,7 +293,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 params.modLinkFrom = "";
                 params.typeSrClass = "";
                 let promise1 =  new Promise<void>(resolve =>{
-                    firstValueFrom(this.angularDataService.getNcTypeList(params)
+                    firstValueFrom(this.angularDataService.getNcTypeList(params);)
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getNcTypeList", data);
                         if (data.message) {
@@ -301,7 +301,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                             showModal(this.copyMultiNcWarningMess.nativeElement);
                         } else {
                             data.ncTypeList = data.ncTypeList.filter(ncType => {
-                                return ncType.appliesToMultipleNc === "T";
+                                return ncType.appliesToMultipleNc === "T"
                             });
                             this.domain.typeCodeList = data.ncTypeList;
                             this.typeCodeList = data.ncTypeList;
@@ -314,7 +314,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.processCodeList = this.domain.processCodeList;
             if (!this.processCodeList) {
                 let promise2 = new Promise<void>(resolve => {
-                    firstValueFrom(this.angularDataService.getSrProcessCodes()
+                    firstValueFrom(this.angularDataService.getSrProcessCodes();)
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getSrProcessCodes", data);
                         if (data.message) {
@@ -331,12 +331,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             }
 
             this.partCriticalityList = [ {
-                "id":   '',
+                "id": '',
                 "name": ''
             } ];
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "rstatus":      'A'
+                "rstatus": 'A'
             };
             let promise3 = new Promise<void>(resolve => {
                 let partCriticalityPromise: Promise<any> = firstValueFrom(this.angularDataService.listPartCriticalities(params).pipe(map(response => response.body)));
@@ -344,9 +344,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     if (data.partCriticalityList) {
                         data.partCriticalityList.forEach(code => {
                             let item = {
-                                "id":   code.partCriticalityCode,
+                                "id": code.partCriticalityCode,
                                 "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
-                            };
+                            },
                             this.partCriticalityList.push(item);
                         });
                         this.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
@@ -358,8 +358,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
             let h = Math.round((this.wh - 180) * .75) + 'px';
             this.pheight = {
-                'height': h,
-                'overflow': 'auto'
+                'height'!: h;
+                'overflow'!: 'auto';
             };
             // TODO: Fix hlog usage - $log.info("pheight", this.pheight);
             return Promise.all(promises);
@@ -450,7 +450,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     ncTypeChanged() {
-        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue)
+        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue);
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
@@ -485,7 +485,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.businessUnit = this.userData.businessUnit;
             params.useRelation = this.typeCode.useCcToTypeRel;
             params.typeCode = this.newNc.ncType;
-            this.angularDataService.getCauseCodesForNcType(params)
+            this.angularDataService.getCauseCodesForNcType(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getCauseCodesForNcType ", data);
                     if (data.message) {
@@ -525,7 +525,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     params.processCode = this.newNc.processCode;
                     this.defRes = this.angularDataService.getDefectCodesBasedOnProcCodeForNc(params);
                     break;
-                case "useDefToTypRel": // flows into default
+                case "useDefToTypRel": // flows into default,
                 default:
                     let request: SimpleCodeRequestDTO = {};
                     request.loginid = this.userData.loginId;
@@ -586,11 +586,11 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNc && this.newNc.ncSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.newNc.ncSupplier
+                "supplier": this.newNc.ncSupplier
             };
             let tempSiteCode = this.newNc.siteCode;
             this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.newNc.siteCode = tempSiteCode;
                 if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
                     this.newNc.siteCode = "";
@@ -923,10 +923,10 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     softWarningMessageClickYes() {
         switch (this.yesnoChoice) {
-            case 'delete':
+            case 'delete':;
                 this.deleteNC();
                 break;
-            case 'cancel':
+            case 'cancel':;
                 this.cancelChanges();
                 break;
             case 'message': {
@@ -937,17 +937,17 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 this.showNextWarningMessage();
                 break;
             }
-            case 'endSession':
+            case 'endSession':;
                 //TODO export report to
                 this.readyToExit = true;
                 if (this.cmnfMainGrid) {
                     this.cmnfMainGrid.exportToExcel(false);
                 }
                 break;
-            case 'cancelSession':
+            case 'cancelSession':;
                 this.allDone();
                 break;
-            default:
+            default:;
                 break;
         }
         this.yesnoChoice = "";
@@ -955,13 +955,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     softWarningMessageClickNo() {
         switch (this.yesnoChoice) {
-            case 'message':
+            case 'message':;
                 this.doFocus();
                 break;
-            case 'endSession':
+            case 'endSession':;
                 this.allDone();
                 break;
-            default:
+            default:;
                 break;
         }
         this.yesnoChoice = "";
@@ -1113,7 +1113,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         } 
         
         requiredFields.forEach(key => {
-            this.redBorder[key] = true;
+            this.redBorder[key] = true
         });
     }
 
@@ -1249,7 +1249,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             "ncList": createArr
         };
 
-        this.angularDataService.ncMultiCreate(params)
+        this.angularDataService.ncMultiCreate(params);
             .pipe(map(response => response.body)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("ncMultiCreate results: ", data);
             if (data.message) {
@@ -1648,9 +1648,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding': false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1700,9 +1700,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding': false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         }
         return gridConfig;
     }
@@ -1938,7 +1938,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "description": this.newNc.workCenterDesc,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.findWorkCenterList(params)
+            this.angularDataService.findWorkCenterList(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1962,7 +1962,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "workCenter": this.newNc.workCenter,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.findWorkCenterList(params)
+            this.angularDataService.findWorkCenterList(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1989,7 +1989,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "poNumber": ncRecord.ncPo,
                 "poLine": ncRecord.ncLn
             };
-            this.angularDataService.getPurchasingDetailForByReceiver(params)
+            this.angularDataService.getPurchasingDetailForByReceiver(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -2023,83 +2023,83 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption": lang.RECEIVER_NUMBER,
+                "caption": lang.RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption": lang.PO_NUMBER,
+                "caption": lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption": lang.PO_LINE,
+                "caption": lang.PO_LINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
                 "dataType": 'date',
-                "caption": lang.DATE_RECEIVED,
+                "caption": lang.DATE_RECEIVED
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionType',
-                "caption": lang.TRANSACTION_TYPE,
+                "caption": lang.TRANSACTION_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption": lang.PROJECT,
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'poDistributionId',
-                "caption": lang.PO_DISTRIBUTION_ID,
+                "caption": lang.PO_DISTRIBUTION_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectId',
-                "caption": lang.PROJECT_ID,
+                "caption": lang.PROJECT_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskId',
-                "caption": lang.TASK_ID,
+                "caption": lang.TASK_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption": lang.LOT_QUANTITY,
+                "caption": lang.LOT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOrdered',
-                "caption": lang.QUANTITY_ORDERED,
+                "caption": lang.QUANTITY_ORDERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDelivered',
-                "caption": lang.QUANTITY_DELIVERED,
+                "caption": lang.QUANTITY_DELIVERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
-                "caption": lang.QUANTITY_CANCELED,
+                "caption": lang.QUANTITY_CANCELED
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostMrpType',
-                "caption": lang.HOST_MRP_TYPE,
+                "caption": lang.HOST_MRP_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostLastImportDate',
-                "caption": lang.HOST_LAST_IMP_DATE,
+                "caption": lang.HOST_LAST_IMP_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption": lang.HOST_ORGANIZATION,
+                "caption": lang.HOST_ORGANIZATION
             }
         ];
         return columns;
@@ -2190,7 +2190,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         });
        
         requiredFields.forEach(key => {
-            this.redBorder[key] = true;
+            this.redBorder[key] = true
         });
     }
 }

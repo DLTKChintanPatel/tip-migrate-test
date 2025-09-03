@@ -24,7 +24,7 @@ import { ImportExportBuSettingsComponent } from "./importExportBuSettings.compon
         RouterModule,
         ExportImportLogModule,
         ImportExportBuSettingsComponent
-    ],
+    ]
 })
 
 export class ImportExportBuSettingsModule {  }

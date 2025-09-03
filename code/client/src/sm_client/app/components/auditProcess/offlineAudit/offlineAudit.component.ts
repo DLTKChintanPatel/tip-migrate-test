@@ -26,8 +26,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         FormsModule
     ],})
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    isRecordViewOnly: boolean;
-    amsn: number;
+    isRecordViewOnly: boolean,
+    amsn: number,
     indexedDB: any;
 
     constructor(private offlineAuditService: OfflineAuditService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, private renderer2: Renderer2, private router: Router) {
@@ -115,13 +115,13 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
                 getRemarks.onsuccess = (m) => {
                     let params: SaveAuditRequestDTO = {
-                        "loginId":          _this.userData.loginId,
-                        "businessUnit":     getCriteria.result.auditRecord.businessUnit,
-                        "amSn":             getCriteria.result.auditRecord.amsn,
-                        "inspMtsn":         getCriteria.result.auditRecord.inspMtsn,
+                        "loginId": _this.userData.loginId,
+                        "businessUnit": getCriteria.result.auditRecord.businessUnit,
+                        "amSn": getCriteria.result.auditRecord.amsn,
+                        "inspMtsn": getCriteria.result.auditRecord.inspMtsn,
                         "auditRemarksText": m.target.result.text,
-                        "memoChanged":      m.target.result.isMemoChanged,
-                        "attachmentGrp":    getCriteria.result.auditRecord.attachmentGrp
+                        "memoChanged": m.target.result.isMemoChanged,
+                        "attachmentGrp": getCriteria.result.auditRecord.attachmentGrp
                     };
 
                     _this.offlineAuditService.saveAuditRecord(params).subscribe(data =>{
@@ -130,7 +130,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]))
+                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
@@ -159,22 +159,21 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             var getCriteria = store.get("criteria");
 
             getCriteria.onsuccess = (c) => {
-                for (let i = 0;i < getCriteria.result.criteriaDetailsResponseListDTO.length;i++) {
+                for (let i = 0; i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
                     let params: UpdateCriteriaRequestDTO = {
-                        "amsn":                getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
-                        "critSn":              getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
-                        "critCode":            getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode,
-                        "critType":            getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critType,
-                        "passFailCode":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.pfCode,
-                        "operationStatus":     getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus,
-                        "caRequired":          getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired,
-                        "resultMtsn":          getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn,
-                        "resultMemoText":      getCriteria.result.criteriaDetailsResponseListDTO[i].memo.resultText,
+                        "amsn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
+                        "critSn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
+                        "critCode": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode,
+                        "critType": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critType,
+                        "passFailCode": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.pfCode,
+                        "operationStatus": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus,
+                        "caRequired": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired,
+                        "resultMtsn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn,
+                        "resultMemoText": getCriteria.result.criteriaDetailsResponseListDTO[i].memo.resultText,
                         "resultAttachmentGrp": getCriteria.result.criteriaDetailsResponseListDTO[i].attachmentGrp,
-                        "businessUnit":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
+                        "businessUnit": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
                     };
-                    _this.offlineAuditService.saveCriteriaRow(params)
-                        .subscribe(data => {
+                    _this.offlineAuditService.saveCriteriaRow(params).subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
                                 showModal('#warningMess');
@@ -203,12 +202,12 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
             getIdentification.onsuccess = () => {
                 let request: AuditIdentificationRequestDTO = {
-                    "amSn":          getIdentification.result.amRecord.amsn,
-                    "auditTypeRev":  getIdentification.result.amRecord.auditTypeRev,
-                    "loginId":       _this.userData.loginId,
-                    "businessUnit":  getIdentification.result.amRecord.businessUnit,
+                    "amSn": getIdentification.result.amRecord.amsn,
+                    "auditTypeRev": getIdentification.result.amRecord.auditTypeRev,
+                    "loginId": _this.userData.loginId,
+                    "businessUnit": getIdentification.result.amRecord.businessUnit,
                     "auditTypeCode": getIdentification.result.amRecord.auditType,
-                    "lockRecord":    false
+                    "lockRecord": false
                 };
                 if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
                     _this.offlineAuditService.getAuditIdentificationData(request)
@@ -254,13 +253,12 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                 for (let i = 0; i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
                     //get updated Memo
                     let resultMemoReqDto: MemoRequestDTO = {
-                        "mtsn":         getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
+                        "mtsn": getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
                         "businessUnit": getCriteria.result.auditRecord.businessUnit
                     };
                     if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-                        _this.offlineAuditService.getMemoText(resultMemoReqDto)
-                            .subscribe(data => {
-                                let appendedMemo = data.text;
+                        _this.offlineAuditService.getMemoText(resultMemoReqDto).subscribe(data => {
+                                let appendedMemo = data.text,
                                 let timestamp = "<" + _this.userData.loginId + "> on " + Date();
                                 appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
 
@@ -286,8 +284,8 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     unlockAudit(cleanup: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "amSn":         this.amsn
+            "loginId": this.userData.loginId,
+            "amSn": this.amsn
         };
         this.offlineAuditService.unlockAudit(params, cleanup).subscribe();
     }
@@ -296,25 +294,25 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 switch (transitionInfo.goingToState) {
-                    case "app.auditprocess.auditidentification":
-                    case "app.auditprocess.offlineAudit":
+                    case "app.auditprocess.auditidentification":;
+                    case "app.auditprocess.offlineAudit":;
                         break;
-                    default:
+                    default:;
                         this.unlockAudit(false);
                         break;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockAudit(true);
                 doLogout = true;

@@ -27,11 +27,11 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
     ]
 })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
-    domain : CauseCodeDomain;
-    angularDataService : AngularDataService;
-    causeCodeService : CauseCodeService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
+    domain !: CauseCodeDomain;
+    angularDataService !: AngularDataService;
+    causeCodeService !: CauseCodeService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
     navigationService : NavigationService;
 
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
@@ -72,14 +72,13 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     saveData(record) {
         let params: CauseCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "causeRecord":    record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "causeRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.causeCodeService.saveUpdateCauseCode( params )
-            .subscribe( data => {
+        this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -128,8 +127,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.deleteSegment();
                     }
@@ -137,15 +135,14 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     }
     deleteSegment() {
         let params: CauseCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "causeRecord":    this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "causeRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.causeRecord.RStatus = "I";
 
-        this.causeCodeService.saveUpdateCauseCode( params )
-            .subscribe( data => {
+        this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -160,19 +157,17 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: CauseCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "causeRecord":    this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "causeRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.causeRecord.RStatus = "A";
 
-                    this.causeCodeService.saveUpdateCauseCode( params )
-                        .subscribe( data => {
+                    this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);

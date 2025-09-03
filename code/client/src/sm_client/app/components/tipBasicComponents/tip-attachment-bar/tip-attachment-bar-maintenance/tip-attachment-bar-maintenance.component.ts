@@ -37,10 +37,10 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
   @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
   maintenanceVisible: boolean = false;
-  popOverPosition: PositionConfig;
+  popOverPosition: PositionConfig,
   showDelete: boolean = false;
-  maintenanceType: TipAttachmentMaintenanceType;
-  userData: any;
+  maintenanceType: TipAttachmentMaintenanceType,
+  userData: any,
   businessUnitObj: any;
   selectedAttachment?: ExtendedTipAttachment;
   forFileUrl: boolean= false;
@@ -93,7 +93,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   }
   
   closeMaintenanceMenu() {
-    console.log("closed")
+    console.log("closed");
     this.maintenanceVisible = false
     this.setDefaults();
   }
@@ -107,9 +107,8 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
     params.updateKind = "Delete";
     params.moduleType = this.settings.moduleType;
     this.closeMaintenanceMenu();
-    this.attachmentService.updateAttachment(params)
-      .subscribe(response => {
-        params.attachmentGrp = response.body.attachmentGrp;
+    this.attachmentService.updateAttachment(params).subscribe(response => {
+        params.attachmentGrp = response.body.attachmentGrp,
         this.selectedAttachment = null;
         this.deleteAttachment.emit(this.attachmentService.convertUploadRequestToExtendedAttachment(params));
       });
@@ -137,7 +136,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   }
 
   saveAttachmentTrigger($event) {
-    this.saveAttachment.emit($event)
+    this.saveAttachment.emit($event);
   }
 
 }

@@ -30,10 +30,10 @@ export class ProductSubGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProductSubGroupFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class ProductSubGroupFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'productSubGroupFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class ProductSubGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
-                "caption":   this.lang.PRODUCT_SUB_GROUP
+                "caption": this.lang.PRODUCT_SUB_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroupDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESSS_UNIT
+                "caption": this.lang.BUSINESSS_UNIT
             }
         ];
 
@@ -87,9 +87,9 @@ export class ProductSubGroupFindFormComponent implements OnInit {
 
         let params : FindFormProductGroupRequestDTO = {
             "productGroup": this.findFormData.productSubGroup,
-            "description":  this.findFormData.description,
+            "description": this.findFormData.description,
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
+            "rStatus": 'A'
         };
 
         this.angularDataService.getProductSubGroupList(params).subscribe(data => {
@@ -104,7 +104,7 @@ export class ProductSubGroupFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

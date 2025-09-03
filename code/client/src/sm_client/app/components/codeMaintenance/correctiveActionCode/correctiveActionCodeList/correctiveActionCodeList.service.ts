@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class CorrectiveActionCodeListService {
     angularDataService: AngularDataService;
@@ -16,53 +16,53 @@ export class CorrectiveActionCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'correctiveActionCodeListGrid1',
+				"id": 'correctiveActionCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'correctCode',
-                "caption":   lang["CORRECTIVE_ACTION_CODE"]
+                "caption": lang["CORRECTIVE_ACTION_CODE"]
             },
             {
-				"id":	'correctiveActionCodeListGrid2',
+				"id": 'correctiveActionCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'correctLongDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'correctiveActionCodeListGrid3',
-                "alignment":          'center',
-                "dataField":          'appliesToFracas',
-                "caption":            lang["APPLIES_TO_FRACAS"],
+				"id": 'correctiveActionCodeListGrid3',
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption": lang["APPLIES_TO_FRACAS"],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'caTrace',
-                "caption":            lang["APPLIES_TO_CA"],
+                "alignment": 'center',
+                "dataField": 'caTrace',
+                "caption": lang["APPLIES_TO_CA"],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.caTrace == 'T' || data.caTrace == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'chTrace',
-                "caption":            lang["APPLIES_TO_CH"],
+                "alignment": 'center',
+                "dataField": 'chTrace',
+                "caption": lang["APPLIES_TO_CH"],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.chTrace == 'T' || data.chTrace == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'ncTrace',
-                "caption":            lang["APPLIES_TO_NC"],
+                "alignment": 'center',
+                "dataField": 'ncTrace',
+                "caption": lang["APPLIES_TO_NC"],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.ncTrace == 'T' || data.ncTrace == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             // {
             //     "alignment":          'center',
@@ -76,19 +76,19 @@ export class CorrectiveActionCodeListService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"],
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"],
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             }
         ];
         return columns;

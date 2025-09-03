@@ -11,7 +11,7 @@ import { TipQaUiDropDownComponent  } from './tip-qa-ui-drop-down.component';
     ],
     exports: [
         TipQaUiDropDownComponent
-    ],
+    ]
 })
 class TipQaUiDropDownModule { }
 

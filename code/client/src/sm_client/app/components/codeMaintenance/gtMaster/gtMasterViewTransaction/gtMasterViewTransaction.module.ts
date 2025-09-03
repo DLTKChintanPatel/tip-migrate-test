@@ -31,7 +31,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
         GtMasterViewTransactionComponent
-    ],
+    ]
 })
 
 class GtMasterViewTransactionModule {};

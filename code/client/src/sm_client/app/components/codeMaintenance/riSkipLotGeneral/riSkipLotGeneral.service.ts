@@ -5,7 +5,7 @@ import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiSkipLotGeneralService {

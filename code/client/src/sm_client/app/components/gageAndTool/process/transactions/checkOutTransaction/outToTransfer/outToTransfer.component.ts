@@ -30,12 +30,12 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     FormsModule,
     CommonModule,
         DxHtmlEditorModule,    TipDateFieldComponent
-  ],
+  ]
     
 })
 
 export class OutToTransferComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtTypeStockRoomList: AcGtAccess[];
+    gtTypeStockRoomList: AcGtAccess[],
     selectedAssetTypeAndStockRoom: AcGtAccess;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -92,12 +92,11 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
 
     loadToolTypeStockRoomCombination(): void {
         let params: SecGrpRelListRequestDTO = {
-            "businessUnit":      this.userData.businessUnit,
-            "securityGroup":     this.userData.securityGroups[0],
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.userData.securityGroups[0],
             "securityGroupList": this.userData.securityGroups
         };
-        this.outToTransferService.getSecGrpToGtTypeRelList(params)
-            .subscribe(data => {
+        this.outToTransferService.getSecGrpToGtTypeRelList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

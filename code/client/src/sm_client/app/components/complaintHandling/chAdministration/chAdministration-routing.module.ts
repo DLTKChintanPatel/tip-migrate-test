@@ -45,7 +45,7 @@ const routes: Routes = [
         path: 'letter-type',
         loadChildren: () => import('./chModuleSetup/chLetterType/chLetterType-routing.module').then(m => m.ChLetterTypeRoutingModule)
       }
-    ],
+    ]
   },
   {
     path: 'general',
@@ -59,13 +59,13 @@ const routes: Routes = [
         path: 'void-complaint',
         loadChildren: () => import('./chGeneral/chVoidComplaint/chVoidComplaint-routing.module').then(m => m.ChVoidComplaintRoutingModule)
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: []
 })
 export class ChAdministrationRoutingModule {
   

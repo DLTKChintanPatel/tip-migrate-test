@@ -33,7 +33,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         StandardDispositionQuery
-    ],
+    ]
 })
 class StandardDispositionQueryModule { }
 

@@ -12,19 +12,19 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | 'RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FactoryToDispositionRelationDomain extends EventQueueService<FactoryToDispositionRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDispositionRelationDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: (NcGeneralFactoryDataDTO) [];
-    currentGridResults: (NcGeneralFactoryDataDTO) [];
-    currentSelectedRecord: NcGeneralFactoryDataDTO;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
+    businessUnit: string,
+    originalGridData: (NcGeneralFactoryDataDTO) [],
+    currentGridResults: (NcGeneralFactoryDataDTO) [],
+    currentSelectedRecord: NcGeneralFactoryDataDTO,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         factoryCode: string,
@@ -35,9 +35,9 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         factoryCode: string,
         factoryDesc: string
     };
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
     factoryDispositionData: FactoryDisposionCommentRelDTO;
     
     constructor() {
@@ -163,13 +163,13 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     clearQueryData(){
         this.queryData = {
             usingChildren: false,
-            factoryCode:   '',
-            factoryDesc:   ''
+            factoryCode: '',
+            factoryDesc: ''
         };
         this.userData = {
             usingChildren: false,
-            factoryCode:   '',
-            factoryDesc:   ''
+            factoryCode: '',
+            factoryDesc: ''
         };
     }
 }

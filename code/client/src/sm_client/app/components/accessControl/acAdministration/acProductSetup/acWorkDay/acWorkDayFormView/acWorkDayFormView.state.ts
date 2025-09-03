@@ -12,7 +12,7 @@ import {AcWorkDayFormView} from './acWorkDayFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AcWorkDayFormView} from './acWorkDayFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acworkdayformview'])
+// this.router.navigate(['/acworkdayformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acWorkDayFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('acWorkDayFormView')]);

@@ -26,11 +26,11 @@ import { ViewAllocationsCommonController } from './viewAllocationsCommon.control
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ViewAllocations extends ViewAllocationsCommonController implements OnInit, OnDestroy{
-    viewAllocationsService: ViewAllocationsService;
-    domain: ViewAllocationsDomain;
+    viewAllocationsService: ViewAllocationsService,
+    domain: ViewAllocationsDomain,
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;

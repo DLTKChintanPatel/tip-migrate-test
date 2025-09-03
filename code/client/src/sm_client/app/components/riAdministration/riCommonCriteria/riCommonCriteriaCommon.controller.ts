@@ -21,7 +21,7 @@ import { RiCommonCritListResponseDTO } from 'src/sm_client/app/common/dataservic
 
 export class RiCommonCriteriaCommonController extends BaseCommonCriteriaController {
 
-    messageDialogBoxService: MessageDialogBoxService
+    messageDialogBoxService: MessageDialogBoxService,
     displayToleranceWarning: boolean;
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {
@@ -50,9 +50,9 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     getRequiredToolsGridList(record: ExtendedRiCommCrit): void {
         let params: RiCriteriaReqToolListRequestDTO = {
-            "critSn":       record.critSn,
-            "critCode":     record.critCode,
-            "critRev":      record.critRev,
+            "critSn": record.critSn,
+            "critCode": record.critCode,
+            "critRev": record.critRev,
             "businessUnit": record.businessUnit
         };
         this.riCommonCriteriaService.getRiCriteriaReqToolList(params).subscribe(data => {
@@ -153,14 +153,14 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {
                 let params: CustomElementGetRequestDTO = {
-                    "moduleFk":   record.riCommCritPk,
-                    "moduleRev":  record.critRev,
-                    "moduleName": "RIC",
+                    "moduleFk": record.riCommCritPk,
+                    "moduleRev": record.critRev,
+                    "moduleName": "RIC"
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     this.riCommonCriteriaService.getAllCustomElements(params).subscribe(data => {
                         if (data.message) {
-                            this.showOkWarningMessage(data.message)
+                            this.showOkWarningMessage(data.message);
                         } else {
                             if (!data.elements || data.elements.length == 0) {
                                 this.customToleranceWarning(saveToDb, false, record);
@@ -190,11 +190,10 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             this.displayToleranceWarning = true;
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
-                this.showOkWarningMessage(warningMessage)
+                this.showOkWarningMessage(warningMessage);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
-					.then(response => {
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
 							this.saveDataToDb();
 						}
@@ -207,13 +206,13 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             // TODO: Fix hlog usage - $log.info("saveDataToDb");
             let params: SaveDeleteRiCommonCritRequestDTO = {
-                "critRecord":        this.domain.selectedListRow,
+                "critRecord": this.domain.selectedListRow,
                 "requiredToolsList": this.domain.requiredToolsList,
-                "businessUnit":      this.userData.businessUnit,
-                "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
-                "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
-                "isDeleting":        isDeleting ? true : false,
-                "isReactivating":    this.domain.isReactivatingRecord,
+                "businessUnit": this.userData.businessUnit,
+                "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false !: true;
+                "isUpdating": !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
+                "isDeleting": isDeleting ? true : false,
+                "isReactivating": this.domain.isReactivatingRecord,
                 "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data => {
@@ -281,7 +280,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     updateDmWhereUsedList(): void {
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
             this.domain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+                att.settings.prevAttachGrp = att.settings.attachmentGrp
             });
             this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
@@ -310,26 +309,26 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     getQueryParams(): RiCommonCritQueryRequestDTO {
         return {
-            "critCode":            this.domain.queryObject.critCode,
-            "critDesc":            this.domain.queryObject.critDesc,
-            "classification":      this.domain.queryObject.classification,
-            "revisedBy":           this.domain.queryObject.revisedBy,
-            "skillLevel":          this.domain.queryObject.skillLevel,
-            "accountabilityType":  this.domain.queryObject.accountabilityType,
-            "revisedDateFrom":     this.domain.queryObject.revisedDateFrom ? dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
-            "revisedDateTo":       this.domain.queryObject.revisedDateTo ?  dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
-            "includeChildBu":      this.domain.includeChildBu,
-            "businessUnit":        this.userData.businessUnit,
+            "critCode": this.domain.queryObject.critCode,
+            "critDesc": this.domain.queryObject.critDesc,
+            "classification": this.domain.queryObject.classification,
+            "revisedBy": this.domain.queryObject.revisedBy,
+            "skillLevel": this.domain.queryObject.skillLevel,
+            "accountabilityType": this.domain.queryObject.accountabilityType,
+            "revisedDateFrom": this.domain.queryObject.revisedDateFrom ? dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
+            "revisedDateTo": this.domain.queryObject.revisedDateTo ?  dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
+            "includeChildBu": this.domain.includeChildBu,
+            "businessUnit": this.userData.businessUnit,
             "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
         };
     }
 
     getCritCodeOnlyQueryParams(critCode: string): RiCommonCritQueryRequestDTO {
         return {
-            "critCode":               critCode,
-            "businessUnit":           this.userData.businessUnit,
-            "includeChildBu":         true,
-            "queryRecordFromHistory": 'T',
+            "critCode": critCode,
+            "businessUnit": this.userData.businessUnit,
+            "includeChildBu": true,
+            "queryRecordFromHistory": 'T'
         }
     }
 

@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { map } from 'rxjs/operators';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EndUsePartModelListService {
@@ -21,28 +21,28 @@ export class EndUsePartModelListService {
         {
             "alignment": 'center',
             "dataField": 'modelNumber',
-            "caption":   lang.END_USE_PART_MODEL
+            "caption": lang.END_USE_PART_MODEL
         },
         {
             "alignment": 'center',
             "dataField": 'modelDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption": lang.BUSINESS_UNIT
         },
         {
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang.REVISED_BY
+            "caption": lang.REVISED_BY
         },
         {
             "alignment": 'center',
             "dataField": 'dateRevised',
-            "dataType":  'datetime',
-            "caption":   lang.DATE_REVISED
+            "dataType": 'datetime',
+            "caption": lang.DATE_REVISED
         }];
       return columns;
   }

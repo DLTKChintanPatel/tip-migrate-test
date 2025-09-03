@@ -25,25 +25,25 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() OnSaveQueryChange = new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('saveQueryElement', { static: false }) saveQueryElement: ElementRef;
     @ViewChild('warnElement', { static: false }) warnPromptElement: ElementRef;
     @ViewChild('savePromptElement', { static: false }) savePromptElement: ElementRef;
     @ViewChild('deletePromptElement', { static: false }) deletePromptElement: ElementRef;
 
-    configName: string;
-    isPublic: boolean;
-    canEdit: boolean;
-    queryInfos: any;
-    securityGroups: any[];
-    settingPkToQueryMap: any;
-    currentSelectedQuery: any;
-    savedQueries: any;
-    selectedQuery: SelectedQuery;
-    hasSecGroups: boolean;
+    configName: string,
+    isPublic: boolean,
+    canEdit: boolean,
+    queryInfos: any,
+    securityGroups: any[],
+    settingPkToQueryMap: any,
+    currentSelectedQuery: any,
+    savedQueries: any,
+    selectedQuery: SelectedQuery,
+    hasSecGroups: boolean,
     warningMessage: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -72,7 +72,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.savedQueries = [];
         for (let i = 0; i < this.userData.securityGroups.length; i++) {
             let element = {
-                "group":   this.userData.securityGroups[i],
+                "group": this.userData.securityGroups[i],
                 "enabled": false
             };
             this.securityGroups.push(element);
@@ -107,7 +107,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     savedQueryChanged() {
         if (!isNullOrEmpty(this.selectedQuery)) {
             let selectedQuery = this.savedQueries.find(x => {
-                return x.configName == this.selectedQuery.configName;
+                return x.configName == this.selectedQuery.configName
             });
             this.currentSelectedQuery = lodash.cloneDeep(selectedQuery);
             let queryRecord = this.settingPkToQueryMap[this.currentSelectedQuery.gUserSettingPk];
@@ -165,18 +165,18 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             this.currentSelectedQuery.gUserSettingPk, this.configName, lData, this.isPublic, securityGroups, "findFormSaveQuery").subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {
-                    "configName":      this.configName,
+                    "configName": this.configName,
                     "gUserSettingsPk": result.gUserSettingsPk,
-                    "isPublic":        this.isPublic,
-                    "ldata":           lData,
-                    "canEdit":         this.canEdit,
-                    "securityGroups":  securityGroups
+                    "isPublic": this.isPublic,
+                    "ldata": lData,
+                    "canEdit": this.canEdit,
+                    "securityGroups": securityGroups
                 };
                 //Update the map with changed configuration
                 delete this.settingPkToQueryMap[result.gUserSettingsPk];
                 let element = {
                     "gUserSettingPk": result.gUserSettingsPk,
-                    "configName":     newConfig.configName
+                    "configName": newConfig.configName
                 };
                 this.currentSelectedQuery = lodash.cloneDeep(element);
                 this.selectedQuery = lodash.cloneDeep(element);
@@ -231,7 +231,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         if (!confirm &&  this.savedQueries.length > 0) {
             this.warningMessage = this.lang.DELETE_SAVED_QUERY;
             this.warningMessage = this.warningMessage.replace("%1%", this.currentSelectedQuery.configName);
-            this.openModal(this.deletePromptElement.nativeElement)
+            this.openModal(this.deletePromptElement.nativeElement);
             return;
         }
         if (this.currentSelectedQuery.gUserSettingPk) {

@@ -37,16 +37,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         WorkCenterFindFormComponent,
         TipDateFieldModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsQueryService: SpcPastResultsQueryService;
-    angularDataService: AngularDataService;
-    domain: SpcPastResultsDomain;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: any;
-    workCenterMRUValues: string[];
-    messageDialogBoxService: MessageDialogBoxService;
+    spcPastResultsQueryService: SpcPastResultsQueryService,
+    angularDataService: AngularDataService,
+    domain: SpcPastResultsDomain,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: any,
+    workCenterMRUValues: string[],
+    messageDialogBoxService: MessageDialogBoxService,
     tipSharedService: TipSharedService;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
     @ViewChild(ReceiverFindFormComponent) receiverFindForm: ReceiverFindFormComponent;
@@ -128,7 +128,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
-                        this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist')]);
                     }
                 });
             }

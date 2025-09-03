@@ -40,18 +40,18 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.loginIdFindFormComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService;
-    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>;
-    programToNotificationRelationGridHelper: GridHelper;
-    disableDeleteButton: boolean;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    multiSelectLoginIdFindForm: boolean;
-    newRec: number;
-    selectedRelation: FactoryDisposionCommentRelDTO;
-    selectedRelationCopy: FactoryDisposionCommentRelDTO;
+    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService,
+    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>,
+    programToNotificationRelationGridHelper: GridHelper,
+    disableDeleteButton: boolean,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    multiSelectLoginIdFindForm: boolean,
+    newRec: number,
+    selectedRelation: FactoryDisposionCommentRelDTO,
+    selectedRelationCopy: FactoryDisposionCommentRelDTO,
     selectedRelationIndex: number;
 
     constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
@@ -110,10 +110,10 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.setFlags(true);
         let params: GtProgramToLoginResponseDTO = {
             "origBusinessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "programCode":      this.domain.currentSelectedRecord.programCode,
-            "isNew":            true,
-            "loginid":          ""
+            "businessUnit": this.userData.businessUnit,
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "isNew": true,
+            "loginid": ""
         };
         this.domain.programToNotificationData.push(params);
         this.selectedRelationIndex = this.domain.programToNotificationData.length - 1;
@@ -164,9 +164,9 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         }
 
         if (this.domain.programToNotificationData.map(item => {
-            return item.loginid;
+            return item.loginid
         }).indexOf(this.selectedRelation.loginid) != this.domain.programToNotificationData.map(item => {
-            return item.loginid;
+            return item.loginid
         }).lastIndexOf(this.selectedRelation.loginid)) {
             this.warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -180,9 +180,9 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
     saveProgramToNotificationRel(resp: GtProgramToLoginRequestDTO[]) {
         this.newRec = this.selectedRelationIndex;
         let param: GtProgramToLoginRequestListDTO = {
-            "programCode":             this.domain.currentSelectedRecord.programCode,
+            "programCode": this.domain.currentSelectedRecord.programCode,
             "gtProgramToLoginRequest": lodash.cloneDeep(resp),
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         return this.programToNotificationRelationFormViewService.saveUpdateProgramToLoginRelList(param).subscribe(data => {
@@ -222,8 +222,8 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         let gridConfig = GridComponent.getGridDefaultConfig(this.programToNotificationRelationGridContainer, true); //Load default config from Grid Component
         gridConfig.columns = this.programToNotificationRelationFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -295,8 +295,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.selectedRelationIndex = index;
         this.multiSelectLoginIdFindForm = false;
         this.loginIdFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm(null, this.multiSelectLoginIdFindForm);
             });
     }
@@ -353,13 +352,13 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         let relationList = [];
         data.forEach((element) => {
             let relationRecord = {
-                "loginid":          element.loginId,
-                "lastname":         element.lastName,
-                "firstname":        element.firstName,
-                "programCode":      this.domain.currentSelectedRecord.programCode,
-                "businessUnit":     this.userData.businessUnit,
+                "loginid": element.loginId,
+                "lastname": element.lastName,
+                "firstname": element.firstName,
+                "programCode": this.domain.currentSelectedRecord.programCode,
+                "businessUnit": this.userData.businessUnit,
                 "origBusinessUnit": element.businessUnit,
-                "isNew":            true
+                "isNew": true
             };
             relationList.push(relationRecord);
         });
@@ -381,8 +380,8 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
@@ -390,8 +389,8 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

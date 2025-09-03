@@ -38,36 +38,36 @@ var parentScope:any = {};
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;
-    name: string;
-    angularDataService: AngularDataService;
-    serialNumberListGridContainer: string;
-    tipSharedService: TipSharedService;
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any;
-    form: any;
-    gVendor: any;
-    gVendorSitesList: any[];
-    viewOnly: boolean;
-    userData: any;
-    serialNumberListGridConfig: TipGridConfig<any>;
-    serialNumberListGridData: any[];
-    generateEnabled: boolean;
-    cancelEnabled: boolean;
-    applyEnabled: boolean;
-    confirmEnabled: boolean;
-    printEnabled: boolean;
-    clearEnabled: boolean;
-    confirmFailed: boolean;
-    allowConfirm: any;
-    selectedRow: any;
-    fromModule: any;
-    riSupplier: any;
-    riSiteCode: any;
-    savedRow: any[];
-    customerData: any;
-    enterpriseIdentifier: string;
-    issuingAgencyCode: string;
-    supplier: string;
+    name: string,
+    angularDataService: AngularDataService,
+    serialNumberListGridContainer: string,
+    tipSharedService: TipSharedService,
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any,
+    form: any,
+    gVendor: any,
+    gVendorSitesList: any[],
+    viewOnly: boolean,
+    userData: any,
+    serialNumberListGridConfig: TipGridConfig<any>,
+    serialNumberListGridData: any[],
+    generateEnabled: boolean,
+    cancelEnabled: boolean,
+    applyEnabled: boolean,
+    confirmEnabled: boolean,
+    printEnabled: boolean,
+    clearEnabled: boolean,
+    confirmFailed: boolean,
+    allowConfirm: any,
+    selectedRow: any,
+    fromModule: any,
+    riSupplier: any,
+    riSiteCode: any,
+    savedRow: any[],
+    customerData: any,
+    enterpriseIdentifier: string,
+    issuingAgencyCode: string,
+    supplier: string,
     enums: Enums;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('serialNumberGridComponent') serialNumberGridComponent: GridComponent;
@@ -75,7 +75,7 @@ export class TipUidFormComponent implements OnInit {
     @ViewChild (SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    multiSelect: boolean;
+    multiSelect: boolean,
     isScreenViewOnly: boolean;
     
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
@@ -175,7 +175,7 @@ export class TipUidFormComponent implements OnInit {
     getCustomer(customerNumber) {
         let params = {
             "customerNumber": customerNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return this.angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe(data => {
             if (!data.message) {
@@ -189,9 +189,9 @@ export class TipUidFormComponent implements OnInit {
 
     getSupplier() {
         let params = {
-            "supplier":           this.fromModule == 'RI' ? this.riSupplier : this.supplier,
-            "useForReports":      'T',
-            "businessUnit":       this.userData.businessUnit,
+            "supplier":           this.fromModule == 'RI' ? this.riSupplier !: this.supplier;
+            "useForReports": 'T',
+            "businessUnit": this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit
         };
         return this.angularDataService.getSupplierSiteCodes(params).pipe(map(response => response.body)).subscribe(data => {
@@ -225,13 +225,13 @@ export class TipUidFormComponent implements OnInit {
 
     getEncodedCageCode (cageCode) {
         switch (cageCode) {
-            case "D":
+            case "D":;
                 return '17V';
-            case "LD":
+            case "LD":;
                 return '7L';
-            case "UN":
+            case "UN":;
                 return '12V';
-            default:
+            default:;
                 return '';
         }
     }
@@ -243,9 +243,9 @@ export class TipUidFormComponent implements OnInit {
         }
         let encodedCageCode = this.getEncodedCageCode(this.form.cageCode);
         return {
-            "storedUid":       "[)>06" + encodedCageCode + this.enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
+            "storedUid": "[)>06" + encodedCageCode + this.enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
             // "rawUid":          "[)>"" + '\x1E' + "06" + uidDelimiter + encodedCageCode + this.enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
-            "rawUid":          "[)>06" + encodedCageCode + this.enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
+            "rawUid": "[)>06" + encodedCageCode + this.enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
             "concatenatedUid": "[)>06" + this.issuingAgencyCode + partNumber + serialNumber
         };
     }
@@ -310,15 +310,15 @@ export class TipUidFormComponent implements OnInit {
     extractCageCode (rawUid) {
         let marker = rawUid.match(/17V|12V|3V|7L|18V/g)[0];
         switch (marker) {
-            case "17V":
+            case "17V":;
                 return 'CAG';
-            case "12V":
+            case "12V":;
                 return 'DUNS';
-            case "7L":
+            case "7L":;
                 return "DoDAAC";
-            case "3V":
+            case "3V":;
                 return "GS1";
-            default:
+            default:;
                 return "Other";
         }
     }
@@ -326,12 +326,12 @@ export class TipUidFormComponent implements OnInit {
     prepParamsForLabel () {
         let params = {
             "enterpriseIdentifier": this.extractEnterpriseIdentifier(this.selectedRow.rawUid),
-            "cageCode":             this.extractCageCode(this.selectedRow.rawUid),
-            "partNumber":           this.selectedRow.partNumber,
-            "serialNumber":         this.selectedRow.serialNumber,
-            "rawUid":               this.selectedRow.rawUid,
-            "withBarcode":          this.form.uidLabelWithBarcode,
-            "businessUnit":         this.userData.businessUnit
+            "cageCode": this.extractCageCode(this.selectedRow.rawUid),
+            "partNumber": this.selectedRow.partNumber,
+            "serialNumber": this.selectedRow.serialNumber,
+            "rawUid": this.selectedRow.rawUid,
+            "withBarcode": this.form.uidLabelWithBarcode,
+            "businessUnit": this.userData.businessUnit
         };
 
         return params;
@@ -579,35 +579,35 @@ export class TipUidFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang["STORED_UID"]
+                "caption": lang["STORED_UID"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'uidConfirmed',
-                "dataType":           'boolean',
-                "caption":            lang["CONFIRMED"],
+                "alignment": 'center',
+                "dataField": 'uidConfirmed',
+                "dataType": 'boolean',
+                "caption": lang["CONFIRMED"],
                 "calculateCellValue": (data) => data.uidConfirmed == 'T' ? true : false
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoUidConfirmed',
-                "caption":   lang["CONFIRMED_BY"]
+                "caption": lang["CONFIRMED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateUidConfirmed',
-                "dataType":  'date',
-                "caption":   lang["DATE_CONFIRMED"]
+                "dataType": 'date',
+                "caption": lang["DATE_CONFIRMED"]
             }
     ];
         return columns;

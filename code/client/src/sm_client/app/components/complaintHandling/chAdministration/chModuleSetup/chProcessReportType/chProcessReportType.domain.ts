@@ -10,21 +10,21 @@ export type ChProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChProcessReportTypeDomain extends EventQueueService<ChProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (ChProcessReportFullDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ChProcessReportFullDTO;
-    originalGridData: (ChProcessReportFullDTO) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (ChProcessReportFullDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ChProcessReportFullDTO,
+    originalGridData: (ChProcessReportFullDTO) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {
@@ -117,51 +117,51 @@ export class ChProcessReportTypeDomain extends EventQueueService<ChProcessReport
 
     getNewRecord(userData: any) {
         return {
-            "chRptType":                null,
-            "businessUnit":             userData.businessUnit,
-            "chRptTypeOrder":           null,
-            "dfltLinesHeader":          null,
-            "dfltLinesBody":            null,
-            "dfltLinesFooter":          null,
-            "chRptIntExt":              "I",
-            "attention":                null,
-            "showAttention":            false,
-            "reportTitle":              null,
-            "showReportTitle":          false,
-            "introductionMtsn":         0,
-            "showIntroduction":         false,
-            "closingMtsn":              0,
-            "showClosing":              false,
-            "author":                   null,
-            "showAuthor":               false,
-            "authorTitle":              null,
-            "showAuthorTitle":          false,
-            "showIdentification":       false,
-            "showProduct":              false,
-            "showComplaint":            false,
-            "showEvaluation":            false,
-            "showApprovals":            false,
-            "showCauseCa":              false,
-            "showClosure":              false,
-            "showActionHist":           false,
-            "showBlankProduct":         false,
-            "showBlankComplaint":       false,
-            "showBlankEvaluation":      false,
-            "showBlankApproval":        false,
-            "showBlankCauseCa":         false,
-            "showBlankClosure":         false,
-            "pageHeaderMtsn":           0,
-            "pageFooterMtsn":           0,
-            "addPageHeader":            false,
-            "addPageFooter":            false,
-            "introductionText":         null,
-            "introductionTextUpdated":  false,
-            "closingText":              null,
-            "closingTextUpdated":       false,
-            "pageHeaderText":           null,
-            "pageHeaderTextUpdated":    false,
-            "pageFooterText":           null,
-            "pageFooterTextUpdated":    false
+            "chRptType": null,
+            "businessUnit": userData.businessUnit,
+            "chRptTypeOrder": null,
+            "dfltLinesHeader": null,
+            "dfltLinesBody": null,
+            "dfltLinesFooter": null,
+            "chRptIntExt": "I",
+            "attention": null,
+            "showAttention": false,
+            "reportTitle": null,
+            "showReportTitle": false,
+            "introductionMtsn": 0,
+            "showIntroduction": false,
+            "closingMtsn": 0,
+            "showClosing": false,
+            "author": null,
+            "showAuthor": false,
+            "authorTitle": null,
+            "showAuthorTitle": false,
+            "showIdentification": false,
+            "showProduct": false,
+            "showComplaint": false,
+            "showEvaluation": false,
+            "showApprovals": false,
+            "showCauseCa": false,
+            "showClosure": false,
+            "showActionHist": false,
+            "showBlankProduct": false,
+            "showBlankComplaint": false,
+            "showBlankEvaluation": false,
+            "showBlankApproval": false,
+            "showBlankCauseCa": false,
+            "showBlankClosure": false,
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
+            "addPageHeader": false,
+            "addPageFooter": false,
+            "introductionText": null,
+            "introductionTextUpdated": false,
+            "closingText": null,
+            "closingTextUpdated": false,
+            "pageHeaderText": null,
+            "pageHeaderTextUpdated": false,
+            "pageFooterText": null,
+            "pageFooterTextUpdated": false
         };
     }
 

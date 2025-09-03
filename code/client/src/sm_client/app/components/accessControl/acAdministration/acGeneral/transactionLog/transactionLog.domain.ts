@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TransactionLogDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TransactionLogDomain extends EventQueueService<TransactionLogDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, TransactionLogDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    customTabSettings: CustomTabInfoListSettings;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    customTabSettings: CustomTabInfoListSettings,
     viewOnly: boolean;
 
     constructor () {
@@ -47,12 +47,12 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
             {
                 "name": CODE_MAINTENANCE_TABS.QUERY,
                 "url": "query",
-                "title": "QUERY",
+                "title": "QUERY"
             },
             {
                 "name": CODE_MAINTENANCE_TABS.LIST,
                 "url": "list",
-                "title": "LIST",
+                "title": "LIST"
             }
         ]
     }
@@ -179,7 +179,7 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

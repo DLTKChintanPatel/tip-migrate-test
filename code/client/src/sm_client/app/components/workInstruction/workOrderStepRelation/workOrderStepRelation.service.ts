@@ -17,7 +17,7 @@ export class WorkOrderStepRelationService {
     }
 
     getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
-        return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body))
+        return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
     } 
 
 }

@@ -44,7 +44,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         LogEventsViewEventComponent
-    ],
+    ]
 })
 
 class LogEventsViewEventModule{ }

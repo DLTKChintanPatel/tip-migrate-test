@@ -18,11 +18,11 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmSetupValidation').then(m => m.Component),
+    loadComponent: () => import('./tmSetupValidation').then(m => m.Component)
   }
 ]),
         TmSetupValidation
-    ],
+    ]
 })
 
 export class TmSetupValidationModule {};

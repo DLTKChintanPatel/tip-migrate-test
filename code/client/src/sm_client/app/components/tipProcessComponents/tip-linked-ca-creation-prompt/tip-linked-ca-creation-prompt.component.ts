@@ -76,28 +76,28 @@ export interface CaTypeRelations extends BaseDTO {
 }
 
 export type LinkedCaRecordCreateParams = {
-	loginId: string;
-	isCaCreating: boolean;
-	isCaUpdating: boolean;
-	isCaDeleting: boolean;
-	userAcceptedAllWarnings: boolean;
-	businessUnit: string;
-	correct: ExtendedCaRecord;
-	followupText: string;
-	effectivenessText: string;
-	dateExtendedComments: string;
-	modLinkNum: string;
-	screenName: string;
-	moduleSn: number;
-	fromModule: string;
+	loginId: string,
+	isCaCreating: boolean,
+	isCaUpdating: boolean,
+	isCaDeleting: boolean,
+	userAcceptedAllWarnings: boolean,
+	businessUnit: string,
+	correct: ExtendedCaRecord,
+	followupText: string,
+	effectivenessText: string,
+	dateExtendedComments: string,
+	modLinkNum: string,
+	screenName: string,
+	moduleSn: number,
+	fromModule: string,
 	customElementsData: NcCustomData[];
 }
 
 export type LinkedCaRecordCreateDataInfo = {
-	caRecordParams: LinkedCaRecordCreateParams;
-	parentLines: LinkedCaCreationLineLetterType[];
-	selectedLetters: LinkedCaCreationLineLetterType[];
-	letterFieldName: string;
+	caRecordParams: LinkedCaRecordCreateParams,
+	parentLines: LinkedCaCreationLineLetterType[],
+	selectedLetters: LinkedCaCreationLineLetterType[],
+	letterFieldName: string,
 	parentRecord: LinkedCaCreationParentRecordType;
 };
 
@@ -109,7 +109,7 @@ export type LinkedCaRecordCreateDataInfo = {
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 
@@ -124,23 +124,23 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
-	userData: UserData;
+	userData: UserData,
 	caTypeDiscrepancyLoaded: boolean = false;
-	discrepancyAttachSettings: TipAttachmentSettings;
-	standardTextAttachSettings: TipAttachmentSettings;
-	params: LinkedCaCreationParams;
-	lettersForCreateCAListData: LinkedCaCreationLineLetterType[];
-	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>;
-	selectedLetters: LinkedCaCreationLineLetterType[];
-	caTypeListGridData: CaType[];
-	customElements: CustomElementDTO[];
-	customDataDivArray: number[];
-	customElementsData: NcCustomData[];
-	attachmentGrp: number;
-	discrepSourceMtsn: number;
-	descriptionText: string;
-	discrepSourceModule: string;
-	caTypeListGridConfig: TipGridConfig<CaType>;
+	discrepancyAttachSettings: TipAttachmentSettings,
+	standardTextAttachSettings: TipAttachmentSettings,
+	params: LinkedCaCreationParams,
+	lettersForCreateCAListData: LinkedCaCreationLineLetterType[],
+	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>,
+	selectedLetters: LinkedCaCreationLineLetterType[],
+	caTypeListGridData: CaType[],
+	customElements: CustomElementDTO[],
+	customDataDivArray: number[],
+	customElementsData: NcCustomData[],
+	attachmentGrp: number,
+	discrepSourceMtsn: number,
+	descriptionText: string,
+	discrepSourceModule: string,
+	caTypeListGridConfig: TipGridConfig<CaType>,
 	parentModule: string | undefined;
 
 	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, private router: Router) {
@@ -156,7 +156,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			($(id.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
 			$(id.nativeElement).on('show.bs.modal', function() {
 				$(this).find('.modal-body').css({
-					'max-height': '100%'
+					'max-height'!: '100%';
 				});
 			});
 		}
@@ -165,13 +165,13 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	initAttachmentBars(): void {
 		this.discrepancyAttachSettings = {
-			"moduleType":    "CA",
-			"businessUnit":  this.userData.businessUnit,
+			"moduleType": "CA",
+			"businessUnit": this.userData.businessUnit,
 			"attachmentGrp": 0
 		};
 		this.standardTextAttachSettings = {
-			"moduleType":    "G",
-			"businessUnit":  "",
+			"moduleType": "G",
+			"businessUnit": "",
 			"attachmentGrp": 0
 		};
 	}
@@ -234,11 +234,11 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	initCA(): void {
 		let request: CaTypesRequestDTO = {
-			"moduleCode":    this.parentModule,
-			"typeCode":      this.getTypeCode(),
-			"typeRev":       this.params.moduleRev,
+			"moduleCode": this.parentModule,
+			"typeCode": this.getTypeCode(),
+			"typeRev": this.params.moduleRev,
 			"maxRiskImpact": this.params.parentRecord.maxRiskImpact,
-			"businessUnit":  this.userData.businessUnit
+			"businessUnit": this.userData.businessUnit
 		};
 		this.angularDataService.getCaTypesToGenerateCa(request).pipe(map(response => response.body)).subscribe(data => {
 			if (data.message) {
@@ -256,11 +256,11 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getTypeCode(): string {
 		const typeMapping = {
-			'CH':  this.params.parentRecord.chType,
-			'CM':  this.params.parentRecord.cmType,
-			'FME': this.params.parentRecord.fmeType,
-			'NC':  this.params.parentRecord.ncType,
-			'RSK': this.params.parentRecord.rskType
+			'CH'!: this.params.parentRecord.chType;
+			'CM'!: this.params.parentRecord.cmType;
+			'FME'!: this.params.parentRecord.fmeType;
+			'NC'!: this.params.parentRecord.ncType;
+			'RSK'!: this.params.parentRecord.rskType;
 		};
 		return typeMapping[this.parentModule] || '';
 	}
@@ -276,17 +276,17 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	/**Load custom element in screen */
 	loadCustomElements(): Promise<void> {
 		let params: CustomElementGetRequestDTO = {
-			"moduleFk":     this.params.moduleFk,
-			"moduleRev":    this.params.moduleRev,
-			"moduleSn":     this.params.moduleSn,
+			"moduleFk": this.params.moduleFk,
+			"moduleRev": this.params.moduleRev,
+			"moduleSn": this.params.moduleSn,
 			"businessUnit": this.params.parentRecord ? this.params.parentRecord.businessUnit : "",
-			"moduleName":   this.params.moduleName,
-			"screenName":   this.params.screenName
+			"moduleName": this.params.moduleName,
+			"screenName": this.params.screenName
 		};
 		this.customElements = [];
 		if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
 			return firstValueFrom(this.tipSharedService.angularDataService.getAllCustomElements(params).pipe(map(response => response.body))).then(data => {
-				let message = data.message;
+				let message = data.message,
 				if (!message) {
 					this.customDataDivArray = [];
 					if (data.elements && data.elements.length > 0) {
@@ -310,13 +310,13 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		if (this.params.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
 			if (this.params.moduleName == "NC" && this.params.parentRecord.ncsn) {
 				let params: NcCustomDataGetRequestDTO = {
-					"elementId":    this.customDataDivArray,
-					"ncsn":         this.params.parentRecord.ncsn,
-					"screenName":   this.params.screenName,
+					"elementId": this.customDataDivArray,
+					"ncsn": this.params.parentRecord.ncsn,
+					"screenName": this.params.screenName,
 					"businessUnit": this.params.parentRecord ? this.params.parentRecord.businessUnit : ""
 				};
 				return firstValueFrom(this.tipSharedService.angularDataService.getSavedCustomElementDataForNc(params).pipe(map(response => response.body))).then(data => {
-					let message = data.message;
+					let message = data.message,
 					if (message) {
 						this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
 					} else {
@@ -327,13 +327,13 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				});
 			} else if (this.params.moduleName == "CH" && this.params.parentRecord.chsn) {
 				let params: ChCustomDataGetRequestDTO = {
-					"elementId":    this.customDataDivArray,
-					"chsn":         this.params.parentRecord.chsn,
-					"screenName":   this.params.screenName,
+					"elementId": this.customDataDivArray,
+					"chsn": this.params.parentRecord.chsn,
+					"screenName": this.params.screenName,
 					"businessUnit": this.params.parentRecord ? this.params.parentRecord.businessUnit : ""
 				};
 				return firstValueFrom(this.tipSharedService.angularDataService.getSavedCustomElementDataForCh(params).pipe(map(response => response.body))).then(data => {
-					let message = data.message;
+					let message = data.message,
 					if (message) {
 						this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
 					} else {
@@ -370,13 +370,13 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	copyAttachmentGrpFrmCustomData (element: NcCustomData, moduleType: string): Promise<void> {
 		let customDataFromAttachSettings  = {
-			"moduleType":    "G",
-			"businessUnit":  "",
+			"moduleType": "G",
+			"businessUnit": "",
 			"attachmentGrp": 0
 		};
 		let customDataToAttachSettings = {
-			"moduleType":    "CA",
-			"businessUnit":  this.userData.businessUnit,
+			"moduleType": "CA",
+			"businessUnit": this.userData.businessUnit,
 			"attachmentGrp": 0
 		};
 
@@ -401,9 +401,8 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
-				.then(result => {
-					this.attachmentGrp = result;
+			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
+					this.attachmentGrp = result
 				});
 		} else {
 			return Promise.resolve();
@@ -417,40 +416,40 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				//Return if no parentRecordSelected
 					let modLinkNum;
 					switch (this.parentModule) {
-						case 'NC':
+						case 'NC':;
 							modLinkNum = this.params.parentRecord.ncnumber;
 							break;
-						case 'FME':
+						case 'FME':;
 							modLinkNum = this.params.parentRecord.fmenumber;
 							break;
-						case 'RSK':
+						case 'RSK':;
 							modLinkNum = this.params.parentRecord.rsknumber;
 							break;
-						case 'CH':
+						case 'CH':;
 							modLinkNum = this.params.parentRecord.chnumber;
 							break;
-						case 'CM':
+						case 'CM':;
 							modLinkNum = this.params.parentRecord.cmnumber;
 							break;
-						default:
+						default:;
 							modLinkNum = "";
 					}
 					let params: LinkedCaRecordCreateParams = {
-						"loginId":                 this.userData.loginId,
-						"isCaCreating":            true,
-						"isCaUpdating":            false,
-						"isCaDeleting":            false,
+						"loginId": this.userData.loginId,
+						"isCaCreating": true,
+						"isCaUpdating": false,
+						"isCaDeleting": false,
 						"userAcceptedAllWarnings": true,
-						"businessUnit":            this.userData.businessUnit,
+						"businessUnit": this.userData.businessUnit,
 						"correct":                 this.createCaRecordForLinkedCa(caType, this.areValuesFlowingOverFromParent()),
-						"followupText":         '',
-						"effectivenessText":    '',
+						"followupText": '',
+						"effectivenessText": '',
 						"dateExtendedComments": '',
-						"modLinkNum":           modLinkNum,
-						"screenName":           this.params.screenName,
-						"moduleSn":             this.params.moduleSn,
-						"fromModule":           this.params.moduleName,
-						"customElementsData":   this.customElementsData
+						"modLinkNum": modLinkNum,
+						"screenName": this.params.screenName,
+						"moduleSn": this.params.moduleSn,
+						"fromModule": this.params.moduleName,
+						"customElementsData": this.customElementsData
 					};
 
 					this.attachmentGrp = 0;
@@ -516,17 +515,17 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	processCreateCaWithCaType(caType: CaType, params: LinkedCaRecordCreateParams) {
 		let caDataInfo: LinkedCaRecordCreateDataInfo = {
-			"caRecordParams":  params,
-			"parentLines":     this.params.parentLines,
+			"caRecordParams": params,
+			"parentLines": this.params.parentLines,
 			"selectedLetters": this.selectedLetters,
 			"letterFieldName": this.params.letterFieldName,
-			"parentRecord":    this.params.parentRecord
+			"parentRecord": this.params.parentRecord
 		};
-		this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { 	"caType": caType, 
-				"caReturnState": this.stateInfoService.getCurrentState( }), 
-				"fromModule": this.parentModule, 
-				"caDataInfo": caDataInfo, 
-				"isCreateFromOtherMod": true, 
+		this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { 	"caType": caType,
+				"caReturnState": this.stateInfoService.getCurrentState( }),
+				"fromModule": this.parentModule,
+				"caDataInfo": caDataInfo,
+				"isCreateFromOtherMod": true,
 				"flowOverItemMasterDataSegments": true,
 				"stateToReturnFromParent": this.params.stateToReturnFromParent  }
 			);
@@ -548,8 +547,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	handleDefaultDiscrepanyData(discrepancyDesc: string): Promise<void> {
 		if (!this.caTypeDiscrepancyLoaded) {
 			this.caTypeDiscrepancyLoaded = true;
-			return this.getDefaultDiscrepancyDescData(discrepancyDesc)
-				.then((discrepancyDescData)=>{
+			return this.getDefaultDiscrepancyDescData(discrepancyDesc).then((discrepancyDescData)=>{
 					this.discrepSourceMtsn = discrepancyDescData.standardTextMtsn;
 					this.setStandardTextAttachSettings(discrepancyDescData);
 					return this.copyAttachmentGrpFrmStandTextToDiscrepancy(discrepancyDescData.attachmentGrpTemplate);
@@ -563,16 +561,15 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		let params: StandardTextListRequestDTO = {
 			"standardText": {
 				"appliesToCaDiscrepancy": 'T',
-				"businessUnit":           this.userData.businessUnit,
-				"RStatus":                'A',
-				"shortDesc":              discrepancyDesc
+				"businessUnit": this.userData.businessUnit,
+				"RStatus": 'A',
+				"shortDesc": discrepancyDesc
 			},
 			"businessUnit": this.userData.businessUnit,
-			"rStatus":      'A'
+			"rStatus": 'A'
 		};
 
-		return firstValueFrom(this.tipSharedService.angularDataService.getStandardTextList(params).pipe(map(response => response.body)))
-			.then(result => {
+		return firstValueFrom(this.tipSharedService.angularDataService.getStandardTextList(params).pipe(map(response => response.body))).then(result => {
 				if (result.message) {
 					let warningMessage = result.message;
 					this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -609,9 +606,8 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
-				.then(result => {
-					this.attachmentGrp = result;
+			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
+					this.attachmentGrp = result
 				});
 		}
 		return responsePromise;
@@ -654,12 +650,12 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			{
 				"alignment": 'center',
 				"dataField": 'type',
-				"caption":   lang["CA_TYPE"]
+				"caption": lang["CA_TYPE"]
 			},
 			{
 				"alignment": 'center',
 				"dataField": 'typeDesc',
-				"caption":   lang["CA_TYPE_DESCRIPTION"]
+				"caption": lang["CA_TYPE_DESCRIPTION"]
 			}
 		];
 		return columns;
@@ -670,22 +666,22 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			{
 				"alignment": 'center',
 				"dataField": letterFieldName,
-				"caption":   lang["LETTER"]
+				"caption": lang["LETTER"]
 			},
 			{
 				"alignment": 'center',
 				"dataField": 'lineQty',
-				"caption":   lang["QTY"]
+				"caption": lang["QTY"]
 			},
 			{
 				"alignment": 'center',
 				"dataField": 'canumber',
-				"caption":   lang["CA"]
+				"caption": lang["CA"]
 			},
 			{
 				"alignment": 'center',
 				"dataField": '',
-				"caption":   lang["STATUS"]
+				"caption": lang["STATUS"]
 			}
 		];
 		return columns;
@@ -693,45 +689,45 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getLinkedCaRecordFromParentMapping(): ExtendedCaRecord {
 		return {
-			"caPn":                 this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
-			"caPnRev":              this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
-			"partDescription":      this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',
-			"caSupplier":           this.params.parentRecord[this.params.propertyMap.get("caSupplier")] ? this.params.parentRecord[this.params.propertyMap.get("caSupplier")] : '',
-			"siteCode":             this.params.parentRecord[this.params.propertyMap.get("siteCode")] ? this.params.parentRecord[this.params.propertyMap.get("siteCode")] : '',
-			"workOrder":            this.params.parentRecord[this.params.propertyMap.get("workOrder")] ? this.params.parentRecord[this.params.propertyMap.get("workOrder")] : '',
-			"caCommodity":          this.params.parentRecord[this.params.propertyMap.get("caCommodity")] ? this.params.parentRecord[this.params.propertyMap.get("caCommodity")] : '',
-			"caContract":           this.params.parentRecord[this.params.propertyMap.get("caContract")] ? this.params.parentRecord[this.params.propertyMap.get("caContract")] : '',
-			"caModelNumber":        this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] ? this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] : '',
-			"caProject":            this.params.parentRecord[this.params.propertyMap.get("caProject")] ? this.params.parentRecord[this.params.propertyMap.get("caProject")] : '',
-			"caPo":                 this.params.parentRecord[this.params.propertyMap.get("caPo")] ? this.params.parentRecord[this.params.propertyMap.get("caPo")] : '',
-			"caQtyNc":              this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] : 0,
-			"caLotQty":             this.params.parentRecord[this.params.propertyMap.get("caLotQty")] ? this.params.parentRecord[this.params.propertyMap.get("caLotQty")] : 0,
-			"caQtyInsp":            this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] : 0,
-			"caLn":                 this.params.parentRecord[this.params.propertyMap.get("caLn")] ? this.params.parentRecord[this.params.propertyMap.get("caLn")] : 0, //PO Line Number
-			"releaseNum":           this.params.parentRecord[this.params.propertyMap.get("releaseNum")] ? this.params.parentRecord[this.params.propertyMap.get("releaseNum")] : 0,
-			"mslLevel":             this.params.parentRecord[this.params.propertyMap.get("mslLevel")] ? this.params.parentRecord[this.params.propertyMap.get("mslLevel")] : '',
-			"caPartCriticality":    this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] ? this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] : '',
-			"caPriority":           this.params.parentRecord[this.params.propertyMap.get("caPriority")] ? this.params.parentRecord[this.params.propertyMap.get("caPriority")] : '',
-			"modLinkSn":            this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] ? this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] : 0,
-			"caLocation":           this.params.parentRecord[this.params.propertyMap.get("caLocation")] ? this.params.parentRecord[this.params.propertyMap.get("caLocation")] : '',
-			"caFactoryCode":        this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] ? this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] : '',
-			"fracasIdentifier":     this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] ? this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] : '',
-			"caProgramcode":        this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] ? this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] : '',
-			"caSummary":            this.params.parentRecord[this.params.propertyMap.get("caSummary")] ? this.params.parentRecord[this.params.propertyMap.get("caSummary")] : '',
-			"caBuyer":              this.params.parentRecord[this.params.propertyMap.get("caBuyer")] ? this.params.parentRecord[this.params.propertyMap.get("caBuyer")] : '',
-			"caSupPn":              this.params.parentRecord[this.params.propertyMap.get("caSupPn")] ? this.params.parentRecord[this.params.propertyMap.get("caSupPn")] : '',
-			"mfgPartNumber":        this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] ? this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] : '',
-			"caDrawNum":            this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] : '',
-			"caDrawRev":            this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] : '',
-			"workCenter":           this.params.parentRecord[this.params.propertyMap.get("workCenter")] ? this.params.parentRecord[this.params.propertyMap.get("workCenter")] : '',
-			"planner":              this.params.parentRecord[this.params.propertyMap.get("planner")] ? this.params.parentRecord[this.params.propertyMap.get("planner")] : '',
-			"lotNumber":            this.params.parentRecord[this.params.propertyMap.get("lotNumber")] ? this.params.parentRecord[this.params.propertyMap.get("lotNumber")] : '',
-			"productGroup":         this.params.parentRecord[this.params.propertyMap.get("productGroup")] ? this.params.parentRecord[this.params.propertyMap.get("productGroup")] : '',
-			"productSubgroup":      this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] ? this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] : '',
-			"customerNumber":       this.params.parentRecord[this.params.propertyMap.get("customerNumber")] ? this.params.parentRecord[this.params.propertyMap.get("customerNumber")] : '',
-			"salesOrderNumber":     this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] : '',
+			"caPn": this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
+			"caPnRev": this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
+			"partDescription": this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',
+			"caSupplier": this.params.parentRecord[this.params.propertyMap.get("caSupplier")] ? this.params.parentRecord[this.params.propertyMap.get("caSupplier")] : '',
+			"siteCode": this.params.parentRecord[this.params.propertyMap.get("siteCode")] ? this.params.parentRecord[this.params.propertyMap.get("siteCode")] : '',
+			"workOrder": this.params.parentRecord[this.params.propertyMap.get("workOrder")] ? this.params.parentRecord[this.params.propertyMap.get("workOrder")] : '',
+			"caCommodity": this.params.parentRecord[this.params.propertyMap.get("caCommodity")] ? this.params.parentRecord[this.params.propertyMap.get("caCommodity")] : '',
+			"caContract": this.params.parentRecord[this.params.propertyMap.get("caContract")] ? this.params.parentRecord[this.params.propertyMap.get("caContract")] : '',
+			"caModelNumber": this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] ? this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] : '',
+			"caProject": this.params.parentRecord[this.params.propertyMap.get("caProject")] ? this.params.parentRecord[this.params.propertyMap.get("caProject")] : '',
+			"caPo": this.params.parentRecord[this.params.propertyMap.get("caPo")] ? this.params.parentRecord[this.params.propertyMap.get("caPo")] : '',
+			"caQtyNc": this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] : 0,
+			"caLotQty": this.params.parentRecord[this.params.propertyMap.get("caLotQty")] ? this.params.parentRecord[this.params.propertyMap.get("caLotQty")] : 0,
+			"caQtyInsp": this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] : 0,
+			"caLn": this.params.parentRecord[this.params.propertyMap.get("caLn")] ? this.params.parentRecord[this.params.propertyMap.get("caLn")] : 0, //PO Line Number,
+			"releaseNum": this.params.parentRecord[this.params.propertyMap.get("releaseNum")] ? this.params.parentRecord[this.params.propertyMap.get("releaseNum")] : 0,
+			"mslLevel": this.params.parentRecord[this.params.propertyMap.get("mslLevel")] ? this.params.parentRecord[this.params.propertyMap.get("mslLevel")] : '',
+			"caPartCriticality": this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] ? this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] : '',
+			"caPriority": this.params.parentRecord[this.params.propertyMap.get("caPriority")] ? this.params.parentRecord[this.params.propertyMap.get("caPriority")] : '',
+			"modLinkSn": this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] ? this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] : 0,
+			"caLocation": this.params.parentRecord[this.params.propertyMap.get("caLocation")] ? this.params.parentRecord[this.params.propertyMap.get("caLocation")] : '',
+			"caFactoryCode": this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] ? this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] : '',
+			"fracasIdentifier": this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] ? this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] : '',
+			"caProgramcode": this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] ? this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] : '',
+			"caSummary": this.params.parentRecord[this.params.propertyMap.get("caSummary")] ? this.params.parentRecord[this.params.propertyMap.get("caSummary")] : '',
+			"caBuyer": this.params.parentRecord[this.params.propertyMap.get("caBuyer")] ? this.params.parentRecord[this.params.propertyMap.get("caBuyer")] : '',
+			"caSupPn": this.params.parentRecord[this.params.propertyMap.get("caSupPn")] ? this.params.parentRecord[this.params.propertyMap.get("caSupPn")] : '',
+			"mfgPartNumber": this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] ? this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] : '',
+			"caDrawNum": this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] : '',
+			"caDrawRev": this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] : '',
+			"workCenter": this.params.parentRecord[this.params.propertyMap.get("workCenter")] ? this.params.parentRecord[this.params.propertyMap.get("workCenter")] : '',
+			"planner": this.params.parentRecord[this.params.propertyMap.get("planner")] ? this.params.parentRecord[this.params.propertyMap.get("planner")] : '',
+			"lotNumber": this.params.parentRecord[this.params.propertyMap.get("lotNumber")] ? this.params.parentRecord[this.params.propertyMap.get("lotNumber")] : '',
+			"productGroup": this.params.parentRecord[this.params.propertyMap.get("productGroup")] ? this.params.parentRecord[this.params.propertyMap.get("productGroup")] : '',
+			"productSubgroup": this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] ? this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] : '',
+			"customerNumber": this.params.parentRecord[this.params.propertyMap.get("customerNumber")] ? this.params.parentRecord[this.params.propertyMap.get("customerNumber")] : '',
+			"salesOrderNumber": this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] : '',
 			"salesOrderLineNumber": this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] : '',
-			"workSupervisor":       this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] ? this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] : '',
+			"workSupervisor": this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] ? this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] : ''
 		};
 	}
 

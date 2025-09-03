@@ -23,16 +23,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]    
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaTaskPlanTemplateDomain;
+    caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
-        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService ) {
         super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
@@ -55,10 +55,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit,
             "templateName": this.domain.userData.templateName,
             "templateDesc": this.domain.userData.templateDesc,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
-            .subscribe(data => {
+        this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

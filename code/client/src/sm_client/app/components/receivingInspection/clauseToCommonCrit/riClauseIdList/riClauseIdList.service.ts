@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiClauseIdListService {
@@ -14,19 +14,19 @@ export class RiClauseIdListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'riClauseIdListGrid1',
+				"id": 'riClauseIdListGrid1',
             alignment: 'center',
             dataField: 'clauseCode',
             caption: lang["CLAUSE_ID"]
         }, 
         {
-				"id":	'riClauseIdListGrid2',
+				"id": 'riClauseIdListGrid2',
             alignment: 'center',
             dataField: 'clauseDesc',
             caption: lang["DESCRIPTION"]
         }, 
         {
-				"id":	'riClauseIdListGrid3',
+				"id": 'riClauseIdListGrid3',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang["BUSINESS_UNIT"]

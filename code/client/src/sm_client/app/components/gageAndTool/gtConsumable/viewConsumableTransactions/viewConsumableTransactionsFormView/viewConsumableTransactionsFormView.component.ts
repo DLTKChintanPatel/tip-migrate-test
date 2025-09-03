@@ -24,18 +24,18 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     DxHtmlEditorModule
-  ],
+  ]
     
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
-    angularDataService: AngularDataService;
-    domain: ViewConsumableTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newViewConsumableTransactionsRecord: any;
-    record: any;
-    vari: any[];
+    viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService,
+    angularDataService: AngularDataService,
+    domain: ViewConsumableTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newViewConsumableTransactionsRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -90,9 +90,9 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType:   "GT",
-                rStatus:      "A",
-                mtsn:         this.record.commentsMtsn,
+                moduleType: "GT",
+                rStatus: "A",
+                mtsn: this.record.commentsMtsn,
                 businessUnit: this.record.businessUnit
             };
             if(!this.isNullOrEmpty(params.mtsn)) {
@@ -121,8 +121,8 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -130,8 +130,8 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

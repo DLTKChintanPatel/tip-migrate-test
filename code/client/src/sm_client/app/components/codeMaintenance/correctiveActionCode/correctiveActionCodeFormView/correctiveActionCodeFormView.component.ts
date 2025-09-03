@@ -23,14 +23,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
-    correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;
-    dataSerice: AngularDataService;
-    domain: CorrectiveActionCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    correctiveActionCodeMRUValues: any;
-    record: GCaCode;
-    newRecord: GCaCode;
+    correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService,
+    dataSerice: AngularDataService,
+    domain: CorrectiveActionCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    correctiveActionCodeMRUValues: any,
+    record: GCaCode,
+    newRecord: GCaCode,
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
@@ -82,17 +82,17 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
     createNewRecord() {
         this.record = {
-            businessUnit:    this.domain.newRecord ? this.userData.businessUnit : null,
-            ncTrace:         "F",
-            caTrace:         "F",
-            chTrace:         "F",
+            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null,
+            ncTrace: "F",
+            caTrace: "F",
+            chTrace: "F",
             appliesToFracas: "F",
-            appliesToSpr:    "F",
-            correctCode:     null,
+            appliesToSpr: "F",
+            correctCode: null,
             correctLongDesc: null,
-            RStatus:         null,
-            revisedBy:       null,
-            dateRevised:     null,
+            RStatus: null,
+            revisedBy: null,
+            dateRevised: null
         };
     }
 
@@ -103,14 +103,13 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
     saveData(record) {
         let params = {
-            "isNew":            this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "correctiveRecord": record,
-            "businessUnit":     this.userData.businessUnit,
-            "isReactivating":   false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
-        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
-            .then( data => {
+        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -143,8 +142,8 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -152,8 +151,8 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

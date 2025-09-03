@@ -8,12 +8,12 @@ import { RskClosureComponent } from "src/sm_client/app/components/riskManagement
 
   name: "app.rsktype.rsktypeuiconfig.rskclosure",
   url: "/rskclosure",
-  component: RskClosureComponent,
+  component: RskClosureComponent
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RskClosureComponent } from "src/sm_client/app/components/riskManagement
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskclosure'])
+// this.router.navigate(['/rskclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfigRskClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfigRskClosure')]);

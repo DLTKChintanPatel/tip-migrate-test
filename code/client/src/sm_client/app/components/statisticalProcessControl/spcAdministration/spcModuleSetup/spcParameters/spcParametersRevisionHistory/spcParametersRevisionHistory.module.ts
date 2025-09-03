@@ -18,7 +18,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         GridModule,
         DownloadModuleTypeSettingsModule,
         SpcParametersRevisionHistory
-    ],
+    ]
 })
 class SpcParametersRevisionHistoryModule {
 }

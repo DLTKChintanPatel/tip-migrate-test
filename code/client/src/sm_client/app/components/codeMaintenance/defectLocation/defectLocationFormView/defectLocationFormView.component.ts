@@ -22,13 +22,13 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
     ]
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
-    defectLocationFormViewService: DefectLocationFormViewService;
-    angularDataService: AngularDataService;
-    domain: DefectLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDefectLocationRecord: any;
-    record: any;
+    defectLocationFormViewService: DefectLocationFormViewService,
+    angularDataService: AngularDataService,
+    domain: DefectLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDefectLocationRecord: any,
+    record: any,
     vari: any[];
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,
@@ -49,11 +49,11 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
         this.record = {};
         this.newDefectLocationRecord = {
             "businessUnit": this.userData.businessUnit,
-            "appliesToCa":  "F",
-            "appliesToIp":  "F",
-            "appliesToNc":  "F",
-            "appliesToRi":  "F",
-            "appliesToSfe": "F",
+            "appliesToCa": "F",
+            "appliesToIp": "F",
+            "appliesToNc": "F",
+            "appliesToRi": "F",
+            "appliesToSfe": "F"
         }
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -95,8 +95,8 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -104,8 +104,8 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

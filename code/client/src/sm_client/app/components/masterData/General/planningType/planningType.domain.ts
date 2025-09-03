@@ -11,28 +11,28 @@ export type PlanningTypeDomainEventTypes = 'CREATE_RECORD' |
     'SAVE_PLANNING_TYPE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class PlanningTypeDomain extends EventQueueService<PlanningTypeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    query:  Query;
-    originalGridData: (GPlanningType) [];
-    originalGridDataResults: (GPlanningType) [];
-    currentSelectedRecord: GPlanningType;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    isNew: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    isScreenReadOnly: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    recordEdited: boolean;
-    newRecord: boolean;
+    active: boolean,
+    query: Query,
+    originalGridData: (GPlanningType) [],
+    originalGridDataResults: (GPlanningType) [],
+    currentSelectedRecord: GPlanningType,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    isNew: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    isScreenReadOnly: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    recordEdited: boolean,
+    newRecord: boolean,
     jumpToListTab: number;
     
     constructor() {
@@ -91,7 +91,7 @@ export class PlanningTypeDomain extends EventQueueService<PlanningTypeDomainEven
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
     }
@@ -100,5 +100,5 @@ interface Query {
     active?: boolean, 
     planningType?: string, 
     usingChildren?: boolean, 
-    planningDesc?: string,
+    planningDesc?: string
 }

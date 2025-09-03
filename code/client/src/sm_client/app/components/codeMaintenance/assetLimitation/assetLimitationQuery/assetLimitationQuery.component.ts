@@ -22,11 +22,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    assetLimitationQueryService: AssetLimitationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetLimitationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetLimitationQueryService: AssetLimitationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetLimitationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -56,13 +56,12 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
         let params = {
             "toolLimitationCode": this.domain.userData.toolLimitationCode,
             "toolLimitationDesc": this.domain.userData.toolLimitationDesc,
-            "rstatus":             this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.userData.usingChildren
+            "rstatus":             this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
 
         };
-        this.assetLimitationQueryService.getAssetLimitationList(params)
-            .subscribe( data => {
+        this.assetLimitationQueryService.getAssetLimitationList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

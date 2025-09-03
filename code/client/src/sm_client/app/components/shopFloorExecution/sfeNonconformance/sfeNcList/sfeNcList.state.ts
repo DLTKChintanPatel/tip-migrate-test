@@ -8,11 +8,11 @@ import { NcListComponent } from "../../../nonconformance/ncList/ncList.component
 
   name: 'app.shopfloorexecution.sfenonconformance.sfenclist',
   url:  '/sfenclist',
-  component: NcListComponent,
+  component: NcListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcListComponent } from "../../../nonconformance/ncList/ncList.component
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfenclist'])
+// this.router.navigate(['/sfenclist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcList')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcList')]);

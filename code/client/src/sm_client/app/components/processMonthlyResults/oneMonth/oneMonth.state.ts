@@ -8,12 +8,12 @@ import {OneMonth} from "./oneMonth.component";
 
     name: "app.processmonthlyresults.onemonth",
     url: "/onemonth",
-    component: OneMonth,
+    component: OneMonth
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {OneMonth} from "./oneMonth.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/onemonth'])
+// this.router.navigate(['/onemonth']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('OneMonth')])
+// this.router.navigate([this.navigationService.getRouteForState('OneMonth')]);

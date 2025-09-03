@@ -31,6 +31,6 @@ import { TipDownloadFileModule } from "../tip-download-file/tip-download-file.mo
     ],
     exports: [
         TipAttachmentBarComponent
-    ],
+    ]
 })
 export class TipAttachmentBarModule { }

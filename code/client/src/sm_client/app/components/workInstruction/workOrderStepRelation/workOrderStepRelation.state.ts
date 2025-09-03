@@ -10,7 +10,7 @@ import { WorkOrderStepRelationComponent } from "./workOrderStepRelation.componen
 
   name: "app.workinstruction.workordersteprelation",
   url: "/workordersteprelation",
-  component: WorkOrderStepRelationComponent,
+  component: WorkOrderStepRelationComponent
 };
 
 */

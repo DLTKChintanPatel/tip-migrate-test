@@ -12,7 +12,7 @@ import { FindFormDepartmentListResponseDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskActionHistoryService {
     constructor(public angularDataService: AngularDataService) {}
@@ -34,45 +34,45 @@ export class RskActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
-                "dataType":  'string',
-                "caption":   lang['STATUS_BEFORE']
+                "dataType": 'string',
+                "caption": lang['STATUS_BEFORE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
-                "dataType":  'string',
-                "caption":   lang['STATUS_AFTER']
+                "dataType": 'string',
+                "caption": lang['STATUS_AFTER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'afterResp',
-                "dataType":     'string',
-                "caption":      lang['AFTER_RESP'],
+                "alignment": 'center',
+                "dataField": 'afterResp',
+                "dataType": 'string',
+                "caption": lang['AFTER_RESP'],
                 "cellTemplate": 'afterRespViewTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'afterDept',
-                "dataType":     'string',
-                "caption":      lang['AFTER_DEPT'],
+                "alignment": 'center',
+                "dataField": 'afterDept',
+                "dataType": 'string',
+                "caption": lang['AFTER_DEPT'],
                 "cellTemplate": 'departmentViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                "dataType":  'datetime',
-                "caption":   lang['DATE_OF_ACTION']
+                "dataType": 'datetime',
+                "caption": lang['DATE_OF_ACTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
-                "dataType":  'datetime',
-                "caption":   lang['DATE_OF_PREVIOUS_ACTION']
+                "dataType": 'datetime',
+                "caption": lang['DATE_OF_PREVIOUS_ACTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'delayMin',
-                "dataType":  'string',
+                "dataType": 'string',
                 "calculateCellValue": (data) => {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
@@ -82,26 +82,26 @@ export class RskActionHistoryService {
                     let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
                     return cellVal;
                 },
-                "caption":   lang['ACTION_DELAY_TIME']
+                "caption": lang['ACTION_DELAY_TIME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'actionBy',
-                "dataType":     'string',
-                "caption":      lang['ACTION_BY'],
+                "alignment": 'center',
+                "dataField": 'actionBy',
+                "dataType": 'string',
+                "caption": lang['ACTION_BY'],
                 "cellTemplate": 'actionByViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "dataType":  'string',
-                "caption":   lang['REVISION']
+                "dataType": 'string',
+                "caption": lang['REVISION']
             },
             {
-                "alignment":          'center',
-                "dataField":          'agingMtsn',
-                "dataType":           'boolean',
-                "caption":            lang['HAS_COMMENTS'],
+                "alignment": 'center',
+                "dataField": 'agingMtsn',
+                "dataType": 'boolean',
+                "caption": lang['HAS_COMMENTS'],
                 "calculateCellValue": (data) => data.agingMtsn ? true : false
             }
         ];

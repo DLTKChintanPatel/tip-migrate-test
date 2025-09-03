@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SupplierTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    supplierTypeFormViewService: SupplierTypeFormViewService;
-    angularDataService: AngularDataService;
-    domain: SupplierTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSupplierTypeRecord: any;
-    record: any;
-    vari: any[];
+    supplierTypeFormViewService: SupplierTypeFormViewService,
+    angularDataService: AngularDataService,
+    domain: SupplierTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSupplierTypeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,7 +66,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -74,18 +74,17 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
     createRecord() {
         let params : CodeCreateRequestDTO = {
-            "code":                 this.record.vendorType,
-            "description":          this.record.vendorTypeDesc,
-            "businessUnit":         this.record.businessUnit
+            "code": this.record.vendorType,
+            "description": this.record.vendorTypeDesc,
+            "businessUnit": this.record.businessUnit
         };
 
-        this.supplierTypeFormViewService.createSupplierType( params )
-            .subscribe( data => {
+        this.supplierTypeFormViewService.createSupplierType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srVendorTypeRecord = data.srVendorType;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srVendorTypeRecord, this.filterBy.bind(this));
@@ -97,19 +96,18 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.vendorType,
-            "description":          this.record.vendorTypeDesc,
+            "code": this.record.vendorType,
+            "description": this.record.vendorTypeDesc,
             "isDescriptionChanged": true,
-            "businessUnit":         this.record.businessUnit
+            "businessUnit": this.record.businessUnit
         };
 
-        this.supplierTypeFormViewService.updateSupplierType( params )
-            .subscribe( data => {
+        this.supplierTypeFormViewService.updateSupplierType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srVendorTypeRecord = data.srVendorType;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srVendorTypeRecord, this.filterBy.bind(this));
@@ -132,8 +130,8 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -141,8 +139,8 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -159,7 +157,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

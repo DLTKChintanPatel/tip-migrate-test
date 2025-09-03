@@ -5,7 +5,7 @@ import { GtToolCriticalityRequestDTO } from 'src/sm_client/app/common/dataservic
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetCriticalityCodeService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class AssetCriticalityCodeService {
   }
 
   deleteAssetCriticality( params: GtToolCriticalityRequestDTO ) {
-    return this.angularDataService.deleteAssetCriticality(params)
+    return this.angularDataService.deleteAssetCriticality(params);
       .pipe(map(response => response.body));
   }
 }

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DmDepartmentToApprovalRelationListService {
@@ -14,25 +14,25 @@ export class DmDepartmentToApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'dmDepartmentToApprovalRelationListGrid1',
+				"id": 'dmDepartmentToApprovalRelationListGrid1',
             alignment: 'center',
             dataField: 'deptNumber',
             caption: lang["DEPARTMENT_NUMBER"]
         },
         {
-				"id":	'dmDepartmentToApprovalRelationListGrid2',
+				"id": 'dmDepartmentToApprovalRelationListGrid2',
             alignment: 'center',
             dataField: 'deptCode',
             caption: lang["DEPARTMENT_CODE"]
         },
         {
-				"id":	'dmDepartmentToApprovalRelationListGrid3',
+				"id": 'dmDepartmentToApprovalRelationListGrid3',
             alignment: 'center',
             dataField: 'deptName',
-            caption: lang["DEPARTMENT_NAME"],
+            caption: lang["DEPARTMENT_NAME"]
         },
         {
-				"id":	'dmDepartmentToApprovalRelationListGrid4',
+				"id": 'dmDepartmentToApprovalRelationListGrid4',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang["BUSINESS_UNIT"]

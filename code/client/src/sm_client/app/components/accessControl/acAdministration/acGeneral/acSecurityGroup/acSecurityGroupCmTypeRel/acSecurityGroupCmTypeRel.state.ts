@@ -13,7 +13,7 @@ import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.co
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acsecuritygroupcmtyperel'])
+// this.router.navigate(['/acsecuritygroupcmtyperel']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupCmTypeRel')])
+// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupCmTypeRel')]);

@@ -23,24 +23,24 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {
 
-    domain: NcTypeSetupDomain;
-    relationService: NcTypeSetupCaTypeRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: CaRelationDTO;
-    selectedRelationOriginalData: CaRelationDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaRelationDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaRelationDTO>;
-    gridContainer: string;
+    domain: NcTypeSetupDomain,
+    relationService: NcTypeSetupCaTypeRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: CaRelationDTO,
+    selectedRelationOriginalData: CaRelationDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaRelationDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaRelationDTO>,
+    gridContainer: string,
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupCaTypeGrid") dataGrid: GridComponent;
     caTypeList: CaType[];
@@ -119,7 +119,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaRelationDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaRelationDTO;
             NcTypeSetupDomain, NcTypeSetupCaTypeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
@@ -201,7 +201,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         let params = {
             "caTypeRelation": this.gridData,
             "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -228,7 +228,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         let params = {
             "caTypeRelation": this.gridData,
             "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {

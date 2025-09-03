@@ -29,8 +29,8 @@ export class AssetLimitationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetLimitationResponseDTO[]>();
     multiSelect: boolean = false;
-    findFormData: AssetLimitationFindFormType;
-    userData: any;
+    findFormData: AssetLimitationFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<AssetLimitationResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -41,20 +41,20 @@ export class AssetLimitationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "assetLimitationFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getCaLimitationListGridColumns(), 
                 this.multiSelect, 
-                this.assetLimitationGridClickOK.bind(this)
+                this.assetLimitationGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,18 +63,18 @@ export class AssetLimitationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolLimitationCode',
-                "caption":   this.lang.ASSET_LIMITATION
+                "caption": this.lang.ASSET_LIMITATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolLimitationDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,13 +84,12 @@ export class AssetLimitationFindFormComponent implements OnInit {
     findAssetLimitation() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "toolLimitationCode": this.findFormData.toolLimitationCode,
             "toolLimitationDesc": this.findFormData.toolLimitationDesc
         };
 
-        this.angularDataService.listAssetLimitation(params)
-            .subscribe(data =>{
+        this.angularDataService.listAssetLimitation(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -102,7 +101,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
     }
 
     assetLimitationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

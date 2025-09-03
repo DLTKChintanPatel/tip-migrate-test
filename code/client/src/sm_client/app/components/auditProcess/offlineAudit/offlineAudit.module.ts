@@ -20,7 +20,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         OfflineAuditComponent
-    ],
+    ]
 })
 class OfflineAuditModule { };
 export { OfflineAuditModule };

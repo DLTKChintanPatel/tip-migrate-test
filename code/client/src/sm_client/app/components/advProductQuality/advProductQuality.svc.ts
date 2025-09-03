@@ -74,17 +74,17 @@ export class AdvProductQualityService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.APQ_TYPE
+                "caption": lang.APQ_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.TYPE_DESC
+                "caption": lang.TYPE_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

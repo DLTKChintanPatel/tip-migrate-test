@@ -24,9 +24,9 @@ import { AssetTransactionService } from './assetTransaction.service';
     ]
 })
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AssetTransactionDomain;
-    angularDataService: AngularDataService;
-    assetTransactionService: AssetTransactionService;
+    domain: AssetTransactionDomain,
+    angularDataService: AngularDataService,
+    assetTransactionService: AssetTransactionService,
     navigationService: NavigationService;
 
     constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
@@ -94,8 +94,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
         if (params.gtTransRecordDTO.customerName) {
             this.angularDataService.addMRUEntry('customerNumberMRU', params.gtTransRecordDTO.customerName);
         }
-        this.saveUpdateAssetTransaction(params)
-            .subscribe(data => {
+        this.saveUpdateAssetTransaction(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
@@ -150,15 +149,14 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.currentSelectedRecord.category,
+            "category": this.domain.currentSelectedRecord.category,
             "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
-            "status":       "I"
+            "status": "I"
         };
 
-        this.deleteAssetTransaction(params)
-            .then(data => {
+        this.deleteAssetTransaction(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
@@ -191,14 +189,13 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     reactivateSegment() {
         let params = {
-            "isNew":        false,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.currentSelectedRecord.category,
+            "category": this.domain.currentSelectedRecord.category,
             "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
-            "status":       "A"
+            "status": "A"
         };
-        this.deleteAssetTransaction(params)
-            .then(data => {
+        this.deleteAssetTransaction(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

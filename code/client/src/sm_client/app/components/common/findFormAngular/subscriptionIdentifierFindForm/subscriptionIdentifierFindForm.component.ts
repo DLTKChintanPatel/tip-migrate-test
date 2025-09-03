@@ -28,8 +28,8 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GSubscriptionIdent[]>();
     multiSelect: boolean = false;
-    findFormData: SubscriptionIdentifierFindFormType;
-    userData: any;
+    findFormData: SubscriptionIdentifierFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -40,20 +40,20 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "subscriptionIdentifierFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getSubscriptionIdentifierListGridColumns(), 
                 this.multiSelect, 
                 this.subscriptionIdentifierGridClickOK.bind(this)
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -62,17 +62,17 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   this.lang.SUBSCRIPTION_IDENTIFIER
+                "caption": this.lang.SUBSCRIPTION_IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
-                "alignment":          'center',
-                "dataField":          'tipDefault',
-                "caption":            this.lang.TIP_DEFAULT,
+                "alignment": 'center',
+                "dataField": 'tipDefault',
+                "caption": this.lang.TIP_DEFAULT,
                 "calculateCellValue": function (data) {
                     return data.tipDefault == 'T' ? true : false;
                 }
@@ -80,7 +80,7 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -90,9 +90,9 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
     findSubscriptionIdentifier() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":      this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "subscriptionIdent": this.findFormData.subscriptionIdent,
-            "subscriptionDesc":  this.findFormData.subscriptionDesc
+            "subscriptionDesc": this.findFormData.subscriptionDesc
         };
         this.angularDataService.findSubscriptionIdentifierList(params)
             .subscribe(data =>{
@@ -107,7 +107,7 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
     }
 
     subscriptionIdentifierGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

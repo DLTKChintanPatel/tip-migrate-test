@@ -46,18 +46,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AmToCaRelationReport extends AmToCaRelationReportCommonController implements OnInit, OnDestroy{
-    amToCaRelationReportService: AmToCaRelationReportService;
-    angularDataService: AngularDataService;
-    domain: AmToCaRelationReportDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    amToCaRelationReportService: AmToCaRelationReportService,
+    angularDataService: AngularDataService,
+    domain: AmToCaRelationReportDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    record: RecordType;
-    auditTypes: any[];
-    siteCodeList: any[];
-    supplierMRUValues: any[];
-    partNumberMRUValues: any[];
+    record: RecordType,
+    auditTypes: any[],
+    siteCodeList: any[],
+    supplierMRUValues: any[],
+    partNumberMRUValues: any[],
     loginIdFind: string;
 
     @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
@@ -110,8 +110,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         let params : AmTypeToCommCritAuditListRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.amToCaRelationReportService.AmTypeToCommCritAuditList( params )
-            .subscribe( data => {
+        this.amToCaRelationReportService.AmTypeToCommCritAuditList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -158,23 +157,23 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         }
 
         let params = {
-            "auditType":           type,
-            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":            this.record.supplier ? this.record.supplier : "",
-            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
-            "location":            this.record.location ? this.record.location : "",
-            "project":             this.record.project ? this.record.project : "",
-            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
-            "processCode":         this.record.processCode ? this.record.processCode : "",
-            "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "fromDate":            this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "statusSelection":     this.record.statusSelection,
-            "showInactive":        this.record.showInactive,
-            "businessUnit":        this.userData.businessUnit,
+            "auditType": type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn !: "";
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "siteCode": this.record.siteCode ? this.record.siteCode : "",
+            "location": this.record.location ? this.record.location : "",
+            "project": this.record.project ? this.record.project : "",
+            "factoryCode": this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo": this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited": this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber": this.record.partNumber ? this.record.partNumber : "",
+            "processCode": this.record.processCode ? this.record.processCode : "",
+            "programCode": this.record.programCode ? this.record.programCode : "",
+            "toDate": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "statusSelection": this.record.statusSelection,
+            "showInactive": this.record.showInactive,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -189,7 +188,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     validateSupplierAndGetSiteCodes() {
         let params : SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         this.amToCaRelationReportService.getSupplierName(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getSupplierName result: ", data);

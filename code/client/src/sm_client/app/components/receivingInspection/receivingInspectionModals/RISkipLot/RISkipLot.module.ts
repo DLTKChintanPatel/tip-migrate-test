@@ -17,7 +17,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
         RISkipLot],
-    exports: [RISkipLot],
+    exports: [RISkipLot]
 })
 export class RISkipLotModule {}
 

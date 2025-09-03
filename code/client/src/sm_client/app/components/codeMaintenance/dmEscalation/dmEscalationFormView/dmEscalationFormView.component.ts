@@ -36,14 +36,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmEscalationFormViewService: DmEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDmEscalationRecord: any;
-    record: DmDocument;
-    vari: any[];
+    dmEscalationFormViewService: DmEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDmEscalationRecord: any,
+    record: DmDocument,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -75,7 +75,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
             if(resolved) {
                 this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
                 let params = {
-                    "dmDocument":   this.record,
+                    "dmDocument": this.record,
                     "businessUnit": this.userData.businessUnit
                 };
 
@@ -100,8 +100,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -109,8 +109,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -142,11 +142,10 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dmEscalationFormViewService.validateAssignToData( params )
-                    .subscribe( data =>{
+                this.dmEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;

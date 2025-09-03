@@ -13,29 +13,29 @@ export type ProjectDomainEventTypes = 'CREATE_PROJECT_RECORD' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    queryData:  Query;
-    userData: Query;
-    originalGridData: (GProject) [];
-    currentProjectGridResults: (GProject) [];
-    currentSelectedRecord: GProject;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    newRecord: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    screenReadOnly: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    originalGridData: (GProject) [],
+    currentProjectGridResults: (GProject) [],
+    currentSelectedRecord: GProject,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    newRecord: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    screenReadOnly: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
     gridSettings: any;
 
-    recordEdited: boolean;
+    recordEdited: boolean,
     contractCodeOptions: string[];
     constructor() {
         super();
@@ -89,7 +89,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
         AP.set(this, {});
         this.active = true;
         this.queryData = {
-            "contractType":  '',
+            "contractType": '',
             "usingChildren": false,
             "project": '',
             "projectDesc": '',
@@ -98,7 +98,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
 
         };
         this.userData = {
-            "contractType":  '',
+            "contractType": '',
             "usingChildren": false,
             "project": '',
             "projectDesc": '',
@@ -139,5 +139,5 @@ interface Query {
     projectDesc?: string,
     priorityRating?: any,
     contract?: any,
-    appliesToFracas?: any,
+    appliesToFracas?: any
 }

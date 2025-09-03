@@ -32,7 +32,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
   }
 ]),
         NcTypeSetupTaskPlanTemplate
-    ],
+    ]
 })
 class NcTypeSetupTaskPlanTemplateModule { }
 

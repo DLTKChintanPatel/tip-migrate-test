@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiMaintainLocByInspectionListService {
@@ -13,71 +13,71 @@ export class RiMaintainLocByInspectionListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riMaintainLocByInspectionListGrid1',
+				"id": 'riMaintainLocByInspectionListGrid1',
                 alignment: 'center',
                 dataField: 'receiverNum',
-                caption:    lang['RECEIVER_NUMBER']
+                caption: lang['RECEIVER_NUMBER']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid2',
+				"id": 'riMaintainLocByInspectionListGrid2',
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:    lang['PART_NUMBER']
+                caption: lang['PART_NUMBER']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid3',
+				"id": 'riMaintainLocByInspectionListGrid3',
                 alignment: 'center',
                 dataField: 'dateRec',
-                dataType : 'date',
-                caption:    lang['DATE_RECEIVED']
+                dataType !: 'date';
+                caption: lang['DATE_RECEIVED']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid4',
+				"id": 'riMaintainLocByInspectionListGrid4',
                 alignment: 'center',
                 dataField: 'supplier',
-                caption:    lang['SUPPLIER']
+                caption: lang['SUPPLIER']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid5',
+				"id": 'riMaintainLocByInspectionListGrid5',
                 alignment: 'center',
                 dataField: 'supplierName',
-                caption:    lang['SUPPLIER_NAME']
+                caption: lang['SUPPLIER_NAME']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid6',
+				"id": 'riMaintainLocByInspectionListGrid6',
                 alignment: 'center',
                 dataField: 'poNumber',
-                caption:    lang['PO_NUMBER'],
+                caption: lang['PO_NUMBER']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid7',
+				"id": 'riMaintainLocByInspectionListGrid7',
                 alignment: 'center',
                 dataField: 'location',
-                caption:    lang['LOCATION_CODE']
+                caption: lang['LOCATION_CODE']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid8',
+				"id": 'riMaintainLocByInspectionListGrid8',
                 alignment: 'center',
                 dataField: 'warehouse',
-                caption:    lang['WAREHOUSE']
+                caption: lang['WAREHOUSE']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid9',
+				"id": 'riMaintainLocByInspectionListGrid9',
                 alignment: 'center',
                 dataField: 'wdsProject',
-                caption:    lang['PROJECT']
+                caption: lang['PROJECT']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid10',
+				"id": 'riMaintainLocByInspectionListGrid10',
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:    lang['FACTORY_CODE']
+                caption: lang['FACTORY_CODE']
             },
             {
-				"id":	'riMaintainLocByInspectionListGrid11',
+				"id": 'riMaintainLocByInspectionListGrid11',
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption:    lang['SITE_CODE']
+                caption: lang['SITE_CODE']
             }
         ]
         return columns;

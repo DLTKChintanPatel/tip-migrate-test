@@ -60,67 +60,67 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
     //vari: any[];
-    deletedStepRelationList: any;
-    allAttachmentBarSettings: any;
-    firstPaneVisible: boolean;
-    secondPaneVisible: boolean;
-    selectCopyStepsGridContainer: string;
-    initOpStepListGridData: WoOpStepResultTextDTO[];
+    deletedStepRelationList: any,
+    allAttachmentBarSettings: any,
+    firstPaneVisible: boolean,
+    secondPaneVisible: boolean,
+    selectCopyStepsGridContainer: string,
+    initOpStepListGridData: WoOpStepResultTextDTO[],
     isScreenReadOnly: boolean;isFetchByStep: boolean;
 ;
-    viewOnly: boolean;
-    stepOrderAttachSettings: TipAttachmentSettings;
-    woOpStepRelGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    workOrderStepGridContainer: string;
-    workOrderStepGridGenericName: string;
-    operationCodes: GOperation[];
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
-    allowEditRouteFromHost: boolean;
-    opStepListGridData: WoOpStepResultTextDTO[];
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: Function;
-    updatedOpSteps: WoOpStepResultTextDTO[];
-    selectedStepIndex: number;
-    operationNotes: string;
+    viewOnly: boolean,
+    stepOrderAttachSettings: TipAttachmentSettings,
+    woOpStepRelGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    workOrderStepGridContainer: string,
+    workOrderStepGridGenericName: string,
+    operationCodes: GOperation[],
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
+    allowEditRouteFromHost: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: Function,
+    updatedOpSteps: WoOpStepResultTextDTO[],
+    selectedStepIndex: number,
+    operationNotes: string,
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper;
-    selectCopyStepsGridHelper: GridHelper;
+    workOrderStepGridHelper: GridHelper,
+    selectCopyStepsGridHelper: GridHelper,
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO;
-    index: number;
+    gridKey: WoOpStepResultTextDTO,
+    index: number,
     lookUpParams: any = {};
-    copyStepsOption: string;
-    isAutoSaving: boolean;
-    currentSelectedIndex: any;
-    defaultSelectAll: boolean;
-    originalSelectCopySteps: any;
-    hasEditedSelectedStep: boolean;
-    currentSelectedStep: any;
-    enableEditOption: boolean;
-    selectCopyStepsGridData: any;
-    saveCopyStepsGridData: any;
-    launchExternalTypeList: any;
-    messageDialogBoxService: any;
-    checkIfNewRecord: boolean;
-    selectCopyStepsGridModalHeader: string
-    selectCopyStepsGridConfig: any;
+    copyStepsOption: string,
+    isAutoSaving: boolean,
+    currentSelectedIndex: any,
+    defaultSelectAll: boolean,
+    originalSelectCopySteps: any,
+    hasEditedSelectedStep: boolean,
+    currentSelectedStep: any,
+    enableEditOption: boolean,
+    selectCopyStepsGridData: any,
+    saveCopyStepsGridData: any,
+    launchExternalTypeList: any,
+    messageDialogBoxService: any,
+    checkIfNewRecord: boolean,
+    selectCopyStepsGridModalHeader: string,
+    selectCopyStepsGridConfig: any,
     selectCopyStepsGridGenericName: string;
 
     // 4619
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
-    hasDestroyedSerial: boolean;
-    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
-    canCreateConfig: boolean;
-    serialNumbersGridContainer: string;
-    isCopyStepOperation: boolean;
-    assignSerialPkList: any;
-    serialOperationStepRelationList: any;
-    stepQuantity: number;
-    prevStepQuantity: number;
-    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
+    hasDestroyedSerial: boolean,
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>,
+    canCreateConfig: boolean,
+    serialNumbersGridContainer: string,
+    isCopyStepOperation: boolean,
+    assignSerialPkList: any,
+    serialOperationStepRelationList: any,
+    stepQuantity: number,
+    prevStepQuantity: number,
+    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
     stepsToCopy: any;
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
@@ -225,18 +225,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let self = this;
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center', //can edit
+                "alignment": 'center', //can edit,
                 "dataField": 'stepOrder',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER,
-                "dataType":  'number',
+                "caption": lang.STEP_ORDER,
+                "dataType": 'number',
                 "editorOptions": positiveIntegerValidation
             },
             {
-                "alignment": 'center', //can edit
+                "alignment": 'center', //can edit,
                 "dataField": 'stepOrderDesc',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER_DESCRIPTION,
+                "caption": lang.STEP_ORDER_DESCRIPTION,
                 "editorOptions": {
                     onValueChanged: function(args) {
                         // Clone the row if we haven't already
@@ -250,32 +250,32 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
             },
             {
-                "alignment": 'center', //can edit
+                "alignment": 'center', //can edit,
                 "dataField": 'stepOrderSub',
                 "allowEditing": true,
-                "caption":   lang.SUB_STEP_ORDER,
-                "dataType":  'number',
+                "caption": lang.SUB_STEP_ORDER,
+                "dataType": 'number',
                 "editorOptions": positiveIntegerValidation
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang.OPERATION_CODE,
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": lang.OPERATION_CODE,
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "cellTemplate": 'findFormDataViewTemplate',
+                "cssClass": 'readonly',
+                "cellTemplate": 'findFormDataViewTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationDesc',
-                "caption":      lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',  //can edit
-                "dataField":    'operationStatus',
-                "caption":      lang.OPERATION_STATUS,
+                "alignment": 'center',  //can edit,
+                "dataField": 'operationStatus',
+                "caption": lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
                     self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     const cellElement = $(container);
@@ -305,217 +305,217 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     }
                 },
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',  //can edit
-                "dataField":    'launchExternalType',
-                "caption":      lang.OPERATION_METHOD,
+                "alignment": 'center',  //can edit,
+                "dataField": 'launchExternalType',
+                "caption": lang.OPERATION_METHOD,
                 "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'qtyAccepted',
-                "caption":      lang.ACCEPTED_QTY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'qtyScrap',
-                "caption":      lang.SCRAPPED_QTY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'qtyNcr',
-                "caption":      lang.NCR_QTY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'qtyMfg',
-                "caption":      lang.MFG_COMPLETION_QTY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'opControlInspection',
-                "caption":      lang.INSPECTION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'opControlManufacturing',
-                "caption":      lang.MANUFACTURING,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',   //can edit
-                "dataField":    'opControlOsp',
-                "caption":      lang.OSP,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment": 'center',  //can edit
-                "dataField": 'deptCode',
-                "caption":   lang.DEPARTMENT_CODE,
-                "allowEditing": true,
-                "editCellTemplate": 'findFormDataEditTemplate',
-                "cellTemplate": "findFormDataViewTemplate",
-            },
-            {
-                "alignment": 'center',  //can edit
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER,
-                "allowEditing": true,
-                "editCellTemplate": 'findFormDataEditTemplate',
-                "cellTemplate": "findFormDataViewTemplate",
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
-                "dataField": 'reworkStep', //can edit
-                "allowEditing": true,
-                "caption":   lang.REWORK_STEP
-                //dataType: 'boolean',
+                "dataField": 'qtyAccepted',
+                "caption": lang.ACCEPTED_QTY,
+                "allowEditing": false,
+                "cssClass": 'readonly'
             },
             {
-                "alignment": 'center',  //can edit
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption": lang.SCRAPPED_QTY,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyNcr',
+                "caption": lang.NCR_QTY,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption": lang.MFG_COMPLETION_QTY,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang.INSPECTION,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang.MANUFACTURING,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',   //can edit,
+                "dataField": 'opControlOsp',
+                "caption": lang.OSP,
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',  //can edit,
+                "dataField": 'deptCode',
+                "caption": lang.DEPARTMENT_CODE,
+                "allowEditing": true,
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate"
+            },
+            {
+                "alignment": 'center',  //can edit,
+                "dataField": 'workCenter',
+                "caption": lang.WORK_CENTER,
+                "allowEditing": true,
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reworkStep', //can edit,
+                "allowEditing": true,
+                "caption": lang.REWORK_STEP,
+                //dataType: 'boolean'
+            },
+            {
+                "alignment": 'center',  //can edit,
                 "dataField": 'reworkType',
                 "allowEditing": true,
-                "caption":   lang.REWORK_TYPE
+                "caption": lang.REWORK_TYPE
             },
             {
-                "alignment": 'center',  //can edit
+                "alignment": 'center',  //can edit,
                 "dataField": 'operationHours',
                 "allowEditing": true,
-                "caption":   lang.OPERATION_HOURS
+                "caption": lang.OPERATION_HOURS
             },
             {
-                "alignment": 'center',  //can edit
+                "alignment": 'center',  //can edit,
                 "dataField": 'altOperation',
                 "allowEditing": true,
-                "caption":   lang.ALTERNATE_OPERATION
+                "caption": lang.ALTERNATE_OPERATION
             },
             {
-                "alignment": 'center',  //can edit
+                "alignment": 'center',  //can edit,
                 "dataField": 'priorityOverrideType',
                 "allowEditing": true,
-                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+                "caption": lang.PRIORITY_OVERRIDE_TYPE
             },
             {
-                "alignment":          'center',
-                "dataField":          'preventIfPriorIncomplete',
-                "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
-                "dataType":           'boolean',
-                "width":              190,
+                "alignment": 'center',
+                "dataField": 'preventIfPriorIncomplete',
+                "caption": lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                "dataType": 'boolean',
+                "width": 190,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'opcodeRevision',
-                "caption":      lang.OPERATION_CODE_REVISION,
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption": lang.OPERATION_CODE_REVISION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'fromHost',
-                "caption":      lang.FROM_HOST,
+                "alignment": 'center',
+                "dataField": 'fromHost',
+                "caption": lang.FROM_HOST,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostMrpType',
-                "caption":      lang.HOST_MRP_TYPE,
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption": lang.HOST_MRP_TYPE,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang.HOST_ORG,
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang.HOST_ORG,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostLastImportDate',
-                "caption":      lang.HOST_IMPORT_DATE,
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption": lang.HOST_IMPORT_DATE,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModifiedStep',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModifiedStep',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModifiedStep',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModifiedStep',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'planApprovalStatus',
-                "caption":      lang.PLAN_APPROVAL_STATUS,
+                "alignment": 'center',
+                "dataField": 'planApprovalStatus',
+                "caption": lang.PLAN_APPROVAL_STATUS,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment": 'center',  //can edit
+                "alignment": 'center',  //can edit,
                 "dataField": 'alternateGrp',
                 "allowEditing": true,
-                "caption":   lang.ALTERNATE_GROUP,
-                "dataType":  'number'
+                "caption": lang.ALTERNATE_GROUP,
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption": lang.OPERATOR,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'goperationHistPk',
-                "caption":      lang.PRIMARY_KEY_PK,
+                "alignment": 'center',
+                "dataField": 'goperationHistPk',
+                "caption": lang.PRIMARY_KEY_PK,
                 "allowEditing": false,
-                "dataType":     'number'
+                "dataType": 'number'
             },
             {
-                "alignment":     'center', //can edit
-                "dataField":     'stepQty',
+                "alignment": 'center', //can edit,
+                "dataField": 'stepQty',
                 "allowEditing": true,
-                "caption":       lang.STEP_QUANTITY,
-                "dataType":      'number',
+                "caption": lang.STEP_QUANTITY,
+                "dataType": 'number',
                 "editorOptions": {
-                    "min":  0,
-                    "max":  9999999999.9999,
+                    "min": 0,
+                    "max": 9999999999.9999,
                     "step": .0001
                 }
 
@@ -618,26 +618,26 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.checkIfNewRecord = true;
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
-            "stepOrderSub":           1,
+            "stepOrderSub": 1,
             //routeNumber: self.domain.routingData.routeCode.routeNumber,
-            "altOperation":           "N",
-            "operationStatus":        "W",
-            "launchExternalType":     !this.domain.alwEditRouteInspStepOnly ? "N" : "I",
+            "altOperation": "N",
+            "operationStatus": "W",
+            "launchExternalType": !this.domain.alwEditRouteInspStepOnly ? "N" : "I",
             //routingSequenceId: self.domain.routingData.routeCode.routingSequenceId,
-            "opControlInspection":    'F',
+            "opControlInspection": 'F',
             "opControlManufacturing": 'F',
-            "opControlOsp":           'F',
-            "fromHost":               'F',
-            "workOrder":              this.domain.workInstructions.selectedWo.workOrder,
-            "reworkStep":             'F',
-            "businessUnit":           this.userData.businessUnit,
-            "hostItemId":             0,
-            "RStatus":                'A',
+            "opControlOsp": 'F',
+            "fromHost": 'F',
+            "workOrder": this.domain.workInstructions.selectedWo.workOrder,
+            "reworkStep": 'F',
+            "businessUnit": this.userData.businessUnit,
+            "hostItemId": 0,
+            "RStatus": 'A',
             "stepOrderAttachmentGrp": 0,
-            "stepOrderMtsn":          0,
-            "text":                   "",
-            "textEdited":             false,
-            "stepQty":                this.domain.workInstructions.selectedWo.orderQty
+            "stepOrderMtsn": 0,
+            "text": "",
+            "textEdited": false,
+            "stepQty": this.domain.workInstructions.selectedWo.orderQty
 
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
@@ -849,18 +849,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     deleteStepRelation() {
         let request: NonconformanceGetRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "workOrder":      this.selectedStep.workOrder,
-            "operationCode":  this.selectedStep.operationCode,
-            "stepOrder":      this.selectedStep.stepOrder,
-            "stepOrderSub":   this.selectedStep.stepOrderSub
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.selectedStep.workOrder,
+            "operationCode": this.selectedStep.operationCode,
+            "stepOrder": this.selectedStep.stepOrder,
+            "stepOrderSub": this.selectedStep.stepOrderSub
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for (var i = 0; i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -913,21 +913,20 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":                 this.userData.businessUnit,
-                "isNew":                        false,
-                "workOrderRecord":              this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList":         this.updatedOpSteps,
-                "initWoOperationStepsList":     this.initOpStepListGridData,
+                "businessUnit": this.userData.businessUnit,
+                "isNew": false,
+                "workOrderRecord": this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+                "woOperationStepsList": this.updatedOpSteps,
+                "initWoOperationStepsList": this.initOpStepListGridData,
                 //skip adding a template
-                "skipSpecificRouting":          true,
-                "cloneInstructions":            true,
+                "skipSpecificRouting": true,
+                "cloneInstructions": true,
                 "fromSfeWorkInstructionScreen": true,
                 "serialOperationStepRelationList": this.serialOperationStepRelationList
 
             };
             params.workOrderRecord.workOrderRevision = -1;
-            this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
-                .subscribe(data => {
+            this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1034,7 +1033,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (!operationSteps) {
             operationSteps = lodash.get(this.domain, "workInstructions.selectedOperationStep", null);
         }
-        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0)
+        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0);)
                     || !this.isOperationStepOnHold(operationSteps)));
     }
 
@@ -1054,7 +1053,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.scrolling = {
-            "mode": "standard",
+            "mode": "standard"
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -1100,7 +1099,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.onRowPrepared = (e) => {
             // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
-                e.rowElement.classList.add('disabled-row')
+                e.rowElement.classList.add('disabled-row');
             }
         };
 
@@ -1145,8 +1144,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         dropDownList.shift();
                     }
                     col.lookup = {
-                        "dataSource":  dropDownList,
-                        "valueExpr":   'key',
+                        "dataSource": dropDownList,
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options: any) => {
@@ -1156,11 +1155,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
                 if (col.dataField === 'altOperation') {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'Y', "value": 'Y' },
                             { "key": 'N', "value": 'N' }
     ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options: any) => {
@@ -1339,14 +1338,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     if (e.row) {
                         if (e.dataField == 'stepOrder') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
-                            || !self.canEditOpStep(self, e.row.data)
+                            || !self.canEditOpStep(self, e.row.data);
                             || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                         } else if (e.dataField == 'stepOrderDesc') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
                             || !self.canEditOpStep(self, e.row.data);
                         } else if (e.dataField == 'stepOrderSub') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
-                            || !self.canEditOpStep(self, e.row.data)
+                            || !self.canEditOpStep(self, e.row.data);
                             || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                         } else if (e.dataField == 'operationStatus') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
@@ -1374,13 +1373,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                             || !self.canEditOpStep(self, e.row.data);
                         } else if (e.dataField == 'altOperation') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
-                            || !self.canEditOpStep(self, e.row.data)
+                            || !self.canEditOpStep(self, e.row.data);
                             || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                         } else if (e.dataField == 'priorityOverrideType') {
                             e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
                             || !self.canEditOpStep(self, e.row.data);
                         } else if (e.dataField == 'alternateGrp') {
-                            e.editorOptions.readOnly = !self.canEditOpStep(self, e.row.data)
+                            e.editorOptions.readOnly = !self.canEditOpStep(self, e.row.data);
                             || self.domain.workInstructions.selectedWo.planNumber === 0
                             || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                         }
@@ -1398,13 +1397,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             return;
         }
         switch(options.column.name) {
-            case "deptCode":
+            case "deptCode":;
                 this.openDepartmentFind(index);
                 break;
-            case "workCenter":
+            case "workCenter":;
                 this.workCenterFind(index);
                 break;
-            case "operationCode":
+            case "operationCode":;
                 this.openOperationFindForm(index);
                 break;
         }
@@ -1468,13 +1467,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     getRouteCodeData() {
         if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.domain.auditTrailRouteRev != null) {
             let params = {
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                "routeRev":     this.domain.auditTrailRouteRev,
+                "workOrder": this.domain.workInstructions.selectedWo.workOrder,
+                "routeRev": this.domain.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
-            return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body)))
-                .then(data => {
+            return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body))).then(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1684,23 +1682,22 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     getRouteCodeDataWithSteps(routeData) {
         let params: any = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "alternate":         routeData.alternate,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": routeData.routeCode,
+            "alternate": routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
-            "routeNumber":       routeData.routeNumber,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
-            "rStatus":           "A"
+            "routeRev": routeData.routeRev,
+            "routeNumber": routeData.routeNumber,
+            "planNumber": routeData.planNumber,
+            "planRevision": routeData.planRevision,
+            "mrpRouteRev": routeData.mrpRouteRev,
+            "rStatus": "A"
         };
 
         if (this.domain.alwEditRouteInspStepOnly) {
             params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
-        return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body)))
-            .then(data => {
+        return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body))).then(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -1713,7 +1710,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     getWorkOrderDataWithSteps(workOrderData) {
         let params: any = {
-            "workOrder":    workOrderData.workOrder,
+            "workOrder": workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -1863,7 +1860,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             for (let i = 0; i < stepsToCopy.length; i++) {
                 let step = stepsToCopy[i];
                 res = this.opStepListGridData.find( item => {
-                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub
                 });
                 if ( res ) {
                     hasDup = true;
@@ -1908,8 +1905,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             //copyStepsAsHostObj = this.getDefaultCopythisSetpsAsHostObj();
         }
         let params: any = {
-            "businessUnit":                          this.userData.businessUnit,
-            "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
 
@@ -1972,44 +1969,44 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     getHistoryOpStepsColumns(lang) { // did not move to service as the relation service is not working properly
         let columns: TipGridColumn[] = [ {
-            "alignment":    'center',
-            "dataField":    'stepOrder',
-            "caption":      lang.STEP_ORDER,
+            "alignment": 'center',
+            "dataField": 'stepOrder',
+            "caption": lang.STEP_ORDER,
             "allowEditing": true,
-            "dataType":     'number',
+            "dataType": 'number',
             "editorOptions": positiveIntegerValidation
         },
         {
-            "alignment":    'center',
-            "dataField":    'stepOrderDesc',
-            "caption":      lang.STEP_ORDER_DESCRIPTION,
+            "alignment": 'center',
+            "dataField": 'stepOrderDesc',
+            "caption": lang.STEP_ORDER_DESCRIPTION,
             "allowEditing": true
         },
         {
-            "alignment":    'center',
-            "dataField":    'stepOrderSub',
-            "caption":      lang.SUB_STEP_ORDER,
+            "alignment": 'center',
+            "dataField": 'stepOrderSub',
+            "caption": lang.SUB_STEP_ORDER,
             "allowEditing": true,
-            "dataType":     'number',
+            "dataType": 'number',
             "editorOptions": positiveIntegerValidation
         },
         {
-            "alignment":    'center',
-            "dataField":    'operationCode',
-            "caption":      lang.OPERATION_CODE,
+            "alignment": 'center',
+            "dataField": 'operationCode',
+            "caption": lang.OPERATION_CODE,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'launchExternalType',
-            "caption":      lang.OPERATION_METHOD,
+            "alignment": 'center',
+            "dataField": 'launchExternalType',
+            "caption": lang.OPERATION_METHOD,
             "allowEditing": false
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlInspection',
-            "caption":            lang.INSPECTION,
-            "dataType":           'boolean',
+            "alignment": 'center',
+            "dataField": 'opControlInspection',
+            "caption": lang.INSPECTION,
+            "dataType": 'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = data.opControlInspection == 'T';
                 return cellvalue;
@@ -2017,10 +2014,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "allowEditing": false
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlManufacturing',
-            "caption":            lang.MANUFACTURING,
-            "dataType":           'boolean',
+            "alignment": 'center',
+            "dataField": 'opControlManufacturing',
+            "caption": lang.MANUFACTURING,
+            "dataType": 'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = data.opControlManufacturing == 'T';
                 return cellvalue;
@@ -2028,10 +2025,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "allowEditing": false
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlOsp',
-            "caption":            lang.OSP,
-            "dataType":           'boolean',
+            "alignment": 'center',
+            "dataField": 'opControlOsp',
+            "caption": lang.OSP,
+            "dataType": 'boolean',
             "calculateCellValue": function (data) {
                 let cellvalue = data.opControlOsp == 'T';
                 return cellvalue;
@@ -2039,61 +2036,61 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'deptCode',
-            "caption":      lang.DEPARTMENT_CODE,
+            "alignment": 'center',
+            "dataField": 'deptCode',
+            "caption": lang.DEPARTMENT_CODE,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'workCenter',
-            "caption":      lang.WORK_CENTER,
+            "alignment": 'center',
+            "dataField": 'workCenter',
+            "caption": lang.WORK_CENTER,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'reworkStep',
-            "caption":      lang.REWORK_STEP,
-            "dataType":     'boolean',
+            "alignment": 'center',
+            "dataField": 'reworkStep',
+            "caption": lang.REWORK_STEP,
+            "dataType": 'boolean',
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'reworkType',
-            "caption":      lang.REWORK_TYPE,
+            "alignment": 'center',
+            "dataField": 'reworkType',
+            "caption": lang.REWORK_TYPE,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'operationHours',
-            "caption":      lang.OPERATION_HOURS,
+            "alignment": 'center',
+            "dataField": 'operationHours',
+            "caption": lang.OPERATION_HOURS,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'altOperation',
-            "caption":      lang.ALTERNATE_OPERATION,
+            "alignment": 'center',
+            "dataField": 'altOperation',
+            "caption": lang.ALTERNATE_OPERATION,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'priorityOverrideType',
-            "caption":      lang.PRIORITY_OVERRIDE_TYPE,
+            "alignment": 'center',
+            "dataField": 'priorityOverrideType',
+            "caption": lang.PRIORITY_OVERRIDE_TYPE,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opcodeRevision',
-            "caption":      lang.OPERATION_CODE_REVISION,
+            "alignment": 'center',
+            "dataField": 'opcodeRevision',
+            "caption": lang.OPERATION_CODE_REVISION,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":          'center',
-            "dataField":          'fromHost',
-            "caption":            lang.FROM_HOST,
-            "dataType":           'boolean',
-            "allowEditing":       false,
+            "alignment": 'center',
+            "dataField": 'fromHost',
+            "caption": lang.FROM_HOST,
+            "dataType": 'boolean',
+            "allowEditing": false,
             "calculateCellValue": function (data) {
                 let cellvalue = data.fromHost == 'T';
                 return cellvalue;
@@ -2101,66 +2098,66 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'hostMrpType',
-            "caption":      lang.HOST_MRP_TYPE,
+            "alignment": 'center',
+            "dataField": 'hostMrpType',
+            "caption": lang.HOST_MRP_TYPE,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'hostOrganization',
-            "caption":      lang.HOST_ORG,
+            "alignment": 'center',
+            "dataField": 'hostOrganization',
+            "caption": lang.HOST_ORG,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'hostLastImportDate',
-            "caption":      lang.HOST_IMPORT_DATE,
+            "alignment": 'center',
+            "dataField": 'hostLastImportDate',
+            "caption": lang.HOST_IMPORT_DATE,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'routeNumber',
-            "caption":      lang.ROUTING_NUMBER,
+            "alignment": 'center',
+            "dataField": 'routeNumber',
+            "caption": lang.ROUTING_NUMBER,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'routingSequenceId',
-            "caption":      lang.ROUTE_SEQ_ID,
+            "alignment": 'center',
+            "dataField": 'routingSequenceId',
+            "caption": lang.ROUTE_SEQ_ID,
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'alternateGrp',
-            "caption":      lang.ALTERNATE_GROUP,
-            "dataType":     'number',
+            "alignment": 'center',
+            "dataField": 'alternateGrp',
+            "caption": lang.ALTERNATE_GROUP,
+            "dataType": 'number',
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'operator',
-            "caption":      lang.OPERATOR,
+            "alignment": 'center',
+            "dataField": 'operator',
+            "caption": lang.OPERATOR,
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'goperationHistPk',
-            "caption":      lang.PRIMARY_KEY_PK,
+            "alignment": 'center',
+            "dataField": 'goperationHistPk',
+            "caption": lang.PRIMARY_KEY_PK,
             "allowEditing": false,
-            "dataType":     'number'
+            "dataType": 'number'
         },
         {
-            "alignment":    'center',
-            "dataField":    'stepQty',
-            "caption":      lang.STEP_QUANTITY,
+            "alignment": 'center',
+            "dataField": 'stepQty',
+            "caption": lang.STEP_QUANTITY,
             "allowEditing": false,
-            "dataType":     'number'
+            "dataType": 'number'
         }
         ];
         return columns;
@@ -2169,14 +2166,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     initStepOrderAttachSettings() {
         this.stepOrderAttachSettings = {
             "isViewOnly":          (this.domain.workInstructions.header.approvalStatus !== 'NEW' || !this.canEditOpStep(this, this.domain.workInstructions.selectedOperationStep)),
-            "moduleType":          "G",
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.stepOrderAttachSettings);
         this.allAttachmentBarSettings = [ this.stepOrderAttachComponent ];
@@ -2192,7 +2189,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 ; index >= 0; index--) {
+            for (let index = currentPos - 2 , index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -2215,7 +2212,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
-            :
+            :;
             this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
 
         let currentPos = this.opStepListGridData
@@ -2317,7 +2314,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     showSerialNumbersModal() {
         let dataGrid = this.serialNumbersGridComponent.getGridInstance();
         dataGrid.refresh();
-        dataGrid.repaint()
+        dataGrid.repaint();
         showModal("#serialNumbersModal");
     }
 
@@ -2325,11 +2322,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.hasDestroyedSerial = false;
         if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
             let params = {
-                "workOrder":     this.domain.workInstructions.selectedWo.workOrder,
-                "businessUnit":  this.userData.businessUnit,
-                "fetchByStep":   this.checkStepQtyDifferent(),
-                "stepOrder":     this.domain.workInstructions.selectedOperationStep?.stepOrder,
-                "stepOrderSub":  this.domain.workInstructions.selectedOperationStep?.stepOrderSub,
+                "workOrder": this.domain.workInstructions.selectedWo.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "fetchByStep": this.checkStepQtyDifferent(),
+                "stepOrder": this.domain.workInstructions.selectedOperationStep?.stepOrder,
+                "stepOrderSub": this.domain.workInstructions.selectedOperationStep?.stepOrderSub,
                 "operationCode": this.domain.workInstructions.selectedOperationStep?.operationCode
             };
             this.workOrderStepRelationService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
@@ -2370,19 +2367,19 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let self = this;
         let columns: TipGridColumn[] = [
             {
-                "alignment":          'center',
-                "dataField":          'configCreated',
-                "caption":            lang.CONFIG_CREATED,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'configCreated',
+                "caption": lang.CONFIG_CREATED,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.configCreated == 'T' || data.configCreated == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'serialNum',
-                "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption": lang.ASSIGNED_SERIAL_NUMBERS,
                 "cellTemplate": function (cell, options) {
                     let container = $(cell);
                     if (options.data.isScrapped) {
@@ -2395,13 +2392,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
-                "alignment":          'center',
-                "dataField":          'labelPrinted',
-                "caption":            lang.LABEL_PRINTED,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'labelPrinted',
+                "caption": lang.LABEL_PRINTED,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.labelPrinted == 'T' || data.labelPrinted == true) ? true : false;
                     return cellvalue;
@@ -2410,42 +2407,42 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             {
                 "alignment": 'center',
                 "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
+                "caption": lang.ITEM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'custSerialNumber',
-                "caption":   lang.CUSTOMER_SERIAL_NUMBER
+                "caption": lang.CUSTOMER_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'assetId',
-                "caption":   lang.ASSET_IDENTIFIER
+                "caption": lang.ASSET_IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractLine',
-                "caption":   lang.CONTRACT_LINE
+                "caption": lang.CONTRACT_LINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'customer',
-                "caption":   lang.CUSTOMER
+                "caption": lang.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             }
     ];
         return columns;
@@ -2524,12 +2521,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (this.validateAssignSerialLength(selectedOpts.length, this.selectedStep.stepQty)) {
                 if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
                     let serialOperationStepRelation = {
-                        "workOrder":           this.domain.workInstructions.selectedWo.workOrder,
-                        "businessUnit":        this.userData.businessUnit,
-                        "stepOrder":           this.domain.workInstructions.selectedOperationStep.stepOrder,
-                        "stepOrderSub":        this.domain.workInstructions.selectedOperationStep.stepOrderSub,
-                        "operationCode":       this.domain.workInstructions.selectedOperationStep.operationCode,
-                        "gSerialAssignPkList": this.getAssignPkListFromSerialNumber(selectedOpts)
+                        "workOrder": this.domain.workInstructions.selectedWo.workOrder,
+                        "businessUnit": this.userData.businessUnit,
+                        "stepOrder": this.domain.workInstructions.selectedOperationStep.stepOrder,
+                        "stepOrderSub": this.domain.workInstructions.selectedOperationStep.stepOrderSub,
+                        "operationCode": this.domain.workInstructions.selectedOperationStep.operationCode,
+                        "gSerialAssignPkList": this.getAssignPkListFromSerialNumber(selectedOpts);
                     };
                     this.serialOperationStepRelationList.push(serialOperationStepRelation);
                 }
@@ -2549,7 +2546,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         if (found === false) {
             selectedOpts = $('#unassignedSerial option');
-            for (i = 0; i < selectedOpts.length; i++) {
+            for (i = 0, i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
                     found = true;
                     this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
@@ -2594,11 +2591,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
-                    planNumber:    savedOpStep.planNumber?.toString(),
-                    planRevision:  savedOpStep.planRevision?.toString(),
-                    operationCode: savedOpStep.operationCode,
+                    moduleType: this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit,
+                    planNumber: savedOpStep.planNumber?.toString(),
+                    planRevision: savedOpStep.planRevision?.toString(),
+                    operationCode: savedOpStep.operationCode;
                 });
             }
         };

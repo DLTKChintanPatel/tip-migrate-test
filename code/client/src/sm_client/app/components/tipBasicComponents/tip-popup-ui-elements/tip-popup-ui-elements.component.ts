@@ -29,8 +29,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
-    name: string;
-    vari: Array<Map<string, string>>
+    name: string,
+    vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -69,7 +69,7 @@ export class TipPopupUiElements implements AfterViewInit {
         let quillInstane = instance.getQuillInstance();
         quillInstane.on('text-change', (delta, oldDelta, source) => {
             if (source == 'user') {
-                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
             }
         });
     }

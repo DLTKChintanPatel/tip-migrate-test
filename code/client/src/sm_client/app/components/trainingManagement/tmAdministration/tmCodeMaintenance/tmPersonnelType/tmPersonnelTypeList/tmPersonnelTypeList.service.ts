@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmPersonnelTypeListService {
     angularDataService: AngularDataService;
@@ -18,29 +18,29 @@ export class TmPersonnelTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'personnelType',
-                "caption":   lang.PERSONNEL_TYPE
+                "caption": lang.PERSONNEL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTypeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED,
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             }
         ];
         return columns;

@@ -5,7 +5,7 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { SaveTrainingManagementModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveTrainingManagementModuleDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ReceivingInspectionModuleService {
 
@@ -13,12 +13,12 @@ export class ReceivingInspectionModuleService {
     }
 
     getModuleSetupDataForRI(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForRI(params)
+        return this.angularDataService.getModuleSetupDataForRI(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateReceivingInspectionModule(params) {
-        return this.angularDataService.saveOrUpdateReceivingInspectionModule(params)
+        return this.angularDataService.saveOrUpdateReceivingInspectionModule(params);
             .pipe(map(response => response.body));
     }
 }

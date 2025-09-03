@@ -29,10 +29,10 @@ export class ChangeManagementFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: ChangeManagementFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: ChangeManagementFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class ChangeManagementFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'changeManagementFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.changeManagementGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,37 +65,37 @@ export class ChangeManagementFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'cmnumber',
-                caption:   this.lang.CM_NUMBER
+                caption: this.lang.CM_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSummary',
-                caption:   this.lang.SUMMARY
+                caption: this.lang.SUMMARY
             },
             {
                 alignment: 'center',
                 dataField: 'cmType',
-                caption:   this.lang.CM_TYPE
+                caption: this.lang.CM_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'cmStyle',
-                caption:   this.lang.CM_STYLE
+                caption: this.lang.CM_STYLE
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER
+                caption: this.lang.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSupplier',
-                caption:   this.lang.SUPPLIER
+                caption: this.lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -106,19 +106,19 @@ export class ChangeManagementFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormChangeManagementListRequestDTO = {
-            cmnumber:     this.findFormData.cmnumber,
-            cmSummary:    this.findFormData.cmSummary,
-            cmType:       this.findFormData.cmType,
-            cmStyle:      this.findFormData.cmStyle,
-            partNumber:   this.findFormData.partNumber,
-            cmSupplier:   this.findFormData.cmSupplier,
+            cmnumber: this.findFormData.cmnumber,
+            cmSummary: this.findFormData.cmSummary,
+            cmType: this.findFormData.cmType,
+            cmStyle: this.findFormData.cmStyle,
+            partNumber: this.findFormData.partNumber,
+            cmSupplier: this.findFormData.cmSupplier,
             businessUnit: this.userData.businessUnit
         };
 
         this.angularDataService.findChangeManagement(params).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.changeManagementList;
                     this.findFormComponent.navigateToListTab();
@@ -127,7 +127,7 @@ export class ChangeManagementFindFormComponent implements OnInit {
     }
 
     changeManagementGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -26,6 +26,6 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         TmSurveyFollowUpFreq
-    ],
+    ]
 })
 export class TmSurveyFollowUpFreqModule {}

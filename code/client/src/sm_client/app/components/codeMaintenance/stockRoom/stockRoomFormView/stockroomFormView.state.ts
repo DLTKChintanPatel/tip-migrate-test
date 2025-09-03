@@ -12,7 +12,7 @@ import {StockroomFormView} from './stockroomFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {StockroomFormView} from './stockroomFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/stockroomformview'])
+// this.router.navigate(['/stockroomformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('stockroomFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('stockroomFormView')]);

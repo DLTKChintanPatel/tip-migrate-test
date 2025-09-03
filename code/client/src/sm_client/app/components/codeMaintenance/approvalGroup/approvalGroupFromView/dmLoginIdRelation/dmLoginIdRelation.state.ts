@@ -8,11 +8,11 @@ import { DmLoginIdRelationComponent } from './dmLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.dmloginidrelation",
   url: "/dmloginidrelation",
-  component: DmLoginIdRelationComponent,
+  component: DmLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { DmLoginIdRelationComponent } from './dmLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/dmloginidrelation'])
+// this.router.navigate(['/dmloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dmLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('dmLoginIdRelation')]);

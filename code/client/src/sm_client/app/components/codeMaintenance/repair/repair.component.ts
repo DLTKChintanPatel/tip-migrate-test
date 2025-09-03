@@ -24,12 +24,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class Repair extends BaseComponentController implements OnInit, OnDestroy{
-    repairService: RepairService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    repairService: RepairService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -60,8 +60,7 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].REPAIR);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -74,11 +73,11 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":        false,
-            "repairCode":   this.domain.currentSelectedRecord.repairCode,
-            "repairDesc":   this.domain.currentSelectedRecord.repairDesc,
+            "isNew": false,
+            "repairCode": this.domain.currentSelectedRecord.repairCode,
+            "repairDesc": this.domain.currentSelectedRecord.repairDesc,
             "businessUnit": this.userData.businessUnit,
-            "status":       isReactivating ? "A" : "I"
+            "status": isReactivating ? "A" : "I"
         };
 
         this.repairService.deleteRepair(params).subscribe(data => {

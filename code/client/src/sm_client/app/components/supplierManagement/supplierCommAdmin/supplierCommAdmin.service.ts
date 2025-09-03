@@ -6,7 +6,7 @@ import {SupplierCommunicationSaveRequestDTO} from "src/sm_client/app/common/data
 import {SupplierCommunicationDuplicateCheckRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class SupplierCommAdminService {

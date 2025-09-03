@@ -14,28 +14,28 @@ export type GageRRDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GageRRAnalysisObjDTO, GageRRDomainEventTypes>{
-    businessUnit: string;
-    customTabSettings: CustomTabInfoListSettings;
-    tabInfoList: TabInfo[];
-    dataChanged: boolean;
-    originalGridData: GageRRAnalysisObjDTO[];
-    queryData: any; //$$ make sure
-    userData: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    currentGridResults: GageRRAnalysisObjDTO[];
-    currentSelectedRecord: GageRRAnalysisObjDTO;
-    originalRecord: GageRRAnalysisObjDTO; //$$ make sure
-    currentRecordIndex: number;
-    gridSettings: any;
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    details: GtRrDetailsResultsDTO[]; //$$ make sure
-    origDetails: GtRrDetailsResultsDTO[]; //$$ make sure
+    businessUnit: string,
+    customTabSettings: CustomTabInfoListSettings,
+    tabInfoList: TabInfo[],
+    dataChanged: boolean,
+    originalGridData: GageRRAnalysisObjDTO[],
+    queryData: any; //$$ make sure;
+    userData: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    currentGridResults: GageRRAnalysisObjDTO[],
+    currentSelectedRecord: GageRRAnalysisObjDTO,
+    originalRecord: GageRRAnalysisObjDTO; //$$ make sure;
+    currentRecordIndex: number,
+    gridSettings: any,
+    newRecord: boolean,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    details: GtRrDetailsResultsDTO[]; //$$ make sure;
+    origDetails: GtRrDetailsResultsDTO[]; //$$ make sure;
     recordCreationInProcess: boolean;
     
     constructor() {
@@ -43,9 +43,9 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
         this.customTabSettings = this.getTabSettings();
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.gagerr', this.customTabSettings);
         let additionalTab = {
-            "name":   "GageRRAnalysis",
-            "url":    "app.gagerr.gagerranalysis.gagerrappraiser",
-            "title":  "ANALYSIS"
+            "name": "GageRRAnalysis",
+            "url": "app.gagerr.gagerranalysis.gagerrappraiser",
+            "title": "ANALYSIS"
         };
         this.tabInfoList.push(additionalTab);
         this.details = [];
@@ -102,11 +102,11 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     clearQueryData(): void {
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
     setDataGrid(dataGrid: GridComponent): void {
@@ -137,14 +137,14 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     getTabSettings() {
         return [
             {
-                title:'QUERY',
-                url:'query',
-                name:'query',
+                title: 'QUERY',
+                url: 'query',
+                name: 'query'
             },
             {
-                title:'LIST',
-                url:'list',
-                name:'list',
+                title: 'LIST',
+                url: 'list',
+                name: 'list'
             }]
     }
 

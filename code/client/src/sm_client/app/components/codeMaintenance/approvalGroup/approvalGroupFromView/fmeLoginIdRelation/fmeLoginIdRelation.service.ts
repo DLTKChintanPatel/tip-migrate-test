@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FmeLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -42,34 +42,34 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
 
         let columns: TipGridColumn[] = [
             {
-                "id":        'fmeloginid',
+                "id": 'fmeloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'fmefirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'fmefirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'fmelastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'fmelastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'fmeuseAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_FME_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'fmeuseAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_FME_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -80,12 +80,12 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'fmeuseAsEscalation',
-                "alignment":          'center',
-                "dataField":          'useAsEscalation',
-                "caption":            lang.USE_FOR_FME_ESCALATION,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'fmeuseAsEscalation',
+                "alignment": 'center',
+                "dataField": 'useAsEscalation',
+                "caption": lang.USE_FOR_FME_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
@@ -96,12 +96,12 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'fmeappliesToApprovals',
-                "alignment":          'center',
-                "dataField":          'appliesToApprovals',
-                "caption":            lang.APPLIES_TO_APPROVALS,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'fmeappliesToApprovals',
+                "alignment": 'center',
+                "dataField": 'appliesToApprovals',
+                "caption": lang.APPLIES_TO_APPROVALS,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
@@ -112,24 +112,24 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'fmewhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'fmewhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'fmedateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'fmedateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -137,12 +137,12 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'fmebusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'fmebusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

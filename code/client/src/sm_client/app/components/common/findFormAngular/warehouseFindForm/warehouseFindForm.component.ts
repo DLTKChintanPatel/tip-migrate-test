@@ -33,10 +33,10 @@ export class WarehouseFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WarehouseFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -50,16 +50,16 @@ export class WarehouseFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'warehouseFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.warehouseGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -69,22 +69,22 @@ export class WarehouseFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'warehouse',
-                caption:   this.lang.WAREHOUSE,
+                caption: this.lang.WAREHOUSE
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION,
+                caption: this.lang.LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'country',
-                caption:   this.lang.COUNTRY,
+                caption: this.lang.COUNTRY
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -96,11 +96,11 @@ export class WarehouseFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : FindFormWarehouseRequestDTO = {
-            warehouse:    this.findFormData.warehouse,
-            location:     this.findFormData.location,
-            country:      this.findFormData.country,
-            reqBaanAutomation: this.findFormData.reqBaanAutomation === true ? 'T' : this.findFormData.reqBaanAutomation === false ? 'F' : undefined,
-            autoCompleteReceiver: this.findFormData.autoCompleteReceiver === true ? 'T' : this.findFormData.autoCompleteReceiver === false ? 'F' : undefined,
+            warehouse: this.findFormData.warehouse,
+            location: this.findFormData.location,
+            country: this.findFormData.country,
+            reqBaanAutomation: this.findFormData.reqBaanAutomation === true ? 'T' : this.findFormData.reqBaanAutomation === false ? 'F' !: undefined;
+            autoCompleteReceiver: this.findFormData.autoCompleteReceiver === true ? 'T' : this.findFormData.autoCompleteReceiver === false ? 'F' !: undefined;
             businessUnit: this.userData.businessUnit
         };
 
@@ -116,7 +116,7 @@ export class WarehouseFindFormComponent implements OnInit {
     }
 
     warehouseGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

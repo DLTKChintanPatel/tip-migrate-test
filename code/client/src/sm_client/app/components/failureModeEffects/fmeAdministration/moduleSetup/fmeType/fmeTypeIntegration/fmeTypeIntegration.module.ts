@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         FmeTypeIntegrationComponent
-    ],
+    ]
 })
 class FmeTypeIntegrationModule {};
 export { FmeTypeIntegrationModule };

@@ -41,7 +41,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
 ]),
         SmAddressComponent
     ],
-    exports: [],
+    exports: []
 })
 
 export class SmAddressModule {}

@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class EventsQueryService {

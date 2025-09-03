@@ -26,7 +26,7 @@ import { ReorderPoint }  from './reorderPoint.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ReorderPoint
-    ],
+    ]
 })
 class ReorderPointModule { }
 

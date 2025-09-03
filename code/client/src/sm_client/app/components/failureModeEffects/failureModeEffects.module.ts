@@ -54,7 +54,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         // TODO: FmeNotificationTemplateModule commented out - module not found
         ,
         FailureModeEffectsComponent
-    ],
+    ]
 })
 
 class FailureModeEffectsModule {};

@@ -68,56 +68,56 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     MassReassCommForNcCaComponent,
     CopyMultiNcFormComponent
   ],
-    selector: 'nc-list',
+    selector: 'nc-list'
     
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() filter?: string;
     
-    passedQuery: any;
+    passedQuery: any,
     sortOptions: any = null;
-    ncListGridContainer: string;
-    ncListGenericName: string;
-    internalUserOrAdmin: boolean;
+    ncListGridContainer: string,
+    ncListGenericName: string,
+    internalUserOrAdmin: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    ncPwAdmin: NcPwadmin;
-    selectedCheckedStatus: string = null;
-    clickTimer: any = null;
-    lastRowCLickedId: number = null;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    firstLoad: boolean;
-    listViewType: string;
-    queryButton: boolean;
-    ncListGridConfig: TipGridConfig<NcSQMListDTO>;
+    ncPwAdmin: NcPwadmin,
+    selectedCheckedStatus: string = null,
+    clickTimer: any = null,
+    lastRowCLickedId: number = null,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    firstLoad: boolean,
+    listViewType: string,
+    queryButton: boolean,
+    ncListGridConfig: TipGridConfig<NcSQMListDTO>,
     ncListGridHelper: GridHelper;
     @ViewChild(GridComponent) ncListGrid: GridComponent;
-    autoLoad: boolean;
+    autoLoad: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gridCanExport: boolean;
+    queryArg: QueryBuilderConfig,
+    gridCanExport: boolean,
     ncTypeKeyList: Map<string, NcTypeExtDTO>;
-    hidePhysicalAccountability: boolean;
-    disablePhysicalAccountability: boolean;
-    ncRowData: NcSQMListDTO;
-    physAcctStatus: string;
+    hidePhysicalAccountability: boolean,
+    disablePhysicalAccountability: boolean,
+    ncRowData: NcSQMListDTO,
+    physAcctStatus: string,
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
-    isDetailView: boolean;
-    approvalPassword: string;
+    isDetailView: boolean,
+    approvalPassword: string,
     paramsForRecLock: MassRecordLockRequestDTO;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    locationFormFrom: string;
-    currentDate: Date;
-    currentScope: NcListComponent;
-    massProcessEnable: boolean;
-    massReverseEnable: boolean;
-    pwAdminLoaded: Promise<boolean>;
-	ncListGridCustomStore: CustomStore;
+    locationFormFrom: string,
+    currentDate: Date,
+    currentScope: NcListComponent,
+    massProcessEnable: boolean,
+    massReverseEnable: boolean,
+    pwAdminLoaded: Promise<boolean>,
+	ncListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -178,11 +178,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "limitToLevelOne": {"val": undefined, "display": "LIMIT_TO_LEVEL_ONE"}
         };
         this.queryArg = {
-            "queryType":    'NC',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoLoad,
-            "addCol":       this.addCol
+            "queryType": 'NC',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoLoad,
+            "addCol": this.addCol
         };
         this.gridCanExport = false;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -326,7 +326,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 					let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
 					
                     data.ncTypeList.forEach(code => {
-                        typesProcessed++;
+                        typesProcessed++,
                         this.ncTypeKeyList.set(code.typeCode, code);
                         if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
                             this.setPhysAcctButtons(allSelectedListRows);
@@ -413,8 +413,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"dataSource": this.ncListGridCustomStore,
 			"gridContainer": this.ncListGridContainer,
 			"gridHelper": this.ncListGridHelper,
-			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 			"isMultiSelect": this.domain.pwAdmin.alwProcessRptPrint == 'T'
 		} as TipGridConfigPreparationParams;
 	}
@@ -543,13 +543,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			} 			
 
 			return Promise.resolve( {
-				"data":       data.ncList ?? [],
+				"data": data.ncList ?? [],
 				"totalCount": data.totalCount ?? 0
 			});
 		}).catch(err => {
 			this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
-				"data":       [],
+				"data": [],
 				"totalCount": 0
 			});
 		});
@@ -581,9 +581,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     loadNCTypeObject(ncType: string, ncTypeRev: number, navigateToPage?: boolean, rowData?: NcSQMListDTO): void {
         let params = {
-            "typeCode":     ncType,
+            "typeCode": ncType,
             "businessUnit": this.userData.businessUnit,
-            "typeRev":      ncTypeRev
+            "typeRev": ncTypeRev
         };
         this.ncListService.nonconformanceGetNcType(params)
             .subscribe( data => {
@@ -606,14 +606,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
     loadSelectedListRow(selectedListRow: NcSQMListDTO, navigateToPage?: boolean): void {
         if (selectedListRow) {
             let request = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           selectedListRow.ncsn,
-                "ncnumber":       selectedListRow.ncNumber,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "ncsn": selectedListRow.ncsn,
+                "ncnumber": selectedListRow.ncNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
+                "siteCode": this.userData.restrictSupplierSite,
                 "supplierNumber": this.userData.restrictSupplier,
-                "isNcViewOnly":   true
+                "isNcViewOnly": true
             };
             this.nonconformanceService.getNcRecord(request)
                 .subscribe(data => {
@@ -735,20 +735,19 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         if (!listNullOrEmpty(rows)) {
             let params: NcMultipleNcsnRequestDTO = {
-                "loginId":       this.userData.loginId,
-                "businessUnit":  this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "checkedStatus": status,
-                "locationCode":  this.physAcctObj.locationCode,
-                "comments":      this.physAcctObj.paComments,
-                "ncsn":          [],
+                "locationCode": this.physAcctObj.locationCode,
+                "comments": this.physAcctObj.paComments,
+                "ncsn": []
             };
 
             rows.forEach(element => {
                 params.ncsn.push(element.ncsn);
             });
 
-            this.ncListService.updateNcPhysicalAccountability(params)
-                .subscribe(data => {
+            this.ncListService.updateNcPhysicalAccountability(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.data) {
@@ -826,22 +825,22 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 let selectedRowData = [];
                 this.paramsForRecLock = {
                     "recordLokingList": [],
-                    "operationType":    "LOCK"
+                    "operationType": "LOCK"
                 };
                 let recListForLockingRecord = [];
-                for (let i = 0;i < selectRows.length;i++) {
+                for (let i = 0; i < selectRows.length; i++) {
                     let rec = {
-                        "ncNumber":     selectRows[i].ncNumber,
-                        "ncsn":         selectRows[i].ncsn,
-                        "ncStatus":     selectRows[i].ncStatus,
+                        "ncNumber": selectRows[i].ncNumber,
+                        "ncsn": selectRows[i].ncsn,
+                        "ncStatus": selectRows[i].ncStatus,
                         "businessUnit": selectRows[i].businessUnit,
-                        "ncWhoResp":    selectRows[i].ncWhoResp
+                        "ncWhoResp": selectRows[i].ncWhoResp
                     };
                     let rec2 = {
-                        "lockSN":       selectRows[i].ncsn,
-                        "moduleCode":   "NC",
+                        "lockSN": selectRows[i].ncsn,
+                        "moduleCode": "NC",
                         "businessUnit": selectRows[i].businessUnit,
-                        "loginId":      this.userData.loginId
+                        "loginId": this.userData.loginId
                     };
                     selectedRowData.push(rec);
                     recListForLockingRecord.push(rec2);
@@ -895,7 +894,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     openLocationForm(): void {
         hideModal('#physicalAccountabilityConfirmation');
         this.locationFindForm.loadComponent().then(element => {
-            this.locationFormFrom = "iden";
+            this.locationFormFrom = "iden",
             element.showFindForm({}, false);
         });
     }
@@ -939,14 +938,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.tipSharedService.messageDialogBoxService.show("Please enter a valid login and Password combination before continuing.", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
-                "loginid":            this.physAcctObj.loginId,
-                "passwd":             this.approvalPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.physAcctObj.loginId,
+                "passwd": this.approvalPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.physAcctObj.loginId,
-                "userChanged":        true,
+                "userChanged": true
             };
-            this.ncListService.validateApprovedGrp(params)
-                .subscribe(data => {
+            this.ncListService.validateApprovedGrp(params).subscribe(data => {
                     if ( data.message ) {
                         hideModal('#changeApprovalModel');
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1020,7 +1018,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (transitionInfo) {
                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     this.goingToStateParam = transitionInfo.goingToStateParams;
@@ -1031,7 +1029,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
                                 element.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                                    this.alreadyWarnedForClockOn = true;
+                                    this.alreadyWarnedForClockOn = true,
                                     if (result.clockedOn) {
                                         this.getClockState();
                                     }
@@ -1056,7 +1054,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     }
                     break;
                 }
-            case "tip:download":
+            case "tip!: download":;
                 break;
             case "unloadHandler": {
                 break;

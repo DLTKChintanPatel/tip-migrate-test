@@ -67,27 +67,27 @@ import { Subscription } from 'rxjs';
     ]
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
-    itemMasterService: ItemMasterService;
-    domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    itemMasterService: ItemMasterService,
+    domain: ItemMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    updateTcBomGridContainer: string;
-    updateTcBomGridGenericName: string;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>
-    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>;
-    isDataModified: boolean;
-    disableItemControlFields: boolean;
-    currentHoldRecord: any;
-    itemHoldControlAttachSettings: TipAttachmentSettings;
+    updateTcBomGridContainer: string,
+    updateTcBomGridGenericName: string,
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>,
+    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>,
+    isDataModified: boolean,
+    disableItemControlFields: boolean,
+    currentHoldRecord: any,
+    itemHoldControlAttachSettings: TipAttachmentSettings,
     reasonForHoldCurrentRecord: string;
 
-    dateModified: string;
-    dateHeld: string;
+    dateModified: string,
+    dateHeld: string,
     dateReleased: string;
 
-    stateInfoService: StateInfoService;
+    stateInfoService: StateInfoService,
     isSubscribed: boolean = false;
 
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
@@ -177,8 +177,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "active": true,
                 "businessUnit": this.userData.businessUnit
             };
-            this.itemMasterService.getPlanningApprovalTypes(params)
-                .subscribe(data => {
+            this.itemMasterService.getPlanningApprovalTypes(params).subscribe(data => {
                     if (data.message === null) {
                         if (data.approvalList.length > 0) {
                             let approvalTypes: string[] = data.approvalList.map(obj => obj.planningApprovalType);
@@ -192,8 +191,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     reactivateSelectedRecord(): void {
         let warningMessage: string = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -202,8 +200,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     deleteSelectedRecord(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(false);
                 }
@@ -228,7 +225,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]);
                 }
             });
         }
@@ -313,7 +310,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     "gItemMaster": gItemMaster,
                     "isCreating": isNewRecordCreating,
                     "isUpdating": gItemMaster.gitemMasterPk > 0,
-                    "isActivate": false,
+                    "isActivate": false
                 };
                 this.itemMasterService.createOrUpdateItemMaster(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("createOrUpdateItemMaster result: ", data);
@@ -350,7 +347,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                             }
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.showWarningMessage(data.message)
+                            this.showWarningMessage(data.message);
                         }
                     } else {
                         data.gItemMaster.dateModified = data.gItemMaster.dateModified ? frmtDateToDate(data.gItemMaster.dateModified) : null;
@@ -436,7 +433,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             let upperLevelPkList = [];
             let lowerLevelPkList = [];
 
-            for (let i = 0; i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
+            for (let i = 0, i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
                 if (!upperLevelPkList.includes(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk)) {
                     upperLevelPkList.push(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk);
                 }
@@ -484,10 +481,10 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             if (this.domain.updateTcBomLowerList && this.domain.updateTcBomLowerList.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedBomRecord.bind(this),
+                    changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedBomRecord.bind(this),
+                    changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -749,7 +746,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "operationType": operationType
             };
             params.gItemMaster.dateModified = dateToFrmtDate(params.gItemMaster.dateModified);
-            this.tipSharedService.angularDataService.saveOrUpdateItemMasterHold(params).pipe(map(response => response.body)
+            this.tipSharedService.angularDataService.saveOrUpdateItemMasterHold(params).pipe(map(response => response.body);)
             ).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -787,9 +784,8 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "businessUnit": cuurentRecord.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterService.getMemoText(memoRequestDto)
-                    .subscribe(data => {
-                        this.reasonForHoldCurrentRecord = data.memoHtml;
+                this.itemMasterService.getMemoText(memoRequestDto).subscribe(data => {
+                        this.reasonForHoldCurrentRecord = data.memoHtml
                     });
             } else {
                 this.reasonForHoldCurrentRecord = "";
@@ -809,7 +805,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             "canShowProprietary": false,
             "businessUnit": "",
             "attachmentGrp": 0,
-            "viewingDoc": false,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.itemHoldControlAttachSettings);
@@ -856,13 +852,13 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             if (isNullOrEmpty(item.interval)) {
                 this.domain.intervalControlDataFail = {
                     "column": "interval",
-                    "record": lodash.cloneDeep(item)
+                    "record": lodash.cloneDeep(item);
                 };
                 break;
             } else if ((item.lifeLimited == 'T') && isNullOrEmpty(item.lifeLimit)) {
                 this.domain.intervalControlDataFail = {
                     "column": "lifeLimit",
-                    "record": lodash.cloneDeep(item)
+                    "record": lodash.cloneDeep(item);
                 };
                 break;
             } else {
@@ -941,7 +937,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     navigationClicked(data): void {
-        this.selectGridRow(data)
+        this.selectGridRow(data);
     }
 
     selectGridRow(data): void {

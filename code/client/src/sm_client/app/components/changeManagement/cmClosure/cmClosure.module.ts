@@ -36,6 +36,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         CmClosureComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CmClosureModule {}

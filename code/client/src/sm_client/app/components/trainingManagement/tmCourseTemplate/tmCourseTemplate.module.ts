@@ -22,7 +22,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TmCourseTemplateListModule,
         TmCourseTemplateCourseModule,
         TmCourseTemplate
-    ],
+    ]
 })
 class TmCourseTemplateModule{}
 export {TmCourseTemplateModule};

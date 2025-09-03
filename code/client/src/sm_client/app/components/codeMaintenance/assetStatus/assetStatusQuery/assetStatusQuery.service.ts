@@ -5,7 +5,7 @@ import {AssetStatusRequestDTO} from "src/sm_client/app/common/dataservice/dto/as
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AssetStatusQueryService {

@@ -9,7 +9,7 @@ import { WorkOrderComponent } from "./workOrder.component";
 
   name: "app.masterdata.mdworkorder.workorder",
   url: "/workorder",
-  component: WorkOrderComponent,
+  component: WorkOrderComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

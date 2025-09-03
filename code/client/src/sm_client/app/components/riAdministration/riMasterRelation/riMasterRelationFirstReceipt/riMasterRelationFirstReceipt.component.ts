@@ -33,16 +33,16 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: RiMasterRelationDomain;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    domain: RiMasterRelationDomain,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('dataGridHist') dataGridHist: GridComponent;
-    auditRiMasterRelationFirstReceiptGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditRiMasterRelationFirstReceiptGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditRiMasterRelationListGridHelper: GridHelper;
-    firstReceiptHistoryListGridConfig: TipGridConfig<RiFirstRcptHist>;
+    auditRiMasterRelationFirstReceiptGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditRiMasterRelationFirstReceiptGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditRiMasterRelationListGridHelper: GridHelper,
+    firstReceiptHistoryListGridConfig: TipGridConfig<RiFirstRcptHist>,
     firstReceiptHistoryList: RiFirstRcptHist[];
 
     constructor(private riMasterRelationFirstReceiptService: RiMasterRelationFirstReceiptService, riMasterRelationDomain: RiMasterRelationDomain, 
@@ -75,10 +75,10 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
 
     getFirstReceiptAuditList() {
         let params: RiFirstRcptSkipLotSampleListRequestDTO = {
-            "partNumber":   this.domain.currentSelectedRecord.partNumber,
+            "partNumber": this.domain.currentSelectedRecord.partNumber,
             "partRevision": this.domain.currentSelectedRecord.partRevision,
-            "supplier":     this.domain.currentSelectedRecord.supplier,
-            "siteCode":     this.domain.currentSelectedRecord.siteCode,
+            "supplier": this.domain.currentSelectedRecord.supplier,
+            "siteCode": this.domain.currentSelectedRecord.siteCode,
             "manufacturer": this.domain.currentSelectedRecord.manufacturer,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };

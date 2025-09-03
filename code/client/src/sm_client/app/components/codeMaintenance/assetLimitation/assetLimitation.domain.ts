@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetLimitationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetLimitationDomain extends EventQueueService<AssetLimitationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AssetLimitationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData
-    userData: AssetLimitationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
+    queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData;
+    userData: AssetLimitationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -57,12 +57,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
         this.queryData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: "",
+            toolLimitationDesc: ""
         };
         this.userData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: "",
+            toolLimitationDesc: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -169,12 +169,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
         this.queryData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: "",
+            toolLimitationDesc: ""
         };
         this.userData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: "",
+            toolLimitationDesc: ""
         };
     }
 

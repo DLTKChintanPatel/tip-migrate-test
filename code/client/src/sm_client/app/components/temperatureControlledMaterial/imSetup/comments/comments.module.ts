@@ -28,7 +28,7 @@ import {TipAttachmentBarModule} from 'src/sm_client/app/components/tipBasicCompo
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         Comments
-    ],
+    ]
 })
 class CommentsModule {
 }

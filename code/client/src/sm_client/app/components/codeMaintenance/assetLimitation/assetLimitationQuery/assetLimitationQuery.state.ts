@@ -12,7 +12,7 @@ import {AssetLimitationQuery} from './assetLimitationQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetLimitationQuery} from './assetLimitationQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetlimitationquery'])
+// this.router.navigate(['/assetlimitationquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetLimitationQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('assetLimitationQuery')]);

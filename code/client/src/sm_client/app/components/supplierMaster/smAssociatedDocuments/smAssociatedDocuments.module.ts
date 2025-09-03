@@ -33,6 +33,6 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 ]),
         SmAssociatedDocumentsComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmAssociatedDocumentsModule {}

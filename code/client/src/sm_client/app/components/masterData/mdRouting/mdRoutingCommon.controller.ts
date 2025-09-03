@@ -11,7 +11,7 @@ import { MdRoutingDomain } from './mdRouting.domain';
 import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
 
 export class MdRoutingCommonController extends  BaseComponentController  {
-    domain: MdRoutingDomain;
+    domain: MdRoutingDomain,
     messageDialogBoxService : MessageDialogBoxService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdRoutingDomain, tipSharedService: TipSharedService) {
@@ -30,19 +30,18 @@ export class MdRoutingCommonController extends  BaseComponentController  {
         let routeData = this.domain.selectedRouting;
         if ( routeData ) {
             let params: RoutingDataRequestDTO = {
-                "businessUnit":      routeData.businessUnit,
-                "routeCode":         routeData.routeCode,
-                "alternate":         routeData.alternate,
+                "businessUnit": routeData.businessUnit,
+                "routeCode": routeData.routeCode,
+                "alternate": routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
-                "routeNumber":       routeData.routeNumber,
-                "planNumber":        routeData.planNumber,
-                "planRevision":      routeData.planRevision,
-                "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev,
-                "ignoreRouteRev":    true
+                "routeNumber": routeData.routeNumber,
+                "planNumber": routeData.planNumber,
+                "planRevision": routeData.planRevision,
+                "rStatus": this.domain.active ? "A" : "I",
+                "mrpRouteRev": routeData.mrpRouteRev,
+                "ignoreRouteRev": true
             };
-            this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
-                .subscribe(data => {
+            this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;

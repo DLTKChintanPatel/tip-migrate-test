@@ -61,7 +61,7 @@ export class ImSetupCommonController extends BaseComponentController {
     loadExcludedLoactionList() {
         let params: TcmExcludedLocationCodeRequestDTO = {
             "revision": this.domain.activeSelectedRevision,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.tipSharedService.angularDataService.getExcludedLocationCodeList(params).pipe(map(result => result.body)).subscribe(data => {
             if (data.message) {
@@ -87,8 +87,8 @@ export class ImSetupCommonController extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
@@ -97,8 +97,8 @@ export class ImSetupCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

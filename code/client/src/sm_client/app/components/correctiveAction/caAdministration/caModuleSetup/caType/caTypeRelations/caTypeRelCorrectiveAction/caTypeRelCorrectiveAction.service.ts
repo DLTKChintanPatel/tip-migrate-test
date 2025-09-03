@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelCorrectiveActionService implements RelationTabServiceInterface {
@@ -14,24 +14,24 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeCorrectCdRelList(params)
+        return this.angularDataService.getCaTypeCorrectCdRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeCorrectCdRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeCorrectCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeCorrectCdRelRecord(params)
+        return this.angularDataService.deleteCaTypeCorrectCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelCorrectiveActionGrid1',
+				"id": 'caTypeRelCorrectiveActionGrid1',
                 alignment: 'center',
                 dataField: 'correctCode',
                 caption: lang.CORRECTIVE_ACTION_CODE,
@@ -39,28 +39,28 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
                 editCellTemplate: "correctCodeEditTemplate"
             },
             {
-				"id":	'caTypeRelCorrectiveActionGrid2',
+				"id": 'caTypeRelCorrectiveActionGrid2',
                 alignment: 'center',
                 dataField: 'correctLongDesc',
                 caption: lang.DESCRIPTION,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'caTypeRelCorrectiveActionGrid3',
+				"id": 'caTypeRelCorrectiveActionGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'caTypeRelCorrectiveActionGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelCorrectiveActionGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

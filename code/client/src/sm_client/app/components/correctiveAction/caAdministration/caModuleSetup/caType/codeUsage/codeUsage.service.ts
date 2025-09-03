@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 import { StandardTextListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeCodeUsageService {

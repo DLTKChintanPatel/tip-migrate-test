@@ -16,14 +16,14 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupValidation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    validationTypes: NcTypeSetupValidationDropDownType[];
-    nmpOptions: NcTypeSetupValidationDropDownType[];
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    validationTypes: NcTypeSetupValidationDropDownType[],
+    nmpOptions: NcTypeSetupValidationDropDownType[],
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
     constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -68,39 +68,39 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
 
     prepareDropDownData() {
         this.validationTypes = [ {
-            "id":   'O',
+            "id": 'O',
             "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
-            "id":   'L',
+            "id": 'L',
             "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
         }, {
-            "id":   'V',
+            "id": 'V',
             "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         }, {
-            "id":   'D',
+            "id": 'D',
             "name": "D to (D)isable use of the field"
         } ];
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.cdbOptions = [ {
-            "id":   'C',
+            "id": 'C',
             "name": "Create"
         }, {
-            "id":   'D',
+            "id": 'D',
             "name": "Dispostion"
         }, {
-            "id":   'B',
+            "id": 'B',
             "name": "Both"
         } ];
     }
@@ -109,7 +109,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -117,13 +117,13 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

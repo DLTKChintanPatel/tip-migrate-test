@@ -15,6 +15,6 @@ import { FormsModule } from '@angular/forms';
     ],
     exports: [
         TipAttachmentBarDmInsertComponent
-    ],
+    ]
 })
 export class TipAttachmentBarDmInsertModule { }

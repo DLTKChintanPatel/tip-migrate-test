@@ -12,7 +12,7 @@ import {ViewDpmResultsQuery} from './viewDpmResultsQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ViewDpmResultsQuery} from './viewDpmResultsQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/viewdpmresultsquery'])
+// this.router.navigate(['/viewdpmresultsquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('viewDpmResultsQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('viewDpmResultsQuery')]);

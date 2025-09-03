@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import { AmPassFailCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AmPassFailCodeQueryService {

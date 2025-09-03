@@ -36,12 +36,12 @@ import { CommonModule } from '@angular/common';
     ]
   })
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    apqEscalationQueryService: ApqEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ApqEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    apqEscalationQueryService: ApqEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ApqEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     apqTypeList: ApqType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -96,15 +96,14 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         if (this.domain.userData.selectedStatus.length > 0) {
             this.domain.queriedData = this.domain.userData;
             let params: ApqListEscalationRequestDTO = {
-                "selectedAPQType":     this.domain.userData.apqType ? this.domain.userData.apqType : null,
-                "apqNumber":           this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
-                "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                "businessUnit":        this.userData.businessUnit,
-                "selectedAPQStatus":   this.domain.userData.selectedStatus,
+                "selectedAPQType": this.domain.userData.apqType ? this.domain.userData.apqType : null,
+                "apqNumber": this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
+                "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "businessUnit": this.userData.businessUnit,
+                "selectedAPQStatus": this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.apqEscalationQueryService.getApqListForEscApq(params)
-                .subscribe(data => {
+            this.apqEscalationQueryService.getApqListForEscApq(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);

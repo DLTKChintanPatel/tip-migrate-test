@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SfeWorkOrderPriorityListService {
@@ -14,22 +14,22 @@ export class SfeWorkOrderPriorityListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'sfeWorkOrderPriorityListGrid1',
+				"id": 'sfeWorkOrderPriorityListGrid1',
             "alignment": 'center',
             "dataField": 'priority',
-            "caption":   lang['PRIORITY']
+            "caption": lang['PRIORITY']
         },
         {
-				"id":	'sfeWorkOrderPriorityListGrid2',
+				"id": 'sfeWorkOrderPriorityListGrid2',
             "alignment": 'center',
             "dataField": 'prioritySequence',
-            "caption":   lang['PRIORITY_SEQ']
+            "caption": lang['PRIORITY_SEQ']
         },
         {
-				"id":	'sfeWorkOrderPriorityListGrid3',
+				"id": 'sfeWorkOrderPriorityListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         }
         ]
         return columns;

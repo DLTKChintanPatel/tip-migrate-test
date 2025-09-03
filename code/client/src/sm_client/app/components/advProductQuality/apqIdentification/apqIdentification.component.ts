@@ -44,7 +44,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
-    siteCodeList?: TipQaDropDownSelectOptions[],
+    siteCodeList?: TipQaDropDownSelectOptions[]
 }
 
 type ApqTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
@@ -77,19 +77,19 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
     ]
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqsn: number;
-    apqRecord: ApqIdentificationApqRecord;
+    apqsn: number,
+    apqRecord: ApqIdentificationApqRecord,
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
     sortableOptionsStandardView: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     // Find forms
     isOwnerValid: boolean;
 
@@ -260,7 +260,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.apqRecord);
             }
-            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier");)
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -295,7 +295,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             let uiElementsToEnableDisableFields = this.getUiElementsToApqTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId],
                 let lockFieldValue = this.domain.getApqType()[lockAndValidationField.lockField];
                 let validateFieldValue = this.domain.getApqType()[lockAndValidationField.validationField] ?
                     this.domain.getApqType()[lockAndValidationField.validationField] : "O";
@@ -364,7 +364,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             let uiElementsToApqTypeValidationFields = this.getUiElementsToApqTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToApqTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToApqTypeValidationFields[elementId];
+                let validationFields = uiElementsToApqTypeValidationFields[elementId],
                 if (validationFields.lockField) {
                     this.domain.getApqType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -390,10 +390,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getApqType().type,
-                    "typeRev":      this.domain.getApqType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getApqType().type,
+                    "typeRev": this.domain.getApqType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -441,10 +441,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getApqType().type,
-            "typeRev":      this.domain.getApqType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getApqType().type,
+            "typeRev": this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -516,11 +516,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     initializeApqIdentificationFields() {
         if (this.apqsn) {
             let params: AdvProductQualityRequestDTO = {
-                "apqsn":        this.apqsn,
-                "businessUnit": this.userData.businessUnit,
+                "apqsn": this.apqsn,
+                "businessUnit": this.userData.businessUnit
             };
-            this.advProductQualityService.getApqData(params)
-                .subscribe(data => {
+            this.advProductQualityService.getApqData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -549,8 +548,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     setDefaultValues() {
         if (this.domain.isApqCreating) {
-            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
-                .then(data => {
+            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime()).then(data => {
                     if (data.currentDate) {
                         this.apqRecord.apqDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -574,14 +572,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
-            "apqRecord":               this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":              this.domain.isApqCreating,
-            "isUpdating":              this.domain.isApqUpdating,
-            "isDeleting":              false,
+            "apqRecord": this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
+            "isCreating": this.domain.isApqCreating,
+            "isUpdating": this.domain.isApqUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "screenName":              this.name
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "screenName": this.name
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 
@@ -600,8 +598,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-                this.saveCustomElementsData(apqRecord)
-                	.then(() => {
+                this.saveCustomElementsData(apqRecord).then(() => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                         if (apqRecordParams.isCreating) {
@@ -650,7 +647,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             }
             supplierList.sort();
-            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r});)
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -675,7 +672,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                     this.apqRecord.siteCode = "";
                 }
-                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -686,23 +683,21 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (this.apqRecord && this.apqRecord.apqSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.apqRecord.apqSupplier
+                "supplier": this.apqRecord.apqSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    const siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
                 });
         }
     }
 
     openPoNumberFindForm() {
-        this.poNumberFindForm.loadComponent()
-            .then(element => {
+        this.poNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(this, false);
             })
     }
@@ -722,16 +717,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     openSupPartFindForm() {
         this.focusId = 'apqSupPn';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
     }
 
     openMfgPartFindForm() {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
     }
@@ -754,8 +747,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -787,8 +779,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductGroupFindForm() {
-        this.productGroupFindForm.loadComponent()
-            .then(element => {
+        this.productGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -803,8 +794,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductSubGroupFindForm() {
-        this.productSubGroupFindForm.loadComponent()
-            .then(element => {
+        this.productSubGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -818,8 +808,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
     openContractFindForm() {
-        this.contractFindForm.loadComponent()
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -837,8 +826,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     projectFindForm() {
-        this.projectFindFormComponent.loadComponent()
-            .then(element => {
+        this.projectFindFormComponent.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -854,7 +842,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         let project = lodash.get(this, "apqRecord.apqProject", null);
         if (!isNullOrEmpty(project)) {
             let params = {
-                "project":      project,
+                "project": project,
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getProjectList(params).subscribe(data =>{
@@ -889,8 +877,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
-        this.programFindForm.loadComponent()
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm(findFormParams, false);
             })
     }
@@ -906,8 +893,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     openCustomerFindForm(findFormFieldId: string) {
         this.focusId = findFormFieldId;
-        this.customerFindForm.loadComponent()
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -922,8 +908,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -943,7 +928,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
@@ -956,8 +941,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openSupplierFindForm() {
-        this.supplierFindForm.loadComponent()
-            .then(element => {
+        this.supplierFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -979,14 +963,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn)
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
         }
@@ -1022,14 +1004,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
-                .then(element => {
+            this.infoDrillDownComponent.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
-                    };
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -1053,691 +1034,691 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null, null),
             "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
-            "customerName":   this.makeApqTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
+            "customerName":   this.makeApqTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null);
         };
     }
 
     defaultUiFields() {
         this.adminDrawerView = [
             {
-                "id":                      "apqProjectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.apqRecord,
-                "bindValue":               "apqProjectDesc",
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqProjectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqProjectDesc",
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key": "PROJECT_DESC"
             },
             {
-                "id":                      "customerName",
-                "elementType":             "mixedcasesearchableinputnouserentry",
-                "displayLabelID":          "CUSTOMER_NAME",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.apqRecord,
-                "bindValue":               "customerName",
+                "id": "customerName",
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "isReadOnly": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "customerName",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               80,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 80,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER_NAME"
+                "helpdoc_key": "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
             {
-                "id":                      "apqSummary",
-                "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "APQ_SUMMARY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           false,
-                "maxlength":               255,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqSummary",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqSummary",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "APQ_SUMMARY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "maxlength": 255,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqSummary",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true,
-                "helpdoc_key":             "SUMMARY"
+                "isSummaryElement": true,
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":                      "apqPo",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PO_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqPo",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openPoNumberFindForm.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqPo",
+                "elementType": "searchableinput",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqPo",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openPoNumberFindForm.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PO_NUMBER"
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":                      "apqLn",
-                "elementType":             "number",
-                "displayLabelID":          "PO_LINE_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqLn",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqLn",
+                "elementType": "number",
+                "displayLabelID": "PO_LINE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqLn",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_LINE_NUMBER",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "PO_LINE_NUMBER",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "releaseNum",
-                "elementType":             "number",
-                "displayLabelID":          "RELEASE_NUM",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "releaseNum",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "minimum":                 0,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "releaseNum",
+                "elementType": "number",
+                "displayLabelID": "RELEASE_NUM",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "releaseNum",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "minimum": 0,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RELEASE_NUMBER",
-                "numMaxValue":             9999999999,
-                "numMinValue":             0
+                "helpdoc_key": "RELEASE_NUMBER",
+                "numMaxValue": 9999999999,
+                "numMinValue": 0
             },
             {
-                "id":                      "apqSupPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "SUPPLIER_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqSupPn",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openSupPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqSupPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqSupPn",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openSupPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":                      "apqSupplier",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID":          "SUPPLIER",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqSupplier",
-                "dropdownselection":       "supplierList",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openSupplierFindForm.bind(this),
-                "ngBlurEvent":          this.lookupSupplier.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqSupplier",
+                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqSupplier",
+                "dropdownselection": "supplierList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openSupplierFindForm.bind(this),
+                "ngBlurEvent": this.lookupSupplier.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isDrilldown":             true,
+                "isDrilldown": true,
                 "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
-                "helpdoc_key":             "SUPPLIER"
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":                      "siteCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SITE_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "siteCode",
-                "dropdownselection":       "siteCodeList",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "siteCode",
+                "dropdownselection": "siteCodeList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SITE_CODE"
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                      "apqDateCreat",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqDateCreat",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqDateCreat",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqDateCreat",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_AWARE"
+                "helpdoc_key": "DATE_AWARE"
             },
             {
-                "id":                      "mfgPartNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "MFG_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "mfgPartNumber",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openMfgPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "mfgPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "mfgPartNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openMfgPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             }
         ];
         this.partView = [
             {
-                "id":                      "apqPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqPn",
-                "ngClickEvent":        this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":       this.partNumberChanged.bind(this),
-                "ngBlurEvent":         this.lookupPartNumber.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqPn",
+                "ngClickEvent": this.openPartNumberFindForm.bind(this),
+                "ngChangeEvent": this.partNumberChanged.bind(this),
+                "ngBlurEvent": this.lookupPartNumber.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isDrilldown":             true,
+                "isDrilldown": true,
                 "drilldownClickEvent": this.partNumberDrillDownOpen.bind(this),
-                "helpdoc_key":             "PART_NUMBER"
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                      "partDescription",
-                "elementType":             "input",
-                "displayLabelID":          "PART_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.38
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "partDescription",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "partDescription",
+                "elementType": "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.38,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "partDescription",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_DESCRIPTION"
+                "helpdoc_key": "PART_DESCRIPTION"
             },
             {
-                "id":                      "apqPnRev",
-                "elementType":             "input",
-                "displayLabelID":          "PART_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqPnRev",
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqPnRev",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqPnRev",
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_REVISION"
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":                      "apqCommodity",
-                "elementType":             "input",
-                "displayLabelID":          "COMMODITY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.44
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqCommodity",
-                "maxlength":               81,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqCommodity",
+                "elementType": "input",
+                "displayLabelID": "COMMODITY_CODE",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.44,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqCommodity",
+                "maxlength": 81,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMODITY_CODE"
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
-                "id":                      "apqModelNumber",
-                "elementType":             "input",
-                "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.47
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqModelNumber",
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqModelNumber",
+                "elementType": "input",
+                "displayLabelID": "END_USE_PART_MODEL_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.47,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqModelNumber",
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
+                "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
             },
             {
-                "id":                      "apqPartCriticality",
-                "elementType":             "input",
-                "displayLabelID":          "PART_CRITICALITY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.50
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqPartCriticality",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqPartCriticality",
+                "elementType": "input",
+                "displayLabelID": "PART_CRITICALITY",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.50,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqPartCriticality",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_CRITICALITY"
+                "helpdoc_key": "PART_CRITICALITY"
             },
             {
-                "id":                      "apqMslLevel",
-                "elementType":             "input",
-                "displayLabelID":          "MOISTURE_SENSITIVITY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.53
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqMslLevel",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqMslLevel",
+                "elementType": "input",
+                "displayLabelID": "MOISTURE_SENSITIVITY",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.53,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqMslLevel",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
+                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             },
             {
-                "id":                      "productGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "productGroup",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openProductGroupFindForm.bind(this),
-                "maxlength":               16,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "productGroup",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProductGroupFindForm.bind(this),
+                "maxlength": 16,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRODUCT_GROUP"
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
-                "id":                      "productSubgroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_SUB_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "productSubgroup",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openProductSubGroupFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productSubgroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "productSubgroup",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProductSubGroupFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRODUCT_SUB_GROUP"
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
-                "id":                      "alternate",
-                "elementType":             "input",
-                "displayLabelID":          "ALTERNATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "alternate",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "alternate",
+                "elementType": "input",
+                "displayLabelID": "ALTERNATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "alternate",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ALTERNATE"
+                "helpdoc_key": "ALTERNATE"
             }
         ];
         this.standardView = [
             {
-                "id":                      "apqContract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CONTRACT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqContract",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openContractFindForm.bind(this),
-                "maxlength":               130,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqContract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqContract",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openContractFindForm.bind(this),
+                "maxlength": 130,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CONTRACT"
+                "helpdoc_key": "CONTRACT"
             },
             {
-                "id":                      "apqProject",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqProject",
-                "ngClickEvent":        this.projectFindForm.bind(this),
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngBlurEvent":         this.lookupProject.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqProject",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqProject",
+                "ngClickEvent": this.projectFindForm.bind(this),
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngBlurEvent": this.lookupProject.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PROJECT_NUMBER"
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
-                "id":                      "apqPriority",
-                "elementType":             "input",
-                "displayLabelID":          "PRIORITY_RATING",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqPriority",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqPriority",
+                "elementType": "input",
+                "displayLabelID": "PRIORITY_RATING",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqPriority",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRIORITY_RATING"
+                "helpdoc_key": "PRIORITY_RATING"
             },
             {
-                "id":                      "apqProgramcode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqProgramcode",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openProgramFindForm.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "apqProgramcode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqProgramcode",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProgramFindForm.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PROGRAM_CODE"
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
-                "id":                      "apqDrawNum",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.63
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqDrawNum",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqDrawNum",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.63,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqDrawNum",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_NUMBER"
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
-                "id":                      "apqDrawRev",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqDrawRev",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqDrawRev",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqDrawRev",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_REVISION"
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
-                "id":                      "planner",
-                "elementType":             "input",
-                "displayLabelID":          "PLANNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "planner",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isDrilldown":             true,
+                "id": "planner",
+                "elementType": "input",
+                "displayLabelID": "PLANNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "planner",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownPlanner.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PLANNER"
+                "helpdoc_key": "PLANNER"
             },
             {
-                "id":                      "apqBuyer",
-                "elementType":             "input",
-                "displayLabelID":          "BUYER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqBuyer",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isDrilldown":             true,
+                "id": "apqBuyer",
+                "elementType": "input",
+                "displayLabelID": "BUYER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqBuyer",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownBuyer.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "BUYER"
+                "helpdoc_key": "BUYER"
             },
             {
-                "id":                      "apqInspector",
-                "elementType":             "input",
-                "displayLabelID":          "AUTHOR",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0006.07
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqInspector",
-                "isDrilldown":             true,
+                "id": "apqInspector",
+                "elementType": "input",
+                "displayLabelID": "AUTHOR",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0006.07,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqInspector",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownApqInspector.bind(this),
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "AUTHOR"
+                "helpdoc_key": "AUTHOR"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "customerNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "customerNumber",
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.apqRecord, this.angularDataService),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.apqRecord, this.angularDataService);
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER"
+                "helpdoc_key": "CUSTOMER"
             },
             {
-                "id":                      "salesOrderNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_NUM",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "salesOrderNumber",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "salesOrderNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SALES_ORDER_NUMBER"
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
-                "id":                      "salesOrderLineNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_LINE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "salesOrderLineNumber",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderLineNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "salesOrderLineNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
+                "helpdoc_key": 'SALES_ORDER_LINE_ITEM'
             }
         ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
@@ -1763,8 +1744,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     getDefaultContacts( apqRecord) {
         if ( apqRecord && apqRecord.apqSupplier ) {
             let params = {
-                "supplier":     apqRecord.apqSupplier,
-                "siteCode":     isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "supplier": apqRecord.apqSupplier,
+                "siteCode": isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
                 "businessUnit": apqRecord.businessUnit
             };
             this.advProductQualityService.getSupplierDefaultContacts(params).subscribe(data => {

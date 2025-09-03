@@ -7,7 +7,7 @@ import { AllocationStatusReasonCodeListDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AllocationStatusFormViewService {
@@ -31,12 +31,12 @@ export class AllocationStatusFormViewService {
         let lang = self.vari[0];
         let columns:Array<TipGridColumn> = [
             {
-                "alignment":        'center',
-                "dataField":        'reasonCode',
-                "dataType":         'string',
-                "caption":          lang["REASON_CODE"],
-                "allowEditing":     true,
-                "cellTemplate":     "reasonCodeViewTemplate",
+                "alignment": 'center',
+                "dataField": 'reasonCode',
+                "dataType": 'string',
+                "caption": lang["REASON_CODE"],
+                "allowEditing": true,
+                "cellTemplate": "reasonCodeViewTemplate",
                 "editCellTemplate": "reasonCodeEditTemplate"
             }
         ];

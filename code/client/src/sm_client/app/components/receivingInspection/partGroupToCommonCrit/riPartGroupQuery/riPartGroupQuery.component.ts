@@ -24,10 +24,10 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 })
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
 
-    riPartGroupQueryService: RiPartGroupQueryService;
-    angularDataService: AngularDataService;
-    domain: PartGroupToCommonRelationDomain;
-    partGroupDesc:string;
+    riPartGroupQueryService: RiPartGroupQueryService,
+    angularDataService: AngularDataService,
+    domain: PartGroupToCommonRelationDomain,
+    partGroupDesc: string,
     partGroup:string;
 
     constructor(riPartGroupQueryService: RiPartGroupQueryService, ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -50,9 +50,9 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
      query() {
         let params: RiPartGroupQueryRequestDTO = {
             "partGroupDesc": this.partGroupDesc,
-            "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : this.partGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.usingChildren
+            "partGroup": this.partGroup ? this.partGroup.toUpperCase() : this.partGroup,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.usingChildren
         };
         this.riPartGroupQueryService.getPartGroupListForPartGroupToCommonRel(params).subscribe(data =>{
             if (data.message) {
@@ -61,7 +61,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouplist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouplist')]);
             }
         });
     }

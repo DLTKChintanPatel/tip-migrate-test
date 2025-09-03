@@ -45,35 +45,35 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
         CommonModule,
         TipDownloadFileComponent,        GridComponent,        FormsModule,
         PoNumberFindFormComponent
-    ],    
+    ]    
 })
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smAssociatedDocumentsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smAssociatedDocumentsGridConfig: TipGridConfig<DmDocumentResultDTO>;
-    smAssociatedDocumentsGridHelper: GridHelper;
-    smAssociatedDocumentsGridData: DmDocumentResultDTO[];
-    smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>;
-    smDocumentsSubmittalGridHelper: GridHelper;
-    smDocumentsSubmittalGridData: smDocumentDTO[];
-    smRowData: DmDocumentResultDTO;
-    attachedDocuments: smDocumentDTO[];
-    smDocumentsSubmittal: any;
-    inputElem: any;
-    fileRef: File[];
-    stateName: string;
-    internalUser: boolean;
-    restrictCustomer: boolean;
-    userCanEdit: boolean;
-    isSmAssocViewOnly: boolean;
-    performClickOk: any;
-    disableSubmitBtn: boolean;
-    initViewOnlyDocSubmittal: boolean;
-    enablePoNumberFindForm: boolean;
-    enableReceiverNumFindForm: boolean;
-    typeCodeNotR: boolean;
+    smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smAssociatedDocumentsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smAssociatedDocumentsGridConfig: TipGridConfig<DmDocumentResultDTO>,
+    smAssociatedDocumentsGridHelper: GridHelper,
+    smAssociatedDocumentsGridData: DmDocumentResultDTO[],
+    smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>,
+    smDocumentsSubmittalGridHelper: GridHelper,
+    smDocumentsSubmittalGridData: smDocumentDTO[],
+    smRowData: DmDocumentResultDTO,
+    attachedDocuments: smDocumentDTO[],
+    smDocumentsSubmittal: any,
+    inputElem: any,
+    fileRef: File[],
+    stateName: string,
+    internalUser: boolean,
+    restrictCustomer: boolean,
+    userCanEdit: boolean,
+    isSmAssocViewOnly: boolean,
+    performClickOk: any,
+    disableSubmitBtn: boolean,
+    initViewOnlyDocSubmittal: boolean,
+    enablePoNumberFindForm: boolean,
+    enableReceiverNumFindForm: boolean,
+    typeCodeNotR: boolean,
     typeCodeNotP: boolean;
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
@@ -190,9 +190,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
     loadSMAssociatedDocumentsGrid(): void {
         let associatedDocumentsRequestDTO: DmDocumentRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
+            "businessUnit": this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.getCurrentSiteCode()
+            "siteCode":       this.domain.getCurrentSiteCode();
         };
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -303,7 +303,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     validationBeforeDownload(e: RowClickEvent<DmDocumentResultDTO, DmDocumentResultDTO>): void {
         let params: DmTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmType":       e.data.dmTypeCode
+            "dmType": e.data.dmTypeCode
         };
         this.smAssociatedDocumentsService.getDmType(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('DMType Received: ', data);
@@ -339,7 +339,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
         let associatedDocumentsRequestDTO: DmDocumentRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         dmsn
+            "dmsn": dmsn
         };
         this.smAssociatedDocumentsService.getDmDocument(associatedDocumentsRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -360,9 +360,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     addVendorRel(dmsn: number): void {
         let associatedDocumentsRequestDTO: DmDocumentSaveRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         dmsn,
-            "siteCode":     this.domain.currentSiteCode,
-            "supplier":     this.domain.currentSupplierNumber,
+            "dmsn": dmsn,
+            "siteCode": this.domain.currentSiteCode,
+            "supplier": this.domain.currentSupplierNumber,
             "dateModified": moment(new Date()).format("MM/DD/YYYY HH:mm:ss")
         };
         this.smAssociatedDocumentsService.addGDmVendorRel(associatedDocumentsRequestDTO).subscribe(data => {
@@ -404,9 +404,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
                     let dmDocumentSaveRequestDTO: DmDocumentSaveRequestDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "dmsn":         key.dmsn,
-                        "siteCode":     this.domain.currentSiteCode,
-                        "supplier":     this.domain.currentSupplierNumber
+                        "dmsn": key.dmsn,
+                        "siteCode": this.domain.currentSiteCode,
+                        "supplier": this.domain.currentSupplierNumber
                     };
         
                     this.smAssociatedDocumentsService.deleteGDmVendorRel(dmDocumentSaveRequestDTO).subscribe(data => {
@@ -451,7 +451,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         let gridConfig: TipGridConfig<smDocumentDTO> = GridComponent.getGridDefaultConfig(this.smDocumentsSubmittalGridContainer);
         gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode": 'cell'
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -468,7 +468,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             this.clearDocumentSubmitData();
             let params: DmTypeRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "dmType":       this.smDocumentsSubmittal.selectedDmType
+                "dmType": this.smDocumentsSubmittal.selectedDmType
             };
 
             this.smAssociatedDocumentsService.getDmType(params).subscribe(data => {
@@ -564,16 +564,16 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.attachedDocuments = [];
         Array.prototype.forEach.call(this.fileRef, fileObj => {
             this.attachedDocuments.push({
-                "file":               fileObj,
-                "filename":           fileObj.name,
-                "documentStoredAs":   "P",
-                "businessUnit":       this.userData.businessUnit,
-                "supplier":           this.domain.currentSupplierNumber,
-                "siteCode":           this.domain.currentSiteCode,
-                "docTitle":           fileObj.name,
+                "file": fileObj,
+                "filename": fileObj.name,
+                "documentStoredAs": "P",
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.domain.currentSupplierNumber,
+                "siteCode": this.domain.currentSiteCode,
+                "docTitle": fileObj.name,
                 "documentIdentifier": "",
-                "documentRevision":   "",
-                "dmReferenceDoc":     ""
+                "documentRevision": "",
+                "dmReferenceDoc": ""
             });
         });
         this.fileCheckDone();

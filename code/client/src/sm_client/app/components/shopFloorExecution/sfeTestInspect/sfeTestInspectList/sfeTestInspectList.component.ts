@@ -30,26 +30,26 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	sfeTestInspectionGridContainer: string;
-	sfeListgridCanEdit: boolean;
-	partOnHold: boolean;
-	selectedPartNumber: any;
-	selectedDescription: any;
-	userHasSkillLevel: boolean;
-	selectedPartOnHold: boolean;
-	results: any;
-	disabledMessage: any;
-	sfeTestInspectionGridConfig: TipGridConfig<any>;
-	disableCreatetest: boolean;
-	sfeTestInspectionGridData: TestInspectDTO[];
-	selectedOperationCode: string;
-	selectedStepOrder: number;
-	selectedStepOrderSub: number;
-    skipCreatingTestInspect: any;
-    laborType: string;
-    isNcNumberDisabled: boolean;
-    laborTypeDisable: boolean;
-    ncNumber: any;
+	sfeTestInspectionGridContainer: string,
+	sfeListgridCanEdit: boolean,
+	partOnHold: boolean,
+	selectedPartNumber: any,
+	selectedDescription: any,
+	userHasSkillLevel: boolean,
+	selectedPartOnHold: boolean,
+	results: any,
+	disabledMessage: any,
+	sfeTestInspectionGridConfig: TipGridConfig<any>,
+	disableCreatetest: boolean,
+	sfeTestInspectionGridData: TestInspectDTO[],
+	selectedOperationCode: string,
+	selectedStepOrder: number,
+	selectedStepOrderSub: number,
+    skipCreatingTestInspect: any,
+    laborType: string,
+    isNcNumberDisabled: boolean,
+    laborTypeDisable: boolean,
+    ncNumber: any,
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -127,7 +127,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             "mode": 'row',
-            "allowUpdating": this.sfeListgridCanEdit,
+            "allowUpdating": this.sfeListgridCanEdit
         };
         gridConfig['paging'] = {
             "pageSize": 10
@@ -138,24 +138,23 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
-                "workOrder":          this.domain.step.workOrder,
-                "operationCode":      this.domain.step.operationCode,
-                "stepOrder":          this.domain.step.stepOrder.toString(),
-                "stepOrderSub":       this.domain.step.stepOrderSub.toString(),
-                "businessUnit":       super.getUser().getUserData().businessUnit,
+                "workOrder": this.domain.step.workOrder,
+                "operationCode": this.domain.step.operationCode,
+                "stepOrder": this.domain.step.stepOrder.toString(),
+                "stepOrderSub": this.domain.step.stepOrderSub.toString(),
+                "businessUnit": super.getUser().getUserData().businessUnit,
                 "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
-                "serials":            null,
-                "loginid":            super.getUser().getUserData().loginId,
+                "serials": null,
+                "loginid": super.getUser().getUserData().loginId,
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
-                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null)
             };
-            return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms))
-                .then(data => {
-                    this.results = data;
+            return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms)).then(data => {
+                    this.results = data,
                     this.sfeTestInspectionGridData = data.testInspectList;
                     this.selectedPartNumber = data.partNumber;
                     this.selectedDescription = data.partDescription;
@@ -189,7 +188,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
             return Promise.resolve();
         }
     }
@@ -231,8 +230,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         if (!isNullOrEmpty(drilldownValue) && drilldownType != null) {
             let params = {
                 "drilldownValue": drilldownValue,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  drilldownType
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": drilldownType
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);

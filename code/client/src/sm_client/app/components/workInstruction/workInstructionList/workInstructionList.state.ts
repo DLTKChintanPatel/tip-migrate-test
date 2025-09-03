@@ -9,7 +9,7 @@ import { WorkInstructionListComponent } from "./workInstructionList.component";
 
   name: "app.workinstruction.workinstructionlist",
   url: "/workinstructionlist",
-  component: WorkInstructionListComponent,
+  component: WorkInstructionListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

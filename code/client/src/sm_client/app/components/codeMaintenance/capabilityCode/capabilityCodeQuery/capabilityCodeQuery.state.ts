@@ -12,7 +12,7 @@ import {CapabilityCodeQuery} from './capabilityCodeQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CapabilityCodeQuery} from './capabilityCodeQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/capabilitycodequery'])
+// this.router.navigate(['/capabilitycodequery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('capabilityCodeQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('capabilityCodeQuery')]);

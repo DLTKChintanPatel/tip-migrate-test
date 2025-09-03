@@ -5,7 +5,7 @@ import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeReque
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SupplierStatusQueryService {
@@ -16,7 +16,7 @@ export class SupplierStatusQueryService {
   }
 
   getSupplierStatusList(params: CodeRequestDTO) {
-    return this.angularDataService.getSupplierStatusList(params)
+    return this.angularDataService.getSupplierStatusList(params);
         .pipe(map(response => response.body));
   }
 }

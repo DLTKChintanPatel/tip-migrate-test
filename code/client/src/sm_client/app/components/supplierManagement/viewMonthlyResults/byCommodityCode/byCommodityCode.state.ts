@@ -9,7 +9,7 @@ import { ByCommodityCode } from "./byCommodityCode.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults.bycommoditycode',
     url: '/bycommoditycode',
-    component: ByCommodityCode,
+    component: ByCommodityCode
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -31,17 +31,17 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
-    commentsService: CommentsService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    commentsService: CommentsService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     commentsAttachSettings?: TipAttachmentSettings;
     attachmentGrp?: number;
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
-    suppressSave: boolean;
-    memoLoading: boolean;
+    suppressSave: boolean,
+    memoLoading: boolean,
     unusedHeaderModel: string;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -121,15 +121,15 @@ export class Comments extends RiParametersCommonController implements OnInit, On
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFieldDisabled(),
-            "moduleType":          "RI",
+            "isViewOnly": this.isFieldDisabled(),
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRevision.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBar = [ this.attachmentBarComponent ];

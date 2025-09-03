@@ -45,19 +45,19 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
         assetStatus?: boolean;
         assetCategory?: boolean;
     } = {};
-    vari: any[];
-    workCenterMRUValues: string[];
+    vari: any[],
+    workCenterMRUValues: string[],
     record: QueryValues = {};
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     reportType: ReportType = {};
 
-    locationFindFormComponent: LocationFindFormComponent;
-    workCenterFindFormComponent: WorkCenterFindFormComponent;
-    assetTypeFindFormComponent: ToolTypeFindFormComponent;
-    stockRoomFindFormComponent: StockRoomFindFormComponent;
-    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
-    assetNumberFindFormComponent: AssetNumberFindFormComponent;
-    assetStatusFindFormComponent: AssetStatusFindFormComponent;
+    locationFindFormComponent: LocationFindFormComponent,
+    workCenterFindFormComponent: WorkCenterFindFormComponent,
+    assetTypeFindFormComponent: ToolTypeFindFormComponent,
+    stockRoomFindFormComponent: StockRoomFindFormComponent,
+    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent,
+    assetNumberFindFormComponent: AssetNumberFindFormComponent,
+    assetStatusFindFormComponent: AssetStatusFindFormComponent,
     assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
@@ -178,18 +178,18 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     prepParamsForReport () {
         let params: GtCalibrationHistoryRequestDTO = {
             "dateCreatedFrom": dateToFrmtDate(this.record.dateCreatedFrom),
-            "dateCreatedTo":   dateToFrmtDate(this.record.dateCreatedTo),
-            "toolNum":         this.record.toolNum ? this.record.toolNum : "",
-            "category":        this.record.category ? this.record.category : "",
-            "location":        this.record.location ? this.record.location : "",
-            "gtStatusCode":    this.record.gtStatusCode ? this.record.gtStatusCode : "",
-            "workCenter":      this.record.workCenter ? this.record.workCenter : "",
-            "locationCode":    this.record.locationCode ? this.record.locationCode : "",
-            "gtype":           this.record.gtype ? this.record.gtype : "",
-            "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
-            "groupBy":         this.record.groupBy,
-            "businessUnit":    this.userData.businessUnit,
-            "showSql":         this.record.showSqlQuery ? "T" : "F",
+            "dateCreatedTo": dateToFrmtDate(this.record.dateCreatedTo),
+            "toolNum": this.record.toolNum ? this.record.toolNum : "",
+            "category": this.record.category ? this.record.category : "",
+            "location": this.record.location ? this.record.location : "",
+            "gtStatusCode": this.record.gtStatusCode ? this.record.gtStatusCode : "",
+            "workCenter": this.record.workCenter ? this.record.workCenter : "",
+            "locationCode": this.record.locationCode ? this.record.locationCode : "",
+            "gtype": this.record.gtype ? this.record.gtype : "",
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
+            "showSql": this.record.showSqlQuery ? "T" : "F",
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -331,7 +331,7 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

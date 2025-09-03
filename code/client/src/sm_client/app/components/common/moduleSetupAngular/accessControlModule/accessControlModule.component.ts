@@ -21,15 +21,15 @@ import { AccessControlModuleService } from "./accessControlModule.service";
 })
 export class AccessControlModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    accessControl: acPwadminExtended;
-    name: string;
-    parantScope: any;
-    accessControlModuleService: AccessControlModuleService;
-    angularDataService: AngularDataService;
-    securityGroup: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    accessControl: acPwadminExtended,
+    name: string,
+    parantScope: any,
+    accessControlModuleService: AccessControlModuleService,
+    angularDataService: AngularDataService,
+    securityGroup: string,
     selectedModule: string;
 
     constructor(accessControlModuleService: AccessControlModuleService, 
@@ -50,7 +50,7 @@ export class AccessControlModuleComponent {
         let params = {
             "securityGroup": this.securityGroup,
             "businessUnit": this.userData.businessUnit,
-             "moduleType":this.selectedModule
+             "moduleType": this.selectedModule
         };
         this.accessControlModuleService.getModuleSetupData(params).subscribe(data =>{
             if(!data.message){
@@ -65,8 +65,7 @@ export class AccessControlModuleComponent {
         let params = {
             "acPwadmin": this.accessControl
         };
-        this.accessControlModuleService.saveOrUpdateAccessControlModule(params)
-        .subscribe(data=>{
+        this.accessControlModuleService.saveOrUpdateAccessControlModule(params).subscribe(data=>{
             if(data){
                 hideModal("#accessControlModule");
             }

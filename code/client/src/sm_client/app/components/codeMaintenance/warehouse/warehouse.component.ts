@@ -26,12 +26,12 @@ import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types"
 })
 
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseService: WarehouseService;
-    angularDataService: AngularDataService;
-    domain: WarehouseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    warehouseService: WarehouseService,
+    angularDataService: AngularDataService,
+    domain: WarehouseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
@@ -63,7 +63,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
@@ -110,9 +110,9 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
             "warehouseRecord": {
                 ...this.domain.currentSelectedRecord,
                 "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                "reqBaanAutomation": this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
                 "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                "rstatus":              'I'
+                "rstatus": 'I'
             },
             "isNew": false
         };
@@ -153,16 +153,15 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WAREHOUSE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "warehouseRecord": {
                             ...this.domain.currentSelectedRecord,
                             "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                            "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                            "reqBaanAutomation": this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
                             "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                            "rstatus":              'A'
+                            "rstatus": 'A'
                         },
                         "isNew": false
                     };
@@ -171,7 +170,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                         if (data.message) {
                             let message = data.message;
                             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
                         }
@@ -187,8 +186,8 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -196,8 +195,8 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

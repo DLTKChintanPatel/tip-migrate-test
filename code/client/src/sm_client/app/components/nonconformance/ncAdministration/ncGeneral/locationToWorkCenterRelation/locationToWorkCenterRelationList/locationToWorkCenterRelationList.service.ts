@@ -3,7 +3,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LocationToWorkCenterRelationListService {
     
@@ -14,17 +14,17 @@ export class LocationToWorkCenterRelationListService {
             {
                 "alignment": 'center',
                 "dataField": 'locateCode',
-                "caption":   lang['LOCATION_CODE']
+                "caption": lang['LOCATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'locateCodeDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

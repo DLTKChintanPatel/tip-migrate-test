@@ -30,11 +30,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class EventsQueryComponent extends EventsCommonController {
-    eventsQueryService: EventsQueryService;
-    angularDataService: AngularDataService;
-    vari: anyarray;
-    domain: EventsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    eventsQueryService: EventsQueryService,
+    angularDataService: AngularDataService,
+    vari: anyarray,
+    domain: EventsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(eventsQueryService: EventsQueryService,
@@ -53,8 +53,7 @@ export class EventsQueryComponent extends EventsCommonController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.eventsQueryService.getEventList(params)
-            .subscribe(data => {
+        this.eventsQueryService.getEventList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

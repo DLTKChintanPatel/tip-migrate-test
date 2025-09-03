@@ -25,9 +25,9 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
    
-    segmentName: string;
-    appliesToOperation: string;
-    appliesToNc: string;
+    segmentName: string,
+    appliesToOperation: string,
+    appliesToNc: string,
     appliesToRi: string;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -71,15 +71,15 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
 
     performQuery() {
         let params: ApprGroupsRequestDTOMod = {
-            "approvalGroup":     this.domain.userData.approvalGroup,
-            "groupName":         this.domain.userData.groupName ? this.domain.userData.groupName : "",
-            "businessUnit":      this.userData.businessUnit,
-            "forceLoginidUse":   this.domain.userData.forceLoginidUse == true ? "T" : (this.domain.userData.forceLoginidUse == false ? 'F' : this.domain.userData.forceLoginidUse),
-            "sendReminderEmail": this.domain.userData.sendReminderEmail == true ? "T" : (this.domain.userData.sendReminderEmail == false ? 'F' : this.domain.userData.sendReminderEmail),
-            "rstatus":           this.domain.active == true ? "A" : "I",
-            "queryLbu":          this.domain.usingChildren,
-            "supplierNumber":    this.domain.userData.supplierNumber,
-            "siteCode":          this.domain.userData.siteCode
+            "approvalGroup": this.domain.userData.approvalGroup,
+            "groupName": this.domain.userData.groupName ? this.domain.userData.groupName : "",
+            "businessUnit": this.userData.businessUnit,
+            "forceLoginidUse":   this.domain.userData.forceLoginidUse == true ? "T" : (this.domain.userData.forceLoginidUse == false ? 'F' !: this.domain.userData.forceLoginidUse);
+            "sendReminderEmail": this.domain.userData.sendReminderEmail == true ? "T" : (this.domain.userData.sendReminderEmail == false ? 'F' !: this.domain.userData.sendReminderEmail);
+            "rstatus":           this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.usingChildren,
+            "supplierNumber": this.domain.userData.supplierNumber,
+            "siteCode": this.domain.userData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("findApprovalGroup: ", data);
@@ -94,7 +94,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]);
             }
         });
     }

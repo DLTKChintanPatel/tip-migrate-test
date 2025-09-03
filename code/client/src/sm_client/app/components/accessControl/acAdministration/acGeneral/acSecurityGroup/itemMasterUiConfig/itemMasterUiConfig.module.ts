@@ -32,7 +32,7 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
   }
 ]),
     ItemMasterUiConfigComponent
-],
+]
 })
 
 class ItemMasterUiConfigModule { }

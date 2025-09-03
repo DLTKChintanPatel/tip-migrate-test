@@ -9,7 +9,7 @@ import { BySupplier } from "./bySupplier.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults.bysupplier',
     url: '/bysupplier',
-    component: BySupplier,
+    component: BySupplier
 }*/
 
 // Angular Router equivalent configured in routing modules

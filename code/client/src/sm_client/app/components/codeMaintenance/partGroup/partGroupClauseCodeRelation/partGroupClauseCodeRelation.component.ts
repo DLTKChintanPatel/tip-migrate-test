@@ -35,30 +35,30 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
-    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
-    angularDataService: AngularDataService;
-    domain: PartGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    gridCanEdit: boolean;
-    clauseCodeAttachmentSettings: TipAttachmentSettings;
-    activeClauseList: string[];
-    partGroupClauseCodeRelationListGridContainer: string;
-    partGroupClauseCodeRelationListGenericName: string;
-    screenIsViewOnly: boolean;
-    newRelation: boolean;
-    memoLoading: boolean;
-    commentChanged: boolean;
-    warningMessage: string;
-    activeInactiveClauseList: string[];
-    clauseCode: string;
-    clauseCodeCommentsModel: string;
-    partGroupClauseCodeRelationDataGrid: any;
-    partGroupClauseCodeRelationGridHelper: GridHelper;
-    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[];
-    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>;
-    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[];
+    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService,
+    angularDataService: AngularDataService,
+    domain: PartGroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    gridCanEdit: boolean,
+    clauseCodeAttachmentSettings: TipAttachmentSettings,
+    activeClauseList: string[],
+    partGroupClauseCodeRelationListGridContainer: string,
+    partGroupClauseCodeRelationListGenericName: string,
+    screenIsViewOnly: boolean,
+    newRelation: boolean,
+    memoLoading: boolean,
+    commentChanged: boolean,
+    warningMessage: string,
+    activeInactiveClauseList: string[],
+    clauseCode: string,
+    clauseCodeCommentsModel: string,
+    partGroupClauseCodeRelationDataGrid: any,
+    partGroupClauseCodeRelationGridHelper: GridHelper,
+    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[],
+    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>,
+    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[],
     selectedRelationKey: PartGroupClauseCodeRelationDTO;
    
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -124,15 +124,15 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     loadData() {
         this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadPartGroupClauseCodeRelationList();
@@ -142,13 +142,13 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     getClauseList() {
         let userData = this.angularDataService.getUser().getUserData();
         let params: PurchasingDetailClauseListRequestDTO = {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
-            "rStatus":            'A'
+            "rStatus": 'A'
         };
         this.partGroupClauseCodeRelationService.getPurchasingDetailClauseList(params).subscribe(data => {
-            let message = data.length > 0 ?  data[0].message : "";
+            let message = data.length > 0 ?  data[0].message !: "";
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -277,15 +277,14 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     let memoRequestDto = {
-                        "moduleType":   "RI",
-                        "rStatus":      "A",
-                        "mtsn":         keyData.clauseMtsn,
+                        "moduleType": "RI",
+                        "rStatus": "A",
+                        "mtsn": keyData.clauseMtsn,
                         "businessUnit": keyData.businessUnit
-                    };
+                    },
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto)
-                            .subscribe(data => {
-                                this.clauseCodeCommentsModel = data.memoHtml;
+                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto).subscribe(data => {
+                                this.clauseCodeCommentsModel = data.memoHtml
                             });
                     } else {
                         this.clauseCodeCommentsModel = "";
@@ -324,8 +323,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         }
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup ) {
             let params: PartGroupClauseCodeRelationListRequestDTO = {
-                "partGroup":    this.domain.currentSelectedRecord.partGroup,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.partGroupClauseCodeRelationService.listPartGroupClauseCodeRelations( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -348,8 +347,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
             let entry = {
-                "partGroup":    this.domain.currentSelectedRecord.partGroup,
-                "clauseCode":   '',
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "clauseCode": '',
                 "businessUnit": this.userData.businessUnit
             };
             this.partGroupClauseCodeRelationListData.push(entry);
@@ -366,11 +365,11 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params: ClauseCodeListRequestDTO = {
                     "businessUnit": this.userData.businessUnit
-                };
+                },
                 this.partGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let found = false;
                         for (let clauseCodeEntry of data.clauseCodeList) {
@@ -393,7 +392,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "clauseCode");
                                     };
-                                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                                 found = true;
                                 break;
@@ -405,7 +404,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "clauseCode");
                             };
-                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 });
@@ -416,12 +415,12 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     saveData(origBusinessUnit?) {
         if ( this.domain.recordEdited && this.clauseCode ) {
             let params: PartGroupClauseCodeRelationUpdateRequestDTO = {
-                "isNew":            this.newRelation,
-                "isUpdate":         !this.newRelation,
-                "isDelete":         false,
-                "partGroup":        this.domain.currentSelectedRecord.partGroup,
-                "clauseCode":       this.clauseCode,
-                "businessUnit":     this.userData.businessUnit,
+                "isNew": this.newRelation,
+                "isUpdate": !this.newRelation,
+                "isDelete": false,
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "clauseCode": this.clauseCode,
+                "businessUnit": this.userData.businessUnit,
                 "origBusinessUnit": origBusinessUnit
             };
             this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
@@ -459,11 +458,11 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     deleteRelation (record) {
         if (!this.domain.recordEdited && record.clauseCode) {
             let params = {
-                "isNew":        false,
-                "isUpdate":     false,
-                "isDelete":     true,
-                "partGroup":    this.domain.currentSelectedRecord.partGroup,
-                "clauseCode":   record.clauseCode,
+                "isNew": false,
+                "isUpdate": false,
+                "isDelete": true,
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "clauseCode": record.clauseCode,
                 "businessUnit": record.businessUnit
             };
             this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
@@ -495,30 +494,30 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         let columns: Array<TipGridColumn> = [
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'clauseCode',
-                "caption":      lang.CLAUSE_ID
+                "alignment": 'center',
+                "dataField": 'clauseCode',
+                "caption": lang.CLAUSE_ID
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'clauseDesc',
-                "caption":      lang.DESCRIPTION,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'clauseDesc',
+                "caption": lang.DESCRIPTION,
+                "cssClass": 'readonly'
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
+                "cssClass": 'readonly'
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -546,8 +545,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -555,8 +554,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

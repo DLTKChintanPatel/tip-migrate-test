@@ -40,7 +40,7 @@ import {DxTextBoxModule} from 'devextreme-angular';
         RouterModule,
         DxTextBoxModule,
         OperationCustomDataCaptureComponent
-    ],
+    ]
 })
 
 class OperationCustomDataCaptureModule { }

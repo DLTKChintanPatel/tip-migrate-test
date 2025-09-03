@@ -24,7 +24,7 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
   }
 ]),
         NcTypeSetupNcTypeList
-    ],
+    ]
 })
 class NcTypeSetupNcTypeListModule { }
 

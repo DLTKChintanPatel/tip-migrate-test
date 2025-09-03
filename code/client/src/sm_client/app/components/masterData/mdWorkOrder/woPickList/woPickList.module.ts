@@ -23,7 +23,7 @@ import { WOPickListComponent } from "./woPickList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WOPickListComponent
-    ],
+    ]
 })
 class WOPickListModule {};
 

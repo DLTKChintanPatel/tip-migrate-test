@@ -18,10 +18,10 @@ import { RiParametersService } from '../../riParameters.service';
     ]
 })
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {
-    generalService: GeneralService;
-    domain: RiParametersDomain;
-    navigationService: NavigationService;
-    checkBoxes: string[];
+    generalService: GeneralService,
+    domain: RiParametersDomain,
+    navigationService: NavigationService,
+    checkBoxes: string[],
     ncStatusRateOptions: string[];
 
     constructor(generalService: GeneralService,

@@ -9,7 +9,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterQueryService {

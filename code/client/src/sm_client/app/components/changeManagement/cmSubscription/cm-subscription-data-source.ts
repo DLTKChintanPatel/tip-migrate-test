@@ -26,7 +26,7 @@ export class CmSubscriptionDataSource implements TipProcessSubscriptionDataSourc
             "cmsn": parentInfo.cmsn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getCmSubscriptionList(params))
+        const result = await firstValueFrom(this.angularDataService.getCmSubscriptionList(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

@@ -29,26 +29,26 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     ]
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: CustomerMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: CustomerMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     customerMasterContactService: CustomerMasterContactService;
 
-    contactList: GCustomerSiteContacts[];
-    selectedContactOrig: GCustomerSiteContacts;
-    selectedContactIndex: number;
-    selectedContact: GCustomerSiteContacts;
-    contactDataEdited: boolean;
-    siteDataList: GCustomerSites[];
-    contactNewRecord: boolean;
-    siteIndex: number;
-    siteData: GCustomerSites;
-    accessType: string;
+    contactList: GCustomerSiteContacts[],
+    selectedContactOrig: GCustomerSiteContacts,
+    selectedContactIndex: number,
+    selectedContact: GCustomerSiteContacts,
+    contactDataEdited: boolean,
+    siteDataList: GCustomerSites[],
+    contactNewRecord: boolean,
+    siteIndex: number,
+    siteData: GCustomerSites,
+    accessType: string,
     currentScreenViewOnly: boolean;
 
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridHelper: GridHelper;
-    gridListConfig: TipGridConfig<GCustomerSites>
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridHelper: GridHelper,
+    gridListConfig: TipGridConfig<GCustomerSites>,
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
@@ -214,8 +214,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                 let params : CustomerMasterSaveContactRequestDTO = {
                     "gCustomerSiteContacts": this.selectedContact
                 };
-                this.customerMasterContactService.saveUpdateCustomerContact(params)
-                    .subscribe(data => {
+                this.customerMasterContactService.saveUpdateCustomerContact(params).subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -241,13 +240,12 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     getCustomerSiteContactData() : void {
         if (this.siteDataList.length > 0) {
             let params : CustomerSiteContactRequestDTO = {
-                "siteId":         this.siteData.siteId,
+                "siteId": this.siteData.siteId,
                 "customerNumber": this.siteData.customerNumber,
-                "RStatus":        "A",
-                "businessUnit":   this.userData.businessUnit
+                "RStatus": "A",
+                "businessUnit": this.userData.businessUnit
             };
-            this.customerMasterContactService.getCustomerSiteContactData(params)
-                .subscribe(data => {
+            this.customerMasterContactService.getCustomerSiteContactData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -326,8 +324,8 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.contactDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -335,8 +333,8 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

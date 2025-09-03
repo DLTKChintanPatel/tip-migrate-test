@@ -82,67 +82,67 @@ export class CritAssetUsageEntryService {
   getAuditTrailListGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
-				"id":	'critAssetUsageEntryGrid1',
+				"id": 'critAssetUsageEntryGrid1',
               "alignment": "center",
               "dataField": 'risn',
-              "caption":   lang.RISN,
-              "dataType":  'number',
+              "caption": lang.RISN,
+              "dataType": 'number'
           },
           {
-				"id":	'critAssetUsageEntryGrid2',
+				"id": 'critAssetUsageEntryGrid2',
               "alignment": "center",
               "dataField": 'toolNum',
-              "caption":   lang.TOOL_NUMBER,
+              "caption": lang.TOOL_NUMBER
           },
           {
-				"id":	'critAssetUsageEntryGrid3',
+				"id": 'critAssetUsageEntryGrid3',
               "alignment": 'center',
               "dataField": 'critCode',
-              "caption":   lang.CRITERIA_CODE,
+              "caption": lang.CRITERIA_CODE
           },
           {
-				"id":	'critAssetUsageEntryGrid4',
+				"id": 'critAssetUsageEntryGrid4',
               "alignment": 'center',
               "dataField": 'critType',
-              "caption":   lang.CRITERIA_TYPE,
+              "caption": lang.CRITERIA_TYPE
           },
           {
-				"id":	'critAssetUsageEntryGrid5',
+				"id": 'critAssetUsageEntryGrid5',
               "alignment": 'center',
               "dataField": 'critSn',
-              "caption":   lang.CRITERIA_SN,
-              "dataType":  'number',
+              "caption": lang.CRITERIA_SN,
+              "dataType": 'number'
           },
           {
-				"id":	'critAssetUsageEntryGrid6',
+				"id": 'critAssetUsageEntryGrid6',
               "alignment": 'center',
               "dataField": 'loginid',
-              "caption":   lang.RECORDED_BY,
+              "caption": lang.RECORDED_BY
           },
           {
-				"id":	'critAssetUsageEntryGrid7',
+				"id": 'critAssetUsageEntryGrid7',
               "alignment": 'center',
               "dataField": 'dateUsed',
-              "caption":   lang.DATE_RECORDED,
-              "dataType":  'datetime',
+              "caption": lang.DATE_RECORDED,
+              "dataType": 'datetime'
           },
           {
-				"id":	'critAssetUsageEntryGrid8',
+				"id": 'critAssetUsageEntryGrid8',
               "alignment": 'center',
               "dataField": 'revision',
-              "caption":   lang.REVISION,
+              "caption": lang.REVISION
           },
           {
-				"id":	'critAssetUsageEntryGrid9',
+				"id": 'critAssetUsageEntryGrid9',
               "alignment": 'center',
               "dataField": 'reasonModified',
-              "caption":   lang.REASON_MODIFIED,
+              "caption": lang.REASON_MODIFIED
           },
           {
-				"id":	'critAssetUsageEntryGrid10',
+				"id": 'critAssetUsageEntryGrid10',
               "alignment": 'center',
               "dataField": 'businessUnit',
-              "caption":   lang.BUSINESS_UNIT,
+              "caption": lang.BUSINESS_UNIT
           }
       ];
       return columns;
@@ -151,16 +151,16 @@ export class CritAssetUsageEntryService {
   getAssetListingGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
-				"id":	'critAssetUsageEntryGrid11',
+				"id": 'critAssetUsageEntryGrid11',
               "alignment": 'center',
               "dataField": 'assetName',
-              "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+              "caption": lang.ASSET_NUMBER_ASSET_FAMILY
           },
           {
-				"id":	'critAssetUsageEntryGrid12',
+				"id": 'critAssetUsageEntryGrid12',
               "alignment": 'center',
               "dataField": 'req_satisfied',
-              "caption":   lang.REQUIRED_SATISFIED,
+              "caption": lang.REQUIRED_SATISFIED,
               "cellTemplate": "reqSatisfiedViewTemplate"
           }
       ];
@@ -171,44 +171,44 @@ export class CritAssetUsageEntryService {
       let column: Array<TipGridColumn> = [{
             "alignment": "center",
             "dataField": 'toolNum',
-            "caption":   lang.TOOL_NUMBER,
+            "caption": lang.TOOL_NUMBER
         },
         {
-				"id":	'critAssetUsageEntryGrid13',
+				"id": 'critAssetUsageEntryGrid13',
             "alignment": "center",
             "dataField": 'toolNumDesc',
-            "caption":   lang.ASSET_DESCRIPTION,
+            "caption": lang.ASSET_DESCRIPTION
         },
         {
-				"id":	'critAssetUsageEntryGrid14',
+				"id": 'critAssetUsageEntryGrid14',
             "alignment": 'center',
             "dataField": 'critCode',
-            "caption":   lang.CRITERIA_CODE,
+            "caption": lang.CRITERIA_CODE
         },
         {
-				"id":	'critAssetUsageEntryGrid15',
+				"id": 'critAssetUsageEntryGrid15',
             "alignment": 'center',
             "dataField": 'critDesc',
-            "caption":   lang.CRITERIA_DESC,
+            "caption": lang.CRITERIA_DESC
         },
         {
-				"id":	'critAssetUsageEntryGrid16',
+				"id": 'critAssetUsageEntryGrid16',
             "alignment": 'center',
             "dataField": 'loginid',
-            "caption":   lang.RECORDED_BY,
+            "caption": lang.RECORDED_BY
         },
         {
-				"id":	'critAssetUsageEntryGrid17',
+				"id": 'critAssetUsageEntryGrid17',
             "alignment": 'center',
             "dataField": 'dateUsed',
-            "caption":   lang.DATE_RECORDED,
-            "dataType":  'datetime',
+            "caption": lang.DATE_RECORDED,
+            "dataType": 'datetime'
         },
         {
-				"id":	'critAssetUsageEntryGrid18',
+				"id": 'critAssetUsageEntryGrid18',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT,
+            "caption": lang.BUSINESS_UNIT
         }];
       return column;
   }
@@ -216,30 +216,30 @@ export class CritAssetUsageEntryService {
   getInspectionCriteriaGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
-				"id":	'critAssetUsageEntryGrid19',
+				"id": 'critAssetUsageEntryGrid19',
               "alignment": 'center',
               "dataField": 'critCode',
-              "caption":   lang.CRITERIA_CODE,
+              "caption": lang.CRITERIA_CODE
           },
           {
-				"id":	'critAssetUsageEntryGrid20',
+				"id": 'critAssetUsageEntryGrid20',
               "alignment": 'center',
               "dataField": 'critDesc',
-              "caption":   lang.CRITERIA_DESC,
+              "caption": lang.CRITERIA_DESC
           },
           {
-				"id":	'critAssetUsageEntryGrid21',
+				"id": 'critAssetUsageEntryGrid21',
               "alignment": 'center',
               "dataField": 'assetsRecorded',
-              "caption":   lang.ASSETS_RECORDED,
-              "dataType":  'number',
+              "caption": lang.ASSETS_RECORDED,
+              "dataType": 'number'
           },
           {
-				"id":	'critAssetUsageEntryGrid22',
-              "alignment":          'center',
-              "dataField":          'toolNumbersRequired',
-              "caption":            lang.REQUIRE_TOOL_NUMBER_ENTRY,
-              "dataType":           'boolean',
+				"id": 'critAssetUsageEntryGrid22',
+              "alignment": 'center',
+              "dataField": 'toolNumbersRequired',
+              "caption": lang.REQUIRE_TOOL_NUMBER_ENTRY,
+              "dataType": 'boolean',
               "calculateCellValue": function (data) {
                   let cellvalue = (data.toolNumbersRequired == 'T' || data.toolNumbersRequired == true) ? true : false;
                   return cellvalue;
@@ -252,8 +252,8 @@ export class CritAssetUsageEntryService {
           {
               "alignment": 'center',
               "dataField": 'minimumNumberToolsRequired',
-              "caption":   lang.MINIMUM_ASSET_COUNT_REQUIRED,
-              "dataType":  'number',
+              "caption": lang.MINIMUM_ASSET_COUNT_REQUIRED,
+              "dataType": 'number'
           } ];
       return columns;
   }

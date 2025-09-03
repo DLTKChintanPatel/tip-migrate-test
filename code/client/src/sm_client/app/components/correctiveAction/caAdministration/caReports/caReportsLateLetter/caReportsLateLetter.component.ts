@@ -33,7 +33,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
         ReassigneeFindFormComponent,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -47,19 +47,19 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         supplier?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsLateLetterService: CaReportsLateLetterService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    caReportsLateLetterService: CaReportsLateLetterService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     record: (QueryValues) = {};
-    siteCodes: string[];
-    partNumberMRUValues: string [];
-    supplierMRUValues: string [];
-    contractMRUValues: string [];
-    assignedToMRUValues: string [];
-    projectMRUValues: string [];
+    siteCodes: string[],
+    partNumberMRUValues: string [],
+    supplierMRUValues: string [],
+    contractMRUValues: string [],
+    assignedToMRUValues: string [],
+    projectMRUValues: string [],
     programCodeMRUValues: string [];
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -187,23 +187,23 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
 
     prepParamsForReport () {
         let params: CaLateLetterRequestDTO = {
-            "caType":              this.record.caType != undefined ? this.record.caType : "",
-            "canumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
-            "siteCode":            this.record.siteCode != undefined ? this.record.siteCode : "",
-            "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
-            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "caContract":          this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":           this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "actionLetter":        this.record.actionLetter == 'T' ? true : false,
-            "includeImage":        this.record.includeImage,
-            "businessUnit":        this.userData.businessUnit,
-            "exportType":          this.domain.reportType,
-            "caSupPn":             this.record.caSupPn ? this.record.caSupPn : "",
+            "caType":              this.record.caType != undefined ? this.record.caType !: "";
+            "canumber":            this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "siteCode":            this.record.siteCode != undefined ? this.record.siteCode !: "";
+            "caPn":                this.record.caPn != undefined ? this.record.caPn !: "";
+            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "caContract":          this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":           this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "actionLetter":        this.record.actionLetter == 'T' ? true !: false;
+            "includeImage": this.record.includeImage,
+            "businessUnit": this.userData.businessUnit,
+            "exportType": this.domain.reportType,
+            "caSupPn": this.record.caSupPn ? this.record.caSupPn : "",
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -226,7 +226,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         if (this.record && this.record.caSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.record.caSupplier
+                "supplier": this.record.caSupplier
             };
             this.caReportsLateLetterService.getSupplierName(params).subscribe(data => {
                 this.siteCodes = lodash.get(data, 'siteCodeList', []);

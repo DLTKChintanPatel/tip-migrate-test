@@ -21,7 +21,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 
@@ -58,7 +58,7 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     }
 
     initLaborData() {
-        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});)
         this.userData = lodash.cloneDeep(this.domain.agentData);
         if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
             this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
@@ -71,14 +71,13 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
-        this.optionsService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

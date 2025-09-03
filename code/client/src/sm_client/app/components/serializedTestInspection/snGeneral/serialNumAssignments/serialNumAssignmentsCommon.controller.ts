@@ -11,7 +11,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 
 export class SerialNumAssignmentsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     domain: SerialNumAssignmentsDomain;
 
     constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -21,11 +21,11 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
     }
 
     onInit(): void {
-        super.onInit()
+        super.onInit();
     }
 
     onDestroy(): void {
-        super.onDestroy()
+        super.onDestroy();
     }
 
     isSerialNumAssignmentsViewOnly(): boolean {
@@ -60,11 +60,11 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                 }
                 let params: InternalCustSerialNumRelUpdateRequestDTO = {
                     "gSerialAssignRecord": lodash.cloneDeep(this.domain.selectedListRow),
-                    "businessUnit":        this.domain.selectedListRow.businessUnit,
-                    "isUpdating":          !isDeleting && this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
-                    "isCreating":          (this.domain.selectedListRow.gserialAssignPk != 0 && this.domain.selectedListRow.gserialAssignPk > 0) ? false : true,
-                    "isDeleting":          isDeleting ? true : false,
-                    "fromScreen":          "SN_ASSIGNMENTS"
+                    "businessUnit": this.domain.selectedListRow.businessUnit,
+                    "isUpdating": !isDeleting && this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                    "isCreating":          (this.domain.selectedListRow.gserialAssignPk != 0 && this.domain.selectedListRow.gserialAssignPk > 0) ? false !: true;
+                    "isDeleting": isDeleting ? true : false,
+                    "fromScreen": "SN_ASSIGNMENTS"
                 };
                 params.gSerialAssignRecord.opdatetime = dateToFrmtDate(params.gSerialAssignRecord.opdatetime);
                 this.serialNumAssignmentsService.updateInternalCustSerialNumRel(params).subscribe(data =>{
@@ -137,7 +137,7 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);

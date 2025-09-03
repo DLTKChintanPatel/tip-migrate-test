@@ -8,24 +8,24 @@ import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IpTypeParamsService {
     constructor(private angularDataService: AngularDataService) {
     }
 
     saveIpdateDeleteIpType(params: IpTypeSaveDeleteRequestDTO) {
-        return this.angularDataService.saveIpdateDeleteIpType(params)
+        return this.angularDataService.saveIpdateDeleteIpType(params);
             .pipe(map(response => response.body));
     }
 
     getIpTypeHistoryList(params: IpTypeBaseRequestDTO) {
-        return this.angularDataService.getIpTypeHistoryList(params)
+        return this.angularDataService.getIpTypeHistoryList(params);
             .pipe(map(response => response.body));
     }
 
     getOperationStatusList(params: OperationStatusListRequestDTO) {
-        return this.angularDataService.getOperationStatusList(params)
+        return this.angularDataService.getOperationStatusList(params);
             .pipe(map(response => response.body));
     }
 }

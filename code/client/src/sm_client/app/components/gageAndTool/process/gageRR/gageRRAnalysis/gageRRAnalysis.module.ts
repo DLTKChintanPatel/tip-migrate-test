@@ -20,7 +20,7 @@ import { GageRRAppraiserModule } from './gageRRAppraiser/gageRRAppraiser.module'
         GageRRSummaryModule,
         GageRRAppraiserModule,
         GageRRAnalysis
-    ],
+    ]
 })
 
 export class GageRRAnalysisModule {};

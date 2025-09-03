@@ -27,11 +27,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
-    defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DefectToFactoryRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DefectToFactoryRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -60,12 +60,11 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     queryData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "defectCode":   this.domain.userData.defectCode ? this.domain.userData.defectCode.toUpperCase() : "",
-            "defLongDesc":  this.domain.userData.defLongDesc ? this.domain.userData.defLongDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "defectCode": this.domain.userData.defectCode ? this.domain.userData.defectCode.toUpperCase() : "",
+            "defLongDesc": this.domain.userData.defLongDesc ? this.domain.userData.defLongDesc : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.defectToFactoryRelationQueryService.getDefectList(params)
-            .subscribe(data => {
+        this.defectToFactoryRelationQueryService.getDefectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('DefectList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

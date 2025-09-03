@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class ApqVoidListService {
  
@@ -11,65 +11,65 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     getListGridColumns(lang: Map<string, string>) {
       let columns : Array<TipGridColumn> = [
         {
-				"id":	'apqVoidListGrid1',
+				"id": 'apqVoidListGrid1',
             "alignment": 'center',
             "dataField": 'apqnumber',
-            "caption":   lang["APQ_NUMBER"]
+            "caption": lang["APQ_NUMBER"]
         },
         {
-				"id":	'apqVoidListGrid2',
+				"id": 'apqVoidListGrid2',
             "alignment": 'center',
             "dataField": 'apqType',
-            "caption":   lang["APQ_TYPE"]
+            "caption": lang["APQ_TYPE"]
         },
         {
-				"id":	'apqVoidListGrid3',
+				"id": 'apqVoidListGrid3',
             "alignment": 'center',
             "dataField": 'apqStatus',
-            "caption":   lang["APQ_STATUS"]
+            "caption": lang["APQ_STATUS"]
         },
         {
-				"id":	'apqVoidListGrid4',
+				"id": 'apqVoidListGrid4',
             "alignment": 'center',
             "dataField": 'apqPn',
-            "caption":   lang["PART_NUMBER"]
+            "caption": lang["PART_NUMBER"]
         },
         {
-				"id":	'apqVoidListGrid5',
+				"id": 'apqVoidListGrid5',
             "alignment": 'center',
             "dataField": 'apqPo',
-            "caption":   lang["PO_NUMBER"]
+            "caption": lang["PO_NUMBER"]
         },
         {
-				"id":	'apqVoidListGrid6',
+				"id": 'apqVoidListGrid6',
             "alignment": 'center',
             "dataField": 'apqSummary',
-            "caption":   lang["SUMMARY"]
+            "caption": lang["SUMMARY"]
         },
         {
-				"id":	'apqVoidListGrid7',
+				"id": 'apqVoidListGrid7',
             "alignment": 'center',
             "dataField": 'apqWhoResp',
-            "caption":   lang["ASSIGNED_TO"]
+            "caption": lang["ASSIGNED_TO"]
         },
         {
-				"id":	'apqVoidListGrid8',
+				"id": 'apqVoidListGrid8',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
         },
         {
-				"id":	'apqVoidListGrid9',
+				"id": 'apqVoidListGrid9',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "caption":   lang["DATE_REVISED"],
-            "dataType":  'date'
+            "caption": lang["DATE_REVISED"],
+            "dataType": 'date'
         },
         {
-				"id":	'apqVoidListGrid10',
+				"id": 'apqVoidListGrid10',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         }
       ];
       return columns;

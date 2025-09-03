@@ -35,7 +35,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
   }
 ]),
         ProjectToPlanApprovalRelationQuery
-    ],
+    ]
 })
 class ProjectToPlanApprovalRelationQueryModule { }
 

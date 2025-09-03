@@ -35,24 +35,24 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FormsModule,
         GridComponent,
         TipDateFieldModule
-    ],    
+    ]    
 })
 export class EmailIntegrationEventViewerComponent extends BusinessUnitEmailIntegrationCommonController
 implements OnInit, AfterViewInit, OnDestroy {
 
-    recordEdited: boolean;
-    queryData: AgentInfoDTO;
-    TEmailOptions: TEmailOptions;
-    agentInfoListEmail: AgentInfoDTO;
-    OriginalTEmailOptions: TEmailOptions;
-    agentServerList: string[];
-    eventViewerEmailRecords: GEmailMsgWeb[];
-    modalMessageText: string;
-    eventViewerEmailRecordGridContainer: string;
+    recordEdited: boolean,
+    queryData: AgentInfoDTO,
+    TEmailOptions: TEmailOptions,
+    agentInfoListEmail: AgentInfoDTO,
+    OriginalTEmailOptions: TEmailOptions,
+    agentServerList: string[],
+    eventViewerEmailRecords: GEmailMsgWeb[],
+    modalMessageText: string,
+    eventViewerEmailRecordGridContainer: string,
     currentSelectedMsg: GEmailMsgWebExt = {};
-    eventViewerEmailRecordGenericName: string;
-    screenIsViewOnly: boolean;
-    eventViewerEmailRecordGridConfig: TipGridConfig<GEmailMsgWeb>;
+    eventViewerEmailRecordGenericName: string,
+    screenIsViewOnly: boolean,
+    eventViewerEmailRecordGridConfig: TipGridConfig<GEmailMsgWeb>,
     gridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -119,8 +119,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.emailIntegrationEventViewerService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.emailIntegrationEventViewerService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -151,11 +150,11 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     getEmailMsg() {
         let params: EmailMsgRequestDTO = {
-            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit
         };
 
         this.emailIntegrationEventViewerService.getEmailMsg(params).subscribe(data => {
-            this.eventViewerEmailRecords = data.gEmailMsg;
+            this.eventViewerEmailRecords = data.gEmailMsg
         });
     }
 
@@ -223,8 +222,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "businessUnit": this.userData ? this.userData.businessUnit : this.userData.businessUnit,
             "msgId":        this.currentSelectedMsg.msgId
         };
-        this.emailIntegrationEventViewerService.resendErroredEmail(params)
-            .subscribe(data => {
+        this.emailIntegrationEventViewerService.resendErroredEmail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.gEmailMsg && data.gEmailMsg[0]) {
@@ -256,7 +254,7 @@ implements OnInit, AfterViewInit, OnDestroy {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

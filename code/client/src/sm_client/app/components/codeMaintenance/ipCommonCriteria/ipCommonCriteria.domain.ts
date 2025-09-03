@@ -33,39 +33,39 @@ export interface CustomElementDTOExt extends CustomElementDTO {
 })                                            
 export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDomainEventType, any> implements DomainInterface {
 
-    newQueryExecuted: boolean;
-    createNewDisable : boolean;
-    deleteDisable : boolean;
-    saveDataDisable : boolean;
-    recordCreationInProcess: boolean;
-    doCreateNew: boolean;
-    mapSource: any[];
-    criteriaGridData: IpCommCritMod[];
-    selectedListRow: IpCommCritMod;
-    currentCritRecordIndex: number;
-    currentRecordIndex: number;
-    currentGridResults: IpCommCritMod[];
-    headerData: headerType;
-    modifiedCritRecord: IpCommCritWithText;
-    ipSetup: IpSetup;
-    query: queryType;
-    locus: string;
-    segmentRecord: CustomElementDTOExt;
-    customDataEdited: boolean;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    instructionAttachmentBar: TipAttachmentBarComponent;
-    dmTemplateAttachmentBar: TipAttachmentBarComponent;
-    usingChildren: boolean;
-    requiredToolChanged: boolean;
-    userAcceptedWarnings: string[];
-    requiredToolsList: IpCritRequiredTools[];
-    savedDataWarningMsgs: any;
-    focusId:string;
-    businessUnit: string;
-    buIndependent: boolean;
-    accessType: string;
-    test: string;
-    gridSettings: any;
+    newQueryExecuted: boolean,
+    createNewDisable !: boolean;
+    deleteDisable !: boolean;
+    saveDataDisable !: boolean;
+    recordCreationInProcess: boolean,
+    doCreateNew: boolean,
+    mapSource: any[],
+    criteriaGridData: IpCommCritMod[],
+    selectedListRow: IpCommCritMod,
+    currentCritRecordIndex: number,
+    currentRecordIndex: number,
+    currentGridResults: IpCommCritMod[],
+    headerData: headerType,
+    modifiedCritRecord: IpCommCritWithText,
+    ipSetup: IpSetup,
+    query: queryType,
+    locus: string,
+    segmentRecord: CustomElementDTOExt,
+    customDataEdited: boolean,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    instructionAttachmentBar: TipAttachmentBarComponent,
+    dmTemplateAttachmentBar: TipAttachmentBarComponent,
+    usingChildren: boolean,
+    requiredToolChanged: boolean,
+    userAcceptedWarnings: string[],
+    requiredToolsList: IpCritRequiredTools[],
+    savedDataWarningMsgs: any,
+    focusId: string,
+    businessUnit: string,
+    buIndependent: boolean,
+    accessType: string,
+    test: string,
+    gridSettings: any,
     isReactivating: boolean;
 
     constructor() {
@@ -108,15 +108,15 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.ipSetup = {};
 
         this.query = {
-            "critCode":          null,
-            "skillLevel":        null,
-            "defectLocation":    null,
+            "critCode": null,
+            "skillLevel": null,
+            "defectLocation": null,
             "referenceLocation": null,
-            "critDate":          null,
-            "whoModified":       null,
-            "critStatus":        null,
-            "revisionRequired":  undefined,
-            "active":            false
+            "critDate": null,
+            "whoModified": null,
+            "critStatus": null,
+            "revisionRequired": undefined,
+            "active": false
         };
 
         this.locus = 'IP';

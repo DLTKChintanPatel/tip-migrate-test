@@ -16,7 +16,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmCreateAttachmentWithoutContentDTO } from 'src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmAssociatedDocumentsService {
     constructor(public angularDataService: AngularDataService) {}
@@ -58,97 +58,97 @@ export class SmAssociatedDocumentsService {
             {
                 "alignment": 'center',
                 "dataField": 'dmsn',
-                "caption":   lang['DM_NUMBER']
+                "caption": lang['DM_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'filename',
+                "alignment": 'center',
+                "dataField": 'filename',
                 "allowEditing": false,
-                "caption":      lang['DOCUMENT'],
+                "caption": lang['DOCUMENT'],
                 "cellTemplate": 'filenameViewTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'docTitle',
+                "alignment": 'center',
+                "dataField": 'docTitle',
                 "allowEditing": false,
-                "caption":      lang['TITLE']
+                "caption": lang['TITLE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'docRev',
+                "alignment": 'center',
+                "dataField": 'docRev',
                 "allowEditing": false,
-                "caption":      lang['DOC_REVISION']
+                "caption": lang['DOC_REVISION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmStatus',
+                "alignment": 'center',
+                "dataField": 'dmStatus',
                 "allowEditing": false,
-                "caption":      lang['DM_STATUS']
+                "caption": lang['DM_STATUS']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmTypeCode',
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
                 "allowEditing": false,
-                "caption":      lang['DM_TYPE']
+                "caption": lang['DM_TYPE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmCategory',
+                "alignment": 'center',
+                "dataField": 'dmCategory',
                 "allowEditing": false,
-                "caption":      lang['CATEGORY']
+                "caption": lang['CATEGORY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptNumber',
+                "alignment": 'center',
+                "dataField": 'deptNumber',
                 "allowEditing": false,
-                "caption":      lang['DEPARTMENT']
+                "caption": lang['DEPARTMENT']
             },
             {
-                "alignment":    'center',
-                "dataField":    'docAuthor',
+                "alignment": 'center',
+                "dataField": 'docAuthor',
                 "allowEditing": false,
-                "caption":      lang['AUTHOR']
+                "caption": lang['AUTHOR']
             },
             {
-                "alignment":    'center',
-                "dataField":    'owner',
+                "alignment": 'center',
+                "dataField": 'owner',
                 "allowEditing": false,
-                "caption":      lang['OWNER']
+                "caption": lang['OWNER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'datetime',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'datetime',
                 "allowEditing": false,
-                "caption":      lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'docReviewDate',
-                "dataType":     'datetime',
+                "alignment": 'center',
+                "dataField": 'docReviewDate',
+                "dataType": 'datetime',
                 "allowEditing": false,
-                "caption":      lang['DATE_PERIODIC_REVIEW_DUE']
+                "caption": lang['DATE_PERIODIC_REVIEW_DUE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'poNumber',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "dataType": 'string',
                 "allowEditing": false,
-                "caption":      lang['PO_NUMBER']
+                "caption": lang['PO_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'releaseNum',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'releaseNum',
+                "dataType": 'number',
                 "allowEditing": false,
-                "caption":      lang['RELEASE_NUMBER']
+                "caption": lang['RELEASE_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'poLine',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'poLine',
+                "dataType": 'number',
                 "allowEditing": false,
-                "caption":      lang['PO_LINE_NUMBER']
+                "caption": lang['PO_LINE_NUMBER']
             }
         ];
         return columns;
@@ -159,22 +159,22 @@ export class SmAssociatedDocumentsService {
             {
                 "alignment": 'center',
                 "dataField": 'docTitle',
-                "caption":   lang['TITLE']
+                "caption": lang['TITLE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'documentIdentifier',
-                "caption":   lang['IDENTIFIER']
+                "caption": lang['IDENTIFIER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'documentRevision',
-                "caption":   lang['DOCUMENT_REVISION']
+                "caption": lang['DOCUMENT_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmReferenceDoc',
-                "caption":   lang['REFERENCE_DOCUMENT']
+                "caption": lang['REFERENCE_DOCUMENT']
             }
 
         ];

@@ -26,14 +26,14 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     ]
 })
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-	riCommonCriteriaListGridContainer: string;
-	riCommonCriteriaListGenericName: string;
-	riCommonCriteriaList: RiCommCrit[];
-	gridCanEdit: boolean;
-	qyeryButton: boolean;
+	riCommonCriteriaListGridContainer: string,
+	riCommonCriteriaListGenericName: string,
+	riCommonCriteriaList: RiCommCrit[],
+	gridCanEdit: boolean,
+	qyeryButton: boolean,
 	repaintGrid: boolean;
 
-    riCommonCritGridHelper: GridHelper;
+    riCommonCritGridHelper: GridHelper,
     riCommonCriteriaListGridConfig: TipGridConfig<RiCommCrit>;
     @ViewChild(GridComponent) riCommonCritGrid: GridComponent;
 	gridDataSource: TipGridDataSource<RiCommCrit>;
@@ -104,7 +104,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.height = 500;
@@ -115,11 +115,11 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
             superOnContentReady(e);
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 			this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
 			this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -167,6 +167,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]);
     }
 }

@@ -40,6 +40,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SfeInstructionsComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class SfeInstructionsModule {}

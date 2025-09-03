@@ -45,8 +45,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     getGSetup() : void {
         let params = {
         };
-        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body))
-            .subscribe(result => {
+        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body)).subscribe(result => {
                 if (result.message) {
                     this.showWarningMessage(result.message);
                 } else {
@@ -67,8 +66,8 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {
@@ -86,8 +85,8 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                     }
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

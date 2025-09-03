@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class DmEscalationFormViewService {
@@ -25,7 +25,7 @@ export class DmEscalationFormViewService {
     }
 
     validateAssignToData(params: NcBaseDTO): Observable<ValidationAssignToDataResponseDTO> {
-        return this.angularDataService.validateAssignToData(params)
+        return this.angularDataService.validateAssignToData(params);
             .pipe(map(response => response));
     }
 }

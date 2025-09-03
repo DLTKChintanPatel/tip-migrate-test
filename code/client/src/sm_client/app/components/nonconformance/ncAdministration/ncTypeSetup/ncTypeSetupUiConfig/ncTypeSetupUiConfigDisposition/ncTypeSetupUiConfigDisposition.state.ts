@@ -8,11 +8,11 @@ import { NcDispositionComponent } from 'src/sm_client/app/components/nonconforma
 
   name: "app.nctypesetup.nctypesetupuiconfig.disposition",
   url: "/disposition",
-  component: NcDispositionComponent,
+  component: NcDispositionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcDispositionComponent } from 'src/sm_client/app/components/nonconforma
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/disposition'])
+// this.router.navigate(['/disposition']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfigDisposition')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfigDisposition')]);

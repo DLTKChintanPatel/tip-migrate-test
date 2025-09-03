@@ -12,7 +12,7 @@ import {NcProcessReportTypeBodyAndClosing} from "./ncProcessReportTypeBodyAndClo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcProcessReportTypeBodyAndClosing} from "./ncProcessReportTypeBodyAndClo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncprocessreporttypebodyandclosing'])
+// this.router.navigate(['/ncprocessreporttypebodyandclosing']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncProcessReportTypeBodyAndClosing')])
+// this.router.navigate([this.navigationService.getRouteForState('ncProcessReportTypeBodyAndClosing')]);

@@ -30,11 +30,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class StockroomQuery extends BaseComponentController {
-    stockroomQueryService: StockroomQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    stockroomQueryService: StockroomQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StockroomDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 
@@ -55,8 +55,7 @@ export class StockroomQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.stockroomQueryService.listStockRoomCM(params)
-            .subscribe(data => {
+        this.stockroomQueryService.listStockRoomCM(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

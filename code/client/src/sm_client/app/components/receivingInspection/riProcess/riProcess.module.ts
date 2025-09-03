@@ -9,7 +9,7 @@ import { RiPriorityByPoLineNumberModule } from "./riPriorityByPoLineNumber/riPri
     CommonModule,
     RiPriorityByPoLineNumberModule,
     // RiPriorityByInspectionModule
-  ],
+  ]
   
 })
 class RiProcessModule { }

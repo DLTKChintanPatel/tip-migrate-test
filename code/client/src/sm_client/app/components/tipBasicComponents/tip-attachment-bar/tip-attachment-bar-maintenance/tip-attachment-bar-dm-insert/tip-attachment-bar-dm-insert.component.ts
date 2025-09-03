@@ -26,19 +26,19 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
-        this.dmDocumentFindForm.componentSetter(element)
+        this.dmDocumentFindForm.componentSetter(element);
     }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
-    pageNumber: number | null;
-    currentSelectedDm: DMDocumentDTO | null;
-    linkingDmTemplate: boolean;
-    userData: any;
-    modalRef: BsModalRef;
+    pageNumber: number | null,
+    currentSelectedDm: DMDocumentDTO | null,
+    linkingDmTemplate: boolean,
+    userData: any,
+    modalRef: BsModalRef,
     restoreTabIndex: Function;
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
-        this.userData = angularDataService.getUser().getUserData()
+        this.userData = angularDataService.getUser().getUserData();
     }
     ngOnDestroy(): void {
         if (this.restoreTabIndex) {
@@ -51,9 +51,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
-        this.dmDocumentFindForm.loadComponent()
-            .then(element => {
-                this.pageNumber = 1;
+        this.dmDocumentFindForm.loadComponent().then(element => {
+                this.pageNumber = 1,
                 this.currentSelectedDm = null;
                 element.showFindForm(this.linkingDmTemplate, false, this.linkingDmTemplate);
             });
@@ -73,9 +72,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             "page": this.pageNumber,
             "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
         };
-        this.attachmentService.doProprietaryCheck(this.settings, this.vari)
-            .then(proprietary => {
-                params.proprietary = proprietary;
+        this.attachmentService.doProprietaryCheck(this.settings, this.vari).then(proprietary => {
+                params.proprietary = proprietary,
                 this.applyDm(params);
             })
     }
@@ -111,8 +109,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             animated: false
         });
         this.modalRef.onHidden
-            .pipe(first())
-            .subscribe(() => {
+            .pipe(first()).subscribe(() => {
                 if (this.restoreTabIndex) {
                     this.restoreTabIndex();
                 }

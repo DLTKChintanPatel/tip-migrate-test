@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ManufacturerSiteService {
@@ -16,7 +16,7 @@ export class ManufacturerSiteService {
   }
 
   deleteReactiveManufacturerSite(params: ManufacturerSiteUpdateRequestDTO) {
-    return this.angularDataService.saveOrUpdateManufacturerSite(params)
+    return this.angularDataService.saveOrUpdateManufacturerSite(params);
         .pipe(map(response => response.body));
   }
 }

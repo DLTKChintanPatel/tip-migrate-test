@@ -8,7 +8,7 @@ import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintena
 
   name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritusage",
   url: "/workorderstepspeccritusage",
-  component: SpecificCriteriaUsage,
+  component: SpecificCriteriaUsage
 };
 */
 

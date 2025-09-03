@@ -5,7 +5,7 @@ import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservi
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ExportLicenseQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class ExportLicenseQueryService {
   }
 
   getExportLicenseQueryResult(params: ExportLicenseQueryRequestDTO) {
-    return this.angularDataService.getExportLicenseQueryResult(params)
+    return this.angularDataService.getExportLicenseQueryResult(params);
       .pipe(map(response => response.body));
   }
 }

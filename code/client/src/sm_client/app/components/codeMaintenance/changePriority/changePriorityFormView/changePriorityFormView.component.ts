@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
-    changePriorityFormViewService: ChangePriorityFormViewService;
-    angularDataService: AngularDataService;
-    domain: ChangePriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newChangePriorityRecord: any;
-    record: any;
-    vari: any[];
+    changePriorityFormViewService: ChangePriorityFormViewService,
+    angularDataService: AngularDataService,
+    domain: ChangePriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newChangePriorityRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,19 +66,17 @@ export class ChangePriorityFormView extends BaseComponentController implements O
             return;
         }
         let params : ChangePriorityUpdateRequestDTO = {
-            "isNew":                this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "changePriorityRecord": this.record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.changePriorityFormViewService.saveChangePriority( params )
-            .subscribe( data => {
+        this.changePriorityFormViewService.saveChangePriority( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateChangePriority: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus("Change_Priority");
                         });
                 } else if ( data.message ) {
@@ -109,8 +107,8 @@ export class ChangePriorityFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -118,8 +116,8 @@ export class ChangePriorityFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -136,7 +134,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.RStatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.RStatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

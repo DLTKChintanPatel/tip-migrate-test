@@ -30,34 +30,34 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    securityGroupListGridContainer:string;
-    securityGroupListGenericName: string;
-    auditTrailGridContainer: string;
-    auditTrailGenericName: string;
-    securityGroupListGridCanEdit: boolean;
-    unChangedSecurityGroupList: LoginIdSecurityGroupDTO[];
-    deletedSecurityGroups: LoginIdSecurityGroupDTO[];
-    securityGroupGridData: LoginIdSecurityGroupDTO[];
-    isLoading: boolean;
-    mapSource: DataSource;
-    securityGroupListGridConfig: TipGridConfig<LoginIdSecurityGroupDTO>;
-    currentRecordIndex: number; 
-    allBusinessUnitsGridConfig: TipGridConfig<SecurityGroupAllBusinessUnitsDTO>;
-    allBusinessUnitsData: SecurityGroupAllBusinessUnitsDTO[];
-    auditTrailGridConfig: TipGridConfig<SecurityGroupAuditTrailDTO>;
-    auditTrailData: SecurityGroupAuditTrailDTO[];
-    currentSelectedSecurityGroupRecord: LoginIdSecurityGroupDTO;
-    securityGroupListGridHelper: GridHelper;
-    auditTrailGridHelper: GridHelper;
-    allBusinessUnitsGridHelper: GridHelper;
-    allBusinessUnitsGridContainer: string;
-    allBusinessUnitsGridGenericName: string;
-    securityGroupRowData: LoginIdSecurityGroupDTO;
-    currentSecurityGroupListResults: LoginIdSecurityGroupDTO[];
+    securityGroupListGridContainer: string,
+    securityGroupListGenericName: string,
+    auditTrailGridContainer: string,
+    auditTrailGenericName: string,
+    securityGroupListGridCanEdit: boolean,
+    unChangedSecurityGroupList: LoginIdSecurityGroupDTO[],
+    deletedSecurityGroups: LoginIdSecurityGroupDTO[],
+    securityGroupGridData: LoginIdSecurityGroupDTO[],
+    isLoading: boolean,
+    mapSource: DataSource,
+    securityGroupListGridConfig: TipGridConfig<LoginIdSecurityGroupDTO>,
+    currentRecordIndex: number,
+    allBusinessUnitsGridConfig: TipGridConfig<SecurityGroupAllBusinessUnitsDTO>,
+    allBusinessUnitsData: SecurityGroupAllBusinessUnitsDTO[],
+    auditTrailGridConfig: TipGridConfig<SecurityGroupAuditTrailDTO>,
+    auditTrailData: SecurityGroupAuditTrailDTO[],
+    currentSelectedSecurityGroupRecord: LoginIdSecurityGroupDTO,
+    securityGroupListGridHelper: GridHelper,
+    auditTrailGridHelper: GridHelper,
+    allBusinessUnitsGridHelper: GridHelper,
+    allBusinessUnitsGridContainer: string,
+    allBusinessUnitsGridGenericName: string,
+    securityGroupRowData: LoginIdSecurityGroupDTO,
+    currentSecurityGroupListResults: LoginIdSecurityGroupDTO[],
     firstLoad: boolean;
 
     @ViewChild(GridComponent) securityGroupListDataGrid: GridComponent;
@@ -130,7 +130,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.loadData();
 
         this.mapSource = new DataSource({
-            "store":    this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
+            "store": this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
             "paginate": false
         });
 
@@ -162,7 +162,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                         this.domain.securityGroupGridData = data.securityGroupList;
                         this.unChangedSecurityGroupList = lodash.cloneDeep(this.domain.securityGroupGridData);
                         this.mapSource = new DataSource({
-                            "store":    this.domain.securityGroupGridData.slice(),
+                            "store": this.domain.securityGroupGridData.slice(),
                             "paginate": false
                         });
                     } else {
@@ -178,9 +178,9 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     saveSecurityGroupList() {
         let params: SaveLoginIdSecurityGroupRequest = {
-            "deletedSecurityGroups":  this.deletedSecurityGroups,
+            "deletedSecurityGroups": this.deletedSecurityGroups,
             "insertedSecurityGroups": [],
-            "updatedSecurityGroups":  []
+            "updatedSecurityGroups": []
         };
         let processedSecurityGroups = lodash.cloneDeep(this.domain.securityGroupGridData);
         let unchangedSecGroupById = {};
@@ -203,7 +203,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         }
 
         this.securityGroupListService.saveLoginIdSecurityGroupList(params).subscribe(data=>{
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 message = this.vari[0][message] ? this.vari[0][message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -232,7 +232,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         if (this.securityGroupListGridCanEdit) {
             gridConfig.editing = {
                 "mode": 'cell',
-                "allowUpdating": true,
+                "allowUpdating": true
             };
         }
         gridConfig.height = 500;
@@ -263,11 +263,10 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentSecurityGroupListResults = items;
                             if (!this.firstLoad) {
@@ -400,14 +399,14 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         };
         this.allBusinessUnitsData = [];
         this.securityGroupListService.getAllBusinessUnitsData(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 message = this.vari[0][message] ? this.vari[0][message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] !: row.securityDesc;
                         return row;
                     });
                 } else {
@@ -423,7 +422,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         gridConfig.columns = this.securityGroupListService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.columnChooser = {
-            "enabled": false,
+            "enabled": false
         };
         return gridConfig;
     }
@@ -435,7 +434,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         };
         this.auditTrailData = [];
         this.securityGroupListService.getAuditTrailData(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 message = this.vari[0][message] ? this.vari[0][message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);

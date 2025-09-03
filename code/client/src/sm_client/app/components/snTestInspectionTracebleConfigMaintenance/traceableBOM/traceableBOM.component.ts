@@ -45,23 +45,23 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         TipInfoDrilldownComponent
-    ],    
+    ]    
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    domain: TraceableBOMDomain
-    traceableBOMService: TraceableBOMService
-    traceableBOMUpperHistoryGridContainer: string;
-    traceableBOMUpperHistoryGenericName: string;
-    traceableBOMLowerHistoryGridContainer: string;
-    traceableBOMLowerHistoryGenericName: string;
-    copyBomMemoText: string;
-    upperHistoryGridConfig: TipGridConfig<SnBomUpper>;
-    lowerHistoryGridConfig: TipGridConfig<SnBomLower>;
-    ulHistoryCommentsAttachSettings: TipAttachmentSettings;
+    domain: TraceableBOMDomain,
+    traceableBOMService: TraceableBOMService,
+    traceableBOMUpperHistoryGridContainer: string,
+    traceableBOMUpperHistoryGenericName: string,
+    traceableBOMLowerHistoryGridContainer: string,
+    traceableBOMLowerHistoryGenericName: string,
+    copyBomMemoText: string,
+    upperHistoryGridConfig: TipGridConfig<SnBomUpper>,
+    lowerHistoryGridConfig: TipGridConfig<SnBomLower>,
+    ulHistoryCommentsAttachSettings: TipAttachmentSettings,
     llHistoryCommentsAttachSettings: TipAttachmentSettings;
 
-    traceableBOMUppderHistoryGridHelper: GridHelper;
+    traceableBOMUppderHistoryGridHelper: GridHelper,
     traceableBOMLowerHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) traceableBOMUppderHistoryDataGrid: GridComponent;
     @ViewChild(GridComponent)  traceableBOMLowerHistoryDataGrid: GridComponent;
@@ -150,37 +150,37 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     initAttachmentBars () {
         this.domain.ulCommentsAttachSettings = {
-            "isViewOnly":          this.upperCommentsDisabled(),
-            "moduleType":          "SN",
+            "isViewOnly": this.upperCommentsDisabled(),
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.ulHistoryCommentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.llHistoryCommentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.domain.ulCommentsAttachSettings );
@@ -206,7 +206,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             }
         };
 
-        gridConfig.stateStoring = this.traceableBOMUppderHistoryGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.traceableBOMUppderHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.traceableBOMUppderHistoryGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -227,7 +227,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             }
         };
 
-        gridConfig.stateStoring = this.traceableBOMLowerHistoryGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.traceableBOMLowerHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.traceableBOMLowerHistoryGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -237,8 +237,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.upperHistoryGridConfig = this.getUpperAuditTrailGridConfig();
         this.lowerHistoryGridConfig = this.getLowerAuditTrailGridConfig();
         const params = {
-            "ulsn":         this.domain.currentSelectedRecord.ulsn,
-            "rev":          this.domain.currentSelectedRecord.ulRev,
+            "ulsn": this.domain.currentSelectedRecord.ulsn,
+            "rev": this.domain.currentSelectedRecord.ulRev,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
@@ -246,7 +246,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.traceableBOMLowerHistoryData = [];
 
         this.traceableBOMService.getTraceableBOMAuditList(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -264,14 +264,13 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     loadUlHistoryMemoText () {
         // crit instruction
         let memoTextReqDto: MemoRequestDTO  = {
-            "moduleType":   "SN",
-            "mtsn":         this.currentSelectedUpperHistoryRecord.ulBomMtsn,
+            "moduleType": "SN",
+            "mtsn": this.currentSelectedUpperHistoryRecord.ulBomMtsn,
             "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ))
-                .then( data => {
+            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto )).then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.ulHistoryMemoText = data.memoHtml;                      
                     } else {
@@ -290,14 +289,13 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     loadLlHistoryMemoText () {
         // crit instruction
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "SN",
-            "mtsn":         this.currentSelectedLowerHistoryRecord.llCustMtsn,
+            "moduleType": "SN",
+            "mtsn": this.currentSelectedLowerHistoryRecord.llCustMtsn,
             "businessUnit": this.currentSelectedLowerHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ))
-                .then( data => {
+            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto )).then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.llHistoryMemoText = data.memoHtml;
                         this.dataLoading = false;
@@ -475,8 +473,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentSelectedRecord.businessUnit || this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit || this.userData.businessUnit,
+                "drilldownType": type
             };
 
             this.infoDrillDown.loadComponent().then(element => {
@@ -488,7 +486,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     lookupPartNumber () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulPartNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   this.domain.currentSelectedRecord.ulPartNumber,
+                "partNumber": this.domain.currentSelectedRecord.ulPartNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableBOMService.getItemMaster(params).subscribe(data => {
@@ -516,10 +514,10 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.traceableBOMLowerHistoryData = [];
         } else {
             const params = {
-                "ulsn":         this.currentSelectedUpperHistoryRecord.ulsn,
-                "rev":          this.currentSelectedUpperHistoryRecord.ulRev,
+                "ulsn": this.currentSelectedUpperHistoryRecord.ulsn,
+                "rev": this.currentSelectedUpperHistoryRecord.ulRev,
                 "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit,
-                "rStatus":      this.currentSelectedUpperHistoryRecord.rstatus
+                "rStatus": this.currentSelectedUpperHistoryRecord.rstatus
             };
 
             return this.traceableBOMService.getTraceableBOM(params).subscribe(data => {
@@ -543,12 +541,12 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.memoText = '';
         this.domain.memoTextEdited = false;
         const newUpperLevelRecord = {
-            "snBomUpperPk":        0,
-            "ulPartRev":           null,
+            "snBomUpperPk": 0,
+            "ulPartRev": null,
             "lineReplaceableUnit": 'F',
-            "customerReportable":  'F',
-            "attachmentGrp":       0,
-            "businessUnit":        this.userData.businessUnit
+            "customerReportable": 'F',
+            "attachmentGrp": 0,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.domain.traceableBOMUpperListGridData.push(newUpperLevelRecord);
@@ -582,15 +580,15 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 });
     
                 let params: TcBOMUpdateRequestDTO = {
-                    "upper":            this.domain.currentSelectedRecord,
-                    "isNew":            this.domain.newRecord,
+                    "upper": this.domain.currentSelectedRecord,
+                    "isNew": this.domain.newRecord,
                     "modKeyData":       lodash.get(this.domain,"modKeyData", false),
-                    "lowerList":        this.domain.traceableBOMLowerRelGridData || [],
-                    "ulMemoText":       this.domain.memoText,
+                    "lowerList": this.domain.traceableBOMLowerRelGridData || [],
+                    "ulMemoText": this.domain.memoText,
                     "ulMemoTextEdited": this.domain.memoTextEdited,
-                    "businessUnit":     this.userData.businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "copyUlsn":         lodash.get(this.domain, "copyUlsn", null),
-                    "orignalRecord":    lodash.get(this.domain, "recordCopiedFrom", {}),
+                    "orignalRecord":    lodash.get(this.domain, "recordCopiedFrom", {})
                 };
 
                 if (this.domain.itemConfigRequired) {
@@ -601,8 +599,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     if (data.message) {
                         if (data.message === 'UPDATE_ITEM_MASTER_CONFIG_REQUIRED') {
                             const message = this.vari[0][data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.domain.itemConfigRequired = 'T';
                                         return this.saveUpperLevelRecord();
@@ -624,7 +621,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
                         } else {
                             let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
-                                return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                                return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
                             });
                             if (index != -1) {
                                 this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
@@ -633,7 +630,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             }
                         }
                         this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
-                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
                         });
                         if (this.domain.currentRecordIndex != -1) {
                             this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
@@ -665,8 +662,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     reactivate() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_BOM);
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.toggleUpperLevelRecordStatus('A');
                 }
@@ -676,15 +672,15 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     toggleUpperLevelRecordStatus(status: string) {
         this.domain.currentSelectedRecord.rstatus = status;
         let params: TcBOMUpdateRequestDTO = {
-            "upper":            this.domain.currentSelectedRecord,
-            "isNew":            this.domain.newRecord,
-            "modKeyData":       this.domain.modKeyData,
-            "lowerList":        this.domain.unfilteredLowerRecords || this.domain.traceableBOMLowerRelGridData || [],
-            "ulMemoText":       this.domain.memoText,
+            "upper": this.domain.currentSelectedRecord,
+            "isNew": this.domain.newRecord,
+            "modKeyData": this.domain.modKeyData,
+            "lowerList": this.domain.unfilteredLowerRecords || this.domain.traceableBOMLowerRelGridData || [],
+            "ulMemoText": this.domain.memoText,
             "ulMemoTextEdited": this.domain.memoTextEdited,
-            "businessUnit":     this.userData.businessUnit,
-            "copyUlsn":         this.domain.copyUlsn || null,
-            "rStatusToggle":    true
+            "businessUnit": this.userData.businessUnit,
+            "copyUlsn": this.domain.copyUlsn || null,
+            "rStatusToggle": true
         };
 
         return this.traceableBOMService.updateTraceableBOM(params).subscribe(data => {
@@ -708,8 +704,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.toggleUpperLevelRecordStatus('I');
                 }
@@ -769,10 +764,10 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
                         attachmentGrp: savedBOMLower.attachmentGrp,
-                        moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
-                        businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
-                        partAssetNum:  savedBOMLower.llPartNumber,
-                        attachBarName: "BOM Lower Level Comments",
+                        moduleType: this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
+                        businessUnit: this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                        partAssetNum: savedBOMLower.llPartNumber,
+                        attachBarName: "BOM Lower Level Comments"
                     });
                 }
             }

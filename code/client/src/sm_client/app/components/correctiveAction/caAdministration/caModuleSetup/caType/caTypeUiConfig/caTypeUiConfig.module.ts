@@ -35,6 +35,6 @@ import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaF
   }
 ]),
         CaTypeUiConfig
-    ],
+    ]
 })
 export class CaTypeUiConfigModule { }

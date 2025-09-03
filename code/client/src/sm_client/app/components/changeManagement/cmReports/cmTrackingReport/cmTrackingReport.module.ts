@@ -49,7 +49,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipDownloadFileModule,
         LoginIdFindFormModule,
         CmTrackingReport
-    ],
+    ]
 })
 
 export class CmTrackingReportModule {};

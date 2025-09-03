@@ -5,7 +5,7 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { SaveStatisticalProcessControlModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveStatisticalProcessControlModuleDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class StatisticalProcessControlModuleService {
 
@@ -13,12 +13,12 @@ export class StatisticalProcessControlModuleService {
     }
 
     getModuleSetupData(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForSPC(params)
+        return this.angularDataService.getModuleSetupDataForSPC(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateStatisticalProcessControlModule(params: SaveStatisticalProcessControlModuleDTO) {
-        return this.angularDataService.saveOrUpdateStatisticalProcessControlModule(params)
+        return this.angularDataService.saveOrUpdateStatisticalProcessControlModule(params);
             .pipe(map(response => response.body));
     }
 }

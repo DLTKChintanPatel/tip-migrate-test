@@ -18,7 +18,7 @@ import { ChCodeUsageService } from './chCodeUsage.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ChCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

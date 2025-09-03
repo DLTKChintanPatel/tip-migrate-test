@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckInTransactionFromSupplierService {
     constructor(private angularDataService: AngularDataService) {
@@ -30,7 +30,7 @@ export class CheckInTransactionFromSupplierService {
             },
             {
                 alignment: 'center',
-                dataField: 'outLocation', // vend use only
+                dataField!: 'outLocation', // vend use only;
                 caption: lang['OUT_STOCK_ROOM_LOCATION']
             },
             {
@@ -50,13 +50,13 @@ export class CheckInTransactionFromSupplierService {
             },
             {
                 alignment: 'center',
-                dataField: 'shipperNumber', // vend use only
+                dataField!: 'shipperNumber', // vend use only;
                 caption: lang['SHIPPER_NUMBER']
             },
             {
                 alignment: 'center',
                 dataType: 'date',
-                dataField: 'shipperDate', // vend use only
+                dataField!: 'shipperDate', // vend use only;
                 caption: lang['DATE_OF_SHIPPER_DOCUMENT']
             },
             {
@@ -99,12 +99,12 @@ export class CheckInTransactionFromSupplierService {
             {
                 alignment: 'center',
                 dataType: 'date',
-                dataField: 'outDate', // vend use only
+                dataField!: 'outDate', // vend use only;
                 caption: lang['DATE_SENT']
             },
             {
                 alignment: 'center',
-                dataField: 'outStockRoom', // vend use only
+                dataField!: 'outStockRoom', // vend use only;
                 caption: lang['OUT_STOCK_ROOM']
             },
             {
@@ -158,7 +158,7 @@ export class CheckInTransactionFromSupplierService {
             {
                 alignment: 'center',
                 dataType: 'date',
-                dataField: 'inDateCompleted', // vend use only
+                dataField!: 'inDateCompleted', // vend use only;
                 caption: lang['DATE_CALIBRATION_COMPLETED']
             },
             {

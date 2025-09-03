@@ -12,7 +12,7 @@ import { SmPartCertificationComponent } from './smPartCertification.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SmPartCertificationComponent } from './smPartCertification.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/smpartcertification'])
+// this.router.navigate(['/smpartcertification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smPartCertification')])
+// this.router.navigate([this.navigationService.getRouteForState('smPartCertification')]);

@@ -15,21 +15,21 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
     standalone: true,
-    imports: [
+    imports: [,
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSetupListService: TmSetupListService;
-    domain: TmSetupDomain;
-    gridListContainer: string;
-    gridListGenericName: string;
-    listGridData: ExtendedTmSetup[];
-    stateParams: any;
-    gridListConfig: TipGridConfig<any>;
-    gridHelper: GridHelper;
+    tmSetupListService: TmSetupListService,
+    domain: TmSetupDomain,
+    gridListContainer: string,
+    gridListGenericName: string,
+    listGridData: ExtendedTmSetup[],
+    stateParams: any,
+    gridListConfig: TipGridConfig<any>,
+    gridHelper: GridHelper,
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent), dataGrid: GridComponent;
 
@@ -101,8 +101,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             "businessUnit": this.userData.businessUnit
         };
 
-        this.tmSetupListService.getTmParametersList( params )
-            .subscribe( data => {
+        this.tmSetupListService.getTmParametersList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -164,10 +163,10 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         };
         gridConfig.keyExpr = [ 'tmsetupSn', 'businessUnit' ];
         gridConfig.editing = {
-            "allowAdding":   false,
+            "allowAdding": false,
             "allowDeleting": false,
             "allowUpdating": false,
-            "mode":          'row'
+            "mode": 'row'
         };
         gridConfig.headerFilter = { "visible": true };
         gridConfig.allowColumnReordering = true;
@@ -203,10 +202,10 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-               changeRecordSelection: this.updateGridRow.bind(this)
+               changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -258,8 +257,8 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -267,12 +266,12 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

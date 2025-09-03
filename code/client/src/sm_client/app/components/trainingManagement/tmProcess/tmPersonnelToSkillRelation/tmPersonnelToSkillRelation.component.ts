@@ -19,11 +19,11 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    warningYesNoMessage: string;
+    messageDialogBoxService: MessageDialogBoxService,
+    warningYesNoMessage: string,
     softWarningMessageClickYes: Function;
 
     constructor(public, tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 

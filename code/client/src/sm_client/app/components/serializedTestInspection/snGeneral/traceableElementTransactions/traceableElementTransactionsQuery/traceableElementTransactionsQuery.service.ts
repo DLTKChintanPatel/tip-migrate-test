@@ -7,7 +7,7 @@ import { TraceElemTransactionsQueryRequestDTO } from 'src/sm_client/app/common/d
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TraceableElementTransactionsQueryService {

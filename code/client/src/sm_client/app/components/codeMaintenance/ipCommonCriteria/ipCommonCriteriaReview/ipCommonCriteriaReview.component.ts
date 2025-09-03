@@ -26,14 +26,14 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    ipCommonCriteriaReviewService: IpCommonCriteriaReviewService;
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    isDataModified: boolean;
-    dataLoading: boolean;
-    critRecord: any;
-    dateApproved: string;
-    dateCompleted: string;
-    isScreenReadOnly: boolean;
+    ipCommonCriteriaReviewService: IpCommonCriteriaReviewService,
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    isDataModified: boolean,
+    dataLoading: boolean,
+    critRecord: any,
+    dateApproved: string,
+    dateCompleted: string,
+    isScreenReadOnly: boolean,
     reviewComment: string;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -121,15 +121,14 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
 
     loadReviewCommentMemoText () {
         let memoTextReqDto = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.reviewCommentsMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto ))
-                .then( data => {
+            return firstValueFrom(this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto )).then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.reviewComment = data.memoHtml;
                         this.dataLoading = true;

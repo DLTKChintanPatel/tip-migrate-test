@@ -33,7 +33,7 @@ import { RiCommonCriteriaDetailModule } from "./riCommonCriteriaDetail/riCommonC
   }
 ]),
         RiCommonCriteria
-    ],
+    ]
 })
   class RiCommonCriteriaModule { }
 

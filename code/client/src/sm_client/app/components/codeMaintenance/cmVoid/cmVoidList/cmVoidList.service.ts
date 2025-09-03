@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CmVoidListService {
@@ -14,65 +14,65 @@ export class CmVoidListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'cmVoidListGrid1',
+				"id": 'cmVoidListGrid1',
             "alignment": 'center',
             "dataField": 'cmnumber',
-            "caption":   lang["CM_NUMBER"]
+            "caption": lang["CM_NUMBER"]
         },
         {
-				"id":	'cmVoidListGrid2',
+				"id": 'cmVoidListGrid2',
             "alignment": 'center',
             "dataField": 'cmType',
-            "caption":   lang["CM_TYPE"]
+            "caption": lang["CM_TYPE"]
         },
         {
-				"id":	'cmVoidListGrid3',
+				"id": 'cmVoidListGrid3',
             "alignment": 'center',
             "dataField": 'cmStatus',
-            "caption":   lang["CM_STATUS"]
+            "caption": lang["CM_STATUS"]
         },
         {
-				"id":	'cmVoidListGrid4',
+				"id": 'cmVoidListGrid4',
             "alignment": 'center',
             "dataField": 'cmPn',
-            "caption":   lang["PART_NUMBER"]
+            "caption": lang["PART_NUMBER"]
         },
         {
-				"id":	'cmVoidListGrid5',
+				"id": 'cmVoidListGrid5',
             "alignment": 'center',
             "dataField": 'cmPo',
-            "caption":   lang["PO_NUMBER"]
+            "caption": lang["PO_NUMBER"]
         },
         {
-				"id":	'cmVoidListGrid6',
+				"id": 'cmVoidListGrid6',
             "alignment": 'center',
             "dataField": 'cmSummary',
-            "caption":   lang["SUMMARY"]
+            "caption": lang["SUMMARY"]
         },
         {
-				"id":	'cmVoidListGrid7',
+				"id": 'cmVoidListGrid7',
             "alignment": 'center',
             "dataField": 'cmWhoResp',
-            "caption":   lang["ASSIGNED_TO"]
+            "caption": lang["ASSIGNED_TO"]
         },
         {
-				"id":	'cmVoidListGrid8',
+				"id": 'cmVoidListGrid8',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
         },
         {
-				"id":	'cmVoidListGrid9',
+				"id": 'cmVoidListGrid9',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "caption":   lang["DATE_REVISED"],
-            "dataType":  'date'
+            "caption": lang["DATE_REVISED"],
+            "dataType": 'date'
         },
         {
-				"id":	'cmVoidListGrid10',
+				"id": 'cmVoidListGrid10',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         }
         ]
         return columns;

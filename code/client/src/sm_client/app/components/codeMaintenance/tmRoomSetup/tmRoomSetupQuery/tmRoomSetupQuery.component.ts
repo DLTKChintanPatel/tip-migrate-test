@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class TmRoomSetupQuery extends BaseComponentController {
-    tmRoomSetupQueryService: TmRoomSetupQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmRoomSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmRoomSetupQueryService: TmRoomSetupQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmRoomSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(tmRoomSetupQueryService: TmRoomSetupQueryService, angularDataService: AngularDataService, 

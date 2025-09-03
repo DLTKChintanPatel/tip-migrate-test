@@ -29,7 +29,7 @@ import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ipInspectResultService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -120,8 +120,8 @@ export class ipInspectResultService {
         let userData = this.angularDataService.getUser().getUserData();
         let params: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
-            "modLinkFrom":  modLinkFrom,
-            "typeSrClass":  typeSrClass ? typeSrClass : "",
+            "modLinkFrom": modLinkFrom,
+            "typeSrClass": typeSrClass ? typeSrClass : ""
         };
         //return this.angularDataService.getNcTypeList( request ).then( result => result.data );
         return this.angularDataService.getNcTypeList(params).pipe(
@@ -165,7 +165,7 @@ export class ipInspectResultService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getDispositionListColumns ( lang, self) {
@@ -180,10 +180,10 @@ export class ipInspectResultService {
         //if work order is locked and nobody is using. delete the lock from G_LOCK_FILE
         let columns: TipGridColumn[] = [
             {
-                "alignment":          "center",
-                "dataField":          'configCreated', //
-                "caption":            lang.CONFIGURATION_CREATED,
-                "dataType":           'boolean',
+                "alignment": "center",
+                "dataField": 'configCreated', //,
+                "caption": lang.CONFIGURATION_CREATED,
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                     return cellvalue;
@@ -194,54 +194,54 @@ export class ipInspectResultService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'serialNum', //IP_TRANSACT.SERIAL_NUM
-                "caption":      lang.SERIAL_NUMBER,
+                "alignment": "center",
+                "dataField": 'serialNum', //IP_TRANSACT.SERIAL_NUM,
+                "caption": lang.SERIAL_NUMBER,
                 "allowEditing": false
             },
             {
-                "alignment":     "center",
-                "dataField":     'heatCode', //IP_TRANSACT.HEAT_CODE
-                "caption":       lang.HEAT_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "alignment": "center",
+                "dataField": 'heatCode', //IP_TRANSACT.HEAT_CODE,
+                "caption": lang.HEAT_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     'dateCode', //IP_TRANSACT.DATE_CODE
-                "caption":       lang.DATE_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "alignment": "center",
+                "dataField": 'dateCode', //IP_TRANSACT.DATE_CODE,
+                "caption": lang.DATE_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     'lotCode', //IP_TRANSACT.LOT_CODE
-                "caption":       lang.LOT_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "alignment": "center",
+                "dataField": 'lotCode', //IP_TRANSACT.LOT_CODE,
+                "caption": lang.LOT_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'quantity', //IP_TRANSACT.QUANTITY
-                "caption":      lang.QUANTITY,
+                "alignment": "center",
+                "dataField": 'quantity', //IP_TRANSACT.QUANTITY,
+                "caption": lang.QUANTITY,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'mrpStatus', //IP_TRANSACT.MRP_STATUS
-                "caption":      lang.DISPOSITION_CODE,
+                "alignment": "center",
+                "dataField": 'mrpStatus', //IP_TRANSACT.MRP_STATUS,
+                "caption": lang.DISPOSITION_CODE,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'whoResp',
-                "caption":      lang.REVISED_BY,
+                "alignment": "center",
+                "dataField": 'whoResp',
+                "caption": lang.REVISED_BY,
                 // TODO: Nasif - use ng-template
                 // "cellTemplate": ( container, options ) => {
                 //     if ( options.data.whoResp ) {
@@ -252,41 +252,41 @@ export class ipInspectResultService {
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'dateTransact', //IP_TRANSACT.DATE_TRANSACT
-                "dataType":     'date',
-                "caption":      lang.DATE_TRANSACTED,
-                "allowEditing": false
+                "alignment": "center",
+                "dataField": 'dateTransact', //IP_TRANSACT.DATE_TRANSACT,
+                "dataType": 'date',
+                "caption": lang.DATE_TRANSACTED,
+                "allowEditing": false,
                 //need hours/min/seconds
             },
             {
-                "alignment":    "center",
-                "dataField":    'childNcNumber',
-                "caption":      lang.NC_NUMBER,
+                "alignment": "center",
+                "dataField": 'childNcNumber',
+                "caption": lang.NC_NUMBER,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'childNcsnStatus',
-                "caption":      lang.NC_STATUS,
+                "alignment": "center",
+                "dataField": 'childNcsnStatus',
+                "caption": lang.NC_STATUS,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'storedUid', //IP_TRANSACT.STORED_UID
-                "caption":      lang.STORED_UID,
+                "alignment": "center",
+                "dataField": 'storedUid', //IP_TRANSACT.STORED_UID,
+                "caption": lang.STORED_UID,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'concatenatedUid', //IP_TRANSACT.CONCATENATED_UID
-                "caption":      lang.CONCAT_UID,
+                "alignment": "center",
+                "dataField": 'concatenatedUid', //IP_TRANSACT.CONCATENATED_UID,
+                "caption": lang.CONCAT_UID,
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'uidConfirmed', //IP_TRANSACT.UID_CONFIRMED
-                "caption":      lang.UID_CONFIRMED,
+                "alignment": "center",
+                "dataField": 'uidConfirmed', //IP_TRANSACT.UID_CONFIRMED,
+                "caption": lang.UID_CONFIRMED,
                 "allowEditing": false
             }
         ];
@@ -299,17 +299,17 @@ export class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption": lang.NC_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "caption":   lang.STATUS
+                "caption": lang.STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncQtyNc',
-                "caption":   lang.QUANTITY
+                "caption": lang.QUANTITY
             }
         ];
         return columns;
@@ -320,12 +320,12 @@ export class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
+                "caption": lang.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.NC_TYPE_DESCRIPTION
+                "caption": lang.NC_TYPE_DESCRIPTION
             },
             // {
             //     "alignment": 'center',
@@ -339,25 +339,25 @@ export class ipInspectResultService {
     getCreateNcPromptGridColumns ( lang) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang.SERIAL_NUMBER,
-                "dataField":    'sn'
+                "caption": lang.SERIAL_NUMBER,
+                "dataField": 'sn'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang.NCNUMBER,
-                "dataField":    'ncnumber'
+                "caption": lang.NCNUMBER,
+                "dataField": 'ncnumber'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang.NC_SUMMARY,
-                "dataField":    'ncSummary'
+                "caption": lang.NC_SUMMARY,
+                "dataField": 'ncSummary'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang.STATUS,
-                "dataField":    'ncStatus'
+                "caption": lang.STATUS,
+                "dataField": 'ncStatus'
             }
         ];
 
@@ -367,28 +367,28 @@ export class ipInspectResultService {
     getSelectCriteriaGridColumns ( lang, isTraceble) {
         let columns: TipGridColumn[] = [
             {
-                "caption":   lang.SERIAL_NUMBER,
+                "caption": lang.SERIAL_NUMBER,
                 "alignment": "center",
                 "dataField": 'serialNumber',
                 "sortIndex": 0,
                 "sortOrder": "asc",
-                "visible":   isTraceble
+                "visible": isTraceble
             }, {
-                "caption":   lang.CRITERIA_CODE,
+                "caption": lang.CRITERIA_CODE,
                 "alignment": "center",
                 "dataField": 'critCode',
                 "sortIndex": 1,
                 "sortOrder": "asc"
             }, {
-                "caption":   lang.DESCRIPTION,
+                "caption": lang.DESCRIPTION,
                 "alignment": "center",
                 "dataField": 'critDesc'
             }, {
-                "caption":   lang.QUANTITY,
+                "caption": lang.QUANTITY,
                 "alignment": "center",
                 "dataField": 'failQty'
             }, {
-                "caption":   lang.DEFECT_CODE,
+                "caption": lang.DEFECT_CODE,
                 "alignment": "center",
                 "dataField": 'defectCode'
             }
@@ -401,17 +401,17 @@ export class ipInspectResultService {
             {
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'ulPartRev',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": "center",
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             }
 
         ];
@@ -430,159 +430,159 @@ export class ipInspectResultService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "caption": lang.DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "caption": lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "caption": lang.HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevWorkOrder',
-                "caption":   lang.PREVIOUS_WORK_ORDER
+                "caption": lang.PREVIOUS_WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR
+                "caption": lang.OPERATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'operation',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'duration',
-                "caption":   lang.ELAPSED_TIME
+                "caption": lang.ELAPSED_TIME
             },
             {
                 "alignment": 'center',
                 "dataField": 'retestInsp',
-                "caption":   lang.RETEST_INSPECTION
+                "caption": lang.RETEST_INSPECTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption":   lang.DEFECT_QUANTITY
+                "caption": lang.DEFECT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectnum',
-                "caption":   lang.DEFECT_CODE
+                "caption": lang.DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'operresp',
-                "caption":   lang.OPERATOR_RESPONSIBLE
+                "caption": lang.OPERATOR_RESPONSIBLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'referenceDesignator',
-                "caption":   lang.REFERENCE_DESIGNATOR
+                "caption": lang.REFERENCE_DESIGNATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'component',
-                "caption":   lang.COMPONENT_PART_NUMBER
+                "caption": lang.COMPONENT_PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'compvend',
-                "caption":   lang.COMPONENT_SUPPLIER
+                "caption": lang.COMPONENT_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "dataType":  'date',
-                "caption":   lang.DATE_OF_OPERATION
+                "dataType": 'date',
+                "caption": lang.DATE_OF_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption": lang.NC_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ipsn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption": lang.SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRev',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'isTextRevised',
-                "caption":   lang.TEXT_REVISED
+                "caption": lang.TEXT_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'isAttachmentRevised',
-                "caption":   lang.ATTACHMENT_REVISED
+                "caption": lang.ATTACHMENT_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":   lang.CONCATENATED_UID
+                "caption": lang.CONCATENATED_UID
             }
         ];
         return columns;
@@ -591,56 +591,56 @@ export class ipInspectResultService {
     getTccTop (self) {
         let tccTopView = [
             {
-                "id":               "tccOperationCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "OPERATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "dataSource":       self.tccData,
-                "bindValue":        "operationCode",
-                "ngClickEvent":     self.openOperationFind
+                "id": "tccOperationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "dataSource": self.tccData,
+                "bindValue": "operationCode",
+                "ngClickEvent": self.openOperationFind
             },
             {
-                "id":               "tccWorkOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "dataSource":       self.tccData,
-                "bindValue":        "workOrder",
-                "ngClickEventName":  self.openTccWorkOrderFind,
+                "id": "tccWorkOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "dataSource": self.tccData,
+                "bindValue": "workOrder",
+                "ngClickEventName": self.openTccWorkOrderFind
             },
             {
-                "id":               "tccPartNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "dataSource":       self.tccData,
-                "bindValue":        "partNumber",
+                "id": "tccPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "dataSource": self.tccData,
+                "bindValue": "partNumber",
                 "ngClickEventName": self.openTccPartFind
             },
             {
-                "id":             "tccPartRevision",
-                "elementType":    "input",
+                "id": "tccPartRevision",
+                "elementType": "input",
                 "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     true,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "dataSource":      self.tccData,
-                "maxlength":      20,
-                "bindValue":      "partRevision"
+                "dataSource": self.tccData,
+                "maxlength": 20,
+                "bindValue": "partRevision"
             }];
         return tccTopView;
     }
@@ -648,70 +648,70 @@ export class ipInspectResultService {
     getTccMiddle(self?): TipQaUiElement[] {
         let tccMiddleView: TipQaUiElement[] = [
             {
-                "id":             "tccQuantity",
-                "elementType":    "number",
+                "id": "tccQuantity",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "quantity"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "quantity"
             },
             {
-                "id":             "tccLotCode",
-                "elementType":    "input",
+                "id": "tccLotCode",
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "lotCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "lotCode"
             },
             {
-                "id":             "tccDateCode",
-                "elementType":    "input",
+                "id": "tccDateCode",
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "dateCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "dateCode"
             },
             {
-                "id":             "tccHeatCode",
-                "elementType":    "input",
+                "id": "tccHeatCode",
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "heatCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "heatCode"
             },
             {
-                "id":             "tccTraceCode",
-                "elementType":    "input",
+                "id": "tccTraceCode",
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "traceCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "traceCode"
             },
             {
-                "id":             "tccReceiverNum",
-                "elementType":    "input",
+                "id": "tccReceiverNum",
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "receiverNum"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "receiverNum"
             }
         ];
         return tccMiddleView;
@@ -720,37 +720,37 @@ export class ipInspectResultService {
     getTccBottom(self?): TipQaUiElement[] {
         let tccBottomView: TipQaUiElement[] = [
             {
-                "id":             "useTraceBom",
-                "elementType":    "uicheckbox",
+                "id": "useTraceBom",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_TRACE_BOM",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "useTraceBom"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "useTraceBom"
             },
             {
-                "id":             "usePickList",
-                "elementType":    "uicheckbox",
+                "id": "usePickList",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_WO_PICK_LIST",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "usePickList"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "usePickList"
             },
             {
-                "id":             "ulComments",
-                "elementType":    "textarea",
+                "id": "ulComments",
+                "elementType": "textarea",
                 "displayLabelID": "UPPER_LEVEL_COMMENTS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "ulComments"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "ulComments"
             }
         ];
         return tccBottomView;

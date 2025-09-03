@@ -12,15 +12,15 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AuditObjectiveCommentsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjectiveCommentsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmObjComments, AuditObjectiveCommentsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AmObjComments) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AmObjComments;
-    originalGridData: (AmObjComments) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AmObjComments) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AmObjComments,
+    originalGridData: (AmObjComments) [],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         active: boolean;
@@ -31,12 +31,12 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
         active: boolean;
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

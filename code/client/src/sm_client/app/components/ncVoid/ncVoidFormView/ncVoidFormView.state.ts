@@ -12,7 +12,7 @@ import {NcVoidFormView} from './ncVoidFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcVoidFormView} from './ncVoidFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncvoidform'])
+// this.router.navigate(['/ncvoidform']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncVoidFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('ncVoidFormView')]);

@@ -31,6 +31,6 @@ import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentificati
         ChTypeUiConfigEvaluationModule,
         ChTypeUiConfigClosureModule,
         ChTypeUiConfigComponent
-    ],
+    ]
 })
 export class ChTypeUiConfigModule { }

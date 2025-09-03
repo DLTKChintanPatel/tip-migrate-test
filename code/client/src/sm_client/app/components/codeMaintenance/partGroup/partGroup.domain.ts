@@ -12,32 +12,32 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<PartGroupDTO, PartGroupDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (PartGroupDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: PartGroupDTO;
-    originalGridData: (PartGroupDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (PartGroupDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: PartGroupDTO,
+    originalGridData: (PartGroupDTO) [],
+    newRecord: boolean,
     queryData: { 
-        active: boolean;
-        usingChildren: boolean;
+        active: boolean,
+        usingChildren: boolean,
         partGroup: string,
         partGroupDesc: string,
-        clauseCode: string,
+        clauseCode: string
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
-    saveDataDisable: boolean;
-    recordEditing: boolean;
+    saveDataDisable: boolean,
+    recordEditing: boolean,
     deleteDisable: boolean;
 
     constructor () {
@@ -46,9 +46,9 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.menuAccessKey = 'MDfrmPartGroup953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
         let additionalTab = {
-            "name":   "clauseIdRelation",
-            "url":    "app.codemaintenance.partgroup.partgroupclausecoderelation",
-            "title":  "CLAUSE_ID_RELATION"
+            "name": "clauseIdRelation",
+            "url": "app.codemaintenance.partgroup.partgroupclausecoderelation",
+            "title": "CLAUSE_ID_RELATION"
         };
         this.tabInfoList.push(additionalTab);
         this.clear();
@@ -68,7 +68,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
             usingChildren: false,
             partGroup: null,
             partGroupDesc: null,
-            clauseCode: null,
+            clauseCode: null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -180,10 +180,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             partGroup: null,
             partGroupDesc: null,
-            clauseCode: null,
+            clauseCode: null
         };
     }
 

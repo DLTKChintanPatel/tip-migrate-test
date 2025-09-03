@@ -20,7 +20,7 @@ import { DefectLocation }  from './defectLocation.component';
         DefectLocationListModule,
         DefectLocationFormViewModule,
         DefectLocation
-    ],
+    ]
 })
 class DefectLocationModule { }
 

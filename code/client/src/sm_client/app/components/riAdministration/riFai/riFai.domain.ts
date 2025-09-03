@@ -37,31 +37,31 @@ export interface ExtdRiFirstArticle extends Omit<RiFaiSaveUpdateDTO, MultiType> 
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  implements DomainInterface {
 
-    riFaiListData: ExtdRiFirstArticle[];
-    riFaiListIdx: number;
-    selectedRow: ExtdRiFirstArticle;
-    currentGridResults: ExtdRiFirstArticle[];
-    currentRecord: ExtdRiFirstArticle;
-    currentModified: boolean;
-    mapSource: any;
-    userCanEdit: boolean;
-    userViewOnly: boolean;
-    recAreActive: boolean;
-    isNewRecord: boolean;
-    siteCodeList: string[];
-    ipTypes: any[];
-    opCodeRequired: boolean;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    queryData: QueryType;
-    userData: QueryType;
-    riSetup: RiSetup;
-    riPwAdmin: RiPwadmin;
-    gridSettings: any;
+    riFaiListData: ExtdRiFirstArticle[],
+    riFaiListIdx: number,
+    selectedRow: ExtdRiFirstArticle,
+    currentGridResults: ExtdRiFirstArticle[],
+    currentRecord: ExtdRiFirstArticle,
+    currentModified: boolean,
+    mapSource: any,
+    userCanEdit: boolean,
+    userViewOnly: boolean,
+    recAreActive: boolean,
+    isNewRecord: boolean,
+    siteCodeList: string[],
+    ipTypes: any[],
+    opCodeRequired: boolean,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    queryData: QueryType,
+    userData: QueryType,
+    riSetup: RiSetup,
+    riPwAdmin: RiPwadmin,
+    gridSettings: any,
     businessUnit: string;
 
     constructor () {

@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
         PartFamilyFindFormModule,
         TipAttributeDirectivesModule,
         CustomerMasterPartNumber
-    ],
+    ]
 })
 class CustomerMasterPartNumberModule {
 }

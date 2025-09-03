@@ -54,25 +54,25 @@ interface ApqApprovalData extends ApqData{
     ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqApprovalsGridContainer: string;
-    apqApprovalsGridGenericName: string;
-    apqData: ApqApprovalData;
-    apqRecord: ExtendedApqRecord;
-    apqPwadmin: ApqPwadmin;
-    currentRevision: string;
-    addApprovalGrp: boolean;
-    apqApprovalsGridData: ApqAppr[];
-    apqType: ApqTypeHist;
-    isStatusViewOnly: boolean;
-    apqApprovalsGridHelper: GridHelper;
-    apqApprovalsGridConfig: TipGridConfig<ApqAppr>;
-    commentsAttachSettings: TipAttachmentSettings;
-    updateCommentsAttachSettings: TipAttachmentSettings;
-    previousDescriptionText: string;
-    previousAttachmentGrp: number;
-    selectedRowData: ApqAppr;
-    ApprPassword: string;
-    ApprUserName: string;
+    apqApprovalsGridContainer: string,
+    apqApprovalsGridGenericName: string,
+    apqData: ApqApprovalData,
+    apqRecord: ExtendedApqRecord,
+    apqPwadmin: ApqPwadmin,
+    currentRevision: string,
+    addApprovalGrp: boolean,
+    apqApprovalsGridData: ApqAppr[],
+    apqType: ApqTypeHist,
+    isStatusViewOnly: boolean,
+    apqApprovalsGridHelper: GridHelper,
+    apqApprovalsGridConfig: TipGridConfig<ApqAppr>,
+    commentsAttachSettings: TipAttachmentSettings,
+    updateCommentsAttachSettings: TipAttachmentSettings,
+    previousDescriptionText: string,
+    previousAttachmentGrp: number,
+    selectedRowData: ApqAppr,
+    ApprPassword: string,
+    ApprUserName: string,
     thisContext: ApqApprovalsComponent;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
@@ -122,8 +122,8 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     ngAfterViewInit(): void {
         this.apqApprovalsGridHelper = new GridHelper(this.angularDataService, this.apqApprovalsGridContainer, this.apqApprovalsGridGenericName, this.apqApprovalsGrid.getGridInstance());
         this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
-        this.setEditorConfigForComments(this.instructionsMemo)
-        this.setEditorConfigForComments(this.instructionsMemoForModal)
+        this.setEditorConfigForComments(this.instructionsMemo);
+        this.setEditorConfigForComments(this.instructionsMemoForModal);
     }
 
     activate() {
@@ -189,26 +189,26 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     initializeAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "APQ",
+            "isViewOnly": true,
+            "moduleType": "APQ",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.updateCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "APQ",
+            "isViewOnly": false,
+            "moduleType": "APQ",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updateCommentsAttachSettings);
@@ -229,9 +229,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     loadCommentMemoText() {
         if (this.apqRecord.approvalMtsn > 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   "APQ",
-                "rStatus":      "A",
-                "mtsn":         this.apqRecord.approvalMtsn,
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": this.apqRecord.approvalMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.apqApprovalsService.getMemo(params).subscribe(data => {
@@ -246,8 +246,8 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     loadApqApprovalsGrid() {
         let params: ApqApprovalsListRequestDTO = {
-            "apqsn":        this.apqRecord.apqsn,
-            "businessUnit": this.userData.businessUnit,
+            "apqsn": this.apqRecord.apqsn,
+            "businessUnit": this.userData.businessUnit
         };
         this.apqApprovalsService.getApqApprovalsList(params).subscribe(data => {
             if (data.message) {
@@ -260,17 +260,15 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     addRequirement() {
         this.lockApq(this.apqRecord.apqsn);
-        this.reassignFindForm.loadComponent()
-            .then(element => {
-                this.addApprovalGrp = true;
+        this.reassignFindForm.loadComponent().then(element => {
+                this.addApprovalGrp = true,
                 element.showPersonApprovalFindForm(false);
             });
     }
 
     approvalGroupFindFormGridClickCancel() {
-        this.reassignFindForm.loadComponent()
-            .then(element => {
-                element.assigneeModelClickCancel()
+        this.reassignFindForm.loadComponent().then(element => {
+                element.assigneeModelClickCancel();
             })
         this.unlockApq(this.apqRecord.apqsn);
     }
@@ -286,11 +284,11 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     createApqApprovalGroup(newApprovalGroupOrLoginId: string) {
         let params: ApqApprovalsCreateOrUpdateRequestDTO = {
             "apqAppr": {
-                "apqApprPk":    0,
-                "apqsn":        this.apqRecord.apqsn,
+                "apqApprPk": 0,
+                "apqsn": this.apqRecord.apqsn,
                 "businessUnit": this.userData.businessUnit,
-                "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   this.getAsmntOrder()
+                "presp": newApprovalGroupOrLoginId,
+                "asmntOrder":   this.getAsmntOrder();
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -320,11 +318,11 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
         TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentAttachment ]).then(() => {
             if (this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp || this.apqData.descriptionText != this.previousDescriptionText) {
                 let params: ApqApprovalCommentsAttachRequestDTO = {
-                    "apqsn":        this.apqRecord.apqsn,
-                    "commentsText": this.apqData.descriptionText != this.previousDescriptionText ? this.apqData.descriptionText : null,
+                    "apqsn": this.apqRecord.apqsn,
+                    "commentsText": this.apqData.descriptionText != this.previousDescriptionText ? this.apqData.descriptionText !: null;
                     "commentsMtsn": this.apqRecord.approvalMtsn,
-                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                    "businessUnit": this.apqRecord.businessUnit,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp !: null;
+                    "businessUnit": this.apqRecord.businessUnit
                 };
                 this.apqApprovalsService.updateApqApprovalCommentsAndAttach(params).subscribe(data => {
                     this.setApqRecordAndHeader(data.apqRecord);
@@ -358,12 +356,12 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             this.showMessageBox("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "APQ"
+                "userChanged": true,
+                "moduleName": "APQ"
             };
             this.apqApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -417,9 +415,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             this.lockApq(this.apqRecord.apqsn);
             let reassignTo = this.getReassignTo();
             let params: ApqApprovalsCreateOrUpdateRequestDTO = {
-                "apqAppr":      this.selectedRowData,
+                "apqAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.apqAppr.approvalStatus = "N/A";
             this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
@@ -450,10 +448,10 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "moduleName":         "APQ"
+                "moduleName": "APQ"
             };
             this.apqApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -476,9 +474,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             this.lockApq(this.apqRecord.apqsn);
             let reassignTo = this.getReassignTo();
             let params: ApqApprovalsCreateOrUpdateRequestDTO = {
-                "apqAppr":      this.selectedRowData,
+                "apqAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.apqAppr.approvalStatus = "ACC";
             this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
@@ -514,7 +512,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
         } else {
             this.lockApq(this.apqRecord.apqsn);
             let params: ApqApprovalsCreateOrUpdateRequestDTO = {
-                "apqAppr":      this.selectedRowData,
+                "apqAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit
             };
             params.apqAppr.approvalStatus = "REJ";
@@ -602,8 +600,8 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     saveSortedApprovals() {
         let params: ApqApprovalsListSaveRequestDTO = {
-            "apqsn":        this.apqRecord.apqsn,
-            "apqApprList":  this.apqApprovalsGridData,
+            "apqsn": this.apqRecord.apqsn,
+            "apqApprList": this.apqApprovalsGridData,
             "businessUnit": this.userData.businessUnit
         };
         this.apqApprovalsService.saveApprovalList(params).subscribe(data => {
@@ -617,8 +615,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

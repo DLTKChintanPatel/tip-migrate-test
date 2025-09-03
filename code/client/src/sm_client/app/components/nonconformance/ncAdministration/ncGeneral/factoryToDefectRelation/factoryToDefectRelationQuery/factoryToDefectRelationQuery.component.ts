@@ -27,17 +27,17 @@ import { FormsModule } from '@angular/forms';
     ]    
   })
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
-    factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FactoryToDefectRelationDomain;
+    factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FactoryToDefectRelationDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
     constructor(factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService, angularDataService: AngularDataService, 
-        factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationQuery", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
             navigationService, factoryToDefectRelationDomain, tipSharedService);
@@ -59,11 +59,10 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     queryContract() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.userData.factoryCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "factoryCode": this.domain.userData.factoryCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.factoryToDefectRelationQueryService.getNcFactoryList(params)
-            .subscribe(data => {
+        this.factoryToDefectRelationQueryService.getNcFactoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

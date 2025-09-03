@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),  // Modal component - no routing needed
         CorrectiveActionCodeFormView
-    ],
+    ]
 })
 class CorrectiveActionCodeFormViewModule { }
  

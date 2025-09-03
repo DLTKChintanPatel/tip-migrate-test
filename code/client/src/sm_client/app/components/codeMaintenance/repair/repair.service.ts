@@ -5,7 +5,7 @@ import { GtRepairCdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RepairService {
@@ -15,7 +15,7 @@ export class RepairService {
     this.angularDataService = angularDataService;
   }
   deleteRepair(params: GtRepairCdRequestDTO) {
-    return this.angularDataService.deleteRepair(params)
+    return this.angularDataService.deleteRepair(params);
       .pipe(map(response => response.body));
   }
 

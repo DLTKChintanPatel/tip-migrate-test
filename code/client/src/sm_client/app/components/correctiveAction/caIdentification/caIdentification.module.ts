@@ -87,6 +87,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         CaIdentificationComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CaIdentificationModule { }

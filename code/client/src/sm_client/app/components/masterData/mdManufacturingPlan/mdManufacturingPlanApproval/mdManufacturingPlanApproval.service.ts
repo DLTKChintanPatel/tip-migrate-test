@@ -13,7 +13,7 @@ import { UpdateReadyForApprovalStatusRequestDTO } from 'src/sm_client/app/common
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdManufacturingPlanApprovalService {
     angularDataService: AngularDataService;
@@ -60,60 +60,60 @@ export class MdManufacturingPlanApprovalService {
 
     getApprovalsGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [ {
-            "alignment":    'center',
-            "dataField":    'planItem',
-            "caption":      lang["PLAN_ITEM"],
+            "alignment": 'center',
+            "dataField": 'planItem',
+            "caption": lang["PLAN_ITEM"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid1',
-            "alignment":    'center',
-            "dataField":    'itemValue',
-            "caption":      lang["ITEM_VALUE"],
+				"id": 'mdManufacturingPlanApprovalGrid1',
+            "alignment": 'center',
+            "dataField": 'itemValue',
+            "caption": lang["ITEM_VALUE"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid2',
-            "alignment":    'center',
-            "dataField":    'revision',
-            "caption":      lang["RECORD_REVISION"],
+				"id": 'mdManufacturingPlanApprovalGrid2',
+            "alignment": 'center',
+            "dataField": 'revision',
+            "caption": lang["RECORD_REVISION"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid3',
-            "alignment":    'center',
-            "dataField":    'approvedBy',
-            "caption":      lang["RESP_FOR_APPROVAL"],
+				"id": 'mdManufacturingPlanApprovalGrid3',
+            "alignment": 'center',
+            "dataField": 'approvedBy',
+            "caption": lang["RESP_FOR_APPROVAL"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid4',
-            "alignment":    'center',
-            "dataField":    'planRevision',
-            "caption":      lang["PLAN_REVISION"],
+				"id": 'mdManufacturingPlanApprovalGrid4',
+            "alignment": 'center',
+            "dataField": 'planRevision',
+            "caption": lang["PLAN_REVISION"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid5',
-            "alignment":    'center',
-            "dataField":    'transactionCompleted',
-            "dataType":     'date',
-            "format":       'MM/dd/yyyy HH:mm',
-            "caption":      lang["TRANSACT_COMPLETE"],
+				"id": 'mdManufacturingPlanApprovalGrid5',
+            "alignment": 'center',
+            "dataField": 'transactionCompleted',
+            "dataType": 'date',
+            "format": 'MM/dd/yyyy HH:mm',
+            "caption": lang["TRANSACT_COMPLETE"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid6',
-            "alignment":    'center',
-            "dataField":    'transactedBy',
-            "caption":      lang["TRANSACTED_BY"],
+				"id": 'mdManufacturingPlanApprovalGrid6',
+            "alignment": 'center',
+            "dataField": 'transactedBy',
+            "caption": lang["TRANSACTED_BY"],
             "allowSorting": false
         },
         {
-				"id":	'mdManufacturingPlanApprovalGrid7',
-            "alignment":    'center',
-            "dataField":    'planApprovalStatus',
-            "caption":      lang["APPROVAL_STATUS"],
+				"id": 'mdManufacturingPlanApprovalGrid7',
+            "alignment": 'center',
+            "dataField": 'planApprovalStatus',
+            "caption": lang["APPROVAL_STATUS"],
             "allowSorting": false
         }
         ];

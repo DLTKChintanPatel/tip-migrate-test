@@ -66,6 +66,6 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
         // MIGRATION: Angular Router will be configured separately
         ComplaintHandlingRoutingModule,
         ComplaintHandlingComponent
-    ],
+    ]
 })
 export class ComplaintHandlingModule {}

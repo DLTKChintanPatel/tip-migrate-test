@@ -26,11 +26,11 @@ import { WorkOrderStepSpecCritUsageModule } from "./workOrderStepSpecCritUsage/w
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     component: WorkOrderStepSpecCritDetailModule
   }
 ])
-    ],
+    ]
   })
   class WorkOrderStepSpecificCriteriaModule { }
   

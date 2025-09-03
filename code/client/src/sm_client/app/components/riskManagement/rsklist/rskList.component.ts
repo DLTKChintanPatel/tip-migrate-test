@@ -25,32 +25,32 @@ import { CommonModule } from '@angular/common';
     templateUrl: './rskList.html',
     standalone: true,
     imports: [CommonModule, TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'rsk-list',
+    selector: 'rsk-list'
     
 })
 export class RskListComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
-    autoload: boolean;
+    queryArg: QueryBuilderConfig,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    rskListGridContainer: string;
-    rskListGenericName: string;
-    rskListGridConfig: TipGridConfig<RskListResultDTO>;
-    rskListGridHelper: GridHelper;
+    rskListGridContainer: string,
+    rskListGenericName: string,
+    rskListGridConfig: TipGridConfig<RskListResultDTO>,
+    rskListGridHelper: GridHelper,
     firstLoad: boolean;
     @ViewChild('rskListGrid') rskListGrid: GridComponent;
-    rskMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    rskMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    rskListGridData: any;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    rskListGridData: any,
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
@@ -59,16 +59,16 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
-                    "val":     this.domain.showDetail
+                    "label": 'SHOW_DETAIL',
+                    "val": this.domain.showDetail
                 }
             };
         this.queryArg = {
-            "queryType":    'RSK',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'RSK',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
         this.firstLoad = true;
         this.rskMapSource = null;
@@ -142,7 +142,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
             "mode": 'multiple'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -190,10 +190,9 @@ export class RskListComponent extends RiskManagementCommonController implements 
                         if (this.rskMapSource) {
                             this.rskMapSource.filter(this.filter ? this.filter : null);
                             this.rskMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                            this.domain.currentGridResults = this.rskMapSource.store() ? (this.rskMapSource.store() as any)_array.slice() : [];
+                            this.domain.currentGridResults = this.rskMapSource.store() ? (this.rskMapSource.store() as any)._array.slice() : [];
                             if (newFilter || newSortOptions) {
-                                this.rskMapSource.load()
-                                    .then((items) => {
+                                this.rskMapSource.load().then((items) => {
                                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedRskListRow) {
@@ -297,8 +296,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.rskListService.queryRskList( params )
-            .subscribe( data => {
+        this.rskListService.queryRskList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadRskList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.showWarningMessage(data.message);
@@ -323,7 +321,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     createMapSource(): void {
         this.rskMapSource = new DataSource( {
-            "store":    this.domain.originalRskGridData,
+            "store": this.domain.originalRskGridData,
             "paginate": false,
             "pageSize": 8
         } );

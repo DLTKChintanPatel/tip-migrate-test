@@ -34,18 +34,18 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     LoginIdFindFormComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    rskEscalationFormViewService: RskEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: RskEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRskEscalationRecord: any;
-    record: any;
-    vari: any[];
+    rskEscalationFormViewService: RskEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: RskEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRskEscalationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -81,14 +81,13 @@ export class RskEscalationFormView extends BaseComponentController implements On
                 rskRecord:      {
                     ...this.record
                 },
-                rskType:        this.domain.userData.rskType ? this.domain.userData.rskType : null,
-                rskNumber:      this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
-                nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
-                businessUnit:   this.userData.businessUnit,
-                selectedStatus: this.domain.userData.selectedStatus,
+                rskType: this.domain.userData.rskType ? this.domain.userData.rskType : null,
+                rskNumber: this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
+                nextEscDate: this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
+                businessUnit: this.userData.businessUnit,
+                selectedStatus: this.domain.userData.selectedStatus
             };
-            this.rskEscalationFormViewService.saveRskEscalationData(params)
-                .subscribe(data => {
+            this.rskEscalationFormViewService.saveRskEscalationData(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -105,7 +104,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     validateEscalationId(deffered) {
         if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
             let params : NcBaseDTO = {
-                loginId:      this.record.lastEscLoginid,
+                loginId: this.record.lastEscLoginid,
                 businessUnit: this.userData.businessUnit
             };
             this.rskEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
@@ -137,8 +136,8 @@ export class RskEscalationFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -146,8 +145,8 @@ export class RskEscalationFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -164,7 +163,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindFormComponent.showFindForm()
+        this.loginIdFindFormComponent.showFindForm();
     }
 
     loginIdFindFormClickOk(data) {

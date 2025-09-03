@@ -31,7 +31,7 @@ import { AssetInventory }  from './assetInventory.component';
         AssetInventoryQueryModule, AssetInventoryListModule,
         AssetNumberFindFormModule,
         AssetInventory
-    ],
+    ]
 })
   class AssetInventoryModule { }
   

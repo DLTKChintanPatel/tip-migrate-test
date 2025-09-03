@@ -29,22 +29,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DownloadModuleTypeSettingsComponent,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caTypeListService: CaTypeListService;
-    caTypeService: CaTypeService;
-    caTypeListGridContainer: string;
-    caTypeListGenericName: string;
-    caTypeGridData: any[];
-    caTypeGridDataSource: TipGridDataSource<any>;
-    domain: CaTypeDomain;
-    caTypeListCurrentGridConfig: TipGridConfig<any>;
-    caTypeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[];
-    userData: any;
+    caTypeListService: CaTypeListService,
+    caTypeService: CaTypeService,
+    caTypeListGridContainer: string,
+    caTypeListGenericName: string,
+    caTypeGridData: any[],
+    caTypeGridDataSource: TipGridDataSource<any>,
+    domain: CaTypeDomain,
+    caTypeListCurrentGridConfig: TipGridConfig<any>,
+    caTypeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -84,7 +84,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentCaTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -163,10 +163,10 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.caTypeGridResults = self.domain.mapSource.store()_array;
+                self.domain.caTypeGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.caTypeGridResults = items;
@@ -200,7 +200,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

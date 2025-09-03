@@ -8,7 +8,7 @@ import { FaiListComponent } from "./faiList.component";
 
     name: 'app.fai.failist',
     url: '/failist',
-    component: FaiListComponent,
+    component: FaiListComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

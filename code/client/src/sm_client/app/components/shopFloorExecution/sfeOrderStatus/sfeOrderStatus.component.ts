@@ -25,44 +25,44 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    ipInspectRecordDetailGridContainer: string;
-    ipInspectRecordDetailGridGenericName: string;
-    testInspectRecordDetailGridContainer: string;
-    testInspectRecordDetailGridGenericName: string;
-    nonconformanceGridContainer: string;
+    ipInspectRecordDetailGridContainer: string,
+    ipInspectRecordDetailGridGenericName: string,
+    testInspectRecordDetailGridContainer: string,
+    testInspectRecordDetailGridGenericName: string,
+    nonconformanceGridContainer: string,
     nonconformanceGridGenericName: string;
 
-    traceableConfigurationGridContainer: string;
-    traceableConfigurationGridGenericName: string;
-    ipInspectRecordDetailGridData: WOIPRecordsExtendedDTO[];
-    testInspectRecordDetailGridData: WOTIRecordsExtendedDTO[];
-    nonconformanceGridData: WONCRecordsDTO[];
+    traceableConfigurationGridContainer: string,
+    traceableConfigurationGridGenericName: string,
+    ipInspectRecordDetailGridData: WOIPRecordsExtendedDTO[],
+    testInspectRecordDetailGridData: WOTIRecordsExtendedDTO[],
+    nonconformanceGridData: WONCRecordsDTO[],
     traceableConfigurationGridData: WOTCRecordsDTO[];
 
-    traceableConfigurationGridConfig: TipGridConfig<WOTCRecordsDTO>;
-    nonconformanceGridConfig: TipGridConfig<WONCRecordsDTO>;
-    testInspectRecordDetailGridConfig: TipGridConfig<WOTIRecordsExtendedDTO>;
+    traceableConfigurationGridConfig: TipGridConfig<WOTCRecordsDTO>,
+    nonconformanceGridConfig: TipGridConfig<WONCRecordsDTO>,
+    testInspectRecordDetailGridConfig: TipGridConfig<WOTIRecordsExtendedDTO>,
     ipInspectRecordDetailGridConfig: TipGridConfig<WOIPRecordsExtendedDTO>;
 
-    traceableConfigurationGridHelper: GridHelper;
-    nonconformanceGridHelper: GridHelper;
-    testInspectRecordDetailGridHelper: GridHelper;
+    traceableConfigurationGridHelper: GridHelper,
+    nonconformanceGridHelper: GridHelper,
+    testInspectRecordDetailGridHelper: GridHelper,
     ipInspectRecordDetailGridHelper: GridHelper;
 
-    showCurrentOperationSelected: boolean;
-    displayIPInspectRecordDetailList: boolean;
-    displayTestInspectRecordDetailList: boolean;
-    displayNonconformanceList: boolean;
-    displayTraceableConfigurationList: boolean;
-    noListExpanded: boolean;
-    initializeGrids: boolean;
-    ipInspectRecordDetailListExpanded : boolean;
-    testInspectRecordDetailListExpanded : boolean;
-    nonconformanceListExpanded : boolean;
+    showCurrentOperationSelected: boolean,
+    displayIPInspectRecordDetailList: boolean,
+    displayTestInspectRecordDetailList: boolean,
+    displayNonconformanceList: boolean,
+    displayTraceableConfigurationList: boolean,
+    noListExpanded: boolean,
+    initializeGrids: boolean,
+    ipInspectRecordDetailListExpanded !: boolean;
+    testInspectRecordDetailListExpanded !: boolean;
+    nonconformanceListExpanded !: boolean;
     traceableConfigurationListExpanded : boolean;
 
     @ViewChild("ipInspectRecordDetailGrid") ipInspectRecordDetailDataGrid: GridComponent;

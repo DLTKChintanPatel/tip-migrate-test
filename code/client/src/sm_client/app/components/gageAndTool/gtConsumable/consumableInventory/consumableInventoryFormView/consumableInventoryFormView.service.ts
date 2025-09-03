@@ -8,7 +8,7 @@ import { GtInventorySaveUpdateRequestDTO } from 'src/sm_client/app/common/datase
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ConsumableInventoryFormViewService {

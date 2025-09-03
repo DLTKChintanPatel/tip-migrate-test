@@ -36,7 +36,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
   }
 ]),
         PartGroupToCommonCriteria
-    ],
+    ]
 })
 
  class PartGroupToCommonCritModule { }

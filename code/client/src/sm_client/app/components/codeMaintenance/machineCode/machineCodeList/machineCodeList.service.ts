@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MachineCodeListService {
@@ -14,34 +14,34 @@ export class MachineCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'machineCodeListGrid1',
+				"id": 'machineCodeListGrid1',
                 alignment: 'center',
                 dataField: 'machine',
-                caption:   lang['MACHINE']
+                caption: lang['MACHINE']
             },
             {
-				"id":	'machineCodeListGrid2',
+				"id": 'machineCodeListGrid2',
                 alignment: 'center',
                 dataField: 'machineDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
-				"id":	'machineCodeListGrid3',
+				"id": 'machineCodeListGrid3',
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang['BUSINESS_UNIT']
+                caption: lang['BUSINESS_UNIT']
             },
             {
-				"id":	'machineCodeListGrid4',
+				"id": 'machineCodeListGrid4',
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
-				"id":	'machineCodeListGrid5',
+				"id": 'machineCodeListGrid5',
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption:   lang['DATE_REVISED']
+                caption: lang['DATE_REVISED']
             }
         ];
         return columns;

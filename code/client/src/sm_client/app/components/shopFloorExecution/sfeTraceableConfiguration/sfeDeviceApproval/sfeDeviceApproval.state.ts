@@ -8,11 +8,11 @@ import { DeviceApproval } from "../../../traceableConfiguration/deviceApproval/d
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval',
   url:  '/sfedeviceapproval',
-  component: DeviceApproval,
+  component: DeviceApproval
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { DeviceApproval } from "../../../traceableConfiguration/deviceApproval/d
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfedeviceapproval'])
+// this.router.navigate(['/sfedeviceapproval']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTcDeviceApproval')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTcDeviceApproval')]);

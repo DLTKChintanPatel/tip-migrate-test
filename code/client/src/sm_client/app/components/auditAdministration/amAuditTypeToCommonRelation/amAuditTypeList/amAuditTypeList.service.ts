@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AmAuditTypeListService {
@@ -13,19 +13,19 @@ export class AmAuditTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'amAuditTypeListGrid1',
+				"id": 'amAuditTypeListGrid1',
             alignment: 'center',
             dataField: 'auditTypeCode',
             caption: lang["AUDIT_TYPE"]
           }, 
           {
-				"id":	'amAuditTypeListGrid2',
+				"id": 'amAuditTypeListGrid2',
               alignment: 'center',
               dataField: 'typeDesc',
               caption: lang["DESCRIPTION"]
           }, 
           {
-				"id":	'amAuditTypeListGrid3',
+				"id": 'amAuditTypeListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
               caption: lang["BUSINESS_UNIT"]

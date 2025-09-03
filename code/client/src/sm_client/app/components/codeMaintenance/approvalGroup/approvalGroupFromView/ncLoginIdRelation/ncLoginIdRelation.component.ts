@@ -41,27 +41,27 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class NcLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, NcLoginIdRelationService> {
 
-    domain: ApprovalGroupDomain;
-    relationService: NcLoginIdRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: GApprGroupsToLoginRel;
-    selectedRelationOriginalData: GApprGroupsToLoginRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: GApprGroupsToLoginRel[];
-    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    relationDataEdited: boolean;
-    appliesToModule: string;
-    multiSelectFindForm: boolean;
-    gridKey: GApprGroupsToLoginRel;
-    oldRecord: GApprGroupsToLoginRel;
-    loginIdLookUp: FindFormLoginIdDTO;
+    domain: ApprovalGroupDomain,
+    relationService: NcLoginIdRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: GApprGroupsToLoginRel,
+    selectedRelationOriginalData: GApprGroupsToLoginRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: GApprGroupsToLoginRel[],
+    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    relationDataEdited: boolean,
+    appliesToModule: string,
+    multiSelectFindForm: boolean,
+    gridKey: GApprGroupsToLoginRel,
+    oldRecord: GApprGroupsToLoginRel,
+    loginIdLookUp: FindFormLoginIdDTO,
     newRec: number;
 
     @ViewChild("ncLoginIdRelationGrid") dataGrid: GridComponent;
@@ -148,8 +148,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                 "module":        this.appliesToModule
             };
 
-            this.relationService.getRelationRecordList(params)
-            .subscribe(data => {
+            this.relationService.getRelationRecordList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -176,7 +175,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
 
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel;
             ApprovalGroupDomain, NcLoginIdRelationService>(this, gridColumns, this.domain);
     
         gridConfig.onCellClick = (e) => {
@@ -256,7 +255,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
             "appliesToApprovals": "F",
-            "appliesToDashboard": "F",
+            "appliesToDashboard": "F"
         };
         return params;
     }

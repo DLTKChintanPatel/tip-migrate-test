@@ -9,8 +9,8 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export class FactoryToDispositionRelationCommonController extends BaseComponentController {
-    domain: FactoryToDispositionRelationDomain;
-    factoryToDispositionRelationService: FactoryToDispositionRelationService;
+    domain: FactoryToDispositionRelationDomain,
+    factoryToDispositionRelationService: FactoryToDispositionRelationService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
@@ -34,12 +34,11 @@ export class FactoryToDispositionRelationCommonController extends BaseComponentC
             return Promise.resolve(false);
         } else {
             let params: FactoryListRequestDTO = {
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
-                "factoryCode":  factoryData.factoryCode,
-                "queryLbu":     this.domain.userData.usingChildren
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit !: this.userData.businessUnit;
+                "factoryCode": factoryData.factoryCode,
+                "queryLbu": this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.factoryToDispositionRelationService.getFactoryDispCommentsData(params))
-                .then(data => {
+            return firstValueFrom(this.factoryToDispositionRelationService.getFactoryDispCommentsData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

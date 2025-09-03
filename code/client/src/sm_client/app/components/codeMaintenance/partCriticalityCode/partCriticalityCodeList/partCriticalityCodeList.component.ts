@@ -28,21 +28,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    partCriticalityCodeListService: PartCriticalityCodeListService;
-    angularDataService: AngularDataService;
-    domain: PartCriticalityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[]
+    partCriticalityCodeListService: PartCriticalityCodeListService,
+    angularDataService: AngularDataService,
+    domain: PartCriticalityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
 
-    partCriticalityCodeRowData: any;
-    partCriticalityCodeGridData: any[];
-    partCriticalityCodeGridConfig: TipGridConfig<any>;
-    partCriticalityCodeGridContainer: string;
+    partCriticalityCodeRowData: any,
+    partCriticalityCodeGridData: any[],
+    partCriticalityCodeGridConfig: TipGridConfig<any>,
+    partCriticalityCodeGridContainer: string,
     partCriticalityCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    partCriticalityGridHelper: GridHelper;
-    partCriticalityGridDataSource: TipGridDataSource<any>
+    partCriticalityGridHelper: GridHelper,
+    partCriticalityGridDataSource: TipGridDataSource<any>,
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeList", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
@@ -80,7 +80,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -128,7 +128,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
                 forceSelection: true
             });
             this.partCriticalityGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.partCriticalityGridDataSource.storeState(e.component, this.domain.setPartCriticalityGridState.bind(this.domain));
@@ -137,7 +137,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess(); 
@@ -148,7 +148,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         };
 
         gridConfig.stateStoring = this.partCriticalityGridHelper.initGridStateStoring(this.domain.getPartCriticalityGridState());
-        gridConfig.toolbar = this.partCriticalityGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.partCriticalityGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

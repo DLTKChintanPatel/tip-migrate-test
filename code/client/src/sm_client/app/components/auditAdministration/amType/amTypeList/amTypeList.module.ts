@@ -23,7 +23,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
   }
 ]),
         AmTypeListComponent
-    ],
+    ]
 })
 class AmTypeListModule {};
 

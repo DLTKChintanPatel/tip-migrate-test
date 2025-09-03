@@ -51,46 +51,46 @@ import { FormsModule } from '@angular/forms';
         GridComponent,
         TipAttachmentBarComponent,
         TipConditionFormatComponent
-    ],
+    ]
     
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    viewAllocationsListService: ViewAllocationsListService;
-    domain: ViewAllocationsDomain;
-    currentDate: Date;
-    gridContainer: string;
-    gridGenericName: string;
-    mapSource: DataSource;
-    viewAllocationsGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
-    viewAllocationsListGridHelper: GridHelper;
+    viewAllocationsListService: ViewAllocationsListService,
+    domain: ViewAllocationsDomain,
+    currentDate: Date,
+    gridContainer: string,
+    gridGenericName: string,
+    mapSource: DataSource,
+    viewAllocationsGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>,
+    viewAllocationsListGridHelper: GridHelper,
     viewAllocationsRowData: ViewAllocationDTO;
     @ViewChild('viewAllocationsListGrid') viewAllocationsListGrid: GridComponent;
-    materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
-    currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
-    viewOverrideAttachSettings: TipAttachmentSettings; 
-    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings; 
-    viewAllocChangeAttachmentSettings: TipAttachmentSettings; 
-    materialExpViewOverGridContainer: string;
-    materialExpViewOverGridGenericName: string;
-    viewAllocationsMassUpdateGridGenericName: string;
+    materialExpirViewOverrideGridData: MaterialExpirSupOverride[],
+    currentSelectedViewOverrideRecord: MaterialExpirSupOverride,
+    viewOverrideAttachSettings: TipAttachmentSettings,
+    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings,
+    viewAllocChangeAttachmentSettings: TipAttachmentSettings,
+    materialExpViewOverGridContainer: string,
+    materialExpViewOverGridGenericName: string,
+    viewAllocationsMassUpdateGridGenericName: string,
     viewAllocationsMassUpdateGridContainer: string;
     selectedRowsDataForMassUpdate = [];
-    newShelfLifeExpirationDate: Date;
-    newRoomTempExpirationDate: Date;
-    newCoolerExpirationDate: Date;
-    newMatHandLifeExpirationDate: Date;
-    newShelfLifeWipExpirationDate: Date;
-    newRemainingRoomMinutes: number;
-    newRemainingCoolerMinutes: number;
-    newRemainingHandlingLifeMinutes: number;
-    newHandlingLifeExpirationDate: Date;
-    massAttachmentGrp: number;
-    changeCommentsText: string;
-    massCommentsText: string;
-    viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
+    newShelfLifeExpirationDate: Date,
+    newRoomTempExpirationDate: Date,
+    newCoolerExpirationDate: Date,
+    newMatHandLifeExpirationDate: Date,
+    newShelfLifeWipExpirationDate: Date,
+    newRemainingRoomMinutes: number,
+    newRemainingCoolerMinutes: number,
+    newRemainingHandlingLifeMinutes: number,
+    newHandlingLifeExpirationDate: Date,
+    massAttachmentGrp: number,
+    changeCommentsText: string,
+    massCommentsText: string,
+    viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>,
     viewAllocationsMassUpdateGridHelper: GridHelper;
     @ViewChild('viewAllocMassUpdateGrid') viewAllocationsMassUpdateGrid: GridComponent;
-    matAllocOvrrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
+    matAllocOvrrideGridConfig: TipGridConfig<MaterialExpirSupOverride>,
     matAllocOvrrideGridHelper: GridHelper;
     @ViewChild('viewOverrideGrid') matAllocOvrrideGrid: GridComponent;
 
@@ -114,10 +114,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.domain.queryArg = {
-            "queryType":    'IM_VIEW_ALLOC',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     false
+            "queryType": 'IM_VIEW_ALLOC',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": false
         };
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.updateGridRow();
@@ -183,8 +183,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             let screenName = "viewAllocation";
             let params : WOMaterialInfoRequestDTO = {
                 "parentWorkOrderList": parentWorkOrderList,
-                "screenName":          screenName,
-                "rStatus":             "A"
+                "screenName": screenName,
+                "rStatus": "A"
             };
             return params;
         } else {
@@ -291,18 +291,18 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         gridConfig.toolbar = this.viewAllocationsListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
-        }));
+        });
         return gridConfig;
     }
 
     getTcmImSetup(e: any): void  {
             let params: ModuleSetupRequestDTO = {
-                "businessUnit":  this.userData.businessUnit,
-                "moduleType":    'TCM'
+                "businessUnit": this.userData.businessUnit,
+                "moduleType": 'TCM'
             };
             let self = this;
             this.viewAllocationsListService.getModuleSetupData(params).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data) {
                     self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
     
@@ -343,7 +343,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
                 this.mapSource = new DataSource({
-                    "store":    this.domain.currentGridResults,
+                    "store": this.domain.currentGridResults,
                     "paginate": false
                 });
             }
@@ -352,27 +352,27 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     initAttachmentBars() {
         this.viewAllocChangeAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "TCM",
+            "isViewOnly": true,
+            "moduleType": "TCM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord? this.domain.currentSelectedRecord.attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord? this.domain.currentSelectedRecord.attachmentGrp : 0,
+            "viewingDoc": false
         };
 
         this.viewOverrideAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         
         this.setupAttachBars(this.viewAllocChangeAttachmentSettings);
@@ -382,15 +382,15 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     initMassUpdateAttachmentBar() {
 
         this.viewAllocMassUpdateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TCM",
+            "isViewOnly": false,
+            "moduleType": "TCM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.viewAllocMassUpdateAttachmentSettings);
@@ -407,10 +407,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
         gridConfig.scrolling = {
             "mode": 'infinite',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 200;
 
@@ -437,11 +437,11 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.materialExpirViewOverrideGridData = [];
         this.viewOverrideAttachSettings.attachmentGrp = 0;
         let params : MaterialExpirSupOverrideRequestDTO = {
-            "modLinkFrom":  "TCM_MAT_ALLOC",
+            "modLinkFrom": "TCM_MAT_ALLOC",
             "businessUnit": this.userData.businessUnit
         };
         params.matAllocSnsnList = this.domain.currentSelectedRecordList.map(row => {
-            return row.imMaterialAllocationPk;
+            return row.imMaterialAllocationPk
         });
         this.viewAllocationsListService.getMaterialExpirViewOverrideList(params).subscribe(res => {
             if (res.message) {
@@ -468,10 +468,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         };
         viewAllocationsrMassUpdateListGridConfig.scrolling = {
             "mode": 'infinite',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         viewAllocationsrMassUpdateListGridConfig.columnAutoWidth = true;
         
@@ -503,7 +503,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     allowMassUpdate () {
-        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0)  
+        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0);)
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }
 
@@ -522,19 +522,19 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     massUpdateClickOk(): void {
         let params: TCMViewAllocationMassUpdateRequestDTO = {
-            "newShelfLifeExpirationDate":       dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
-            "newRoomTempExpirationDate":        dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
-            "newCoolerExpirationDate":          dateToFrmtDateDetailedWithoutAmPm(this.newCoolerExpirationDate),
-            "newMatHandLifeExpirationDate":     dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
-            "newShelfLifeWipExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
-            "newRemainingRoomMinutes":          this.newRemainingRoomMinutes,
-            "newRemainingCoolerMinutes":        this.newRemainingCoolerMinutes,
-            "businessUnit":                     this.userData.businessUnit,
+            "newShelfLifeExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
+            "newRoomTempExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
+            "newCoolerExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newCoolerExpirationDate),
+            "newMatHandLifeExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
+            "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
+            "newRemainingRoomMinutes": this.newRemainingRoomMinutes,
+            "newRemainingCoolerMinutes": this.newRemainingCoolerMinutes,
+            "businessUnit": this.userData.businessUnit,
             "imMaterialAllocationPkList":       this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk),
-            "massComments":                     this.massCommentsText ? removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-            "attachmentGroup":                  this.massAttachmentGrp,
-            "newHandlingLifeExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newHandlingLifeExpirationDate),
-            "newRemainingHandlingLifeMinutes":  this.newRemainingHandlingLifeMinutes
+            "massComments": this.massCommentsText ? removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+            "attachmentGroup": this.massAttachmentGrp,
+            "newHandlingLifeExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newHandlingLifeExpirationDate),
+            "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes
         };
         if (this.isAnyMassUpdateModalHeaderPopulated()) {
             this.viewAllocationsListService.massUpdateViewAllocationList(params).subscribe( data => {
@@ -599,13 +599,12 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     getMemo(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentMtsn && this.domain.currentSelectedRecord.commentMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      'A',
-                "mtsn":         this.domain.currentSelectedRecord.commentMtsn,
-                "moduleType":   'TCM',
+                "rStatus": 'A',
+                "mtsn": this.domain.currentSelectedRecord.commentMtsn,
+                "moduleType": 'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.viewAllocationsListService.getMemo(params)
-                .subscribe(data => {
+            this.viewAllocationsListService.getMemo(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -629,10 +628,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                     this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType:    this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit:  this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
-                        seqSuppNum:    prevRow.inventoryItemNumber,
-                        partAssetNum:  prevRow.partNumber,
+                        moduleType: this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
+                        businessUnit: this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum: prevRow.inventoryItemNumber,
+                        partAssetNum: prevRow.partNumber,
                         attachBarName: "Change Comments"
                     });
                 }

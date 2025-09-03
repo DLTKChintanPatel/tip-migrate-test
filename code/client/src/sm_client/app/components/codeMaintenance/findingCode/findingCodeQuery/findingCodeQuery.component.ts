@@ -25,11 +25,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],  })
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeQueryService: FindingCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FindingCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    findingCodeQueryService: FindingCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FindingCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService);
@@ -52,23 +52,22 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "includeChild": false,
-            "active":       true
+            "active": true
         };
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: FindingCodeListRequestDTO = {
-            "findingCode":              this.domain.userData.findingCode,
-            "findingCodeDesc":          this.domain.userData.findingCodeDesc,
-            "isReplacementFinding":     this.domain.userData.isReplacementFinding == null ? null : (this.domain.userData.isReplacementFinding == true ? "T" : "F"),
-            "isDfltReplacementFinding": this.domain.userData.isDfltReplacementFinding == null ? null : (this.domain.userData.isDfltReplacementFinding == true ? "T" : "F"),
-            "RStatus":                  this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "queryLbu":                 this.domain.userData.includeChild
+            "findingCode": this.domain.userData.findingCode,
+            "findingCodeDesc": this.domain.userData.findingCodeDesc,
+            "isReplacementFinding":     this.domain.userData.isReplacementFinding == null ? null : (this.domain.userData.isReplacementFinding == true ? "T" !: "F");
+            "isDfltReplacementFinding": this.domain.userData.isDfltReplacementFinding == null ? null : (this.domain.userData.isDfltReplacementFinding == true ? "T" !: "F");
+            "RStatus":                  this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.includeChild
         };
-        this.findingCodeQueryService.getFindingCodeList( params )
-            .subscribe( data => {
+        this.findingCodeQueryService.getFindingCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'findingCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = data.message;
@@ -84,7 +83,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodelist')]);
                 }
             } );
     }

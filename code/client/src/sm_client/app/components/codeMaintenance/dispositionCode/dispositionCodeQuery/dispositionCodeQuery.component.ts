@@ -29,9 +29,9 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DispositionCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DispositionCodeDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -56,21 +56,20 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "disCode":               this.domain.userData.disCode,
-            "disLongDesc":           this.domain.userData.disLongDesc,
-            "rStatus":               this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit,
-            "mrpDisCode":            this.domain.userData.mrpDisCode,
+            "disCode": this.domain.userData.disCode,
+            "disLongDesc": this.domain.userData.disLongDesc,
+            "rStatus":               this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "mrpDisCode": this.domain.userData.mrpDisCode,
             "forceFailChain":        prepareCheckboxParams(this.domain.userData, 'forceFailChain'),
             "forcePopupComplete":    prepareCheckboxParams(this.domain.userData, 'forcePopupComplete'),
             "promptForConfigUpdate": prepareCheckboxParams(this.domain.userData, 'promptForConfigUpdate'),
             "deviceHistoryCheck":    prepareCheckboxParams(this.domain.userData, 'deviceHistoryCheck'),
             "useForRework":          prepareCheckboxParams(this.domain.userData, 'useForRework'),
             "markNoNaAppr":          prepareCheckboxParams(this.domain.userData, 'markNoNaAppr'),
-            "queryLbu":              this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.dispositionCodeQueryService.findDispositionCodeList(params)
-            .subscribe( data => {
+        this.dispositionCodeQueryService.findDispositionCodeList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'dispositionCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

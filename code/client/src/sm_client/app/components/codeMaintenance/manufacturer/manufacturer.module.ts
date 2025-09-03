@@ -21,7 +21,7 @@ import { Manufacturer } from './manufacturer.component';
         ManufacturerFormViewModule,
         ManufacturerListModule,
         Manufacturer
-    ],
+    ]
 })
 
 export class ManufacturerModule { };

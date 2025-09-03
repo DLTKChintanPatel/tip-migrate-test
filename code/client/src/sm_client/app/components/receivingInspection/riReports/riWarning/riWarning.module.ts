@@ -21,7 +21,7 @@ import { RiWarning } from './riWarning.component';
         RiWarningRecipientModule,
         GenericCodeMaintenanceTabsModule,
         RiWarning
-    ],
+    ]
 })
 export class RiWarningModule {}
 

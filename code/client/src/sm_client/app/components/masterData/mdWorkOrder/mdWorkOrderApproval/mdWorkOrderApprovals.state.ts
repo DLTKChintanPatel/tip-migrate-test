@@ -9,7 +9,7 @@ import { MdWorkOrderApprovalsComponent } from "./mdWorkOrderApprovals.component"
 
   name: "app.masterdata.mdworkorder.mdworkorderapprovals",
   url: "/mdworkorderapprovals",
-  component: MdWorkOrderApprovalsComponent,
+  component: MdWorkOrderApprovalsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -27,7 +27,7 @@ import { CommonModule } from "@angular/common";
   }
 ]),
         AmTypeEscalationComponent
-    ],
+    ]
 })
 class AmTypeEscalationModule {};
 

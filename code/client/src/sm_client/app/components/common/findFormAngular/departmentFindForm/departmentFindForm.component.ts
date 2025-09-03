@@ -31,10 +31,10 @@ export class DepartmentFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<DepartmentFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -48,16 +48,16 @@ export class DepartmentFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'departmentFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,22 +66,22 @@ export class DepartmentFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption":   this.lang.DEPARTMENT_CODE
+                "caption": this.lang.DEPARTMENT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNumber',
-                "caption":   this.lang.DEPARTMENT_NUMBER
+                "caption": this.lang.DEPARTMENT_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptName',
-                "caption":   this.lang.DEPARTMENT_NAME
+                "caption": this.lang.DEPARTMENT_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -92,10 +92,10 @@ export class DepartmentFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : FindFormDepartmentListRequestDTO = {
-            "deptNumber":   this.findFormData?.departmentNumber ? this.findFormData.departmentNumber : null,
+            "deptNumber": this.findFormData?.departmentNumber ? this.findFormData.departmentNumber : null,
             "businessUnit": this.userData.businessUnit,
-            "deptCode":     this.findFormData?.department ? this.findFormData.department : null,
-            "deptName":     this.findFormData?.departmentName ? this.findFormData.departmentName : null
+            "deptCode": this.findFormData?.department ? this.findFormData.department : null,
+            "deptName": this.findFormData?.departmentName ? this.findFormData.departmentName : null
         };
 
         this.angularDataService.getDepartmentList(params).subscribe(data => {
@@ -110,7 +110,7 @@ export class DepartmentFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

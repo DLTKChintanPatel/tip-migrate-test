@@ -25,25 +25,25 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {
 
-    domain: ApqTypeDomain;
-    relationService: ApqTypeRelProcessReportService;
-    selectedRelationIndex: number;
-    selectedRelation: ApqTypeRptTypeRel;
-    selectedRelationOriginalData: ApqTypeRptTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: ApqTypeRptTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<ApqTypeRptTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: ApqTypeDomain,
+    relationService: ApqTypeRelProcessReportService,
+    selectedRelationIndex: number,
+    selectedRelation: ApqTypeRptTypeRel,
+    selectedRelationOriginalData: ApqTypeRptTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: ApqTypeRptTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<ApqTypeRptTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     processReportList: ApqProcessReport[];
     @ViewChild("apqTypeRelProcessReportGrid") dataGrid: GridComponent;
 
@@ -134,7 +134,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     getGridConfig() {
         var self = this;
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel;
             ApqTypeDomain, ApqTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

@@ -76,7 +76,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
       "showColumnGrandTotals": false,
       "showRowGrandTotals": false,
       "showRowTotals": false,
-      "showColumnTotals": false,
+      "showColumnTotals": false
     }
   }
 
@@ -90,7 +90,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
   showPivotGrid() {
     showModal(this.pivotGridModal.nativeElement)
     setTimeout(() => {
-      this.chart.instance.render()
+      this.chart.instance.render();
     }, 10);
   }
 

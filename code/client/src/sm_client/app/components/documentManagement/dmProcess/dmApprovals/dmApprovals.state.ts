@@ -8,7 +8,7 @@ import { DmApprovals } from "./dmApprovals.component";
 
     name: "app.documentmanagement.dmprocess.dmapprovals",
     url: "/dmapprovals",
-    component: DmApprovals,
+    component: DmApprovals
 };*/
 
 // Angular Router equivalent configured in routing modules

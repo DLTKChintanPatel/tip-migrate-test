@@ -12,7 +12,7 @@ import { SmGeneralComponent } from "./smGeneral.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SmGeneralComponent } from "./smGeneral.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/smgeneral'])
+// this.router.navigate(['/smgeneral']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smGeneral')])
+// this.router.navigate([this.navigationService.getRouteForState('smGeneral')]);

@@ -12,7 +12,7 @@ import {ConsumableItemList} from './consumableItemList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ConsumableItemList} from './consumableItemList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/consumableitemlist'])
+// this.router.navigate(['/consumableitemlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('consumableItemList')])
+// this.router.navigate([this.navigationService.getRouteForState('consumableItemList')]);

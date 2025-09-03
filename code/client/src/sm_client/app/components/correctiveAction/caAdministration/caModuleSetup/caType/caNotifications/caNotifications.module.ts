@@ -24,6 +24,6 @@ import { CaNotificationModule } from "./notification/notification.module";
         // TODO: CaEscalationModule commented out - module not found
         ,
         CaTypeNotifications
-    ],
+    ]
 })
 export class CaTypeNotificationsModule { }

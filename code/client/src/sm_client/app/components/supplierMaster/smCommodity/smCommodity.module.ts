@@ -27,6 +27,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 ]),
         SmCommodityComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmCommodityModule {}

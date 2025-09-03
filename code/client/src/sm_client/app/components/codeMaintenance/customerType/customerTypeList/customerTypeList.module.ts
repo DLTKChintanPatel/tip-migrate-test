@@ -21,7 +21,7 @@ import { CommonModule } from "@angular/common";
   }
 ]),
         CustomerTypeList
-    ],
+    ]
 })
 
 export class CustomerTypeListModule {}

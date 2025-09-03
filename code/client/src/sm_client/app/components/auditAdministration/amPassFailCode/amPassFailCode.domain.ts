@@ -14,11 +14,11 @@ const AP = new WeakMap();
 export type AmPassFailCodeDomainEventTypes =  DomainEventTypes;
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmPfCodes, AmPassFailCodeDomainEventTypes> {
-    active: boolean;
+    active: boolean,
     queryData: {
         usingChildren: boolean,
         [key: string]: any;
@@ -27,24 +27,24 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         usingChildren: boolean,
         [key: string]: any;
     };
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: any;
-    currentRecordIndex: number;
-    currentRowIndex: any;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    gridSettings: any;
-    currentAmPfRecord: any;
-    recordChanged: boolean;
-    notCurBU: boolean;
-    currentGridResults: (AmPfCodes) [];
-    currentSelectedRecord: AmPfCodes;
-    originalGridData: (AmPfCodes) [];
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: any,
+    currentRecordIndex: number,
+    currentRowIndex: any,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    gridSettings: any,
+    currentAmPfRecord: any,
+    recordChanged: boolean,
+    notCurBU: boolean,
+    currentGridResults: (AmPfCodes) [],
+    currentSelectedRecord: AmPfCodes,
+    originalGridData: (AmPfCodes) [],
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     statusOptions: { id: string; name: string; }[];
 
     constructor() {
@@ -155,9 +155,9 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "rstatus":              'A',
-            "revisedBy":            userData.loginId
+            "businessUnit": userData.businessUnit,
+            "rstatus": 'A',
+            "revisedBy": userData.loginId
         };
     }
 

@@ -31,11 +31,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByPoLineNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByPoLineNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -80,14 +80,13 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
         }
 
         let params : RiPriorityListRequestDTO = {
-            poNumber:             this.domain.userData.poNumber,
-            lineNumber:           this.domain.userData.lineNumber,
-            inspPriority:         this.domain.userData.inspPriority,
-            businessUnit:         this.userData.businessUnit,
+            poNumber: this.domain.userData.poNumber,
+            lineNumber: this.domain.userData.lineNumber,
+            inspPriority: this.domain.userData.inspPriority,
+            businessUnit: this.userData.businessUnit,
             onlyWithPoLineNumber: true
         };
-        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
-            .subscribe( data => {
+        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params ).subscribe( data => {
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {EventLocationListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EventLocationQueryService {
@@ -16,7 +16,7 @@ export class EventLocationQueryService {
   }
 
   getEventLocationList(params: EventLocationListRequestDTO) {
-    return this.angularDataService.getEventLocationListForCodeMaintenance(params)
+    return this.angularDataService.getEventLocationListForCodeMaintenance(params);
         .pipe(map(response => response.body));
   }
 }

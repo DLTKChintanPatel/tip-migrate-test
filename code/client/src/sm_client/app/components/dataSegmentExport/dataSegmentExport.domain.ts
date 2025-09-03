@@ -25,11 +25,11 @@ export interface DataSegmentExportDTOExtendedType extends DataSegmentExportDTO {
     providedIn: 'root'
 })
 export class DataSegmentExportDomain extends EventQueueService<DataSegmentExportDomainEventType, any> implements DomainInterface {
-    userData: any;
-    currentRecordIndex: number;
-    currentSelectedRecord: DataSegmentExportDTOExtendedType;
-    queryArg: QueryBuilderConfig;
-    dataSegmentExportListGridData: DataSegmentExportDTOExtendedType[];
+    userData: any,
+    currentRecordIndex: number,
+    currentSelectedRecord: DataSegmentExportDTOExtendedType,
+    queryArg: QueryBuilderConfig,
+    dataSegmentExportListGridData: DataSegmentExportDTOExtendedType[],
     dataSegmentExportListGridDataResult: DataSegmentExportDTOExtendedType[];
 
     constructor () {

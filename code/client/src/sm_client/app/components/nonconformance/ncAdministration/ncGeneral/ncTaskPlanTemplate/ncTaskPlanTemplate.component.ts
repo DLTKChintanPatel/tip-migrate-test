@@ -19,12 +19,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    vari: any[],
     domain: NcTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -50,10 +50,9 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
     deleteSelectedRecord() {
         let params: NcTaskPlanTemplateNameDeleteRequestDTO = {
             "ncTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.ncTaskPlanTemplateUppPk,
-            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn
         };
-        this.ncTaskPlanTemplateService.deleteTaskPlanUpperData(params)
-            .subscribe(() => {
+        this.ncTaskPlanTemplateService.deleteTaskPlanUpperData(params).subscribe(() => {
                 this.headerButtonRowComponent.removeFromGrid();
             });
     }

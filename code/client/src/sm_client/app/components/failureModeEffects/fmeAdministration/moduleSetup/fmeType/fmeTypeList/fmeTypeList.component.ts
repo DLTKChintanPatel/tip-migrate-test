@@ -30,11 +30,11 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTypeListGridHelper: GridHelper;
-    fmeTypeListGridContainer: string;
-    fmeTypeListGenericName: string;
-    fmeTypeRowData: FmeTypeExtendedType;
-    isFilteredOrSorted: boolean;
+    fmeTypeListGridHelper: GridHelper,
+    fmeTypeListGridContainer: string,
+    fmeTypeListGenericName: string,
+    fmeTypeRowData: FmeTypeExtendedType,
+    isFilteredOrSorted: boolean,
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
@@ -133,7 +133,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -156,7 +156,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 }
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.fmeTypeGridResults = (this.domain.mapSource.store() as any)_array.slice();
+                this.domain.fmeTypeGridResults = (this.domain.mapSource.store() as any)._array.slice();
                 if (filter || sortOptions || this.isFilteredOrSorted) {
                     this.isFilteredOrSorted = filter || sortOptions;
                     this.domain.mapSource.load().then((items) => {
@@ -187,7 +187,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]))
+                    this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]);
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.indexOf(e.data);

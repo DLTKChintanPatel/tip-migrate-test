@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EnvironmentListService {
@@ -14,36 +14,36 @@ export class EnvironmentListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'environmentListGrid1',
+				"id": 'environmentListGrid1',
               alignment: 'center',
               dataField: 'environment',
-              caption:   lang['ENVIRONMENT_HEADER']
+              caption: lang['ENVIRONMENT_HEADER']
           },
           {
-				"id":	'environmentListGrid2',
+				"id": 'environmentListGrid2',
               alignment: 'center',
               dataField: 'environmentDesc',
-              caption:   lang['DESCRIPTION']
+              caption: lang['DESCRIPTION']
           },
           {
-				"id":	'environmentListGrid3',
+				"id": 'environmentListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT']
+              caption: lang['BUSINESS_UNIT']
           },
           {
-				"id":	'environmentListGrid4',
+				"id": 'environmentListGrid4',
               alignment: 'center',
               dataField: 'revisedBy',
-              caption:   lang['REVISED_BY']
+              caption: lang['REVISED_BY']
           },
           {
-				"id":	'environmentListGrid5',
+				"id": 'environmentListGrid5',
               alignment: 'center',
-              dataType:  'date',
+              dataType: 'date',
               dataField: 'dateRevised',
-              format:    'MM/dd/yyyy HH:mm:ss',
-              caption:   lang['DATE_REVISED']
+              format: 'MM/dd/yyyy HH:mm:ss',
+              caption: lang['DATE_REVISED']
           }
       ];
         return columns;

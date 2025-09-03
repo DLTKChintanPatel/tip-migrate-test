@@ -42,21 +42,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{
-    queryBuildService: QueryBuildService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    purchasingDetailService: PurchasingDetailService
-    siteCodeArray: string[];
-    purchaseData: any;
-    partNumberMRUValues: any;
-    supplierMRUValues: any;
-    commodityCodeMRUValues: any;
-    poLineStatus: any;
-    purchaseType: any;
-    transactionStatusMap: any;
+    queryBuildService: QueryBuildService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    purchasingDetailService: PurchasingDetailService,
+    siteCodeArray: string[],
+    purchaseData: any,
+    partNumberMRUValues: any,
+    supplierMRUValues: any,
+    commodityCodeMRUValues: any,
+    poLineStatus: any,
+    purchaseType: any,
+    transactionStatusMap: any,
     partNumber: any;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -146,18 +146,18 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     setLanguageAfterInit() {
         this.poLineStatus = {
-            "":  this.vari[0].BLANK,
+            ""!: this.vari[0].BLANK;
             "O": this.vari[0].OPEN,
             "C": this.vari[0].CLOSE,
             "V": this.vari[0].VD
         };
         this.purchaseType = {
-            "":  this.vari[0].BLANK,
+            ""!: this.vari[0].BLANK;
             "O": this.vari[0].PURCHASE_ORDER,
-            "S": this.vari[0].PURCHASE_SCHEDULE,
+            "S": this.vari[0].PURCHASE_SCHEDULE
         };
         this.transactionStatusMap = {
-            "":  this.vari[0].BLANK,
+            ""!: this.vari[0].BLANK;
             "R": this.vari[0].REPROCESS,
             "C": this.vari[0].CLOSED
         };
@@ -191,9 +191,9 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":      userData.loginId,
+            "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber
+            "partNumber": this.partNumber
         };
     }
 
@@ -201,10 +201,10 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         if (this.purchaseData && this.purchaseData.supplierSearch) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.purchaseData.supplierSearch
+                "supplier": this.purchaseData.supplierSearch
             };
             this.queryBuildService.getSupplierName(params).subscribe(data => {
-                this.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeArray = data.siteCodeList ? data.siteCodeList !: [];
                 this.siteCodeArray.sort();
             });
         }
@@ -242,7 +242,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     openCommodityFindForm() {
         this.commodityFindForm.loadComponent().then(component => {
-            component.showFindForm(false)
+            component.showFindForm(false);
         })
     }
 

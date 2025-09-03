@@ -23,33 +23,33 @@ export interface GVendorSitesExt extends GVendorSites {
     supplier?: string;
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListResultDTO, SmDomainEvents> implements DomainInterface {
-    smResults: any;
-    smRecords: SupplierListResultDTOExt;
-    smPwadmin: SrPwadmin;
-    dmPwadmin: DmPwadmin;
-    query: QueryBuilderQueryType;
-    currentSiteCode: string;
-    supplierSelected: boolean;
-    supplierReadOnly: boolean;
-    rwChange: boolean;
-    dataEdited: boolean;
-    isCreating: boolean;
-    srSetup: SrSetup;
-    originalSrSetup: SrSetup;
-    selectedSrCategoryForNewSmRecord: SrSetup;
-    currentSupplier: SupplierListResultDTOExt;
-    currentSupplierNumber: string;
-    supplierBusinessUnit: string;
+    smResults: any,
+    smRecords: SupplierListResultDTOExt,
+    smPwadmin: SrPwadmin,
+    dmPwadmin: DmPwadmin,
+    query: QueryBuilderQueryType,
+    currentSiteCode: string,
+    supplierSelected: boolean,
+    supplierReadOnly: boolean,
+    rwChange: boolean,
+    dataEdited: boolean,
+    isCreating: boolean,
+    srSetup: SrSetup,
+    originalSrSetup: SrSetup,
+    selectedSrCategoryForNewSmRecord: SrSetup,
+    currentSupplier: SupplierListResultDTOExt,
+    currentSupplierNumber: string,
+    supplierBusinessUnit: string,
     accessMap: {[key: string]: string};
-    userData: UserData;
-    userHasEditAccess: boolean;
-    fromSn: string;
-    doneReturn: string;
-    viewOnly: boolean;
-    qfQuery: QueryBuilderQueryType;
+    userData: UserData,
+    userHasEditAccess: boolean,
+    fromSn: string,
+    doneReturn: string,
+    viewOnly: boolean,
+    qfQuery: QueryBuilderQueryType,
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     private readonly KEY_NAME = 'compositeKey';
 
@@ -88,7 +88,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     }
 
     onBusinessUnitUpdated(userData: UserData) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
     
     setUserData(userData: UserData) {

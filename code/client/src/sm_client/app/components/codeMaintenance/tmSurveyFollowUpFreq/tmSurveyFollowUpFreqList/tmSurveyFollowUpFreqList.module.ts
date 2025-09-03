@@ -14,6 +14,6 @@ import { TmSurveyFollowUpFreqList } from './tmSurveyFollowUpFreqList.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSurveyFollowUpFreqList
-    ],
+    ]
 })
 export class TmSurveyFollowUpFreqListModule {}

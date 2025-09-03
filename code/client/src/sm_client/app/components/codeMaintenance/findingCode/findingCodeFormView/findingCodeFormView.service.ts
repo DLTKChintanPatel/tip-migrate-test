@@ -4,7 +4,7 @@ import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { map } from 'rxjs/operators';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class FindingCodeFormViewService {
     angularDataService: AngularDataService;
@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
       this.angularDataService = angularDataService;
     }
     saveOrUpdateFindingCode(params: FindingCodeUpdateRequestDTO) {
-      return this.angularDataService.saveOrUpdateFindingCode(params)
+      return this.angularDataService.saveOrUpdateFindingCode(params);
       .pipe(map(response => response.body));
     }
 }

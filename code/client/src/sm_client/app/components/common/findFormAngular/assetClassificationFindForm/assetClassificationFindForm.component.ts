@@ -29,10 +29,10 @@ export class AssetClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GtToolClass[]>();
     multiSelect: boolean = false;
-    findFormData: AssetClassificationFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: AssetClassificationFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtToolClass> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -45,16 +45,16 @@ export class AssetClassificationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'assetClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.assetClassificationGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class AssetClassificationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption":   this.lang.ASSET_CLASSIFICATION
+                "caption": this.lang.ASSET_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolClassDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,10 +84,10 @@ export class AssetClassificationFindFormComponent implements OnInit {
     findassetClassifictaionCodes() {
         this.gridInfo.gridData = [];
         let params = {
-            "toolClass":     this.findFormData.toolClass,
+            "toolClass": this.findFormData.toolClass,
             "toolClassDesc": this.findFormData.toolClassDesc,
-            "status":        'A',
-            "businessUnit":  this.userData.businessUnit,
+            "status": 'A',
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.listAssetClassification(params).subscribe(data => {
@@ -102,7 +102,7 @@ export class AssetClassificationFindFormComponent implements OnInit {
     }
 
     assetClassificationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

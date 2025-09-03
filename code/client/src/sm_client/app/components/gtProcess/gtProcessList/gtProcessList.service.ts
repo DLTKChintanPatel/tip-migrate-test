@@ -12,7 +12,7 @@ import { GtProcessResponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { GtStockRoomListResponse } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomListResponse.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GtProcessListService {
@@ -21,17 +21,17 @@ export class GtProcessListService {
     }
 
     queryGtProcessList(params: QueryRequestDTO): Observable<GtProcessResponseListDTO> {
-        return this.angularDataService.queryGtProcessList(params)
+        return this.angularDataService.queryGtProcessList(params);
             .pipe(map(response => response.body));
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO): Observable<GtStockRoomListResponse> {
-        return this.angularDataService.getToolTypeToStockRoom(params)
+        return this.angularDataService.getToolTypeToStockRoom(params);
             .pipe(map(response => response));
     }
 
     getgtProcessData(params: GtProcessRequestDTO): Observable<GtProcessResponseDTO> {
-        return this.angularDataService.getgtProcessData(params)
+        return this.angularDataService.getgtProcessData(params);
             .pipe(map(response => response.body));
     }
 
@@ -40,168 +40,168 @@ export class GtProcessListService {
             {
                 "alignment": "center",
                 "dataField": 'gtsn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "caption": lang['SEQUENCE_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'inspStatus',
-                "caption":   lang['INSPECTION_STATUS']
+                "caption": lang['INSPECTION_STATUS']
             },
             {
                 "alignment": "center",
                 "dataField": 'toolNum',
-                "caption":   lang['ASSET_NUMBER']
+                "caption": lang['ASSET_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'toolNumDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": "center",
                 "dataField": 'location',
-                "caption":   lang['STOCK_ROOM_LOCATION']
+                "caption": lang['STOCK_ROOM_LOCATION']
             },
             {
                 "alignment": "center",
                 "dataField": 'pmType',
-                "caption":   lang['PM_TYPE']
+                "caption": lang['PM_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'procedureCodeToDisplay',
-                "caption":   lang['PROCEDURE_CODE']
+                "caption": lang['PROCEDURE_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'startDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_STARTED']
+                "dataType": 'date',
+                "caption": lang['DATE_STARTED']
             },
             {
                 "alignment": "center",
                 "dataField": 'calAuthor',
-                "caption":   lang['STARTED_BY']
+                "caption": lang['STARTED_BY']
             },
             {
                 "alignment": "center",
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_CURRENT_PM_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_CURRENT_PM_DUE']
             },
             {
                 "alignment": "center",
                 "dataField": 'nextPmDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_PM_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_PM_DUE']
             },
             {
                 "alignment": "center",
                 "dataField": 'crCalDueDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_CURRENT_CALIBRATION_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_CURRENT_CALIBRATION_DUE']
             },
             {
                 "alignment": "center",
                 "dataField": 'nextCalDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_CALIBRATION_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_CALIBRATION_DUE']
             },
             {
                 "alignment": "center",
                 "dataField": 'crCertificateNum',
-                "caption":   lang['CERTIFICATION_NUMBER']
+                "caption": lang['CERTIFICATION_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'ncsn',
-                "caption":   lang['NCNUMBER']
+                "caption": lang['NCNUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'completeDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_COMPLETED']
+                "dataType": 'date',
+                "caption": lang['DATE_COMPLETED']
             },
             {
                 "alignment": "center",
                 "dataField": 'endLoginid',
-                "caption":   lang['COMPLETED_BY']
+                "caption": lang['COMPLETED_BY']
             },
             {
                 "alignment": "center",
                 "dataField": 'vNumber',
-                "caption":   lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
                 "alignment": "center",
                 "dataField": 'vName',
-                "caption":   lang['SUPPLIER_NAME']
+                "caption": lang['SUPPLIER_NAME']
             },
             {
                 "alignment": "center",
                 "dataField": 'crSiteCode',
-                "caption":   lang['SITE_CODE']
+                "caption": lang['SITE_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'locationCode',
-                "caption":   lang['LOCATION_CODE']
+                "caption": lang['LOCATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   lang['LOCATION_COMMENTS']
+                "caption": lang['LOCATION_COMMENTS']
             },
             {
                 "alignment": "center",
                 "dataField": 'calAdjReq',
-                "caption":   lang['CALIBRATE_W_ADJUST']
+                "caption": lang['CALIBRATE_W_ADJUST']
             },
             {
                 "alignment": "center",
                 "dataField": 'stockRoom',
-                "caption":   lang['STOCK_ROOM']
+                "caption": lang['STOCK_ROOM']
             },
             {
                 "alignment": "center",
                 "dataField": 'gtype',
-                "caption":   lang['ASSET_TYPE']
+                "caption": lang['ASSET_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'toolFamily',
-                "caption":   lang['ASSET_FAMILY']
+                "caption": lang['ASSET_FAMILY']
             },
             {
                 "alignment": "center",
                 "dataField": 'gtPmSn',
-                "caption":   lang['GT_PM_SN']
+                "caption": lang['GT_PM_SN']
             },
             {
                 "alignment": "center",
                 "dataField": 'modelNum',
-                "caption":   lang['MODEL_NUMBER']
+                "caption": lang['MODEL_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'owningDepartment',
-                "caption":   lang['OWNING_DEPARTMENT']
+                "caption": lang['OWNING_DEPARTMENT']
             },
             {
                 "alignment": "center",
                 "dataField": 'gtStatusCode',
-                "caption":   lang['ASSET_STATUS']
+                "caption": lang['ASSET_STATUS']
             },
             {
                 "alignment": "center",
                 "dataField": 'toolCriticalityCode',
-                "caption":   lang['ASSET_CRITICALITY_CODE']
+                "caption": lang['ASSET_CRITICALITY_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'priority',
-                "caption":   lang['PRIORITY']
+                "caption": lang['PRIORITY']
             }
         ];
     }

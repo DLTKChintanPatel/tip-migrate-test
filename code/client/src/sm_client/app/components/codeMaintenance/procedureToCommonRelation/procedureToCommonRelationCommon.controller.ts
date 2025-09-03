@@ -12,8 +12,8 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    procedureToCommonRelationService: ProcedureToCommonRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    procedureToCommonRelationService: ProcedureToCommonRelationService,
     domain: ProcedureToCommonRelationDomain;
 
     constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
@@ -40,11 +40,10 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
             return Promise.resolve(false);
         } else {
             let params: GtCommToCritRequestDTO = {
-                "commRefNum":   commonCode.commRefNum,
+                "commRefNum": commonCode.commRefNum,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.procedureToCommonRelationService.getCommToCritData(params))
-                .then(data => {
+            return firstValueFrom(this.procedureToCommonRelationService.getCommToCritData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

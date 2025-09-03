@@ -12,7 +12,7 @@ import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/catyperelcategorycode'])
+// this.router.navigate(['/catyperelcategorycode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelCategoryCode')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeRelCategoryCode')]);

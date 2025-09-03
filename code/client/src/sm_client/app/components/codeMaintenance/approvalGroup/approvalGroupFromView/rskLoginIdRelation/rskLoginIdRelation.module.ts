@@ -32,7 +32,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
   }
 ]),
         RskLoginIdRelationComponent
-    ],
+    ]
 })
 class RskLoginIdRelationModule { }
 

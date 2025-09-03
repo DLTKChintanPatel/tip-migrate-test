@@ -19,7 +19,7 @@ import {GetCommodityCodesRequestDTO} from "src/sm_client/app/common/dataservice/
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterPartNumberService {
@@ -155,7 +155,7 @@ export class ItemMasterPartNumberService {
             {
                 "alignment": 'center',
                 "dataField": 'itemMasterRevision',
-                "caption":   lang['ITEM_MASTER_REVISION'],
+                "caption": lang['ITEM_MASTER_REVISION'],
                 "allowEditing": false
             }
         ];

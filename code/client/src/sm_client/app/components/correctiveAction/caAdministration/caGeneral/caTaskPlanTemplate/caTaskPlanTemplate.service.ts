@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CaTaskPlanTemplateNameDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaTaskPlanTemplateService {
   angularDataService: AngularDataService;

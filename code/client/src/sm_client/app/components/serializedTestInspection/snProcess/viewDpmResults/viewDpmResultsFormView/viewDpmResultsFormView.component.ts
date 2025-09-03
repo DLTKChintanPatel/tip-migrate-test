@@ -19,12 +19,12 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
-    viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
-    angularDataService: AngularDataService;
-    domain: ViewDpmResultsDomain;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
+    viewDpmResultsFormViewService: ViewDpmResultsFormViewService,
+    angularDataService: AngularDataService,
+    domain: ViewDpmResultsDomain,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -91,8 +91,8 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -100,8 +100,8 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

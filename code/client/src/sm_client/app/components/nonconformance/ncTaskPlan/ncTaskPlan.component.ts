@@ -70,9 +70,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     @ViewChild("resultsAttachment") resultsAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskPlanCode") ncTaskPlanCode: TipAttachmentBarComponent;
     @ViewChild("ncTaskTemplateCodeAttachment") ncTaskTemplateCodeAttachment: TipAttachmentBarComponent;
-	dispoTaskInsAttachSettings: TipAttachmentSettings;
-	resultsAttachSettings: TipAttachmentSettings;
-	ncTaskPlanCodeAttachSettings: TipAttachmentSettings;
+	dispoTaskInsAttachSettings: TipAttachmentSettings,
+	resultsAttachSettings: TipAttachmentSettings,
+	ncTaskPlanCodeAttachSettings: TipAttachmentSettings,
 	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
 
     @ViewChild("taskPlanComments") taskPlanComments: DxHtmlEditorComponent;
@@ -92,7 +92,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-	fromState: string;
+	fromState: string,
 	ncTaskPlanGridContainer: string = 'ncTaskPlanGridContainer';
 	ncTaskPlanGridGenericName: string = 'nctaskplan';
 	ncTaskCodesGridContainer: string = 'ncTaskCodesGridContainer';
@@ -101,9 +101,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	canCompleteReopen: boolean = true;
 	ncDomainData: ExtendedNonconformanceDTO;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	recordIsViewOnly: boolean;
-	gridCanEdit: boolean;
+	stateParams: any,
+	recordIsViewOnly: boolean,
+	gridCanEdit: boolean,
 	isRowUpdated: boolean = false;
 	currentRowIsReadOnly: boolean = false;
 	selectTask: boolean = false;
@@ -113,51 +113,51 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	instructionReadOnly: boolean = true;
 	resultReadOnly: boolean = true;
 	performActionBasedOnSetup: boolean = false;
-	currentLetter: string;
-	lineNumber: number;
-	currentNumber: number;
-	currentDisp: string;
+	currentLetter: string,
+	lineNumber: number,
+	currentNumber: number,
+	currentDisp: string,
 	oldRow: NcTaskPlanExtended = null;
 	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-	taskElement: TipQaUiElement;
-	resultElement: TipQaUiElement;
+	taskElement: TipQaUiElement,
+	resultElement: TipQaUiElement,
 	letterList: {letter: string}[];
-	ncTaskPlanGridData: NcTaskPlanExtended[];
-    currentGridResults: NcTaskPlanExtended[];
-    firstLoad: boolean;
-	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>;
-    skillLevels: string[];
-    skipDateActionDueValidation: boolean;
-    selectedRowIndex: number;
-    validFail: boolean;
-    validationMessage: string;
-    taskPlanMtsnInProgress: number;
-    taskPlanText: string;
-    resultMtsnInProgress: number;
-    resultsText: string;
-    canAddResultsComments: boolean;
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
-    ncTaskTemplateCodeText: string;
-    ncTaskCodeText: string;
-    zoomElement: TipQaUiElement;
-    ncTaskCodesGridData: NcTaskCode[];
-    ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
-    gridKey: NcTaskPlanExtended;
-    thisContext: any;
+	ncTaskPlanGridData: NcTaskPlanExtended[],
+    currentGridResults: NcTaskPlanExtended[],
+    firstLoad: boolean,
+	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>,
+    skillLevels: string[],
+    skipDateActionDueValidation: boolean,
+    selectedRowIndex: number,
+    validFail: boolean,
+    validationMessage: string,
+    taskPlanMtsnInProgress: number,
+    taskPlanText: string,
+    resultMtsnInProgress: number,
+    resultsText: string,
+    canAddResultsComments: boolean,
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
+    ncTaskTemplateCodeText: string,
+    ncTaskCodeText: string,
+    zoomElement: TipQaUiElement,
+    ncTaskCodesGridData: NcTaskCode[],
+    ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>,
+    gridKey: NcTaskPlanExtended,
+    thisContext: any,
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
-    taskPlanGridDataCopy: NcTaskPlanExtended[];
-    dateExtendedRecordIndex: number;
-    hideLoadPanel: boolean;
-    cleanUp: boolean;
-    isSaveButtonClicked: boolean;
-    mapSource: DataSource;
+    taskPlanGridDataCopy: NcTaskPlanExtended[],
+    dateExtendedRecordIndex: number,
+    hideLoadPanel: boolean,
+    cleanUp: boolean,
+    isSaveButtonClicked: boolean,
+    mapSource: DataSource,
     assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {ncTaskPlans: []};
-    ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [];
-    islastSelectedTypeOpen: boolean;
+    ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [],
+    islastSelectedTypeOpen: boolean,
     editableColumns: string[] = [];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, private router: Router) {
@@ -182,19 +182,19 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.currentNumber = this.stateParams.currentNumber;
         this.currentDisp = this.stateParams.currentDisp;
         this.taskElement = {
-            "id":            "taTask",
-            "isReadOnly":    false,
-            "dataSource":    this,
-            "bindValue":     "taskPlanText",
-            "ngChangeEvent": this.updateTaskPlanText.bind(this)
+            "id": "taTask",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "taskPlanText",
+            "ngChangeEvent": this.updateTaskPlanText.bind(this);
         };
 
         this.resultElement = {
-            "id":            "taResult",
-            "isReadOnly":    false,
-            "dataSource":    this,
-            "bindValue":     "resultsText",
-            "ngChangeEvent": this.updateResultText.bind(this)
+            "id": "taResult",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "resultsText",
+            "ngChangeEvent": this.updateResultText.bind(this);
         };
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -207,7 +207,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.setScreenViewOnly();
         });
         config({
-			forceIsoDateParsing: false,
+			forceIsoDateParsing: false
 		})
         
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
@@ -218,7 +218,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	ngOnDestroy(): void {
 		super.onDestroy();
         config({
-			forceIsoDateParsing: true,
+			forceIsoDateParsing: true
 		})
 	}
 
@@ -298,49 +298,49 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     initAttachmentBars(): void {
         this.dispoTaskInsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.resultsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.ncTaskPlanCodeAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.ncTaskTemplateCodeAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.dispoTaskInsAttachSettings);
         this.setupAttachBars(this.resultsAttachSettings);
@@ -359,7 +359,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.userData.loginId, this.ncRecord),
 			taskPlanGridDataName: "ncTaskPlanGridData",
 			taskPlanGridName: "ncTaskPlanGrid",
-			gridHelper: this.ncTaskPlanGridHelper,
+			gridHelper: this.ncTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
@@ -394,7 +394,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                                 };
                                 return dataSourceConfiguration;
                             },
-                            "valueExpr":   'letter',
+                            "valueExpr": 'letter',
                             "displayExpr": 'letter'
                         };
                     }
@@ -423,11 +423,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             this.currentGridResults = items;
 							let currentRowIndex = -1;
 							if (this.rowData) {
@@ -611,7 +610,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskInspectionComplete(row)
+                    (row) => this.isTaskInspectionComplete(row);
                 );
             }
         };
@@ -657,16 +656,16 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             lineNumbers =  [this.lineNumber];
         }
         let params: NonconformanceTaskLoadRequestDTO = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "loginId":            this.userData.loginId,
-            "ncsn":               this.ncRecord.ncsn,
-            "lineNumber":         lineNumbers,
-            "fromSQM":            "SQM",
-            "ncLetterList":       ncLettersList //Don't send anything if tasks are consolidated into one letter
+            "loginId": this.userData.loginId,
+            "ncsn": this.ncRecord.ncsn,
+            "lineNumber": lineNumbers,
+            "fromSQM": "SQM",
+            "ncLetterList": ncLettersList //Don't send anything if tasks are consolidated into one letter
         };
         this.ncTaskPlanService.ncTaskPlanGridData(params).subscribe(result => {
-            let message = result.message;
+            let message = result.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -675,7 +674,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let taskPlan: NcTaskPlanExtended =  result.taskPlanData[i];
                     taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
                     taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
-                    dataList.push(taskPlan)
+                    dataList.push(taskPlan);
                 }
                 // convert to Boolean from String
                 this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
@@ -692,13 +691,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     isTaskCompleteEditable(taskPlanType: string): boolean {
         if (this.checkNcInWaitingStatus(this.ncRecord.ncStatus)) {
             switch (taskPlanType.toLowerCase()) {
-                case 't':
+                case 't':;
                     return true;
-                case 'i':
+                case 'i':;
                     return false;
-                case 'b':
+                case 'b':;
                     return true;
-                default:
+                default:;
                     // TODO: Fix hlog usage - $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
@@ -709,13 +708,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     isInspectionCompleteEditable(taskPlanType: string): boolean {
         if (this.checkNcInWaitingStatus(this.ncRecord.ncStatus)) {
             switch (taskPlanType.toLowerCase()) {
-                case 't':
+                case 't':;
                     return false;
-                case 'i':
+                case 'i':;
                     return true;
-                case 'b':
+                case 'b':;
                     return true;
-                default:
+                default:;
                     // TODO: Fix hlog usage - $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
@@ -752,7 +751,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
-                                "ncsn":     this.ncRecord.ncsn,
+                                "ncsn": this.ncRecord.ncsn,
                                 "ncNumber": this.ncRecord.ncnumber
                             };
                             this.ncTaskPlanService.getNcData(params).subscribe(result =>{
@@ -778,13 +777,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } else {
                 if (this.fromState == "app.nonconformance.ncclosure") {
                     let params = {
-                        "currentNumber":     this.currentNumber,
+                        "currentNumber": this.currentNumber,
                         "validationMessage": this.validationMessage ? this.validationMessage : null
                     };
                     super.navigateToPage('ncclosure', params);
                 } else {
                     let params = {
-                        "currentNumber": this.currentNumber,
+                        "currentNumber": this.currentNumber
                     };
                     this.router.navigate([this.navigationService.getRouteForState(this.fromState)], { queryParams: params });
                 }
@@ -817,15 +816,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     updateMemoText(rowData: NcTaskPlanExtended): void {
         if (!(rowData.isTaskPlanTextRevised == 'T')) {
             let taskPlanTextReqDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
             if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
-                    .then(data => {
+                this.ncTaskPlanService.getMemoText(taskPlanTextReqDto).then(data => {
                         if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
                             this.taskPlanText = data.text;
                         }
@@ -838,15 +836,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         if (!(rowData.isResultTextRevised == 'T')) {
             let resultTextReqDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         rowData.resultMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": rowData.resultMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.resultMtsnInProgress = rowData.resultMtsn;
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(resultTextReqDto)
-                    .then(data => {
+                this.ncTaskPlanService.getMemoText(resultTextReqDto).then(data => {
                         if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
                             this.resultsText = data.text;
                         }
@@ -859,7 +856,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    validateTaskPlans (continueWithoutResultComment: boolean = false,
+    validateTaskPlans (continueWithoutResultComment: boolean = false;
         continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false) {
 		let dateActionDueRequiredButEmptyForTasks = "";
 			
@@ -950,7 +947,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     dateExtendedValidation () {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData[i].ncTaskPlanPk)) {
                 if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -990,8 +987,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false,
-            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, 
+    saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false;
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false;
             isFromDateExtension: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
         this.validFail = false;
         this.hideLoadPanel = hideLoadPanel;
@@ -1033,16 +1030,16 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.convertDateToStringBeforeSave();
 			
 			this.ncTaskPlanGridData.forEach(task => {
-				task.tpsn = task.tpsn < 0 ? 0 : task.tpsn;
+				task.tpsn = task.tpsn < 0 ? 0 !: task.tpsn;
 			});
 
             let request: NcTaskPlanUpdateDTO = {
-                "businessUnit":              this.userData.businessUnit,
-                "ncsn":                      this.ncRecord.ncsn,
-                "loginId":                   this.userData.loginId,
-                "ncTaskPlans":               this.ncTaskPlanGridData,
-                "letters":                   ncLettersList,
-                "lineNumbers":               lineNumbers,
+                "businessUnit": this.userData.businessUnit,
+                "ncsn": this.ncRecord.ncsn,
+                "loginId": this.userData.loginId,
+                "ncTaskPlans": this.ncTaskPlanGridData,
+                "letters": ncLettersList,
+                "lineNumbers": lineNumbers,
                 "performActionBasedOnSetup": this.performActionBasedOnSetup
             };
             if (cleanup) {
@@ -1197,7 +1194,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     resetRevisionFlag(): void {
-        for (var i = 0; this.ncTaskPlanGridData && i < this.ncTaskPlanGridData.length; i++) {
+        for (var i = 0, this.ncTaskPlanGridData && i < this.ncTaskPlanGridData.length; i++) {
             this.ncTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
             this.ncTaskPlanGridData[i].isResultTextRevised = 'F';
         }
@@ -1302,52 +1299,52 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
-                "index":                   0,
-                "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
-                "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
-                "attachGrpResult":         0,
-                "businessUnit":            this.userData.businessUnit,
-                "completedBy":             null,
-                "dateActionDue":           null,
-                "dateCompleted":           null,
-                "dateExtended":            null,
-                "dateInspected":           null,
-                "dateModified":            null,
-                "escsn":                   null,
-                "extendedBy":              null,
-                "inspectedBy":             null,
-                "inspectComplete":         "F",
-                "inspectCompleteBool":     false,
-                "isResultTextRevised":     "F",
-                "isTaskPlanTextRevised":   selectedRows[i].ncTaskCodeText ? "T" : "F",
-                "lastEscLoginid":          null,
-                "lineNumber":              this.lineNumber ? this.lineNumber : 1,
-                "ncsn":                    this.ncRecord.ncsn,
-                "ncLetter":                this.currentLetter ? this.currentLetter : 'A',
-                "ncLetterOrd":             0,
-                "nextEscDate":             null,
-                "parentTpsn":              0,
-                "predecessorId":           0,
-                "resultMtsn":              0,
-                "revision":                1,
-                "skillLevel":              selectedRows[i].skillLevel,
-                "taskCode":                selectedRows[i].taskCode,
-                "taskComplete":            "F",
-                "taskCompleteBool":        false,
-                "taskDesc":                selectedRows[i].taskDesc,
-                "taskId":                  1,
-                "taskPlanMtsn":            0,
-                "taskSequence":            taskSequence,
-                "tpsn":                    this.domain.getTemporaryTpsn(),
-                "whoModified":             this.userData.loginId,
-                "resultsText":             '',
-                "taskPlanText":            selectedRows[i].ncTaskCodeText,
-                "taskPlanType":            selectedRows[i].taskPlanType,
-                "isEditable":              true,
+                "index": 0,
+                "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
+                "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
+                "attachGrpResult": 0,
+                "businessUnit": this.userData.businessUnit,
+                "completedBy": null,
+                "dateActionDue": null,
+                "dateCompleted": null,
+                "dateExtended": null,
+                "dateInspected": null,
+                "dateModified": null,
+                "escsn": null,
+                "extendedBy": null,
+                "inspectedBy": null,
+                "inspectComplete": "F",
+                "inspectCompleteBool": false,
+                "isResultTextRevised": "F",
+                "isTaskPlanTextRevised": selectedRows[i].ncTaskCodeText ? "T" : "F",
+                "lastEscLoginid": null,
+                "lineNumber": this.lineNumber ? this.lineNumber : 1,
+                "ncsn": this.ncRecord.ncsn,
+                "ncLetter": this.currentLetter ? this.currentLetter : 'A',
+                "ncLetterOrd": 0,
+                "nextEscDate": null,
+                "parentTpsn": 0,
+                "predecessorId": 0,
+                "resultMtsn": 0,
+                "revision": 1,
+                "skillLevel": selectedRows[i].skillLevel,
+                "taskCode": selectedRows[i].taskCode,
+                "taskComplete": "F",
+                "taskCompleteBool": false,
+                "taskDesc": selectedRows[i].taskDesc,
+                "taskId": 1,
+                "taskPlanMtsn": 0,
+                "taskSequence": taskSequence,
+                "tpsn": this.domain.getTemporaryTpsn(),
+                "whoModified": this.userData.loginId,
+                "resultsText": '',
+                "taskPlanText": selectedRows[i].ncTaskCodeText,
+                "taskPlanType": selectedRows[i].taskPlanType,
+                "isEditable": true,
                 "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
                 "isInspectionCompleteViewOnly": false,
                 "isTaskCompleteViewOnly": false,
-                "reasonDateExtended":      ''
+                "reasonDateExtended": ''
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
@@ -1370,9 +1367,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
-                    .then(result => {
-                        rowData.attachGrpTaskPlan = result;
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
+                        rowData.attachGrpTaskPlan = result
                     });
                 promiseList.push(promise);
             }
@@ -1380,15 +1376,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         selectedRows.forEach((rowData) => {
             if (rowData.taskPlanMtsn) {
                 let ncTaskCodeTextReqDto: MemoRequestDTO = {
-                    "moduleType":   "NC",
-                    "rStatus":      "A",
-                    "mtsn":         rowData.taskPlanMtsn,
+                    "moduleType": "NC",
+                    "rStatus": "A",
+                    "mtsn": rowData.taskPlanMtsn,
                     "businessUnit": rowData.businessUnit
                 };
                 if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
-                        .then(data => {
-                            rowData.ncTaskCodeText = data.text;
+                    let promise = this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto).then(data => {
+                            rowData.ncTaskCodeText = data.text
                         });
                     promiseList.push(promise);
                 } else {
@@ -1443,15 +1438,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     loadNcTaskCodeMemoText(rows: NcTaskCode[]): void {
         rows.forEach((rowData) => {
             let ncTaskCodeTextReqDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": rowData.businessUnit
             };
             if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
-                    .then(data => {
-                        this.ncTaskCodeText = data.text;
+                this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto).then(data => {
+                        this.ncTaskCodeText = data.text
                     });
             } else {
                 this.ncTaskCodeText = '';
@@ -1477,12 +1471,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request: NcBaseDTO = {
-            "ncType":       this.ncRecord.ncType,
-            "disposition":  this.currentDisp,
+            "ncType": this.ncRecord.ncType,
+            "disposition": this.currentDisp,
             "businessUnit": this.userData.businessUnit
         };
-        this.ncTaskPlanService.getTaskPlanTemplate(request)
-            .subscribe(data => {
+        this.ncTaskPlanService.getTaskPlanTemplate(request).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1536,15 +1529,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     loadNcTaskTemplateCodeMemoText (rows: NcTaskPlanTemplateLower[]) {
         rows.forEach((rowData) => {
             let ncTaskTemplateCodeTextReqDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto)
-                    .then(data => {
-                        rowData.ncTaskCodeText = data.text;
+                this.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto).then(data => {
+                        rowData.ncTaskCodeText = data.text,
                         this.ncTaskTemplateCodeText = data.text;
                     });
             } else {
@@ -1583,7 +1575,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                     break;
                 }
-                case "tip:download":
+                case "tip!: download":;
                     if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
                         this.dispoTaskInsAttachSettings.viewingDoc = false;
                         this.resultsAttachSettings.viewingDoc = false;
@@ -1593,7 +1585,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
@@ -1760,8 +1752,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     showWarningEmptyAssignToOrComment(message: string, continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
         message = message + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
-        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveTaskPlans(true, false, continueWithoutResultComment, continueWithoutAssignTo);
                 }
@@ -1801,7 +1792,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     validateAssignTo(newAssignTo: string): Promise<boolean> {
         let params: NcBaseDTO = {
-            "loginId":      newAssignTo,
+            "loginId": newAssignTo,
             "businessUnit": this.userData.businessUnit
         };
         return new Promise<boolean>(resolve => {
@@ -1851,12 +1842,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     this.taskInsAttachment.settings.moduleType,
-                    businessUnit:   this.taskInsAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType: this.taskInsAttachment.settings.moduleType,
+                    businessUnit: this.taskInsAttachment.settings.businessUnit,
+                    partAssetNum: this.domain.ncData.ncPn,
                     critTaskSerial: savedRow.taskCode,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(),
-                    attachBarName:  "Disposition Task Instructions",
+                    seqSuppNum: this.ncRecord.ncsn.toString(),
+                    attachBarName: "Disposition Task Instructions"
                 };
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
@@ -1866,12 +1857,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     this.resultsAttachment.settings.moduleType,
-                    businessUnit:   this.resultsAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType: this.resultsAttachment.settings.moduleType,
+                    businessUnit: this.resultsAttachment.settings.businessUnit,
+                    partAssetNum: this.domain.ncData.ncPn,
                     critTaskSerial: savedRow.taskCode,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(),
-                    attachBarName:  "Task Plan Results",
+                    seqSuppNum: this.ncRecord.ncsn.toString(),
+                    attachBarName: "Task Plan Results"
                 };
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
@@ -1993,7 +1984,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     refreshMapsource() {
         this.mapSource = new DataSource({
-            "store":    this.ncTaskPlanGridData? this.ncTaskPlanGridData.slice() : [],
+            "store": this.ncTaskPlanGridData? this.ncTaskPlanGridData.slice() : [],
             "paginate": false
         });
     }

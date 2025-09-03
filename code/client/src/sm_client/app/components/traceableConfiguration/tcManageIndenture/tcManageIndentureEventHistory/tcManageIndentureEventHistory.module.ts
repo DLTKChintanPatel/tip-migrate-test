@@ -29,6 +29,6 @@ import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents
   }
 ]),
         TcManageIndentureEventHistoryComponent
-    ],
+    ]
 })
 export class TcManageIndentureEventHistoryModule {}

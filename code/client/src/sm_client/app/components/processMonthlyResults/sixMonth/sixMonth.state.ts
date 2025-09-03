@@ -8,12 +8,12 @@ import {SixMonth} from "./sixMonth.component";
 
     name: "app.processmonthlyresults.sixmonth",
     url: "/sixmonth",
-    component: SixMonth,
+    component: SixMonth
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {SixMonth} from "./sixMonth.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sixmonth'])
+// this.router.navigate(['/sixmonth']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('SixMonth')])
+// this.router.navigate([this.navigationService.getRouteForState('SixMonth')]);

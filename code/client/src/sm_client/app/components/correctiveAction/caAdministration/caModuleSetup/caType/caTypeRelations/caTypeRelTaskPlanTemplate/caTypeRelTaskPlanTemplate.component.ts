@@ -32,26 +32,26 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         LanguageOptionsComponent,
         CaTaskPlanTemplateFindFormComponent,
         CaSupplierRecoveryPopUpComponent
-    ],    
+    ]    
 })
 
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeTaskPlanTempRelDTO, CaTypeDomain, CaTypeRelTaskPlanTemplateService> {
 
-    domain: CaTypeDomain;
-    relationService: CaTypeRelTaskPlanTemplateService;
-    selectedRelationIndex: number;
-    selectedRelation: CaTypeTaskPlanTempRelDTO;
-    selectedRelationOriginalData: CaTypeTaskPlanTempRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaTypeTaskPlanTempRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeTaskPlanTempRelDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: CaTypeDomain,
+    relationService: CaTypeRelTaskPlanTemplateService,
+    selectedRelationIndex: number,
+    selectedRelation: CaTypeTaskPlanTempRelDTO,
+    selectedRelationOriginalData: CaTypeTaskPlanTempRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaTypeTaskPlanTempRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaTypeTaskPlanTempRelDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     parentScope: CaTypeRelTaskPlanTemplate;
 
     @ViewChild("caTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
@@ -133,7 +133,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeTaskPlanTempRelDTO;
             CaTypeDomain, CaTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -242,8 +242,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

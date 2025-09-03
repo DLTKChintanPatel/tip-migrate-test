@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         ProcedureToCommonRelationList
-    ],
+    ]
 })
 class ProcedureToCommonRelationListModule { }
 

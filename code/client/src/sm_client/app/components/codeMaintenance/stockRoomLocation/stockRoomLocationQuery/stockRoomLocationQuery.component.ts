@@ -32,11 +32,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    stockRoomLocationQueryService: StockRoomLocationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockRoomLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    stockRoomLocationQueryService: StockRoomLocationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StockRoomLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
@@ -64,16 +64,16 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
 
     openLoginIdFindForm(from: string) : void {
         switch(from) {
-            case 'primary':
+            case 'primary':;
                 this.openedFindForm = from;
                 break;
-            case 'secondary':
+            case 'secondary':;
                 this.openedFindForm = from;
                 break;
-            case 'alternate':
+            case 'alternate':;
                 this.openedFindForm = from;
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.info('openLoginIdFindForm invalid input from: ' + from);
                 break;
         }
@@ -82,13 +82,13 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
 
     loginIdFindFormClickOk(data) : void {
         switch(this.openedFindForm) {
-            case 'primary':
+            case 'primary':;
                 this.domain.userData.primaryGtLocationContact = data[0].loginId;
                 break;
-            case 'secondary':
+            case 'secondary':;
                 this.domain.userData.secondaryGtLocationContact = data[0].loginId;
                 break;
-            case 'alternate':
+            case 'alternate':;
                 this.domain.userData.alternateGtLocationContact = data[0].loginId;
                 break;
         }
@@ -96,19 +96,18 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
 
     queryData(){
         let params : GtLocationRequestDTO = {
-            location:                     this.domain.userData.location,
-            locationDesc:                 this.domain.userData.locationDesc,
-            stockRoom:                    this.domain.userData.stockRoom,
-            gtype:                        this.domain.userData.gtype,
-            rstatus:                       this.domain.userData.active == true ? "A" : "I",
-            businessUnit:                 this.userData.businessUnit,
-            primaryGtLocationContact:     this.domain.userData.primaryGtLocationContact ? this.domain.userData.primaryGtLocationContact : null,
-            secondaryGtLocationContact:   this.domain.userData.secondaryGtLocationContact ? this.domain.userData.secondaryGtLocationContact : null,
-            alternateGtLocationContact:   this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null,
-            queryLbu:                     this.domain.userData.usingChildren,
+            location: this.domain.userData.location,
+            locationDesc: this.domain.userData.locationDesc,
+            stockRoom: this.domain.userData.stockRoom,
+            gtype: this.domain.userData.gtype,
+            rstatus:                       this.domain.userData.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            primaryGtLocationContact: this.domain.userData.primaryGtLocationContact ? this.domain.userData.primaryGtLocationContact : null,
+            secondaryGtLocationContact: this.domain.userData.secondaryGtLocationContact ? this.domain.userData.secondaryGtLocationContact : null,
+            alternateGtLocationContact: this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null,
+            queryLbu: this.domain.userData.usingChildren
         };
-        this.stockRoomLocationQueryService.listStockRoomLocation(params)
-            .subscribe(data => {
+        this.stockRoomLocationQueryService.listStockRoomLocation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('listStockRoomLocation: ', data);
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

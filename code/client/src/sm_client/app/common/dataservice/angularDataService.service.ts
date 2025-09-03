@@ -2923,51 +2923,51 @@ import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 // MIGRATION: Removed HTTP WeakMap - using direct http service instead
 // MIGRATION: Removed Q WeakMap - using RxJS throwError instead
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AngularDataService {
-    serverIpAddress: string;
+    serverIpAddress: string,
     gridLayoutConfigCache: any = {};
-    xhr: number = 0;
-    startMs: number;
+    xhr: number = 0,
+    startMs: number,
     chData: ComplaintHandlingDTO = {};
-    mruMapLoaded: boolean = false;
+    mruMapLoaded: boolean = false,
     mruMap: Map<string, string[]> = new Map();
-    selectedWorkOrderData: ShopFloorWorkOrderItem;
-    ncData: NonconformanceDTO;
-    currentOperationInfo: ShopFloorOperationInfo;
-    originalOperationGridData: ShopFloorWorkOrderStep[];
+    selectedWorkOrderData: ShopFloorWorkOrderItem,
+    ncData: NonconformanceDTO,
+    currentOperationInfo: ShopFloorOperationInfo,
+    originalOperationGridData: ShopFloorWorkOrderStep[],
     sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
-    customElementIdCache: any;
+    customElementIdCache: any,
     systemDelimiter: string;
 
-    deleteOnUnload: boolean;
+    deleteOnUnload: boolean,
     languageObject: any;
 
-    loadingVisible: boolean;
-    pollForLoggedInUsersTimeout: any;
-    lastUserActivity: number;
-    API_BASE_URL: string;
-    sessionTimeout: any;
-    dateCalibration: number;
-    user: User;
-    directoryHandle: any;
-    savedFiles: any[] = [];
-    editedFiles: any[] = [];
-    lastUserActivityUpdated: number;
-    vari: any;
+    loadingVisible: boolean,
+    pollForLoggedInUsersTimeout: any,
+    lastUserActivity: number,
+    API_BASE_URL: string,
+    sessionTimeout: any,
+    dateCalibration: number,
+    user: User,
+    directoryHandle: any,
+    savedFiles: any[] = [],
+    editedFiles: any[] = [],
+    lastUserActivityUpdated: number,
+    vari: any,
     listDelimiters: any = ',';
-    caReturning: boolean;
-    nonconformSavedData: any;
-    specificInstructionScopeForRenderingDS: any;
-    shadingColor: string;
-    showIndicator: boolean;
-    showPane: boolean;
-    shading: boolean;
-    messageOfLoad: string;
-    lastApiCallTimeInMs: number;
+    caReturning: boolean,
+    nonconformSavedData: any,
+    specificInstructionScopeForRenderingDS: any,
+    shadingColor: string,
+    showIndicator: boolean,
+    showPane: boolean,
+    shading: boolean,
+    messageOfLoad: string,
+    lastApiCallTimeInMs: number,
     LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
     constructor(private http: HttpClient, private restService: RestService, private modalService: ModalService) {
@@ -2979,8 +2979,8 @@ export class AngularDataService {
         this.API_BASE_URL = restService.getUrl();
         this.nonconformSavedData = {
             "childNcCreating": false,
-            "tempNcData":      {},
-            "previousState":   null
+            "tempNcData": {},
+            "previousState": null
         };
         this.setLoadPanelDefaultValues();
     }
@@ -3167,8 +3167,8 @@ export class AngularDataService {
             "url": url,
             "dataType": 'json',
             "headers": {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
+                'Accept'!: 'application/json';
+                'Content-Type'!: 'application/json';
             },
             "xhrFields": {
                 "withCredentials": true
@@ -3269,7 +3269,7 @@ export class AngularDataService {
             "Content-Type": ""
         });
 
-        return this.http.post<T>(url, formData, { headers: headers, observe: "response" })
+        return this.http.post<T>(url, formData, { headers!: headers, observe: "response" });
             .pipe(
                 tap(data => {
                     // TODO: Fix hlog usage - $log.info('AngularDataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
@@ -3311,11 +3311,11 @@ export class AngularDataService {
                 let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
                 let readOnly = "T" == this.getUser().getUserData().consolidatedSecurityGroup.viewOnlySecurityGroup ? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
-                    "loginId":      loginId,
+                    "loginId": loginId,
                     "businessUnit": businessUnit,
-                    "api":          api,
-                    "workflow":     workflow,
-                    "readOnly":     readOnly,
+                    "api": api,
+                    "workflow": workflow,
+                    "readOnly": readOnly
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();
@@ -3349,7 +3349,7 @@ export class AngularDataService {
             this.startApiTimer();
             this.showLoadPanel();
             setTimeout(()=> {
-                this.setLoadPanelDefaultValues()
+                this.setLoadPanelDefaultValues();
             }, this.LOADING_WHEEL_PAUSE_LATENCY);
         }
     }
@@ -3467,10 +3467,10 @@ export class AngularDataService {
             let loginId = this.getUser().getUserData().loginId;
             let businessUnit = this.getUser().getUserData().businessUnit;
             let params: LoggedInUsersRequestDTO = {
-                "loginId":      loginId,
+                "loginId": loginId,
                 "businessUnit": businessUnit,
-                "api":          api,
-                "showAllBu":    true
+                "api": api,
+                "showAllBu": true
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
@@ -3630,7 +3630,7 @@ export class AngularDataService {
         window.localStorage.removeItem('loginIdModify');
         window.localStorage.removeItem('ncNumber');
         let params: LoggedInUsersRequestDTO = {
-            "loginId":      loginId,
+            "loginId": loginId,
             "businessUnit": businessUnit
         };
         //return this.doSyncPut('/deleteLoggedInUsers', params);
@@ -4898,11 +4898,11 @@ export class AngularDataService {
 
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
         let params: GetGridLayoutRequestDTO = {
-            "loginId":      user ? user.getLoginId() : null,
-            "moduleId":     'WEB',
-            "screenName":   gridName,
+            "loginId": user ? user.getLoginId() : null,
+            "moduleId": 'WEB',
+            "screenName": gridName,
             "businessUnit": user ? user.getUserData().businessUnit : null,
-            "whereFrom":    whereFrom
+            "whereFrom": whereFrom
         };
         if (gridName) {
             let key = JSON.stringify(params);
@@ -4910,7 +4910,7 @@ export class AngularDataService {
                 return Promise.resolve(lodash.cloneDeep(this.gridLayoutConfigCache[key]));
             } else {
                 return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
-                    this.gridLayoutConfigCache[key] = result.gridConfigs;
+                    this.gridLayoutConfigCache[key] = result.gridConfigs,
                     return lodash.cloneDeep(result.gridConfigs);
                 });
             }
@@ -6860,7 +6860,7 @@ export class AngularDataService {
 
     getStandardClosureData() {
         let params: StandardClosureRequestDTO = {
-            "businessUnit": this.getUser().getUserData().businessUnit,
+            "businessUnit": this.getUser().getUserData().businessUnit
         };
         return this.doPut<StandardClosureResponseDTO>('getStandardClosure', params, true);
     }
@@ -7196,8 +7196,8 @@ export class AngularDataService {
 
     getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
         const params: StandardDispRequestDTO = {
-            "businessUnit":             this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit":       this.getUser().getUserData().masterBusinessUnit,
+            "businessUnit": this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "useNcFactoryRelationship": useNcFactoryRelationship,
             "factoryCode": factoryCode
         };
@@ -8974,9 +8974,9 @@ export class AngularDataService {
 
     getStandardRemarkData(moduleType: string) {
         const params: StandardRemarkRequestDTO = {
-            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "businessUnit": this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
-            "module":             moduleType
+            "module": moduleType
         };
         return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params);
     }
@@ -9761,7 +9761,7 @@ export class AngularDataService {
     setMRUItems(mruMap: Map<string, string[]>): void {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
-            "lData":   JSON.stringify(Array.from(mruMap))
+            "lData": JSON.stringify(Array.from(mruMap))
         };
         this.doPut<UserSettingsResponseDTO>("web/setMRUItems", req).pipe(map(response => response.body)).subscribe(() => true);
     }
@@ -13022,7 +13022,7 @@ export class AngularDataService {
 
     loginSuccess(loginId: string, businessUnit: string) {
         let params: UserLoginRequestDTO = {
-            "loginId":      loginId,
+            "loginId": loginId,
             "businessUnit": businessUnit
         };
         return this.doPut<UserLoginResponseDTO>('loginSuccess', params);
@@ -13289,11 +13289,11 @@ saveOrUpdateAccessControlModule(params) {
             let settings = JSON.stringify(gridSettingDeepCopy);
 
             const params: GridLayoutDTO = {
-                "loginId":    user.getLoginId(),
-                "moduleId":   'WEB',
+                "loginId": user.getLoginId(),
+                "moduleId": 'WEB',
                 "screenName": gridName,
                 "configName": configName,
-                "ldata":      settings
+                "ldata": settings
             };
 
             this.gridLayoutConfigCache = {};
@@ -13311,15 +13311,15 @@ saveOrUpdateAccessControlModule(params) {
         }
         let settings = JSON.stringify(gridSetting);
         const params: GridConfigDTO = {
-            "loginId":         user.getLoginId(),
-            "businessUnit":    user.getUserData().businessUnit,
-            "screenName":      gridName,
+            "loginId": user.getLoginId(),
+            "businessUnit": user.getUserData().businessUnit,
+            "screenName": gridName,
             "gUserSettingsPk": gUserSettingsPk,
-            "configName":      configName,
-            "ldata":           settings,
-            "isPublic":        isPublic,
-            "securityGroups":  securityGroups,
-            "whereFrom":       whereFrom
+            "configName": configName,
+            "ldata": settings,
+            "isPublic": isPublic,
+            "securityGroups": securityGroups,
+            "whereFrom": whereFrom
         };
         this.gridLayoutConfigCache = {};
         return this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(

@@ -18,16 +18,16 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
         CommonModule,
         FormsModule,
         TipProcessSubscriptionComponent
-    ],
+    ]
     
 })
 export class RskSubscriptionComponent {
     enums = new Enums();
-    rskSubscriptionGridContainer: string;
-    rskSubscriptionGridGenericName: string;
+    rskSubscriptionGridContainer: string,
+    rskSubscriptionGridGenericName: string,
     userData: any;
     @Input() vari: any;
-    parentInfo: RskSubscriptionParentInfo;
+    parentInfo: RskSubscriptionParentInfo,
     rskProcessSubscriptionDataSource: RskSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

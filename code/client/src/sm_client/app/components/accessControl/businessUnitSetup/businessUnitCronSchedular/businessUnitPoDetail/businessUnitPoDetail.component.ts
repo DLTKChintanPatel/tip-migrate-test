@@ -16,7 +16,7 @@ import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailComm
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 

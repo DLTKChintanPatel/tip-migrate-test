@@ -57,45 +57,45 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
-    receivingInspectionGridHelper: GridHelper;
-    savedQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    receivingInspectionGridHelper: GridHelper,
+    savedQuery: QueryBuilderQueryType,
+    qfQuery: QueryBuilderQueryType,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    navigationService: NavigationService;
-    passedQuery: any;
-    receivingInspectionGridContainer: string;
-    receivingInspectionGenericName: string;
-    riAssigneeGridContainer: string;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    autoLoad: boolean;
-    receivingInspectionGridConfig: TipGridConfig<any>;
-    mapSource: DataSource;
-    assigneeChanged: boolean;
-    shouldPreventStateChange: boolean;
+    queryArg: QueryBuilderConfig,
+    navigationService: NavigationService,
+    passedQuery: any,
+    receivingInspectionGridContainer: string,
+    receivingInspectionGenericName: string,
+    riAssigneeGridContainer: string,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    autoLoad: boolean,
+    receivingInspectionGridConfig: TipGridConfig<any>,
+    mapSource: DataSource,
+    assigneeChanged: boolean,
+    shouldPreventStateChange: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    filter: any = null;
-    sortOptions: any = null;
-    assignee: string;
-    riAssigneeListData: any[];
-    riListGridCustomStore: CustomStore;
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
+    filter: any = null,
+    sortOptions: any = null,
+    assignee: string,
+    riAssigneeListData: any[],
+    riListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false;
   
     @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    selectedAssigneeRows: any[];
-    isFieldsReadOnly: boolean;
-    riAssigneeGridConfig: any;
-    fromModuleScreen: string;
-    parentType: ReceivingInspectionList;
-    thisContext: ReceivingInspectionList = this;
+    selectedAssigneeRows: any[],
+    isFieldsReadOnly: boolean,
+    riAssigneeGridConfig: any,
+    fromModuleScreen: string,
+    parentType: ReceivingInspectionList,
+    thisContext: ReceivingInspectionList = this,
     doubleClicked: boolean;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, private router: Router) {
@@ -138,11 +138,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.addCol = {};
         this.addCol.showTrace = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         this.addCol.showTraceQueryTab = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         // this.queryArg = {
         //     "queryType":    'RI',
@@ -155,11 +155,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         // };
 
         this.queryArg = {
-            "queryType":    'RI',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoLoad,
-            "addCol":       this.addCol
+            "queryType": 'RI',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoLoad,
+            "addCol": this.addCol
         };
 
         this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
@@ -184,8 +184,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
         this.mapSource = new DataSource( {
-            "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
-            "paginate": false,
+            "store": this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
+            "paginate": false
         } );
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -224,9 +224,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("Component CleanUp");
         switch (eventType) {
-            case "tip:download":
+            case "tip!: download":;
                 break;
-            case "stateChange":
+            case "stateChange":;
                 {
                     super.cleanup(eventType, transitionInfo);
                     let goingTo = transitionInfo.goingToState;
@@ -246,7 +246,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 super.cleanup("unloadHandler");
                 break;
             }
-            default:
+            default:;
                 break;
         }
         return true;
@@ -254,7 +254,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     addListItem (item) {
         this.mapSource = new DataSource({
-            "store":    this.domain.receivingInspectionListData,
+            "store": this.domain.receivingInspectionListData,
             "paginate": false
         });
         this.domain.currentSelectedRI = item.payload ?? {};
@@ -376,10 +376,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
-                    "store":    self.domain.receivingInspectionListData,
+                    "store": self.domain.receivingInspectionListData,
                     "paginate": false
                 });
-                self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)_array.slice();
+                self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._array.slice();
                 self.filter = null;
                 self.sortOptions = null;
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
@@ -387,7 +387,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]);
                     } else {
                         self.changeSelectedRow();
                     }
@@ -408,7 +408,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }).catch(err => {
 			this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
-				"data":       [],
+				"data": [],
 				"totalCount": 0
 			});
 		});
@@ -556,8 +556,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "dataSource": this.riListGridCustomStore,
             "gridContainer": this.receivingInspectionGridContainer,
             "gridHelper": this.receivingInspectionGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         } as TipGridConfigPreparationParams;
     }
@@ -594,12 +594,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (self.domain.firstRILoad) {
                     self.domain.firstRILoad = false;
 
-                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()_array.slice();
+                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
 
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
                         self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]);
                     }
 
                     let keys = e.component.getSelectedRowKeys();
@@ -656,12 +656,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "mode": 'multiple'
         };
         gridConfig.editing = {
-            "allowUpdating":         true,
-            "allowDeleting":         false,
-            "allowAdding":           false,
-            "mode":                  'cell',
+            "allowUpdating": true,
+            "allowDeleting": false,
+            "allowAdding": false,
+            "mode": 'cell',
             "selectTextOnEditStart": true,
-            "startEditAction":       'click'
+            "startEditAction": 'click'
         };
         gridConfig.columnChooser = {
             "enabled": false
@@ -684,7 +684,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     initializeRiIdentificationFields() {
         if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
+                "risn": this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionListService.getRIIdent(params).subscribe(data => {
@@ -742,13 +742,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             let receiverList = [];
             let selectedRows = dataGrid.getSelectedRowKeys();
             if (selectedRows && selectedRows.length > 0) {
-                for (let i = 0;i < selectedRows.length ; i++) {
+                for (let i = 0; i < selectedRows.length ; i++) {
                     receiverList.push(selectedRows[i].receiverNum);
                 }
             }
             let params = {
                 "inspectionList": receiverList,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionListService.reProcessForAutomation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
@@ -825,7 +825,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     ekey = errors[key][1];

@@ -5,7 +5,7 @@ import { ChangeDispositionListRequestDTO } from 'src/sm_client/app/common/datase
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChangeDispositionQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class ChangeDispositionQueryService {
   }
 
   getChangeDispositionList( params: ChangeDispositionListRequestDTO ) {
-    return this.angularDataService.getChangeDispositionList( params )
+    return this.angularDataService.getChangeDispositionList( params );
       .pipe(map(response => response.body));
   }
 }

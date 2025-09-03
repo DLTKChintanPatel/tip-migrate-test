@@ -16,9 +16,9 @@ import { map } from 'rxjs/operators';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 
 export class OperationCodeCommonController extends  BaseComponentController  {
-    isFromMfgPlan: boolean;
-    mdManufacturingPlanDomain : MdManufacturingPlanDomain;
-    domain: OperationCodeDomain;
+    isFromMfgPlan: boolean,
+    mdManufacturingPlanDomain !: MdManufacturingPlanDomain;
+    domain: OperationCodeDomain,
     messageDialogBoxService : MessageDialogBoxService;
     
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {
@@ -36,19 +36,19 @@ export class OperationCodeCommonController extends  BaseComponentController  {
 
     viewOnlyCheckForMfgPlan() {
         return this.isFromMfgPlan
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain);
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord);
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
    
     refreshInstructionRecord() {
         let params = {
-            "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
-            "rStatus":                   'A',
-            "businessUnit":              this.userData.businessUnit,
-            "planNumber":                this.domain.currentSelectedOperationRecord.planNumber,
-            "queryLbu":                  this.domain.usingChildren
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "planNumber": this.domain.currentSelectedOperationRecord.planNumber,
+            "queryLbu": this.domain.usingChildren
         };
         this.angularDataService.getOperationCodeQueryResult(params).pipe(map(response => response.body )).subscribe(data =>{
             if (data.message) {

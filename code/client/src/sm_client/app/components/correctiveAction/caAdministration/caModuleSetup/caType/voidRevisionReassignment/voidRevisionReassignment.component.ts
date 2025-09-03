@@ -17,14 +17,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CaTypeVoidRevisionReassignment extends CaTypeCommonController implements OnInit, OnDestroy {
-	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService;
-	caTypeService: CaTypeService;
-	domain: CaTypeDomain;
-	angularDataService: AngularDataService;
-	nmpOptions: any[];
+	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
+	caTypeService: CaTypeService,
+	domain: CaTypeDomain,
+	angularDataService: AngularDataService,
+	nmpOptions: any[],
 	vari: any;
 
 	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,

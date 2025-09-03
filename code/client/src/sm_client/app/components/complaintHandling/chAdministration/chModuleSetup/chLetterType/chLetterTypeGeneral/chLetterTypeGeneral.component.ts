@@ -16,15 +16,15 @@ import { ChLetterTypeGeneralService } from "./chLetterTypeGeneral.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements OnInit, OnDestroy{
-    chLetterTypeGeneralService: ChLetterTypeGeneralService;
-    angularDataService: AngularDataService;
-    domain: ChLetterTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    chLetterTypeGeneralService: ChLetterTypeGeneralService,
+    angularDataService: AngularDataService,
+    domain: ChLetterTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     constructor(chLetterTypeGeneralService: ChLetterTypeGeneralService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,

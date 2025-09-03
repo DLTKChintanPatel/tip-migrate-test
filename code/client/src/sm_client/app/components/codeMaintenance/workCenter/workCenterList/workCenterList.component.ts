@@ -26,17 +26,17 @@ import { WorkCenterListService } from './workCenterList.service';
     ]
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workCenterListService: WorkCenterListService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    workCenterListService: WorkCenterListService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workCenterGridHelper: GridHelper;
-    workCenterGridConfig: TipGridConfig<GWorkCenter>
-    workCenterGridDataSource: TipGridDataSource<GWorkCenter>;
-    gridListGenericName: string;
-    gridListContainer: string;
+    workCenterGridHelper: GridHelper,
+    workCenterGridConfig: TipGridConfig<GWorkCenter>,
+    workCenterGridDataSource: TipGridDataSource<GWorkCenter>,
+    gridListGenericName: string,
+    gridListContainer: string,
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
@@ -61,7 +61,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentWorkCenterGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.loadData();
@@ -113,10 +113,10 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
             superOnContentReady(e);
             this.workCenterGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.workCenterGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.workCenterGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

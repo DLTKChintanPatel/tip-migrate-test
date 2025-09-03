@@ -24,14 +24,14 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
-    ],
+    ]
     
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSkillLevelListService: TmSkillLevelListService;
-    domain: TmSkillLevelDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    tmSkillLevelListService: TmSkillLevelListService,
+    domain: TmSkillLevelDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GInspSkillLevel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

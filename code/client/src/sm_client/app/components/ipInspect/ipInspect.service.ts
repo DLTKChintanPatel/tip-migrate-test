@@ -264,34 +264,34 @@ export class IpInspectService {
 
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {
-            "alignment":    "center",
-            "dataField":    "serialNum",
-            "caption":      lang.SERIAL_NUMBER,
+            "alignment": "center",
+            "dataField": "serialNum",
+            "caption": lang.SERIAL_NUMBER,
             "allowEditing": true
         },
         {
-            "alignment":     "center",
-            "dataField":     "dateCode",
-            "caption":       lang.DATE_CODE,
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "dateCode",
+            "caption": lang.DATE_CODE,
+            "allowEditing": true,
             "customizeText": function (cell) {
                 return cell.valueText.toUpperCase();
             }
         },
         {
-            "alignment":     "center",
-            "dataField":     "lotCode",
-            "caption":       lang.LOT_CODE,
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "lotCode",
+            "caption": lang.LOT_CODE,
+            "allowEditing": true,
             "customizeText": function (cell) {
                 return cell.valueText.toUpperCase();
             }
         },
         {
-            "alignment":     "center",
-            "dataField":     "heatCode",
-            "caption":       lang.HEAT_CODE,
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "heatCode",
+            "caption": lang.HEAT_CODE,
+            "allowEditing": true,
             "customizeText": function (cell) {
                 return cell.valueText.toUpperCase();
             }

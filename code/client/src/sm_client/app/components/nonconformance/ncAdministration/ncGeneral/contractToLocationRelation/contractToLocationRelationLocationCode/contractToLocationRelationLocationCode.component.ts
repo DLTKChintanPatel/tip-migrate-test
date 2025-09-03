@@ -38,26 +38,26 @@ interface LocationCodeToSave extends GLocationCodes {
     ]  
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
-    contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService;
-    angularDataService: AngularDataService;
-    domain: ContractToLocationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    multiSelectLocationFindForm: boolean;
-    relationDataEdited: boolean;
-    contractToLocCodeRelGridContainer: string;
-    contractToLocCodeRelGridGenericName: string;
-    contractToLocCodeRelGridConfig: TipGridConfig<ContractLocationRelDTO>;
-    contractToLocCodeRelGridHelper: GridHelper;
-    selectedRelation: ContractLocationRelDTO;
-    selectedRelationCopy: ContractLocationRelDTO;
-    contractToLocationRelationGridData: ContractLocationRelDTO[];
-    originalContractToLocRelGridData: ContractLocationRelDTO[];
-    oldRecord: ContractLocationRelDTO;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
+    contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService,
+    angularDataService: AngularDataService,
+    domain: ContractToLocationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    multiSelectLocationFindForm: boolean,
+    relationDataEdited: boolean,
+    contractToLocCodeRelGridContainer: string,
+    contractToLocCodeRelGridGenericName: string,
+    contractToLocCodeRelGridConfig: TipGridConfig<ContractLocationRelDTO>,
+    contractToLocCodeRelGridHelper: GridHelper,
+    selectedRelation: ContractLocationRelDTO,
+    selectedRelationCopy: ContractLocationRelDTO,
+    contractToLocationRelationGridData: ContractLocationRelDTO[],
+    originalContractToLocRelGridData: ContractLocationRelDTO[],
+    oldRecord: ContractLocationRelDTO,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
     locationGridkey: ContractLocationRelDTO;
 
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
@@ -116,8 +116,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -223,8 +223,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "origBusinessUnit":       this.userData.businessUnit,
-            "businessUnit":           this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gcontractLocationRelPk": 0
         };
         this.contractToLocationRelationGridData.push(params);
@@ -234,8 +234,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     deleteLocationCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -245,9 +244,9 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     deleteRelation() {
         let params: ContractLocationRelDeleteRequestDTO = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
-            "contract":               this.domain.currentSelectedRecord.contract,
-            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "contract": this.domain.currentSelectedRecord.contract,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.contractToLocationRelationLocationCodeService.deleteContractToLocationCode(params).subscribe(data => {
             if (data.message) {
@@ -265,8 +264,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         let data: LocationCodeToSave[] = [];
         let param: LocationCodeToSave = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
-            "locateCode":             this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
-            "businessUnit":           this.selectedRelation.origBusinessUnit
+            "locateCode": this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
+            "businessUnit": this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -338,12 +337,12 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 if (!exists) {
                     let contractLocationRel = {
                         "gcontractLocationRelPk": recordsToSave[i].gcontractLocationRelPk ? recordsToSave[i].gcontractLocationRelPk : 0,
-                        "contract":               this.domain.currentSelectedRecord.contract,
-                        "locateCode":             recordsToSave[i].locateCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "contract": this.domain.currentSelectedRecord.contract,
+                        "locateCode": recordsToSave[i].locateCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gContractLocationRel.push(contractLocationRel);
                     params.oldRecordKey = this.oldRecord.gcontractLocationRelPk ? this.oldRecord.gcontractLocationRelPk : 0;
@@ -370,7 +369,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.contractToLocationRelationLocationCodeService.saveContractToLocationCode(params).subscribe(data => {
                 if (data.message) {
@@ -409,12 +408,12 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 	}
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || this.disableDeleteButton || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
@@ -466,8 +465,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -475,8 +474,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

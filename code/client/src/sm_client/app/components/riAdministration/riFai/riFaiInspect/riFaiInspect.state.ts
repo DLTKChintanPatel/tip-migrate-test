@@ -8,11 +8,11 @@ import { RiFaiInspect } from "./riFaiInspect.component";
 
     name: "app.rifai.rifaiinspect",
     url: "/rifaiinspect",
-    component: RiFaiInspect,
+    component: RiFaiInspect
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiFaiInspect } from "./riFaiInspect.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rifaiinspect'])
+// this.router.navigate(['/rifaiinspect']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riFaiInspect')])
+// this.router.navigate([this.navigationService.getRouteForState('riFaiInspect')]);

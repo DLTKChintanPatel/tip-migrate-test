@@ -42,11 +42,11 @@ export class CommonCalibrationCommonController extends BaseCommonCriteriaControl
 
     getQueryTabRequestParams(): GtCommCritRequestDTO {
         return {
-            "businessUnit":          this.userData.businessUnit,
-            "critCode":              this.domain.userData.critCode,
-            "skillLevel":            this.domain.userData.skillLevel,
-            "critDesc":              this.domain.userData.critDesc,
-            "classification":        this.domain.userData.classification,
+            "businessUnit": this.userData.businessUnit,
+            "critCode": this.domain.userData.critCode,
+            "skillLevel": this.domain.userData.skillLevel,
+            "critDesc": this.domain.userData.critDesc,
+            "classification": this.domain.userData.classification,
             "newArticle":            prepareCheckboxParams(this.domain.userData, "newArticle"),
             "calArticle":            prepareCheckboxParams(this.domain.userData, "calArticle"),
             "appliesToPmNewArticle": prepareCheckboxParams(this.domain.userData, "appliesToPmNewArticle"),
@@ -56,15 +56,15 @@ export class CommonCalibrationCommonController extends BaseCommonCriteriaControl
             "appliesToPmSemiAnnual": prepareCheckboxParams(this.domain.userData, "appliesToPmSemiAnnual"),
             "appliesToPmIntervals":  prepareCheckboxParams(this.domain.userData, "appliesToPmIntervals"),
             "appliesToPmMonthly":    prepareCheckboxParams(this.domain.userData, "appliesToPmMonthly"),
-            "appliesToPmAnnual":     prepareCheckboxParams(this.domain.userData, "appliesToPmAnnual"),
+            "appliesToPmAnnual":     prepareCheckboxParams(this.domain.userData, "appliesToPmAnnual")
         };
     }
 
     getValidationRequestParams(critCode: string): GtCommCritRequestDTO {
         return {
-            "businessUnit":          this.userData.businessUnit,
-            "critCode":              critCode,
-            "getInactiveRecord":     'T'
+            "businessUnit": this.userData.businessUnit,
+            "critCode": critCode,
+            "getInactiveRecord": 'T'
         };
     }
 }

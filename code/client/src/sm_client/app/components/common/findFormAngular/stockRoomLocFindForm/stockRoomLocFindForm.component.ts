@@ -30,10 +30,10 @@ export class StockRoomLocFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<StockRoomLocFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtLocationResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class StockRoomLocFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'stockRoomLocFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickStockRoomLocationOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,12 +66,12 @@ export class StockRoomLocFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption": this.lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             }
     ];
 
@@ -81,12 +81,12 @@ export class StockRoomLocFindFormComponent implements OnInit {
     findStockRoomLocationCodes() {
         this.gridInfo.gridData = [];
         let params : GtLocationRequestDTO = {
-            location:     this.findFormData.location,
+            location: this.findFormData.location,
             locationDesc: this.findFormData.locationDesc,
-            gtype:        this.userData.gtData.gtype,
-            stockRoom:    this.userData.gtData.stockRoom,
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
             businessUnit: this.userData.businessUnit,
-            rstatus:      "A"
+            rstatus: "A"
         };
 
         this.angularDataService.listStockRoomLocation(params).subscribe(data => {
@@ -101,7 +101,7 @@ export class StockRoomLocFindFormComponent implements OnInit {
     }
 
     clickStockRoomLocationOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

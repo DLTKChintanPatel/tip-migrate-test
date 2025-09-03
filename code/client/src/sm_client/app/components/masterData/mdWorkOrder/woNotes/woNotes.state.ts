@@ -9,7 +9,7 @@ import { WONotesComponent } from "./woNotes.component";
 
   name: "app.masterdata.mdworkorder.wonotes",
   url: "/wonotes",
-  component: WONotesComponent,
+  component: WONotesComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

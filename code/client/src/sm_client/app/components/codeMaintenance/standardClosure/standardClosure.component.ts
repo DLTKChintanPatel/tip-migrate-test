@@ -24,9 +24,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardClosureDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardClosureDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -53,8 +53,7 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -67,14 +66,13 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":          false,
-            "closureRecord":  this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "isReactivating": isReactivating,
+            "isNew": false,
+            "closureRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.closureRecord.RStatus = isReactivating ? "A" : "I";
-        this.standardClosureService.saveUpdateStandardClosure(params)
-            .subscribe(data => {
+        this.standardClosureService.saveUpdateStandardClosure(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

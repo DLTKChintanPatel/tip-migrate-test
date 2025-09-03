@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierGridViewService {
     angularDataService: AngularDataService;
@@ -16,46 +16,46 @@ export class SupplierGridViewService {
     getSupplierGridViewColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'supplierGridViewGrid1',
+				"id": 'supplierGridViewGrid1',
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
+                "caption": lang.SUPPLIER
             },
             {
-				"id":	'supplierGridViewGrid2',
+				"id": 'supplierGridViewGrid2',
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE,
+                "caption": lang.SITE_CODE
             },
             {
-				"id":	'supplierGridViewGrid3',
+				"id": 'supplierGridViewGrid3',
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang.SUPPPLIER_NAME,
+                "caption": lang.SUPPPLIER_NAME
             },
             {
-				"id":	'supplierGridViewGrid4',
+				"id": 'supplierGridViewGrid4',
                 "alignment": 'center',
                 "dataField": 'mrpStatus',
-                "caption":   lang.SM_MRP_STATUS,
+                "caption": lang.SM_MRP_STATUS
             },
             {
-				"id":	'supplierGridViewGrid5',
+				"id": 'supplierGridViewGrid5',
                 "alignment": 'center',
                 "dataField": 'printGroup',
-                "caption":   lang.PRINT_GROUP,
+                "caption": lang.PRINT_GROUP
             },
             {
-				"id":	'supplierGridViewGrid6',
+				"id": 'supplierGridViewGrid6',
                 "alignment": 'center',
                 "dataField": 'parentSupplierId',
-                "caption":   lang.SM_PARENT_SUPPLIER_ID,
+                "caption": lang.SM_PARENT_SUPPLIER_ID
             },
             {
-				"id":	'supplierGridViewGrid7',
+				"id": 'supplierGridViewGrid7',
                 "alignment": 'center',
                 "dataField": 'surveyApprovalClass',
-                "caption":   lang.SURVEY_APPROVAL_CLASS,
+                "caption": lang.SURVEY_APPROVAL_CLASS
             }];
         return columns;
     }

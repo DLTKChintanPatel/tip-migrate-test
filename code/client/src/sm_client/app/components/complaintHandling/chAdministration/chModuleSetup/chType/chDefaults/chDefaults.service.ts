@@ -12,7 +12,7 @@ import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SourceCodeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChDefaultsService {
     constructor(private angularDataService: AngularDataService) {
@@ -20,17 +20,17 @@ export class ChDefaultsService {
     }
 
     getSourceCodeList(params: SourceCodeListRequestDTO): Observable<SourceCodeListResponseDTO> {
-        return this.angularDataService.getSourceCodeList(params)
+        return this.angularDataService.getSourceCodeList(params);
             .pipe(map(response => response.body));
     }
 
     getChCustomerTypeList(params: CustomerTypeListRequestDTO): Observable<CustomerTypeListResponseDTO> {
-        return this.angularDataService.getChCustomerTypeList(params)
+        return this.angularDataService.getChCustomerTypeList(params);
             .pipe(map(response => response.body));
     }
 
     getEventLocationListForCodeMaintenance(params: EventLocationListRequestDTO): Observable<EventLocationListResponseDTO> {
-        return this.angularDataService.getEventLocationListForCodeMaintenance(params)
+        return this.angularDataService.getEventLocationListForCodeMaintenance(params);
             .pipe(map(response => response.body));
     }
 }

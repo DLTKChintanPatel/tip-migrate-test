@@ -27,25 +27,25 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         CommonModule,
         GridComponent,        FormsModule,
         CauseCodeFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCauseCdRelDTO, CaTypeDomain, CaTypeRelCauseCodeService> {
 
-	domain: CaTypeDomain;
-	relationService: CaTypeRelCauseCodeService;
-	selectedRelationIndex: number;
-	selectedRelation: CaTypeCauseCdRelDTO;
-	selectedRelationOriginalData: CaTypeCauseCdRelDTO;
-	relationIsScreenReadOnly: boolean;
-	isCreatingNewRelation: boolean;
-	disableDeleteButton: boolean;
-	selectMultipleRelation: boolean;
-	gridData: CaTypeCauseCdRelDTO[];
-	gridHelper: GridHelper;
-	gridConfig: TipGridConfig<CaTypeCauseCdRelDTO>;
-	gridContainer: string;
-	gridContainerGenericName: string;
+	domain: CaTypeDomain,
+	relationService: CaTypeRelCauseCodeService,
+	selectedRelationIndex: number,
+	selectedRelation: CaTypeCauseCdRelDTO,
+	selectedRelationOriginalData: CaTypeCauseCdRelDTO,
+	relationIsScreenReadOnly: boolean,
+	isCreatingNewRelation: boolean,
+	disableDeleteButton: boolean,
+	selectMultipleRelation: boolean,
+	gridData: CaTypeCauseCdRelDTO[],
+	gridHelper: GridHelper,
+	gridConfig: TipGridConfig<CaTypeCauseCdRelDTO>,
+	gridContainer: string,
+	gridContainerGenericName: string,
 	parentScope: CaTypeRelCauseCode;
 
 	@ViewChild("caTypeRelCauseCodeGrid") dataGrid: GridComponent;
@@ -127,7 +127,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 	getGridConfig() {
 		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCauseCdRelDTO,
+		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCauseCdRelDTO;
 			CaTypeDomain, CaTypeRelCauseCodeService>(this, gridColumns, this.domain);
 
 		gridConfig.onCellClick = (e) => {
@@ -276,8 +276,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-			.then(response => {
+		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.deleteRelation();
 				}

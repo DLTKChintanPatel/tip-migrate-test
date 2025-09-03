@@ -14,24 +14,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ContractToProgramRelationDomain extends EventQueueService<ContractToProgramRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ContractToProgramRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralContractDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralContractDataDTO;
-    originalGridData: (NcGeneralContractDataDTO) [];
-    newRecord: boolean;
-    queryData: QueryData;
-    userData: QueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralContractDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralContractDataDTO,
+    originalGridData: (NcGeneralContractDataDTO) [],
+    newRecord: boolean,
+    queryData: QueryData,
+    userData: QueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     contractProgramData: (ContractProgramRelDTO) [];
     selected
 
@@ -165,11 +165,11 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
 
     clearQueryData(){
         this.queryData = {
-            usingChildren : false,
+            usingChildren !: false;
             contract: ""
         };
         this.userData = {
-            usingChildren : false,
+            usingChildren !: false;
             contract: ""
         };
     }
@@ -179,19 +179,19 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "programcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "programcode",
+                "title": formViewTitle
             }
         ]
     }

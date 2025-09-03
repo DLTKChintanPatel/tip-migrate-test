@@ -17,7 +17,7 @@ import { RskTypeNotificationService } from "./rskTypeNotification.svc";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeNotificationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

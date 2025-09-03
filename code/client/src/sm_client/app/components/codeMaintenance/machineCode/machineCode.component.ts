@@ -21,11 +21,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
-    machineCodeService: MachineCodeService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeService: MachineCodeService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
             super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService);
@@ -85,8 +85,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSpcMachine();
                 }
@@ -96,8 +95,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     openReactiveConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSpcMachine();
                 }
@@ -106,7 +104,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
 
     deleteOrReactivateSpcMachine() {
         let params = {
-            "machine":      this.domain.currentSelectedRecord.machine,
+            "machine": this.domain.currentSelectedRecord.machine,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
@@ -143,7 +141,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]);
     }
 
     cancelChanges() {

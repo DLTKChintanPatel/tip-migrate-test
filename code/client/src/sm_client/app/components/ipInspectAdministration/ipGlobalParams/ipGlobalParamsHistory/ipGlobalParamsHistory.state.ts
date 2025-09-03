@@ -8,11 +8,11 @@ import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
 
     name: "app.ipglobalparams.ipglobalparamshistory",
     url: "/ipglobalparamshistory",
-    component: IpGlobalParamsHistory,
+    component: IpGlobalParamsHistory
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamshistory'])
+// this.router.navigate(['/ipglobalparamshistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsHistory')]);

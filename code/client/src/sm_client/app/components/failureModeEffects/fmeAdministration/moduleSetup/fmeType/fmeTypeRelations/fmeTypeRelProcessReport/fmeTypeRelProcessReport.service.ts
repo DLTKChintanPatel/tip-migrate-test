@@ -9,29 +9,29 @@ import { FmeProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/
 import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FmeTypeRelProcessReportService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
     }
 
     getFmeProcessReportList(params: BaseRequestDTO) {
-        return this.angularDataService.getFmeProcessReportList(params)
+        return this.angularDataService.getFmeProcessReportList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params: FmeProcessReportTypeRelListRequestDTO) {
-        return this.angularDataService.getFmeTypeReportTypeRelList(params)
+        return this.angularDataService.getFmeTypeReportTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.updateSaveFmeReportTypeRelRecord(params)
+        return this.angularDataService.updateSaveFmeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.deleteFmeTypeReportTypeRelRecord(params)
+        return this.angularDataService.deleteFmeTypeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
@@ -39,10 +39,10 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
         let lang: Map<string, string> = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'fmeTypeRelProcessReportGrid1',
+				"id": 'fmeTypeRelProcessReportGrid1',
                 alignment: 'center',
                 dataField: 'fmeRptType',
-                caption:   lang['REPORT_SETUP_TYPE'],
+                caption: lang['REPORT_SETUP_TYPE'],
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -50,38 +50,38 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
                         };
                         return dataSourceConfiguration;
                     },
-                    valueExpr:   'fmeRptType',
+                    valueExpr: 'fmeRptType',
                     displayExpr: 'fmeRptType'
                 }
             },
             {
-                alignment:    'center',
-                dataField:    'dateModified',
-                caption:      lang['DATE_REVISED'],
-                dataType:     'date',
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang['DATE_REVISED'],
+                dataType: 'date',
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'whoModified',
-                caption:      lang['REVISED_BY'],
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang['REVISED_BY'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'businessUnit',
-                caption:      lang['BUSINESS_UNIT'],
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'origBusinessUnit',
-                caption:      lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

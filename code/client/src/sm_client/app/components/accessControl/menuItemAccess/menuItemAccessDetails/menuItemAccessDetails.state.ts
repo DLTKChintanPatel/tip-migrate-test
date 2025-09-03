@@ -8,11 +8,11 @@ import {MenuItemAccessDetails} from './menuItemAccessDetails.component';
 
   name: "app.accesscontrol.menuitemaccess.menuitemaccessdetails",
   url: "/menuitemaccessdetails",
-  component: MenuItemAccessDetails,
+  component: MenuItemAccessDetails
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {MenuItemAccessDetails} from './menuItemAccessDetails.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/menuitemaccessdetails'])
+// this.router.navigate(['/menuitemaccessdetails']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('menuItemAccessDetails')])
+// this.router.navigate([this.navigationService.getRouteForState('menuItemAccessDetails')]);

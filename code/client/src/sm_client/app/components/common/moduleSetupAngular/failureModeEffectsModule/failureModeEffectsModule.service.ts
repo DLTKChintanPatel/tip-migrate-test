@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FailureModeEffectsModuleService{
     angularDataService: AngularDataService;
@@ -13,12 +13,12 @@ export class FailureModeEffectsModuleService{
     }
 
     getModuleSetupDataForFME(params) {
-        return this.angularDataService.getModuleSetupDataForFME(params)
+        return this.angularDataService.getModuleSetupDataForFME(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateFailureModeEffectsModule(params) {
-        return this.angularDataService.saveOrUpdateFailureModeEffectsModule(params)
+        return this.angularDataService.saveOrUpdateFailureModeEffectsModule(params);
             .pipe(map(response => response.body));
     }
 }

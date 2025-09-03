@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
-    manufacturerSiteService: ManufacturerSiteService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ManufacturerSiteDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    manufacturerSiteService: ManufacturerSiteService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ManufacturerSiteDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -73,16 +72,15 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ManufacturerSiteUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "manufacturerSite": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus" : isReactivating ? "A" : "I"
+                "rstatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":        this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
-        this.manufacturerSiteService.deleteReactiveManufacturerSite( params )
-            .subscribe( data => {
+        this.manufacturerSiteService.deleteReactiveManufacturerSite( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);

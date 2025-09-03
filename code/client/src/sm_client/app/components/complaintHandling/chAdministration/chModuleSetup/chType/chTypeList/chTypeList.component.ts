@@ -27,15 +27,15 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    messageDialogBoxService: MessageDialogBoxService;
-    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    listGridConfig: TipGridConfig<ChType>;
-    chTypeListGridHelper: GridHelper;
+    messageDialogBoxService: MessageDialogBoxService,
+    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    listGridConfig: TipGridConfig<ChType>,
+    chTypeListGridHelper: GridHelper,
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -71,7 +71,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setChTypeGridData.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.domain.refreshMapSource();
@@ -82,7 +82,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         this.listGridConfig = this.getChTypeListCurrentGridConfig();
         if (lodash.size(this.domain.chTypeGridOriginalData) < 1) {
             let params: ChTypeListRequestDTO = {
-                "queryLbu":     this.showChildBUCheckBox(),
+                "queryLbu": this.showChildBUCheckBox(),
                 "businessUnit": this.userData.businessUnit
             };
             this.chTypeListService.getChTypeCurrentList(params).subscribe(data => {
@@ -125,13 +125,13 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
             e.component.beginUpdate();
             this.domain.chTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.chTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.chTypeListGridDataSource.storeState(e.component, this.domain.setChTypeListGridState.bind(this.domain))
+            this.domain.chTypeListGridDataSource.storeState(e.component, this.domain.setChTypeListGridState.bind(this.domain));
         };
         gridConfig.stateStoring = this.chTypeListGridHelper.initGridStateStoring(this.domain.getChTypeListGridState());
         gridConfig.toolbar = this.chTypeListGridHelper.getToolBarConfig(gridConfig.columns);

@@ -8,11 +8,11 @@ import { RiFaiQuery } from "./riFaiQuery.component";
 
     name: "app.rifai.rifaiquery",
     url: "/rifaiquery",
-    component: RiFaiQuery,
+    component: RiFaiQuery
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiFaiQuery } from "./riFaiQuery.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rifaiquery'])
+// this.router.navigate(['/rifaiquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riFaiQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riFaiQuery')]);

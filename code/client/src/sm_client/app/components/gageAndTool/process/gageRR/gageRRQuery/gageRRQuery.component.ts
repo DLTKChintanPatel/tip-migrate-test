@@ -37,18 +37,18 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
     PartNumberFindFormComponent,
     LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryComponent
-  ],
+  ]
     
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRQueryService: GageRRQueryService;
-    angularDataService: AngularDataService;
-    domain: GageRRDomain;
-    dialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    customerNumberMRUValues: any[];
+    gageRRQueryService: GageRRQueryService,
+    angularDataService: AngularDataService,
+    domain: GageRRDomain,
+    dialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    customerNumberMRUValues: any[],
     partNumberMRUValues: any[];
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -127,18 +127,18 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
         }
         let params = {
-            "businessUnit":    this.userData.businessUnit,
-            "session":         this.domain.userData.session,
-            "customer":        this.domain.userData.customer,
-            "partNumber":      this.domain.userData.partNumber,
-            "nominal":         this.domain.userData.nominal,
-            "tolerancePlus":   this.domain.userData.tolerancePlus,
-            "toleranceMinus":  this.domain.userData.toleranceMinus,
-            "gageNumber":      this.domain.userData.gageNumber,
-            "performedBy":     this.domain.userData.performedBy,
-            "toolFamily":      this.domain.userData.toolFamily,
+            "businessUnit": this.userData.businessUnit,
+            "session": this.domain.userData.session,
+            "customer": this.domain.userData.customer,
+            "partNumber": this.domain.userData.partNumber,
+            "nominal": this.domain.userData.nominal,
+            "tolerancePlus": this.domain.userData.tolerancePlus,
+            "toleranceMinus": this.domain.userData.toleranceMinus,
+            "gageNumber": this.domain.userData.gageNumber,
+            "performedBy": this.domain.userData.performedBy,
+            "toolFamily": this.domain.userData.toolFamily,
             "dateStartedFrom": this.domain.userData.dateStartedFrom ? dateToFrmtDate(this.domain.userData.dateStartedFrom) : this.domain.userData.dateStartedFrom,
-            "dateStartedTo":   this.domain.userData.dateStartedTo ? dateToFrmtDate(this.domain.userData.dateStartedTo) : this.domain.userData.dateStartedTo,
+            "dateStartedTo": this.domain.userData.dateStartedTo ? dateToFrmtDate(this.domain.userData.dateStartedTo) : this.domain.userData.dateStartedTo
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("getGageRrQueryResult: ", data);
@@ -186,10 +186,10 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);

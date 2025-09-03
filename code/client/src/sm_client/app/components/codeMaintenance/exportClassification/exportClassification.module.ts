@@ -15,7 +15,7 @@ import {ExportClassificationFormViewModule} from './exportClassificationFormView
         ExportClassificationListModule,
         ExportClassificationFormViewModule,
         ExportClassification
-    ],
+    ]
 })
 
 class ExportClassificationModule { }

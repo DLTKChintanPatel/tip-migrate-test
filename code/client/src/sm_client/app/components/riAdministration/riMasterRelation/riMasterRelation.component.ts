@@ -48,12 +48,12 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
   ]
   })
 export class RiMasterRelation extends RiMasterRelationCommonController {
-    riMasterRelationService: RiMasterRelationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiMasterRelationDomain;
-    navigationService: NavigationService;
+    riMasterRelationService: RiMasterRelationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiMasterRelationDomain,
+    navigationService: NavigationService,
     siteCodeArray: string[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -93,7 +93,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     getPwAdmin() {
         if (objectIsEmpty(this.domain.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
@@ -136,7 +136,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: {},  { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: {},  { reload: this.domain.newRecordNavigationState } }).then(() => window.location.reload());
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
@@ -152,8 +152,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -168,19 +167,18 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         let record: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);
         this.convertDataForServer(record);
         let params: RiMasterSaveUpdateDeleteRequestDTO = {
-            "riMaster":                 record,
-            "businessUnit":             this.userData.businessUnit,
-            "isCreating":               false,
-            "isUpdating":               false,
-            "isDeleting":               !isReactivating,
-            "isReactivating":           isReactivating,
-            "manufacturerDisabled":     this.domain.manufacturerDisabled,
-            "partFamilyDisabled":       this.domain.partFamilyDisabled,
+            "riMaster": record,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating": false,
+            "isUpdating": false,
+            "isDeleting": !isReactivating,
+            "isReactivating": isReactivating,
+            "manufacturerDisabled": this.domain.manufacturerDisabled,
+            "partFamilyDisabled": this.domain.partFamilyDisabled,
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
-            "partNumberDisabled":       this.domain.partNumberDisabled
+            "partNumberDisabled": this.domain.partNumberDisabled
         };
-        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params)
-            .subscribe(data => {
+        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
@@ -195,7 +193,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         if (this.domain.record?.supplier && !this.domain.supplierSiteCodeDisabled) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.record.supplier
+                "supplier": this.domain.record.supplier
             };
             this.riMasterRelationService.getSupplierName(params).subscribe(data => {
                 if (checkSupplier && data.message == "Invalid Supplier") {
@@ -221,7 +219,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             return;
         }
         const params: ItemMasterRequestDTO = {
-            "partNumber":   this.domain.record.partNumber,
+            "partNumber": this.domain.record.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.riMasterRelationService.getPartNumberInfo(params).subscribe(data => {
@@ -234,7 +232,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
 
     getPartRevision(partRevision: string): string {
         return this.domain.riSetup.ignorePartRev == "T" 
-            || !partRevision?.trim()
+            || !partRevision?.trim();
             || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
             ? this.domain.riSetup.substPartRev
             : partRevision;

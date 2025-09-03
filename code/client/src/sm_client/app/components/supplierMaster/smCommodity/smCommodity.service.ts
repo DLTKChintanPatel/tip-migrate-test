@@ -17,7 +17,7 @@ import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
 import { SrCommodityStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmCommodityService {
     constructor(public angularDataService: AngularDataService) {}
@@ -49,29 +49,29 @@ export class SmCommodityService {
     getListGridColumns(lang: Map<string, string>, self: SmCommodityComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'commRefNum',
-                "caption":      lang['COMMODITY_CODE'],
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption": lang['COMMODITY_CODE'],
                 "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
                     $(container)[0].innerText = options.data.commRefNum ? options.data.commRefNum : "";
                 },
                 "lookup": {
-                    "dataSource":  self.commodityCodeList,
-                    "valueExpr":   'commRefNum',
+                    "dataSource": self.commodityCodeList,
+                    "valueExpr": 'commRefNum',
                     "displayExpr": 'commRefNum'
                 },
-                "validationRules": [
+                "validationRules": [,
                     {
-                        "type":               "custom",
+                        "type": "custom",
                         "validationCallback": self.checkDupCommCode
                     }
                 ]
             },
             {
-                "alignment":         'center',
-                "dataField":         'commDesc',
-                "allowEditing":      false,
-                "caption":            lang['DESCRIPTION'],
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "allowEditing": false,
+                "caption": lang['DESCRIPTION'],
                 "calculateCellValue": (data: SrCommodityStatusResponseDTO) => {
                     for (let comodityCode of  self.commodityCodeList) {
                         if (comodityCode.commRefNum == data.commRefNum) {
@@ -81,36 +81,36 @@ export class SmCommodityService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierStatus',
-                "caption":      lang['SM_SUPPLIER_STATUS'],
-                "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption": lang['SM_SUPPLIER_STATUS'],
+                "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO; SrCommodityStatusResponseDTO>) => {
                     $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 },
                 "lookup": {
-                    "dataSource":  self.supplierStatusCodeList,
-                    "valueExpr":   'supplierStatus',
+                    "dataSource": self.supplierStatusCodeList,
+                    "valueExpr": 'supplierStatus',
                     "displayExpr": 'supplierStatus'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
                 "cellTemplate": 'whoModifiedViewTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'datetime',
-                "caption":      lang['DATE_REVISED'],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'datetime',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false
             }
         ];

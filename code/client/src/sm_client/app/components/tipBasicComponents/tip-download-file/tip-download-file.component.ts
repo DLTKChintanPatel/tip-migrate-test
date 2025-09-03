@@ -52,7 +52,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private checkFileAlreadyDownloaded(filename: string) {
     let index = this.angularDataService
-      .getEditedFilesInDefinedDownloadDirectory()
+      .getEditedFilesInDefinedDownloadDirectory();
       .findIndex(item => item.filename == filename);
     if (index != -1) {
       this.messageDialogBoxService.show(
@@ -78,7 +78,7 @@ export class TipDownloadFileComponent implements OnInit {
     text = text.split(',').join('%2C');
     text = text.split('/').join('%2F');
     text = text.split(':').join('%3A');
-    text = text.split(';').join('%3B');
+    text = text.split(',').join('%3B');
     text = text.split('=').join('%3D');
     text = text.split('?').join('%3F');
     text = text.split('@').join('%40');
@@ -131,7 +131,7 @@ export class TipDownloadFileComponent implements OnInit {
   private getFilename<T>(response: HttpResponse<T>) {
     let contentDisposition = response.headers.get('Content-Disposition');
     if (contentDisposition) {
-      let parts = contentDisposition.split(';').map(part => part.split('=', 2).map(fields => fields.trim()));
+      let parts = contentDisposition.split(',').map(part => part.split('=', 2).map(fields => fields.trim()));
       for (let part of parts) {
         if (part[0] == 'filename') {
           part[1] = decodeURIComponent(part[1]);
@@ -150,8 +150,8 @@ export class TipDownloadFileComponent implements OnInit {
     if (downloadParams.method == 'POST') {
       this.angularDataService.updateRequests(false);
       const headers = new HttpHeaders({
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-        'Accept': '*/*'
+        'Content-Type': 'application/x-www-form-urlencoded, charset=UTF-8';
+        'Accept'!: '*/*';
       });
       return this.http.post(
         this.angularDataService.getBaseApiUrl() + downloadParams.name,
@@ -161,8 +161,7 @@ export class TipDownloadFileComponent implements OnInit {
           responseType: "blob",
           observe: "response"
         }
-      ).toPromise()
-        .then(response => response)
+      ).toPromise().then(response => response);
         .finally(() => this.angularDataService.updateResponses(false));
 
       // promise = this.$http({
@@ -184,13 +183,13 @@ export class TipDownloadFileComponent implements OnInit {
     downloadParams: DownloadAttachmentHttpParams,
     overrideFilename: string,
     preserveOnLogout: boolean,
-    forEdit?: boolean,
-    fileInfo?: T,
+    forEdit?!: boolean;
+    fileInfo?!: T;
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     let filename = overrideFilename;
     let blob = null;
     if (!filename) {
-      const response = await this.getFileFromServer(downloadParams)
+      const response = await this.getFileFromServer(downloadParams);
       blob = response.body;
       filename = this.getFilename(response);
       const warningMessage = response.headers.get('Warning');
@@ -212,7 +211,7 @@ export class TipDownloadFileComponent implements OnInit {
 
       const successfullyDownloaded = await this.trySaveFileToDirectory(
         downloadParams,
-        fileInfo ? fileInfo : this.convertToFileData(filename),
+        fileInfo ? fileInfo !: this.convertToFileData(filename);
         blob,
         preserveOnLogout,
         finalForEditVerdict
@@ -234,7 +233,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private appendFileWithRefToGlobalStore(fileData) {
     let savedFiles = this.angularDataService
-      .getSavedFilesInDefinedDownloadDirectory()
+      .getSavedFilesInDefinedDownloadDirectory();
       .filter(other => other.filename != fileData.filename);
     savedFiles.push(fileData);
     this.angularDataService.setSavedFilesInDefinedDownloadDirectory(savedFiles);
@@ -242,7 +241,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private appendFileWithRefToGlobalEditStore(fileData) {
     let savedFiles = this.angularDataService
-      .getEditedFilesInDefinedDownloadDirectory()
+      .getEditedFilesInDefinedDownloadDirectory();
       .filter(other => other.filename != fileData.filename);
     savedFiles.push(fileData);
     this.angularDataService.setEditedFilesInDefinedDownloadDirectory(savedFiles);
@@ -270,27 +269,27 @@ export class TipDownloadFileComponent implements OnInit {
     downloadParams: DownloadAttachmentHttpParams,
     fileInfo: T,
     blob,
-    preserveOnLogout: boolean = false,
+    preserveOnLogout: boolean = false;
     forEdit: boolean) {
     try {
       if (!blob) {
-        const response = await this.getFileFromServer(downloadParams)
+        const response = await this.getFileFromServer(downloadParams);
         blob = response.body;
         const warningMessage = response.headers.get('Warning');
         if (warningMessage) {
-          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           return false;
         }
       }
 
       const filename = fileInfo.filename;
       const fileHandle = await this.angularDataService
-        .getDefinedDownloadDirectoryHandle()
+        .getDefinedDownloadDirectoryHandle();
         .getFileHandle(filename, { "create": true });
       const stream = await fileHandle.createWritable({ "keepExistingData": false });
-      await stream.truncate(0)
-      await stream.write(blob)
-      await stream.close()
+      await stream.truncate(0);
+      await stream.write(blob);
+      await stream.close();
       const file = await fileHandle.getFile();
       let thisFile = {
         ...fileInfo,
@@ -341,14 +340,13 @@ export class TipDownloadFileComponent implements OnInit {
    */
   public downloadFileFromServer<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams,
-    overrideFilename?: string,
-    preserveOnLogout: boolean = false,
-    forEdit?: boolean,
-    fileInfo?: T,
+    overrideFilename?!: string;
+    preserveOnLogout: boolean = false;
+    forEdit?!: boolean;
+    fileInfo?!: T;
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
-      return this.downloadFileAsLegacy(downloadParams, overrideFilename)
-        .then(successful => {
+      return this.downloadFileAsLegacy(downloadParams, overrideFilename).then(successful => {
           if (successful && afterSavingFileToDirectory) {
             afterSavingFileToDirectory(false);
           }

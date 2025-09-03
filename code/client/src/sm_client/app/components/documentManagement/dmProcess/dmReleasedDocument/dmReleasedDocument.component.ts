@@ -36,21 +36,21 @@ import { Router } from '@angular/router';
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chartWidth: string = "col-md-12";
-    stateName: string;
+    stateName: string,
     treeViewListGridContainer: string = "treeViewListGridContainer";
     showChartView: string = "true";
     treeView: boolean = true;
     releasedRow: DocumentFamilyTreeView = {};
-    dmTreeGridList: DocumentFamilyTreeView[];
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
+    dmTreeGridList: DocumentFamilyTreeView[],
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
     dmNodeViewList: DocumentFamilyNodeView[] = [];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
-    angularDataService: AngularDataService;
-    isDmNodeViewDataUpdated: boolean = true;
-    currentNodeViewRecIndex: number = 0;
-    parentDmDocRevList: string[] = [];
+    angularDataService: AngularDataService,
+    isDmNodeViewDataUpdated: boolean = true,
+    currentNodeViewRecIndex: number = 0,
+    parentDmDocRevList: string[] = [],
     nodeViewPage: string = "";
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService, private router: Router) {
@@ -84,7 +84,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
         this.parentDmDocRevList = [""];
         
@@ -104,8 +104,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
 
-        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params)
-            .subscribe(data => {
+        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -154,8 +153,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "dmsn":                 this.releasedRow.dmsn,
             "fromRelDocScreen":   true
         };
-        this.dmReleasedDocumentService.getDMFamilyViewerList(params)
-            .subscribe(data => {
+        this.dmReleasedDocumentService.getDMFamilyViewerList(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -196,7 +194,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "fileName": data.fileName,
             "businessUnit": data.businessUnit,
             "useDmDocument": true,
-            "checkForCustomerRelation":true,
+            "checkForCustomerRelation":true
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,
@@ -248,8 +246,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

@@ -13,7 +13,7 @@ import { ComplaintHandlingModuleComponent  } from './complaintHandlingModule.com
     ],
     exports: [
         ComplaintHandlingModuleComponent
-    ],
+    ]
 })
 class ComplaintHandlingModuleModule { }
 export {ComplaintHandlingModuleModule }

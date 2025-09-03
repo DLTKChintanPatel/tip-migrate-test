@@ -24,13 +24,13 @@ import * as lodash from 'lodash';
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 
-    sessionVar: SessionVarType;
-    canEdit: boolean;
+    sessionVar: SessionVarType,
+    canEdit: boolean,
     domain: DmProcessDomain;
 
     dmTypeFindForm = new LazyLoadedChildHelper<DmTypeFindFormComponent>();
     @ViewChild(DmTypeFindFormComponent) set dmTypeFindFormComponentInit (e: DmTypeFindFormComponent) {
-            this.dmTypeFindForm.componentSetter(e)
+            this.dmTypeFindForm.componentSetter(e);
     }
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, private sessionVariablesService: SessionVariablesService, 
@@ -83,7 +83,7 @@ export class SessionVariables extends DocumentManagementController implements On
     validateType() {
         let params : DmTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmType":       this.sessionVar.dmType,
+            "dmType": this.sessionVar.dmType
         };
         this.sessionVariablesService.getDmType(params).subscribe(data => {
             if (data.message) {
@@ -120,11 +120,11 @@ export class SessionVariables extends DocumentManagementController implements On
 
     defaultVars() {
         this.sessionVar = {
-            "enable":    'F',
-            "dmType":    null,
+            "enable": 'F',
+            "dmType": null,
             "enableRev": 'F',
             "initalRev": null,
-            "time":      null
+            "time": null
         };
     }
 
@@ -134,8 +134,7 @@ export class SessionVariables extends DocumentManagementController implements On
 
     openDmTypeFindForm() {
 
-        this.dmTypeFindForm.loadComponent()
-                .then( component => {
+        this.dmTypeFindForm.loadComponent().then( component => {
                     component.showFindForm();
                 })
     }

@@ -8,11 +8,11 @@ import { ApqIdentificationComponent } from 'src/sm_client/app/components/advProd
 
   name: "app.apqtype.apqtypeuiconfig.apqidentification",
   url: "/apqidentification",
-  component: ApqIdentificationComponent,
+  component: ApqIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqIdentificationComponent } from 'src/sm_client/app/components/advProd
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqidentification'])
+// this.router.navigate(['/apqidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqIdentification')]);

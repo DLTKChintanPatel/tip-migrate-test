@@ -2,13 +2,13 @@ import { Injectable } from "@angular/core";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CmReportsDomain implements DomainInterface {
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeCmTypes: string[];
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeCmTypes: string[],
     allCmTypes: string[];
 
     constructor () {

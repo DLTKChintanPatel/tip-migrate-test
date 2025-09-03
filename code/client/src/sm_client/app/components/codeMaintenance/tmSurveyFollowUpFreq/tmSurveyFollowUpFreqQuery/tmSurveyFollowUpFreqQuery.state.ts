@@ -12,7 +12,7 @@ import {TmSurveyFollowUpFreqQuery} from './tmSurveyFollowUpFreqQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TmSurveyFollowUpFreqQuery} from './tmSurveyFollowUpFreqQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmsurveyfollowupfreqquery'])
+// this.router.navigate(['/tmsurveyfollowupfreqquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmSurveyFollowUpFreqQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('tmSurveyFollowUpFreqQuery')]);

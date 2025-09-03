@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationFormViewService: ExportClassificationFormViewService;
-    angularDataService: AngularDataService;
-    domain: ExportClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    exportClassificationFormViewService: ExportClassificationFormViewService,
+    angularDataService: AngularDataService,
+    domain: ExportClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -50,7 +50,7 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
         }
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit":        this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
         }
 
@@ -74,7 +74,7 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "businessUnit":        this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
         })
 
@@ -90,8 +90,8 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -99,8 +99,8 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

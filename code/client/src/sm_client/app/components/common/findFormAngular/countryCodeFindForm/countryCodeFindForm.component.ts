@@ -29,10 +29,10 @@ export class CountryCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CountryCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData:  CountryCodeFindFormType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: CountryCodeFindFormType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GCountryCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -45,16 +45,16 @@ export class CountryCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'countryCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.countryCodeGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class CountryCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'countryCode',
-                "caption":   this.lang.COUNTRY_CODE,
+                "caption": this.lang.COUNTRY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'countryName',
-                "caption":   this.lang.COUNTRY_NAME,
+                "caption": this.lang.COUNTRY_NAME
             }
     ];
 
@@ -80,7 +80,7 @@ export class CountryCodeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params = {
             "countryCode": this.findFormData.countryCode,
-            "countryName": this.findFormData.countryName,
+            "countryName": this.findFormData.countryName
         };
         this.angularDataService.findCountryCodeList(params).subscribe(data =>{
             if (data.message) {
@@ -94,7 +94,7 @@ export class CountryCodeFindFormComponent implements OnInit {
     }
 
     countryCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -39,7 +39,7 @@ import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findF
   }
 ]),
         FaiQueryComponent
-    ],
+    ]
 })
 class FaiQueryModule {}; 
 export { FaiQueryModule };

@@ -44,26 +44,26 @@ import { Router } from '@angular/router';
   ]
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
-    tcListGridContainer: string;
+    tcListGridContainer: string,
     mapSource: DataSource<any, any>;
-    tcListConfigGenericName: string;
-    tcCompletionApprovalGridContainer: string;
-    tcCompletionApprovalGridGenericName: string;
-    messageDialogBoxService: MessageDialogBoxService;
-    isScreenViewOnly: boolean;
-    needListRefresh: boolean;
-    tcListGridConfig: TipGridConfig<any>;
-    traceableConfigList: any[];
-    addCol: any;
-    queryArg: any;
-    firstLoad: boolean;
-    filter: any;
-    sortOptions: any;
-    customElementIds: any;
-    tcCompletionApprovalGridConfig: TipGridConfig<any>;
-    goingToStateParam: any;
-    goingToStateWithoutSaving: string;
-    alreadyWarnedForClockOn: any;
+    tcListConfigGenericName: string,
+    tcCompletionApprovalGridContainer: string,
+    tcCompletionApprovalGridGenericName: string,
+    messageDialogBoxService: MessageDialogBoxService,
+    isScreenViewOnly: boolean,
+    needListRefresh: boolean,
+    tcListGridConfig: TipGridConfig<any>,
+    traceableConfigList: any[],
+    addCol: any,
+    queryArg: any,
+    firstLoad: boolean,
+    filter: any,
+    sortOptions: any,
+    customElementIds: any,
+    tcCompletionApprovalGridConfig: TipGridConfig<any>,
+    goingToStateParam: any,
+    goingToStateWithoutSaving: string,
+    alreadyWarnedForClockOn: any,
     tipSfeClockComponent: TipSfeClockComponent;
 
     @ViewChild('tcCompletionApprovalModal', { static: false }) tcCompletionApprovalModal: ElementRef;
@@ -72,8 +72,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
-    tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
-    tcListGridHelper: GridHelper;
+    tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>,
+    tcListGridHelper: GridHelper,
     approvalGridHelper: GridHelper;
 
     @ViewChild('tcListGrid') dataGrid: GridComponent;
@@ -152,16 +152,16 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        this.addCol = {};
        this.addCol.active = {
            "display": 'ACTIVE',
-           "val":     true
+           "val": true
        };
        this.queryArg = {
-           "queryType":    'SN_TC',
-           "accessName":   '',
-           "useDefault":   true,
+           "queryType": 'SN_TC',
+           "accessName": '',
+           "useDefault": true,
            "loadFunction": this.getTcList,
-           "autoLoad":     true,
-           "ctx":          this,
-           "addCol":       this.addCol
+           "autoLoad": true,
+           "ctx": this,
+           "addCol": this.addCol
        };
 
       // this.loadMapSource();
@@ -269,9 +269,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.domain.partList = [];
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
         this.domain.partList.push({
-            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
-            "ulsn":     this.domain.tcSelectedRow.ulsn,
-            "ulRev":    this.domain.tcSelectedRow.ulRev,
+            "partNo": this.domain.tcSelectedRow.ulPartNumber,
+            "ulsn": this.domain.tcSelectedRow.ulsn,
+            "ulRev": this.domain.tcSelectedRow.ulRev,
             "partDesc": this.domain.tcSelectedRow.partDescription
         });
         this.changeSelectedRow();
@@ -298,7 +298,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             "mode": 'multiple'
         };
         gridConfig['paging'] = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 7
         };
         gridConfig.scrolling = {
@@ -327,9 +327,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     if (this.domain.tcSelectedRow) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
                         this.domain.partList.push({
-                            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
-                            "ulsn":     this.domain.tcSelectedRow.ulsn,
-                            "ulRev":    this.domain.tcSelectedRow.ulRev,
+                            "partNo": this.domain.tcSelectedRow.ulPartNumber,
+                            "ulsn": this.domain.tcSelectedRow.ulsn,
+                            "ulRev": this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
                         });
                     }
@@ -341,7 +341,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
             self.domain.allSelectedListRows = e.component.getSelectedRowsData();
             this.tcListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this),
+                changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this)
             });
             e.component.endUpdate();
             this.tcListGridDataSource.storeState(e.component, this.domain.setListGridSetting.bind(this.domain));
@@ -358,9 +358,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     this.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
                     this.domain.partNumberList.push( e.key.ulPartNumber );
                     this.domain.partList.push({
-                        "partNo":   e.key.ulPartNumber,
-                        "ulsn":     e.key.ulsn,
-                        "ulRev":    e.key.ulRev,
+                        "partNo": e.key.ulPartNumber,
+                        "ulsn": e.key.ulsn,
+                        "ulRev": e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
                     e.component.selectRows([e.key], false);
@@ -395,9 +395,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     if (!objectIsEmpty(this.domain.tcSelectedRow)) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
                         this.domain.partList.push({
-                            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
-                            "ulsn":     this.domain.tcSelectedRow.ulsn,
-                            "ulRev":    this.domain.tcSelectedRow.ulRev,
+                            "partNo": this.domain.tcSelectedRow.ulPartNumber,
+                            "ulsn": this.domain.tcSelectedRow.ulsn,
+                            "ulRev": this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
                         });
                     }
@@ -436,11 +436,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         if (this.domain.externalDomain) {
             if (this.domain.externalDomain.selectedWorkOrderData) {
                 let wparams = {
-                    "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
+                    "workOrder": this.domain.externalDomain.selectedWorkOrderData.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tcListService.getTraceableConfigList(wparams).subscribe(data => {
-                    this.domain.tcSelectedRow = {};
+                    this.domain.tcSelectedRow = {},
                     this.domain.allSelectedListRows = [];
                     this.domain.currentRecordIndex = -1;
                     if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -544,7 +544,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             upperLevelTcRequestDtoList.push(temp);
         }
         let params = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit":       this.userData.businessUnit;
             "upperLevelTcRequestDtoList": upperLevelTcRequestDtoList
         };
 
@@ -581,26 +581,26 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.tcCompletionApprovalGridData.forEach(record => {
                 if (record.deviceApproved != 'T') {
                     tcToApproveList.push({
-                        "loginId":             this.userData.loginId,
-                        "businessUnit":        this.userData.businessUnit,
-                        "masterBusinessUnit":  this.userData.masterBusinessUnit,
-                        "orderNum":            record.workOrder,
-                        "partNumber":          record.ulPartNumber,
-                        "serialNumber":        record.ulSerialNumber,
-                        "dateCode":            record.ulDateCode,
-                        "heatCode":            record.ulHeatCode,
-                        "lotCode":             record.ulLotCode,
-                        "traceCode":           record.ulTraceCode,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "masterBusinessUnit": this.userData.masterBusinessUnit,
+                        "orderNum": record.workOrder,
+                        "partNumber": record.ulPartNumber,
+                        "serialNumber": record.ulSerialNumber,
+                        "dateCode": record.ulDateCode,
+                        "heatCode": record.ulHeatCode,
+                        "lotCode": record.ulLotCode,
+                        "traceCode": record.ulTraceCode,
                         "inventoryItemNumber": record.inventoryItemNumber,
-                        "checkException":      true,
-                        "isSerialised":        record.ulSerialNumber ? true : false,
-                        "ulsn":                record.ulsn
+                        "checkException": true,
+                        "isSerialised": record.ulSerialNumber ? true : false,
+                        "ulsn": record.ulsn
                     });
                 }
             });
             let params = {
                 "deviceApprovalListToApprove": tcToApproveList,
-                "businessUnit":                this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.tcListService.massApproveTc(params).subscribe(data => {
                 if (data.message) {
@@ -656,9 +656,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 Promise.all(validationPromises).then(() => {
                     let params = {
                         "upperLevelListToComplete": tcToCompleteList,
-                        "customElementIds":         this.customElementIds,
-                        "snSetupSn":                this.domain.snSetup.snsetupSn,
-                        "businessUnit":             this.userData.businessUnit
+                        "customElementIds": this.customElementIds,
+                        "snSetupSn": this.domain.snSetup.snsetupSn,
+                        "businessUnit": this.userData.businessUnit
                     };
                     this.tcListService.massCompleteTc(params).subscribe(data => {
                         if (data.message) {
@@ -707,7 +707,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     clearPassFailColumn() {
         this.domain.tcCompletionApprovalGridData.forEach(record => {
-            record.passFail = null;
+            record.passFail = null
         });
     }
 
@@ -720,7 +720,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
-            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
+            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory();
             || (objectIsEmpty(this.domain.tcSelectedRow) || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
@@ -741,7 +741,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             });
         }
         return {
-            "partNumberSet":       partNumberSet,
+            "partNumberSet": partNumberSet,
             "traceByInventorySet": traceByInventorySet
         };
     }
@@ -763,15 +763,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":     this.imSetup.gtype,
+            "gtype": this.imSetup.gtype,
             "stockRoom": this.imSetup.stockRoom,
-            "readOnly":  false
+            "readOnly": false
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
 
             this.assetNumberFindForm.loadComponent().then(element=>{
-                element.showFindForm(false, gtData)
+                element.showFindForm(false, gtData);
             })
         }, 0);
     }
@@ -795,7 +795,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     cleanup ( eventType, transitionInfo ) {
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 this.goingToStateWithoutSaving = transitionInfo.goingToState;
                 this.goingToStateParam = transitionInfo.goingToStateParams;
                 if (transitionInfo && this.domain.isShopFloorTc &&
@@ -821,13 +821,13 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     return true;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -837,10 +837,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     getCustomElementIdsFromUIConfig() {
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   "tcDetail",
-            "typeCode":     "SN",
-            "typeRev":      this.domain.snSetup.snsetupSn,
+            "loginId": this.userData.loginId,
+            "screenName": "tcDetail",
+            "typeCode": "SN",
+            "typeRev": this.domain.snSetup.snsetupSn,
             "businessUnit": this.userData.businessUnit
         };
         return super.loadUILayout(params).then((result:any) => {
@@ -867,9 +867,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateToDetailScreen(options){
         let params = {
-                "serialNum":  options.data.ulSerialNumber,
+                "serialNum": options.data.ulSerialNumber,
                 "partNumber": options.data.ulPartNumber,
-                "ulsn":       options.data.ulsn
+                "ulsn": options.data.ulsn
             };
             let navigateToState = 'app.traceableconfiguration.tcdetail';
             if (this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution')) {
@@ -884,9 +884,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        checkRecordLockStatus(lockSn) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "SN"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "SN"
         };
         return firstValueFrom(this.tcListService.recordLockStatus(params)).then( result => {
             if (result && result) {

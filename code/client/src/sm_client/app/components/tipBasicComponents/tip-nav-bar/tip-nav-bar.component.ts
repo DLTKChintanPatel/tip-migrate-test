@@ -77,7 +77,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 			let totalRecords = this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex);
             return this.currentGridState.selectedHeaderRow.rowIndex === totalRecords.length-1;
         } else {
-            return this.getLastSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex)
+            return this.getLastSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);
         }  
 	}
 
@@ -101,16 +101,16 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 		let currentIndex = this.currentGridState.selectedHeaderRow.rowIndex;
 		switch (indexMove) {
-			case 1:
+			case 1:;
 				currentIndex = currentIndex + 1;
 				break;
-			case -1:
+			case -1:;
 				currentIndex = currentIndex - 1;
 				break;
-			case 0:
+			case 0:;
 				currentIndex = 0;
 				break;
-			case 2:
+			case 2:;
 				currentIndex = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).length - 1;
 		}
 
@@ -134,7 +134,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let prevSelectedHeaderRowIndex = this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);
 
 		for (let i = 0; i < allSelectedListRows.length; i++) {
-			let selectedRowIndex = this.getIndex(allSelectedListRows[i].pageIndex, allSelectedListRows[i].rowIndex)
+			let selectedRowIndex = this.getIndex(allSelectedListRows[i].pageIndex, allSelectedListRows[i].rowIndex);
 			if (selectedRowIndex < prevSelectedHeaderRowIndex) {
 				prevSelectedIndex = Math.max(prevSelectedIndex, selectedRowIndex);
 			} else if (selectedRowIndex > prevSelectedHeaderRowIndex) {

@@ -24,7 +24,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaEffectivity",
@@ -41,7 +41,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-1 tip-pop-up-box-3 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaWorkCenter",
@@ -76,7 +76,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-6 form-control tip-pop-up-box-3",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaRespForImpl",
@@ -92,7 +92,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-7 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaMfgPurch",
@@ -108,7 +108,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-2 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaMfgPurchDate",
@@ -126,7 +126,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-5 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaQaSupr",
@@ -142,7 +142,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-2 tip-pop-up-box-3 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaQaSuprDate",
@@ -160,7 +160,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-5 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaCaReq",
@@ -174,7 +174,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 "bindValue":            "caReq",
                 // "helpdoc_key":       "",
                 "cssClassLabel":        "col-sm-10",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaCanumber",
@@ -191,7 +191,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-7 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncCaCaStatus",
@@ -207,7 +207,7 @@ export const ncCaPopup: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-5 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-7",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             }]
     }
 }

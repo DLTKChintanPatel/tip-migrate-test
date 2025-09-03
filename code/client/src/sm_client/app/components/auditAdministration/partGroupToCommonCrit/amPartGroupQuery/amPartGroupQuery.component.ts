@@ -23,16 +23,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    partGroupDesc: any;
-    partGroup: any;
+    partGroupDesc: any,
+    partGroup: any,
     amPartGroupQueryService: any;
 
     constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, angularDataService: AngularDataService, 
@@ -57,8 +57,8 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
 
     queryData(){
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.userData.partGroupDesc,
-            "partGroup":     this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
+            "description": this.domain.userData.partGroupDesc,
+            "partGroup": this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
             "usingChildren": this.domain.userData.usingChildren
         };
         this.partGroupToCommonCritQueryService.getPartGroupListForPartGroupToCommonRel(params).subscribe(data =>{

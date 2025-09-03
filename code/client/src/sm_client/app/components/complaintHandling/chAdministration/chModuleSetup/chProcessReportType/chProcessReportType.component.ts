@@ -22,17 +22,17 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
-    chProcessReportTypeService: ChProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chProcessReportTypeService: ChProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(chProcessReportTypeService: ChProcessReportTypeService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -106,21 +106,20 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
         let params: ChProcessReportUpdateSaveRequestDTO = {
             "chProcessReport": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
+                ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
-        this.chProcessReportTypeService.updateSaveChProcessReport( params )
-            .subscribe( data => {
+        this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let chProcessReportRecord = data.chProcessReport;
                     this.updateChProcessReportTypeGridData(chProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(chProcessReportRecord)
+                    this.setRecord(chProcessReportRecord);
                 }
             } );
     }
@@ -149,8 +148,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -160,12 +158,11 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
     deleteSegment() {
         let params: ChProcessReportUpdateSaveRequestDTO = {
             "chProcessReport": this.domain.currentSelectedRecord,
-            "isDeleting":      true,
-            "businessUnit":    this.domain.currentSelectedRecord.businessUnit
+            "isDeleting": true,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.chProcessReportTypeService.updateSaveChProcessReport( params )
-            .subscribe( data => {
+        this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

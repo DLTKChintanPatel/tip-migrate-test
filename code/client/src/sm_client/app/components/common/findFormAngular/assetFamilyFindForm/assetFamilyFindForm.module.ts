@@ -19,6 +19,6 @@ import { FindFormGridModule } from '../genericFindForm/findFormGrid/findFormGrid
     ],
     exports: [
         AssetFamilyFindFormComponent
-    ],
+    ]
 })
 export class AssetFamilyFindFormModule { }

@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetStatusFormViewService: AssetStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: AssetStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAssetStatusRecord: any;
-    record: any;
-    vari: any[];
+    assetStatusFormViewService: AssetStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: AssetStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAssetStatusRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -72,27 +72,26 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
             return;
         }
         let params : AssetStatusRequestDTO = {
-            "isNew":                  this.domain.newRecord,
-            "businessUnit":           this.userData.businessUnit,
-            "gtStatusCode":           this.record.gtStatusCode,
-            "statusDesc":             this.record.statusDesc,
-            "status":                 "A",
-            "preventModUsage":        this.record.preventModUsage,
-            "preventTransChkOut":     this.record.preventTransChkOut,
-            "recalcCalDueChkOutEmp":  this.record.recalcCalDueChkOutEmp,
-            "recalcCalDueChkOutSup":  this.record.recalcCalDueChkOutSup,
-            "recalcCalDueTransOut":   this.record.recalcCalDueTransOut,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "gtStatusCode": this.record.gtStatusCode,
+            "statusDesc": this.record.statusDesc,
+            "status": "A",
+            "preventModUsage": this.record.preventModUsage,
+            "preventTransChkOut": this.record.preventTransChkOut,
+            "recalcCalDueChkOutEmp": this.record.recalcCalDueChkOutEmp,
+            "recalcCalDueChkOutSup": this.record.recalcCalDueChkOutSup,
+            "recalcCalDueTransOut": this.record.recalcCalDueTransOut,
             "preventToolsFromReport": this.record.preventToolsFromReport,
-            "preventCalib":           this.record.preventCalib
+            "preventCalib": this.record.preventCalib
         };
 
-        this.assetStatusFormViewService.saveUpdateAssetStatus( params )
-            .subscribe( data => {
+        this.assetStatusFormViewService.saveUpdateAssetStatus( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let assetStatusRecord = data;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(assetStatusRecord, this.filterBy.bind(this));
@@ -115,8 +114,8 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -124,8 +123,8 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -146,7 +145,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     }
 
     isFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.status == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.status == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

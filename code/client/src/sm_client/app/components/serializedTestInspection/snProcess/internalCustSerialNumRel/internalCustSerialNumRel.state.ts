@@ -10,12 +10,12 @@ export const internalCustSerialNumRelState: Ng2StateDeclaration = { // declares 
     name: "app.internalcustserialnumrel",
     url: "/internalcustserialnumrel",
     component: InternalCustSerialNumRel,
-    abstract: true,
+    abstract: true
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ export const internalCustSerialNumRelState: Ng2StateDeclaration = { // declares 
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/internalcustserialnumrel'])
+// this.router.navigate(['/internalcustserialnumrel']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRel')])
+// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRel')]);

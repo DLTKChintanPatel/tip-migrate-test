@@ -8,7 +8,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CmTypeRelApprovalGroupService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) { }
@@ -28,76 +28,76 @@ export class CmTypeRelApprovalGroupService implements RelationTabServiceInterfac
     getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":        'center',
-                "dataField":        'groupId',
-                "caption":          lang['APPROVAL_GROUP'],
-                "cellTemplate":     "groupIdViewTemplate",
+                "alignment": 'center',
+                "dataField": 'groupId',
+                "caption": lang['APPROVAL_GROUP'],
+                "cellTemplate": "groupIdViewTemplate",
                 "editCellTemplate": "groupIdEditTemplate",
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang['ENTER_VALID_APPROVAL_GROUP']
                     }
-                ],
+                ]
             },
             {
-                "alignment":     'center',
-                "dataField":     'asmntOrder',
-                "caption":       lang['ASSIGNMENT_ORDER'],
-                "dataType":      'number',
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption": lang['ASSIGNMENT_ORDER'],
+                "dataType": 'number',
                 "editorOptions": {
                     "min": 0,
                     "max": 999999999
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'groupDesc',
-                "caption":      lang['DESCRIPTION'],
+                "alignment": 'center',
+                "dataField": 'groupDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":        'center',
-                "dataField":        'locateCode',
-                "caption":          lang['LOCATION_CODE'],
-                "cellTemplate":     "locateCodeViewTemplate",
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption": lang['LOCATION_CODE'],
+                "cellTemplate": "locateCodeViewTemplate",
                 "editCellTemplate": "locateCodeEditTemplate",
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang['ENTER_VALID_LOCATION_CODE']
                     }
-                ],
+                ]
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
-                "dataType":     'datetime',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'datetime',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

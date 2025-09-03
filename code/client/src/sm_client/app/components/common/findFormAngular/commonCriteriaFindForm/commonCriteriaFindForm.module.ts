@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
     ],
     exports: [
         CommonCriteriaFindFormComponent
-    ],
+    ]
 })
 class CommonCriteriaFindFormModule { }
 

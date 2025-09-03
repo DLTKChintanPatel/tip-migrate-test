@@ -11,6 +11,6 @@ import { CmSubscriptionComponent  } from './cm-subscription.component';
         TipProcessSubscriptionModule,
         CmSubscriptionComponent
     ],
-    exports: [CmSubscriptionComponent],
+    exports: [CmSubscriptionComponent]
 })
 export class CmSubscriptionModule {}

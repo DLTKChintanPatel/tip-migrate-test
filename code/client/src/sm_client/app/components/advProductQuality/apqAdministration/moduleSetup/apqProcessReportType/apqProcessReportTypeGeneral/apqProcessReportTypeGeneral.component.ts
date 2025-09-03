@@ -17,15 +17,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy {
-    apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService;
-    domain: ApqProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newApqProcessReportTypeRecord: any;
-    record: any;
+    apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService,
+    domain: ApqProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newApqProcessReportTypeRecord: any,
+    record: any,
     vari: any[];
 
     constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, angularDataService: AngularDataService,

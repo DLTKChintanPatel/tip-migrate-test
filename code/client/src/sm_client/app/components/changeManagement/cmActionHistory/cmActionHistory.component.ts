@@ -39,17 +39,17 @@ import { CmActionHistoryService } from "./cmActionHistory.svc";
 })
 
 export class CmActionHistoryComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmActionHistoryGridContainer: string;
-    cmActionHistoryGenericName: string;
-    cmActionHistoryData: CmAging[];
+    cmActionHistoryGridContainer: string,
+    cmActionHistoryGenericName: string,
+    cmActionHistoryData: CmAging[],
     cmActionHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) cmActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
-    cmActionHistoryGridConfig: TipGridConfig<CmAging>;
-    cmRecord: ExtendedCmRecord;
+    cmActionHistoryGridConfig: TipGridConfig<CmAging>,
+    cmRecord: ExtendedCmRecord,
     departmentMap: Map<string, string>;
-    currentActionHistoryComments: string;
-    commentsAttachSettings: TipAttachmentSettings;
+    currentActionHistoryComments: string,
+    commentsAttachSettings: TipAttachmentSettings,
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -95,7 +95,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
                 dataGrid.deselectRows(selectedKeys);
             }
             const params: CmActionHistoryListRequestDTO = {
-                "cmsn":        this.cmRecord.cmsn,
+                "cmsn": this.cmRecord.cmsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.cmActionHistoryService.getCmActionHistoryList(params).subscribe(data => {
@@ -156,9 +156,9 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
-                "mtsn":         mtsn,
-                "moduleType":   "CM",
-                "rStatus":      "A",
+                "mtsn": mtsn,
+                "moduleType": "CM",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.cmActionHistoryService.getMemo(params).subscribe(data => {
@@ -173,21 +173,20 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
 
     setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CM",
+            "isViewOnly": true,
+            "moduleType": "CM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       attachmentGrp ? attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": attachmentGrp ? attachmentGrp : 0,
+            "viewingDoc": false
         };
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType): void {
-        this.infoDrillDown.loadComponent()
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

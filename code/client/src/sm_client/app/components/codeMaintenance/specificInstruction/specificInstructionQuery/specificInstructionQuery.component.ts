@@ -43,16 +43,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionQueryService: SpecificInstructionQueryService;
-    domain: SpecificInstructionDomain;
-    angularDataService: AngularDataService;
-    tipSharedService: TipSharedService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    operationStepsGridContainer: string;
-    operationStepsGridGenericName: string;
-    operationStepsGridConfig: any;
+    specificInstructionQueryService: SpecificInstructionQueryService,
+    domain: SpecificInstructionDomain,
+    angularDataService: AngularDataService,
+    tipSharedService: TipSharedService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    operationStepsGridContainer: string,
+    operationStepsGridGenericName: string,
+    operationStepsGridConfig: any,
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
@@ -101,7 +101,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (this.domain.showCurrentOperationSelected == false) {
-                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
             }
         });
 
@@ -177,18 +177,18 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         }
         let params = {
             "operationCode": this.domain.specificInstructionQuery.operationCode,
-            "stepOrder":     this.domain.specificInstructionQuery.stepOrder,
-            "subStepOrder":  this.domain.specificInstructionQuery.subStepOrder,
-            "partNumber":    this.domain.specificInstructionQuery.partNumber,
-            "partRevision":  this.domain.specificInstructionQuery.partRevision,
-            "workOrder":     this.domain.specificInstructionQuery.workOrder,
-            "routeCode":     this.domain.specificInstructionQuery.routeCode,
-            "routeNumber":   this.domain.specificInstructionQuery.routeNumber,
-            "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" : this.domain.specificInstructionQuery.activeRecords),
-            "businessUnit":  this.userData.businessUnit,
-            "planNumber":    this.domain.specificInstructionQuery.planNumber,
-            "queryLbu":      this.domain.usingChildren,
-            "specInstSn":    this.domain.specificInstructionQuery.specInstSn
+            "stepOrder": this.domain.specificInstructionQuery.stepOrder,
+            "subStepOrder": this.domain.specificInstructionQuery.subStepOrder,
+            "partNumber": this.domain.specificInstructionQuery.partNumber,
+            "partRevision": this.domain.specificInstructionQuery.partRevision,
+            "workOrder": this.domain.specificInstructionQuery.workOrder,
+            "routeCode": this.domain.specificInstructionQuery.routeCode,
+            "routeNumber": this.domain.specificInstructionQuery.routeNumber,
+            "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" !: this.domain.specificInstructionQuery.activeRecords);
+            "businessUnit": this.userData.businessUnit,
+            "planNumber": this.domain.specificInstructionQuery.planNumber,
+            "queryLbu": this.domain.usingChildren,
+            "specInstSn": this.domain.specificInstructionQuery.specInstSn
         };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).subscribe(data => {
@@ -209,18 +209,18 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     this.domain.currentSpecificInstructionGridResults = lodash.cloneDeep(this.domain.specificInstructionGridData);
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
                     }
                 } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     if (this.domain.specificInstructionGridData.length > 1) {
                         this.setRecord(this.domain.specificInstructionGridData[0], true);
                     }
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]);
                     }
                 } else if (this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
@@ -230,9 +230,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                         }
                     };
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
                     }
                 }
             }

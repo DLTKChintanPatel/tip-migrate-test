@@ -12,7 +12,7 @@ import {AmAuditTypeList} from './amAuditTypeList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmAuditTypeList} from './amAuditTypeList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amaudittypelist'])
+// this.router.navigate(['/amaudittypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amAuditTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('amAuditTypeList')]);

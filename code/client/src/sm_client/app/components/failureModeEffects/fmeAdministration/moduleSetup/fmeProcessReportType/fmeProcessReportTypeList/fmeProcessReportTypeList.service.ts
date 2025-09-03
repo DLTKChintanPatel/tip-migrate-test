@@ -6,7 +6,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FmeProcessReportTypeListService {
@@ -25,124 +25,124 @@ export class FmeProcessReportTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'fmeProcessReportTypeListGrid1',
+				"id": 'fmeProcessReportTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'fmeRptType',
-                "caption":   lang['REPORT_SETUP_TYPE']
+                "caption": lang['REPORT_SETUP_TYPE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid2',
+				"id": 'fmeProcessReportTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'fmeRptTypeOrder',
-                "caption":   lang['REPORT_SETUP_ORDER']
+                "caption": lang['REPORT_SETUP_ORDER']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid3',
+				"id": 'fmeProcessReportTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'showReportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE_APP']
+                "caption": lang['SHOW_REPORT_TITLE_APP']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid4',
+				"id": 'fmeProcessReportTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE']
+                "caption": lang['SHOW_REPORT_TITLE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid5',
+				"id": 'fmeProcessReportTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'showAttention',
-                "caption":   lang['SHOW_ATTENTION_LINE']
+                "caption": lang['SHOW_ATTENTION_LINE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid6',
+				"id": 'fmeProcessReportTypeListGrid6',
                 "alignment": 'center',
                 "dataField": 'attention',
-                "caption":   lang['ATTENTION_LINE']
+                "caption": lang['ATTENTION_LINE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid7',
+				"id": 'fmeProcessReportTypeListGrid7',
                 "alignment": 'center',
                 "dataField": 'showIntroMtsn',
-                "caption":   lang['SHOW_INTRODUCTION_APP']
+                "caption": lang['SHOW_INTRODUCTION_APP']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid8',
+				"id": 'fmeProcessReportTypeListGrid8',
                 "alignment": 'center',
                 "dataField": 'dfltLinesHeader',
-                "caption":   lang['LINES_AFTER_TITLE']
+                "caption": lang['LINES_AFTER_TITLE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid9',
+				"id": 'fmeProcessReportTypeListGrid9',
                 "alignment": 'center',
                 "dataField": 'dfltLinesBody',
-                "caption":   lang['LINES_AFTER_BODY']
+                "caption": lang['LINES_AFTER_BODY']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid10',
+				"id": 'fmeProcessReportTypeListGrid10',
                 "alignment": 'center',
                 "dataField": 'dfltLinesFooter',
-                "caption":   lang['LINES_AFTER_CLOSE']
+                "caption": lang['LINES_AFTER_CLOSE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid11',
+				"id": 'fmeProcessReportTypeListGrid11',
                 "alignment": 'center',
                 "dataField": 'showProcessing',
-                "caption":   lang['SHOW_PROCESSING']
+                "caption": lang['SHOW_PROCESSING']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid12',
+				"id": 'fmeProcessReportTypeListGrid12',
                 "alignment": 'center',
                 "dataField": 'showApprovals',
-                "caption":   lang['SHOW_APPROVALS']
+                "caption": lang['SHOW_APPROVALS']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid13',
+				"id": 'fmeProcessReportTypeListGrid13',
                 "alignment": 'center',
                 "dataField": 'showClosure',
-                "caption":   lang['SHOW_CLOSURE']
+                "caption": lang['SHOW_CLOSURE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid14',
+				"id": 'fmeProcessReportTypeListGrid14',
                 "alignment": 'center',
                 "dataField": 'showActionHist',
-                "caption":   lang['SHOW_ACTION_HISTORY']
+                "caption": lang['SHOW_ACTION_HISTORY']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid15',
+				"id": 'fmeProcessReportTypeListGrid15',
                 "alignment": 'center',
                 "dataField": 'showCloseMtsn',
-                "caption":   lang['SHOW_CLOSING']
+                "caption": lang['SHOW_CLOSING']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid16',
+				"id": 'fmeProcessReportTypeListGrid16',
                 "alignment": 'center',
                 "dataField": 'showAuthor',
-                "caption":   lang['SHOW_AUTHOR_APP']
+                "caption": lang['SHOW_AUTHOR_APP']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid17',
+				"id": 'fmeProcessReportTypeListGrid17',
                 "alignment": 'center',
                 "dataField": 'author',
-                "caption":   lang['AUTHOR']
+                "caption": lang['AUTHOR']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid18',
+				"id": 'fmeProcessReportTypeListGrid18',
                 "alignment": 'center',
                 "dataField": 'showAuthTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE_APP']
+                "caption": lang['SHOW_AUTHORS_TITLE_APP']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid19',
+				"id": 'fmeProcessReportTypeListGrid19',
                 "alignment": 'center',
                 "dataField": 'authTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE']
+                "caption": lang['SHOW_AUTHORS_TITLE']
             },
             {
-				"id":	'fmeProcessReportTypeListGrid20',
+				"id": 'fmeProcessReportTypeListGrid20',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

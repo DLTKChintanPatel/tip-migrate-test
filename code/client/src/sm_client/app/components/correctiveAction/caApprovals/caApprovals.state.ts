@@ -16,7 +16,7 @@ import { CaApprovalsComponent } from "./caApprovals.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import { CaApprovalsComponent } from "./caApprovals.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caapprovals'])
+// this.router.navigate(['/caapprovals']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('CaApprovals')])
+// this.router.navigate([this.navigationService.getRouteForState('CaApprovals')]);

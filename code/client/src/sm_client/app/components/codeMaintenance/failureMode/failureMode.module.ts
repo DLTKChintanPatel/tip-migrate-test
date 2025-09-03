@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         FailureMode
-    ],
+    ]
 })
 class FailureModeModule { }
 

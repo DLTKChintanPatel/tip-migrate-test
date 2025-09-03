@@ -26,7 +26,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         FmeListComponent
-    ],
+    ]
 })
 class FmeListModule {};
 

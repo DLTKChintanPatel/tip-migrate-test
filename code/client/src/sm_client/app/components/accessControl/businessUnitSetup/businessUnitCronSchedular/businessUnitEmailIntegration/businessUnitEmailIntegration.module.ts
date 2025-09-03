@@ -22,12 +22,12 @@ import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpC
         EmailIntegrationSmtpConfigurationModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
-  {
-    path: '',
-    loadComponent: () => import('./businessUnitEmailIntegration.component').then(m => m.EmailIntegrationEscalationModule)
-  }
-])
+            {
+                path: '',
+                loadComponent: () => import('./businessUnitEmailIntegration.component').then(m => m.EmailIntegrationEscalationModule)
+            }
+        ])
         // BusinessUnitEmailIntegrationComponent removed - standalone components don't need wrapper modules
-    ],
+    ]
 })
 export class BusinessUnitEmailIntegrationModule {};

@@ -33,10 +33,10 @@ export class DispositionCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DispositionCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -50,16 +50,16 @@ export class DispositionCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'dispositionCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -68,47 +68,47 @@ export class DispositionCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'disCode',
-                "caption":   this.lang.DISPOSITION_CODE,
+                "caption": this.lang.DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'disLongDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpDisCode',
-                "caption":   this.lang.MRP_DISPOSITION_CODE,
+                "caption": this.lang.MRP_DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceFailChain',
-                "caption":   this.lang.FORCE_FAILURE_CHAIN,
+                "caption": this.lang.FORCE_FAILURE_CHAIN
             },
             {
                 "alignment": 'center',
                 "dataField": 'forcePopupComplete',
-                "caption":   this.lang.FORCE_POPUP_COMPLETE,
+                "caption": this.lang.FORCE_POPUP_COMPLETE
             },
             {
                 "alignment": 'center',
                 "dataField": 'promptForConfigUpdate',
-                "caption":   this.lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
+                "caption": this.lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'deviceHistoryCheck',
-                "caption":   this.lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
+                "caption": this.lang.DEVICE_HISTORY_EXCEPTION_CHECKING
             },
             {
                 "alignment": 'center',
                 "dataField": 'useForRework',
-                "caption":   this.lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
+                "caption": this.lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -118,16 +118,16 @@ export class DispositionCodeFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params : FindFormDispositionCodeRequestDTO = {
-            "disCode":                  this.findFormData.disCode,
-            "disLongDesc":              this.findFormData.disLongDesc,
-            "mrpDisCode":               this.findFormData.mrpDisCode,
+            "disCode": this.findFormData.disCode,
+            "disLongDesc": this.findFormData.disLongDesc,
+            "mrpDisCode": this.findFormData.mrpDisCode,
             "forceFailChain":           prepareCheckboxParams(this.findFormData, "forceFailChain"),
             "forcePopupComplete":       prepareCheckboxParams(this.findFormData, "forcePopupComplete"),
             "promptForConfigUpdate":    prepareCheckboxParams(this.findFormData, "promptForConfigUpdate"),
             "deviceHistoryCheck":       prepareCheckboxParams(this.findFormData, "deviceHistoryCheck"),
             "useForRework":             prepareCheckboxParams(this.findFormData, "useForRework"),
             "markNoNaAppr":             prepareCheckboxParams(this.findFormData, "markNoNaAppr"),
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.findDispositionCodeList(params).subscribe(data => {
             if (data.message) {
@@ -141,7 +141,7 @@ export class DispositionCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

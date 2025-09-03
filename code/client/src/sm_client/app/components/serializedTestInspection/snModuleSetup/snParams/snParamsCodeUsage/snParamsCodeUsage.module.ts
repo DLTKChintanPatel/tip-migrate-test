@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         SnParamsCodeUsage
-    ],
+    ]
 })
 class SnParamsCodeUsageModule { }
 

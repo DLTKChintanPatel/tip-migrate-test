@@ -23,11 +23,11 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
         FormsModule
     ],  })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
-    domain : DefectCodeDomain;
-    angularDataService : AngularDataService;
-    defectCodeService : DefectCodeService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
+    domain !: DefectCodeDomain;
+    angularDataService !: AngularDataService;
+    defectCodeService !: DefectCodeService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(defectCodeService: DefectCodeService, angularDataService: AngularDataService,
@@ -87,14 +87,13 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     saveData(record) {
         let params : DefectCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "defectRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.defectCodeService.saveUpdateDefectCode( params )
-            .subscribe(data => {
+        this.defectCodeService.saveUpdateDefectCode( params ).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -122,23 +121,21 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
                 });
     }
 
     deleteSegment() {
         let params : DefectCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "defectRecord":   this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "defectRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.defectRecord.RStatus = "I";
 
-        this.defectCodeService.saveUpdateDefectCode( params )
-            .subscribe(data => {
+        this.defectCodeService.saveUpdateDefectCode( params ).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
                     params.defectRecord.RStatus = "A";
@@ -154,19 +151,17 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : DefectCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "defectRecord":   this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "defectRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.defectRecord.RStatus = "A";
 
-                    this.defectCodeService.saveUpdateDefectCode( params )
-                        .subscribe(data => {
+                    this.defectCodeService.saveUpdateDefectCode( params ).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";

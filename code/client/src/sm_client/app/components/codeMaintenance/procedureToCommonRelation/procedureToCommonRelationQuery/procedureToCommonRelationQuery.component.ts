@@ -31,8 +31,8 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
-    procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
-    angularDataService: AngularDataService;
+    procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService,
+    angularDataService: AngularDataService,
     domain: ProcedureToCommonRelationDomain;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -59,10 +59,9 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
     queryProcedureCode() {
         let params: GtCommCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "commRefNum":  this.domain.userData.commRefNum,
+            "commRefNum": this.domain.userData.commRefNum
         };
-        this.procedureToCommonRelationQueryService.listProcedureCode(params)
-            .subscribe(data => {
+        this.procedureToCommonRelationQueryService.listProcedureCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

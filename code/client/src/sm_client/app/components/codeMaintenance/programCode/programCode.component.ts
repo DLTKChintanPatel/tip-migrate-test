@@ -24,10 +24,10 @@ import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
     ],})
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
-    programCodeService: ProgramCodeService;
-    angularDataService: AngularDataService;
-    domain: ProgramCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    programCodeService: ProgramCodeService,
+    angularDataService: AngularDataService,
+    domain: ProgramCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -60,14 +60,13 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
     saveData(record) {
         let params : ProgramCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "programRecord":  record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "programRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.programCodeService.saveUpdateProgramCode( params )
-            .subscribe( data => {
+        this.programCodeService.saveUpdateProgramCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -116,8 +115,7 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -126,15 +124,14 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
     deleteSegment() {
         let params : ProgramCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "programRecord":  this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "programRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.programRecord.RStatus = "I";
 
-        this.programCodeService.saveUpdateProgramCode( params )
-            .subscribe( data => {
+        this.programCodeService.saveUpdateProgramCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -149,19 +146,17 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : ProgramCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "programRecord":  this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "programRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.programRecord.RStatus = "A";
 
-                    this.programCodeService.saveUpdateProgramCode( params )
-                        .subscribe( data => {
+                    this.programCodeService.saveUpdateProgramCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";

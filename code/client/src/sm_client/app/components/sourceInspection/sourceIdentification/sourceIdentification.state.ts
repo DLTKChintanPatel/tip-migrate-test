@@ -8,11 +8,11 @@ import { SourceIdentificationComponent } from "./sourceIdentification.component"
 
   name: "app.sourceinspection.sourceidentification",
   url: "/sourceidentification",
-  component: SourceIdentificationComponent,
+  component: SourceIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SourceIdentificationComponent } from "./sourceIdentification.component"
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sourceidentification'])
+// this.router.navigate(['/sourceidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sourceIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('sourceIdentification')]);

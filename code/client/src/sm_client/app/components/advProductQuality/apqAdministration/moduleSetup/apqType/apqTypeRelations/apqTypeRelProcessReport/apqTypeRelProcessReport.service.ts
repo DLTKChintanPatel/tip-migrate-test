@@ -6,39 +6,39 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ApqTypeRelProcessReportService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
     }
 
     getApqProcessReportList(params) {
-        return this.angularDataService.getApqProcessReportList(params)
+        return this.angularDataService.getApqProcessReportList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getApqTypeReportTypeRelList(params)
+        return this.angularDataService.getApqTypeReportTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveApqReportTypeRelRecord(params)
+        return this.angularDataService.updateSaveApqReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteApqTypeReportTypeRelRecord(params)
+        return this.angularDataService.deleteApqTypeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang, processReportList) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'apqTypeRelProcessReportGrid1',
+				"id": 'apqTypeRelProcessReportGrid1',
                 "alignment": 'center',
                 "dataField": 'apqRptType',
-                "caption":   lang.REPORT_SETUP_TYPE,
+                "caption": lang.REPORT_SETUP_TYPE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -46,23 +46,23 @@ export class ApqTypeRelProcessReportService implements RelationTabServiceInterfa
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'apqRptType',
+                    "valueExpr": 'apqRptType',
                     "displayExpr": 'apqRptType'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

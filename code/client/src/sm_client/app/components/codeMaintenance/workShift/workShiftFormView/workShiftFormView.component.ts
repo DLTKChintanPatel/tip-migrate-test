@@ -23,12 +23,12 @@ import * as lodash from 'lodash';
     ],})
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
-    workShiftFormViewService: WorkShiftFormViewService;
-    angularDataService: AngularDataService;
-    domain: WorkShiftDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    workShiftFormViewService: WorkShiftFormViewService,
+    angularDataService: AngularDataService,
+    domain: WorkShiftDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -86,7 +86,7 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     getNewWorkShiftRecord() {
         return {
             businessUnit: this.userData.businessUnit,
-            revisedBy:    this.userData.loginId
+            revisedBy: this.userData.loginId
         }
     }
 
@@ -118,11 +118,11 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
         let params : WorkShiftUpdateRequestDTO = {
             "workShiftRecord": {
                 ...this.record,
-                "workShift":     this.record.workShift,
+                "workShift": this.record.workShift,
                 "workShiftDesc": this.record.workShiftDesc,
-                "rstatus":       this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew":      this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "reactivate": false
         };
 
@@ -167,8 +167,8 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -176,8 +176,8 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

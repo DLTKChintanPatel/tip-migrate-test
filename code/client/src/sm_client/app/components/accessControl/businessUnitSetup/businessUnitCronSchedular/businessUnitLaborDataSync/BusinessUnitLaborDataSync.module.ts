@@ -30,6 +30,6 @@ import { ScheduleModule } from './schedule/schedule.module';
   }
 ]),
         BusinessUnitLaborDataSyncComponent
-    ],
+    ]
 })
 export class BusinessUnitLaborDataSyncModule {};

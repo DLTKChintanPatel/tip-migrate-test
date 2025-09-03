@@ -34,6 +34,6 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskTypeComponent
-    ],
+    ]
 })
 export class RskTypeModule { }

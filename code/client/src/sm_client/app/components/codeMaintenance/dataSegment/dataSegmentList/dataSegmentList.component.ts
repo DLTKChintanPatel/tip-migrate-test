@@ -24,16 +24,16 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         GridComponent,        FormsModule
     ],})
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentGridData             : CustomElementDTOExtendedType[];
-    dataSegmentGridHelper           : GridHelper;
-    dataSegmentListGenericName      : string;
-    dataSegmentListGridCanEdit      : boolean;
-    dataSegmentListGridConfig       : TipGridConfig<any>;
-    dataSegmentListGridContainer    : string;
-    dataSegmentListService          : DataSegmentListService;
-    dataSegmentService              : DataSegmentService;
-    domain                          : DataSegmentDomain;
-    mapSource                       : DataSource;
+    dataSegmentGridData             !: CustomElementDTOExtendedType[];
+    dataSegmentGridHelper           !: GridHelper;
+    dataSegmentListGenericName      !: string;
+    dataSegmentListGridCanEdit      !: boolean;
+    dataSegmentListGridConfig       !: TipGridConfig<any>;
+    dataSegmentListGridContainer    !: string;
+    dataSegmentListService          !: DataSegmentListService;
+    dataSegmentService              !: DataSegmentService;
+    domain                          !: DataSegmentDomain;
+    mapSource                       !: DataSource;
     segmentTypeList                 : { id: string; name: string; }[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -71,7 +71,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.angularDataService,
             this.dataSegmentListGridContainer,
             this.dataSegmentListGenericName,
-            this.dataGrid.getGridInstance()
+            this.dataGrid.getGridInstance();
         );
         this.dataSegmentListGridConfig = this.getListGridConfig();
         this.refreshMapSource();
@@ -94,8 +94,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     
     refreshMapSource(){
         this.mapSource                      = new DataSource({
-            "store"     : this.domain.dataSegmentGridData.slice(),
-            "paginate"  : false
+            "store"     !: this.domain.dataSegmentGridData.slice();
+            "paginate"  !: false;
         });
     }
 

@@ -7,7 +7,7 @@ import {QueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/queryReq
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ipInspectListService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -29,80 +29,80 @@ export class ipInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'dateInsp',
-                "dataType":  "date",
-                "format":    'MM/dd/yyyy hh:mm a',
-                "caption":   lang.DATE_INSPECTION_STARTED
+                "dataType": "date",
+                "format": 'MM/dd/yyyy hh:mm a',
+                "caption": lang.DATE_INSPECTION_STARTED
             },
             {
                 "alignment": "center",
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'partDesc',
-                "caption":   lang.PART_DESCRIPTION
+                "caption": lang.PART_DESCRIPTION
             },
             {
                 "alignment": "center",
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": "center",
                 "dataField": 'partCriticalityCode',
-                "caption":   lang.PART_CRITICALITY_CODE
+                "caption": lang.PART_CRITICALITY_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'partCriticalityDesc',
-                "caption":   lang.PART_CRITICALITY_DESC
+                "caption": lang.PART_CRITICALITY_DESC
             },
             {
                 "alignment": "center",
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": "center",
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": "center",
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption": lang.PROGRAM_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
                 "alignment": "center",
                 "dataField": 'lotQty',
-                "caption":   lang.INSPQTY
+                "caption": lang.INSPQTY
             },
             {
                 "alignment": "center",
                 "dataField": 'commRefNum',
-                "caption":   lang.COMMODITY_CODE
+                "caption": lang.COMMODITY_CODE
             },
             {
-                "alignment":    "center",
-                "dataField":    'orderDate',
-                "dataType":  "date",
-                "caption":      lang.DATE_RELEASED,
+                "alignment": "center",
+                "dataField": 'orderDate',
+                "dataType": "date",
+                "caption": lang.DATE_RELEASED,
                 "cellTemplate": ( cellElement, options ) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data?.orderDate;
@@ -112,10 +112,10 @@ export class ipInspectListService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'dueDate',
-                "dataType":  "date",
-                "caption":      lang.DATE_COMPLETE_SCHED,
+                "alignment": "center",
+                "dataField": 'dueDate',
+                "dataType": "date",
+                "caption": lang.DATE_COMPLETE_SCHED,
                 "cellTemplate": ( cellElement, options ) => {
                     const container = $(cellElement);
                     container[0].innerText = options.data?.dueDate;
@@ -127,208 +127,208 @@ export class ipInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'location',
-                "caption":   lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption": lang.PROJECT
             },
             {
                 "alignment": "center",
                 "dataField": 'projectDesc',
-                "caption":   lang.PROJECT_DESC
+                "caption": lang.PROJECT_DESC
             },
             {
                 "alignment": "center",
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": "center",
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE
+                "caption": lang.FACTORY_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'drawingRev',
-                "caption":   lang.DRAWING_REVISION
+                "caption": lang.DRAWING_REVISION
             },
             {
                 "alignment": "center",
                 "dataField": 'iptype',
-                "caption":   lang.INSPECTION_TYPE
+                "caption": lang.INSPECTION_TYPE
             },
             {
                 "alignment": "center",
                 "dataField": 'partGroup',
-                "caption":   lang.PART_GROUP
+                "caption": lang.PART_GROUP
             },
             {
                 "alignment": "center",
                 "dataField": 'qtyAccepted',
-                "caption":   lang.QUANTITY_ACCEPTED
+                "caption": lang.QUANTITY_ACCEPTED
             },
             {
                 "alignment": "center",
                 "dataField": 'qtyScrap',
-                "caption":   lang.QUANTITY_SCRAPPED
+                "caption": lang.QUANTITY_SCRAPPED
             },
             {
                 "alignment": "center",
                 "dataField": 'qtyMrb',
-                "caption":   lang.QUANTITY_NCR
+                "caption": lang.QUANTITY_NCR
             },
             {
                 "alignment": "center",
                 "dataField": 'country',
-                "caption":   lang.COUNTRY_ORIGIN
+                "caption": lang.COUNTRY_ORIGIN
             },
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "dataType":  'date',
-                "caption":   lang.DATE_INSP_COMPLETE
+                "dataType": 'date',
+                "caption": lang.DATE_INSP_COMPLETE
             },
             {
                 "alignment": "center",
                 "dataField": 'hostOrderNumber',
-                "caption":   lang.HOST_ORDER_NUMBER
+                "caption": lang.HOST_ORDER_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang.IPSN
+                "caption": lang.IPSN
             },
             {
                 "alignment": "center",
                 "dataField": 'inspStatus',
-                "caption":   lang.STATUS
+                "caption": lang.STATUS
             },
             {
                 "alignment": "center",
                 "dataField": 'currentOperation',
-                "caption":   lang.CURRENT_OPERATION
+                "caption": lang.CURRENT_OPERATION
             },
             {
                 "alignment": "center",
                 "dataField": 'currentOperDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": "center",
                 "dataField": 'drawingNumber',
-                "caption":   lang.DRAWING_NUMBER
+                "caption": lang.DRAWING_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'supplierPartNumber',
-                "caption":   lang.SUPPLIER_PART_NUMBER
+                "caption": lang.SUPPLIER_PART_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgProcessRef',
-                "caption":   lang.MFG_PROCESS_REF
+                "caption": lang.MFG_PROCESS_REF
             },
             {
                 "alignment": "center",
                 "dataField": 'mfgPartNumber',
-                "caption":   lang.MFG_PART_NUMBER
+                "caption": lang.MFG_PART_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'partPlanner',
-                "caption":   lang.PLANNER
+                "caption": lang.PLANNER
             },
             {
                 "alignment": "center",
                 "dataField": 'isKeyDataModified',
-                "caption":   lang.KEY_DATA_MOD
+                "caption": lang.KEY_DATA_MOD
             },
             {
                 "alignment": "center",
                 "dataField": 'checkedOut',
-                "caption":   lang.CHECKED_OUT
+                "caption": lang.CHECKED_OUT
             },
             {
                 "alignment": "center",
                 "dataField": 'checkedOutBy',
-                "caption":   lang.CHECKED_OUT_BY
+                "caption": lang.CHECKED_OUT_BY
             },
             {
                 "alignment": "center",
                 "dataField": 'copiedOffline',
-                "caption":   lang.COPIED_OFFLINE
+                "caption": lang.COPIED_OFFLINE
             },
             {
                 "alignment": "center",
                 "dataField": 'warehouse',
-                "caption":   lang.WAREHOUSE
+                "caption": lang.WAREHOUSE
             },
             {
                 "alignment": "center",
                 "dataField": 'reinspect',
-                "caption":   lang.REINSPECTION
+                "caption": lang.REINSPECTION
             },
             {
                 "alignment": "center",
                 "dataField": 'startedBy',
-                "caption":   lang.STARTED_BY
+                "caption": lang.STARTED_BY
             },
             {
                 "alignment": "center",
                 "dataField": 'inspBy',
-                "caption":   lang.INSPECTED_BY
+                "caption": lang.INSPECTED_BY
             },
             {
                 "alignment": "center",
                 "dataField": 'fracasIdentifier',
-                "caption":   lang.FRACAS_IDENTIFIER
+                "caption": lang.FRACAS_IDENTIFIER
             },
             {
                 "alignment": "center",
                 "dataField": 'productGroup',
-                "caption":   lang.PRODUCT_GROUP
+                "caption": lang.PRODUCT_GROUP
             },
             {
                 "alignment": "center",
                 "dataField": 'productSubgroup',
-                "caption":   lang.PRODUCT_SUB_GROUP
+                "caption": lang.PRODUCT_SUB_GROUP
             },
             {
                 "alignment": "center",
                 "dataField": 'workSupervisor',
-                "caption":   lang.WORK_SUPERVISOR
+                "caption": lang.WORK_SUPERVISOR
             },
             {
                 "alignment": "center",
                 "dataField": 'salesOrderNumber',
-                "caption":   lang.SALES_ORDER_NUM
+                "caption": lang.SALES_ORDER_NUM
             },
             {
                 "alignment": "center",
                 "dataField": 'salesOrderLineNumber',
-                "caption":   lang.SALES_ORDER_LINE
+                "caption": lang.SALES_ORDER_LINE
             },
             {
                 "alignment": "center",
                 "dataField": 'customerNumber',
-                "caption":   lang.CUSTOMER_NUM
+                "caption": lang.CUSTOMER_NUM
             },
             {
                 "alignment": "center",
                 "dataField": 'customerName',
-                "caption":   lang.CUSTOMER_NAME
+                "caption": lang.CUSTOMER_NAME
             },
             {
                 "alignment": "center",
                 "dataField": 'hostOrganization',
-                "caption":   lang.HOST_ORGANIZATION
+                "caption": lang.HOST_ORGANIZATION
             },
             {
                 "alignment": "center",
                 "dataField": 'typeCode',
-                "caption":   lang.IP_TYPE
+                "caption": lang.IP_TYPE
             }
         ];
 

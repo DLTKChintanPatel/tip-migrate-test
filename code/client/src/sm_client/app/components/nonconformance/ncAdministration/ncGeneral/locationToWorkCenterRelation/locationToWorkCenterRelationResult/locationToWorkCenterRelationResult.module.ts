@@ -29,6 +29,6 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         LocationToWorkCenterRelationResultComponent
-    ],
+    ]
 })
 export class LocationToWorkCenterRelationResultModule {}

@@ -20,7 +20,7 @@ import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router
   }
 ]),
         RskReports
-    ],
+    ]
 })
 export class RskReportsModule {}
 

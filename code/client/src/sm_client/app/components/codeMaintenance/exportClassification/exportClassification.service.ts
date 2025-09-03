@@ -6,7 +6,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationSaveRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ExportClassificationService {

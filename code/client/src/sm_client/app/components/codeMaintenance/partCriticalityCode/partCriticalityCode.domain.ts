@@ -14,21 +14,21 @@ export type PartCriticalityCodeDomainEventType =
     'SAVE_PART_CRITICALITY_CODE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentSelectedRecord: GPartCriticality;
-    originalGridData: (GPartCriticality)[];
-    originalGridDataResults: (GPartCriticality)[];
-    isScreenReadOnly: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    currentSelectedRecord: GPartCriticality,
+    originalGridData: (GPartCriticality)[],
+    originalGridDataResults: (GPartCriticality)[],
+    isScreenReadOnly: boolean,
     query: {active: boolean, usingChildren: boolean, partCriticalityCode: string, partCriticalityDesc: string };
-    currentRecordIndex: number;
-    businessUnit: string;
-    mapSource: DataSource;
-    dataGrid: GridComponent;
+    currentRecordIndex: number,
+    businessUnit: string,
+    mapSource: DataSource,
+    dataGrid: GridComponent,
     partCriticalityGridState: any;
     constructor () {
         super();
@@ -52,17 +52,17 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false,
             "partCriticalityCode": null,
-            "partCriticalityDesc": null,
+            "partCriticalityDesc": null
         };
         this.mapSource = undefined;
     }
 
     createMapSource() {
         this.mapSource = new DataSource({
-           "store":    this.originalGridData.slice(),
+           "store": this.originalGridData.slice(),
            "paginate": false
         });
     }

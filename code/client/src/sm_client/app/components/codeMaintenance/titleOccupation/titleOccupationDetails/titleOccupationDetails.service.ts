@@ -6,10 +6,10 @@ import { Injectable } from '@angular/core';
 import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TitleOccupationDetailsService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

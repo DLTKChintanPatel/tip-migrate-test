@@ -16,7 +16,7 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, OnDestroy {
 

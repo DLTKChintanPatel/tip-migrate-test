@@ -30,10 +30,10 @@ export class StepOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -49,16 +49,16 @@ export class StepOrderFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'stepOrderFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -68,27 +68,27 @@ export class StepOrderFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   this.lang.WORK_ORDER,
+                caption: this.lang.WORK_ORDER
             },
             {
                 alignment: 'center',
                 dataField: 'routeRev',
-                caption:   this.lang.ROUTE_REVISION,
+                caption: this.lang.ROUTE_REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
-                caption:   this.lang.OPERATION_CODE,
+                caption: this.lang.OPERATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'stepOrder',
-                caption:   this.lang.STEP_ORDER,
+                caption: this.lang.STEP_ORDER
             },
             {
                 alignment: 'center',
                 dataField: 'stepOrderSub',
-                caption:   this.lang.SUB_STEP_ORDER,
+                caption: this.lang.SUB_STEP_ORDER
             }
     ];
 
@@ -99,12 +99,12 @@ export class StepOrderFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
-            workOrder:             workOrder,
-            operationCode:         operationCode,
-            businessUnit:          this.userData.businessUnit,
+            workOrder: workOrder,
+            operationCode: operationCode,
+            businessUnit: this.userData.businessUnit,
             fromWorkOrderHoldStep: additionalParams.fromWorkorderHoldStep,
-            appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' : undefined,
-            appliesToSn: additionalParams?.appliesToSn === true ? 'T' : additionalParams?.appliesToSn === false ? 'F' : undefined,
+            appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' !: undefined;
+            appliesToSn: additionalParams?.appliesToSn === true ? 'T' : additionalParams?.appliesToSn === false ? 'F' !: undefined;
             ...apliesToFilter
         };
 
@@ -126,7 +126,7 @@ export class StepOrderFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -32,6 +32,6 @@ import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocu
   }
 ]),
         DmEvaluationComponent
-    ],
+    ]
 })
 export class DmEvaluationModule {}

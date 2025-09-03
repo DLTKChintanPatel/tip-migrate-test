@@ -26,11 +26,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FactoryToOperationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FactoryToOperationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -59,12 +59,11 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     queryData(){
         let params : FactoryListRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            factoryCode:  this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
-            factoryDesc:  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
-            queryLbu:     this.domain.userData.usingChildren
+            factoryCode: this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
+            factoryDesc: this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
+            queryLbu: this.domain.userData.usingChildren
         };
-        this.factoryToOperationRelationQueryService.getNcFactoryList(params)
-            .subscribe(data => {
+        this.factoryToOperationRelationQueryService.getNcFactoryList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;

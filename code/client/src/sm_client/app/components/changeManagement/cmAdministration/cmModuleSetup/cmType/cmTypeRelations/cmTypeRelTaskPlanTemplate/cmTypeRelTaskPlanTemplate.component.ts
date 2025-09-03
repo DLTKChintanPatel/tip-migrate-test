@@ -32,21 +32,21 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
         CommonModule,
         GridComponent,        FormsModule,
         TaskPlanTemplateFindFormComponent
-    ],    
+    ]    
 })
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: CmTypeTaskPlanTempRelDTO;
-    selectedRelationOriginalData: CmTypeTaskPlanTempRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    gridData: CmTypeTaskPlanTempRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CmTypeTaskPlanTempRelDTO>;
-    gridContainer: string;
+    selectedRelationIndex: number,
+    selectedRelation: CmTypeTaskPlanTempRelDTO,
+    selectedRelationOriginalData: CmTypeTaskPlanTempRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    gridData: CmTypeTaskPlanTempRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CmTypeTaskPlanTempRelDTO>,
+    gridContainer: string,
     gridContainerGenericName: string;
     taskPlanTemplateFindForm = new LazyLoadedChildHelper<TaskPlanTemplateFindFormComponent>();
     @ViewChild(TaskPlanTemplateFindFormComponent) set taskPlanTemplateFindFormInit(element: TaskPlanTemplateFindFormComponent) {
@@ -124,7 +124,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
 
     getGridConfig(): TipGridConfig<CmTypeTaskPlanTempRelDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO;
             CmTypeDomain, CmTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -274,7 +274,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING");

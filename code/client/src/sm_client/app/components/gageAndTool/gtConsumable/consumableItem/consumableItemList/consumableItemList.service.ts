@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ConsumableItemListService {
@@ -14,48 +14,48 @@ export class ConsumableItemListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'consumableItemListGrid1',
+				"id": 'consumableItemListGrid1',
               alignment: 'center',
               dataField: 'itemNumber',
-              caption:   lang['CONSUMABLE_ITEM']
+              caption: lang['CONSUMABLE_ITEM']
           },
           {
-				"id":	'consumableItemListGrid2',
+				"id": 'consumableItemListGrid2',
               alignment: 'center',
               dataField: 'itemDesc',
-              caption:   lang['DESCRIPTION']
+              caption: lang['DESCRIPTION']
           },
           {
-				"id":	'consumableItemListGrid3',
+				"id": 'consumableItemListGrid3',
               alignment: 'center',
               dataField: 'category',
-              caption:   lang['CATEGORY_CODE']
+              caption: lang['CATEGORY_CODE']
           },
           {
-				"id":	'consumableItemListGrid4',
+				"id": 'consumableItemListGrid4',
               alignment: 'center',
               dataField: 'manufacturer',
-              caption:   lang['MANUFACTURER']
+              caption: lang['MANUFACTURER']
           },
           {
-				"id":	'consumableItemListGrid5',
+				"id": 'consumableItemListGrid5',
               alignment: 'center',
               dataField: 'cost',
-              caption:   lang['COST']
+              caption: lang['COST']
           },
           {
-				"id":	'consumableItemListGrid6',
+				"id": 'consumableItemListGrid6',
               alignment: 'center',
-              dataType:  'date',
+              dataType: 'date',
               dataField: 'dateModified',
-              format:    'MM/dd/yyyy HH:mm:ss',
-              caption:   lang['DATE_REVISED']
+              format: 'MM/dd/yyyy HH:mm:ss',
+              caption: lang['DATE_REVISED']
           },
           {
-				"id":	'consumableItemListGrid7',
+				"id": 'consumableItemListGrid7',
               alignment: 'center',
               dataField: 'whoModified',
-              caption:   lang['REVISED_BY']
+              caption: lang['REVISED_BY']
           }
       ];
         return columns;

@@ -8,11 +8,11 @@ import { CalculateSrComponent } from "./calculateSr.component";
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.calculateSr',
     url: '/calculateSr',
-    component: CalculateSrComponent,
+    component: CalculateSrComponent
 }
 
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

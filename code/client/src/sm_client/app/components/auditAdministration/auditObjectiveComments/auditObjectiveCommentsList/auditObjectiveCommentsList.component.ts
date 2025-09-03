@@ -19,10 +19,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [GenericCodeMaintenanceListComponent]
 })
 export class AuditObjectiveCommentsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    auditObjectiveCommentsListService: AuditObjectiveCommentsListService;
-    domain: AuditObjectiveCommentsDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    auditObjectiveCommentsListService: AuditObjectiveCommentsListService,
+    domain: AuditObjectiveCommentsDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<AmObjComments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

@@ -35,88 +35,88 @@ export class GtMasterPreventiveMaintenanceService {
             {
                 "alignment": 'center',
                 "dataField": 'pmType',
-                "caption":   lang.PM_TYPE,
+                "caption": lang.PM_TYPE,
                 "lookup": {
                     "dataSource": () => {
                         let dataSourceConfiguration = {
                             "store": [ "New Article", "Weekly", "Monthly", "Quarterly", "Semi-Annual", "Annual", "Uses", "Interval" ]
                         };
                         return dataSourceConfiguration;
-                    },
+                    }
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmStatus',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'pmStatus',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.PM_STATUS
+                "caption": lang.PM_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'VNumber',
-                "caption":   lang.SUPPLIER,
+                "caption": lang.SUPPLIER,
                 "cellTemplate": 'supplierViewTemplate',
                 "editCellTemplate": 'supplierEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang.PROCEDURE_CODE,
+                "caption": lang.PROCEDURE_CODE,
                 "cellTemplate": 'procedureCodeViewTemplate',
                 "editCellTemplate": 'procedureCodeEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'maintainedIntOrExt',
-                "caption":   lang.MAINTAINED_INTERNAL_EXTERNAL,
+                "caption": lang.MAINTAINED_INTERNAL_EXTERNAL,
                 "lookup": {
                     "dataSource": () => {
                         let dataSourceConfiguration = {
                             "store": [ "I", "E" ]
                         };
                         return dataSourceConfiguration;
-                    },
+                    }
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'certificateNum',
-                "caption":   lang.CERTIFICATE_NO
+                "caption": lang.CERTIFICATE_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastPmDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_LAST_MAINTAINED
+                "dataType": 'date',
+                "caption": lang.DATE_LAST_MAINTAINED
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_NEXT_PM_DUE
+                "dataType": 'date',
+                "caption": lang.DATE_NEXT_PM_DUE
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmFrequency',
+                "alignment": 'center',
+                "dataField": 'pmFrequency',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.USES_FREQUENCY,
+                "dataType": 'number',
+                "caption": lang.USES_FREQUENCY,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmFrequency ? options.data.pmFrequency : '');
                     if (options.data.pmType != 'Uses') {
@@ -125,11 +125,11 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmCalUses',
+                "alignment": 'center',
+                "dataField": 'pmCalUses',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.USES_SINCE_LAST_PM,
+                "dataType": 'number',
+                "caption": lang.USES_SINCE_LAST_PM,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmCalUses ? options.data.pmCalUses : '');
                     if (options.data.pmType != 'Uses') {
@@ -139,11 +139,11 @@ export class GtMasterPreventiveMaintenanceService {
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'pmTotalNumUses',
+                "alignment": 'center',
+                "dataField": 'pmTotalNumUses',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.TOTAL_PM_USES_TO_DATE,
+                "dataType": 'number',
+                "caption": lang.TOTAL_PM_USES_TO_DATE,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmTotalNumUses ? options.data.pmTotalNumUses : '');
                     if (options.data.pmType != 'Uses') {
@@ -152,10 +152,10 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'intervalType',
+                "alignment": 'center',
+                "dataField": 'intervalType',
                 "allowEditing": true,
-                "caption":      lang.INTERVAL_TYPE,
+                "caption": lang.INTERVAL_TYPE,
                 "lookup": {
                     "dataSource": () => {
                         let dataSourceConfiguration = {
@@ -163,7 +163,7 @@ export class GtMasterPreventiveMaintenanceService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'intervalType',
+                    "valueExpr": 'intervalType',
                     "displayExpr": 'intervalType'
                 },
                 "cellTemplate": (container, options) => {
@@ -174,11 +174,11 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'intervalsQtyToDate',
+                "alignment": 'center',
+                "dataField": 'intervalsQtyToDate',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.CURRENT_INTERVAL,
+                "dataType": 'number',
+                "caption": lang.CURRENT_INTERVAL,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.intervalsQtyToDate ? options.data.intervalsQtyToDate : '');
                     if (options.data.pmType != 'Interval') {
@@ -187,11 +187,11 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmLastIntervalCompleted',
+                "alignment": 'center',
+                "dataField": 'pmLastIntervalCompleted',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.LAST_INTERVAL_COMPLETED,
+                "dataType": 'number',
+                "caption": lang.LAST_INTERVAL_COMPLETED,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmLastIntervalCompleted ? options.data.pmLastIntervalCompleted : '');
                     if (options.data.pmType != 'Interval') {
@@ -200,11 +200,11 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmIntervalFrequency',
+                "alignment": 'center',
+                "dataField": 'pmIntervalFrequency',
                 "allowEditing": true,
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_FREQUENCY,
+                "dataType": 'number',
+                "caption": lang.INTERVAL_FREQUENCY,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmIntervalFrequency ? options.data.pmIntervalFrequency : '');
                     if (options.data.pmType != 'Interval') {
@@ -213,11 +213,11 @@ export class GtMasterPreventiveMaintenanceService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pmIntervalsDue',
+                "alignment": 'center',
+                "dataField": 'pmIntervalsDue',
                 "allowEditing": false,
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_DUE,
+                "dataType": 'number',
+                "caption": lang.INTERVAL_DUE,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.pmIntervalFrequency && options.data.pmLastIntervalCompleted ? options.data.pmIntervalFrequency + options.data.pmLastIntervalCompleted : '');
                     if (options.data.pmType != 'Interval') {

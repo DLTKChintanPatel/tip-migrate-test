@@ -16,7 +16,7 @@ import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDa
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitLaborDataSyncComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 

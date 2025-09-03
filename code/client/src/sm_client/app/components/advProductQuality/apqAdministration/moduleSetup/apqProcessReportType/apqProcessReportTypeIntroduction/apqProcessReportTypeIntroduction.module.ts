@@ -26,7 +26,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipZoomMemoFormModule,
         DxHtmlEditorModule,
         ApqProcessReportTypeIntroduction
-    ],
+    ]
 })
 class ApqProcessReportTypeIntroductionModule { }
 

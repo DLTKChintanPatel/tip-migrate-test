@@ -26,14 +26,14 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     ],  })
 export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit {
 
-        userData: any;
-        auditTrailGridContainers: any;
-        auditTrailGridConfigs: TipGridConfig<any>;
-        auditTrailGridContainer: string;
-        auditTrailGenericName: string;
-        auditTrailGridData: any[];
-        popup5WhyData: any;
-        screenIsViewOnly: boolean;
+        userData: any,
+        auditTrailGridContainers: any,
+        auditTrailGridConfigs: TipGridConfig<any>,
+        auditTrailGridContainer: string,
+        auditTrailGenericName: string,
+        auditTrailGridData: any[],
+        popup5WhyData: any,
+        screenIsViewOnly: boolean,
         currentSelectedRecord: any = {};
         vari: any;
         @ViewChild(GridComponent) auditGrid: GridComponent;
@@ -106,7 +106,7 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
 
     get5WhyPopupData(moduleParams) {
         let params: Get5WhyPopupRequestDTO = {
-            "modulesn":        moduleParams.modulesn,
+            "modulesn": moduleParams.modulesn,
             "businessUnit": moduleParams.businessUnit,
             "letter": moduleParams.letter,
             "moduleName": moduleParams.moduleName,

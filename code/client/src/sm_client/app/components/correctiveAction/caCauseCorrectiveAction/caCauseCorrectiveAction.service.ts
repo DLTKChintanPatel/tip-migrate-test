@@ -41,14 +41,14 @@ export class CaCauseCorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "dataType":  'string',
-                "caption":   lang["STANDARD_TEXT_CODE"]
+                "dataType": 'string',
+                "caption": lang["STANDARD_TEXT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"]
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

@@ -8,7 +8,7 @@ import { FactoryDispCommentlRelDeleteRequestDTO } from 'src/sm_client/app/common
 import { FactoryDispositionCommentRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FactoryToDispositionRelationResultService {
@@ -21,46 +21,46 @@ export class FactoryToDispositionRelationResultService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-                "alignment":        'center',
-                "dataField":        'shortDesc',
-                "caption":          lang['STANDARD_DISP_TEXT'],
-                "customizeText":    (e) => e.value ? e.value.toString() : '',
-                "cellTemplate":     "standardDispositionViewTemplate",
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption": lang['STANDARD_DISP_TEXT'],
+                "customizeText":    (e) => e.value ? e.value.toString() !: '';
+                "cellTemplate": "standardDispositionViewTemplate",
                 "editCellTemplate": "standardDispositionEditTemplate",
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["ENTER_VALID_DISP_COMMENT"]
                     }
-                ],
+                ]
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

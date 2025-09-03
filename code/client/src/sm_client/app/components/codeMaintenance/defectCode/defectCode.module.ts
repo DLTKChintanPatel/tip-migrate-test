@@ -20,7 +20,7 @@ import { DefectCode }  from './defectCode.component';
         DefectCodeListModule,
         DefectCodeFormViewModule,
         DefectCode
-    ],
+    ]
 })
 class DefectCodeModule { }
 

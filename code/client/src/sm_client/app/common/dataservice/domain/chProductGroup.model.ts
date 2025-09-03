@@ -7,5 +7,5 @@ export class ChProductGroup implements BaseInterface{
     rstatus?: string;
     businessUnit?: string;
     revisedBy?: string;
-    dateRevised? : Date
+    dateRevised? !: Date;
 }

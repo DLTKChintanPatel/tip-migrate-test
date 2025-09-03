@@ -74,7 +74,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         TipZoomMemoFormModule,
         TipValidationTypeInfoModule,
         DataSegmentFindFormModule
-    ],
+    ]
 })
 class SfeIpInspectIdentModule { }
 

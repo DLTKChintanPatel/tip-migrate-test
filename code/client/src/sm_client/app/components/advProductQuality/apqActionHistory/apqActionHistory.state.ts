@@ -12,7 +12,7 @@ import { ApqActionHistoryComponent } from "./apqActionHistory.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqActionHistoryComponent } from "./apqActionHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqactionhistory'])
+// this.router.navigate(['/apqactionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqActionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('apqActionHistory')]);

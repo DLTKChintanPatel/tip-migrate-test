@@ -25,17 +25,17 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.compone
         CommonModule,
         FormsModule,
         DxHtmlEditorModule
-    ],    
+    ]    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() modalTitle: string;
     @Input() moduleType: any;
 	@Output() onOkClicked = new EventEmitter<void>();
-    angularDataService: AngularDataService;
-    userData: any;
-    name: string;
-    popup5WhyData: Common5WhyPopupResponseDTO;
+    angularDataService: AngularDataService,
+    userData: any,
+    name: string,
+    popup5WhyData: Common5WhyPopupResponseDTO,
     screenIsViewOnly: boolean = false;
     @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
@@ -47,14 +47,14 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @ViewChild(WhyPopUpAuditComponent) set fiveWhyPopUpInit(element: WhyPopUpAuditComponent) {
         this.auditTrailModal.componentSetter(element);
     }
-    caRecord: any;
-    caLineItem: any;
-    record: any;
-    lineItem: any;
-    moduleSn: number;
-    letter: string;
-    letterOrd: number;
-    isPreview: boolean;
+    caRecord: any,
+    caLineItem: any,
+    record: any,
+    lineItem: any,
+    moduleSn: number,
+    letter: string,
+    letterOrd: number,
+    isPreview: boolean,
     isRequired: boolean;
 
     constructor(public popup5WhyService: Popup5WhyService, public tipSharedService: TipSharedService) {   
@@ -109,7 +109,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     prepareParamsFor5WhyOkFunction() {
         return {
-            businessUnit: this.record.businessUnit, 
+            businessUnit: this.record.businessUnit,
             module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0,
             moduleType: this.moduleType,
             letter: this.letter,
@@ -134,7 +134,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
             fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null,
             fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null,
-            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null,
+            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null
         };
     }
 
@@ -144,11 +144,11 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     getPopupData() {
         let params: Get5WhyPopupRequestDTO = {
-            "modulesn":         this.moduleSn,
-            "businessUnit": this.record.businessUnit, 
+            "modulesn": this.moduleSn,
+            "businessUnit": this.record.businessUnit,
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "fromAuditTrail": false, 
+            "fromAuditTrail": false,
             "rStatus": "A"
         };
 
@@ -287,11 +287,11 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     clickAudit() {
         let params: any = {
-            "modulesn":         this.moduleSn,
-            "businessUnit":  this.record?.businessUnit, 
+            "modulesn": this.moduleSn,
+            "businessUnit": this.record?.businessUnit,
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "isPreview" : this.isPreview,
+            "isPreview" !: this.isPreview;
         };
         this.auditTrailModal.loadComponent().then((element) => {
             element.showAuditTrail(params);

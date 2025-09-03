@@ -24,6 +24,6 @@ import { DxHtmlEditorModule } from "devextreme-angular";
   }
 ]),
         CaLetter
-    ],
+    ]
 })
 export class CaLetterModule { }

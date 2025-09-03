@@ -74,19 +74,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
-    goingToStateWithoutSaving:string;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    findFormLoaded:any;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
-    customDataDivArray: any;
-    isFromAmUIConfig:boolean;
-    hasCustomElement:boolean;
+    receiving: boolean,
+    updating: boolean,
+    goingToStateWithoutSaving: string,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    findFormLoaded: any,
+    isFromIpUiConfig: boolean,
+    customElementData: any,
+    customDataDivArray: any,
+    isFromAmUIConfig: boolean,
+    hasCustomElement: boolean,
     tipUiSortableOptions: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -141,25 +141,25 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
     @ViewChild('inspectionIdentSerialModal', { static: false }) inspSerialElement: ElementRef;
-    inspectionIdentSerialGridContainer:string;
-    inspectionIdentSerialGridData:SerialDTO[];
-    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>
-    canEditIpUiConfig: boolean;
-    historyRecord: boolean;
-    focusId:string;
-    ipIdentService: IpInspectIdentService;
-    sfeRO:boolean;
-    inspectionIdentProcessCodeGridContainer:string;
-    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[];
-    revisionLabelElement:TipQaUiElement;
-    revisedByLabelElement:TipQaUiElement;
-    dateRevisedLabelElement:TipQaUiElement;
+    inspectionIdentSerialGridContainer: string,
+    inspectionIdentSerialGridData: SerialDTO[],
+    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>,
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
+    canEditIpUiConfig: boolean,
+    historyRecord: boolean,
+    focusId: string,
+    ipIdentService: IpInspectIdentService,
+    sfeRO: boolean,
+    inspectionIdentProcessCodeGridContainer: string,
+    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[],
+    revisionLabelElement: TipQaUiElement,
+    revisedByLabelElement: TipQaUiElement,
+    dateRevisedLabelElement: TipQaUiElement,
     viewlooker: TipQaUiElement[];
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -275,7 +275,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     getData () {
         const canPoupulateData = (
             (this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk))
-            && !this.domain.getIsStateFromIpUIConfig()
+            && !this.domain.getIsStateFromIpUIConfig();
         );
         if (canPoupulateData) {
             var self = this;
@@ -336,7 +336,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.ipTypeParamsDomain.selectedListRow.warehouseValidate = this.lookUpUIElementById.get("warehouse").validationType;
         this.ipTypeParamsDomain.selectedListRow.woValidate = this.lookUpUIElementById.get("workOrder").validationType;
         this.ipTypeParamsDomain.selectedListRow.operationValidate = this.lookUpUIElementById.get("operationCode").validationType;
-        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType,
         // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("subStepOrder"].validationType;
         // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
         this.ipTypeParamsDomain.selectedListRow.wcValidate = this.lookUpUIElementById.get("workCenter").validationType;
@@ -388,10 +388,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             let loadCustomElementPromise = this.loadCustomElements();
             Promise.all([ loadCustomElementPromise ]).then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     tcode,
-                    "typeRev": 		   typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": tcode,
+                    "typeRev": typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 //var self = this;
@@ -466,13 +466,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     //**Draw red borders around required fields. */
     drawRedBorders () {
-        //this.lookUpUIElementById.get("??"].drawRedBorder = true;
+        //this.lookUpUIElementById.get("??"].drawRedBorder = true
     }
 
     /**Draw red asterisk after field label */
     drawAsterisks () {
 
-        // this.lookUpUIElementById.get("??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
+        // this.lookUpUIElementById.get("??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false
 
     }
 
@@ -484,725 +484,725 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     defaultUiFields () {
         this.adminDrawerView = [
             {
-                "id":                      "projectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "projectDesc",
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "projectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "projectDesc",
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key": "PROJECT_DESC"
             },
             {
-                "id":                "customerName",
-                "maxlength":         80,
-                "elementType":       "mixedcasesearchableinputnouserentry",
-                "displayLabelID":    "CUSTOMER_NAME",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "customerName",
-                "ngClickEvent":      this.openCustomerFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "helpdoc_key":       "CUSTOMER_NAME"
+                "id": "customerName",
+                "maxlength": 80,
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "customerName",
+                "ngClickEvent": this.openCustomerFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "CUSTOMER_NAME"
             }
     ];
 
         this.criticalView = [
 
             {
-                "id":             "ipsn",
-                "elementType":    "input",
+                "id": "ipsn",
+                "elementType": "input",
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                "dataSource": this.domain.inspectDetails.ipRec,
-                "bindValue":      "ipsn",
-                "helpdoc_key":    "SEQUENCE_NUMBER"
+                "bindValue": "ipsn",
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
             {
-                "id":                "inspStatus",
-                "elementType":       "input",
-                "displayLabelID":    "INSPECTION_STATUS",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "inspStatus",
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "helpdoc_key":       "INSPECTION_STATUS"
+                "id": "inspStatus",
+                "elementType": "input",
+                "displayLabelID": "INSPECTION_STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "inspStatus",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "INSPECTION_STATUS"
             },
             {
-                "id":                "iptype",
-                "elementType":       "dropdownOper",
-                "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "iptype",
+                "id": "iptype",
+                "elementType": "dropdownOper",
+                "displayLabelID": "DEFAULT_INSPECTION_TYPE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "iptype",
                 "dropdownselection": "enumTypes",
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "helpdoc_key":       "INSPECTION_TYPE"
-            },
-            {
-                "id":                      "partNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "partNumber",
-                "ngClickEvent":        this.openPartFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "PART_NUMBER"
-            },
-            {
-                "id":                "partDesc",
-                "elementType":       "input",
-                "displayLabelID":    "PART_DESCRIPTION",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "partDesc",
-                "ngChangeEvent":  this.valChanged.bind(this),
-                "helpdoc_key":       "PART_DESCRIPTION"
-            },
-            {
-                "id":                "partRevision",
-                "elementType":       "input",
-                "displayLabelID":    "PART_REVISION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "partRevision",
-                "maxlength":         20,
                 "ngChangeEvent": this.valChanged.bind(this),
-                "helpdoc_key":       "PART_REVISION"
+                "helpdoc_key": "INSPECTION_TYPE"
             },
             {
-                "id":                "partCriticalityCode",
-                "maxlength":         15,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_CRITICALITY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "partCriticalityCode",
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partNumber",
+                "ngClickEvent": this.openPartFind.bind(this),
                 "ngChangeEvent": this.valChanged.bind(this),
-                "ngClickEvent":  this.openPartCriticalityFindForm.bind(this),
-                "helpdoc_key":       "PART_CRITICALITY"
-            },
-            {
-                "id":                      "commRefNum",
-                "maxlength":               81,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "COMMODITY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "commRefNum",
-                "ngClickEvent":        this.openCommodityFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "ngBlurEvent": this.loadPartNumberDetails.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "COMMODITY_CODE"
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                      "partGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_GROUP",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "partGroup",
-                "ngClickEvent":        this.openPartGroupFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "partDesc",
+                "elementType": "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partDesc",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PART_DESCRIPTION"
+            },
+            {
+                "id": "partRevision",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partRevision",
+                "maxlength": 20,
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PART_REVISION"
+            },
+            {
+                "id": "partCriticalityCode",
+                "maxlength": 15,
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_CRITICALITY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partCriticalityCode",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent": this.openPartCriticalityFindForm.bind(this),
+                "helpdoc_key": "PART_CRITICALITY"
+            },
+            {
+                "id": "commRefNum",
+                "maxlength": 81,
+                "elementType": "searchableinput",
+                "displayLabelID": "COMMODITY_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "commRefNum",
+                "ngClickEvent": this.openCommodityFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "PART_GROUP"
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
-                "id":                "productGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PRODUCT_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "productGroup",
-                "ngClickEvent":  this.openProdGroupFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "maxlength":         16,
-                "helpdoc_key":       "PRODUCT_GROUP"
-            },
-            {
-                "id":                "productSubgroup",
-                "maxlength":         10,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PRODUCT_SUB_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "productSubgroup",
-                "ngClickEvent":      this.openProdSubGroupFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "helpdoc_key":       "PRODUCT_SUB_GROUP"
-            },
-            {
-                "id":                      "location",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "LOCATION_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "location",
-                "ngClickEvent":            this.openLocationCodeFindForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "ngChangeEvent":           this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "partGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_GROUP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partGroup",
+                "ngClickEvent": this.openPartGroupFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "LOCATION_CODE"
+                "helpdoc_key": "PART_GROUP"
             },
             {
-                "id":                      "factoryCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "FACTORY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "factoryCode",
-                "ngClickEvent":            this.openFactoryCodeFindForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "ngChangeEvent":           this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "productGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "productGroup",
+                "ngClickEvent": this.openProdGroupFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "maxlength": 16,
+                "helpdoc_key": "PRODUCT_GROUP"
+            },
+            {
+                "id": "productSubgroup",
+                "maxlength": 10,
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "productSubgroup",
+                "ngClickEvent": this.openProdSubGroupFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
+            },
+            {
+                "id": "location",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "location",
+                "ngClickEvent": this.openLocationCodeFindForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "FACTORY_CODE"
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
-                "id":                      "warehouse",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "WAREHOUSE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "warehouse",
-                "ngClickEvent":        this.openWarehouseFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "factoryCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "factoryCode",
+                "ngClickEvent": this.openFactoryCodeFindForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "WAREHOUSE"
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
-                "id":                      "workOrder",
-                "maxlength":               50,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "WORK_ORDER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "workOrder",
-                "ngClickEvent":        this.openWorkOrderFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "warehouse",
+                "elementType": "searchableinput",
+                "displayLabelID": "WAREHOUSE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "warehouse",
+                "ngClickEvent": this.openWarehouseFindForm.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "WORK_ORDER"
+                "helpdoc_key": "WAREHOUSE"
             },
             {
-                "id":                      "operationCode",
-                "elementType":             "input",
-                "displayLabelID":          "OPERATION_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "operationCode",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "workOrder",
+                "maxlength": 50,
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "workOrder",
+                "ngClickEvent": this.openWorkOrderFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "OPERATION_CODE",
-                "maxlength":                15,
+                "helpdoc_key": "WORK_ORDER"
             },
             {
-                "id":                "currentOperation",
-                "elementType":       "input",
-                "displayLabelID":    "CURRENT_OPERATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "currentOperation",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "CURRENT_OPERATION",
-                "maxlength":               20
+                "id": "operationCode",
+                "elementType": "input",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "operationCode",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "helpdoc_key": "OPERATION_CODE",
+                "maxlength": 15
             },
             {
-                "id":                "currentOperDesc",
-                "elementType":       "input",
-                "displayLabelID":    "CURRENT_OPERATION_DESCRIPTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "currentOperDesc",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "DESCRIPTION"
+                "id": "currentOperation",
+                "elementType": "input",
+                "displayLabelID": "CURRENT_OPERATION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "currentOperation",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "CURRENT_OPERATION",
+                "maxlength": 20
             },
             {
-                "id":                      "stepOrder",
-                "elementType":             "number",
-                "displayLabelID":          "STEP_ORDER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "stepOrder",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "currentOperDesc",
+                "elementType": "input",
+                "displayLabelID": "CURRENT_OPERATION_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "currentOperDesc",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DESCRIPTION"
+            },
+            {
+                "id": "stepOrder",
+                "elementType": "number",
+                "displayLabelID": "STEP_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "stepOrder",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
-                "numMaxValue":             9999999999,
-                "numMinValue":             -9999999999
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue": 9999999999,
+                "numMinValue": -9999999999
             },
             {
-                "id":                      "stepOrderSub",
-                "elementType":             "number",
-                "displayLabelID":          "SUB_STEP_ORDER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "stepOrderSub",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "stepOrderSub",
+                "elementType": "number",
+                "displayLabelID": "SUB_STEP_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "stepOrderSub",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
-                "numMaxValue":             9999999999,
-                "numMinValue":             -9999999999
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue": 9999999999,
+                "numMinValue": -9999999999
             },
             {
-                "id":                      "workCenter",
-                "maxlength":               30,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "WORK_CENTER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "workCenter",
-                "ngClickEvent":        this.openWorkCenterFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "workCenter",
+                "maxlength": 30,
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_CENTER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "workCenter",
+                "ngClickEvent": this.openWorkCenterFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "WORK_CENTER"
+                "helpdoc_key": "WORK_CENTER"
             },
             {
-                "id":                "drawingNumber",
-                "elementType":       "input",
-                "displayLabelID":    "DRAWING_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "drawingNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "DRAWING_NUMBER"
+                "id": "drawingNumber",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "drawingNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
-                "id":                "drawingRev",
-                "elementType":       "input",
-                "displayLabelID":    "DRAWING_REVISION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "drawingRev",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "DRAWING_REVISION"
+                "id": "drawingRev",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "drawingRev",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
-                "id":                      "programCode",
-                "maxlength":               20,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "programCode",
-                "ngClickEvent":        this.openProgramFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "id": "programCode",
+                "maxlength": 20,
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "programCode",
+                "ngClickEvent": this.openProgramFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "PROGRAM_CODE"
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
-                "id":                "salesOrderNumber",
-                "elementType":       "input",
-                "displayLabelID":    "SALES_ORDER_NUM",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "salesOrderNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "SALES_ORDER_NUMBER"
+                "id": "salesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "salesOrderNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
-                "id":                "salesOrderLineNumber",
-                "elementType":       "input",
-                "displayLabelID":    "SALES_ORDER_LINE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "salesOrderLineNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "SALES_ORDER_LINE_ITEM"
+                "id": "salesOrderLineNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "salesOrderLineNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "SALES_ORDER_LINE_ITEM"
             },
             {
-                "id":                "customerNumber",
-                "maxlength":         30,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CUSTOMER_NUM",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "customerNumber",
-                "ngClickEvent":      this.openCustomerFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
-                "helpdoc_key":       "CUSTOMER_NUM"
+                "id": "customerNumber",
+                "maxlength": 30,
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER_NUM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "customerNumber",
+                "ngClickEvent": this.openCustomerFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService);
+                "helpdoc_key": "CUSTOMER_NUM"
             },
             {
-                "id":                "contract",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CONTRACT",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "contract",
-                "ngClickEvent":  this.openContractFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "id": "contract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "contract",
+                "ngClickEvent": this.openContractFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
                 "isLockIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":       "CONTRACT"
+                "helpdoc_key": "CONTRACT"
             },
             {
-                "id":                      "project",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "project",
-                "ngClickEvent":        this.openProjectFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "ngBlurEvent":         this.getProjectData.bind(this),
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "PROJECT_NUMBER"
-            },
-            {
-                "id":                "fracasIdentifier",
-                "maxlength":         15,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "FRACAS_IDENTIFIER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "fracasIdentifier",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "ngClickEvent":  this.openFracasIdentifierFindForm.bind(this),
-                "helpdoc_key":       "FRACAS_IDENTIFIER"
-            },
-            {
-                "id":                "lotQty",
-                "elementType":       "input",
-                "displayLabelID":    "INSPQTY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "lotQty",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "INSPECTION_QUANTITY"
-            },
-            {
-                "id":                "typeCode",
-                "elementType":       "input",
-                "displayLabelID":    "IP_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "typeCode",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "INSPECTION_TYPE"
-            },
-            {
-                "id":                "hostOrderNumber",
-                "elementType":       "input",
-                "displayLabelID":    "HOST_ORDER_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "hostOrderNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "HOST_ORDER_NUMBER"
-            },
-            {
-                "id":                "partPlanner",
-                "maxlength":         12,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PLANNER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "partPlanner",
-                "ngClickEvent":  this.findPlanner.bind(this),
+                "id": "project",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "project",
+                "ngClickEvent": this.openProjectFind.bind(this),
                 "ngChangeEvent": this.valChanged.bind(this),
-                "helpdoc_key":       "PLANNER"
+                "ngBlurEvent": this.getProjectData.bind(this),
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "helpdoc_key": "PROJECT_NUMBER"
+            },
+            {
+                "id": "fracasIdentifier",
+                "maxlength": 15,
+                "elementType": "searchableinput",
+                "displayLabelID": "FRACAS_IDENTIFIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "fracasIdentifier",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent": this.openFracasIdentifierFindForm.bind(this),
+                "helpdoc_key": "FRACAS_IDENTIFIER"
+            },
+            {
+                "id": "lotQty",
+                "elementType": "input",
+                "displayLabelID": "INSPQTY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "lotQty",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "INSPECTION_QUANTITY"
+            },
+            {
+                "id": "typeCode",
+                "elementType": "input",
+                "displayLabelID": "IP_TYPE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "typeCode",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "INSPECTION_TYPE"
+            },
+            {
+                "id": "hostOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "HOST_ORDER_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "hostOrderNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "HOST_ORDER_NUMBER"
+            },
+            {
+                "id": "partPlanner",
+                "maxlength": 12,
+                "elementType": "searchableinput",
+                "displayLabelID": "PLANNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "partPlanner",
+                "ngClickEvent": this.findPlanner.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PLANNER"
 
             },
             {
-                "id":                "orderDate",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_RELEASED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "orderDate",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "DATE_RELEASED"
+                "id": "orderDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_RELEASED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "orderDate",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DATE_RELEASED"
             },
             {
-                "id":                "dueDate",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_COMPLETE_SCHED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "dueDate",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "DATE_COMPLETION_SCHEDULED"
+                "id": "dueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_COMPLETE_SCHED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DATE_COMPLETION_SCHEDULED"
             },
             {
-                "id":                      "dateInsp",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_INSPECTION_STARTED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "dateInsp",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateInsp",
+                "elementType": "input",
+                "displayLabelID": "DATE_INSPECTION_STARTED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "dateInsp",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isLockIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_STARTED"
+                "helpdoc_key": "DATE_STARTED"
             },
             {
-                "id":                      "startedBy",
-                "elementType":             "input",
-                "displayLabelID":          "STARTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "startedBy",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isDrilldown":             true,
+                "id": "startedBy",
+                "elementType": "input",
+                "displayLabelID": "STARTED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "startedBy",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownStartedBy.bind(this),
-                "helpdoc_key":             "STARTED_BY"
+                "helpdoc_key": "STARTED_BY"
             },
             {
-                "id":                      "workSupervisor",
-                "maxlength":               8,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "WORK_SUPERVISOR",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
-                "bindValue":               "workSupervisor",
-                "ngClickEvent":        this.findSuper.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "isDrilldown":             true,
+                "id": "workSupervisor",
+                "maxlength": 8,
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_SUPERVISOR",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "workSupervisor",
+                "ngClickEvent": this.findSuper.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownWorkSupervisor.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isNullIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "WORK_SUPERVISOR"
+                "helpdoc_key": "WORK_SUPERVISOR"
             },
             {
-                "id":                "mfgProcessRef",
-                "elementType":       "input",
-                "displayLabelID":    "MFG_PROCESS_REF",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "mfgProcessRef",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "MANUFACTURING_PROCESS_REF"
+                "id": "mfgProcessRef",
+                "elementType": "input",
+                "displayLabelID": "MFG_PROCESS_REF",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "mfgProcessRef",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "MANUFACTURING_PROCESS_REF"
             },
             {
-                "id":                "mfgPartNumber",
-                "maxlength":         50,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "MFG_PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "mfgPartNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "ngClickEvent":  this.openMfgPartFindForm.bind(this),
-                "helpdoc_key":       "MANUFACTURING_PART_NUMBER"
+                "id": "mfgPartNumber",
+                "maxlength": 50,
+                "elementType": "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "mfgPartNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent": this.openMfgPartFindForm.bind(this),
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             },
             {
-                "id":                "supplierPartNumber",
-                "maxlength":         50,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "SUPPLIER_PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "supplierPartNumber",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "ngClickEvent":  this.openSupPartFindForm.bind(this),
-                "helpdoc_key":       "SUPPLIER_PART_NUMBER"
+                "id": "supplierPartNumber",
+                "maxlength": 50,
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "supplierPartNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent": this.openSupPartFindForm.bind(this),
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":                "reinspect",
-                "elementType":       "checkbox",
-                "displayLabelID":    "REINSPECTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
-                "bindValue":         "reinspect",
-                "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "REINSPECTION_CB"
+                "id": "reinspect",
+                "elementType": "checkbox",
+                "displayLabelID": "REINSPECTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+               "dataSource": this.domain.inspectDetails.ipRec,
+                "bindValue": "reinspect",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "REINSPECTION_CB"
             }
     ];
 
@@ -1235,8 +1235,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     viewInfoDrilldown() {
-        this.domain.infoDrillDown.loadComponent()
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
@@ -1313,7 +1312,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
             this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
-            // this.lookUpUIElementById.get("contract"].isLocked = this.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById.get("contract"].isLocked = this.myType.editContract == "T"? true: false,
             // this.lookUpUIElementById.get("dateInsp"].isReadOnly = this.myType.alwDtEntOnLot == "T" ? true : false;
             // this.lookUpUIElementById.get("dateInsp"].isLocked = this.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
@@ -1428,10 +1427,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ipType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": ipType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1453,15 +1452,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   'ipInspectCreateUi',
-                "typeCode":     ipType,
-                "typeRev": 		   typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": 'ipInspectCreateUi',
+                "typeCode": ipType,
+                "typeRev": typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
             super.loadUILayout( params ).then( result =>{
-                let criticalView = [];
+                let criticalView = [],
                 let adminDrawerView = [];
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
@@ -1533,10 +1532,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   'ipInspectCreateUi',
-            "typeCode":     ipType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": 'ipInspectCreateUi',
+            "typeCode": ipType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1560,16 +1559,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
+        this.auditTrailComponent.loadComponent().then(element => {
+                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit);
             });
     }
 
     openPartFind () {
         this.findFormLoaded.partNumberFindForm = true;
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1592,8 +1589,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             params.project = this.domain.inspectDetails.ipRec.project;
         }
         this.findFormLoaded.programFindForm = true;
-        this.programCodeFindForm.loadComponent()
-            .then(element => {
+        this.programCodeFindForm.loadComponent().then(element => {
                 element.showFindForm(params,false);
             });
 
@@ -1609,8 +1605,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openCommodityFind () {
         this.findFormLoaded.commodityFindForm = true;
-        this.commodityCodeFindForm.loadComponent()
-            .then(element => {
+        this.commodityCodeFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1625,8 +1620,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openPartGroupFind () {
         this.findFormLoaded.partGroupFindForm = true;
 
-        this.partGroupFindForm.loadComponent()
-            .then(element => {
+        this.partGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1639,8 +1633,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWorkOrderFind () {
-        this.workOrderFindForm.loadComponent()
-            .then(element => {
+        this.workOrderFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1654,8 +1647,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openContractFind () {
         this.findFormLoaded.contractFindForm = true;
-        this.contractFindForm.loadComponent()
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1672,8 +1664,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             let params: any = {};
             params.programCode = this.domain.inspectDetails.ipRec.programCode;
-        this.projectFindForm.loadComponent()
-            .then(element => {
+        this.projectFindForm.loadComponent().then(element => {
                 element.showFindForm(params,false);
             });
 
@@ -1692,7 +1683,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     getProjectData() {
         if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
             let params = {
-                "project":      this.domain.inspectDetails.ipRec.project,
+                "project": this.domain.inspectDetails.ipRec.project,
                 "businessUnit": this.userData.businessUnit
             };
             this.ipInspectIdentService.getProjectList(params).subscribe(data => {
@@ -1719,8 +1710,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openWorkCenterFind () {
         this.findFormLoaded.workCenterFindForm = true;
 
-        this.workCenterFindForm.loadComponent()
-            .then(element => {
+        this.workCenterFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1751,8 +1741,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openFactoryCodeFindForm () {
         let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
-        this.factoryFindForm.loadComponent()
-            .then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
     }
@@ -1774,8 +1763,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWarehouseFindForm () {
-        this.warehouseFindForm.loadComponent()
-            .then(element => {
+        this.warehouseFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1861,7 +1849,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
+            "mode": 'virtual'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1875,38 +1863,38 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "processCode",
-                "caption":   lang["PROCESS_CODE"],
+                "caption": lang["PROCESS_CODE"]
             },
             {
                 "alignment": "center",
                 "dataField": "processDesc",
-                "caption":   lang["DESCRIPTION"],
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": "center",
                 "dataField": "processSpec",
-                "caption":   lang["SPECIFICATION"],
+                "caption": lang["SPECIFICATION"]
             },
             {
                 "alignment": "center",
                 "dataField": "customerApproval",
-                "caption":   lang["CUSTOMER_APPROVAL_VARIFICATION"],
+                "caption": lang["CUSTOMER_APPROVAL_VARIFICATION"]
             },
             {
                 "alignment": "center",
                 "dataField": "specialProcess",
-                "caption":   lang["SPECIAL_PROCESS_SUPPLIER_CODE"],
+                "caption": lang["SPECIAL_PROCESS_SUPPLIER_CODE"]
             },
             {
                 "alignment": "center",
                 "dataField": "whoModified",
-                "caption":   lang["REVISED_BY"],
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": "center",
                 "dataField": "dateModified",
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"]
             }
         ];
         return columns;
@@ -1937,7 +1925,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         gridConfig.columns = this.getInspectionIdentSerialColumns( this.vari[0] );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
+            "mode": 'virtual'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1951,22 +1939,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "serialNum",
-                "caption":   lang["SERIAL_NUMBER"],
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": "partNumber",
-                "caption":   lang["PART_NUMBER"],
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": "mrpStatus",
-                "caption":   lang["MRP_STATUS"],
+                "caption": lang["MRP_STATUS"]
             },
             {
                 "alignment": "center",
                 "dataField": "businessUnit",
-                "caption":   lang["BUSINESS_UNIT"],
+                "caption": lang["BUSINESS_UNIT"]
             }
     ];
         return columns;
@@ -1994,7 +1982,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
@@ -2080,15 +2068,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     getAttachmentSetting(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          isFieldReadOnly,
-            "moduleType":          "IP",
+            "isViewOnly": isFieldReadOnly,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -2097,18 +2085,18 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     this.myType.ipTypeKey,
-            "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : 0,
+            "moduleFk": this.myType.ipTypeKey,
+            "moduleRev": this.myType.typeRev,
+            "moduleSn": this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : 0,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
-            "moduleName":   "IP",
-            "screenName":   this.name
+            "moduleName": "IP",
+            "screenName": this.name
         };
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);

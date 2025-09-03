@@ -12,15 +12,15 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FailureModeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FailureModeDomain extends EventQueueService<FailureModeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeFailureMode, FailureModeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (FmeFailureMode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: FmeFailureMode;
-    originalGridData: (FmeFailureMode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (FmeFailureMode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: FmeFailureMode,
+    originalGridData: (FmeFailureMode) [],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         active: boolean,
@@ -31,12 +31,12 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         active: boolean,
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -133,7 +133,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

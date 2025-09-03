@@ -17,21 +17,21 @@ export class AgentLogService {
     getAgentLogGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":      'left',
-                "dataField":      'logDate',
-                "caption":        lang.LOG_DATE,
-                "dataType":       'datetime',
-                "format":         "MM/dd/yyyy hh:mm:ss a",
-                "width":          100,
-                "allowSorting":   false,
+                "alignment": 'left',
+                "dataField": 'logDate',
+                "caption": lang.LOG_DATE,
+                "dataType": 'datetime',
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "width": 100,
+                "allowSorting": false,
                 "allowFiltering": false,
                 // "allowSearching": false
             },
             {
-                "alignment":      'left',
-                "dataField":      'logTrace',
-                "caption":        lang.LOG_TRACE,
-                "allowSorting":   false,
+                "alignment": 'left',
+                "dataField": 'logTrace',
+                "caption": lang.LOG_TRACE,
+                "allowSorting": false,
                 "allowFiltering": false,
                 // "allowSearching": false
             }];

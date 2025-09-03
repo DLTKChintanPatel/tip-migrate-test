@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiCommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riCommodityCodeListService: RiCommodityCodeListService;
-    domain: CommodityToCommonCritDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riCommodityCodeListService: RiCommodityCodeListService,
+    domain: CommodityToCommonCritDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GCommCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

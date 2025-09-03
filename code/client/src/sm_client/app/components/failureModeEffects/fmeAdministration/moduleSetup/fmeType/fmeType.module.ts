@@ -31,7 +31,7 @@ import { FmeTypeUiConfigModule } from './fmeTypeUiConfig/fmeTypeUiConfig.module'
         FmeTypeRelationsModule,
         FmeTypeUiConfigModule,
         FmeTypeComponent
-    ],
+    ]
 })
 class FmeTypeModule { }
 export { FmeTypeModule };

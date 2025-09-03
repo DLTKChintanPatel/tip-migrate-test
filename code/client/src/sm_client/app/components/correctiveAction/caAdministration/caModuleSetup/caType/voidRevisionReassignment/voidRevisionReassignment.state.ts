@@ -12,7 +12,7 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/voidrevisionreassignment'])
+// this.router.navigate(['/voidrevisionreassignment']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeVoidRevisionReassignment')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeVoidRevisionReassignment')]);

@@ -15,7 +15,7 @@ import { Observable } from 'rxjs';
 import { NcTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTaskPlanTemplateFormViewService {
     angularDataService: AngularDataService;
@@ -62,48 +62,48 @@ export class NcTaskPlanTemplateFormViewService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[]) {
+    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string, name: any; }[]) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'ncTaskPlanTemplateFormViewGrid1',
-                "alignment":     'center',
-                "dataField":     'taskCode',
-                "caption":       lang['TASK_CODE'],
-                "customizeText": (e) => e.value ? lodash.upperCase(String(e.value)) : null,
+				"id": 'ncTaskPlanTemplateFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption": lang['TASK_CODE'],
+                "customizeText": (e) => e.value ? lodash.upperCase(String(e.value)) !: null;
                 "cellTemplate": "ncTaskCodeViewTemplate",
-                "editCellTemplate": "ncTaskCodeEditTemplate",
+                "editCellTemplate": "ncTaskCodeEditTemplate"
             },
             {
-				"id":	'ncTaskPlanTemplateFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'taskDesc',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'ncTaskPlanTemplateFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": true,
                 "editCellTemplate": "taskDescEditTemplate"
             },
             {
-				"id":	'ncTaskPlanTemplateFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "dataType":     'number',
-                "caption":      lang['TASK_SEQUENCE'],
+				"id": 'ncTaskPlanTemplateFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType": 'number',
+                "caption": lang['TASK_SEQUENCE'],
                 "allowEditing": true
             },
             {
-				"id":	'ncTaskPlanTemplateFormViewGrid4',
-                "alignment":    'center',
-                "dataField":    'skillLevel',
-                "caption":      lang['SKILL_LEVEL'],
+				"id": 'ncTaskPlanTemplateFormViewGrid4',
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption": lang['SKILL_LEVEL'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'ncTaskPlanTemplateFormViewGrid5',
-                "alignment":    'center',
-                "dataField":    'preventPriorTaskEditSeq',
-                "caption":      lang['PREVENT_PRIOR_TASK_EDIT_INCOM_AT_NC'],
+				"id": 'ncTaskPlanTemplateFormViewGrid5',
+                "alignment": 'center',
+                "dataField": 'preventPriorTaskEditSeq',
+                "caption": lang['PREVENT_PRIOR_TASK_EDIT_INCOM_AT_NC'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let taskType = taskPlanTypeList.find( x => x.id === data.preventPriorTaskEditSeq );
                     return taskType ? taskType.name : data.preventPriorTaskEditSeq;
@@ -111,50 +111,50 @@ export class NcTaskPlanTemplateFormViewService {
                 "width": 230
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskPlanType',
-                "caption":      lang['TASK_PLAN_TYPE'],
+                "alignment": 'center',
+                "dataField": 'taskPlanType',
+                "caption": lang['TASK_PLAN_TYPE'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let taskType = taskPlanTypeList.find( x => x.id === data.taskPlanType );
                     return taskType ? taskType.name : data.taskPlanType;
-                },
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang['ASSIGNED_TO'],
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption": lang['ASSIGNED_TO'],
                 "cellTemplate": "assignToViewTemplate",
-                "editCellTemplate": "assignToEditTemplate",
+                "editCellTemplate": "assignToEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -162,11 +162,11 @@ export class NcTaskPlanTemplateFormViewService {
 
     getTaskPlanTypeList(lang: Map<string, string>) {
         let elementTypes = [
-            { id: 'B', name: lang['BOTH'] },
-            { id: 'D', name: lang['WAITING_DISPO'] },
-            { id: 'N', name: lang['NO_RESTRICTION'] },
-            { id: 'W', name: lang['WAITING_CLOSURE'] },
-            { id: 'I', name: lang['INSPECTION_ONLY'] },
+            { id: 'B', name!: lang['BOTH'] };
+            { id: 'D', name!: lang['WAITING_DISPO'] };
+            { id: 'N', name!: lang['NO_RESTRICTION'] };
+            { id: 'W', name!: lang['WAITING_CLOSURE'] };
+            { id: 'I', name!: lang['INSPECTION_ONLY'] };
             { id: 'T', name: lang['TASK_ONLY'] }];
         return elementTypes;
     }

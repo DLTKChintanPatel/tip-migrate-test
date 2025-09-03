@@ -57,26 +57,26 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         WorkCenterFindFormComponent,
         WorkOrderFindFormComponent
-    ],    
+    ]    
   })
 export class NcReportsListing extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsListingService: NcReportsListingService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: NcListingReportRequestDTO;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    receiverNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    workCenterMRUValues: string[];
-    customerNumberMRUValues: string[];
-    ncNumberMRUValues: string[];
-    ncTypes: string[];
-    hasSetNcStatus: boolean;
+    ncReportsListingService: NcReportsListingService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: NcListingReportRequestDTO,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    receiverNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    workCenterMRUValues: string[],
+    customerNumberMRUValues: string[],
+    ncNumberMRUValues: string[],
+    ncTypes: string[],
+    hasSetNcStatus: boolean,
     operationParams: { appliesTo: string; };
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
@@ -252,37 +252,37 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         }
 
         let params = {
-            "ncTypes":             this.record.ncType,
-            "dateCreatedFrom":     this.record.dateCreatedFrom,
-            "dateCreatedTo":       this.record.dateCreatedTo,
+            "ncTypes": this.record.ncType,
+            "dateCreatedFrom": this.record.dateCreatedFrom,
+            "dateCreatedTo": this.record.dateCreatedTo,
             // dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             // dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn : "",
-            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            "ncWhoResp":           this.record.ncWhoResp != undefined ? this.record.ncWhoResp : "",
-            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            "ncReceivernumber":    this.record.ncReceivernumber != undefined ? this.record.ncReceivernumber : "",
-            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo : "",
+            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber !: "";
+            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn !: "";
+            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity !: "";
+            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation !: "";
+            "ncWhoResp":           this.record.ncWhoResp != undefined ? this.record.ncWhoResp !: "";
+            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp !: "";
+            "ncReceivernumber":    this.record.ncReceivernumber != undefined ? this.record.ncReceivernumber !: "";
+            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo !: "";
             //ncLn: this.record.ncLn != undefined ? this.record.ncLn : null,
-            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract : "",
-            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject : "",
-            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder : "",
-            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
-            "ncStatus":            status,
-            "groupBy":             this.record.groupBy,
-            "businessUnit":        this.userData.businessUnit,
-            "ncLn":                this.record.ncLn ? this.record.ncLn : "",
-            "showSqlQuery":        this.record.showSqlQuery === true ? true : false,
-            "withInactiveTypes":   this.record.includeInactiveTypes === true ? true : false,
-            "withLineAndDesc":     this.record.includeLineNumber === true ? true : false,
-            "isReportTypePDF":     this.domain.reportType.value == "PDF" ? true : false,
+            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier !: "";
+            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode !: "";
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract !: "";
+            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject !: "";
+            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority !: "";
+            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode !: "";
+            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder !: "";
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "ncStatus": status,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
+            "ncLn": this.record.ncLn ? this.record.ncLn : "",
+            "showSqlQuery":        this.record.showSqlQuery === true ? true !: false;
+            "withInactiveTypes":   this.record.includeInactiveTypes === true ? true !: false;
+            "withLineAndDesc":     this.record.includeLineNumber === true ? true !: false;
+            "isReportTypePDF":     this.domain.reportType.value == "PDF" ? true !: false;
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -354,9 +354,8 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent()
-        .then( component => {
-            component.showFindForm(findFormParams)
+        this.locationFindFormComponent.loadComponent().then( component => {
+            component.showFindForm(findFormParams);
         })
     }
 
@@ -365,8 +364,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.loadComponent()
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -378,8 +376,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.loadComponent()
-        .then(component => {
+        this.programFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -389,8 +386,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openFactoryFindForm () {
-        this.factoryFindFormComponent.loadComponent()
-        .then(component => {
+        this.factoryFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -400,8 +396,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openProjectFindForm () {
-        this.projectFindFormComponent.loadComponent()
-        .then(component => {
+        this.projectFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -413,8 +408,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openContractFindForm () {
-        this.contractFindFormComponent.loadComponent()
-        .then(component => {
+        this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -424,8 +418,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent()
-        .then(component => {
+        this.commodityFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -435,8 +428,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openReceiverFindForm () {
-        this.receiverFindFormComponent.loadComponent()
-        .then(component => {
+        this.receiverFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -448,8 +440,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openDepartmentFindForm () {
-        this.departmentFindFormComponent.loadComponent()
-        .then(component => {
+        this.departmentFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -459,8 +450,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openPoNumberFindForm () {
-        this.poNumberFindFormComponent.loadComponent()
-        .then(component => {
+        this.poNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -470,8 +460,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openSupplierFindForm () {
-        this.supplierFindFormComponent.loadComponent()
-        .then(component => {
+        this.supplierFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -483,8 +472,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openCustomerFindForm () {
-        this.customerFindFormComponent.loadComponent()
-        .then(component => {
+        this.customerFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -498,16 +486,14 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         this.operationParams = {
             "appliesTo": "NC"
         };
-        this.operationFindFormComponent.loadComponent()
-        .then(component => {
+        this.operationFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
 
     }
 
     openWorkOrderFindForm () {
-        this.workOrderFindForm.loadComponent()
-        .then(component => {
+        this.workOrderFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -517,8 +503,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openWorkCenterFindForm () {
-        this.workCenterFindFormComponent.loadComponent()
-        .then(component => {
+        this.workCenterFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -530,8 +515,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     openLoginIdForm() {
-        this.loginIdFindFormComponent.loadComponent()
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

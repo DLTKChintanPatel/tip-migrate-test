@@ -26,29 +26,29 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    selectedUpperLevel: any;
-    deviceApproved: boolean;
-    isSerialized: boolean;
-    approveDeviceHistoryButtonDisabled: boolean;
-    isCheckOpenNC: boolean;
-    isCheckClosedNonAcceptedDispoNC: boolean;
-    preventMessageDeviceAppr: string;
-    snSetupObj: any;
-    deviceApprHistGridContainer: string;
-    deviceApprHistGridData: any[];
-    upperLevelIndex: number;
-    exceptionTxt: any;
-    hasItemMasterWarningVisited: boolean;
-    hasOpenNcWarningVisited: boolean;
-    hasUnacceptedNcDispWarningVisited: boolean;
-    hasUnacceptedRecDispWarningVisited: boolean;
-    hasUnacceptedIpDispWarningVisited: boolean;
-    warningMessageDeviceAppr: string;
-    approveDeviceHistoryButtonLabel: string;
-    useDeviceHistoryRecordsOnly: boolean;
-    exceptionResponse: any;
-    ulPartNumber:string;
-    warningMessageYesNo: string;
+    selectedUpperLevel: any,
+    deviceApproved: boolean,
+    isSerialized: boolean,
+    approveDeviceHistoryButtonDisabled: boolean,
+    isCheckOpenNC: boolean,
+    isCheckClosedNonAcceptedDispoNC: boolean,
+    preventMessageDeviceAppr: string,
+    snSetupObj: any,
+    deviceApprHistGridContainer: string,
+    deviceApprHistGridData: any[],
+    upperLevelIndex: number,
+    exceptionTxt: any,
+    hasItemMasterWarningVisited: boolean,
+    hasOpenNcWarningVisited: boolean,
+    hasUnacceptedNcDispWarningVisited: boolean,
+    hasUnacceptedRecDispWarningVisited: boolean,
+    hasUnacceptedIpDispWarningVisited: boolean,
+    warningMessageDeviceAppr: string,
+    approveDeviceHistoryButtonLabel: string,
+    useDeviceHistoryRecordsOnly: boolean,
+    exceptionResponse: any,
+    ulPartNumber: string,
+    warningMessageYesNo: string,
     deviceApprHistGridConfig: TipGridConfig<any>;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
@@ -155,29 +155,29 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     onclickExceptions() {
         let param = {
-            "loginId":                     this.userData.loginId,
-            "businessUnit":                this.userData.businessUnit,
-            "masterBusinessUnit":          this.userData.masterBusinessUnit,
-            "orderNum":                    this.selectedUpperLevel.workOrder,
-            "partNumber":                  this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":                this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":                    this.selectedUpperLevel.ulDateCode,
-            "heatCode":                    this.selectedUpperLevel.ulHeatCode,
-            "lotCode":                     this.selectedUpperLevel.ulLotCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum": this.selectedUpperLevel.workOrder,
+            "partNumber": this.selectedUpperLevel.ulPartNumber,
+            "serialNumber": this.selectedUpperLevel.ulSerialNumber,
+            "dateCode": this.selectedUpperLevel.ulDateCode,
+            "heatCode": this.selectedUpperLevel.ulHeatCode,
+            "lotCode": this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode,
-            "traceCode":                   this.selectedUpperLevel.ulTraceCode,
-            "inventoryItemNumber":         this.selectedUpperLevel.inventoryItemNumber,
-            "checkException":              true,
+            "traceCode": this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
+            "checkException": true,
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized
-            "isSerialised":                this.isSerialized,
-            "ulsn":                        this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
+            "isSerialised": this.isSerialized,
+            "ulsn": this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0,
             // isCheckOpenNC: this.isCheckOpenNC,
             // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
         };
         this.deviceapprovalservice.getCheckDeviceApproval(param).subscribe(response =>{
           
-            this.exceptionResponse = response.results;
+            this.exceptionResponse = response.results,
             this.exceptionTxt = response.results.join("\n");
             this.setWarningVisitedFlags();
             // $log.info('Exception Text:', this.exceptionTxt);
@@ -189,23 +189,23 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     onclickApproval() {
         let param = {
-            "loginId":             this.userData.loginId,
-            "businessUnit":        this.userData.businessUnit,
-            "masterBusinessUnit":  this.userData.masterBusinessUnit,
-            "orderNum":            this.selectedUpperLevel.workOrder,
-            "partNumber":          this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":        this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":            this.selectedUpperLevel.ulDateCode,
-            "heatCode":            this.selectedUpperLevel.ulHeatCode,
-            "lotCode":             this.selectedUpperLevel.ulLotCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum": this.selectedUpperLevel.workOrder,
+            "partNumber": this.selectedUpperLevel.ulPartNumber,
+            "serialNumber": this.selectedUpperLevel.ulSerialNumber,
+            "dateCode": this.selectedUpperLevel.ulDateCode,
+            "heatCode": this.selectedUpperLevel.ulHeatCode,
+            "lotCode": this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
-            "traceCode":           this.selectedUpperLevel.ulTraceCode,
+            "traceCode": this.selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
-            "approved":            !this.deviceApproved,
-            "ulsn":                this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
+            "approved": !this.deviceApproved,
+            "ulsn": this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).subscribe(response => {
-            this.deviceApproved = !this.deviceApproved;
+            this.deviceApproved = !this.deviceApproved,
             this.exceptionTxt = response.results.join("\n");
             this.selectedUpperLevel.deviceApproved = this.deviceApproved === true ? "T" : "F";
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
@@ -340,7 +340,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     removeMessageFromException(message) {
         if (this.exceptionResponse) {
-            for (let i = 0;i < this.exceptionResponse.length; i++) {
+            for (let i = 0; i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i].includes(message)) {
                     this.exceptionResponse[i] = "";
                 }
@@ -350,7 +350,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     checkIfNoExceptionsInTextArea() {
         if (this.exceptionResponse.length > 0) {
-            for (let i = 0;i < this.exceptionResponse.length; i++) {
+            for (let i = 0; i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i] != "" && this.exceptionResponse[i].includes("**** EXCEPTION") ) { //!= "*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***" && this.exceptionResponse[i] != "*** DEVICE HISTORY FOUND ***"
                     return false;
                 }
@@ -386,7 +386,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     openDeviceApprHistoryModal() {
         let params = {
-            "ulsn":         this.selectedUpperLevel.ulsn,
+            "ulsn": this.selectedUpperLevel.ulsn,
             "businessUnit": this.userData.businessUnit
         };
         this.deviceapprovalservice.getSnUpperLevelHistory(params).subscribe(data =>{

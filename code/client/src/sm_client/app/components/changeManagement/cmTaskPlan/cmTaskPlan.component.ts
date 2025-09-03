@@ -65,50 +65,50 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTaskPlanGridContainer: string;
-    cmTaskPlanGridGenericName: string;
-    cmTaskPlanGridData: CmTaskPlanDTO[];
-    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>;
-    cmTaskPlanGridHelper: GridHelper;
-    cmTaskCodeGridContainer: string;
-    cmTaskCodeGridData: GTaskCode[];
-    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>;
-    taskPlanTemplateUpperGridContainer: string;
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
-    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
-    taskPlanTemplateLowerGridContainer: string;
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
-    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
-    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[];
-    currentSelectedRecordCmType: string;
-    cmRecord: ExtendedCmRecord;
-    cmTaskCodeList: GTaskCode[];
-    gridCanEdit: boolean;
-    isScreenViewOnly: boolean;
-    taskDescriptionComment: TipQaUiElement;
-    taskResultsComment: TipQaUiElement;
-    selectedCmTaskPlanRowIndex: number;
-    indexNeedsToBeSelectedAfterUpdate: number;
-    isTaskPlanGridCellUpdating: boolean;
-    isModified: boolean;
-    taskDescriptionAttachSettings: TipAttachmentSettings;
-    taskResultsAttachSettings: TipAttachmentSettings;
-    cmTaskCodeAttachSettings: TipAttachmentSettings;
-    cmTaskTemplateAttachSettings: TipAttachmentSettings;
-    cmTaskTemplateText: string;
-    cmTaskCodeText: string;
-    taskDescText: string;
-    taskResultsText: string;
-    loginIdFindFormClickIndex: number;
-    rowIndexForTaskCodeFindForm: number;
+    cmTaskPlanGridContainer: string,
+    cmTaskPlanGridGenericName: string,
+    cmTaskPlanGridData: CmTaskPlanDTO[],
+    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>,
+    cmTaskPlanGridHelper: GridHelper,
+    cmTaskCodeGridContainer: string,
+    cmTaskCodeGridData: GTaskCode[],
+    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>,
+    taskPlanTemplateUpperGridContainer: string,
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
+    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>,
+    taskPlanTemplateLowerGridContainer: string,
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
+    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
+    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[],
+    currentSelectedRecordCmType: string,
+    cmRecord: ExtendedCmRecord,
+    cmTaskCodeList: GTaskCode[],
+    gridCanEdit: boolean,
+    isScreenViewOnly: boolean,
+    taskDescriptionComment: TipQaUiElement,
+    taskResultsComment: TipQaUiElement,
+    selectedCmTaskPlanRowIndex: number,
+    indexNeedsToBeSelectedAfterUpdate: number,
+    isTaskPlanGridCellUpdating: boolean,
+    isModified: boolean,
+    taskDescriptionAttachSettings: TipAttachmentSettings,
+    taskResultsAttachSettings: TipAttachmentSettings,
+    cmTaskCodeAttachSettings: TipAttachmentSettings,
+    cmTaskTemplateAttachSettings: TipAttachmentSettings,
+    cmTaskTemplateText: string,
+    cmTaskCodeText: string,
+    taskDescText: string,
+    taskResultsText: string,
+    loginIdFindFormClickIndex: number,
+    rowIndexForTaskCodeFindForm: number,
     thisContext: CmTaskPlanComponent = this;
-    navigatingBackToProcessing: boolean;
-    taskPlanGridDataCopy: CmTaskPlanDTO[];
-	isGridRowForceSelected: boolean;
-    islastSelectedTypeOpen: boolean;
+    navigatingBackToProcessing: boolean,
+    taskPlanGridDataCopy: CmTaskPlanDTO[],
+	isGridRowForceSelected: boolean,
+    islastSelectedTypeOpen: boolean,
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -196,18 +196,18 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }
 
         this.taskDescriptionComment = {
-            "id":            "taTask",
-            "isReadOnly":    this.isSelectedTaskViewOnly(),
-            "dataSource":    this,
-            "bindValue":     "taskDescText",
+            "id": "taTask",
+            "isReadOnly": this.isSelectedTaskViewOnly(),
+            "dataSource": this,
+            "bindValue": "taskDescText",
             "ngChangeEvent": this.updateTaskDescriptionText
         };
 
         this.taskResultsComment = {
-            "id":            "taFollow",
-            "isReadOnly":    this.isSelectedTaskViewOnly(),
-            "dataSource":    this,
-            "bindValue":     "taskResultsText",
+            "id": "taFollow",
+            "isReadOnly": this.isSelectedTaskViewOnly(),
+            "dataSource": this,
+            "bindValue": "taskResultsText",
             "ngChangeEvent": this.updateTaskResultsText
         };
 
@@ -239,7 +239,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 			columns: this.cmTaskPlanService.getCmTaskPlanGridColumns(this),
 			taskPlanGridDataName: "cmTaskPlanGridData",
 			taskPlanGridName: "cmTaskPlanGrid",
-			gridHelper: this.cmTaskPlanGridHelper,
+			gridHelper: this.cmTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CmTaskPlanComponent, CmTaskPlanDTO>(params);
@@ -366,7 +366,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskCompleted(row)
+                    (row) => this.isTaskCompleted(row);
                 );
             }
         }
@@ -404,7 +404,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             this.isTaskPlanGridCellUpdating = true;
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params: NcBaseDTO = {
-                    "loginId":      e.newData.assignTo,
+                    "loginId": e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.cmTaskPlanService.validateAssignToData(params).subscribe( data =>{
@@ -519,7 +519,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         return Promise.resolve(false);
     }
 
-    saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
+    saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false;
         	dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
 		const { okClicked, reason } = event;
 		if (dateExtendedUpdatedRowIndex != -1) {
@@ -539,11 +539,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             this.formatTaskPlanDatesToString(this.cmTaskPlanGridData);
             let request: CmTaskPlanSaveRequestDTO = {
-                "cmsn":               this.cmRecord.cmsn,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
+                "cmsn": this.cmRecord.cmsn,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "recordBusinessUnit": this.cmRecord.businessUnit,
-                "cmTaskPlans":        this.cmTaskPlanGridData,
+                "cmTaskPlans": this.cmTaskPlanGridData
             };
 
             return firstValueFrom(this.cmTaskPlanService.saveCmTaskPlans(request)).then(data => {
@@ -646,51 +646,51 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     // Attachment Bars Section
     initAttachmentBars(): void {
         this.taskDescriptionAttachSettings = {
-            "isViewOnly":          this.isSelectedTaskViewOnly(),
-            "moduleType":          "CM",
+            "isViewOnly": this.isSelectedTaskViewOnly(),
+            "moduleType": "CM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.taskResultsAttachSettings = {
-            "isViewOnly":          this.isSelectedTaskViewOnly(),
-            "moduleType":          "CM",
+            "isViewOnly": this.isSelectedTaskViewOnly(),
+            "moduleType": "CM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.cmTaskCodeAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.cmTaskTemplateAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.taskDescriptionAttachSettings);
@@ -720,7 +720,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     // Task Code Grid Section
     getCmTaskCodeList(): void {
         let params: GTaskCodeRequestDTO = {
-            "appliesToCM":  "T",
+            "appliesToCM": "T",
             "businessUnit": this.userData.businessUnit
         };
         this.cmTaskPlanService.getCmTaskCodeList(params).subscribe(data => {
@@ -743,7 +743,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTaskCodeGridContainer);
         gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
-            "mode":     "multiple"
+            "mode": "multiple"
         };
         gridConfig.paging = {
             "pageSize": 5
@@ -808,14 +808,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     loadCmTaskCodeMemoText(e: SelectionChangedEvent): void {
         e.currentSelectedRowKeys.forEach(rowData => {
             let cmTaskCodeTextReqDto: MemoRequestDTO = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": rowData.businessUnit
-            };
+            },
             if (cmTaskCodeTextReqDto.mtsn != null && cmTaskCodeTextReqDto.mtsn != 0) {
                 this.cmTaskPlanService.getMemoText(cmTaskCodeTextReqDto).subscribe(data => {
-                    this.cmTaskCodeText = data.text;
+                    this.cmTaskCodeText = data.text
                 });
             } else {
                 this.cmTaskCodeText = '';
@@ -850,36 +850,36 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: CmTaskPlanDTO = {
-                "cmsn":                  this.cmRecord.cmsn,
-                "businessUnit":          this.userData.businessUnit,
-                "taskCode":              selectedRows[i].taskCode,
-                "taskDesc":              selectedRows[i].taskDesc,
-                "whoModified":           this.userData.loginId,
-                "taskSequence":          taskSequence,
-                "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
-                "assignTo":              selectedRows[i].assignTo,
-                "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
+                "cmsn": this.cmRecord.cmsn,
+                "businessUnit": this.userData.businessUnit,
+                "taskCode": selectedRows[i].taskCode,
+                "taskDesc": selectedRows[i].taskDesc,
+                "whoModified": this.userData.loginId,
+                "taskSequence": taskSequence,
+                "taskPlanMtsn": selectedRows[i].taskPlanMtsn,
+                "assignTo": selectedRows[i].assignTo,
+                "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
                 "isTaskPlanTextRevised": isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
-                "taskPlanText":          null,
-                "resultMtsn":            0,
-                "attachGrpResult":       0,
-                "isResultTextRevised":   "F",
-                "inspectComplete":       "F",
-                "taskComplete":          "F",
-                "existInDb":             "F",
-                "occurrence":            0,
-                "daysRequired":          0,
-                "predecessorId":         0,
-                "percentComplete":       0,
-                "effectiveness":         0,
-                "tpsn":                  0,
-                "revision":              0,
-                "taskId":                1,
-                "escsn":                 1,
+                "taskPlanText": null,
+                "resultMtsn": 0,
+                "attachGrpResult": 0,
+                "isResultTextRevised": "F",
+                "inspectComplete": "F",
+                "taskComplete": "F",
+                "existInDb": "F",
+                "occurrence": 0,
+                "daysRequired": 0,
+                "predecessorId": 0,
+                "percentComplete": 0,
+                "effectiveness": 0,
+                "tpsn": 0,
+                "revision": 0,
+                "taskId": 1,
+                "escsn": 1
             };
 
             nullFields.forEach(field => {
-                taskObject[field] = null;
+                taskObject[field] = null
             });
 
             this.cmTaskPlanGridData.push(taskObject);
@@ -908,8 +908,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             let params: GTaskPLanTemplateListRequestDTO = {
-                "RStatus":      "A",
-                "appliesToCM":  "T",
+                "RStatus": "A",
+                "appliesToCM": "T",
                 "businessUnit": this.userData.businessUnit
             };
             this.cmTaskPlanService.getCmTaskPlanTemplateList(params).subscribe(data => {
@@ -979,14 +979,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     loadCmTaskTemplateMemoText(e: SelectionChangedEvent): void {
         e.currentSelectedRowKeys.forEach(rowData => {
             let cmTaskTemplateTextReqDto: MemoRequestDTO = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": this.userData.businessUnit
-            };
+            },
             if (cmTaskTemplateTextReqDto.mtsn != null && cmTaskTemplateTextReqDto.mtsn != 0) {
                 this.cmTaskPlanService.getMemoText(cmTaskTemplateTextReqDto).subscribe(data => {
-                    this.cmTaskTemplateText = data.text;
+                    this.cmTaskTemplateText = data.text
                 });
             } else {
                 this.cmTaskTemplateText = '';
@@ -1019,7 +1019,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(data => {
-                    rowData.attachGrpTaskPlan = data;
+                    rowData.attachGrpTaskPlan = data
                 });
                 promiseList.push(promise);
             }
@@ -1033,14 +1033,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmprocessing')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmprocessing')]);
         });
     }
 
     loadCmTaskPlanGrid(): void {
         let params: CmTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "cmsn":         this.cmRecord.cmsn
+            "cmsn": this.cmRecord.cmsn
         };
         this.cmTaskPlanService.getCmTaskPlanList(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -1109,9 +1109,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getMemo(mtsn: number, isResult: boolean): void {
         let resultTextReqDto: MemoRequestDTO = {
-            "moduleType":   "CM",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "CM",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
@@ -1194,8 +1194,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         } 
 
         this.cmTaskPlanGridData.forEach(row => {
-            row.isTaskPlanTextRevised = "F";
-            row.isResultTextRevised = "F";
+            row.isTaskPlanTextRevised = "F",
+            row.isResultTextRevised = "F"
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.cmTaskPlanGridData);
     }
@@ -1204,7 +1204,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         if (this.currentSelectedRecordCmType != this.domain.getCmType().type) {
             this.currentSelectedRecordCmType = this.domain.getCmType().type;
             let params: CmTypeRequestDTO = {
-                "type":         this.currentSelectedRecordCmType,
+                "type": this.currentSelectedRecordCmType,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -1220,7 +1220,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     if (this.cmTypeTaskPlanTempRelList.length > 0) {
                         this.taskPlanTemplateUpper = this.taskPlanTemplateUpper.filter(item => {
                             return this.cmTypeTaskPlanTempRelList.find(element =>  {
-                                return element.templateName === item.gtaskPlanTemplateUpper.templateName;
+                                return element.templateName === item.gtaskPlanTemplateUpper.templateName
                             });
                         });
                     }
@@ -1253,9 +1253,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     drillDownInfoForAssignTo(value: string): void {
         let params: InfoDrilldownRequestDTO = {
-            "drilldownType":  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            "drilldownType": INFO_DRILLDOWN_TYPE.ASSIGNTO,
             "drilldownValue": value,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         }
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, params);
@@ -1271,26 +1271,26 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:     this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
-                    partAssetNum:   this.cmRecord.cmPn,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType,
+                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                    partAssetNum: this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Task Instructions",
-                    seqSuppNum:     this.cmRecord.cmsn?.toString()
+                    attachBarName: "Task Instructions",
+                    seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp:  prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp:  savedRow.attachGrpResult ?? 0,
-                    moduleType:     this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit:   this.taskResultAttachmentComponent.settings.businessUnit,
-                    partAssetNum:   this.cmRecord.cmPn,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                    attachmentGrp: savedRow.attachGrpResult ?? 0,
+                    moduleType: this.taskResultAttachmentComponent.settings.moduleType,
+                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit,
+                    partAssetNum: this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Results/Action Taken",
-                    seqSuppNum:     this.cmRecord.cmsn?.toString()
+                    attachBarName: "Results/Action Taken",
+                    seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
         };
@@ -1300,7 +1300,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 //add validation here
@@ -1315,8 +1315,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 this.unlockCm(this.cmRecord?.cmsn);
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -1339,7 +1339,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.lockCmRecord(this.cmRecord.cmsn);
                 selectedRows.forEach(row => {
-                    row.taskReopening = row.taskComplete;
+                    row.taskReopening = row.taskComplete,
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
                 });
                 this.triggerTaskPlanSave();

@@ -55,23 +55,22 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: SrLetterDistributionListRequestDTO = {
-            "rStatus":              this.domain.userData.active ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "distributionName":     this.domain.userData.distributionName,
-            "distributionDesc":     this.domain.userData.description,
-            "supplier":             this.domain.userData.supplier,
-            "supplierType":         this.domain.userData.supplierType.vendorType ? this.domain.userData.supplierType.vendorType : "",
-            "srCategory":           this.domain.userData.srCategory.srCategory ? this.domain.userData.srCategory.srCategory : "",
-            "printGroup":           this.domain.userData.printGroup,
-            "mrpStatus":            this.domain.userData.mrpStatus,
+            "rStatus": this.domain.userData.active ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "distributionName": this.domain.userData.distributionName,
+            "distributionDesc": this.domain.userData.description,
+            "supplier": this.domain.userData.supplier,
+            "supplierType": this.domain.userData.supplierType.vendorType ? this.domain.userData.supplierType.vendorType : "",
+            "srCategory": this.domain.userData.srCategory.srCategory ? this.domain.userData.srCategory.srCategory : "",
+            "printGroup": this.domain.userData.printGroup,
+            "mrpStatus": this.domain.userData.mrpStatus,
             "automateDistribution": (this.domain.userData.automateDistribution == true || this.domain.userData.automateDistribution == false)
                                     ? ((this.domain.userData.automateDistribution == true) ? "T" : "F")
-                                    : undefined,
+                                    !: undefined;
             "allowMaxRecordsLimit": true,
-            "queryLbu":             this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.letterDistributionQueryService.getLetterDistributionList(params)
-            .subscribe(data => {
+        this.letterDistributionQueryService.getLetterDistributionList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('letterDistributionList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     let warningMessage = data.message;

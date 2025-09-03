@@ -26,7 +26,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "bindValue":            "ncLetter",
             "cssClass":             "col-sm-3 tip-pop-up-box-1 form-control",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"
         },  
         {
             "id":                   "applicationForConProdPermitlabel",
@@ -52,7 +52,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssClass":             "col-sm-8",
             "cssStyle":             {'padding-left': '0'},
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, 
         {
             "id":                   "activity",
@@ -68,7 +68,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssClass":             "col-sm-8",
             "cssStyle":             {'padding-left': '0'},
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, 
         {
             "id":                   "refDes",
@@ -84,7 +84,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "maxlength":            8,
             "cssClass":             "col-sm-8 form-control",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, 
         {
             "id":                   "temperature",
@@ -100,7 +100,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssClass":             "col-sm-8",
             "cssStyle":             {'padding-left': '0'},
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "mfrPn",
@@ -115,7 +115,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "maxlength":            16,
             "cssClass":             "col-sm-8 form-control",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "mfrName",
@@ -130,7 +130,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "maxlength":            20,
             "cssClass":             "col-sm-8 form-control",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "dateCode",
@@ -145,7 +145,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "maxlength":            6,
             "cssClass":             "col-sm-8 form-control",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, 
         {
             "id":                   "faultCorrected",
@@ -161,7 +161,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssClass":             "col-sm-8",
             "cssStyle":             {'padding-left': '0'},
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "qtyReq",
@@ -177,7 +177,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssClass":             "col-sm-8 form-control",
             "cssClassLabel":        "col-sm-4",
             "cssStyleLabel":        {'width': '28%'},
-            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "matReq",
@@ -191,7 +191,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "bindValue":            "mtlReqFlag",
             "cssClass":             "col-sm-1",
             "cssClassLabel":        "col-sm-4 width-percentage-30 padding-side-none",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "matlIssueInd",
@@ -222,5 +222,5 @@ export const ncClosurePopup4: TipPopupUiElement = {
         }];
 
         this.elements = elementList;
-    },
+    }
 }

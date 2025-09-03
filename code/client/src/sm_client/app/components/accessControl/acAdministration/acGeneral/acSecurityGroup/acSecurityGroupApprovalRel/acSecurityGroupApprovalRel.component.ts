@@ -31,31 +31,31 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule,
         GridComponent,
         ReassigneeFindFormComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService;
-    angularDataService: AngularDataService;
-    secGrpToApprRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService,
+    angularDataService: AngularDataService,
+    secGrpToApprRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApprRelationGridComponent') secGrpToApprRelationGridComponent:GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
-    gridKey: any;
-    fromModuleScreen: string;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
+    gridKey: any,
+    fromModuleScreen: string,
     thisContext: AcSecurityGroupApprovalRelComponent = this;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -128,11 +128,10 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
     loadSecGrpToApprRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToApprRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -154,8 +153,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
             "gsecToApprGrpPk": 0
         };
         this.secGrpToApprRelationGridData.push(params);
@@ -168,8 +167,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -183,9 +181,9 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     deleteRelation() {
         let params: SecGrpToApprRelSaveRequestDTO = {
             "secGrpToApprRelList": [],
-            "securityGroup":       this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":        this.userData.businessUnit,
-            "isDeleting":          true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToApprRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToApprRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -217,8 +215,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         let data: any[] = [];
         let param = {
             "gsecToApprGrpPk": 0,
-            "approvalGroup":   this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "approvalGroup": this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -256,8 +254,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -327,7 +325,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                 if (col.dataField === 'approvalGroup') {
                     col.validationRules = [
                         {
-                            "type":    "required",
+                            "type": "required",
                             "message": self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
                         }
     ];
@@ -342,12 +340,12 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
             if ( ( e.oldData.approvalGroup != e.newData.approvalGroup ) && e.newData.approvalGroup ) {
                 let params = {
-                    "isSearchByPerson":                false,
-                    "isSearchByApprGrp":               true,
-                    "isSearchByCommCode":              false,
+                    "isSearchByPerson": false,
+                    "isSearchByApprGrp": true,
+                    "isSearchByCommCode": false,
                     "isSearchByEndUsePartModelNumber": false,
-                    "apprGrp":                         e.newData.approvalGroup,
-                    "businessUnit":                    this.userData.businessUnit
+                    "apprGrp": e.newData.approvalGroup,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.angularDataService.findAssigneeList( params ).subscribe( data =>{
                     if (data.message) {
@@ -432,8 +430,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
         let params: SecGrpToApprRelSaveRequestDTO = {
             "secGrpToApprRelList": [],
-            "securityGroup":       "",
-            "businessUnit":        this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
         for (var i = 0; i < data.length; i++) {
@@ -453,11 +451,11 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                 if (!exists) {
                     var secGrpToApprRel : GSecToApprGrp = {
                         "gsecToApprGrpPk": this.oldRecord.gsecToApprGrpPk ? this.oldRecord.gsecToApprGrpPk : 0,
-                        "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-                        "approvalGroup":   data[i].approvalGroup,
-                        "businessUnit":    data[i].businessUnit,
-                        "whoModified":     this.userData.loginId,
-                        "dateModified":    dateToFrmtDateDetailedWithoutAmPm(this.getCurrentDate(), true)
+                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                        "approvalGroup": data[i].approvalGroup,
+                        "businessUnit": data[i].businessUnit,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": dateToFrmtDateDetailedWithoutAmPm(this.getCurrentDate(), true)
                     };
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;
@@ -521,7 +519,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

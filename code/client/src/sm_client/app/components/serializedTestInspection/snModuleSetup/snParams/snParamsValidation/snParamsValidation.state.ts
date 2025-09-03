@@ -8,11 +8,11 @@ import { SnParamsValidation } from "./snParamsValidation.component";
 
     name: "app.snparams.snparamsvalidation",
     url: "/snparamsvalidation",
-    component: SnParamsValidation,
+    component: SnParamsValidation
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SnParamsValidation } from "./snParamsValidation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamsvalidation'])
+// this.router.navigate(['/snparamsvalidation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsValidation')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsValidation')]);

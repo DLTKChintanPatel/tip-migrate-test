@@ -8,11 +8,11 @@ import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.compon
 
   name: "app.chtype.chtyperelations.chtyperelapprovalgroup",
   url: "/chtyperelapprovalgroup",
-  component: ChTypeRelApprovalGroupComponent,
+  component: ChTypeRelApprovalGroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.compon
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelapprovalgroup'])
+// this.router.navigate(['/chtyperelapprovalgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelApprovalGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelApprovalGroup')]);

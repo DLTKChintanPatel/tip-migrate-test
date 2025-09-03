@@ -15,16 +15,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
-    documentViewerService: DocumentViewerService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    documentViewerService: DocumentViewerService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DocumentViewerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     userData: any;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -67,13 +67,12 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     getPwadmin(): void {
         if (!lodash.isEmpty(this.userData)) {
             let params = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "forDmViewerQuery": true,
+                "forDmViewerQuery": true
             };
 
-            this.documentViewerService.getDmPwAdmin(params)
-                .subscribe(data => {
+            this.documentViewerService.getDmPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

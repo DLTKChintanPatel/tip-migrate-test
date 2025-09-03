@@ -10,21 +10,21 @@ export type SnProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SnProcessReportTypeDomain extends EventQueueService<SnProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (SnDevHistRpt) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SnDevHistRpt;
-    originalGridData: (SnDevHistRpt) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (SnDevHistRpt) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SnDevHistRpt,
+    originalGridData: (SnDevHistRpt) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {
@@ -117,20 +117,20 @@ export class SnProcessReportTypeDomain extends EventQueueService<SnProcessReport
 
     getNewRecord(userData: any) {
         return {
-            "snDevHistRptPk":       0,
-            "snRptType":            "",
-            "snRptTypeOrder":       "",
-            "isTextRevised":        "F",
-            "listNc":               "F",
-            "listLinkedCa":         "F",
-            "listRiSummary":        "F",
-            "listIpSummary":        "F",
-            "listTiSummary":        "F",
-            "useDevHistOnly":       "F",
-            "showDevHistApproval":  "F",
-            "addPageFooter":        "F",
-            "pageFooterMtsn":       0,
-            "businessUnit":         userData.businessUnit,
+            "snDevHistRptPk": 0,
+            "snRptType": "",
+            "snRptTypeOrder": "",
+            "isTextRevised": "F",
+            "listNc": "F",
+            "listLinkedCa": "F",
+            "listRiSummary": "F",
+            "listIpSummary": "F",
+            "listTiSummary": "F",
+            "useDevHistOnly": "F",
+            "showDevHistApproval": "F",
+            "addPageFooter": "F",
+            "pageFooterMtsn": 0,
+            "businessUnit": userData.businessUnit
         };
     }
 

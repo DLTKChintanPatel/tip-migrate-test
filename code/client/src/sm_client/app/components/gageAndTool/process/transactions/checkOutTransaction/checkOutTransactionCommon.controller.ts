@@ -16,19 +16,19 @@ import { DateOfExpectedReturnForGtCheckOutRequestDTO } from "src/sm_client/app/c
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckOutTransactionCommonController extends BaseComponentController {
-    currentSelectedRecord: GtTransUseInfoObj;
-    messageDialogBoxService: MessageDialogBoxService;
-    toolNumbers: string[];
+    currentSelectedRecord: GtTransUseInfoObj,
+    messageDialogBoxService: MessageDialogBoxService,
+    toolNumbers: string[],
     treeNodesByToolNum: Map<string, GtTransUseInfoObj>;
     childList: Map<string, GtTransUseInfoObj[]>;
-    parentIdExpr: string;
-    currentSelectedKey: string;
-    treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
-    currentCustomerFindFormField: string;
-    partNumberList: string[];
+    parentIdExpr: string,
+    currentSelectedKey: string,
+    treeListConfig: TipTreeListConfig<GtTransUseInfoObj>,
+    currentCustomerFindFormField: string,
+    partNumberList: string[],
     partNumberInfoList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
@@ -110,7 +110,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         if (this.partNumberList.length > 0) {
             let params : PartNumberInfoRequestDTO = {
                 "partNumberList": this.partNumberList,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.checkOutTransactionService.getPartNumberInfoList(params).subscribe(data => {
                 if (data.message) {
@@ -175,7 +175,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode": 'multiple',
+            "mode": 'multiple'
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
@@ -367,7 +367,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     async resetDatesAndScreenData (commentEditable: boolean = false): Promise<void> {
         await Promise.all([
             this.getCurrentDBTime(),
-            this.getDateOfExpectedReturn()
+            this.getDateOfExpectedReturn();
         ]);
         this.resetScreenData(commentEditable);
     }
@@ -384,7 +384,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     async getDateOfExpectedReturn(): Promise<void> {
         let params: DateOfExpectedReturnForGtCheckOutRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         const data = await firstValueFrom(this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params));
         this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;

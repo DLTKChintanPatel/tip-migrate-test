@@ -31,10 +31,10 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class AssetStatusQuery extends BaseComponentController {
-    assetStatusQueryService: AssetStatusQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetStatusDomain;
+    assetStatusQueryService: AssetStatusQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetStatusDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 
@@ -53,8 +53,7 @@ export class AssetStatusQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.assetStatusQueryService.getAssetStatusList(params)
-            .subscribe(data => {
+        this.assetStatusQueryService.getAssetStatusList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

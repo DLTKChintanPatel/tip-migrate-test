@@ -27,10 +27,10 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() gridData: SfeClockSubDTO[];
     @Input() vari: any;
     @ViewChild(GridComponent) multipleOperationClockOnWarningGrid: GridComponent;
-    multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>;
-    multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
-    multipleOperationClockOnWarningGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    multipleOperationClockOnWarningGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>,
+    multipleOperationClockOnWarningGridData: SfeClockSubDTO[],
+    multipleOperationClockOnWarningGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    multipleOperationClockOnWarningGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     firstLoad: boolean;
 
     constructor(public tipSharedService: TipSharedService) {
@@ -65,38 +65,38 @@ export class TipSfeMultiOpClockComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.vari[0].WORK_ORDER
+                "caption": this.vari[0].WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'clockInOutTime',
-                "dataType":  'datetime',
-                "caption":   this.vari[0].CLOCK_IN_OUT
+                "dataType": 'datetime',
+                "caption": this.vari[0].CLOCK_IN_OUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "caption": this.vari[0].STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "caption": this.vari[0].SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "caption": this.vari[0].STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "caption": this.vari[0].OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "caption": this.vari[0].OPERATION_METHOD
             }
         ];
     }

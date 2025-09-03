@@ -32,28 +32,28 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: ExportLicenseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    multiSelectCountryCodeFindForm: boolean;
-    countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
-    countryCodeRelationListGridHelper: GridHelper;
-    selectedRelation: AcExportLicenseDetailDTO;
-    selectedRelationCopy: AcExportLicenseDetailDTO;
-    countryCodeRelationList: AcExportLicenseDetailDTO[];
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
-    oldRecord: AcExportLicenseDetailDTO;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
+    angularDataService: AngularDataService,
+    domain: ExportLicenseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    multiSelectCountryCodeFindForm: boolean,
+    countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
+    countryCodeRelationListGridHelper: GridHelper,
+    selectedRelation: AcExportLicenseDetailDTO,
+    selectedRelationCopy: AcExportLicenseDetailDTO,
+    countryCodeRelationList: AcExportLicenseDetailDTO[],
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
+    oldRecord: AcExportLicenseDetailDTO,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
     countryCodeGridkey: AcExportLicenseDetailDTO;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    countryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    countryCodeRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    countryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    countryCodeRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, exportLicenseCountryCodeRelDomain: ExportLicenseDomain, 
@@ -125,8 +125,8 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -207,8 +207,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     }
 
     deleteCountryCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -248,20 +247,20 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             if (recordsToSave[i].countryCode) {
                 let row: AcExportLicenseDetailDTO = {
                     "acExportLicenseDetailPk": 0,
-                    "detailElsn":              0,
-                    "elsn":                    this.domain.currentSelectedRecord.elsn,
-                    "revision":                0,
-                    "recordType":              "C",
-                    "partNumber":              null,
-                    "partType":                null,
-                    "loginid":                 "",
-                    "permission":              "T",
-                    "countryCode":             recordsToSave[i].countryCode,
-                    "countryName":             recordsToSave[i].countryName,
-                    "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified":            null,
-                    "whoModified":             this.userData.loginId,
-                    // "isUpdated":               "T",
+                    "detailElsn": 0,
+                    "elsn": this.domain.currentSelectedRecord.elsn,
+                    "revision": 0,
+                    "recordType": "C",
+                    "partNumber": null,
+                    "partType": null,
+                    "loginid": "",
+                    "permission": "T",
+                    "countryCode": recordsToSave[i].countryCode,
+                    "countryName": recordsToSave[i].countryName,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "dateModified": null,
+                    "whoModified": this.userData.loginId,
+                    // "isUpdated":               "T"
                 };
                 if (!this.isNewCountryCodeAlreadyExists(recordsToSave[i].countryCode)) {
                     this.countryCodeRelationList.push(row);
@@ -291,7 +290,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
-            for (let i = 0;i < this.countryCodeRelationList.length;i++) {
+            for (let i = 0; i < this.countryCodeRelationList.length; i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
                     alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);

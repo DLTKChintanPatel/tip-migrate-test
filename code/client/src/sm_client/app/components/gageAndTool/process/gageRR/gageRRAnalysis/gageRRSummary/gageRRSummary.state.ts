@@ -8,9 +8,9 @@ import { GageRRSummary } from "./gageRRSummary.component";
 
     name: 'app.gagerr.gagerranalysis.gagerrsummary',
     url: '/gagerrsummary',
-    component: GageRRSummary,
+    component: GageRRSummary
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

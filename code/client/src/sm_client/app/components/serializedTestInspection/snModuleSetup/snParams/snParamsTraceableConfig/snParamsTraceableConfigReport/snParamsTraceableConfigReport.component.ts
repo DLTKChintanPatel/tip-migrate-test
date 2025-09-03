@@ -21,8 +21,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         GridComponent]
 })
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-	snTraceTemplateContainer: string;
-	snTraceTemplateGridGenericName: string;
+	snTraceTemplateContainer: string,
+	snTraceTemplateGridGenericName: string,
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	firstLoad: boolean;
@@ -82,10 +82,10 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
         };
         gridConfig.allowColumnReordering = this.domain.setScreenAccess();
         gridConfig.columnChooser = {
-            "enabled":        this.domain.setScreenAccess(),
-            "height":         550,
-            "width":          400,
-            "mode":           'select',
+            "enabled": this.domain.setScreenAccess(),
+            "height": 550,
+            "width": 400,
+            "mode": 'select',
             "emptyPanelText": 'A place to hide the columns'
         };
 
@@ -114,7 +114,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
@@ -125,13 +125,13 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

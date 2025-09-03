@@ -36,12 +36,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class TaskCodeFormView extends TaskCodeCommonController implements OnInit, OnDestroy {
 
-    taskCodeFormViewService: TaskCodeFormViewService;
-    domain: TaskCodeDomain;
-    record: NcTaskCode;
-    rootScope: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    commentEdited: boolean;
+    taskCodeFormViewService: TaskCodeFormViewService,
+    domain: TaskCodeDomain,
+    record: NcTaskCode,
+    rootScope: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    commentEdited: boolean,
     commentsText: string;
     commentsAttachSettings?: TipAttachmentSettings;
     memoLoading: boolean = false;
@@ -63,7 +63,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.setMemoAndAttachment();
          } else  {
             this.recordChange();
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         }
 
     }
@@ -74,7 +74,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.setMemoAndAttachment();
          } else  {
             this.recordChange();
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         }
          this.setEditorConfig();
     }
@@ -88,8 +88,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             if (this.record.taskCode && this.record.taskCode != "") {
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
-                .then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                     this.saveData(this.record, this.commentsText, this.commentEdited);
                 })
             } else {
@@ -100,8 +99,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 this.recordChange();
                 this.setMemoAndAttachment();
             })
@@ -131,15 +129,15 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.domain.viewOnly,
-            "moduleType":          "NC",
+            "isViewOnly": this.domain.viewOnly,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachGrpTaskPlan', 0),
-            "viewingDoc":          false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -147,13 +145,12 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     getCommentsMemoText() {
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
-                "rStatus":      "A",
-                "mtsn":         this.record.taskPlanMtsn,
-                "moduleType":   "NC",
+                "rStatus": "A",
+                "mtsn": this.record.taskPlanMtsn,
+                "moduleType": "NC",
                 "businessUnit": this.record.businessUnit
             };
-            this.taskCodeFormViewService.getMemo( params )
-                .subscribe( data => {
+            this.taskCodeFormViewService.getMemo( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getMemoText: ', data );
                     if ( data.message ) {
 						this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
@@ -208,26 +205,26 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
 	getTaskCodeAttachSettings() {
 		return {
-            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.viewOnly,
-            "moduleType":          "NC",
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.viewOnly;
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  true,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 	}
 
 	createRecord() {
         this.record = {
-            "businessUnit":            this.userData.businessUnit,
-            "taskPlanMtsn":            0,
-            "attachGrpTaskPlan":       0,
-            "taskPlanType":            "B",
+            "businessUnit": this.userData.businessUnit,
+            "taskPlanMtsn": 0,
+            "attachGrpTaskPlan": 0,
+            "taskPlanType": "B",
             "preventPriorTaskEditSeq": "N",
-            "revisedBy":               this.userData.loginId
+            "revisedBy": this.userData.loginId
         };
         this.commentEdited = false;
         this.commentsText = "";
@@ -262,15 +259,14 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 	saveData(record, memoText, textUpdated) {
         
         let params = {
-            "isNew":        this.domain.newRecord,
-            "taskRecord":   record,
-            "memoText":     memoText,
-            "textUpdated":  textUpdated,
+            "isNew": this.domain.newRecord,
+            "taskRecord": record,
+            "memoText": memoText,
+            "textUpdated": textUpdated,
             "businessUnit": this.userData.businessUnit
         };
 
-            this.taskCodeFormViewService.saveUpdateTaskCode( params )
-                .subscribe( data => {
+            this.taskCodeFormViewService.saveUpdateTaskCode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.message ) {
                         if ( data.message.includes('DUPLICATE') ) {
@@ -324,8 +320,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 	cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -333,8 +329,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -5,7 +5,7 @@ import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeReque
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SurveyApprovalQueryService {
@@ -16,7 +16,7 @@ export class SurveyApprovalQueryService {
   }
 
   getSurveyApprovalClass(params: CodeRequestDTO) {
-    return this.angularDataService.getSurveyApprovalClass(params)
+    return this.angularDataService.getSurveyApprovalClass(params);
         .pipe(map(response => response.body));
   }
 }

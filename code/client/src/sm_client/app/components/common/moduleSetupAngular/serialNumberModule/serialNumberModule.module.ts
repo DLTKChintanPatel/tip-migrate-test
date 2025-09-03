@@ -13,7 +13,7 @@ import { SerialNumberModuleComponent  } from './serialNumberModule.component';
     ],
     exports: [
         SerialNumberModuleComponent
-    ],
+    ]
 })
 
 export class SerialNumberModuleModule {}

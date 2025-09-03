@@ -17,15 +17,15 @@ import { Router } from '@angular/router';
     selector: 'business-unit-list',
     templateUrl: './businessUnitList.html',
     standalone: true,
-    imports: [TipTreeListComponent, CommonModule, DownloadModuleTypeSettingsComponent],
+    imports: [TipTreeListComponent, CommonModule, DownloadModuleTypeSettingsComponent]
     
 })
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    buListTreeViewContainer: string;
-    businessUnitListTreeView: BusinessUnitDTO[];
-    lastRowCLickedId: number;
-    buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>;
+    buListTreeViewContainer: string,
+    businessUnitListTreeView: BusinessUnitDTO[],
+    lastRowCLickedId: number,
+    buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>,
     rerouteOnDoubleClick: boolean;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -99,7 +99,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     getTreeListGridConfig() {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.columns = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
@@ -170,7 +170,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     }
 
     getRowIndex(key: any): number {
-        for (let i = 0;i < this.domain.businessUnitList.length;i++) {
+        for (let i = 0; i < this.domain.businessUnitList.length; i++) {
             if (this.compareBuRecord(this.domain.businessUnitList[i], key)) {
                 return i;
             }

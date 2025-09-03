@@ -15,14 +15,14 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'factory-to-disposition-relation-list',
 	templateUrl: './factoryToDispositionRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
 })
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    factoryToDispositionRelationListService: FactoryToDispositionRelationListService;
-    domain: FactoryToDispositionRelationDomain;
+    factoryToDispositionRelationListService: FactoryToDispositionRelationListService,
+    domain: FactoryToDispositionRelationDomain,
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
 
     constructor(factoryToDispositionRelationListService: FactoryToDispositionRelationListService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {

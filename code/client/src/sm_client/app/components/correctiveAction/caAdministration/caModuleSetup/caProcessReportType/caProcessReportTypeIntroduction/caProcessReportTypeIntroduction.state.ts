@@ -12,7 +12,7 @@ import {CaProcessReportTypeIntroduction} from './caProcessReportTypeIntroduction
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaProcessReportTypeIntroduction} from './caProcessReportTypeIntroduction
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caprocessreporttypeintroduction'])
+// this.router.navigate(['/caprocessreporttypeintroduction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caProcessReportTypeIntroduction')])
+// this.router.navigate([this.navigationService.getRouteForState('caProcessReportTypeIntroduction')]);

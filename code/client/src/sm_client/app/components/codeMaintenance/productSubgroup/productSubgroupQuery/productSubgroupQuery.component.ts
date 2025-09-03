@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {
-    productSubgroupQueryService: ProductSubgroupQueryService;
-    angularDataService: AngularDataService;
-    domain: ProductSubgroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    productSubgroupQueryService: ProductSubgroupQueryService,
+    angularDataService: AngularDataService,
+    domain: ProductSubgroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -67,14 +67,13 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProductSubgroupListRequestDTO= {
-            "productSubgroup":     this.domain.userData.productSubgroup,
+            "productSubgroup": this.domain.userData.productSubgroup,
             "productSubgroupDesc": this.domain.userData.productSubgroupDesc,
-            "rstatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "rstatus":             this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.productSubgroupQueryService.getProductSubgroupList( params )
-            .subscribe( data => {
+        this.productSubgroupQueryService.getProductSubgroupList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productSubgroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

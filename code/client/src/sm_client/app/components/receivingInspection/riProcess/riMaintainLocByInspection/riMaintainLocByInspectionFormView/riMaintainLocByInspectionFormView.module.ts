@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         LocationFindFormModule,
         WarehouseFindFormModule,
         RiMaintainLocByInspectionFormView
-    ],
+    ]
 })
 class RiMaintainLocByInspectionFormViewModule { }
 

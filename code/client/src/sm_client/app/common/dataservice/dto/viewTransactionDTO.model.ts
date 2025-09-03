@@ -1,6 +1,6 @@
 
 export interface ViewTransactionDTO {
-    message: string;
+    message: string,
     messageType: string;
     tcmTransactionPk?: number;
     lotCode?: string;

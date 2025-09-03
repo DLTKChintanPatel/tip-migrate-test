@@ -8,7 +8,7 @@ import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model'
 import { Observable } from 'rxjs';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeCaPopUpService {

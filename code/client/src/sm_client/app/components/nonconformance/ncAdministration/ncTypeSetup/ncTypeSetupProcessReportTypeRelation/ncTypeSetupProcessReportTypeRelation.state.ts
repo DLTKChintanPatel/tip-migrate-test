@@ -8,11 +8,11 @@ import { NcTypeSetupProcessReportTypeRelation } from './ncTypeSetupProcessReport
 
   name: "app.nctypesetup.nctypesetupprocessreporttyperelation",
   url: "/processreporttyperelation",
-  component: NcTypeSetupProcessReportTypeRelation,
+  component: NcTypeSetupProcessReportTypeRelation
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcTypeSetupProcessReportTypeRelation } from './ncTypeSetupProcessReport
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/processreporttyperelation'])
+// this.router.navigate(['/processreporttyperelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupProcessReportTypeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupProcessReportTypeRelation')]);

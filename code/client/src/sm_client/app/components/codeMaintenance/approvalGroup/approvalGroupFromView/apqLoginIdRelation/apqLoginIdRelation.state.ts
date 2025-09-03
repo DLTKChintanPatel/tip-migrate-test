@@ -8,11 +8,11 @@ import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.apqloginidrelation",
   url: "/apqloginidrelation",
-  component: ApqLoginIdRelationComponent,
+  component: ApqLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqloginidrelation'])
+// this.router.navigate(['/apqloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('apqLoginIdRelation')]);

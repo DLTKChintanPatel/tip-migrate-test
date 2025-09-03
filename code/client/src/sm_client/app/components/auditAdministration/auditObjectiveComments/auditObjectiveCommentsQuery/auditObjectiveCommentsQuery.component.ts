@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AuditObjectiveCommentsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AuditObjectiveCommentsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -54,7 +54,7 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
         let params: AmObjectiveCommentsRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
         params.description = this.domain.userData.descQuery;
-        params.rStatus = this.domain.userData.active == true ? "A" : "I",
+        params.rStatus = this.domain.userData.active == true ? "A" !: "I";
             params.queryLbu = this.domain.userData.usingChildren;
 
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).subscribe(data => {

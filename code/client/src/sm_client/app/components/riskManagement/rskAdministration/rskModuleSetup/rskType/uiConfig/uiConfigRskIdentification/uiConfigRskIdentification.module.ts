@@ -15,6 +15,6 @@ import { FormsModule } from "@angular/forms";
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-    ],
+    ]
 })
 export class UiConfigRskIdentificationModule {}

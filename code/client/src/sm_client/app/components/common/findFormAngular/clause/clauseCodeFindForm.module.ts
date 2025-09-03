@@ -19,7 +19,7 @@ import { ClauseIdFindFormComponent  } from './clauseCodeFindForm.component';
     ],
     exports: [
         ClauseIdFindFormComponent
-    ],
+    ]
 })
 class ClauseIdFindFormModule { }
 

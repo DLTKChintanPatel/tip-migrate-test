@@ -30,6 +30,6 @@ import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicC
         SfeListComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class SfeListModule {}

@@ -22,7 +22,7 @@ import { ApqVoid }  from './apqVoid.component';
         ApqVoidQueryModule, ApqVoidListModule,
         ApqVoidFormModule,
         ApqVoid
-    ],
+    ]
 })
 class ApqVoidModule { }
 

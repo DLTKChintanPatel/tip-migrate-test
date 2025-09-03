@@ -96,46 +96,46 @@ export class GenericApprovalService {
     getApprovalsGridColumns(lang: any, planItem: string, showAssignOrder: boolean) {
         let defaultColumnConfig = {
             "allowFiltering": false,
-            "allowGrouping":  false,
-            "allowSearch":    false,
-            "allowSorting":   false
+            "allowGrouping": false,
+            "allowSearch": false,
+            "allowSorting": false
         };
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   planItem == 'WORK ORDER' ? lang.CHANGE_NUM : lang.REVISION,
+                "caption":   planItem == 'WORK ORDER' ? lang.CHANGE_NUM !: lang.REVISION;
                 ...defaultColumnConfig
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvedBy',
-                "caption":   lang.RESPONSIBLE_APPRO,
+                "caption": lang.RESPONSIBLE_APPRO,
                 ...defaultColumnConfig
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionCompleted',
-                "caption":   lang.TRANSACT_COMPLETE,
+                "caption": lang.TRANSACT_COMPLETE,
                 ...defaultColumnConfig
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactedBy',
-                "caption":   lang.TRANSACTED_BY,
+                "caption": lang.TRANSACTED_BY,
                 ...defaultColumnConfig
             },
             {
                 "alignment": 'center',
                 "dataField": 'planApprovalStatus',
-                "caption":   lang.APPROVAL_STATUS,
+                "caption": lang.APPROVAL_STATUS,
                 ...defaultColumnConfig
             },
             {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
-                "caption":   lang.ASSIGN_ORDER,
-                "visible": showAssignOrder, 
+                "caption": lang.ASSIGN_ORDER,
+                "visible": showAssignOrder,
                 ...defaultColumnConfig
             }
         ];

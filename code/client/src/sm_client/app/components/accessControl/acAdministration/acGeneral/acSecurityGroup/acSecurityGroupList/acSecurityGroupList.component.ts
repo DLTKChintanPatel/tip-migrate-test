@@ -26,19 +26,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupListService: AcSecurityGroupListService;
-    angularDataService: AngularDataService;
-    securityGroupList: any[];
-    gridSecurityGroupListContainer: string;
-    gridSecurityGroupGenericName: string;
-    gridSecurityGroupListConfig: any;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupListService: AcSecurityGroupListService,
+    angularDataService: AngularDataService,
+    securityGroupList: any[],
+    gridSecurityGroupListContainer: string,
+    gridSecurityGroupGenericName: string,
+    gridSecurityGroupListConfig: any,
     mapSource: DataSource<any, any>;
     @ViewChild('gridSecurityGroupComponent') gridSecurityGroupComponent: GridComponent;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     securityGridHelper: GridHelper;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
@@ -58,7 +58,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.activate();
         this.mapSource = new DataSource({
-            "store":    this.domain.securityGroupList,
+            "store": this.domain.securityGroupList,
             "paginate": false
         });
        
@@ -120,8 +120,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
 
                 let self_ = this;
                 if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .then(function (items) {
+                    self_.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self_.domain.originalGridData = items;
                             if (!self_.domain.firstLoad) {

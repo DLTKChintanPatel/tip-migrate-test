@@ -19,7 +19,7 @@ import { CriticalityCodeFindFormComponent  } from './criticalityCodeFindForm.com
     ],
     exports: [
         CriticalityCodeFindFormComponent
-    ],
+    ]
 })
 class CriticalityCodeModule { }
 

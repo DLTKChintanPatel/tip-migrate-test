@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GetPartGroupForAMRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartGroupToCommonQueryService{

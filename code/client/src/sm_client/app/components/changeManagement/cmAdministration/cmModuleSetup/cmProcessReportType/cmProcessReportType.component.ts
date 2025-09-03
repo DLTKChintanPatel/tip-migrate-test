@@ -23,17 +23,17 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
-    cmProcessReportTypeService: CmProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CmProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    cmProcessReportTypeService: CmProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CmProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -106,21 +106,20 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
         let params: CmProcessReportUpdateSaveRequestDTO = {
             "cmProcessReportRecord": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
+                ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
-        this.cmProcessReportTypeService.updateSaveCmProcessReportRecord( params )
-            .subscribe( data => {
+        this.cmProcessReportTypeService.updateSaveCmProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let cmProcessReportRecord = data.cmProcessReportRecord;
                     this.updateCmProcessReportTypeGridData(cmProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(cmProcessReportRecord)
+                    this.setRecord(cmProcessReportRecord);
                 }
             } );
     }
@@ -149,8 +148,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -159,12 +157,11 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: CmProcessReportDeleteRequestDTO = {
-            "cmRptType":   this.domain.currentSelectedRecord.cmRptType,
+            "cmRptType": this.domain.currentSelectedRecord.cmRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.cmProcessReportTypeService.deleteCmProcessReportRecord( params )
-            .subscribe( data => {
+        this.cmProcessReportTypeService.deleteCmProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

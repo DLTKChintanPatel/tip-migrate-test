@@ -5,7 +5,7 @@ import { CostWorkTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CostWorkTypeService {
@@ -15,7 +15,7 @@ export class CostWorkTypeService {
     this.angularDataService = angularDataService;
   }
   updateSaveCostWorkType(params: CostWorkTypeUpdateRequestDTO) {
-    return this.angularDataService.updateSaveCostWorkType(params)
+    return this.angularDataService.updateSaveCostWorkType(params);
       .pipe(map(response => response.body));
   }
 

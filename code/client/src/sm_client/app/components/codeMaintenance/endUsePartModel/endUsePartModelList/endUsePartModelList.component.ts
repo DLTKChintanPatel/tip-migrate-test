@@ -33,17 +33,17 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    endUsePartModelListService: EndUsePartModelListService;
-    endUsePartModelGridContainer: string;
-    endUsePartModelListGridGenericName: string;
+    endUsePartModelListService: EndUsePartModelListService,
+    endUsePartModelGridContainer: string,
+    endUsePartModelListGridGenericName: string,
     endUsePartModelListData: GModelNumber[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    endUsePartModelGridConfig: TipGridConfig<any>;
-    endUsePartModelGridHelper: GridHelper;
-    endUsePartModelGridDataSource: any;
-    massUpdateLoginIdFind : string;
-    modelNumbers: string[];
-    massUpLoginIdFrm: string;
+    endUsePartModelGridConfig: TipGridConfig<any>,
+    endUsePartModelGridHelper: GridHelper,
+    endUsePartModelGridDataSource: any,
+    massUpdateLoginIdFind !: string;
+    modelNumbers: string[],
+    massUpLoginIdFrm: string,
     massUpLoginIdTo: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -78,7 +78,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -115,7 +115,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
                 forceSelection: true
             });
             this.endUsePartModelGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.endUsePartModelGridDataSource.storeState(e.component, this.domain.setEndUsePartModelGridState.bind(this.domain));
@@ -123,7 +123,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endUsePartModel.endUsePartModelformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endUsePartModel.endUsePartModelformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -133,15 +133,14 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         };
 
         gridConfig.stateStoring = this.endUsePartModelGridHelper.initGridStateStoring(this.domain.getEndUsePartModelGridState());
-        gridConfig.toolbar = this.endUsePartModelGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.endUsePartModelGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
 
     openLoginIdFindForm(massUpdateField: string): void {
         this.massUpdateLoginIdFind = massUpdateField;
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -160,11 +159,11 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         var dataGrid = this.domain.dataGrid.getGridInstance();
         this.modelNumbers = dataGrid.getSelectedRowsData().map(row => row.modelNumber);
         let params = {
-            "modelNumbers":       this.modelNumbers,
-            "loginIdFrm":         this.massUpLoginIdFrm,
-            "loginIdTo":          this.massUpLoginIdTo,
-            "businessUnit":       this.userData.businessUnit,
-            "markConfirmed":      markConfirmed,
+            "modelNumbers": this.modelNumbers,
+            "loginIdFrm": this.massUpLoginIdFrm,
+            "loginIdTo": this.massUpLoginIdTo,
+            "businessUnit": this.userData.businessUnit,
+            "markConfirmed": markConfirmed,
             "relationsToBeSaved": recordsToBeSaved
         };
         this.endUsePartModelListService.massUpdateEndUsePartModelLoginIdRel(params).subscribe(data => {

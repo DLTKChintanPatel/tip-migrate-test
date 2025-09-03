@@ -12,7 +12,7 @@ import {ReorderPoint} from './reorderPoint.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ReorderPoint} from './reorderPoint.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/reorderpoint'])
+// this.router.navigate(['/reorderpoint']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('reorderPoint')])
+// this.router.navigate([this.navigationService.getRouteForState('reorderPoint')]);

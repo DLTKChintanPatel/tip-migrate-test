@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AssetFamilyListService {
@@ -14,41 +14,41 @@ export class AssetFamilyListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'assetFamilyListGrid1',
+				"id": 'assetFamilyListGrid1',
               alignment: 'center',
               dataField: 'toolFamily',
-              caption:   lang['ASSET_FAMILY']
+              caption: lang['ASSET_FAMILY']
           },
           {
-				"id":	'assetFamilyListGrid2',
+				"id": 'assetFamilyListGrid2',
               alignment: 'center',
               dataField: 'toolFamilyDesc',
-              caption:   lang['DESCRIPTION']
+              caption: lang['DESCRIPTION']
           },
           {
-				"id":	'assetFamilyListGrid3',
+				"id": 'assetFamilyListGrid3',
               alignment: 'center',
               dataField: 'revision',
-              caption:   lang['REVISION']
+              caption: lang['REVISION']
           },
           {
-				"id":	'assetFamilyListGrid4',
+				"id": 'assetFamilyListGrid4',
               alignment: 'center',
               dataField: 'dateModified',
-              caption:   lang['DATE_REVISED'],
-              dataType:  'datetime'
+              caption: lang['DATE_REVISED'],
+              dataType: 'datetime'
           },
           {
-				"id":	'assetFamilyListGrid5',
+				"id": 'assetFamilyListGrid5',
               alignment: 'center',
               dataField: 'whoModified',
-              caption:   lang['REVISED_BY'],
+              caption: lang['REVISED_BY']
           },
           {
-				"id":	'assetFamilyListGrid6',
+				"id": 'assetFamilyListGrid6',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT'],
+              caption: lang['BUSINESS_UNIT']
           }
       ];
         return columns;

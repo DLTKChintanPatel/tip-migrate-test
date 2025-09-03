@@ -8,9 +8,9 @@ import { BusinessUnitActivationComponent } from "./businessUnitActivation.compon
 
     name: 'app.accesscontrol.businessunitsetup.businessunitactivation',
     url: '/businessunitactivation',
-    component: BusinessUnitActivationComponent,
+    component: BusinessUnitActivationComponent
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

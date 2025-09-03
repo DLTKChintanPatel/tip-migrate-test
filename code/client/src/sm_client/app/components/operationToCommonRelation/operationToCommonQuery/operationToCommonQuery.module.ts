@@ -24,7 +24,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         DxCheckBoxModule,
         OperationFindFormModule,
         OperationToCommonQuery
-    ],
+    ]
 })
 class OperationToCommonQueryModule { }
 

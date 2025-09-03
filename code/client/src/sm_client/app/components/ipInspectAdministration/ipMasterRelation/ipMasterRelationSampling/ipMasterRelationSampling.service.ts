@@ -9,7 +9,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class IpMasterRelationSamplingService {
@@ -70,38 +70,38 @@ export class IpMasterRelationSamplingService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'ipMasterRelationSamplingGrid1',
+				"id": 'ipMasterRelationSamplingGrid1',
                 "alignment": 'center',
                 "dataField": 'planCode',
-                "caption":   lang["SAMPLE_METHOD"],
+                "caption": lang["SAMPLE_METHOD"],
                 "lookup" : {
-                            "dataSource": [
+                            "dataSource": [,
                                 { "key": 'AUTO', "value": 'AUTO' },
                                 { "key": 'Z14', "value": 'Z14' },
                                 { "key": '1916', "value": '1916' } ],
-                            "valueExpr":   'key',
+                            "valueExpr": 'key',
                             "displayExpr": 'value'
                         }
             },
             {
-				"id":	'ipMasterRelationSamplingGrid2',
-                "alignment":    'center',
-                "dataField":    'useAsSamp',
-                "caption":      lang["RECORD_USED_IN_SAMPLING"],
+				"id": 'ipMasterRelationSamplingGrid2',
+                "alignment": 'center',
+                "dataField": 'useAsSamp',
+                "caption": lang["RECORD_USED_IN_SAMPLING"],
                 "allowEditing": true,
                 "lookup" : {
-                                "dataSource": [
+                                "dataSource": [,
                                     { "key": 'T', "value": 'T' },
                                     { "key": 'F', "value": 'F' } ],
-                                "valueExpr":   'key',
+                                "valueExpr": 'key',
                                 "displayExpr": 'value'
                             }
             },
             {
-				"id":	'ipMasterRelationSamplingGrid3',
-                "alignment":    'center',
-                "dataField":    'currLevel',
-                "caption":      lang["CURRENT_LEVEL"],
+				"id": 'ipMasterRelationSamplingGrid3',
+                "alignment": 'center',
+                "dataField": 'currLevel',
+                "caption": lang["CURRENT_LEVEL"],
                 "allowEditing": true,
                 "lookup" : {
                                 "dataSource": function (options) {
@@ -110,59 +110,59 @@ export class IpMasterRelationSamplingService {
                                     };
                                     return dataSourceConfiguration;
                                 },
-                                "valueExpr":   'autoLevel',
+                                "valueExpr": 'autoLevel',
                                 "displayExpr": 'autoLevel'
                             }
 
             },
             {
-                "alignment":    'center',
-                "dataField":    'changeDirection',
-                "caption":      lang["CHANGE_DIRECTION"],
+                "alignment": 'center',
+                "dataField": 'changeDirection',
+                "caption": lang["CHANGE_DIRECTION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'prevLevel',
-                "caption":      lang["PREVISOUS_LEVEL"],
+                "alignment": 'center',
+                "dataField": 'prevLevel',
+                "caption": lang["PREVISOUS_LEVEL"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'changeId',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'changeId',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'changeDate',
-                "caption":      lang["DATE_REVISED"],
-                "dataType":     "date",
+                "alignment": 'center',
+                "dataField": 'changeDate',
+                "caption": lang["DATE_REVISED"],
+                "dataType": "date",
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'changeReason',
-                "caption":      lang["REASON_CHANGED"],
+                "alignment": 'center',
+                "dataField": 'changeReason',
+                "caption": lang["REASON_CHANGED"],
                 "allowEditing": true
 
             },
             {
-                "alignment":    'center',
-                "dataField":    'currLvlRev',
-                "caption":      lang["CURRENT_LEVEL_REVISION"],
+                "alignment": 'center',
+                "dataField": 'currLvlRev',
+                "caption": lang["CURRENT_LEVEL_REVISION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'discontinue',
-                "caption":      lang["DISCONTINUE"],
+                "alignment": 'center',
+                "dataField": 'discontinue',
+                "caption": lang["DISCONTINUE"],
                 "allowEditing": true,
                 "lookup" : {
-                                "dataSource": [
+                                "dataSource": [,
                                     { "key": 'T', "value": 'T' },
                                     { "key": 'F', "value": 'F' } ],
-                                "valueExpr":   'key',
+                                "valueExpr": 'key',
                                 "displayExpr": 'value'
                             }
 

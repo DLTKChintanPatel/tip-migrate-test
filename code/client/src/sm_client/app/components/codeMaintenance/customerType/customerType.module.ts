@@ -20,7 +20,7 @@ import { CustomerType } from './customerType.component';
         CustomerTypeFormViewModule,
         CustomerTypeListModule,
         CustomerType
-    ],
+    ]
 })
 
 export class CustomerTypeModule {};

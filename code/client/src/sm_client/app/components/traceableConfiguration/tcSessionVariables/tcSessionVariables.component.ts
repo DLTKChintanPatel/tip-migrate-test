@@ -19,9 +19,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 
-    localStorage: Storage;
-    screenViewOnly: boolean;
-    sessionVarObj: SessionVarObjType;
+    localStorage: Storage,
+    screenViewOnly: boolean,
+    sessionVarObj: SessionVarObjType,
     paramsAppliesTo: any =  {
         "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
     };
@@ -96,8 +96,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
     }
 
     openOperationFindFormModal() {
-        this.operationFindForm.loadComponent()
-        .then( component => {
+        this.operationFindForm.loadComponent().then( component => {
             component.showFindForm();
         })
     }

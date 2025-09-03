@@ -31,7 +31,7 @@ import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicC
   }
 ]),
         ViewTransactionsListComponent
-    ],
+    ]
 })
 class ViewTransactionsListModule{};
 export { ViewTransactionsListModule };

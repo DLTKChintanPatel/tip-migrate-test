@@ -55,16 +55,16 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parantScope: any;
-    angularDataService: AngularDataService;
-    changeManagementModuleService: ChangeManagementModuleService;
-    dataToConvert: string[];
-    parentScope: any;
-    changeManagement: cmPwadminExtended;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parantScope: any,
+    angularDataService: AngularDataService,
+    changeManagementModuleService: ChangeManagementModuleService,
+    dataToConvert: string[],
+    parentScope: any,
+    changeManagement: cmPwadminExtended,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(changeManagementModuleService: ChangeManagementModuleService,
@@ -121,7 +121,7 @@ export class ChangeManagementModuleComponent {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            "moduleType":    this.parentScope.domain.currentSelectedModule
+            "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
         this.changeManagementModuleService.getModuleSetupDataForCM(params).subscribe(data => {
@@ -143,8 +143,7 @@ export class ChangeManagementModuleComponent {
             "cmPwadmin": this.processRequestForSave(lodash.cloneDeep(this.changeManagement)),
             "businessUnit": this.userData.businessUnit
         };
-        this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params)
-            .subscribe(data => {
+        this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params).subscribe(data => {
                 if (data) {
                     hideModal('#changeManagementModule');
                 }

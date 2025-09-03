@@ -23,23 +23,23 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         TipDownloadFileComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chNumberMRUValues: string[];
-    chLetterService: ChLetterService;
-    letterTypes: ChStandardLetter[];
-    requestedBy: string;
-    letterType: ChStandardLetter;
-    includeGraphic: boolean;
-    showName: boolean;
-    showChNumberRed: boolean;
-    showChNumberRead: boolean;
-    domain: ChReportsDomain;
-    loginIdFindFormComponent: LoginIdFindFormComponent;
+    chNumberMRUValues: string[],
+    chLetterService: ChLetterService,
+    letterTypes: ChStandardLetter[],
+    requestedBy: string,
+    letterType: ChStandardLetter,
+    includeGraphic: boolean,
+    showName: boolean,
+    showChNumberRed: boolean,
+    showChNumberRead: boolean,
+    domain: ChReportsDomain,
+    loginIdFindFormComponent: LoginIdFindFormComponent,
     findFormLoaded: {
-        loginId: boolean,
+        loginId: boolean
     } = { loginId: false}
 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
@@ -71,7 +71,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         this.chNumberMRUValues = this.getMRUList('chNumberMRU');
 
         let params : BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
     
         this.chLetterService.getChLetterTypeList(params).subscribe( data => {
@@ -108,8 +108,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.validateChNumber()
-                .then(pass => {
+            this.validateChNumber().then(pass => {
                     if (pass) {
                         this.showChNumberRead = false;
                         this.updateMRUs();

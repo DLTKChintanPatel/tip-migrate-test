@@ -10,21 +10,21 @@ export type CaProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaProcessReportTypeDomain extends EventQueueService<CaProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (CaProcessReportFullDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CaProcessReportFullDTO;
-    originalGridData: (CaProcessReportFullDTO) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (CaProcessReportFullDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CaProcessReportFullDTO,
+    originalGridData: (CaProcessReportFullDTO) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {
@@ -117,58 +117,58 @@ export class CaProcessReportTypeDomain extends EventQueueService<CaProcessReport
 
     getNewRecord(userData: any) {
         return {
-            "caRptType":                null,
-            "caRptTypeOrder":           null,
-            "businessUnit":             userData.businessUnit,
-            "caRptIntExt":              "I",
-            "dfltLinesHeader":          null,
-            "dfltLinesBody":            null,
-            "dfltLinesFooter":          null,
-            "caEnableSupEmailDest":     false,
-            "caHeaderMessage":          null,
-            "caHeaderSubject":          null,
-            "caHeaderFrom":             null,
-            "massEmailSelection":       "R",
-            "addPageHeader":            false,
-            "pageHeaderText":           null,
-            "showReportTitle":          false,
-            "reportTitle":              null,
-            "showAttention":            false,
-            "attention":                null,
-            "showIntroMtsn":            false,
-            "introMtsn":                0,
-            "showDiscrepancy":          false,
-            "showApprovals":            false,
-            "showBlankWa":              false,
-            "showClosure":              false,
-            "showBlankWcl":             false,
-            "showCauseCa":              false,
-            "showBlankWca":             false,
-            "showFollowup":             false,
-            "showActionHist":           false,
-            "showPartCost":             false,
-            "showAuthor":               false,
-            "author":                   null,
-            "showAuthTile":            false,
-            "authTitle":                null,
-            "showCloseMtsn":            false,
-            "closeText":                null,
-            "addPageFooter":            false,
-            "pageFooterText":           null,
-            "reportStyle":              "N",
-            "closeMtsn":                0,
-            "showBlankNew":             false,
-            "showBlankWfl":             false,
-            "caHeaderCc":               null,
-            "caFooterMessage":          null,
-            "caHeaderReplyTo":          null,
-            "pageHeaderMtsn":           0,
-            "pageFooterMtsn":           0,
-            "introText":                null,
-            "introTextUpdated":         false,
-            "closeTextUpdated":         false,
-            "pageHeaderTextUpdated":    false,
-            "pageFooterTextUpdated":    false
+            "caRptType": null,
+            "caRptTypeOrder": null,
+            "businessUnit": userData.businessUnit,
+            "caRptIntExt": "I",
+            "dfltLinesHeader": null,
+            "dfltLinesBody": null,
+            "dfltLinesFooter": null,
+            "caEnableSupEmailDest": false,
+            "caHeaderMessage": null,
+            "caHeaderSubject": null,
+            "caHeaderFrom": null,
+            "massEmailSelection": "R",
+            "addPageHeader": false,
+            "pageHeaderText": null,
+            "showReportTitle": false,
+            "reportTitle": null,
+            "showAttention": false,
+            "attention": null,
+            "showIntroMtsn": false,
+            "introMtsn": 0,
+            "showDiscrepancy": false,
+            "showApprovals": false,
+            "showBlankWa": false,
+            "showClosure": false,
+            "showBlankWcl": false,
+            "showCauseCa": false,
+            "showBlankWca": false,
+            "showFollowup": false,
+            "showActionHist": false,
+            "showPartCost": false,
+            "showAuthor": false,
+            "author": null,
+            "showAuthTile": false,
+            "authTitle": null,
+            "showCloseMtsn": false,
+            "closeText": null,
+            "addPageFooter": false,
+            "pageFooterText": null,
+            "reportStyle": "N",
+            "closeMtsn": 0,
+            "showBlankNew": false,
+            "showBlankWfl": false,
+            "caHeaderCc": null,
+            "caFooterMessage": null,
+            "caHeaderReplyTo": null,
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
+            "introText": null,
+            "introTextUpdated": false,
+            "closeTextUpdated": false,
+            "pageHeaderTextUpdated": false,
+            "pageFooterTextUpdated": false
         };
     }
 

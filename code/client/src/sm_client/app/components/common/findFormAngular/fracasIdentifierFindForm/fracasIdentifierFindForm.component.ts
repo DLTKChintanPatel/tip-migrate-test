@@ -30,10 +30,10 @@ export class FracasIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<fracasIdentifierFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class FracasIdentifierFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'fracasIdentifierFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,12 +65,12 @@ export class FracasIdentifierFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "caption":   this.lang.FRACAS_IDENTIFIER,
+                "caption": this.lang.FRACAS_IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             }
     ];
 
@@ -82,10 +82,10 @@ export class FracasIdentifierFindFormComponent implements OnInit {
 
         let params : FracasIdentifierListRequestDTO = {
             "fracasIdentifier": this.findFormData.fracasIdentifier,
-            "description":      this.findFormData.description,
-            "businessUnit":     this.userData.businessUnit,
-            "rStatus":          "A",
-            "queryLbu":         false
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": "A",
+            "queryLbu": false
         };
 
         this.angularDataService.getgFracasIdentifierFindFormList(params).subscribe(data => {
@@ -100,7 +100,7 @@ export class FracasIdentifierFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

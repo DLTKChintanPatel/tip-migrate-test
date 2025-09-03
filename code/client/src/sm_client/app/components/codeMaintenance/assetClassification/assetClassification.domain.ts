@@ -11,23 +11,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetClassificationDomain extends EventQueueService<AssetClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolClass, AssetClassificationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtToolClass) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtToolClass;
-    originalGridData: (GtToolClass) [];
-    newRecord: boolean;
-    queryData: AssetClassificationQueryData;
-    userData: AssetClassificationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtToolClass) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtToolClass,
+    originalGridData: (GtToolClass) [],
+    newRecord: boolean,
+    queryData: AssetClassificationQueryData,
+    userData: AssetClassificationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -118,7 +118,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

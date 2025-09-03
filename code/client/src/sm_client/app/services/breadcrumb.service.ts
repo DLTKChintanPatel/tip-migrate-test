@@ -4,8 +4,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
 export interface BreadcrumbItem {
-  label: string;
-  url: string;
+  label: string,
+  url: string,
     active: boolean;
 }
 
@@ -33,7 +33,7 @@ export class BreadcrumbService {
     this.router.events
       .pipe(
         filter(event => event instanceof NavigationEnd),
-        map(() => this.buildBreadcrumbs())
+        map(() => this.buildBreadcrumbs());
       )
       .subscribe(breadcrumbs => {
         this.breadcrumbsSubject.next(breadcrumbs);

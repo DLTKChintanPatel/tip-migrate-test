@@ -38,21 +38,21 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
         FormsModule,
         PersonnelToSkillRelPromptComponent,
         GridComponent
-    ],    
+    ]    
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(PersonnelToSkillRelPromptComponent) personnelToSkillRelPromptComponent: PersonnelToSkillRelPromptComponent;
     @ViewChild("commentAuditContainer") commentAuditContainerComponent: DxHtmlEditorComponent;
-    tmPersonnelMasterService: TmPersonnelMasterService;
-    tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>;
-    tmPmHistoryListGridHelper: GridHelper;
-    tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[];
-    showTmPmAuditModal: boolean;
-    tmPmModalHeaderLable: string;
-    commentSectionShow: boolean;
+    tmPersonnelMasterService: TmPersonnelMasterService,
+    tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>,
+    tmPmHistoryListGridHelper: GridHelper,
+    tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[],
+    showTmPmAuditModal: boolean,
+    tmPmModalHeaderLable: string,
+    commentSectionShow: boolean,
     commentText: string;
 
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
@@ -130,8 +130,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -143,16 +142,15 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.convertDate(recordToDelete);
 
         let params: TmPersonnelMasterSaveUpdateDTO = {
-            "isNew":          false,
+            "isNew": false,
             "tmPersonnelDTO": recordToDelete,
-            "businessUnit":   this.userData.businessUnit,
-            "isNewBuRecord":  false,
-            "bypassValidation":  true
+            "businessUnit": this.userData.businessUnit,
+            "isNewBuRecord": false,
+            "bypassValidation": true
         };
         params.tmPersonnelDTO.RStatus = "I";
 
-        this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
-            .subscribe(data => {
+        this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                 if (data && data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -184,22 +182,20 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     reactivateSegment() {
         let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('PERSONNEL_MASTER'));
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let recordToReactivate = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.convertDate(recordToReactivate);
                     let params: TmPersonnelMasterSaveUpdateDTO = {
-                        "isNew":          false,
+                        "isNew": false,
                         "tmPersonnelDTO": recordToReactivate,
-                        "businessUnit":   this.userData.businessUnit,
-                        "isNewBuRecord":  false,
-                        "bypassValidation":  true
+                        "businessUnit": this.userData.businessUnit,
+                        "isNewBuRecord": false,
+                        "bypassValidation": true
                     };
                     params.tmPersonnelDTO.RStatus = "A";
 
-                    this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
-                        .subscribe(data => {
+                    this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                             if (data && data.message) {
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -275,8 +271,8 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
             let params: TmPersonnelMasterAuditRequestDTO = {
-                "pisn":                this.domain.currentSelectedRecord.pisn,
-                "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+                "pisn": this.domain.currentSelectedRecord.pisn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "isFromTmPmBumScreen": fromScreen == "TM_PM_BUM" ? true : false
             };
 
@@ -355,12 +351,11 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         // TODO: Fix hlog usage - $log.info('departmentList');
         if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
             let  params: CodeMaintenanceDepartmentListRequestDTO = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit,
                 "includeChild": false
             };
-            this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params)
-                .subscribe(data => {
+            this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('departmentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -395,7 +390,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     getSetupParams() {
         let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.tmPersonnelMasterService.getTmParameters(params).subscribe(data =>{

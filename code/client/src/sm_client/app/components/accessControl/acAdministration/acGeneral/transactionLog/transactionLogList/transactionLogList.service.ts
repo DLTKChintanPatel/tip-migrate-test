@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TransactionLogListService {
@@ -14,155 +14,155 @@ export class TransactionLogListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'transactionLogListGrid1',
+				"id": 'transactionLogListGrid1',
               alignment: 'center',
               dataField: 'connectionIp',
-              caption:   lang['REMOTE_IP']
+              caption: lang['REMOTE_IP']
           },
           {
-				"id":	'transactionLogListGrid2',
+				"id": 'transactionLogListGrid2',
               alignment: 'center',
               dataField: 'transactDate',
-              caption:   lang['TRANSACT_DATE'],
-              dataType:  'date'
+              caption: lang['TRANSACT_DATE'],
+              dataType: 'date'
           },
           {
-				"id":	'transactionLogListGrid3',
+				"id": 'transactionLogListGrid3',
               alignment: 'center',
               dataField: 'loginId',
-              caption:   lang['LOGIN_ID']
+              caption: lang['LOGIN_ID']
           },
           {
-				"id":	'transactionLogListGrid4',
+				"id": 'transactionLogListGrid4',
               alignment: 'center',
               dataField: 'vNumber',
-              caption:   lang['TRANSACTION_VENDOR']
+              caption: lang['TRANSACTION_VENDOR']
           },
           {
-				"id":	'transactionLogListGrid5',
+				"id": 'transactionLogListGrid5',
               alignment: 'center',
               dataField: 'siteCode',
-              caption:   lang['SITE_CODE']
+              caption: lang['SITE_CODE']
           },
           {
-				"id":	'transactionLogListGrid6',
+				"id": 'transactionLogListGrid6',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT']
+              caption: lang['BUSINESS_UNIT']
           },
           {
-				"id":	'transactionLogListGrid7',
+				"id": 'transactionLogListGrid7',
               alignment: 'center',
               dataField: 'moduleType',
-              caption:   lang['MODULE_CODE']
+              caption: lang['MODULE_CODE']
           },
           {
-				"id":	'transactionLogListGrid8',
+				"id": 'transactionLogListGrid8',
               alignment: 'center',
               dataField: 'sequenceNumber',
-              caption:   lang['SEQUENCE']
+              caption: lang['SEQUENCE']
           },
           {
-				"id":	'transactionLogListGrid9',
+				"id": 'transactionLogListGrid9',
               alignment: 'center',
               dataField: 'revision',
-              caption:   lang['REVISION']
+              caption: lang['REVISION']
           },
           {
-				"id":	'transactionLogListGrid10',
+				"id": 'transactionLogListGrid10',
               alignment: 'center',
               dataField: 'poNumber',
-              caption:   lang['PO_NUMBER']
+              caption: lang['PO_NUMBER']
           },
           {
-				"id":	'transactionLogListGrid11',
+				"id": 'transactionLogListGrid11',
               alignment: 'center',
               dataField: 'poLine',
-              caption:   lang['PO_LINE_NUMBER']
+              caption: lang['PO_LINE_NUMBER']
           },
           {
-				"id":	'transactionLogListGrid12',
+				"id": 'transactionLogListGrid12',
               alignment: 'center',
               dataField: 'eventType',
-              caption:   lang['EVENT_TYPE']
+              caption: lang['EVENT_TYPE']
           },
           {
-				"id":	'transactionLogListGrid13',
+				"id": 'transactionLogListGrid13',
               alignment: 'center',
               dataField: 'form',
-              caption:   lang['FORM']
+              caption: lang['FORM']
           },
           {
-				"id":	'transactionLogListGrid14',
+				"id": 'transactionLogListGrid14',
               alignment: 'center',
               dataField: 'filename',
-              caption:   lang['FILENAME']
+              caption: lang['FILENAME']
           },
           {
-				"id":	'transactionLogListGrid15',
+				"id": 'transactionLogListGrid15',
               alignment: 'center',
               dataField: 'yearMonth',
-              caption:   lang['YEAR_MONTH']
+              caption: lang['YEAR_MONTH']
           },
           {
-				"id":	'transactionLogListGrid16',
+				"id": 'transactionLogListGrid16',
               alignment: 'center',
               dataField: 'atSn',
-              caption:   lang['AT_SN']
+              caption: lang['AT_SN']
           },
           {
-				"id":	'transactionLogListGrid17',
+				"id": 'transactionLogListGrid17',
               alignment: 'center',
               dataField: 'attachmentGrp',
-              caption:   lang['ATTACH_GROUP']
+              caption: lang['ATTACH_GROUP']
           },
           {
-				"id":	'transactionLogListGrid18',
+				"id": 'transactionLogListGrid18',
               alignment: 'center',
               dataField: 'proprietary',
-              caption:   lang['PROPRIETARY']
+              caption: lang['PROPRIETARY']
           },
           {
-				"id":	'transactionLogListGrid19',
+				"id": 'transactionLogListGrid19',
               alignment: 'center',
               dataField: 'exportLicense',
-              caption:   lang['EXPORT_LICENSE']
+              caption: lang['EXPORT_LICENSE']
           },
           {
-				"id":	'transactionLogListGrid20',
+				"id": 'transactionLogListGrid20',
               alignment: 'center',
               dataField: 'exportDateValid',
-              caption:   lang['LICENSE_VALID_UNTIL']
+              caption: lang['LICENSE_VALID_UNTIL']
           },
           {
-				"id":	'transactionLogListGrid21',
+				"id": 'transactionLogListGrid21',
               alignment: 'center',
               dataField: 'exportClassificationUs',
-              caption:   lang['EXPORT_CLASSIFICATION_US']
+              caption: lang['EXPORT_CLASSIFICATION_US']
           },
           {
-				"id":	'transactionLogListGrid22',
+				"id": 'transactionLogListGrid22',
               alignment: 'center',
               dataField: 'exportClassificationUk',
-              caption:   lang['EXPORT_CLASSIFICATION_UK']
+              caption: lang['EXPORT_CLASSIFICATION_UK']
           },
           {
-				"id":	'transactionLogListGrid23',
+				"id": 'transactionLogListGrid23',
               alignment: 'center',
               dataField: 'userType',
-              caption:   lang['USER_TYPE']
+              caption: lang['USER_TYPE']
           },
           {
-				"id":	'transactionLogListGrid24',
+				"id": 'transactionLogListGrid24',
               alignment: 'center',
               dataField: 'transactId',
-              caption:   lang['TRANSACT_ID']
+              caption: lang['TRANSACT_ID']
           },
           {
-				"id":	'transactionLogListGrid25',
-              alignment:          'center',
-              dataField:          'operation',
-              caption:            lang['OPERATION'],
+				"id": 'transactionLogListGrid25',
+              alignment: 'center',
+              dataField: 'operation',
+              caption: lang['OPERATION'],
               calculateCellValue: function (data) {
                   let cellpos = (data.operation.lastIndexOf("."));
                   let cellvalue = (cellpos > 0) ? data.operation.substring(cellpos + 1, data.operation.length) : "";
@@ -172,12 +172,12 @@ export class TransactionLogListService {
           {
               alignment: 'center',
               dataField: 'request',
-              caption:   lang['REQUEST']
+              caption: lang['REQUEST']
           },
           {
               alignment: 'center',
               dataField: 'response',
-              caption:   lang['RESPONSE']
+              caption: lang['RESPONSE']
           }
       ];
         return columns;

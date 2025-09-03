@@ -28,8 +28,8 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FindFormGWorkOrderOperationStepsDTO[]>();
     multiSelect: boolean = false;
-    findFormData: WorkOrderOperationStepsFindFormType;
-    userData: any;
+    findFormData: WorkOrderOperationStepsFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -41,20 +41,20 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "workOrderOperationStepsListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getWorkOrderOperationStepsListGridColumns(), 
                 this.multiSelect, 
-                this.workOrderOperationStepsGridClickOK.bind(this)
+                this.workOrderOperationStepsGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,27 +63,27 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.lang.STEP_ORDER,
+                "caption": this.lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.lang.SUB_STEP_ORDER,
+                "caption": this.lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.lang.OPERATION_CODE,
+                "caption": this.lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -93,14 +93,13 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     findWorkOrderOperationSteps() {
         this.gridInfo.gridData = [];
         let params = {
-            "workOrder":     this.lookUpParams.workOrder,
+            "workOrder": this.lookUpParams.workOrder,
             "operationCode": this.findFormData.operationCode,
             "operationDesc": this.findFormData.operationDesc,
-            "businessUnit":  this.userData.businessUnit,
-            "appliesToSn":   'T'
+            "businessUnit": this.userData.businessUnit,
+            "appliesToSn": 'T'
         };
-        this.angularDataService.findWorkOrderOperationStepsList(params)
-            .subscribe(data =>{
+        this.angularDataService.findWorkOrderOperationStepsList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -112,7 +111,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     workOrderOperationStepsGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

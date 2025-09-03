@@ -35,67 +35,67 @@ export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
     
-    currentSelectedRecord : any;
-    latestManufacturingPlan: ManufacturingPlanDTO;
-    recordEdited: boolean;
-    isScreenReadOnly: boolean;
-    newRecord: boolean;
-    latest: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecordOriginalData: ManufacturingPlanDTO;
-    lastQuery: any;
-    addCol: any;
-    manufacturingPlanListGridData: ManufacturingPlanDTO[];
-    manufacturingPlanListGridDataResult: ManufacturingPlanDTO[];
-    sfeSetup: SfePwadmin;
-    defaultPlanningType: any;
-    planningTypeList: any[];
-    planCommentsTextEdited: boolean;
-    changeCommentsTextEdited: boolean;
-    sfHeaderTextEdited: boolean;
-    planningApprovalTypeList: any[];
-    hideReactiveBtn: boolean;
-    planApprovalGridData: any[];
-    routingData: RoutingStepRelationResponseDTO;
-    routeCodeDataLoaded: boolean;
-    summeryChanges: any[];
-    selectedRouteStepForNavigationPurpose: any;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    includeAttachments: any;
-    includeGraphicImage: any;
-    allowedOpMethods: string[];
-    alwEditRouteInspStepOnly: boolean;
-    mfgPlanReportOpStepGridData: any;
-    selectedRouteOpSteps: any;
-    mfgPlanReportOpStepGridCanEdit: boolean;
-    mfgPlanReportOpStepGridContainer: string;
-    mfgPlanReportOpStepGridGenericName: string;
-    mfgPlanReportGridConfig: any;
-    displayDetail: boolean;
-    qfQuery: any;
-    manufacturingPlanList: any;
-    routeScreenReadOnly: boolean;
-    findRoutingStart: boolean;
-    currentScreenName: string;
-    fromRemoveRouting: any;
-    clonedRoutingData: any;
-    routeRecordEdited: boolean;
-    newRouteRecord: boolean;
-    oldRouteCode: any;
-    currentSelectedRoutingOperationStep: any;
-    routingList: any[];
-    isNew: boolean;
-    selectedRouting: GRouteCode | undefined;
-    selectedRoutingIndex: number;
-    currentSelectedSpecificInstructionRecord: any;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
+    currentSelectedRecord !: any;
+    latestManufacturingPlan: ManufacturingPlanDTO,
+    recordEdited: boolean,
+    isScreenReadOnly: boolean,
+    newRecord: boolean,
+    latest: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecordOriginalData: ManufacturingPlanDTO,
+    lastQuery: any,
+    addCol: any,
+    manufacturingPlanListGridData: ManufacturingPlanDTO[],
+    manufacturingPlanListGridDataResult: ManufacturingPlanDTO[],
+    sfeSetup: SfePwadmin,
+    defaultPlanningType: any,
+    planningTypeList: any[],
+    planCommentsTextEdited: boolean,
+    changeCommentsTextEdited: boolean,
+    sfHeaderTextEdited: boolean,
+    planningApprovalTypeList: any[],
+    hideReactiveBtn: boolean,
+    planApprovalGridData: any[],
+    routingData: RoutingStepRelationResponseDTO,
+    routeCodeDataLoaded: boolean,
+    summeryChanges: any[],
+    selectedRouteStepForNavigationPurpose: any,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    includeAttachments: any,
+    includeGraphicImage: any,
+    allowedOpMethods: string[],
+    alwEditRouteInspStepOnly: boolean,
+    mfgPlanReportOpStepGridData: any,
+    selectedRouteOpSteps: any,
+    mfgPlanReportOpStepGridCanEdit: boolean,
+    mfgPlanReportOpStepGridContainer: string,
+    mfgPlanReportOpStepGridGenericName: string,
+    mfgPlanReportGridConfig: any,
+    displayDetail: boolean,
+    qfQuery: any,
+    manufacturingPlanList: any,
+    routeScreenReadOnly: boolean,
+    findRoutingStart: boolean,
+    currentScreenName: string,
+    fromRemoveRouting: any,
+    clonedRoutingData: any,
+    routeRecordEdited: boolean,
+    newRouteRecord: boolean,
+    oldRouteCode: any,
+    currentSelectedRoutingOperationStep: any,
+    routingList: any[],
+    isNew: boolean,
+    selectedRouting: GRouteCode | undefined,
+    selectedRoutingIndex: number,
+    currentSelectedSpecificInstructionRecord: any,
+    lockedSn: number,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.MFG;
     usingChildren: boolean;

@@ -34,8 +34,8 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
 };
 
 export class InventoryMasterCommonController extends BaseComponentController {
-    gtLocationList: GtLocationResponseDTO[];
-    record: TcmInventoryRecordType;
+    gtLocationList: GtLocationResponseDTO[],
+    record: TcmInventoryRecordType,
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
 
@@ -47,7 +47,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.qrImage = $("#inventorymaster-qrcode")[0] as HTMLImageElement;
         this.qrImage.src = "";
         this.qrOpts = {
-            "margin": 1,
+            "margin": 1
         };
     }
 
@@ -68,10 +68,9 @@ export class InventoryMasterCommonController extends BaseComponentController {
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":       "A",
+                "rStatus": "A"
             };
-            this.tipSharedService.angularDataService.listStockRoomLocation(params)
-                .subscribe(data => {
+            this.tipSharedService.angularDataService.listStockRoomLocation(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#warningMess');
@@ -86,11 +85,10 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     getNextContainerVal(lotCode: string, partNumber: string) {
         let params: TCMInventoryFindFormQueryRequestDTO = {
-            "lotCode":    lotCode,
+            "lotCode": lotCode,
             "partNumber": partNumber
         };
-        return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params))
-            .then(data => {
+        return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params)).then(data => {
                 let container = this.calculateNextContainerVal(data.maxContainerValue);
                 return container;
             })
@@ -147,12 +145,11 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     updateQRImage(record: TCMInventoryRecordDTOExtenedType) {
         let QRString = this.buildQRStringFromRecord(record);
-        QRCode.toDataURL(QRString, this.qrOpts)
-            .then(url => {
-                this.qrImage.src = url;
+        QRCode.toDataURL(QRString, this.qrOpts).then(url => {
+                this.qrImage.src = url
             })
             .catch(error => {
-                this.qrImage.src = "";
+                this.qrImage.src = ""
             });
     }
 

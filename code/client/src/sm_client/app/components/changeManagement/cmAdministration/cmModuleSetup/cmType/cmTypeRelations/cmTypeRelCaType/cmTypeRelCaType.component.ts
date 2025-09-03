@@ -27,23 +27,23 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeCaTypeRel, CmTypeDomain, CmTypeRelCaTypeService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: CmTypeCaTypeRel;
-    selectedRelationOriginalData: CmTypeCaTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CmTypeCaTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CmTypeCaTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    selectedRelationIndex: number,
+    selectedRelation: CmTypeCaTypeRel,
+    selectedRelationOriginalData: CmTypeCaTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CmTypeCaTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CmTypeCaTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     caTypeLookUpData: string[];
     @ViewChild("cmTypeRelCaTypeGrid") dataGrid: GridComponent;
 
@@ -135,7 +135,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
 
     getGridConfig(): TipGridConfig<CmTypeCaTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.caTypeLookUpData);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeCaTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeCaTypeRel;
             CmTypeDomain, CmTypeRelCaTypeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -281,7 +281,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING");

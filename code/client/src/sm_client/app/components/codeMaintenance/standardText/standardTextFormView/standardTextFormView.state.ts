@@ -12,7 +12,7 @@ import {StandardTextFormView} from './standardTextFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {StandardTextFormView} from './standardTextFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/standardtextformview'])
+// this.router.navigate(['/standardtextformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('standardTextFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('standardTextFormView')]);

@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceTabsModule,
         DocumentViewer
-    ],
+    ]
 })
 class DocumentViewerModule { }
 

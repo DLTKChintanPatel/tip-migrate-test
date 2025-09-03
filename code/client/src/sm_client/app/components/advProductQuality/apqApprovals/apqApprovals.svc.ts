@@ -45,43 +45,43 @@ export class ApqApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "dataType":  'string',
-                "caption":   lang.REVISION,
+                "dataType": 'string',
+                "caption": lang.REVISION,
                 "sortOrder": "desc"
             },
             {
-                "alignment":    'center',
-                "dataField":    'presp',
-                "dataType":     'string',
-                "caption":      lang.RESPONSIBLE_APPRO,
+                "alignment": 'center',
+                "dataField": 'presp',
+                "dataType": 'string',
+                "caption": lang.RESPONSIBLE_APPRO,
                 "cellTemplate": "prespViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'date',
-                "caption":   lang.DATE_TIME_APPRO
+                "dataType": 'date',
+                "caption": lang.DATE_TIME_APPRO
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvedby',
-                "dataType":     'string',
-                "caption":      lang.APPROVED_BY,
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "dataType": 'string',
+                "caption": lang.APPROVED_BY,
                 "cellTemplate": "approvedByViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "dataType":  'string',
-                "caption":   lang.APPROVAL_STATUS,
+                "dataType": 'string',
+                "caption": lang.APPROVAL_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
-                "dataType":  'number',
-                "caption":   lang.TASK_SEQUENCE,
+                "dataType": 'number',
+                "caption": lang.TASK_SEQUENCE,
                 "sortOrder": 'asc',
-                "visible":   false
+                "visible": false
             }];
         return columns;
     }

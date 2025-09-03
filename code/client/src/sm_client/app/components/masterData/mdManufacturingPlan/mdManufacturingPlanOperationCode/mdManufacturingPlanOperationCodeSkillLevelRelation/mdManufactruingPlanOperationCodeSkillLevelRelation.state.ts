@@ -8,7 +8,7 @@ import { OperationCodeSkillLevelRelationComponent } from "src/sm_client/app/comp
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation",
   url: "/mdmanufacturingplanoperationcodeskilllevelrelation",
-  component: OperationCodeSkillLevelRelationComponent,
+  component: OperationCodeSkillLevelRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -28,7 +28,7 @@ export type EmailDataType = {
   emailSubject?: string,
   bodyHeader?: string,
   emailBody?: string,
-  emailFrom?: string,
+  emailFrom?: string
 }
 
 @Component({
@@ -67,8 +67,7 @@ export class TipEmailReportComponent implements OnInit {
   emailReportSendFunction() {
     if (this.validateInfo()) {
       let params = this.prepParamsForReport();
-      this.angularDataService.emailReport(params)
-        .subscribe(data => {
+      this.angularDataService.emailReport(params).subscribe(data => {
           if (data.body.message) {
             this.messageDialogBoxService.show(data.body.message, this.enums.MESSAGE_DIALOG_BOX.OK);
           }
@@ -81,7 +80,7 @@ export class TipEmailReportComponent implements OnInit {
 
   private validateEmails(string) {
     var regex = /^([\w-.]+@([\w-]+\.)+[\w-]{2,4})?$/;
-    var result = string.replace(/\s/g, "").split(/,|;/);
+    var result = string.replace(/\s/g, "").split(/,|,/);
     for (var i = 0; i < result.length; i++) {
       if (!regex.test(result[i])) {
         return false;

@@ -75,59 +75,59 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         StandardTextFindFormComponent,
         TipSfeClockComponent
-    ],    
+    ]    
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
     stateInfoService: StateInfoService;
 
-    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGridHelper: GridHelper;
-    chTypeListGridConfig: TipGridConfig<ChType>;
+    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGridHelper: GridHelper,
+    chTypeListGridConfig: TipGridConfig<ChType>,
     chTypeListGridData: ChType[];
 
-    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>;
-    chSubscriptionGridHelper: GridHelper;
-    chSubscriptionGridData: ChSubscriptionInfoDTO[];
-    chSubscriptionModified: boolean;
-    chSubscriptionModifiedRow: ChSubscriptionInfoDTO;
-    chSubscriptionSavedRow: ChSubscriptionInfoDTO;
+    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>,
+    chSubscriptionGridHelper: GridHelper,
+    chSubscriptionGridData: ChSubscriptionInfoDTO[],
+    chSubscriptionModified: boolean,
+    chSubscriptionModifiedRow: ChSubscriptionInfoDTO,
+    chSubscriptionSavedRow: ChSubscriptionInfoDTO,
     currentChSubIndex: number;
 
-    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chKeyDataGridHelper: GridHelper;
-    keyDataGridConfig: TipGridConfig<any>;
-    keyDataGridData: any[];
-    keyDataCurrentData: any[];
-    keyDataOriginalData: any[];
-    keyDataModified: boolean;
-    keyDataModifiedRow: any;
-    keyDataSavedRow: any;
-    chTypeObject: ChType;
-    loginIdList: FindFormLoginIdDTO[];
+    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chKeyDataGridHelper: GridHelper,
+    keyDataGridConfig: TipGridConfig<any>,
+    keyDataGridData: any[],
+    keyDataCurrentData: any[],
+    keyDataOriginalData: any[],
+    keyDataModified: boolean,
+    keyDataModifiedRow: any,
+    keyDataSavedRow: any,
+    chTypeObject: ChType,
+    loginIdList: FindFormLoginIdDTO[],
     thisContext: any;
 
-    documentReversalChStatus: string;
-    documentReversalCommentModel: string;
+    documentReversalChStatus: string,
+    documentReversalCommentModel: string,
     documentReversalAskComments: boolean;
 
     caIdentificationStateRedirectionParams: { 
         casn?: number; 
-        caReturnState?: string
+        caReturnState?!: string;
     } = {}; 
 
-    warningMessage: string;
-    clockStatePromise: Promise<any>;
+    warningMessage: string,
+    clockStatePromise: Promise<any>,
     loginIdRowIndex: number;
 
-    subscriptionIdentifiers: GSubscriptionIdent[];
-    processParams: ChProcessReportRequestDTO;
+    subscriptionIdentifiers: GSubscriptionIdent[],
+    processParams: ChProcessReportRequestDTO,
     moduleName: string;
 
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
@@ -199,7 +199,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);
 
-        this.resetEditFlags()
+        this.resetEditFlags();
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             this.createCa(this.domain.currentNumber);
@@ -498,8 +498,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else {
             this.chTypeListGridConfig = this.getChTypeListGridConfigs();
 
-            this.complainthandlingservice.getChTypeList()
-                .subscribe(data => {
+            this.complainthandlingservice.getChTypeList().subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -571,21 +570,21 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (documentReversalChStatus) {
             let selectedListRow: ChListDTO = this.domain.chData?.chRecord;
             let params: ChReverseRequestDTO = {
-                "chsn":         selectedListRow.chsn,
+                "chsn": selectedListRow.chsn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "newChStatus":  documentReversalChStatus,
-                "comments":     comments
+                "loginId": this.userData.loginId,
+                "newChStatus": documentReversalChStatus,
+                "comments": comments
             };
             this.complainthandlingservice.reverseCh(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params1: ChRecordGetRequestDTO = {
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "chsn":           this.domain.headerInfo.chsn,
-                        "securityGroups": this.userData.securityGroups,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "chsn": this.domain.headerInfo.chsn,
+                        "securityGroups": this.userData.securityGroups
                     };
                     this.complainthandlingservice.getChRecord(params1).subscribe(data1 => {
                         if (data1.message) {
@@ -781,8 +780,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let typeSrClass = this.domain.isShopFloorCh ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating CH.
         let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating CH from RI should assign RI, CH from IP = IP, etc. Only use CH when we're doing a failchaing (creating child CH from existing CH)
 
-        this.complainthandlingservice.getChTypeList()
-            .subscribe(data => {
+        this.complainthandlingservice.getChTypeList().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -871,7 +869,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                 this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
         };
@@ -888,7 +886,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.chSubscriptionModified = true;
+                this.chSubscriptionModified = true,
                 this.chSubscriptionModifiedRow = data;
             });
         };
@@ -958,7 +956,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionFirst(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -975,7 +973,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionPrev(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -992,7 +990,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionNext(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -1009,7 +1007,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionLast(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -1105,21 +1103,21 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.canCreateChSubscription()) {
             let dataGrid = this.chSubscriptionDataGrid.getGridInstance();
             let chSubscription: ChSubscriptionInfoDTO = {
-                "chsn":                     this.domain.headerInfo.chSubscriptionChsn,
-                "subscriptionIdent":        '',
-                "loginId":                  '',
-                "firstName":                '',
-                "lastName":                 '',
-                "deptNum":                  '',
-                "deptName":                 '',
-                "personnelTitle":           '',
-                "phone":                    '',
-                "phoneExtension":           '',
-                "email":                    '',
-                "dateModified":             null,
-                "whoModified":              '',
+                "chsn": this.domain.headerInfo.chSubscriptionChsn,
+                "subscriptionIdent": '',
+                "loginId": '',
+                "firstName": '',
+                "lastName": '',
+                "deptNum": '',
+                "deptName": '',
+                "personnelTitle": '',
+                "phone": '',
+                "phoneExtension": '',
+                "email": '',
+                "dateModified": null,
+                "whoModified": '',
                 "chSubscriptionRelationPk": 0,
-                "businessUnit":             this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
                 for (let row of this.chSubscriptionGridData) {
@@ -1149,8 +1147,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 let rows: ChSubscriptionInfoDTO[] = this.getFilteredChSubscriptionData();
                 let row: ChSubscriptionInfoDTO = rows[rowIndex];
                 let params: ChSubscriptionDeleteRequestDTO = {
-                    "chsn":         row.chsn,
-                    "loginId":      row.loginId,
+                    "chsn": row.chsn,
+                    "loginId": row.loginId,
                     "businessUnit": row.businessUnit ? row.businessUnit : this.userData.businessUnit
                 };
                 this.complainthandlingservice.deleteChSubscriptionRelation(params).subscribe(data => {
@@ -1176,10 +1174,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 let params: ChSubscriptionSaveRequestDTO = {
                     "relation": {
                         "chSubscriptionRelationPk": 0,
-                        "chsn":                     this.chSubscriptionModifiedRow.chsn,
-                        "loginid":                  this.chSubscriptionModifiedRow.loginId,
-                        "businessUnit":             this.chSubscriptionModifiedRow.businessUnit,
-                        "subscriptionIdent":        this.chSubscriptionModifiedRow.subscriptionIdent
+                        "chsn": this.chSubscriptionModifiedRow.chsn,
+                        "loginid": this.chSubscriptionModifiedRow.loginId,
+                        "businessUnit": this.chSubscriptionModifiedRow.businessUnit,
+                        "subscriptionIdent": this.chSubscriptionModifiedRow.subscriptionIdent
                     },
                     "businessUnit": this.userData.businessUnit
                 };
@@ -1199,10 +1197,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             } else {
                 let params: ChSubscriptionUpdateRequestDTO = {
                     "chSubscriptionRelationPk": this.chSubscriptionModifiedRow.chSubscriptionRelationPk,
-                    "chsn":                     this.chSubscriptionModifiedRow.chsn,
-                    "loginId":                  this.chSubscriptionModifiedRow.loginId,
-                    "subscriptionIdent":        this.chSubscriptionModifiedRow.subscriptionIdent,
-                    "businessUnit":             this.userData.businessUnit
+                    "chsn": this.chSubscriptionModifiedRow.chsn,
+                    "loginId": this.chSubscriptionModifiedRow.loginId,
+                    "subscriptionIdent": this.chSubscriptionModifiedRow.subscriptionIdent,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.complainthandlingservice.updateChSubscriptionRelation(params).subscribe(data => {
                     if (data.message) {
@@ -1250,8 +1248,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     getChSubscription(chsn: number, loginId: string, businessUnit: string): void {
         let params: ChSubscriptionListRequestDTO = {
-            "chsn":         chsn,
-            "loginId":      loginId,
+            "chsn": chsn,
+            "loginId": loginId,
             "businessUnit": businessUnit
         };
         this.complainthandlingservice.getChSubscriptionList(params).subscribe(data => {
@@ -1354,7 +1352,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -1369,7 +1367,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.keyDataModified = true;
+                this.keyDataModified = true,
                 this.keyDataModifiedRow = data;
             });
         };
@@ -1625,18 +1623,17 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
         let params_C: ChProductComplaintListDTO = {
             "chProductComplaint": this.domain.chData.chProductComplaint,
-            "chsn":               this.domain.chData.chRecord.chsn,
-            "businessUnit":       this.userData.businessUnit,
-            "loginId":            this.userData.loginId
+            "chsn": this.domain.chData.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId
         };
-        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)) 
-            .then(data2 => {
+        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)).then(data2 => {
                 if (data2.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.caIdentificationStateRedirectionParams = {
-                        "casn": caRecord.casn, 
-                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
+                        "casn": caRecord.casn,
+                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState();
                     }
                     this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: this.caIdentificationStateRedirectionParams });
                 }
@@ -1747,10 +1744,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.subscriptionIdentifiers = [];
         let params: SubscriptionIdentifierListRequestDTO = {
             "subscriptionIdent": null,
-            "subscriptionDesc":  null,
-            "rStatus":           'A',
-            "businessUnit":      this.userData.businessUnit,
-            "includeChild":      false
+            "subscriptionDesc": null,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": false
         };
         return firstValueFrom(this.complainthandlingservice.getSubscriptionIdentifierList(params)).then(data => {
             if (data.message) {
@@ -1766,7 +1763,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     loadChSubscriptionList(): void {
         let params: ChSubscriptionListRequestDTO = {
-            "chsn":         this.domain.headerInfo.chSubscriptionChsn,
+            "chsn": this.domain.headerInfo.chSubscriptionChsn,
             "businessUnit": this.userData.businessUnit
         };
         this.complainthandlingservice.getChSubscriptionList(params).subscribe(data => {
@@ -1802,9 +1799,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit)
+        this.auditTrailComponent.loadComponent().then(element => {
+                element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit);
             })
         
     }

@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeList extends CauseCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    causeCodeListService: CauseCodeListService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridDataResults: any[];
-    domain: CauseCodeDomain;
-    gridListConfig: TipGridConfig<any>;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    causeCodeRowData: any;
-    vari: any[];
-    causeCodeGridHelper: GridHelper;
+    causeCodeListService: CauseCodeListService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridDataResults: any[],
+    domain: CauseCodeDomain,
+    gridListConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    causeCodeRowData: any,
+    vari: any[],
+    causeCodeGridHelper: GridHelper,
     causeCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -73,7 +73,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         this.domain.getCurrentRecordIndex.bind(this.domain),
         this.domain.setCurrentCauseCodeGridResults.bind(this.domain),
         this.domain.setCurrentSelectedRecord.bind(this.domain),
-        this.domain.setCurrentRecordIndex.bind(this.domain)
+        this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -111,10 +111,10 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.paging = {
             "pageSize": 8
@@ -127,13 +127,13 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
             superOnContentReady(e);
             this.causeCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.causeCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.causeCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.causeCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.causeCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());

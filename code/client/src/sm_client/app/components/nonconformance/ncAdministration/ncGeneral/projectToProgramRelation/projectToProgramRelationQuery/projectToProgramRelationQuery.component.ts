@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]    
   })
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
-    projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProjectToProgramRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    projectToProgramRelationQueryService: ProjectToProgramRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProjectToProgramRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -70,12 +70,11 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
     queryData(){
         let params: ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "project":      this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
-            "projectDesc":  this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "project": this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
+            "projectDesc": this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.projectToProgramRelationQueryService.getNCProjectList(params)
-            .subscribe(data => {
+        this.projectToProgramRelationQueryService.getNCProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProjectList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

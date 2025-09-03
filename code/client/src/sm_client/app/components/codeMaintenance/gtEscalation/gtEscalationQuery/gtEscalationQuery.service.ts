@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class GtEscalationQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class GtEscalationQueryService {
   }
 
   getGtEscalationResultList( params: GtListEscalationRequestDTO ) {
-    return this.angularDataService.getGtEscalationResultList(params)
+    return this.angularDataService.getGtEscalationResultList(params);
       .pipe(map(response => response.body));
   }
 }

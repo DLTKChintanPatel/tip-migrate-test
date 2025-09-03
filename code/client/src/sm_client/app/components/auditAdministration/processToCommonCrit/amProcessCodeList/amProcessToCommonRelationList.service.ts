@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AmProcessToCommonRelationListService {
@@ -13,22 +13,22 @@ export class AmProcessToCommonRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'amProcessToCommonRelationListGrid1',
-                alignment:  'center',
-                dataField:  'processCode',
-                caption:    lang['PROCESS_CODE'],
+				"id": 'amProcessToCommonRelationListGrid1',
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang['PROCESS_CODE']
             },
             {
-				"id":	'amProcessToCommonRelationListGrid2',
-                alignment:  'center',
-                dataField:  'processDesc',
-                caption:    lang['DESCRIPTION']
+				"id": 'amProcessToCommonRelationListGrid2',
+                alignment: 'center',
+                dataField: 'processDesc',
+                caption: lang['DESCRIPTION']
             },
             {
-				"id":	'amProcessToCommonRelationListGrid3',
-                alignment:  'center',
-                dataField:  'businessUnit',
-                caption:    lang['BUSINESS_UNIT']
+				"id": 'amProcessToCommonRelationListGrid3',
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang['BUSINESS_UNIT']
             }
         ];
         return columns;

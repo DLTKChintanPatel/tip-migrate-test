@@ -24,7 +24,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snParamsAttachmentSettings: TipAttachmentSettings;
+    snParamsAttachmentSettings: TipAttachmentSettings,
     snComments: string;
     @ViewChild("snParamsCommentsContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
@@ -58,15 +58,15 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
 
     initAttachmentBars (): void {
         this.snParamsAttachmentSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly,
-            "moduleType":          "SN",
+            "isViewOnly": this.domain.screenIsViewOnly,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
@@ -85,14 +85,13 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
             }
 
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.commentsMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.snParamsCommentsService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.snParamsCommentsService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.domain.selectedListRow.commentsText = this.snComments;

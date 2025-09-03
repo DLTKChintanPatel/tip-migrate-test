@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SampleMethodDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSamplePlansDTO, SampleMethodDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GSamplePlansDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GSamplePlansDTO;
-    originalGridData: (GSamplePlansDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GSamplePlansDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GSamplePlansDTO,
+    originalGridData: (GSamplePlansDTO) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     loadData: boolean;
 
     constructor () {
@@ -157,11 +157,11 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

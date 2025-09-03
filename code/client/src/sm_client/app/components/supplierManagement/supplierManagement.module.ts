@@ -32,7 +32,7 @@ import { SupplierManagementComponent  } from './supplierManagement.component';
   }
 ]),
         SupplierManagementComponent
-    ],
+    ]
 })
 class SupplierManagementModule { }
 

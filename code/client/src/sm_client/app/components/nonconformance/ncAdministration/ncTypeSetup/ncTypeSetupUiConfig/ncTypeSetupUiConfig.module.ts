@@ -31,7 +31,7 @@ import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/n
         NcTypeSetupUiConfigDispositionModule,
         NcTypeSetupUiConfigClosureModule,
         NcTypeSetupUiConfig
-    ],
+    ]
 })
 class NcTypeSetupUiConfigModule { }
 

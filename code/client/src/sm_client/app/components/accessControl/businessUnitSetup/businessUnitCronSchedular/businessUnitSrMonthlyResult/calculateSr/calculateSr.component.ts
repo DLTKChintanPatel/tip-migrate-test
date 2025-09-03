@@ -27,24 +27,24 @@ import { CalculateSrService } from "./calculateSr.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    queryData: AgentInfoDTO;
-    TSrMonthlyResultOptions: TSRMonthlyResultOptions;
-    CalcTypeSet: string;
-    isBySupplier: boolean;
-    isByPartNumber: boolean;
-    isByCommodityCode: boolean;
-    startYYYY: number;
-    startMM: number; 
-    periodPerRun: number;
-    endYYYY: number;
-    endMM: number;
-    srCategoryList: SrCategoryDTO[];
-    interfaceDBType: string[];
+    queryData: AgentInfoDTO,
+    TSrMonthlyResultOptions: TSRMonthlyResultOptions,
+    CalcTypeSet: string,
+    isBySupplier: boolean,
+    isByPartNumber: boolean,
+    isByCommodityCode: boolean,
+    startYYYY: number,
+    startMM: number,
+    periodPerRun: number,
+    endYYYY: number,
+    endMM: number,
+    srCategoryList: SrCategoryDTO[],
+    interfaceDBType: string[],
     recordIsEdited: boolean;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -205,15 +205,14 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
 
-        this.calculateSrService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.calculateSrService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                    let warningMessage = data.message;
                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -275,7 +274,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     getSRCategoryList() {
         let request: SrCategoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
         return this.calculateSrService.getSupplierList(request).subscribe(data => {
             if (data.srCategoryList) {
@@ -288,11 +287,11 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     supplierChanged() {
         if (this.TSrMonthlyResultOptions.SupplierNum) {
             let params: FindSupplierRequestDTO = {
-                "supplier":     this.TSrMonthlyResultOptions.SupplierNum,
+                "supplier": this.TSrMonthlyResultOptions.SupplierNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.calculateSrService.findSupplierList(params).subscribe(data =>{
-                let supplierList = data.gVendorDataList;
+                let supplierList = data.gVendorDataList,
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

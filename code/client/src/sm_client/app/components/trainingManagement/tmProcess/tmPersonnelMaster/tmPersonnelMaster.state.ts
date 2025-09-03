@@ -13,7 +13,7 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmpersonnelmaster'])
+// Navigation usage: // this.router.navigate(['/tmpersonnelmaster']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelMaster')])
+// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelMaster')]);

@@ -26,12 +26,12 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
 export class ShopFloorExecutionModuleComponent {
 
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    securityGroup: string;
-    selectedModule: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    securityGroup: string,
+    selectedModule: string,
     shopFloorExecution: sfePwadminExtended;
 
     @ViewChild('shopFloorExecutionModule') shopFloorExecutionModule: ElementRef;

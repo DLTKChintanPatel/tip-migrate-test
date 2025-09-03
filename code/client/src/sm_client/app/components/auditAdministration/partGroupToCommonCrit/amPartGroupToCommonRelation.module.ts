@@ -27,7 +27,7 @@ import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         PartGroupToCommonCrit
-    ],
+    ]
 })
 class PartGroupToCommonCritModule { }
 

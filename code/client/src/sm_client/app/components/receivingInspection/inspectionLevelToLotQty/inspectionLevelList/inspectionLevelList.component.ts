@@ -25,20 +25,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
-    inspectionLevelListService: InspectionLevelListService;
-    angularDataService: AngularDataService;
-    domain: InspectionLevelToLotQtyDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    inspectionLevelListGridContainer: string;
+    inspectionLevelListService: InspectionLevelListService,
+    angularDataService: AngularDataService,
+    domain: InspectionLevelToLotQtyDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    inspectionLevelListGridContainer: string,
     inspectionLevelListGenericName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    inspectionLevelListCurrentGridConfig: TipGridConfig<GSampleLevelsDTO>;
-    inspectionLevelRowData: any;
+    gridHelper: GridHelper,
+    inspectionLevelListCurrentGridConfig: TipGridConfig<GSampleLevelsDTO>,
+    inspectionLevelRowData: any,
     isFilteredOrSorted: any;
 
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
@@ -146,11 +146,11 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()_array;
+                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelGridResults = items;

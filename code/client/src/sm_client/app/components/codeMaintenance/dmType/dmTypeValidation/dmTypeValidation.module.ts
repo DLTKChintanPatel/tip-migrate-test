@@ -22,7 +22,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         DmTypeValidation
-    ],
+    ]
 })
   class DmTypeValidationModule { }
   

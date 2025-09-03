@@ -13,7 +13,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class CharManagementFormViewService {
@@ -85,26 +85,26 @@ export class CharManagementFormViewService {
     getPartNumberGridColumns(lang: Map<string, string>) {
         let upperCased50Length = {
             "editorOptions": {
-                "maxLength":   50,
+                "maxLength": 50,
                 "elementAttr": {
                     "class": "uppercase"
                 }
-            },
+            }
         };
 
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'charManagementFormViewGrid1',
+				"id": 'charManagementFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"],
+                "caption": lang["PART_NUMBER"],
                 ...upperCased50Length
             },
             {
-				"id":	'charManagementFormViewGrid2',
+				"id": 'charManagementFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"],
+                "caption": lang["PART_REVISION"],
                 ...upperCased50Length
             }]
         return columns;
@@ -113,10 +113,10 @@ export class CharManagementFormViewService {
     getPartNumberHeaderToMapGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'charManagementFormViewGrid3',
+				"id": 'charManagementFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"],
+                "caption": lang["PART_NUMBER"]
             }]
         return columns;
     }
@@ -124,351 +124,351 @@ export class CharManagementFormViewService {
     getCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'charManagementFormViewGrid4',
+				"id": 'charManagementFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang["CRITERIA_CODE"],
+                "caption": lang["CRITERIA_CODE"]
             },
             {
-				"id":	'charManagementFormViewGrid5',
+				"id": 'charManagementFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'charManagementFormViewGrid6',
+				"id": 'charManagementFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang["SKILL_LEVEL"]
+                "caption": lang["SKILL_LEVEL"]
             },
             {
-				"id":	'charManagementFormViewGrid7',
+				"id": 'charManagementFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'referenceLocation',
-                "caption":   lang["REFERENCE_LOCATION"]
+                "caption": lang["REFERENCE_LOCATION"]
             },
             {
-				"id":	'charManagementFormViewGrid8',
+				"id": 'charManagementFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'completedBy',
-                "caption":   lang["COMPLETED_BY"]
+                "caption": lang["COMPLETED_BY"]
             },
             {
-				"id":	'charManagementFormViewGrid9',
+				"id": 'charManagementFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  "datetime",
-                "caption":   lang["DATE_APPROVED"]
+                "dataType": "datetime",
+                "caption": lang["DATE_APPROVED"]
             },
             {
-				"id":	'charManagementFormViewGrid10',
+				"id": 'charManagementFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang["CRITERIA_REVISION"]
+                "caption": lang["CRITERIA_REVISION"]
             },
             {
-				"id":	'charManagementFormViewGrid11',
+				"id": 'charManagementFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  "datetime",
-                "caption":   lang["DATE_COMPLETED"]
+                "dataType": "datetime",
+                "caption": lang["DATE_COMPLETED"]
             },
             {
-				"id":	'charManagementFormViewGrid12',
+				"id": 'charManagementFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang["STEP_ORDER"]
+                "caption": lang["STEP_ORDER"]
             },
             {
-				"id":	'charManagementFormViewGrid13',
+				"id": 'charManagementFormViewGrid13',
                 "alignment": 'center',
                 "dataField": 'approvedBy',
-                "caption":   lang["APPROVED_BY"]
+                "caption": lang["APPROVED_BY"]
             },
             {
-				"id":	'charManagementFormViewGrid14',
+				"id": 'charManagementFormViewGrid14',
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   lang["DEFECT_LOCATION"]
+                "caption": lang["DEFECT_LOCATION"]
             },
             {
-				"id":	'charManagementFormViewGrid15',
+				"id": 'charManagementFormViewGrid15',
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   lang["PROCESS_CODE"]
+                "caption": lang["PROCESS_CODE"]
             },
             {
-				"id":	'charManagementFormViewGrid16',
+				"id": 'charManagementFormViewGrid16',
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   lang["CUSTOMER"]
+                "caption": lang["CUSTOMER"]
             },
             {
-				"id":	'charManagementFormViewGrid17',
+				"id": 'charManagementFormViewGrid17',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
-				"id":	'charManagementFormViewGrid18',
+				"id": 'charManagementFormViewGrid18',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang["SUB_STEP_ORDER"],
-                "visible":   false,
+                "caption": lang["SUB_STEP_ORDER"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid19',
+				"id": 'charManagementFormViewGrid19',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"],
-                "visible":   false,
+                "caption": lang["PART_NUMBER"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid20',
+				"id": 'charManagementFormViewGrid20',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang["CRITERIA_DESC"],
-                "visible":   false,
+                "caption": lang["CRITERIA_DESC"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid21',
+				"id": 'charManagementFormViewGrid21',
                 "alignment": 'center',
                 "dataField": 'aql',
-                "caption":   lang["AQL"],
-                "visible":   false,
+                "caption": lang["AQL"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid22',
+				"id": 'charManagementFormViewGrid22',
                 "alignment": 'center',
                 "dataField": 'measurementReq',
-                "caption":   lang["MEASUREMENT_REQURED"],
-                "visible":   false,
+                "caption": lang["MEASUREMENT_REQURED"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid23',
+				"id": 'charManagementFormViewGrid23',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'datetime',
-                "caption":   lang["DATE_REVISED"],
-                "visible":   false,
+                "dataType": 'datetime',
+                "caption": lang["DATE_REVISED"],
+                "visible": false
             },
             {
-				"id":	'charManagementFormViewGrid24',
+				"id": 'charManagementFormViewGrid24',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'charManagementFormViewGrid25',
+				"id": 'charManagementFormViewGrid25',
                 "alignment": 'center',
                 "dataField": 'minimumDecimalPrecision',
-                "caption":   lang["MINIMUM_DECIMAL_PRECISION"]
+                "caption": lang["MINIMUM_DECIMAL_PRECISION"]
             },
             {
-				"id":	'charManagementFormViewGrid26',
+				"id": 'charManagementFormViewGrid26',
                 "alignment": 'center',
                 "dataField": 'specMin',
-                "caption":   lang["MINIMUM"]
+                "caption": lang["MINIMUM"]
             },
             {
-				"id":	'charManagementFormViewGrid27',
+				"id": 'charManagementFormViewGrid27',
                 "alignment": 'center',
                 "dataField": 'specMax',
-                "caption":   lang["MAXIMUM"]
+                "caption": lang["MAXIMUM"]
             },
             {
-				"id":	'charManagementFormViewGrid28',
+				"id": 'charManagementFormViewGrid28',
                 "alignment": 'center',
                 "dataField": 'target',
-                "caption":   lang["TARGET"]
+                "caption": lang["TARGET"]
             },
             {
-				"id":	'charManagementFormViewGrid29',
+				"id": 'charManagementFormViewGrid29',
                 "alignment": 'center',
                 "dataField": 'negativeTolerance',
-                "caption":   lang["NEGATIVE_TOLERANCE"]
+                "caption": lang["NEGATIVE_TOLERANCE"]
             },
             {
-				"id":	'charManagementFormViewGrid30',
+				"id": 'charManagementFormViewGrid30',
                 "alignment": 'center',
                 "dataField": 'positiveTolerance',
-                "caption":   lang["POSITIVE_TOLERANCE"]
+                "caption": lang["POSITIVE_TOLERANCE"]
             },
             {
-				"id":	'charManagementFormViewGrid31',
+				"id": 'charManagementFormViewGrid31',
                 "alignment": 'center',
                 "dataField": 'bilateralTolerance',
-                "caption":   lang["BILETERAL_TOLERANCE"]
+                "caption": lang["BILETERAL_TOLERANCE"]
             },
             {
-				"id":	'charManagementFormViewGrid32',
+				"id": 'charManagementFormViewGrid32',
                 "alignment": 'center',
                 "dataField": 'firstarticle',
-                "caption":   lang["FIRST_ARTICLE"]
+                "caption": lang["FIRST_ARTICLE"]
             },
             {
-				"id":	'charManagementFormViewGrid33',
+				"id": 'charManagementFormViewGrid33',
                 "alignment": 'center',
                 "dataField": 'lotByLot',
-                "caption":   lang["STANDARD_LOT"]
+                "caption": lang["STANDARD_LOT"]
             },
             {
-				"id":	'charManagementFormViewGrid34',
+				"id": 'charManagementFormViewGrid34',
                 "alignment": 'center',
                 "dataField": 'rework',
-                "caption":   lang["REWORK"]
+                "caption": lang["REWORK"]
             },
             {
-				"id":	'charManagementFormViewGrid35',
+				"id": 'charManagementFormViewGrid35',
                 "alignment": 'center',
                 "dataField": 'engineering',
-                "caption":   lang["ENGINEERING"]
+                "caption": lang["ENGINEERING"]
             },
             {
-				"id":	'charManagementFormViewGrid36',
+				"id": 'charManagementFormViewGrid36',
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   lang["CLASSIFICATION_CODE"]
+                "caption": lang["CLASSIFICATION_CODE"]
             },
             {
-				"id":	'charManagementFormViewGrid37',
+				"id": 'charManagementFormViewGrid37',
                 "alignment": 'center',
                 "dataField": 'inspectionLevel',
-                "caption":   lang["INSPECTION_LEVEL"]
+                "caption": lang["INSPECTION_LEVEL"]
             },
             {
-				"id":	'charManagementFormViewGrid38',
+				"id": 'charManagementFormViewGrid38',
                 "alignment": 'center',
                 "dataField": 'displayOrder',
-                "caption":   lang["DISPLAY_ORDER"]
+                "caption": lang["DISPLAY_ORDER"]
             },
             {
-				"id":	'charManagementFormViewGrid39',
+				"id": 'charManagementFormViewGrid39',
                 "alignment": 'center',
                 "dataField": 'critSn',
-                "caption":   lang["SEQUENCE_NUMBER"]
+                "caption": lang["SEQUENCE_NUMBER"]
             },
             {
-				"id":	'charManagementFormViewGrid40',
+				"id": 'charManagementFormViewGrid40',
                 "alignment": 'center',
                 "dataField": 'spcCritSn',
-                "caption":   lang["SPC_CRITERIA_SN"]
+                "caption": lang["SPC_CRITERIA_SN"]
             },
             {
-				"id":	'charManagementFormViewGrid41',
+				"id": 'charManagementFormViewGrid41',
                 "alignment": 'center',
                 "dataField": 'periodType',
-                "caption":   lang["SCHEDULE_TYPE"]
+                "caption": lang["SCHEDULE_TYPE"]
             },
             {
-				"id":	'charManagementFormViewGrid42',
+				"id": 'charManagementFormViewGrid42',
                 "alignment": 'center',
                 "dataField": 'frequencyType',
-                "caption":   lang["FREQUENCY_TYPE"]
+                "caption": lang["FREQUENCY_TYPE"]
             },
             {
-				"id":	'charManagementFormViewGrid43',
+				"id": 'charManagementFormViewGrid43',
                 "alignment": 'center',
                 "dataField": 'frequency',
-                "caption":   lang["FREQUENCY"]
+                "caption": lang["FREQUENCY"]
             },
             {
-				"id":	'charManagementFormViewGrid44',
+				"id": 'charManagementFormViewGrid44',
                 "alignment": 'center',
                 "dataField": 'quantityType',
-                "caption":   lang["PEICES_AND_LOTS"]
+                "caption": lang["PEICES_AND_LOTS"]
             },
             {
-				"id":	'charManagementFormViewGrid45',
+				"id": 'charManagementFormViewGrid45',
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"]
+                "caption": lang["QUANTITY"]
             },
             {
-				"id":	'charManagementFormViewGrid46',
+				"id": 'charManagementFormViewGrid46',
                 "alignment": 'center',
                 "dataField": 'dateExpires',
-                "dataType":  "date",
-                "caption":   lang["DATE_EXPIRES"]
+                "dataType": "date",
+                "caption": lang["DATE_EXPIRES"]
             },
             {
-				"id":	'charManagementFormViewGrid47',
+				"id": 'charManagementFormViewGrid47',
                 "alignment": 'center',
                 "dataField": 'accountability',
-                "caption":   lang["ACCOUNTABILITY_TYPE"]
+                "caption": lang["ACCOUNTABILITY_TYPE"]
             },
             {
-				"id":	'charManagementFormViewGrid48',
+				"id": 'charManagementFormViewGrid48',
                 "alignment": 'center',
                 "dataField": 'critStatus',
-                "caption":   lang["CRITERIA_STATUS"]
+                "caption": lang["CRITERIA_STATUS"]
             },
             {
-				"id":	'charManagementFormViewGrid49',
+				"id": 'charManagementFormViewGrid49',
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
-                "caption":   lang["NUMBER_OF_ROWS_PER_PIECE"]
+                "caption": lang["NUMBER_OF_ROWS_PER_PIECE"]
             },
             {
-				"id":	'charManagementFormViewGrid50',
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang["GDT"],
-                "cellTemplate":     "gdtPrimaryTemplate"
+				"id": 'charManagementFormViewGrid50',
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption": lang["GDT"],
+                "cellTemplate": "gdtPrimaryTemplate"
             },
             {
-				"id":	'charManagementFormViewGrid51',
+				"id": 'charManagementFormViewGrid51',
                 "alignment": 'center',
                 "dataField": 'gdtDescription',
-                "caption":   lang["GDT_DESC"]
+                "caption": lang["GDT_DESC"]
             },
             {
-				"id":	'charManagementFormViewGrid52',
+				"id": 'charManagementFormViewGrid52',
                 "alignment": 'center',
                 "dataField": 'toolNumbersRequired',
-                "caption":   lang["REQUIRE_TOOL_NUMBER_ENTRY"]
+                "caption": lang["REQUIRE_TOOL_NUMBER_ENTRY"]
             },
             {
-				"id":	'charManagementFormViewGrid53',
+				"id": 'charManagementFormViewGrid53',
                 "alignment": 'center',
                 "dataField": 'minimumNumberToolsRequired',
-                "caption":   lang["MINIMUM_NUM_OF_TOOL_REQUIRED"]
+                "caption": lang["MINIMUM_NUM_OF_TOOL_REQUIRED"]
             },
             {
-				"id":	'charManagementFormViewGrid54',
+				"id": 'charManagementFormViewGrid54',
                 "alignment": 'center',
                 "dataField": 'componentPartNumber',
-                "caption":   lang["COMPONENT_PART_NUMBER"]
+                "caption": lang["COMPONENT_PART_NUMBER"]
             },
             {
-				"id":	'charManagementFormViewGrid55',
+				"id": 'charManagementFormViewGrid55',
                 "alignment": 'center',
                 "dataField": 'requireRevision',
-                "caption":   lang["REVISION_REQUIRED"]
+                "caption": lang["REVISION_REQUIRED"]
             },
             {
-				"id":	'charManagementFormViewGrid56',
+				"id": 'charManagementFormViewGrid56',
                 "alignment": 'center',
                 "dataField": 'isReviewTextRevised',
-                "caption":   lang["REVISION_APPR_COMMENT_REVISED"]
+                "caption": lang["REVISION_APPR_COMMENT_REVISED"]
             },
             {
-				"id":	'charManagementFormViewGrid57',
+				"id": 'charManagementFormViewGrid57',
                 "alignment": 'center',
                 "dataField": 'forceCompReplacementCount',
-                "caption":   lang["FORCE_COMPONENT_REPLACEMENT_VALUE"]
+                "caption": lang["FORCE_COMPONENT_REPLACEMENT_VALUE"]
             },
             {
-				"id":	'charManagementFormViewGrid58',
+				"id": 'charManagementFormViewGrid58',
                 "alignment": 'center',
                 "dataField": 'prvntIfPriorCritIncmp',
-                "caption":   lang["PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP"]
+                "caption": lang["PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP"]
             },
             {
-				"id":	'charManagementFormViewGrid59',
+				"id": 'charManagementFormViewGrid59',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ]
         return columns;
@@ -477,12 +477,12 @@ export class CharManagementFormViewService {
     getParNumPartRevGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'charManagementFormViewGrid60',
-                "alignment":          'center',
-                "dataField":          'isPNSelected',
-                "dataType":           'boolean',
-                "caption":            '',
-                "allowEditing":       true,
+				"id": 'charManagementFormViewGrid60',
+                "alignment": 'center',
+                "dataField": 'isPNSelected',
+                "dataType": 'boolean',
+                "caption": '',
+                "allowEditing": true,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.isPNSelected == true) ? true : false;
                     return cellValue;
@@ -493,9 +493,9 @@ export class CharManagementFormViewService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumPartRev',
-                "caption":      lang["PART_NUMBER_PART_REVISION"],
+                "alignment": 'center',
+                "dataField": 'partNumPartRev',
+                "caption": lang["PART_NUMBER_PART_REVISION"],
                 "allowEditing": false
             }
         ]

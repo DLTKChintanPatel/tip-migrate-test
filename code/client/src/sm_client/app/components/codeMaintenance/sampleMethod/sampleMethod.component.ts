@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
-    sampleMethodService: SampleMethodService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SampleMethodDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    sampleMethodService: SampleMethodService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SampleMethodDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -65,10 +65,10 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
             "sampleMethod": {
                 ...this.domain.currentSelectedRecord,
                 "samplForRiTrace": this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
-                "samplForIpTrace": this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F',
+                "samplForIpTrace": this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F'
             },
-            "isNew":        false,
-            "isDeleting":   true,
+            "isNew": false,
+            "isDeleting": true,
             "businessUnit": this.userData.businessUnit
         };
 

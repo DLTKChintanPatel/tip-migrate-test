@@ -25,7 +25,7 @@ import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.comp
         GridModule, DxHtmlEditorModule,
         TipAttachmentBarModule,
         RiMaintenanceClauseCodeComponent
-    ],
+    ]
 })
 class RiMaintenanceClauseCodeModule { }
 

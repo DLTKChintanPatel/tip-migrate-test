@@ -67,25 +67,25 @@ export class SfeTestInspectCreateService {
                     tempResponseData.tIPopup = {
                         "chamber": null,
                         "station": null,
-                        "temp":    null,
+                        "temp": null,
                         "testSet": null,
                         "channel": null,
                         "voltage": null,
-                        "system":  null,
-                        "cycle":   null,
-                        "vib":     null,
-                        "notes":   null
+                        "system": null,
+                        "cycle": null,
+                        "vib": null,
+                        "notes": null
                     };
 
                     // Adding a value field to hold the input values for the custom popup screen.
                     if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.numericFields) {
                         tempResponseData.operationCustomPopup.numericFields.forEach( item => {
-                            item.value = '';
+                            item.value = ''
                         });
                     }
                     if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.textFields) {
                         tempResponseData.operationCustomPopup.textFields.forEach(item => {
-                            item.value = '';
+                            item.value = ''
                         });
                     }
 
@@ -97,11 +97,11 @@ export class SfeTestInspectCreateService {
         })
     }
 
-    getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
+    getStandardRemarkMemo(qryParms: { standardTextMtsn: any, businessUnit: any; }) {
         let parms: MemoRequestDTO = {
-            "rStatus":      'A',
-            "mtsn":         qryParms.standardTextMtsn,
-            "moduleType":   'G',
+            "rStatus": 'A',
+            "mtsn": qryParms.standardTextMtsn,
+            "moduleType": 'G',
             "businessUnit": qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu.
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
@@ -125,9 +125,8 @@ export class SfeTestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
-        this.angularDataService.copyAttachments(copyAttachmentsDTO)
-            .subscribe(result => {
-                resultAttachSettings.attachmentGrp = result;
+        this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
+                resultAttachSettings.attachmentGrp = result
             });
     }
 
@@ -194,11 +193,11 @@ export class SfeTestInspectCreateService {
             let userData: any = this.angularDataService.getUser().getUserData();
             if (setRetstReinspct === 'T') {
                 let parms: SerialReworkRequestDTO = {
-                    "serialNums":   serials,
-                    "partNumber":   dataObj.partNumber,
-                    "operation":    currentOperationInfo.operationCode,
+                    "serialNums": serials,
+                    "partNumber": dataObj.partNumber,
+                    "operation": currentOperationInfo.operationCode,
                     "businessUnit": userData.businessUnit,
-                    "stepOrder":    currentOperationInfo.stepOrder,
+                    "stepOrder": currentOperationInfo.stepOrder,
                     "stepOrderSub": currentOperationInfo.stepOrderSub
                 };
                 userData = '';
@@ -219,111 +218,111 @@ export class SfeTestInspectCreateService {
     getStandardRemarkColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "dataField":    'shortDesc'
+                "caption": lang['DESCRIPTION'],
+                "dataField": 'shortDesc'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang['BUSINESS_UNIT'],
-                "dataField":    'businessUnit'
+                "caption": lang['BUSINESS_UNIT'],
+                "dataField": 'businessUnit'
             }
         ];
     }
-    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any; snSetup?: any; }): TipGridColumn[] {
+    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any, snSetup?: any; }): TipGridColumn[] {
         let data = dataObject.defectCodeList;
         return [
             {
                 "alignment": "center",
                 "dataField": 'defectCode',
                 "lookup":    {
-                    "dataSource":  data,
-                    "valueExpr":   'defectCode',
+                    "dataSource": data,
+                    "valueExpr": 'defectCode',
                     "displayExpr": 'defectCode'
                 },
-                "caption":      'Defect Code',
+                "caption": 'Defect Code',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = options.data.defectCode;
                 }
             }, {
                 "alignment": "center",
                 "dataField": 'defectQty',
-                "dataType":  'number',
-                "caption":   'Defect Qty'
+                "dataType": 'number',
+                "caption": 'Defect Qty'
             }, {
-                "alignment":    "center",
-                "dataField":    'refDesignator',
-                "caption":      'Ref Designator',
+                "alignment": "center",
+                "dataField": 'refDesignator',
+                "caption": 'Ref Designator',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'partNumber',
-                "caption":      'Part Number',
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption": 'Part Number',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'ncRequired',
-                "caption":      'Defect Code NC Required',
+                "alignment": "center",
+                "dataField": 'ncRequired',
+                "caption": 'Defect Code NC Required',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'boolean'
+                "cssClass": 'readonly',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'isNcRequired',
-                "caption":      'NC Required',
+                "alignment": "center",
+                "dataField": 'isNcRequired',
+                "caption": 'NC Required',
                 "allowEditing": false,
-                "dataType":     'boolean',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'failChainRequired',
-                "caption":      'Require Fail Chain',
+                "alignment": "center",
+                "dataField": 'failChainRequired',
+                "caption": 'Require Fail Chain',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'boolean'
+                "cssClass": 'readonly',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'serialNumber',
-                "caption":      'Serial Number',
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption": 'Serial Number',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentSnValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentSnValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'lotCode',
-                "caption":      'Lot Code',
+                "alignment": "center",
+                "dataField": 'lotCode',
+                "caption": 'Lot Code',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentLotValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentLotValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'heatCode',
-                "caption":      'Heat Code',
+                "alignment": "center",
+                "dataField": 'heatCode',
+                "caption": 'Heat Code',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'dateCode',
-                "caption":      'Date Code',
+                "alignment": "center",
+                "dataField": 'dateCode',
+                "caption": 'Date Code',
                 "cellTemplate": function (container, options) {
                     $(container)[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentDateValidate === 'D' ? false !: true;
             },
             {
-                "alignment":    "center",
-                "dataField":    'supplier',
-                "caption":      'Supplier',
+                "alignment": "center",
+                "dataField": 'supplier',
+                "caption": 'Supplier',
                 "calculateCellValue":  (data) => {
                     return (data.supplier) ? data.supplier.toUpperCase() : "";
                 },

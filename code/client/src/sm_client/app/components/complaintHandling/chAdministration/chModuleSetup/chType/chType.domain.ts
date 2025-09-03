@@ -22,41 +22,41 @@ export type ChTypeDomainEventTypes =
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    isScreenReadOnly: boolean;
-    savedIsScreenReadOnly: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecord: ChType;
-    currentSelectedRecordOriginalData: ChType;
-    chTypeGridOriginalData: ChType[];
-    chTypeGridData: ChType[];
-    chTypeGridResults: ChType[];
-    chTypeFilterValue: string;
-    savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: ChType;
-    savedChTypeGridOriginalData: ChType[];
-    savedChTypeGridData: ChType[];
-    savedChTypeGridResults: ChType[];
-    savedChTypeFilterValue: string;
-    showHistory: boolean;
-    memoTextEdited: boolean;
-    sourceCodes: string[];
-    customerTypesDetails: string[];
-    eventLocations: string[];
-    ncTypes: string[];
-    customerTypesMap: ChCustomerType;
-    customerTypesMapByType: any;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    saveDataWarningModalActive: boolean;
-    localizationService: LocalizationService;
-    chTypeListGridDataSource: TipGridDataSource<ChType>
-    firstLoad: boolean;
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    isScreenReadOnly: boolean,
+    savedIsScreenReadOnly: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecord: ChType,
+    currentSelectedRecordOriginalData: ChType,
+    chTypeGridOriginalData: ChType[],
+    chTypeGridData: ChType[],
+    chTypeGridResults: ChType[],
+    chTypeFilterValue: string,
+    savedCurrentRecordIndex: number,
+    savedCurrentSelectedRecord: ChType,
+    savedChTypeGridOriginalData: ChType[],
+    savedChTypeGridData: ChType[],
+    savedChTypeGridResults: ChType[],
+    savedChTypeFilterValue: string,
+    showHistory: boolean,
+    memoTextEdited: boolean,
+    sourceCodes: string[],
+    customerTypesDetails: string[],
+    eventLocations: string[],
+    ncTypes: string[],
+    customerTypesMap: ChCustomerType,
+    customerTypesMapByType: any,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    saveDataWarningModalActive: boolean,
+    localizationService: LocalizationService,
+    chTypeListGridDataSource: TipGridDataSource<ChType>,
+    firstLoad: boolean,
     chTypeListGridState: any;
     
     constructor() {
@@ -105,7 +105,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
                 "useEmailForCh": 'T',
                 "notiTempltWarnUser": 'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
-                "notiTempltReassigned": 'Default CH Notification Template',
+                "notiTempltReassigned": 'Default CH Notification Template'
             }
         };
     }

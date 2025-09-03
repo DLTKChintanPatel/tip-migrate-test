@@ -76,13 +76,13 @@ const routes: Routes = [
         path: 'code-usage',
         loadChildren: () => import('./chCodeUsage/chCodeUsage-routing.module').then(m => m.ChCodeUsageRoutingModule)
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: []
 })
 export class ChTypeRoutingModule {
   

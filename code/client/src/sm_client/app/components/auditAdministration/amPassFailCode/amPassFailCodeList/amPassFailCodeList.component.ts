@@ -21,15 +21,15 @@ import { AmPfCodes } from 'src/sm_client/app/common/dataservice/domain/amPfCodes
     imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmPassFailCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amPassFailCodeListService: AmPassFailCodeListService;
-    domain: AmPassFailCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    amPassFailCodeListService: AmPassFailCodeListService,
+    domain: AmPassFailCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<AmPfCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amPassFailCodeListService: AmPassFailCodeListService, angularDataService: AngularDataService,
-        amPassFailCodeDomain: AmPassFailCodeDomain, 
+        amPassFailCodeDomain: AmPassFailCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPassFailCodeList", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 

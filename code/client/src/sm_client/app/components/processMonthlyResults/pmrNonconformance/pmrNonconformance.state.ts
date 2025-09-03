@@ -8,12 +8,12 @@ import {PmrNonconformance} from "./pmrNonconformance.component";
 
     name: "app.processmonthlyresults.pmrnonconformance",
     url: "/pmrnonconformance",
-    component: PmrNonconformance,
+    component: PmrNonconformance
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {PmrNonconformance} from "./pmrNonconformance.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/pmrnonconformance'])
+// this.router.navigate(['/pmrnonconformance']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('PmrNonconformance')])
+// this.router.navigate([this.navigationService.getRouteForState('PmrNonconformance')]);

@@ -33,7 +33,7 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
   }
 ]),
         RiCommodityToCommonCrit
-    ],
+    ]
 })
 class RiCommodityToCommonCritModule { }
 

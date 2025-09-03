@@ -16,7 +16,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsCodeUsage extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 

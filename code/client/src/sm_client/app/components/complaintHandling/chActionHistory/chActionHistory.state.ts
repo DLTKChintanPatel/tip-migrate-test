@@ -12,7 +12,7 @@ import { ChActionHistoryComponent } from "./chActionHistory.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChActionHistoryComponent } from "./chActionHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chactionhistory'])
+// this.router.navigate(['/chactionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chActionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('chActionHistory')]);

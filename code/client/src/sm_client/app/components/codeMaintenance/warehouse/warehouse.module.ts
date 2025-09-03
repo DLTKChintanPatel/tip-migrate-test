@@ -26,7 +26,7 @@ import { WarehouseFormViewModule } from './warehouseFormView/warehouseFormView.m
         WarehousePartNumberModule,
         WarehouseFormViewModule,
         Warehouse
-    ],
+    ]
 })
 
 export class WarehouseModule {};

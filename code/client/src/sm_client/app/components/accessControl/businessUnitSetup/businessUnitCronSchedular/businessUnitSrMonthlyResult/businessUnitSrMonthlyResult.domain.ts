@@ -10,7 +10,7 @@ type EventType = "INITIALIZE_SR_MONTHLY_RESULT_CRON" | "SAVE_SR_MONTHLY_RESULT_C
 })
 export class BusinessUnitSrMonthlyResultDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    recordEdited: boolean;
+    recordEdited: boolean,
     agentData: AgentInfoDTO;
 
     constructor() {

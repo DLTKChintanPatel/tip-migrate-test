@@ -8,7 +8,7 @@ import { CmTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CmProcessingService {
     constructor(public angularDataService: AngularDataService) { }
@@ -28,187 +28,187 @@ export class CmProcessingService {
     getCmProcessingGridColumns(self, lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "partNumberTemplate",
+                "cellTemplate": "partNumberTemplate"
             },
             {
                 "alignment": 'center',
-                "minWidth":  120,
-                "dataType":  'string',
+                "minWidth": 120,
+                "dataType": 'string',
                 "dataField": 'oldRev',
-                "caption":   lang['OLD_REVISION'],
+                "caption": lang['OLD_REVISION']
             },
             {
                 "alignment": 'center',
-                "minWidth":  120,
-                "dataType":  'string',
+                "minWidth": 120,
+                "dataType": 'string',
                 "dataField": 'newRev',
-                "caption":   lang['NEW_REVISION'],
+                "caption": lang['NEW_REVISION']
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'dmNum',
-                "caption":      lang['DM_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'dmNum',
+                "caption": lang['DM_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "dmNumberTemplate",
+                "cellTemplate": "dmNumberTemplate"
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'dmStatus',
-                "caption":      lang['DM_STATUS'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'dmStatus',
+                "caption": lang['DM_STATUS'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'docRev',
-                "caption":      lang['DM_REVISION'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'docRev',
+                "caption": lang['DM_REVISION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    "dmCategoryCode",
-                "caption":      lang['DM_CATEGORY_CODE'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": "dmCategoryCode",
+                "caption": lang['DM_CATEGORY_CODE'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    "changeClassification",
-                "caption":      lang['CHANGE_CLASSIFICATION'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": "changeClassification",
+                "caption": lang['CHANGE_CLASSIFICATION'],
                 "lookup":       {
-                    "dataSource":  self.cmRecord.changeClassificationList,
-                    "valueExpr":   "id",
+                    "dataSource": self.cmRecord.changeClassificationList,
+                    "valueExpr": "id",
                     "displayExpr": "name"
                 }
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    "category",
-                "caption":      lang['CATEGORY_CODE'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": "category",
+                "caption": lang['CATEGORY_CODE'],
                 "lookup":       {
-                    "dataSource":  self.cmRecord.categoryList,
-                    "valueExpr":   "id",
+                    "dataSource": self.cmRecord.categoryList,
+                    "valueExpr": "id",
                     "displayExpr": "name"
                 }
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    "changeDisposition",
-                "caption":      lang['CHANGE_DISPOSITION'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": "changeDisposition",
+                "caption": lang['CHANGE_DISPOSITION'],
                 "lookup":        {
-                    "dataSource":  self.cmRecord.changeDispositionList,
-                    "valueExpr":   "id",
+                    "dataSource": self.cmRecord.changeDispositionList,
+                    "valueExpr": "id",
                     "displayExpr": "name"
                 }
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataType":     'string',
-                "dataField":    'changeEffectivity',
-                "caption":      lang['CHANGE_EFFECTIVITY']
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataType": 'string',
+                "dataField": 'changeEffectivity',
+                "caption": lang['CHANGE_EFFECTIVITY']
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'ncNum',
-                "caption":      lang['NC_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'ncNum',
+                "caption": lang['NC_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "ncNumberTemplate",
+                "cellTemplate": "ncNumberTemplate"
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'ncStatus',
-                "caption":      lang['NC_STATUS'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'ncStatus',
+                "caption": lang['NC_STATUS'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'caNum',
-                "caption":      lang['CA_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'caNum',
+                "caption": lang['CA_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "caNumberTemplate",
+                "cellTemplate": "caNumberTemplate"
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'caStatus',
-                "caption":      lang['CA_STATUS'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'caStatus',
+                "caption": lang['CA_STATUS'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'chNum',
-                "caption":      lang['CH_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'chNum',
+                "caption": lang['CH_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "chNumberTemplate",
+                "cellTemplate": "chNumberTemplate"
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'chStatus',
-                "caption":      lang['CH_STATUS'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'chStatus',
+                "caption": lang['CH_STATUS'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'cmNum',
-                "caption":      lang['CM_NUMBER'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'cmNum',
+                "caption": lang['CM_NUMBER'],
                 "allowEditing": false,
-                "cellTemplate": "cmNumberTemplate",
+                "cellTemplate": "cmNumberTemplate"
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'cmStatus',
-                "caption":      lang['CM_STATUS'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'cmStatus',
+                "caption": lang['CM_STATUS'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
-                "dataType":     'date',
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "minWidth": 120,
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
     }

@@ -29,7 +29,7 @@ import { FormsModule } from "@angular/forms";
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ProcedureToCommonRelation
-    ],
+    ]
 })
 class ProcedureToCommonRelationModule { }
 

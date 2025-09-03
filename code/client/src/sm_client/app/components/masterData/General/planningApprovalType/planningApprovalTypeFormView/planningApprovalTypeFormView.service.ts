@@ -44,7 +44,7 @@ export class PlanningApprovalTypeFormViewService {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption": lang.ASSIGN_ORDER,
-                'dataType': 'number',
+                'dataType'!: 'number';
                 "allowEditing": true,
                 "editorOptions": {
                     "min": -9999999999,
@@ -57,7 +57,7 @@ export class PlanningApprovalTypeFormViewService {
                 "caption": lang.APPROVAL_GROUP,
                 "allowEditing": true,
                 "cellTemplate": "approvalGroupViewTemplate",
-                "editCellTemplate": "approvalGroupEditTemplate",
+                "editCellTemplate": "approvalGroupEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -72,8 +72,8 @@ export class PlanningApprovalTypeFormViewService {
                 "caption": lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass": 'readonly',
-                'dataType': 'datetime',
-                "format": 'MM/dd/yyyy hh:mm a',
+                'dataType'!: 'datetime';
+                "format": 'MM/dd/yyyy hh:mm a'
             },
             {
                 "alignment": 'center',

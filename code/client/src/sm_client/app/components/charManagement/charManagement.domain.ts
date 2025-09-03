@@ -27,41 +27,41 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CharManagementDomainEventTypes = DomainEventTypes | 'SAVE_RECORD' | 'RECORD_CHANGED';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CharManagementDomain extends EventQueueService<CharManagementDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCharMangMentQueryDTO, CharManagementDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCharMangMentQueryDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCharMangMentQueryDTO;
-    originalGridData: (GCharMangMentQueryDTO) [];
-    newRecord: boolean;
-    queryData: CharManagementQueryType; //Add properties, or create a separate type for queryData
-    userData: CharManagementQueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCharMangMentQueryDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCharMangMentQueryDTO,
+    originalGridData: (GCharMangMentQueryDTO) [],
+    newRecord: boolean,
+    queryData: CharManagementQueryType; //Add properties, or create a separate type for queryData;
+    userData: CharManagementQueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     mapSource: DataSource<GCharMangMentQueryDTO, GCharMangMentQueryDTO>;
-    fileRef: File;
-    charManagementRecord: GCharMangMentQueryDTO;
-    originalSelectedRecord: GCharMangMentQueryDTO;
+    fileRef: File,
+    charManagementRecord: GCharMangMentQueryDTO,
+    originalSelectedRecord: GCharMangMentQueryDTO,
     findFormLoaded: {};
-    isDeletingOrReactivating: boolean;
-    isReactivating: boolean;
-    userHasEditAccess: boolean;
-    bubbleList: GCharMngmntBubbles[];
-    updatedBubbleList: GCharMngmntBubbles[];
-    tesseractWorker: Tesseract.Worker;
-    ipSetup: IpSetup;
-    riSetup: RiSetup;
-    exporting: boolean;
-    loadCounter: number;
-    segmentsDetected: boolean;
-    activePartNumRelList: GCharMngmntPartNumRel[];
+    isDeletingOrReactivating: boolean,
+    isReactivating: boolean,
+    userHasEditAccess: boolean,
+    bubbleList: GCharMngmntBubbles[],
+    updatedBubbleList: GCharMngmntBubbles[],
+    tesseractWorker: Tesseract.Worker,
+    ipSetup: IpSetup,
+    riSetup: RiSetup,
+    exporting: boolean,
+    loadCounter: number,
+    segmentsDetected: boolean,
+    activePartNumRelList: GCharMngmntPartNumRel[],
     charMngmntAllBubbles: GCharMngmntBubbles[];
     
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -71,7 +71,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    charManagementListGridData: any;
+    charManagementListGridData: any,
     formViewScope: CharManagementFormView;
 
     constructor () {
@@ -236,11 +236,11 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 
@@ -250,5 +250,5 @@ export interface CharManagementQueryType extends CharManagementQueryRequestDTO {
     siteCodeList?: string[];
     active?: boolean,
     usingChildren?: boolean,
-    charManagementStatus?: string,
+    charManagementStatus?: string
 }

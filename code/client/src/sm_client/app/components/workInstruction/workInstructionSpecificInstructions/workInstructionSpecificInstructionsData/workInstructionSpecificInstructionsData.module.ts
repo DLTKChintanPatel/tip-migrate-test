@@ -39,7 +39,7 @@ import { EditorModule } from "@tinymce/tinymce-angular";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkInstructionSpecificInstructionsDataComponent
-    ],
+    ]
 })
 class WorkInstructionSpecificInstructionDataModule {};
 

@@ -22,9 +22,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class FederalSupplyCode extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FederalSupplyCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FederalSupplyCodeDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,8 +51,7 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -65,14 +64,13 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":             false,
-            "fedSupplyCode":     this.domain.currentSelectedRecord.fedSupplyCode,
+            "isNew": false,
+            "fedSupplyCode": this.domain.currentSelectedRecord.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.currentSelectedRecord.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
-            "status":            isReactivating ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "status": isReactivating ? "A" : "I"
         };
-        this.federalSupplyCodeService.deleteFederalSupplyCode(params)
-            .subscribe(data => {
+        this.federalSupplyCodeService.deleteFederalSupplyCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

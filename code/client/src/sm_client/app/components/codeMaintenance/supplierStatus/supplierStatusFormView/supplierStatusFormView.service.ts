@@ -7,7 +7,7 @@ import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/datas
 import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCreateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class SupplierStatusFormViewService {
@@ -18,17 +18,17 @@ export class SupplierStatusFormViewService {
     }
 
     getIntegratedInterfaceInformation(params: InterfaceProfileRequestDTO) {
-        return this.angularDataService.getInterFaceProfile(params)
+        return this.angularDataService.getInterFaceProfile(params);
             .pipe(map(response => response.body));
     }
 
     updateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-        return this.angularDataService.updateSupplierStatus(params)
+        return this.angularDataService.updateSupplierStatus(params);
             .pipe(map(response => response.body));
     }
 
     createSupplierStatus(params: SupplierStatusCreateRequestDTO) {
-        return this.angularDataService.createSupplierStatus(params)
+        return this.angularDataService.createSupplierStatus(params);
             .pipe(map(response => response.body));
     }
 }

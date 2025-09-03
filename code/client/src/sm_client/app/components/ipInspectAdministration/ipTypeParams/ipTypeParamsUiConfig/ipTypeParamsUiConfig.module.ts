@@ -25,7 +25,7 @@ import { IpTypeParamsUiConfigIdentModule } from './ipTypeParamsUiConfigIdent/ipT
         IpTypeParamsUiConfigCreateModule,
         IpTypeParamsUiConfigIdentModule,
         IpTypeParamsUiConfig
-    ],
+    ]
 })
 class IpTypeParamsUiConfigModule { }
 

@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetClassificationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetClassificationDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -47,11 +47,11 @@ export class AssetClassificationQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolClass":     this.domain.userData.toolClass,
+            "toolClass": this.domain.userData.toolClass,
             "toolClassDesc": this.domain.userData.toolClassDesc,
-            "status":        this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "status":        this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.assetClassificationQueryService.listAssetClassification(params)
             .subscribe( data => {

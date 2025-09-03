@@ -28,17 +28,17 @@ import * as lodash from 'lodash';
         FormsModule
     ]})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snProcessReportTypeListService: SnProcessReportTypeListService;
-    domain: SnProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[]
+    snProcessReportTypeListService: SnProcessReportTypeListService,
+    domain: SnProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    snProcessReportTypeGridHelper: GridHelper;
+    snProcessReportTypeGridHelper: GridHelper,
     snProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,
@@ -77,8 +77,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     getSnProcessReportTypeList() {
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
-            this.snProcessReportTypeListService.getSnProcReportTypeList()
-                .subscribe(data => {
+            this.snProcessReportTypeListService.getSnProcReportTypeList().subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -102,7 +101,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -115,7 +114,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.snProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -126,10 +125,10 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
             superOnContentReady(e);
             this.snProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.snProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.snProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
