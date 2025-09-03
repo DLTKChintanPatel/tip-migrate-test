@@ -12,7 +12,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 @Component({
   selector: 'tip-condition-format-list',
   templateUrl: './tip-condition-format-list.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule
@@ -101,7 +101,7 @@ export class TipConditionFormatListComponent {
         }
     }
 
-    editCondition(condition: ConditionalFormatItem, type: ConditionEditType): void {
+    editCondition(condition: ConditionalFormatItem; type: ConditionEditType): void {
         this.edit.emit({"condition": condition, "type": type});
     }
     

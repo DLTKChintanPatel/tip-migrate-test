@@ -34,7 +34,7 @@ export type EmailDataType = {
 @Component({
   selector: 'tip-email-report',
   templateUrl: './tip-email-report.component.html',
-  standalone: true,
+  standalone: true;
   imports: [
     FormsModule
   ]

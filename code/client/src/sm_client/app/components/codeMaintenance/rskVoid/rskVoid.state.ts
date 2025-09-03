@@ -6,8 +6,8 @@
 /*
 import {RskVoid} from './rskVoid.component';
 
-  name: "app.rskvoid",
-  url: "/rskvoid",
+  name: "app.rskvoid";
+  url: "/rskvoid";
   component: RskVoid,
   abstract: true
 };*/

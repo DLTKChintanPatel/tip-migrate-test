@@ -24,12 +24,12 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 })
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeFormViewService: ProcessCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: ProcessCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    processCodeFormViewService: ProcessCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: ProcessCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
@@ -52,16 +52,16 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
 
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'F',
-                appliesToIp: 'F',
-                appliesToRi: 'F',
-                appliesToNc: 'F',
-                appliesToCa: 'F',
-                appliesToDm: 'F',
-                appliesToSr: 'F',
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: 'F';
+                appliesToIp: 'F';
+                appliesToRi: 'F';
+                appliesToNc: 'F';
+                appliesToCa: 'F';
+                appliesToDm: 'F';
+                appliesToSr: 'F';
+                appliesToNcCreate: "F";
+                appliesToNcIdent: "F";
                 customerApproval: "N/A"
             };
         }
@@ -133,13 +133,13 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToIp: "F",
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
-                appliesToSr: "F",
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: "F";
+                appliesToCa: "F";
+                appliesToIp: "F";
+                appliesToNcCreate: "F";
+                appliesToNcIdent: "F";
+                appliesToSr: "F";
                 customerApproval: "N/A"
             };
         });

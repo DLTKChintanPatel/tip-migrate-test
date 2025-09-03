@@ -13,10 +13,10 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 export class ItemMasterCommonController extends BaseComponentController {
-    domain: ItemMasterDomain,
-    receiving: boolean,
-    isFromUIConfig: boolean,
-    uiConfig: AcItemMasterUiConfig,
+    domain: ItemMasterDomain;
+    receiving: boolean;
+    isFromUIConfig: boolean;
+    uiConfig: AcItemMasterUiConfig;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     uiConfigPromise: Promise<void>;
 
@@ -197,42 +197,42 @@ export class ItemMasterCommonController extends BaseComponentController {
     getMslLevelObjectArray(): any {
         return [
             {   
-                id: '',
-                name: '',
+                id: '';
+                name: '';
                 toString: function() {
                     return '';
                   }
             },
             {
-                id: '1',
+                id: '1';
                 name: '1'
             },
             {
-                id: '2',
+                id: '2';
                 name: '2'
             },
             {
-                id: '3',
+                id: '3';
                 name: '3'
             },
             {
-                id: '3a',
+                id: '3a';
                 name: '3a'
             },
             {
-                id: '4',
+                id: '4';
                 name: '4'
             },
             {
-                id: '5',
+                id: '5';
                 name: '5'
             },
             {
-                id: '5a',
+                id: '5a';
                 name: '5a'
             },
             {
-                id: '6',
+                id: '6';
                 name: '6'
             }];
     }
@@ -240,30 +240,30 @@ export class ItemMasterCommonController extends BaseComponentController {
     getPartTypeObjectArray(): any {
         return [
             {   
-                id: '',
-                name: '',
+                id: '';
+                name: '';
                 toString: function() {
                     return '';
                   }
             },
             {
-                id: 'DETAIL PART',
+                id: 'DETAIL PART';
                 name: 'DETAIL PART'
             },
             {
-                id: 'SUB-ASSEMBLY',
+                id: 'SUB-ASSEMBLY';
                 name: 'SUB-ASSEMBLY'
             },
             {
-                id: 'SOFTWARE',
+                id: 'SOFTWARE';
                 name: 'SOFTWARE'
             },
             {
-                id: 'STD CATALOG',
+                id: 'STD CATALOG';
                 name: 'STD CATALOG'
             },
             {
-                id: 'COTS',
+                id: 'COTS';
                 name: 'COTS'
             }];
     }

@@ -16,21 +16,21 @@ export type TransactionLogDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class TransactionLogDomain extends EventQueueService<TransactionLogDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, TransactionLogDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    customTabSettings: CustomTabInfoListSettings,
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    customTabSettings: CustomTabInfoListSettings;
     viewOnly: boolean;
 
     constructor () {
@@ -67,11 +67,11 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -178,7 +178,7 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

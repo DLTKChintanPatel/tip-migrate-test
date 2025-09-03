@@ -24,11 +24,11 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
-    defaultService: DefaultService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    defaultService: DefaultService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     inspTypeDfltOptions: { type: string; label: string; }[];
     recOrPartPriorOptions: { type: string; label: string; }[];
     sampMthdDfltOptions: { label: string; method: string; }[];

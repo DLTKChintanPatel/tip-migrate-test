@@ -58,7 +58,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        DxHtmlEditorModule,        FormsModule,
@@ -115,35 +115,35 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     focusId: string = "";
     dmProcessValid: any = {};
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dmTypeListGridConfig: TipGridConfig<DmType>,
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTypeListGridConfig: TipGridConfig<DmType>;
     dmTypeListGridData: DmType[] = [],
     inputElem: HTMLElement  = null,
-    isObsoleteFlag: boolean,
-    dmDocumentToKeywordList: DmDocumentToKeyword[],
-    documentObsoleteCommentModel: string,
-    createDm: any,
-    useSession: boolean,
-    attachedDocuments: AttachmentUploadDTO[],
-    documentNames: string[],
-    fileRefList: FileList,
-    disableSubmitBtn: boolean,
-    dmAttachGridContainer: string,
-    dmAttachGridData: AttachmentUploadDTO[],
-    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>,
-    createUpdated: boolean,
-    loginIdFindFormField: string,
+    isObsoleteFlag: boolean;
+    dmDocumentToKeywordList: DmDocumentToKeyword[];
+    documentObsoleteCommentModel: string;
+    createDm: any;
+    useSession: boolean;
+    attachedDocuments: AttachmentUploadDTO[];
+    documentNames: string[];
+    fileRefList: FileList;
+    disableSubmitBtn: boolean;
+    dmAttachGridContainer: string;
+    dmAttachGridData: AttachmentUploadDTO[];
+    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
+    createUpdated: boolean;
+    loginIdFindFormField: string;
     reassign: {"loginId"?: string, "emailId"?: string};
-    goToApprovals: boolean,
-    documentReverseCommentModel: string,
-    errorMessageShow: boolean,
-    documentReassignCommentModel: string,
-    promptForCommentsReassign: boolean,
-    thisContext: any,
-    documentReversalCommentModel: string,
-    documentReversalAskComments: boolean,
-    errorShowForEmail: boolean,
-    errorShow: boolean,
+    goToApprovals: boolean;
+    documentReverseCommentModel: string;
+    errorMessageShow: boolean;
+    documentReassignCommentModel: string;
+    promptForCommentsReassign: boolean;
+    thisContext: any;
+    documentReversalCommentModel: string;
+    documentReversalAskComments: boolean;
+    errorShowForEmail: boolean;
+    errorShow: boolean;
     reassignFindFormField: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {
@@ -547,8 +547,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             let fileObj: File = this.fileRefList.item(i);
             this.documentNames.push(fileObj.name);
             this.attachedDocuments.push({
-                "file": fileObj,
-                "filename": fileObj.name,
+                "file": fileObj; "filename": fileObj.name,
                 "documentStoredAs": "P",
                 "businessUnit": this.userData.businessUnit
             });
@@ -594,7 +593,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let promise = defer.promise();
         let uploadDefer = $.Deferred();
 
-        return upload(start, end, temp_end, content, uploading_file).then(content => {
+        return upload(start; end, temp_end, content, uploading_file).then(content => {
             attachmentUploadDTO.document = window.btoa(content);
             this.attachedDocuments.push(attachmentUploadDTO);
             this.documentNames.push(attachmentUploadDTO.filename);
@@ -817,7 +816,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                 this.domain.saveDataDisable = true;
                                 this.domain.makeDmCopy();
                                 if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                    this.listGridSelect(this.domain.selectedListRow, false, true);
+                                    this.listGridSelect(this.domain.selectedListRow; false, true);
                                 } else {
                                     this.listGridSelect(this.domain.selectedListRow, true, true);
                                 }
@@ -992,7 +991,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.reassignFindFormField = "owner";
             let supplierRestObj: any = this.getSupplieRestObj();
             this.domain.reassignFindFormSettings = {
-                fromModule: "DM_OWNER",
+                fromModule: "DM_OWNER";
                 context: this
             }
             this.domain.reassignFindForm.loadComponent().then(element => {
@@ -1552,10 +1551,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.reassignFindFormField = "assignee";
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
-            fromModule: "DM",
-            parentType: "DM",
-            showCCLoginFld: false,
-            supplierRestObj: supplierRestObj,
+            fromModule: "DM";
+            parentType: "DM";
+            showCCLoginFld: false;
+            supplierRestObj: supplierRestObj;
             context: this.thisContext
         }
         this.domain.reassignFindForm.loadComponent().then(element => {
@@ -1574,7 +1573,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     emailIdFindForm(): void {
         this.domain.reassignFindFormSettings = {
-            context: this,
+            context: this;
             fromModule: "DM_REASSIGN_CC"
         };
 
@@ -1668,8 +1667,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     
     drilldownAssignedTo(): void {
         this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.dmData.dmRecord.whoResp,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.domain.dmData.dmRecord.whoResp;
             businessUnit: this.userData.businessUnit
         });
     }

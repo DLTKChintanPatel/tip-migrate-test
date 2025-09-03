@@ -6,8 +6,8 @@
 /*
 import {AssetInventoryQuery} from './assetInventoryQuery.component';
 
-  name: "app.assetinventory.assetinventoryquery",
-  url: "/assetinventoryquery",
+  name: "app.assetinventory.assetinventoryquery";
+  url: "/assetinventoryquery";
   component: AssetInventoryQuery
 };*/
 

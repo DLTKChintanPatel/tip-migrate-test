@@ -23,11 +23,11 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
     ]    
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    causeCodeList: GCauseCodes[],
-    dispositionCodeList: GDispCodes[],
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    causeCodeList: GCauseCodes[];
+    dispositionCodeList: GDispCodes[];
     processCodeList: GProcessCode[];
 
     constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -95,7 +95,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                             for (let i = 0; i < this.causeCodeList.length; i++) {
                                 this.causeCodeList[i].causeLongDesc = this.causeCodeList[i].causeCode + " - " + this.causeCodeList[i].causeLongDesc;
                             }
-                            this.causeCodeList.push({ "causeCode": "", "causeLongDesc": "" });
+                            this.causeCodeList.push({ "causeCode": ""; "causeLongDesc": "" });
                         }
                     }
                 } );
@@ -121,7 +121,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                             for (let i = 0; i < this.dispositionCodeList.length; i++) {
                                 this.dispositionCodeList[i].disLongDesc = this.dispositionCodeList[i].disCode + " - " + this.dispositionCodeList[i].disLongDesc;
                             }
-                            this.dispositionCodeList.push({ "disCode": "", "disLongDesc": "" });
+                            this.dispositionCodeList.push({ "disCode": ""; "disLongDesc": "" });
                         }
                     }
                 } );
@@ -141,7 +141,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                         for (let i = 0; i < this.processCodeList.length; i++) {
                             this.processCodeList[i].processDesc = this.processCodeList[i].processCode + " - " + this.processCodeList[i].processDesc;
                         }
-                        this.processCodeList.push({ "processCode": "", "processDesc": "" });
+                        this.processCodeList.push({ "processCode": ""; "processDesc": "" });
                     }
                 } );
         }

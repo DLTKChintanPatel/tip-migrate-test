@@ -31,16 +31,16 @@ import * as lodash from 'lodash';
         GridComponent,        FormsModule
     ],  })
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
-    projectListService: ProjectListService,
-    projectListGridContainer: string,
-    projectListGenericName: string,
-    originalGridData: any[],
-    originalGridDataSource: TipGridDataSource<any>,
-    domain: ProjectDomain,
-    projectListGridConfig: TipGridConfig<any>,
-    projectGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
+    projectListService: ProjectListService;
+    projectListGridContainer: string;
+    projectListGenericName: string;
+    originalGridData: any[];
+    originalGridDataSource: TipGridDataSource<any>;
+    domain: ProjectDomain;
+    projectListGridConfig: TipGridConfig<any>;
+    projectGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;

@@ -9,7 +9,7 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
   providedIn: 'root'
 })
 export class TitleOccupationDetailsService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

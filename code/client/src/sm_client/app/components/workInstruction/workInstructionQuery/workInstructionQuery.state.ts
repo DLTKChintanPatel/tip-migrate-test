@@ -7,11 +7,11 @@
 'use strict';
 import { WorkInstructionQueryComponent } from "./workInstructionQuery.component";
 
-  name: "app.workinstruction.workinstructionquery",
-  url: "/workInstructionQuery",
+  name: "app.workinstruction.workinstructionquery";
+  url: "/workInstructionQuery";
   component: WorkInstructionQueryComponent,
   params: {
-    module: null,
+    module: null;
     data: null
   }
 };*/

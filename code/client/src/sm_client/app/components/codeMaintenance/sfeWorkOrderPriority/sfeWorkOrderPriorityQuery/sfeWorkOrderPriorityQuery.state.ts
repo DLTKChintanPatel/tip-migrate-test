@@ -6,8 +6,8 @@
 /*
 import {SfeWorkOrderPriorityQuery} from './sfeWorkOrderPriorityQuery.component';
 
-  name: "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery",
-  url: "/sfeworkorderpriorityquery",
+  name: "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery";
+  url: "/sfeworkorderpriorityquery";
   component: SfeWorkOrderPriorityQuery
 };*/
 

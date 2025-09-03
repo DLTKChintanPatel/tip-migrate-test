@@ -41,11 +41,11 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
   ]
   })
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -137,14 +137,14 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
         }
 
         let params : RiPriorityByInspListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            receiverNum: this.domain.userData.receiverNum,
-            poNumber: this.domain.userData.poNumber,
-            lineNumber: this.domain.userData.lineNumber,
-            partNumber: this.domain.userData.partNumber,
-            supplier: this.domain.userData.supplier,
-            siteCode: this.domain.userData.siteCode,
-            inspPriority: this.domain.userData.inspPriority,
+            businessUnit: this.userData.businessUnit;
+            receiverNum: this.domain.userData.receiverNum;
+            poNumber: this.domain.userData.poNumber;
+            lineNumber: this.domain.userData.lineNumber;
+            partNumber: this.domain.userData.partNumber;
+            supplier: this.domain.userData.supplier;
+            siteCode: this.domain.userData.siteCode;
+            inspPriority: this.domain.userData.inspPriority;
             inspStatus: this.domain.userData.inspStatus
         };
         this.riPriorityByInspectionQueryService.getRiPriorityByInspList(params).subscribe(data =>{
@@ -178,7 +178,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     validateSupplierAndGetSiteCodes() {
         if (this.domain.userData && this.domain.userData.supplier) {
             let params : SupplierNameRequestDTO = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit;
                 supplier: this.domain.userData.supplier
             };
             this.riPriorityByInspectionQueryService.getSupplierName(params).subscribe(data => {

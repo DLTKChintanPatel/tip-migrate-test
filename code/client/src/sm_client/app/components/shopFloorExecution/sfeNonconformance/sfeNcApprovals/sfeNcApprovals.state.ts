@@ -6,8 +6,8 @@
 /*
 import { NcApprovalsComponent } from "../../../nonconformance/ncApprovals/ncApprovals.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfencapprovals',
-  url:  '/sfencapprovals',
+  name: 'app.shopfloorexecution.sfenonconformance.sfencapprovals';
+  url:  '/sfencapprovals';
   component: NcApprovalsComponent
 };*/
 

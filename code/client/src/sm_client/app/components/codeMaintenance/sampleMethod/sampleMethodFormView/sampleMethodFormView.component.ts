@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleMethodFormViewService: SampleMethodFormViewService,
-    angularDataService: AngularDataService,
-    domain: SampleMethodDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSampleMethodRecord: GSamplePlansDTO,
-    record: GSamplePlansDTO,
-    vari: any[],
+    sampleMethodFormViewService: SampleMethodFormViewService;
+    angularDataService: AngularDataService;
+    domain: SampleMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSampleMethodRecord: GSamplePlansDTO;
+    record: GSamplePlansDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -76,7 +76,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 samplForIpTrace: this.record.samplForIpTrace == null ? 'F' !: this.record.samplForIpTrace;
                 businessUnit: this.userData.businessUnit
             },
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             businessUnit: this.userData.businessUnit
         };
         this.sampleMethodFormViewService.saveOrUpdateSampleMethod(params).subscribe((data: any) => {

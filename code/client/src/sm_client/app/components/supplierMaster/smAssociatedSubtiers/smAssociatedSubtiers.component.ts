@@ -31,17 +31,17 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
     ]    
 })
 export class SmAssociatedSubtiersComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smAssociatedSubtiersGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smAssociatedSubtiersGridConfig: TipGridConfig<SubtierSupplierListItemDTO>,
-    smAssociatedSubtiersGridHelper: GridHelper,
-    smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[],
-    stateName: string,
-    performClickOk: any,
-    gridCanEdit: boolean,
-    userCanEdit: boolean,
-    isSmAssocSubViewOnly: boolean,
-    subtAdd: boolean,
+    smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smAssociatedSubtiersGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smAssociatedSubtiersGridConfig: TipGridConfig<SubtierSupplierListItemDTO>;
+    smAssociatedSubtiersGridHelper: GridHelper;
+    smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[];
+    stateName: string;
+    performClickOk: any;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmAssocSubViewOnly: boolean;
+    subtAdd: boolean;
     subtDel: boolean;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {

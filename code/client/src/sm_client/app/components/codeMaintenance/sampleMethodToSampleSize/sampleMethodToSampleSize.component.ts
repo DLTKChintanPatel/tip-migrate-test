@@ -21,7 +21,7 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
     ]
 })
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
-    domain: SampleMethodToSampleSizeDomain,
+    domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;
 
     constructor(sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain,

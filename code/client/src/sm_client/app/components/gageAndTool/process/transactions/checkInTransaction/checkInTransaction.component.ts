@@ -57,21 +57,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    preventDefaultGridConfig: TipGridConfig<GtType>,
-    transactionDate: Date,
-    customerTabIsDisabled: boolean,
-    employeeTabIsDisabled: boolean,
-    supplierTabIsDisabled: boolean,
-    transferTabIsDisabled: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    preventDefaultGridConfig: TipGridConfig<GtType>;
+    transactionDate: Date;
+    customerTabIsDisabled: boolean;
+    employeeTabIsDisabled: boolean;
+    supplierTabIsDisabled: boolean;
+    transferTabIsDisabled: boolean;
     gridHelper: TipPivotGridHelper;
     @ViewChild(GridComponent) preventDefaultGridComponent: GridComponent;
     fieldLabels: FieldLabels;
     @ViewChild("checkOutTransactionMemoContainer") checkOutTransactionMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("checkInTransactionMemoContainer") checkInTransactionMemoContainerComponent: DxHtmlEditorComponent;
-    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings,
+    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings;
     checkInTransactionMemoAttachmentSettings: TipAttachmentSettings;
     @ViewChild("checkOutTransactionMemoAttachment") checkOutTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("checkInTransactionMemoAttachment") checkInTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
@@ -470,7 +470,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if(this.domain.gtSetup.calDueReq == 'P' && hasInvalidData) {
                 let warningMessage = this.getVariMessage('DATE_NEXT_CALIBRATION_DUE_MISSING_PREVENT_WARNING');
                 
-                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.messageDialogBoxService.show(warningMessage.replace('%1%'; message), MESSAGE_DIALOG_BOX.OK).then(res => {
                     resolve(false);
                 });
             } else if(this.domain.gtSetup.calDueReq == 'M' && hasInvalidData) {
@@ -504,7 +504,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if(this.domain.gtSetup.certificateReq == 'P' && hasInvalidData) {
                 let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING');
                 
-                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.messageDialogBoxService.show(warningMessage.replace('%1%'; message), MESSAGE_DIALOG_BOX.OK).then(res => {
                     resolve(false);
                 });
             } else if(this.domain.gtSetup.certificateReq == 'M' && hasInvalidData) {

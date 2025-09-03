@@ -6,8 +6,8 @@
 /*
 import {SourceCodeQuery} from './sourceCodeQuery.component';
 
-  name: "app.codemaintenance.sourcecode.sourcecodequery",
-  url: "/sourcecodequery",
+  name: "app.codemaintenance.sourcecode.sourcecodequery";
+  url: "/sourcecodequery";
   component: SourceCodeQuery
 };*/
 

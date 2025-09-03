@@ -19,25 +19,25 @@ export type ProgramCodeDomainEventTypes =
 })
 
 export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventTypes, any> implements DomainInterface {
-    active: boolean,
+    active: boolean;
     queryData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         [key: string]: any;
     };
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: GProgramCode [],
-    gridDataResults: GProgramCode [],
-    programCodeGridState: any,
-    currentRecordIndex: number,
-    currentSelectedRecord: GProgramCode,
-    businessUnit: string,
-    viewOnly: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: GProgramCode [];
+    gridDataResults: GProgramCode [];
+    programCodeGridState: any;
+    currentRecordIndex: number;
+    currentSelectedRecord: GProgramCode;
+    businessUnit: string;
+    viewOnly: boolean;
     dataGrid: GridComponent;
     constructor () {
         super();

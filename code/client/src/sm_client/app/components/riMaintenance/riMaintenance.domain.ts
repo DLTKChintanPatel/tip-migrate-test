@@ -30,71 +30,71 @@ export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECO
 })
 
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
-    gridDataSource: TipGridDataSource<any>,
-    isScreenReadOnly: boolean,
-    riSetup: RiSetup,
-    riPwAdmin: any,
-    focusId: string,
+    gridDataSource: TipGridDataSource<any>;
+    isScreenReadOnly: boolean;
+    riSetup: RiSetup;
+    riPwAdmin: any;
+    focusId: string;
     savedDataConfirmMsgs:Array<string>[];;
-    allowViewEditInspections: boolean,
-    gridSettings: any,
-    queryCheckBoxData: any,
-    recordIsEdited: boolean,
-    subrecordIsEdited: boolean,
-    currentRIIndex: number,
-    firstRILoad: boolean,
-    isIdentificationTabEdited: boolean,
-    isTraceableCodesTabEdited: boolean,
-    displayLabelID: any,
-    suffixFocusId: string,
-    uiLayout: any,
-    isDateDetailTabEdited: boolean,
-    initiationCriteria: boolean,
-    previewCriteria: boolean,
-    firstRICriteriaLoad: boolean,
-    riMaintenanceListData: ReceivingInspectionRecordDTO[],
-    currentRiMaintenanceGridResults: ReceivingInspectionRecordDTO[],
-    currentSelectedRI: ReceivingInspectionRecordDTO,
-    RIIdentDeliveryDateDetailListData: any,
-    riIdentRec: any,
-    modifiedRiIdentRec: any,
-    drawRedBorderRiIdent: any,
-    actualCriteriaGridData: RICriteriaRecordDTO[],
-    RICriteriaListData: RICriteriaRecordDTO[],
-    currentRICriteriaGridResults: any,
-    currentSelectedRICriteria: any,
-    currentRICriteriaIndex: number,
-    currentRINonTraceableResultResults: any,
-    currentRINonTraceableResultRecord: any,
-    RINonTraceableResultData: any,
-    currentRINonTraceableResultIndex: number,
-    firstRINonTraceableResultLoad: boolean,
-    currentRITraceableResultResults: any,
-    currentRITraceableResultRecord: any,
-    RITraceableResultData: any,
-    firstRITraceableResultLoad: boolean,
-    currentRITraceableResultIndex: number,
-    allAttachmentBarSettings: any,
-    riCommentOld: any,
-    initiationData: any,
-    recordNew: boolean,
-    isFieldsReadOnly: boolean,
-    startMs: any,
-    dataGrid: GridComponent,
-    riMaintenanceListGridDataSource: TipGridDataSource<ReceivingInspectionRecordDTO>,
-    userData: any,
-    keyDataGrid: GridComponent,
-    RIPurchasingDetailsGrid: GridComponent,
-    riconfirmmodal: ElementRef,
-    riinspwarningmodal: ElementRef,
-    previewCriteriamodal: ElementRef,
-    modifyKeyDataModal: ElementRef,
-    purchasingDetails: ElementRef,
-    poLineTextAttachment: TipAttachmentBarComponent,
-    poLineTextHtmlEditorComponent: DxHtmlEditorComponent,
-    poLineHeaderTextAttachment: TipAttachmentBarComponent,
-    poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent,
-    clauseIdNotesTextAttachment: TipAttachmentBarComponent,
+    allowViewEditInspections: boolean;
+    gridSettings: any;
+    queryCheckBoxData: any;
+    recordIsEdited: boolean;
+    subrecordIsEdited: boolean;
+    currentRIIndex: number;
+    firstRILoad: boolean;
+    isIdentificationTabEdited: boolean;
+    isTraceableCodesTabEdited: boolean;
+    displayLabelID: any;
+    suffixFocusId: string;
+    uiLayout: any;
+    isDateDetailTabEdited: boolean;
+    initiationCriteria: boolean;
+    previewCriteria: boolean;
+    firstRICriteriaLoad: boolean;
+    riMaintenanceListData: ReceivingInspectionRecordDTO[];
+    currentRiMaintenanceGridResults: ReceivingInspectionRecordDTO[];
+    currentSelectedRI: ReceivingInspectionRecordDTO;
+    RIIdentDeliveryDateDetailListData: any;
+    riIdentRec: any;
+    modifiedRiIdentRec: any;
+    drawRedBorderRiIdent: any;
+    actualCriteriaGridData: RICriteriaRecordDTO[];
+    RICriteriaListData: RICriteriaRecordDTO[];
+    currentRICriteriaGridResults: any;
+    currentSelectedRICriteria: any;
+    currentRICriteriaIndex: number;
+    currentRINonTraceableResultResults: any;
+    currentRINonTraceableResultRecord: any;
+    RINonTraceableResultData: any;
+    currentRINonTraceableResultIndex: number;
+    firstRINonTraceableResultLoad: boolean;
+    currentRITraceableResultResults: any;
+    currentRITraceableResultRecord: any;
+    RITraceableResultData: any;
+    firstRITraceableResultLoad: boolean;
+    currentRITraceableResultIndex: number;
+    allAttachmentBarSettings: any;
+    riCommentOld: any;
+    initiationData: any;
+    recordNew: boolean;
+    isFieldsReadOnly: boolean;
+    startMs: any;
+    dataGrid: GridComponent;
+    riMaintenanceListGridDataSource: TipGridDataSource<ReceivingInspectionRecordDTO>;
+    userData: any;
+    keyDataGrid: GridComponent;
+    RIPurchasingDetailsGrid: GridComponent;
+    riconfirmmodal: ElementRef;
+    riinspwarningmodal: ElementRef;
+    previewCriteriamodal: ElementRef;
+    modifyKeyDataModal: ElementRef;
+    purchasingDetails: ElementRef;
+    poLineTextAttachment: TipAttachmentBarComponent;
+    poLineTextHtmlEditorComponent: DxHtmlEditorComponent;
+    poLineHeaderTextAttachment: TipAttachmentBarComponent;
+    poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
+    clauseIdNotesTextAttachment: TipAttachmentBarComponent;
     clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -108,15 +108,15 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     allAttachmentBarComponent: TipAttachmentBarComponent[];
 
     //Clause Code
-    currentClauseCodeIndex: number,
-    currentSelectedClauseCode: CommCodeClauseCodeRelationDTO,
-    riMaintenanceClauseCodeListData: CommCodeClauseCodeRelationDTO[],
+    currentClauseCodeIndex: number;
+    currentSelectedClauseCode: CommCodeClauseCodeRelationDTO;
+    riMaintenanceClauseCodeListData: CommCodeClauseCodeRelationDTO[];
     currentClauseCodeGridResults:CommCodeClauseCodeRelationDTO[];
 
     //Traceable Code
-    currentSelectedTraceableCode: RiTransact,
-    currentTraceableCodesGridResults: RiTransact[],
-    riMaintenanceTraceableCodesListData: RiTransact[],
+    currentSelectedTraceableCode: RiTransact;
+    currentTraceableCodesGridResults: RiTransact[];
+    riMaintenanceTraceableCodesListData: RiTransact[];
     currentTraceableCodesIndex : number;
     constructor() {
         super();

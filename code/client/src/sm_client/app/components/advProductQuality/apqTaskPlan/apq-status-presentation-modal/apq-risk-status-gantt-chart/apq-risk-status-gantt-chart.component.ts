@@ -37,21 +37,21 @@ export interface ApqGanttTask extends TipGanttTask {
     ]
 })
 export class ApqRiskStatusGanttChartComponent {
-    ganttContainer: string,
+    ganttContainer: string;
     chartVisible: boolean;
     enums = new Enums();
-    currentDbDate: Date,
+    currentDbDate: Date;
     parentIdxList: number[];
 
     @Input() lang: any;
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
-    apqRecordWithDetails: ApqProcessHeaderInfo,
-    apqTaskList: ApqTaskPlan[],
+    apqRecordWithDetails: ApqProcessHeaderInfo;
+    apqTaskList: ApqTaskPlan[];
     childTaskListMap: Map<number, ApqTaskPlan[]>;
-    ganttChartConfig: TipGanttConfig,
-    startDateOfRange: Date,
-    completionDateOfRange: Date,
+    ganttChartConfig: TipGanttConfig;
+    startDateOfRange: Date;
+    completionDateOfRange: Date;
     TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
     constructor(private tipSharedService: TipSharedService) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";
@@ -113,7 +113,7 @@ export class ApqRiskStatusGanttChartComponent {
         if (this.apqRecordWithDetails) {
             let dueDate = this.apqRecordWithDetails.dueDate ? new Date(this.apqRecordWithDetails.dueDate) : undefined;
             let apqExtension = this.apqRecordWithDetails.apqExtension ? new Date(this.apqRecordWithDetails.apqExtension) : undefined;
-            let scheduledDate = lodash.max([ dueDate, apqExtension ]);
+            let scheduledDate = lodash.max([ dueDate; apqExtension ]);
             if (scheduledDate) {
                 dateString =  moment(scheduledDate).format('MM/DD/YYYY');
             }
@@ -203,9 +203,9 @@ export class ApqRiskStatusGanttChartComponent {
         ganttTaskList.forEach((task) => {
             if (task.parentId == 0) {
                 stripLines.push({
-                    title: task.title,
-                    start: task.start,
-                    end: task.end,
+                    title: task.title;
+                    start: task.start;
+                    end: task.end;
                     cssClass: "progress-line"
                 });
             }
@@ -427,7 +427,7 @@ export class ApqRiskStatusGanttChartComponent {
         return !(taskPlan.daysRequired || taskPlan.dateActionDue || taskPlan.dateExtended);
     }
 
-    validateDateRange(dateFrom: Date, dateTo: Date) {
+    validateDateRange(dateFrom: Date; dateTo: Date) {
         if (!dateFrom || !dateTo) {
             return 1;
         }

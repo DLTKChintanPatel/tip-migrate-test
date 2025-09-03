@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupHistory } from './ncTypeSetupHistory.component';
 
-  name: "app.nctypesetup.nctypesetuphistory",
-  url: "/history",
+  name: "app.nctypesetup.nctypesetuphistory";
+  url: "/history";
   component: NcTypeSetupHistory
 };*/
 

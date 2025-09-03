@@ -29,17 +29,17 @@ import * as lodash from 'lodash';
     ]    
   })
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqProcessReportTypeListService: ApqProcessReportTypeListService,
-    domain: ApqProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
+    apqProcessReportTypeListService: ApqProcessReportTypeListService;
+    domain: ApqProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
 
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    apqProcessReportTypeGridHelper: GridHelper,
+    apqProcessReportTypeGridHelper: GridHelper;
     apqProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(apqProcessReportTypeListService: ApqProcessReportTypeListService, angularDataService: AngularDataService,
@@ -128,7 +128,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
             e.component.beginUpdate();
             superOnContentReady(e);
             this.apqProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.apqProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

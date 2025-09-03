@@ -22,7 +22,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'mass-update-route',
     templateUrl: './massUpdateRoute.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        TipAttachmentBarModule,
@@ -32,32 +32,32 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class MassUpdateRouteController implements AfterViewInit {
 
-    angularDataService: any,
-    userData: any,
+    angularDataService: any;
+    userData: any;
     enums: Enums = new Enums();
-    messageDialogBoxService: MessageDialogBoxService,
-    upperGridContainer: string,
-    lowerGridContainer: string,
-    lowerGridData: GRouteOperationStepsDetails[],
-    currentStep: GRouteOperationStepsDetails,
-    currentStepSn: number | null,
-    upperToLowerMap: any,
-    vari: any,
-    attachmentSettings: TipAttachmentSettings,
-    instructionData: SFEInstructionDataResponseDTO,
-    specificInstructionText: string | undefined,
-    instructionToUpdate: string | undefined,
-    upperGridData: upperDataObject[],
-    routeCodeList: upperDataObject[],
-    currentRouteCode: upperDataObject,
-    applyOnce: boolean,
-    specificInstruction: any,
-    upperGridConfig: any,
-    lowerGridConfig: any,
-    mtsnToHtmlMap: any,
-    lowerGridHelper: GridHelper,
-    upperGridHelper: GridHelper,
-    upperGridGenericName: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    upperGridContainer: string;
+    lowerGridContainer: string;
+    lowerGridData: GRouteOperationStepsDetails[];
+    currentStep: GRouteOperationStepsDetails;
+    currentStepSn: number | null;
+    upperToLowerMap: any;
+    vari: any;
+    attachmentSettings: TipAttachmentSettings;
+    instructionData: SFEInstructionDataResponseDTO;
+    specificInstructionText: string | undefined;
+    instructionToUpdate: string | undefined;
+    upperGridData: upperDataObject[];
+    routeCodeList: upperDataObject[];
+    currentRouteCode: upperDataObject;
+    applyOnce: boolean;
+    specificInstruction: any;
+    upperGridConfig: any;
+    lowerGridConfig: any;
+    mtsnToHtmlMap: any;
+    lowerGridHelper: GridHelper;
+    upperGridHelper: GridHelper;
+    upperGridGenericName: string;
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;

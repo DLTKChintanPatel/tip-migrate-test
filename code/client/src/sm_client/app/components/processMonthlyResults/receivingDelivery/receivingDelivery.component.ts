@@ -23,19 +23,19 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     ]
 })
 export class ReceivingDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ProcessMonthlyResultsDomain,
+    domain: ProcessMonthlyResultsDomain;
     receivingDeliveryService: ReceivingDeliveryService;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
     gridListConfig: TipGridConfig<SupplierRIDelivery>;
 
-    gridContainerEarlyLate: string,
-    gridGenericNameEarlyLate: string,
+    gridContainerEarlyLate: string;
+    gridGenericNameEarlyLate: string;
     gridConfigEarlyLate: TipGridConfig<SrBaseScale>;
 
-    fromState: string,
+    fromState: string;
     stateParams: any;
 
     @ViewChild("receivingDeliveryGridData") receivingDeliveryGridData: GridComponent;

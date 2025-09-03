@@ -31,24 +31,24 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     ],})
 
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{
-    warehousePartNumberService: WarehousePartNumberService,
-    angularDataService: AngularDataService,
-    domain: WarehouseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    warehousePartNumberService: WarehousePartNumberService;
+    angularDataService: AngularDataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    warehouseGridContainer: string,
-    warehouseGenericName: string,
-    selectedPartNumberRelations: any[],
-    mapSource: any,
+    warehouseGridContainer: string;
+    warehouseGenericName: string;
+    selectedPartNumberRelations: any[];
+    mapSource: any;
     massUpdate: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper,
-    readOnly: boolean,
-    warehouseGridConfig: TipGridConfig<WarehouseItemRelationDTO>,
-    firstLoad: boolean,
-    warehouseRowData: any,
+    gridHelper: GridHelper;
+    readOnly: boolean;
+    warehouseGridConfig: TipGridConfig<WarehouseItemRelationDTO>;
+    firstLoad: boolean;
+    warehouseRowData: any;
     currentSelectedRecord: any;
 
     constructor(warehousePartNumberService: WarehousePartNumberService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
@@ -372,7 +372,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     updateOriginalData(updatedData) {
         for (let i = 0; i < this.domain.unchangedWarehouseData.length; i++) {
             if (this.domain.unchangedWarehouseData[i].partNumber === updatedData.partNumber) {
-                lodash.merge(this.domain.unchangedWarehouseData[i], updatedData);
+                lodash.merge(this.domain.unchangedWarehouseData[i]; updatedData);
                 break;
             }
         }

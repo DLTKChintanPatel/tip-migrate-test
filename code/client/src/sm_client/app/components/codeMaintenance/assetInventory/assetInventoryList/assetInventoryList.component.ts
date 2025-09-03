@@ -35,21 +35,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetInventoryListService: AssetInventoryListService,
-    domain: AssetInventoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    firstLoad: boolean,
-    gridListContainer: string,
-	genericName: string,
-    gridData: AssetInventoryResponseDTO[],
-    gridConfig: TipGridConfig<AssetInventoryResponseDTO>,
-    gridHelper: GridHelper,
-    applyToolList: any[],
-    dateOfInventory: Date,
-    dateofAuthorizing: Date,
-    assetDocumentNumber: string,
+    assetInventoryListService: AssetInventoryListService;
+    domain: AssetInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    firstLoad: boolean;
+    gridListContainer: string;
+	genericName: string;
+    gridData: AssetInventoryResponseDTO[];
+    gridConfig: TipGridConfig<AssetInventoryResponseDTO>;
+    gridHelper: GridHelper;
+    applyToolList: any[];
+    dateOfInventory: Date;
+    dateofAuthorizing: Date;
+    assetDocumentNumber: string;
     goingToStateWithoutSaving: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

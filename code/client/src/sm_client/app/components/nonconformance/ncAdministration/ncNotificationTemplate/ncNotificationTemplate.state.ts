@@ -7,8 +7,8 @@
 'use strict';
 import { NcNotificationTemplate } from "./ncNotificationTemplate.component";
 
-  name: "app.ncnotificationtemplate",
-  url: "/ncnotificationtemplate",
+  name: "app.ncnotificationtemplate";
+  url: "/ncnotificationtemplate";
   component: NcNotificationTemplate
 };*/
 

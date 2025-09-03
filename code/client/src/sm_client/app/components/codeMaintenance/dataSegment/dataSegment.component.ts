@@ -25,14 +25,14 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
     ]
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
-    dataSegmentService: DataSegmentService,
-    domain: DataSegmentDomain,
+    dataSegmentService: DataSegmentService;
+    domain: DataSegmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(
-        domain: DataSegmentDomain,
-        tipSharedService: TipSharedService,
-        dataSegmentService: DataSegmentService,
+        domain: DataSegmentDomain;
+        tipSharedService: TipSharedService;
+        dataSegmentService: DataSegmentService;
     ) {
         super('dataSegment', tipSharedService, domain);
         this.domain = domain;

@@ -26,18 +26,18 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 })
 
 export class DepartmentList extends DepartmentCommonController implements OnInit, OnDestroy, AfterViewInit {
-    departmentListService: DepartmentListService,
-    domain: DepartmentDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    departmentListService: DepartmentListService;
+    domain: DepartmentDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridListGenericName: string,
-    gridListContainer: string,
+    gridListGenericName: string;
+    gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    departmentGridHelper: GridHelper,
+    departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
     constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -116,7 +116,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
             superOnContentReady(e);
             superOnContentReady(e);
             this.departmentGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.departmentGridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -94,9 +94,9 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 			const headerIndex = this.getListGridHeaderPageResults().findIndex(row => row[keyString] == key);
 			if (headerIndex >= 0) {
 				rowData = {
-					rowKey: key,
+					rowKey: key;
 					rowData: this.getListGridHeaderPageResults()[headerIndex],
-					rowIndex: headerIndex,
+					rowIndex: headerIndex;
 					pageIndex: this.gridStateInfo.selectedHeaderRow.pageIndex
 				};
 			}

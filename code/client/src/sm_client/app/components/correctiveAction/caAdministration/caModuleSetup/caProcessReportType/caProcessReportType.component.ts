@@ -26,14 +26,14 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     ]    
   })
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
-    caProcessReportTypeService: CaProcessReportTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caProcessReportTypeService: CaProcessReportTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    booleanFields: string[],
+    booleanFields: string[];
 
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,

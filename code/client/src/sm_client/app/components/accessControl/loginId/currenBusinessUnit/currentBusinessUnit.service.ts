@@ -40,154 +40,154 @@ export class CurrentBusinessUnitService {
     getCurrentBusinessUnitAuditTrailGridColumns(lang){
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'revision',
+                alignment: 'center';
+                dataField: 'revision';
                 caption: lang.REVISION
             },
             {            
-                alignment: 'center',
-                dataField: 'allowBuAccess',
+                alignment: 'center';
+                dataField: 'allowBuAccess';
                 caption: lang.ACCESS_TO_CURRENT_BUSINESS_UNIT
             },
             {            
-                alignment: 'center',
-                dataField: 'acTrace',
+                alignment: 'center';
+                dataField: 'acTrace';
                 caption: lang.SECURITY_ACCESS_TO_AC
             },
             {            
-                alignment: 'center',
-                dataField: 'caTrace',
+                alignment: 'center';
+                dataField: 'caTrace';
                 caption: lang.SECURITY_ACCESS_TO_CA
             },
             {            
-                alignment: 'center',
-                dataField: 'gtTrace',
+                alignment: 'center';
+                dataField: 'gtTrace';
                 caption: lang.SECURITY_ACCESS_TO_GT
             },
             {            
-                alignment: 'center',
-                dataField: 'ncTrace',
+                alignment: 'center';
+                dataField: 'ncTrace';
                 caption: lang.SECURITY_ACCESS_TO_NC
             },
             {            
-                alignment: 'center',
-                dataField: 'snTrace',
+                alignment: 'center';
+                dataField: 'snTrace';
                 caption: lang.SECURITY_ACCESS_TO_SN
             },
             {            
-                alignment: 'center',
-                dataField: 'srTrace',
+                alignment: 'center';
+                dataField: 'srTrace';
                 caption: lang.SECURITY_ACCESS_TO_SR
             },
             {            
-                alignment: 'center',
-                dataField: 'amTrace',
+                alignment: 'center';
+                dataField: 'amTrace';
                 caption: lang.SECURITY_ACCESS_TO_AM
             },
             {            
-                alignment: 'center',
-                dataField: 'chTrace',
+                alignment: 'center';
+                dataField: 'chTrace';
                 caption: lang.SECURITY_ACCESS_TO_CH
             },
             {            
-                alignment: 'center',
-                dataField: 'ipTrace',
+                alignment: 'center';
+                dataField: 'ipTrace';
                 caption: lang.SECURITY_ACCESS_TO_IP
             },
             {            
-                alignment: 'center',
-                dataField: 'riTrace',
+                alignment: 'center';
+                dataField: 'riTrace';
                 caption: lang.SECURITY_ACCESS_TO_RI
             },
             {            
-                alignment: 'center',
-                dataField: 'spcTrace',
+                alignment: 'center';
+                dataField: 'spcTrace';
                 caption: lang.SECURITY_ACCESS_TO_SPC
             },
             {            
-                alignment: 'center',
-                dataField: 'tmTrace',
+                alignment: 'center';
+                dataField: 'tmTrace';
                 caption: lang.SECURITY_ACCESS_TO_TM
             },
             {            
-                alignment: 'center',
-                dataField: 'dmTrace',
+                alignment: 'center';
+                dataField: 'dmTrace';
                 caption: lang.SECURITY_ACCESS_TO_DM
             },
             {            
-                alignment: 'center',
-                dataField: 'sqmTrace',
+                alignment: 'center';
+                dataField: 'sqmTrace';
                 caption: lang.SECURITY_ACCESS_TO_SQM
             },
             {            
-                alignment: 'center',
-                dataField: 'sfeTrace',
+                alignment: 'center';
+                dataField: 'sfeTrace';
                 caption: lang.SECURITY_ACCESS_TO_SFE
             },
             {            
-                alignment: 'center',
-                dataField: 'mdAccess',
+                alignment: 'center';
+                dataField: 'mdAccess';
                 caption: lang.SECURITY_ACCESS_TO_MD
             },
             {            
-                alignment: 'center',
-                dataField: 'tcmAccess',
+                alignment: 'center';
+                dataField: 'tcmAccess';
                 caption: lang.SECURITY_ACCESS_TO_TCM
             },
             {            
-                alignment: 'center',
-                dataField: 'supervisor',
+                alignment: 'center';
+                dataField: 'supervisor';
                 caption: lang.SUPERVISOR
             },
             {            
-                alignment: 'center',
-                dataField: 'deptNum',
+                alignment: 'center';
+                dataField: 'deptNum';
                 caption: lang.DEPARTMENT_NUMBER
             },
             {            
-                alignment: 'center',
-                dataField: 'restrictSupplier',
+                alignment: 'center';
+                dataField: 'restrictSupplier';
                 caption: lang.RESTRICT_ACCESS_TO_SUPPLIER
             },
             {            
-                alignment: 'center',
-                dataField: 'restrictCustomer',
+                alignment: 'center';
+                dataField: 'restrictCustomer';
                 caption: lang.RESTRICT_ACCESS_TO_CUSTOMER
             },
             {            
-                alignment: 'center',
-                dataField: 'pwRevalidTime',
+                alignment: 'center';
+                dataField: 'pwRevalidTime';
                 caption: lang.PASSWORD_REVALIDATION_TIME
             },
             {            
-                alignment: 'center',
-                dataField: 'showPartCost',
+                alignment: 'center';
+                dataField: 'showPartCost';
                 caption: lang.SHOW_PART_COST_WHEN_VIEWING_A_SCREEN
             },
             {            
-                alignment: 'center',
-                dataField: 'printPartCost',
+                alignment: 'center';
+                dataField: 'printPartCost';
                 caption: lang.SHOW_PART_COST_WHEN_PRINTING_A_REPORT
             },
             {            
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang.REVISED_BY
             },
             {            
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
+                alignment: 'center';
+                dataField: 'dateRevised';
+                caption: lang.DATE_REVISED;
                 dataType !: 'date';
             },
             {            
-                alignment: 'center',
-                dataField: 'projectAccess',
+                alignment: 'center';
+                dataField: 'projectAccess';
                 caption: lang.PROJECT_ACCESS
             },
             {            
-                alignment: 'center',
-                dataField: 'webAdministrator',
+                alignment: 'center';
+                dataField: 'webAdministrator';
                 caption: lang.UI_ADMINISTRATOR
             }
         ];
@@ -224,105 +224,105 @@ export class CurrentBusinessUnitService {
     getAllBusinessUnitGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang.BUSINESS_UNIT;
                 minWidth: 110
             },
             {            
-                alignment: 'center',
-                dataField: 'allowBuAccess',
-                caption: lang.ALLOW_ACCESS,
+                alignment: 'center';
+                dataField: 'allowBuAccess';
+                caption: lang.ALLOW_ACCESS;
                 minWidth: 110
             },
             {            
-                alignment: 'center',
-                dataField: 'deptNum',
-                caption: lang.DEPARTMENT_NUMBER,
+                alignment: 'center';
+                dataField: 'deptNum';
+                caption: lang.DEPARTMENT_NUMBER;
                 minWidth: 150
             },
             {            
-                alignment: 'center',
-                dataField: 'supervisor',
-                caption: lang.SUPERVISOR,
+                alignment: 'center';
+                dataField: 'supervisor';
+                caption: lang.SUPERVISOR;
                 minWidth: 110
             },
             {            
-                alignment: 'center',
-                dataField: 'amTrace',
-                caption: 'AM',
+                alignment: 'center';
+                dataField: 'amTrace';
+                caption: 'AM';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'caTrace',
-                caption: 'CA',
+                alignment: 'center';
+                dataField: 'caTrace';
+                caption: 'CA';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'ipTrace',
-                caption: 'IP',
+                alignment: 'center';
+                dataField: 'ipTrace';
+                caption: 'IP';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'gtTrace',
-                caption: 'GT',
+                alignment: 'center';
+                dataField: 'gtTrace';
+                caption: 'GT';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'ncTrace',
-                caption: 'NC',
+                alignment: 'center';
+                dataField: 'ncTrace';
+                caption: 'NC';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'riTrace',
-                caption: 'RI',
+                alignment: 'center';
+                dataField: 'riTrace';
+                caption: 'RI';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'snTrace',
-                caption: 'SN',
+                alignment: 'center';
+                dataField: 'snTrace';
+                caption: 'SN';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'spcTrace',
-                caption: 'SPC',
+                alignment: 'center';
+                dataField: 'spcTrace';
+                caption: 'SPC';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'srTrace',
-                caption: 'SR',
+                alignment: 'center';
+                dataField: 'srTrace';
+                caption: 'SR';
                 minWidth: 80
             },
             {            
-                alignment: 'center',
-                dataField: 'restrictSupplier',
-                caption: lang.RESTRICT_SUPPLIER,
+                alignment: 'center';
+                dataField: 'restrictSupplier';
+                caption: lang.RESTRICT_SUPPLIER;
                 minWidth: 120
             },
             {            
-                alignment: 'center',
-                dataField: 'showPartCost',
-                caption: lang.SHOW_PART_COST,
+                alignment: 'center';
+                dataField: 'showPartCost';
+                caption: lang.SHOW_PART_COST;
                 minWidth: 120
             },
             {            
-                alignment: 'center',
-                dataField: 'projectAccess',
-                caption: lang.PROJECT_ACCESS,
+                alignment: 'center';
+                dataField: 'projectAccess';
+                caption: lang.PROJECT_ACCESS;
                 minWidth: 110
             },
             {            
-                alignment: 'center',
-                dataField: 'webAdministrator',
-                caption: lang.UI_ADMINISTRATOR,
+                alignment: 'center';
+                dataField: 'webAdministrator';
+                caption: lang.UI_ADMINISTRATOR;
                 minWidth: 120
             }
         ];

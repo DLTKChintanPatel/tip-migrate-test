@@ -75,49 +75,49 @@ export class NcListComponent extends NonconformanceCommonController implements O
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() filter?: string;
     
-    passedQuery: any,
+    passedQuery: any;
     sortOptions: any = null;
-    ncListGridContainer: string,
-    ncListGenericName: string,
-    internalUserOrAdmin: boolean,
+    ncListGridContainer: string;
+    ncListGenericName: string;
+    internalUserOrAdmin: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
+    pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    ncPwAdmin: NcPwadmin,
+    ncPwAdmin: NcPwadmin;
     selectedCheckedStatus: string = null,
     clickTimer: any = null,
     lastRowCLickedId: number = null,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    firstLoad: boolean,
-    listViewType: string,
-    queryButton: boolean,
-    ncListGridConfig: TipGridConfig<NcSQMListDTO>,
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    firstLoad: boolean;
+    listViewType: string;
+    queryButton: boolean;
+    ncListGridConfig: TipGridConfig<NcSQMListDTO>;
     ncListGridHelper: GridHelper;
     @ViewChild(GridComponent) ncListGrid: GridComponent;
-    autoLoad: boolean,
+    autoLoad: boolean;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    gridCanExport: boolean,
+    queryArg: QueryBuilderConfig;
+    gridCanExport: boolean;
     ncTypeKeyList: Map<string, NcTypeExtDTO>;
-    hidePhysicalAccountability: boolean,
-    disablePhysicalAccountability: boolean,
-    ncRowData: NcSQMListDTO,
-    physAcctStatus: string,
+    hidePhysicalAccountability: boolean;
+    disablePhysicalAccountability: boolean;
+    ncRowData: NcSQMListDTO;
+    physAcctStatus: string;
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
-    isDetailView: boolean,
-    approvalPassword: string,
+    isDetailView: boolean;
+    approvalPassword: string;
     paramsForRecLock: MassRecordLockRequestDTO;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    locationFormFrom: string,
-    currentDate: Date,
-    currentScope: NcListComponent,
-    massProcessEnable: boolean,
-    massReverseEnable: boolean,
-    pwAdminLoaded: Promise<boolean>,
-	ncListGridCustomStore: CustomStore,
+    locationFormFrom: string;
+    currentDate: Date;
+    currentScope: NcListComponent;
+    massProcessEnable: boolean;
+    massReverseEnable: boolean;
+    pwAdminLoaded: Promise<boolean>;
+	ncListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -343,8 +343,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.ncWhoResp,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.ncWhoResp;
                     businessUnit: data.businessUnit
                 });
             });
@@ -357,8 +357,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].AUTHOR, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.ncInspector,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.ncInspector;
                     businessUnit: data.businessUnit
                 });
             });
@@ -371,8 +371,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedInBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.checkedInBy;
                     businessUnit: data.businessUnit
                 });
             });
@@ -385,8 +385,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedOutBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.checkedOutBy;
                     businessUnit: data.businessUnit
                 });
             });
@@ -399,8 +399,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.releasedBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.releasedBy;
                     businessUnit: data.businessUnit
                 });
             });
@@ -830,8 +830,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 let recListForLockingRecord = [];
                 for (let i = 0; i < selectRows.length; i++) {
                     let rec = {
-                        "ncNumber": selectRows[i].ncNumber,
-                        "ncsn": selectRows[i].ncsn,
+                        "ncNumber": selectRows[i].ncNumber; "ncsn": selectRows[i].ncsn,
                         "ncStatus": selectRows[i].ncStatus,
                         "businessUnit": selectRows[i].businessUnit,
                         "ncWhoResp": selectRows[i].ncWhoResp

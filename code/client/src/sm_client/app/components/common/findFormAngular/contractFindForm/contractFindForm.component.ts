@@ -36,10 +36,10 @@ export class ContractFindFormComponent implements AfterViewInit {
     @Output() onOkClicked= new EventEmitter<ContractFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GProject> = {};
     isOkButtonDisable: boolean;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;

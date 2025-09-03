@@ -6,8 +6,8 @@
 /*
 import {AssetFamilyQuery} from './assetFamilyQuery.component';
 
-  name: "app.codemaintenance.assetfamily.assetfamilyquery",
-  url: "/assetfamilyquery",
+  name: "app.codemaintenance.assetfamily.assetfamilyquery";
+  url: "/assetfamilyquery";
   component: AssetFamilyQuery
 };*/
 

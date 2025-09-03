@@ -37,7 +37,7 @@ type currentMetaType = {
     ]    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
-    isCreatingNew: boolean,
+    isCreatingNew: boolean;
     isScreenReadOnly: boolean;
     @ViewChild(GridComponent) tcmWorkOrderRelationListComponent: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -228,8 +228,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         if (item.meta.intent === 'U' && item.childWorkOrder === oldChildWorkOrder) {
                             // This record was previously updated.
                             currentMeta = {
-                                "intent": 'U',
-                                "childWorkOrder": item.meta.childWorkOrder
+                                "intent": 'U'; "childWorkOrder": item.meta.childWorkOrder
                             };
                             updateIndex = i;
                             break;

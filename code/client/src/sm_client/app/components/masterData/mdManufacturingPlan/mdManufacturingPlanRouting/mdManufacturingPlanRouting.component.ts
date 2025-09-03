@@ -44,35 +44,35 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
         MassUpdateWorkOrderComponent
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService,
-    continueModelGen: any[],
-    selectRouteStepsGridContainer: string,
-    domain: MdManufacturingPlanDomain,
-    planAccessType: string,
-    isBUOracleERPIntegrated: any,
-    angularDataservice: AngularDataService,
+    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
+    continueModelGen: any[];
+    selectRouteStepsGridContainer: string;
+    domain: MdManufacturingPlanDomain;
+    planAccessType: string;
+    isBUOracleERPIntegrated: any;
+    angularDataservice: AngularDataService;
     tipSharedService !: TipSharedService;
-    messageDialogBoxService: MessageDialogBoxService,
-    selectFirstRouteHistory: boolean,
-    historyRouteCodeGridData: GRouteCode[],
-    historyRouteCodeGridContainer: string,
-    historyRouteCodeGridConfig: any,
-    historyOpStepsGridData: any[],
-    historyOpStepsGridContainer: string,
-    historyOpStepsGridConfig: any,
-    fromCopyPlan: boolean,
-    currentSelectedIndex: any,
-    defaultSelectAll: boolean,
-    launchExternalTypeList: string[] | null,
-    selectRouteStepsGridData: any,
-    originalSelectCopySteps: any,
-    saveCopyStepsGridData: any,
-    selectRouteStepsGridConfig: any,
-    hasEditedSelectedStep: boolean,
-    currentSelectedStep: any,
-    enableEditOption: boolean,
-    selectRouteStepsGridGenericName: string,
-    selectRouteStepGridHelper: GridHelper,
+    messageDialogBoxService: MessageDialogBoxService;
+    selectFirstRouteHistory: boolean;
+    historyRouteCodeGridData: GRouteCode[];
+    historyRouteCodeGridContainer: string;
+    historyRouteCodeGridConfig: any;
+    historyOpStepsGridData: any[];
+    historyOpStepsGridContainer: string;
+    historyOpStepsGridConfig: any;
+    fromCopyPlan: boolean;
+    currentSelectedIndex: any;
+    defaultSelectAll: boolean;
+    launchExternalTypeList: string[] | null;
+    selectRouteStepsGridData: any;
+    originalSelectCopySteps: any;
+    saveCopyStepsGridData: any;
+    selectRouteStepsGridConfig: any;
+    hasEditedSelectedStep: boolean;
+    currentSelectedStep: any;
+    enableEditOption: boolean;
+    selectRouteStepsGridGenericName: string;
+    selectRouteStepGridHelper: GridHelper;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;
@@ -789,7 +789,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 }
             }
             if ( hasDup ) {
-                this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER"; this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.initiateCopyRoute(routeSteps);
                     } else {

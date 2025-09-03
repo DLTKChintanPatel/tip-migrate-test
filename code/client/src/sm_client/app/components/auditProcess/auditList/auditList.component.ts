@@ -30,38 +30,38 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html',
-    standalone: true,
+    standalone: true;
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: string,
-    auditListGenericName: string,
-    gridConfig: TipGridConfig<AuditListResultDTO>,
-    auditListGridHelper: GridHelper,
-    fromState: string,
-    passedQuery: QueryBuilderQueryType,
-    internalUser: boolean,
-    qyeryButton: boolean,
-    firstLoad: boolean,
-    autoload: boolean,
-    queryArg: QueryBuilderConfig,
-    mapSource: DataSource,
-    loadPivotGrid: boolean,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    pivotGridConfig: TipPivotGridConfig,
-    pivotDataSource: PivotGridDataSource,
-    pivotGridHelper: TipPivotGridHelper,
+    gridContainer: string;
+    auditListGenericName: string;
+    gridConfig: TipGridConfig<AuditListResultDTO>;
+    auditListGridHelper: GridHelper;
+    fromState: string;
+    passedQuery: QueryBuilderQueryType;
+    internalUser: boolean;
+    qyeryButton: boolean;
+    firstLoad: boolean;
+    autoload: boolean;
+    queryArg: QueryBuilderConfig;
+    mapSource: DataSource;
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    pivotGridConfig: TipPivotGridConfig;
+    pivotDataSource: PivotGridDataSource;
+    pivotGridHelper: TipPivotGridHelper;
     customStore: CustomStore;
 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    lastSelectedRow: any,
+    lastSelectedRow: any;
     firstQuery: boolean = true;
-    listQueryInitiated: boolean,
-    clickTimer: any,
-    lastRowCLickedId: number,
-    optionsApplied: boolean,
+    listQueryInitiated: boolean;
+    clickTimer: any;
+    lastRowCLickedId: number;
+    optionsApplied: boolean;
     auditListGridConfig: TipGridConfig<AuditListResultDTO>;
 
     constructor(private auditListService: AuditListService, 
@@ -218,8 +218,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
                 
         gridConfig.selection = {
-            mode: 'multiple',
-            allowSelectAll: true,
+            mode: 'multiple';
+            allowSelectAll: true;
             showCheckBoxesMode: 'always'
         };
 

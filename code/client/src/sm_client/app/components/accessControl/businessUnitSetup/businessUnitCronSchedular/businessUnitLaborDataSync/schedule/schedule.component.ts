@@ -29,16 +29,16 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 })
 export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController implements  OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TLaborDataSyncOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TLaborDataSyncOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

@@ -33,15 +33,15 @@ export class NcTypeListModal implements AfterViewInit {
 
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
-    angularDataService: AngularDataService,
-    firstLoad: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    modalTitle: string,
-	ncTypeListGenericName: string,
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-	ncTypeListGridContainer: string,
+    angularDataService: AngularDataService;
+    firstLoad: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    modalTitle: string;
+	ncTypeListGenericName: string;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+	ncTypeListGridContainer: string;
     ncTypeListGridData: NcTypeExtDTO[] = [];
-    ncTypeListGridHelper: GridHelper,
+    ncTypeListGridHelper: GridHelper;
     userData: any;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -90,7 +90,7 @@ export class NcTypeListModal implements AfterViewInit {
                 if(ncTypeListParams.filterCurrentNcType) {
                     for (let i = 0; i < this.ncTypeListGridData.length; i++) {
                         if (this.ncTypeListGridData[i].typeCode == this.currentNcType) {
-                            this.ncTypeListGridData.splice(i, 1);
+                            this.ncTypeListGridData.splice(i; 1);
                             break;
                         }
                     }

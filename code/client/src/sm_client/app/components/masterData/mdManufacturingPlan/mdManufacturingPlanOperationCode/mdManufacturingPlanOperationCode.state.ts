@@ -6,8 +6,8 @@
 /*
 import { OperationCodeComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCode.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode",
-  url: "/mdmanufacturingplanoperationcode",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode";
+  url: "/mdmanufacturingplanoperationcode";
   component: OperationCodeComponent,
   abstract: true
 };

@@ -38,36 +38,36 @@ var parentScope:any = {};
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;
-    name: string,
-    angularDataService: AngularDataService,
-    serialNumberListGridContainer: string,
-    tipSharedService: TipSharedService,
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any,
-    form: any,
-    gVendor: any,
-    gVendorSitesList: any[],
-    viewOnly: boolean,
-    userData: any,
-    serialNumberListGridConfig: TipGridConfig<any>,
-    serialNumberListGridData: any[],
-    generateEnabled: boolean,
-    cancelEnabled: boolean,
-    applyEnabled: boolean,
-    confirmEnabled: boolean,
-    printEnabled: boolean,
-    clearEnabled: boolean,
-    confirmFailed: boolean,
-    allowConfirm: any,
-    selectedRow: any,
-    fromModule: any,
-    riSupplier: any,
-    riSiteCode: any,
-    savedRow: any[],
-    customerData: any,
-    enterpriseIdentifier: string,
-    issuingAgencyCode: string,
-    supplier: string,
+    name: string;
+    angularDataService: AngularDataService;
+    serialNumberListGridContainer: string;
+    tipSharedService: TipSharedService;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any;
+    form: any;
+    gVendor: any;
+    gVendorSitesList: any[];
+    viewOnly: boolean;
+    userData: any;
+    serialNumberListGridConfig: TipGridConfig<any>;
+    serialNumberListGridData: any[];
+    generateEnabled: boolean;
+    cancelEnabled: boolean;
+    applyEnabled: boolean;
+    confirmEnabled: boolean;
+    printEnabled: boolean;
+    clearEnabled: boolean;
+    confirmFailed: boolean;
+    allowConfirm: any;
+    selectedRow: any;
+    fromModule: any;
+    riSupplier: any;
+    riSiteCode: any;
+    savedRow: any[];
+    customerData: any;
+    enterpriseIdentifier: string;
+    issuingAgencyCode: string;
+    supplier: string;
     enums: Enums;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('serialNumberGridComponent') serialNumberGridComponent: GridComponent;
@@ -75,7 +75,7 @@ export class TipUidFormComponent implements OnInit {
     @ViewChild (SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    multiSelect: boolean,
+    multiSelect: boolean;
     isScreenViewOnly: boolean;
     
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {

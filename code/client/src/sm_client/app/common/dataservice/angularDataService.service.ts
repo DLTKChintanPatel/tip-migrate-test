@@ -2927,47 +2927,47 @@ import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 })
 
 export class AngularDataService {
-    serverIpAddress: string,
+    serverIpAddress: string;
     gridLayoutConfigCache: any = {};
     xhr: number = 0,
-    startMs: number,
+    startMs: number;
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false,
     mruMap: Map<string, string[]> = new Map();
-    selectedWorkOrderData: ShopFloorWorkOrderItem,
-    ncData: NonconformanceDTO,
-    currentOperationInfo: ShopFloorOperationInfo,
-    originalOperationGridData: ShopFloorWorkOrderStep[],
+    selectedWorkOrderData: ShopFloorWorkOrderItem;
+    ncData: NonconformanceDTO;
+    currentOperationInfo: ShopFloorOperationInfo;
+    originalOperationGridData: ShopFloorWorkOrderStep[];
     sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
-    customElementIdCache: any,
+    customElementIdCache: any;
     systemDelimiter: string;
 
-    deleteOnUnload: boolean,
+    deleteOnUnload: boolean;
     languageObject: any;
 
-    loadingVisible: boolean,
-    pollForLoggedInUsersTimeout: any,
-    lastUserActivity: number,
-    API_BASE_URL: string,
-    sessionTimeout: any,
-    dateCalibration: number,
-    user: User,
-    directoryHandle: any,
+    loadingVisible: boolean;
+    pollForLoggedInUsersTimeout: any;
+    lastUserActivity: number;
+    API_BASE_URL: string;
+    sessionTimeout: any;
+    dateCalibration: number;
+    user: User;
+    directoryHandle: any;
     savedFiles: any[] = [],
     editedFiles: any[] = [],
-    lastUserActivityUpdated: number,
-    vari: any,
+    lastUserActivityUpdated: number;
+    vari: any;
     listDelimiters: any = ',';
-    caReturning: boolean,
-    nonconformSavedData: any,
-    specificInstructionScopeForRenderingDS: any,
-    shadingColor: string,
-    showIndicator: boolean,
-    showPane: boolean,
-    shading: boolean,
-    messageOfLoad: string,
-    lastApiCallTimeInMs: number,
+    caReturning: boolean;
+    nonconformSavedData: any;
+    specificInstructionScopeForRenderingDS: any;
+    shadingColor: string;
+    showIndicator: boolean;
+    showPane: boolean;
+    shading: boolean;
+    messageOfLoad: string;
+    lastApiCallTimeInMs: number;
     LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
     constructor(private http: HttpClient, private restService: RestService, private modalService: ModalService) {
@@ -13289,8 +13289,7 @@ saveOrUpdateAccessControlModule(params) {
             let settings = JSON.stringify(gridSettingDeepCopy);
 
             const params: GridLayoutDTO = {
-                "loginId": user.getLoginId(),
-                "moduleId": 'WEB',
+                "loginId": user.getLoginId(); "moduleId": 'WEB',
                 "screenName": gridName,
                 "configName": configName,
                 "ldata": settings

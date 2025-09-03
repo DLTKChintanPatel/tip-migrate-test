@@ -16,19 +16,19 @@ import { WOPickListService } from "./woPickList.service";
 @Component({
     selector: 'work-order-pick-list',
     templateUrl: './woPickList.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    woPickListGridContainer: string,
-    woPickListGridCanEdit: boolean,
-    gridCanEdit: boolean,
-    woPickListGridConfig: TipGridConfig<GWorkOrdersPickList>,
-    woPickListGridData: GWorkOrdersPickList[],
-    woPickListGridGenericName: string,
+    woPickListGridContainer: string;
+    woPickListGridCanEdit: boolean;
+    gridCanEdit: boolean;
+    woPickListGridConfig: TipGridConfig<GWorkOrdersPickList>;
+    woPickListGridData: GWorkOrdersPickList[];
+    woPickListGridGenericName: string;
     woPickListGridHelper: GridHelper;
 
     @ViewChild(GridComponent) woPickListGridComponent: GridComponent;

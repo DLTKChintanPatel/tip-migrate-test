@@ -21,9 +21,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DispositionCodeDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DispositionCodeDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

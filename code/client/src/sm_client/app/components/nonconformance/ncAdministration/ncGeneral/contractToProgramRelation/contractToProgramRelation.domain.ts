@@ -17,21 +17,21 @@ export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONT
   providedIn: 'root'
 })
 export class ContractToProgramRelationDomain extends EventQueueService<ContractToProgramRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ContractToProgramRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralContractDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralContractDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralContractDataDTO;
     originalGridData: (NcGeneralContractDataDTO) [],
-    newRecord: boolean,
-    queryData: QueryData,
-    userData: QueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: QueryData;
+    userData: QueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     contractProgramData: (ContractProgramRelDTO) [];
     selected
 
@@ -54,11 +54,11 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
 
     clear () {
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             contract: ""
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             contract: ""
         };
         this.recordEdited = false;

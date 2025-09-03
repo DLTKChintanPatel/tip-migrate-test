@@ -21,46 +21,46 @@ export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
   providedIn: 'root'
 })
 export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpCriteria, SpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (IpCriteria) array,
-    recordEdited: boolean,
-    currentSelectedRecord: IpCriteria,
-    record: IpCriteria,
+    recordEdited: boolean;
+    currentSelectedRecord: IpCriteria;
+    record: IpCriteria;
     originalGridData: (IpCriteria) array,
-    newRecord: boolean,
-    queryData: SpecificCriteriaQueryData,
-    userData: SpecificCriteriaQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfoarray,
-    viewOnly: boolean,
-    partNumberMRUValues: stringarray,
-    customerNumberMRUValues: stringarray,
-    siteCodeList: stringarray,
-    memoText: string,
-    memoTextEdited: boolean,
-    customTabSettings: CustomTabInfoListSettings,
-    segmentRecord: CustomElementDTO,
-    disableCopyHeader: boolean,
-    requiredToolsList: IpCritRequiredToolsarray,
-    copycurrentSelectedRecord: IpCriteria,
-    requiredToolChanged: boolean,
-    ipSetup: IpSetup,
-    ipPwadmin: IpPwadmin,
-    copyWizQuery: SpecificCriteriaCopyWizardData,
-    newHeaderObj: SpecificCriteriaCopyWizardData,
-    userAcceptedWarnings: stringarray,
-    customDataEdited: boolean,
-    charDimPropertiesChanged: boolean,
+    newRecord: boolean;
+    queryData: SpecificCriteriaQueryData;
+    userData: SpecificCriteriaQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfoarray;
+    viewOnly: boolean;
+    partNumberMRUValues: stringarray;
+    customerNumberMRUValues: stringarray;
+    siteCodeList: stringarray;
+    memoText: string;
+    memoTextEdited: boolean;
+    customTabSettings: CustomTabInfoListSettings;
+    segmentRecord: CustomElementDTO;
+    disableCopyHeader: boolean;
+    requiredToolsList: IpCritRequiredToolsarray;
+    copycurrentSelectedRecord: IpCriteria;
+    requiredToolChanged: boolean;
+    ipSetup: IpSetup;
+    ipPwadmin: IpPwadmin;
+    copyWizQuery: SpecificCriteriaCopyWizardData;
+    newHeaderObj: SpecificCriteriaCopyWizardData;
+    userAcceptedWarnings: stringarray;
+    customDataEdited: boolean;
+    charDimPropertiesChanged: boolean;
     charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
-    focusId: string,
-    savedDataWarningMsgs: stringarrayarray,
-    workInstructions: any,
-    isCritCreated: boolean,
-    newSpecCritList: IpCriteriaarray,
+    focusId: string;
+    savedDataWarningMsgs: stringarrayarray;
+    workInstructions: any;
+    isCritCreated: boolean;
+    newSpecCritList: IpCriteriaarray;
     fromWorkInstruction: boolean;
 
     constructor () {
@@ -79,28 +79,28 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'SPECIFIC_CRITERIA',
-                url: 'formview',
+                title: 'SPECIFIC_CRITERIA';
+                url: 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'SPECIFIC_CRITERIA_REVIEW_APPROVAL',
-                url: 'review',
+                title: 'SPECIFIC_CRITERIA_REVIEW_APPROVAL';
+                url: 'review';
                 name: 'review'
             },
             {
-                title: 'CRITERIA_USAGE',
-                url: 'usage',
+                title: 'CRITERIA_USAGE';
+                url: 'usage';
                 name: 'usage'
             }]
     }
@@ -116,23 +116,23 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     getTabInfoForWorkInstruction(baseUrl: string): TabInfoarray {
         return [
             {
-                title: 'LIST',
-                url: baseUrl + 'list',
+                title: 'LIST';
+                url: baseUrl + 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'SPECIFIC_CRITERIA',
-                url: baseUrl + 'formview',
+                title: 'SPECIFIC_CRITERIA';
+                url: baseUrl + 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'SPECIFIC_CRITERIA_REVIEW_APPROVAL',
-                url: baseUrl + 'review',
+                title: 'SPECIFIC_CRITERIA_REVIEW_APPROVAL';
+                url: baseUrl + 'review';
                 name: 'review'
             },
             {
-                title: 'CRITERIA_USAGE',
-                url: baseUrl + 'usage',
+                title: 'CRITERIA_USAGE';
+                url: baseUrl + 'usage';
                 name: 'usage'
             }
         ]
@@ -225,49 +225,49 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         this.newHeaderObj = {};
         this.requiredToolsList = array;
         return {
-            critCode: '',
-            critDesc: '',
-            skillLevel: '',
-            partNumber: '',
-            instMtsn: 0,
-            measurementType: 'A',
-            planCode: this.ipSetup.sampMthdDflt ? this.ipSetup.sampMthdDflt : "",
-            aql: this.ipSetup.aqlDflt ? this.ipSetup.aqlDflt: 0,
-            inspectionLevel: this.ipSetup.inspLevelDflt ? this.ipSetup.inspLevelDflt : "",
-            units2: this.ipSetup.defUnits ? this.ipSetup.defUnits : "",
-            classification: this.ipSetup.dfltClassification ? this.ipSetup.dfltClassification : "",
+            critCode: '';
+            critDesc: '';
+            skillLevel: '';
+            partNumber: '';
+            instMtsn: 0;
+            measurementType: 'A';
+            planCode: this.ipSetup.sampMthdDflt ? this.ipSetup.sampMthdDflt : "";
+            aql: this.ipSetup.aqlDflt ? this.ipSetup.aqlDflt: 0;
+            inspectionLevel: this.ipSetup.inspLevelDflt ? this.ipSetup.inspLevelDflt : "";
+            units2: this.ipSetup.defUnits ? this.ipSetup.defUnits : "";
+            classification: this.ipSetup.dfltClassification ? this.ipSetup.dfltClassification : "";
             firstarticle:               this.ipSetup.dfltFirstarticle == "T" ? "T" !: "F";
             lotByLot:                   this.ipSetup.dfltLotByLot == "T" ? "T" !: "F";
             rework:                     this.ipSetup.dfltRework == "T" ? "T" !: "F";
             engineering:                this.ipSetup.dfltEngineering == "T" ? "T" !: "F";
-            processCode: null,
-            customerNumber: userData.restrictCustomer ? userData.restrictCustomer : null,
-            preloadQtyType: "1",
-            forceCompReplacementCount: 0,
-            attachmentGrpViewable: 0,
-            attachmentGrp: 0,
-            attachmentGrpTemplate: 0,
-            toolNumbersRequired: "F",
-            minimumNumberToolsRequired: 0,
-            allowAttributeSpecs: "F",
-            requireRevision: "F",
-            isReviewTextRevised: "F",
-            prvntIfPriorCritIncmp: "F",
-            ipCriteriaPk: 0,
-            critSn: 0,
-            measurementReq: "F",
-            periodType: "N",
-            accountability: "C",
+            processCode: null;
+            customerNumber: userData.restrictCustomer ? userData.restrictCustomer : null;
+            preloadQtyType: "1";
+            forceCompReplacementCount: 0;
+            attachmentGrpViewable: 0;
+            attachmentGrp: 0;
+            attachmentGrpTemplate: 0;
+            toolNumbersRequired: "F";
+            minimumNumberToolsRequired: 0;
+            allowAttributeSpecs: "F";
+            requireRevision: "F";
+            isReviewTextRevised: "F";
+            prvntIfPriorCritIncmp: "F";
+            ipCriteriaPk: 0;
+            critSn: 0;
+            measurementReq: "F";
+            periodType: "N";
+            accountability: "C";
             critStatus: this.getCritStatusBasedOnParams(),
-            toleranceType: "T",
-            dateExpires: null,
-            spcCritSn: null,
-            businessUnit: userData.businessUnit,
-            machineCapable: "F",
-            machineDataRetrievalMethod: "S",
-            validateAlphanumVal: "F",
-            alphaNumericTarget: null,
-            configurationReportable: "F",
+            toleranceType: "T";
+            dateExpires: null;
+            spcCritSn: null;
+            businessUnit: userData.businessUnit;
+            machineCapable: "F";
+            machineDataRetrievalMethod: "S";
+            validateAlphanumVal: "F";
+            alphaNumericTarget: null;
+            configurationReportable: "F";
             critDate: null
         };
     }
@@ -320,19 +320,19 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            prvntIfPriorCritIncmp: undefined,
-            revisionRequired: undefined,
-            approved: undefined,
+            active: true;
+            usingChildren: false;
+            prvntIfPriorCritIncmp: undefined;
+            revisionRequired: undefined;
+            approved: undefined;
             completed: undefined
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            prvntIfPriorCritIncmp: undefined,
-            revisionRequired: undefined,
-            approved: undefined,
+            active: true;
+            usingChildren: false;
+            prvntIfPriorCritIncmp: undefined;
+            revisionRequired: undefined;
+            approved: undefined;
             completed: undefined
         };
         this.copyWizQuery = {};

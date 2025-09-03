@@ -38,10 +38,10 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     @Input() planApprovalStatus: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     listGridInfo: FindFormGridInfo<any> = {};
     relationGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
@@ -49,9 +49,9 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
     
     isBUOracleERPIntegrated?: boolean = false;
-    partNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    routeCodeRowData: FindFormDataType,
+    partNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    routeCodeRowData: FindFormDataType;
     parentPlanNumber: number;
     currentBusinessUnitOnly?: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -98,76 +98,76 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'routeCode',
+                alignment: 'center';
+                dataField: 'routeCode';
                 caption: this.lang.ROUTING_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'routeRev',
+                alignment: 'center';
+                dataField: 'routeRev';
                 caption: this.lang.ROUTE_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'routeNumber',
+                alignment: 'center';
+                dataField: 'routeNumber';
                 caption: this.lang.ROUTING_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'routeDesc',
+                alignment: 'center';
+                dataField: 'routeDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'mrpRouteRev',
+                alignment: 'center';
+                dataField: 'mrpRouteRev';
                 caption: this.lang.MRP_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'alternate',
+                alignment: 'center';
+                dataField: 'alternate';
                 caption: this.lang.ALTERNATE
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
+                alignment: 'center';
+                dataField: 'hostOrganization';
                 caption: this.lang.HOST_ORGANIZATION
             },
             {
-                alignment: 'center',
-                dataField: 'origRouteCode',
+                alignment: 'center';
+                dataField: 'origRouteCode';
                 caption: this.lang.ORIGINAL_ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'planNumber',
+                alignment: 'center';
+                dataField: 'planNumber';
                 caption: this.lang.PLAN_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'planRevision',
+                alignment: 'center';
+                dataField: 'planRevision';
                 caption: this.lang.PLAN_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: this.lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
+                alignment: 'center';
+                dataField: 'partRevision';
                 caption: this.lang.PART_REVISION
             }
 
         ];
         if (!this.isBUOracleERPIntegrated) {
             columns.push({
-                alignment: 'center',
-                dataField: 'routeReleased',
+                alignment: 'center';
+                dataField: 'routeReleased';
                 caption: this.lang.ROUTING_RELEASED
             });
         }
@@ -179,68 +179,68 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'stepOrder',
+                alignment: 'center';
+                dataField: 'stepOrder';
                 caption: this.lang.ROUTING_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
+                alignment: 'center';
+                dataField: 'stepOrderSub';
                 caption: this.lang.SUB_STEP_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'operationCode',
+                alignment: 'center';
+                dataField: 'operationCode';
                 caption: this.lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'operationDesc',
+                alignment: 'center';
+                dataField: 'operationDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'routeNumber',
+                alignment: 'center';
+                dataField: 'routeNumber';
                 caption: this.lang.ROUTING_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'altOperation',
+                alignment: 'center';
+                dataField: 'altOperation';
                 caption: this.lang.ALTERNATE_OPERATION
             },
             {
-                alignment: 'center',
-                dataField: 'operationHours',
+                alignment: 'center';
+                dataField: 'operationHours';
                 caption: this.lang.OPERATION_HOURS
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'fromHost',
-                caption: this.lang.FROM_HOST,
-                dataType: 'boolean',
+                alignment: 'center';
+                dataField: 'fromHost';
+                caption: this.lang.FROM_HOST;
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'reworkStep',
-                caption: this.lang.REWORK_STEP,
-                dataType: 'boolean',
+                alignment: 'center';
+                dataField: 'reworkStep';
+                caption: this.lang.REWORK_STEP;
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'routingSequenceId',
+                alignment: 'center';
+                dataField: 'routingSequenceId';
                 caption: this.lang.ROUTING_SEQUENCE_ID
             }
     ];
@@ -258,23 +258,23 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
 
         this.listGridInfo.gridData = [];
         let params : FindFormRouteCodeRequestDTO = {
-            routeCode: this.findFormData.routeCode,
-            routingNumber: this.findFormData.routingNumber,
-            description: this.findFormData.description,
-            mrpRevision: this.findFormData.mrpRevision,
-            alternate: this.findFormData.alternate,
-            hostOrganization: this.findFormData.hostOrganization,
-            orgRouteCode: this.findFormData.originalRouteCode,
-            ncNumber: this.findFormData.ncNumber,
-            routingType: this.findFormData.routingType,
+            routeCode: this.findFormData.routeCode;
+            routingNumber: this.findFormData.routingNumber;
+            description: this.findFormData.description;
+            mrpRevision: this.findFormData.mrpRevision;
+            alternate: this.findFormData.alternate;
+            hostOrganization: this.findFormData.hostOrganization;
+            orgRouteCode: this.findFormData.originalRouteCode;
+            ncNumber: this.findFormData.ncNumber;
+            routingType: this.findFormData.routingType;
             routingReleased:    this.findFormData.routingReleased == true ? 'T' : (this.findFormData.routingReleased == false ? 'F' !: this.findFormData.routingReleased);
-            businessUnit: this.userData.businessUnit,
-            planNumber: this.findFormData.planNumber,
-            planRevision: this.findFormData.planRevision,
-            partNumber: this.findFormData.partNumber,
-            partRevision: this.findFormData.partRevision,
-            parentPlanNumber: this.parentPlanNumber,
-            planApprovalStatus: this.planApprovalStatus,
+            businessUnit: this.userData.businessUnit;
+            planNumber: this.findFormData.planNumber;
+            planRevision: this.findFormData.planRevision;
+            partNumber: this.findFormData.partNumber;
+            partRevision: this.findFormData.partRevision;
+            parentPlanNumber: this.parentPlanNumber;
+            planApprovalStatus: this.planApprovalStatus;
             currentBusinessUnitOnly: this.currentBusinessUnitOnly ? true : undefined
         };
 
@@ -396,14 +396,14 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     loadRouteCodeStepOperations() {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
             let params : GetRouteOperationStepsForMassUpdateRequestDTO = {
-                routeCode: this.routeCodeRowData.routeCode,
-                routeRev: this.routeCodeRowData.routeRev,
-                routeNumber: this.routeCodeRowData.routeNumber,
-                routingSequenceId: this.routeCodeRowData.routingSequenceId,
-                planNumber: this.routeCodeRowData.planNumber,
-                planRevision: this.routeCodeRowData.planRevision,
-                businessUnit: this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit,
-                mrpRouteRev: this.routeCodeRowData.mrpRouteRev,
+                routeCode: this.routeCodeRowData.routeCode;
+                routeRev: this.routeCodeRowData.routeRev;
+                routeNumber: this.routeCodeRowData.routeNumber;
+                routingSequenceId: this.routeCodeRowData.routingSequenceId;
+                planNumber: this.routeCodeRowData.planNumber;
+                planRevision: this.routeCodeRowData.planRevision;
+                businessUnit: this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit;
+                mrpRouteRev: this.routeCodeRowData.mrpRouteRev;
                 launchExternalTypeList: this.launchExternalTypeList
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).subscribe(data => {

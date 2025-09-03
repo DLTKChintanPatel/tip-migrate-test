@@ -10,9 +10,9 @@ import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export class RiFaiCommonController extends BaseComponentController {
-    domain: RiFaiDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    currentModified: boolean,
+    domain: RiFaiDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    currentModified: boolean;
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {

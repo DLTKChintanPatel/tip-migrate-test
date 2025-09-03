@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmTaskPlanTemplateListService: DmTaskPlanTemplateListService,
-    domain: DmTaskPlanTemplateDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;
+    domain: DmTaskPlanTemplateDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

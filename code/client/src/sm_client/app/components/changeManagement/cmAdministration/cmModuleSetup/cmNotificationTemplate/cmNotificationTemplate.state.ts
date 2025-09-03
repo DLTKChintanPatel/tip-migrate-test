@@ -7,8 +7,8 @@
 'use strict';
 import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 
-  name: "app.cmnotificationtemplate",
-  url: "/cmnotificationtemplate",
+  name: "app.cmnotificationtemplate";
+  url: "/cmnotificationtemplate";
   component: CmNotificationTemplate
 };*/
 

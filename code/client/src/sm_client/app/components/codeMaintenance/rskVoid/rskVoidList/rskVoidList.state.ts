@@ -6,8 +6,8 @@
 /*
 import {RskVoidList} from './rskVoidList.component';
 
-  name: "app.rskvoid.rskvoidlist",
-  url: "/rskvoidlist",
+  name: "app.rskvoid.rskvoidlist";
+  url: "/rskvoidlist";
   component: RskVoidList
 };*/
 

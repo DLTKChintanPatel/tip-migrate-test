@@ -6,8 +6,8 @@
 /*
 import {GlobalProductParametersHistoryComponent} from './globalProductParametersHistory.component';
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparametershistory",
-    url: "/globalproductparametershistory",
+    name: "app.accesscontrol.globalproductparameters.globalproductparametershistory";
+    url: "/globalproductparametershistory";
     component: GlobalProductParametersHistoryComponent
 };*/
 

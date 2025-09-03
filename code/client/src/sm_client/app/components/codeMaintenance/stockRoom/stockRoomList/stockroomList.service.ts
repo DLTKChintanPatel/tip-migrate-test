@@ -15,34 +15,34 @@ export class StockroomListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'stockroomListGrid1',
-              alignment: 'center',
-              dataField: 'stockRoom',
+              alignment: 'center';
+              dataField: 'stockRoom';
               caption: lang['STOCK_ROOM']
           },
           {
 				"id": 'stockroomListGrid2',
-              alignment: 'center',
-              dataField: 'stockRoomDesc',
+              alignment: 'center';
+              dataField: 'stockRoomDesc';
               caption: lang['DESCRIPTION']
           },
           {
 				"id": 'stockroomListGrid3',
-              alignment: 'center',
-              dataField: 'revisedBy',
+              alignment: 'center';
+              dataField: 'revisedBy';
               caption: lang['REVISED_BY']
           },
           {
 				"id": 'stockroomListGrid4',
-              alignment: 'center',
-              dataType: 'date',
-              caption: lang['DATE_REVISED'],
-              dataField: 'dateRevised',
+              alignment: 'center';
+              dataType: 'date';
+              caption: lang['DATE_REVISED'];
+              dataField: 'dateRevised';
               format: 'MM/dd/yyyy HH:mm:ss'
           },
           {
 				"id": 'stockroomListGrid5',
-              alignment: 'center',
-              dataField: 'businessUnit',
+              alignment: 'center';
+              dataField: 'businessUnit';
               caption: lang['BUSINESS_UNIT']
 
           }

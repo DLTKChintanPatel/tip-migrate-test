@@ -6,8 +6,8 @@
 /*
 import { TmPersonnelToSkillRelationListComponent } from "./tmPersonnelToSkillRelationList.component";
 
-    name: 'app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist',
-    url: '/tmpersonneltoskillrelationlist',
+    name: 'app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist';
+    url: '/tmpersonneltoskillrelationlist';
     component: TmPersonnelToSkillRelationListComponent
 }*/
 

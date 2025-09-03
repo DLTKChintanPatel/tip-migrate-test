@@ -6,8 +6,8 @@
 /*
 import { SpecificCalibrationQueryComponent } from "./specificCalibrationQuery.component";
 
-    name: 'app.specificcalibration.specificcalibrationquery',
-    url: '/specificcalibrationquery',
+    name: 'app.specificcalibration.specificcalibrationquery';
+    url: '/specificcalibrationquery';
     component: SpecificCalibrationQueryComponent
 }*/
 

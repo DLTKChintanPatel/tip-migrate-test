@@ -15,9 +15,9 @@ import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSche
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
-    angularDataService: AngularDataService,
-    userAcceptedAllWarnings: boolean,
-    prevClassPurposeAttachGrp: number,
+    angularDataService: AngularDataService;
+    userAcceptedAllWarnings: boolean;
+    prevClassPurposeAttachGrp: number;
     prevInstructorAttachGrp: number;
 
     constructor(public, name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, private router: Router) {

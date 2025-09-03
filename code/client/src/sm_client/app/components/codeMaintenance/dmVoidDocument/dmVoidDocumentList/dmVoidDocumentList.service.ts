@@ -15,56 +15,56 @@ export class DmVoidDocumentListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'dmVoidDocumentListGrid1',
-              alignment: 'center',
-              dataField: 'dmsn',
+              alignment: 'center';
+              dataField: 'dmsn';
               caption: lang['DM_NUMBER']
           },
           {
 				"id": 'dmVoidDocumentListGrid2',
-              alignment: 'center',
-              dataField: 'docTitle',
+              alignment: 'center';
+              dataField: 'docTitle';
               caption: lang['TITLE']
           },
           {
 				"id": 'dmVoidDocumentListGrid3',
-              alignment: 'center',
-              dataField: 'dmReferenceDoc',
+              alignment: 'center';
+              dataField: 'dmReferenceDoc';
               caption: lang['DOCUMENT']
           },
           {
 				"id": 'dmVoidDocumentListGrid4',
-              alignment: 'center',
-              dataField: 'documentIdentifier',
+              alignment: 'center';
+              dataField: 'documentIdentifier';
               caption: lang['IDENTIFIER']
           },
           {
 				"id": 'dmVoidDocumentListGrid5',
-              alignment: 'center',
-              dataField: 'docAuthor',
+              alignment: 'center';
+              dataField: 'docAuthor';
               caption: lang['AUTHOR']
           },
           {
 				"id": 'dmVoidDocumentListGrid6',
-              alignment: 'center',
-              dataField: 'owner',
+              alignment: 'center';
+              dataField: 'owner';
               caption: lang['OWNER']
           },
           {
 				"id": 'dmVoidDocumentListGrid7',
-              alignment: 'center',
-              dataField: 'dmTypeCode',
+              alignment: 'center';
+              dataField: 'dmTypeCode';
               caption: lang['DM_TYPE_CODE']
           },
           {
 				"id": 'dmVoidDocumentListGrid8',
-              alignment: 'center',
-              dataField: 'deptNumber',
+              alignment: 'center';
+              dataField: 'deptNumber';
               caption: lang['DEPARTMENT_NUMBER']
           },
           {
 				"id": 'dmVoidDocumentListGrid9',
-              alignment: 'center',
-              dataField: 'businessUnit',
+              alignment: 'center';
+              dataField: 'businessUnit';
               caption: lang['BUSINESS_UNIT']
           }];
         return columns;

@@ -34,21 +34,21 @@ import { DmTypeService } from '../dmType.service';
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToAprovals, DmTypeDomain, DmTypeApprovalGroupService> {
 
-    domain: DmTypeDomain,
-    relationService: DmTypeApprovalGroupService,
-    selectedRelationIndex: number,
-    selectedRelation: DmTypeToAprovals,
-    selectedRelationOriginalData: DmTypeToAprovals,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmTypeToAprovals[],
-    originalGridData: DmTypeToAprovals[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmTypeToAprovals>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    domain: DmTypeDomain;
+    relationService: DmTypeApprovalGroupService;
+    selectedRelationIndex: number;
+    selectedRelation: DmTypeToAprovals;
+    selectedRelationOriginalData: DmTypeToAprovals;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmTypeToAprovals[];
+    originalGridData: DmTypeToAprovals[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmTypeToAprovals>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     thisContext: DmTypeApprovalGroup;
     @ViewChild("dmTypeApprovalGroupGrid") dataGrid: GridComponent;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

@@ -7,8 +7,8 @@
 import {IpInspectResultComponent} from "./ipInspectResult.component";
 
 export const IpInspectResultState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
-    name: "app.ipinspect.ipinspectresult",
-    url: "/ipinspectresult",
+    name: "app.ipinspect.ipinspectresult";
+    url: "/ipinspectresult";
     component: IpInspectResultComponent,
     params: {
       "ncsn": null,

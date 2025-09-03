@@ -39,17 +39,17 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeActionHistoryGridContainer: string,
-    fmeActionHistoryGenericName: string,
-    fmeActionHistoryData: FmeAging[],
+    fmeActionHistoryGridContainer: string;
+    fmeActionHistoryGenericName: string;
+    fmeActionHistoryData: FmeAging[];
     fmeActionHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
-    fmeActionHistoryGridConfig: TipGridConfig<FmeAging>,
-    fmeRecord: ExtendedFmeRecord,
+    fmeActionHistoryGridConfig: TipGridConfig<FmeAging>;
+    fmeRecord: ExtendedFmeRecord;
     departmentMap: Map<string, string>;
-    currentActionHistoryComments: string,
-    commentsAttachSettings: TipAttachmentSettings,
+    currentActionHistoryComments: string;
+    commentsAttachSettings: TipAttachmentSettings;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -193,7 +193,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

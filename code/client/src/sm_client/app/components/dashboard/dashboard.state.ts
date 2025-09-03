@@ -6,8 +6,8 @@
 /*
 import { DashboardComponent } from './dashboard.component';
 
-    name: 'app.dashboard',
-    url: '/dashboard',
+    name: 'app.dashboard';
+    url: '/dashboard';
     component: DashboardComponent
 };
 */

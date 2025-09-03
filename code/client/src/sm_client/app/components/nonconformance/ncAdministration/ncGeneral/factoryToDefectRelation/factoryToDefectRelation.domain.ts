@@ -14,21 +14,21 @@ export type FactoryToDefectRelationDomainEventTypes = DomainEventTypes | "FACTOR
   providedIn: 'root'
 })
 export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDefectRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralFactoryDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralFactoryDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData;
     userData: { usingChildren: boolean, factoryCode: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     currentDefectCodeData: DefectFactoryRelDTO[];
 
     constructor () {
@@ -155,11 +155,11 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             factoryCode: ''
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             factoryCode: ''
         };
     }

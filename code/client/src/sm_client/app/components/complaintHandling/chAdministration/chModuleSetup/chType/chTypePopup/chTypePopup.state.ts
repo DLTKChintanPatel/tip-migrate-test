@@ -6,8 +6,8 @@
 /*
 import { ChTypePopup } from './chTypePopup.component';
 
-  name: "app.chtype.chtypepopup",
-  url: "/chtypepopup",
+  name: "app.chtype.chtypepopup";
+  url: "/chtypepopup";
   component: ChTypePopup
 };*/
 

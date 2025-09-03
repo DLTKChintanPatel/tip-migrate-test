@@ -30,11 +30,11 @@ export class DmNumberFindFormComponent implements OnInit {
     @Input() customQueryParams: any;
     @Output() onOkClicked= new EventEmitter<DmNumberFindFormEvent>();
     multiSelect: boolean = false;
-    findForm: DMNumberFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    dmNumberMRUValues: string[],
+    findForm: DMNumberFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    dmNumberMRUValues: string[];
     gridInfo: FindFormGridInfo<FindFormDmNumberRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -24,8 +24,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     ]    
   })
 export class IpTypeParamsComments extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpTypeParamsDomain,
-    ipTypeAttachmentSettings: TipAttachmentSettings,
+    domain: IpTypeParamsDomain;
+    ipTypeAttachmentSettings: TipAttachmentSettings;
     ipTypeComments: string;
     @ViewChild("ipTypeCommentsEditor") ipTypeCommentsEditor: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForIpType") attachmentGrpForIpType: TipAttachmentBarComponent;

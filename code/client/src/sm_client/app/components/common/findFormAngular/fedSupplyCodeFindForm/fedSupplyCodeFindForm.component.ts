@@ -31,13 +31,13 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FedSupplyCodeFindFormEvent>();
 
-    angularDataService: AngularDataService,
-    findFormData: FindFormDataType,
-    fedSupplyCodeListGridContainer: string,
+    angularDataService: AngularDataService;
+    findFormData: FindFormDataType;
+    fedSupplyCodeListGridContainer: string;
     gridInfo: FindFormGridInfo<any> = {};
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     multiSelect: boolean = false,
-    userData: any,
+    userData: any;
     vari: any;
 
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;

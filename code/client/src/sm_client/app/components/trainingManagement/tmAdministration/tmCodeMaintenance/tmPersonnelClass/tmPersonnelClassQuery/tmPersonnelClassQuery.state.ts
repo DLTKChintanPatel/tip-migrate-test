@@ -6,8 +6,8 @@
 /*
 import {TmPersonnelClassQuery} from './tmPersonnelClassQuery.component';
 
-  name: "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
-  url: "/tmpersonnelclassquery",
+  name: "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery";
+  url: "/tmpersonnelclassquery";
   component: TmPersonnelClassQuery
 };*/
 

@@ -34,21 +34,21 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: StandardDispositionDomain,
-    navigationService: NavigationService,
-    record: GStandardDisp,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: StandardDispositionDomain;
+    navigationService: NavigationService;
+    record: GStandardDisp;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("toolbarAttachment") toolbarAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    memoText: string,
-    prevMemoText: string,
-    memoLoading: boolean,
-    commentsAttachSettings: TipAttachmentSettings,
-    toolbarAttachSettings: TipAttachmentSettings,
+    memoText: string;
+    prevMemoText: string;
+    memoLoading: boolean;
+    commentsAttachSettings: TipAttachmentSettings;
+    toolbarAttachSettings: TipAttachmentSettings;
     commentChanged: boolean;
 
     constructor(private standardDispositionFormViewService: StandardDispositionFormViewService, angularDataService: AngularDataService,
@@ -121,26 +121,26 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     getAttachmentSettings() {
         this.commentsAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType: "NC",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            moduleType: "NC";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrp', 0),
             viewingDoc: false
         };
         this.toolbarAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType: "NC",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            moduleType: "NC";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc: false,
-            useDmTemplate: true,
+            viewingDoc: false;
+            useDmTemplate: true;
             excludeDocRev: true
         };
         this.setupAttachBars(this.commentsAttachSettings);

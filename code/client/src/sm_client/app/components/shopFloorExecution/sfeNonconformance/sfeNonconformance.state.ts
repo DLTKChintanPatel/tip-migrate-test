@@ -6,8 +6,8 @@
 /*
 import { NonconformanceComponent } from "../../nonconformance/nonconformance.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance',
-  url:  '/sfenonconformance',
+  name: 'app.shopfloorexecution.sfenonconformance';
+  url:  '/sfenonconformance';
   component: NonconformanceComponent
 };*/
 

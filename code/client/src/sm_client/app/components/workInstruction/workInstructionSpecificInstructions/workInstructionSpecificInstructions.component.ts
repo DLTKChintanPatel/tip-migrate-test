@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
 	selector: 'work-instruction-specific-instructions',
     templateUrl: './workInstructionSpecificInstructions.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -42,14 +42,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    displaySpecInstDetail: boolean,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    detailsState: string,
-    listState: string,
-    customDataCaptureView: any,
-    elementsToSuppress: any,
-    updatedOpSteps: any,
+    displaySpecInstDetail: boolean;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    detailsState: string;
+    listState: string;
+    customDataCaptureView: any;
+    elementsToSuppress: any;
+    updatedOpSteps: any;
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -477,7 +477,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let redundantElementIds = [];
         for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
-                saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                saveHtml = saveHtml.replace( elements[i].innerHTML; "" );
                 if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
                     redundantElementIds.push(elements[i].id);
                     continue;

@@ -6,8 +6,8 @@
 /*
 import {TmTrainingMethodQuery} from './tmTrainingMethodQuery.component';
 
-  name: "app.codemaintenance.tmtrainingmethod.tmtrainingmethodquery",
-  url: "/tmtrainingmethodquery",
+  name: "app.codemaintenance.tmtrainingmethod.tmtrainingmethodquery";
+  url: "/tmtrainingmethodquery";
   component: TmTrainingMethodQuery
 };*/
 

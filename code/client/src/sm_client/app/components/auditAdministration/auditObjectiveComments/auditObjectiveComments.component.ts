@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class AuditObjectiveComments extends BaseComponentController implements OnInit, OnDestroy{
-    auditObjectiveCommentsService: AuditObjectiveCommentsService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AuditObjectiveCommentsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    auditObjectiveCommentsService: AuditObjectiveCommentsService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AuditObjectiveCommentsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

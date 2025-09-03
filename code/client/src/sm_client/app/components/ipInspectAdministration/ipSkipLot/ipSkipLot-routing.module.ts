@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'list',
         component: IpSkipLotList,
         data: { 
-          title: 'IP Skip Lot List',
+          title: 'IP Skip Lot List';
           breadcrumb: 'List'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'form',
         component: IpSkipLotFormView,
         data: { 
-          title: 'IP Skip Lot Form',
+          title: 'IP Skip Lot Form';
           breadcrumb: 'Form'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'query',
         component: IpSkipLotQuery,
         data: { 
-          title: 'IP Skip Lot Query',
+          title: 'IP Skip Lot Query';
           breadcrumb: 'Query'
         }
       }

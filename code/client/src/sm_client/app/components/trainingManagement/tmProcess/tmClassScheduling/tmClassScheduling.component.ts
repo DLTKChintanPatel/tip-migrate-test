@@ -37,13 +37,13 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
     ]    
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
-    tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tmTrainingClassAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tmTrainingClassAuditGridConfig: TipGridConfig<TmTrainingClassHist>,
-    tmTrainingClassHistList: TmTrainingClassHist[],
-    instructorHistCommentsAttachSettings: TipAttachmentSettings,
-    classPurposeHistAttachments: TipAttachmentSettings,
-    tmTrainingClassHistInstructorMemo: string,
+    tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmTrainingClassAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tmTrainingClassAuditGridConfig: TipGridConfig<TmTrainingClassHist>;
+    tmTrainingClassHistList: TmTrainingClassHist[];
+    instructorHistCommentsAttachSettings: TipAttachmentSettings;
+    classPurposeHistAttachments: TipAttachmentSettings;
+    tmTrainingClassHistInstructorMemo: string;
     tmTrainingClassHistPurposeMemo: string;
 
 	@ViewChild(GridComponent) auditDataGrid: GridComponent;

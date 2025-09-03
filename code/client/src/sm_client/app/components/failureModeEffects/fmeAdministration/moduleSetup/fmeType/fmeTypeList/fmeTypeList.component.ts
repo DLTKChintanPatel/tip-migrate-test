@@ -30,11 +30,11 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTypeListGridHelper: GridHelper,
-    fmeTypeListGridContainer: string,
-    fmeTypeListGenericName: string,
-    fmeTypeRowData: FmeTypeExtendedType,
-    isFilteredOrSorted: boolean,
+    fmeTypeListGridHelper: GridHelper;
+    fmeTypeListGridContainer: string;
+    fmeTypeListGenericName: string;
+    fmeTypeRowData: FmeTypeExtendedType;
+    isFilteredOrSorted: boolean;
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;

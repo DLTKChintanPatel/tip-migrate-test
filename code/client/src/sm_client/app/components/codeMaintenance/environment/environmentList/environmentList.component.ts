@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class EnvironmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    environmentListService: EnvironmentListService,
-    domain: EnvironmentDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    environmentListService: EnvironmentListService;
+    domain: EnvironmentDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChEnvironment> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
-        environmentDomain: EnvironmentDomain,
+        environmentDomain: EnvironmentDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("environmentList", angularDataService, navigationService, environmentDomain, tipSharedService);
 

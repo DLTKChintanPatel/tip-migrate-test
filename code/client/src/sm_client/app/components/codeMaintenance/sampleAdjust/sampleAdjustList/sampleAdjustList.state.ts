@@ -6,8 +6,8 @@
 /*
 import {SampleAdjustList} from './sampleAdjustList.component';
 
-  name: "app.codemaintenance.sampleadjust.sampleadjustlist",
-  url: "/sampleadjustlist",
+  name: "app.codemaintenance.sampleadjust.sampleadjustlist";
+  url: "/sampleadjustlist";
   component: SampleAdjustList
 };*/
 

@@ -17,22 +17,22 @@ export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROC
   providedIn: 'root'
 })
 export class ProcedureToCommonRelationDomain extends EventQueueService<ProcedureToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtCommCodeReponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtCommCodeReponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;};
     userData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    procedureToCommonRelationGridData: GtCommToCritResponseDTO[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    procedureToCommonRelationGridData: GtCommToCritResponseDTO[];
     currentProcedureData: GtCommToCritResponseDTO[];
 
     constructor () {
@@ -53,13 +53,13 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clear () {
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.userData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.recordEdited = false;
@@ -166,13 +166,13 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clearQueryData(){
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.userData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
     }

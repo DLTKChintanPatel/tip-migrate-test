@@ -28,12 +28,12 @@ export class OperationToCommonQuery extends BaseComponentController implements O
 
     angularDataService: AngularDataService;
     operationToCommonRelationService
-    domain: OperationToCommonRelationDomain,
-    navigationService: NavigationService,
-    tipSharedService: TipSharedService,
-    operationToCommonQueryService: OperationToCommonQueryService,
-    operationDesc: string,
-    operationCode: string,
+    domain: OperationToCommonRelationDomain;
+    navigationService: NavigationService;
+    tipSharedService: TipSharedService;
+    operationToCommonQueryService: OperationToCommonQueryService;
+    operationDesc: string;
+    operationCode: string;
     findFormParams: any = {
         appliesTo: "APPLIES_TO_IP"
     };

@@ -41,32 +41,32 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterOpportunityCountService: ItemMasterOpportunityCountService;
 
-    opportunityCountListGridContainer: string,
-    opportunityCountListGenericName: string,
-    gridHelper: GridHelper,
-    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>,
-    itemMasterRecord: GetItemMasterQueryResponseObject,
-    opportunityCountList: GPnToOperation[],
-    orignalGridData: GPnToOperation[],
-    selectedRelation: GPnToOperation,
-    newRecIndex: number,
-    selectedRelationIndex: number,
+    opportunityCountListGridContainer: string;
+    opportunityCountListGenericName: string;
+    gridHelper: GridHelper;
+    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>;
+    itemMasterRecord: GetItemMasterQueryResponseObject;
+    opportunityCountList: GPnToOperation[];
+    orignalGridData: GPnToOperation[];
+    selectedRelation: GPnToOperation;
+    newRecIndex: number;
+    selectedRelationIndex: number;
     gridDataKey: any;
 
-    isScreenReadOnly: boolean,
-    disableDeleteButton: boolean,
-    isDataModified: boolean,
-    dataLoading: boolean,
-    gridCanEdit: boolean,
-    focusId: string,
-    oppertunityCountGridSetting: any,
+    isScreenReadOnly: boolean;
+    disableDeleteButton: boolean;
+    isDataModified: boolean;
+    dataLoading: boolean;
+    gridCanEdit: boolean;
+    focusId: string;
+    oppertunityCountGridSetting: any;
 
     locationCodeParams = {
-        appliesTo: [],
+        appliesTo: [];
         unsetAll: true
     };
 
@@ -389,8 +389,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
         if (!error) {
             let params: CreateOrUpdateOpportunityCountRequestDTO = {
-                "gPnToOperationList": this.opportunityCountList,
-                "businessUnit": this.itemMasterRecord.businessUnit,
+                "gPnToOperationList": this.opportunityCountList; "businessUnit": this.itemMasterRecord.businessUnit,
                 "partNumber": this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {

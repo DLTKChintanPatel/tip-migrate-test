@@ -49,11 +49,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiSpecificCriteriaDomain,
-    riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiSpecificCriteriaDomain;
+    riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -61,7 +61,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-    siteCodeList: string[],
+    siteCodeList: string[];
     drawRedBorder: boolean;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(e);
@@ -82,7 +82,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         this.skillLevelFindForm.componentSetter(e);
     }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    critStatusArray: string[],
+    critStatusArray: string[];
     accountabilityArray: string[];
 
     constructor(riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -171,7 +171,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     validateSupplierAndGetSiteCodes () { 
         if (this.domain.userData.supplierNumber) {
             let params: SupplierNameRequestDTO = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit;
                 supplier: this.domain.userData.supplierNumber
             };
             this.riSpecificCriteriaQueryService.getSupplierName(params).subscribe(data => {

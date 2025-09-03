@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsCodeUsage } from './iptypeParamsCodeUsage.component';
 
-  name: "app.iptypeparams.iptypeparamscodeusage",
-  url: "/iptypeparamscodeusage",
+  name: "app.iptypeparams.iptypeparamscodeusage";
+  url: "/iptypeparamscodeusage";
   component: IpTypeParamsCodeUsage
 };*/
 

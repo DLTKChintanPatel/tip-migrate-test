@@ -27,18 +27,18 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 })
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    gridListHelper: GridHelper,
-    gridListConfig: TipGridConfig<any>,
-    ipCommonCriteriaListService: IpCommonCriteriaListService,
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
-    ipCommonCriteriaList: any[],
-    firstLoad: boolean,
-    repaintGrid: boolean,
-    ipCommonCriteriaListGridContainer: string,
-    ipCommonCriteriaListGenericName: string,
-    qyeryButton: boolean,
-    critRowData: any,
-    mapSource: any,
+    gridListHelper: GridHelper;
+    gridListConfig: TipGridConfig<any>;
+    ipCommonCriteriaListService: IpCommonCriteriaListService;
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
+    ipCommonCriteriaList: any[];
+    firstLoad: boolean;
+    repaintGrid: boolean;
+    ipCommonCriteriaListGridContainer: string;
+    ipCommonCriteriaListGenericName: string;
+    qyeryButton: boolean;
+    critRowData: any;
+    mapSource: any;
     gridDataSource: TipGridDataSource<IpCommCritMod>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -136,7 +136,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
             superOnContentReady( e );
 
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {

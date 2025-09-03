@@ -26,7 +26,7 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 })
 
 export class DashboardService {
-    dashboardGridData: any[],
+    dashboardGridData: any[];
     enums: Enums;
     constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, private router: Router) {
         this.enums = new Enums();
@@ -206,7 +206,7 @@ export class DashboardService {
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -226,7 +226,7 @@ export class DashboardService {
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -234,7 +234,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 119,
                                             "operationValue": "1",
@@ -270,7 +270,7 @@ export class DashboardService {
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -278,7 +278,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 229,
                                             "operationValue": "1",
@@ -313,7 +313,7 @@ export class DashboardService {
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -321,7 +321,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 840,
                                             "operationValue": "1",
@@ -357,7 +357,7 @@ export class DashboardService {
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -365,7 +365,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 144,
                                             "operationValue": "1",
@@ -401,7 +401,7 @@ export class DashboardService {
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -409,7 +409,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 77,
                                             "operationValue": "1",
@@ -444,7 +444,7 @@ export class DashboardService {
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -452,7 +452,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 841,
                                             "operationValue": "1",
@@ -488,7 +488,7 @@ export class DashboardService {
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -496,7 +496,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 652,
                                             "operationValue": "1",
@@ -532,7 +532,7 @@ export class DashboardService {
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -540,7 +540,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 958,
                                             "operationValue": "1",
@@ -575,7 +575,7 @@ export class DashboardService {
                     if (options.data.amCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click",() => {
                                 //Do something with options.data;
                                 let params = {
@@ -583,7 +583,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 33,
                                             "operationValue": "1",
@@ -614,7 +614,7 @@ export class DashboardService {
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -622,7 +622,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 393,
                                             "operationValue": "1",
@@ -654,7 +654,7 @@ export class DashboardService {
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -662,7 +662,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 422,
                                             "operationValue": "1",
@@ -697,7 +697,7 @@ export class DashboardService {
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -705,7 +705,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1006,
                                             "operationValue": "1",
@@ -741,7 +741,7 @@ export class DashboardService {
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -764,14 +764,14 @@ export class DashboardService {
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 950,
                                             "operationValue": "31",
@@ -808,14 +808,14 @@ export class DashboardService {
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1255,
                                             "operationValue": "1",
@@ -850,14 +850,14 @@ export class DashboardService {
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 955,
                                             "operationValue": "31",
@@ -898,14 +898,14 @@ export class DashboardService {
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1176,
                                             "operationValue": "31",
@@ -941,14 +941,14 @@ export class DashboardService {
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1176,
                                             "operationValue": "1",
@@ -983,14 +983,14 @@ export class DashboardService {
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1215,
                                             "operationValue": "31",
@@ -1030,14 +1030,14 @@ export class DashboardService {
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1101,
                                             "operationValue": "31",
@@ -1073,14 +1073,14 @@ export class DashboardService {
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1256,
                                             "operationValue": "1",
@@ -1115,14 +1115,14 @@ export class DashboardService {
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1140,
                                             "operationValue": "31",
@@ -1162,14 +1162,14 @@ export class DashboardService {
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1314,
                                             "operationValue": "31",
@@ -1206,14 +1206,14 @@ export class DashboardService {
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1319,
                                             "operationValue": "1",
@@ -1248,14 +1248,14 @@ export class DashboardService {
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1316,
                                             "operationValue": "31",
@@ -1295,7 +1295,7 @@ export class DashboardService {
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "loginId": options.data.loginid,
@@ -1348,7 +1348,7 @@ export class DashboardService {
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -1368,7 +1368,7 @@ export class DashboardService {
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1376,7 +1376,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 119,
                                             "operationValue": "1",
@@ -1412,7 +1412,7 @@ export class DashboardService {
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1420,7 +1420,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 229,
                                             "operationValue": "1",
@@ -1455,7 +1455,7 @@ export class DashboardService {
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1463,7 +1463,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 840,
                                             "operationValue": "1",
@@ -1499,7 +1499,7 @@ export class DashboardService {
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1507,7 +1507,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 144,
                                             "operationValue": "1",
@@ -1543,7 +1543,7 @@ export class DashboardService {
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1551,7 +1551,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 77,
                                             "operationValue": "1",
@@ -1586,7 +1586,7 @@ export class DashboardService {
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1594,7 +1594,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 841,
                                             "operationValue": "1",
@@ -1630,7 +1630,7 @@ export class DashboardService {
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1638,7 +1638,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 652,
                                             "operationValue": "1",
@@ -1674,7 +1674,7 @@ export class DashboardService {
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1682,7 +1682,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 958,
                                             "operationValue": "1",
@@ -1717,7 +1717,7 @@ export class DashboardService {
                     if (options.data.amCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1725,7 +1725,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 33,
                                             "operationValue": "1",
@@ -1756,7 +1756,7 @@ export class DashboardService {
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1764,7 +1764,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 393,
                                             "operationValue": "1",
@@ -1795,7 +1795,7 @@ export class DashboardService {
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1803,7 +1803,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 422,
                                             "operationValue": "1",
@@ -1838,7 +1838,7 @@ export class DashboardService {
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1846,7 +1846,7 @@ export class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1006,
                                             "operationValue": "1",
@@ -1902,7 +1902,7 @@ export class DashboardService {
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1925,14 +1925,14 @@ export class DashboardService {
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 950,
                                             "operationValue": "31",
@@ -1968,14 +1968,14 @@ export class DashboardService {
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1255,
                                             "operationValue": "1",
@@ -2010,14 +2010,14 @@ export class DashboardService {
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 955,
                                             "operationValue": "31",
@@ -2054,14 +2054,14 @@ export class DashboardService {
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1176,
                                             "operationValue": "31",
@@ -2097,14 +2097,14 @@ export class DashboardService {
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1176,
                                             "operationValue": "1",
@@ -2139,14 +2139,14 @@ export class DashboardService {
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1215,
                                             "operationValue": "31",
@@ -2187,14 +2187,14 @@ export class DashboardService {
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1101,
                                             "operationValue": "31",
@@ -2231,14 +2231,14 @@ export class DashboardService {
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1256,
                                             "operationValue": "1",
@@ -2274,14 +2274,14 @@ export class DashboardService {
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1140,
                                             "operationValue": "31",
@@ -2322,14 +2322,14 @@ export class DashboardService {
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1314,
                                             "operationValue": "31",
@@ -2366,14 +2366,14 @@ export class DashboardService {
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1319,
                                             "operationValue": "1",
@@ -2409,14 +2409,14 @@ export class DashboardService {
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    "conditions": [,
+                                    "conditions": [
                                         {
                                             "columnValue": 1316,
                                             "operationValue": "31",
@@ -2453,7 +2453,7 @@ export class DashboardService {
                     if (options.data.sfeWitnessCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "approvalGroup": options.data.approvalGroup,
@@ -2479,7 +2479,7 @@ export class DashboardService {
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "loginId": options.data.loginid,
@@ -3363,7 +3363,7 @@ export class DashboardService {
                     if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 self.drillDownClicked(options.data);
                             })
@@ -3526,7 +3526,7 @@ export class DashboardService {
                     if (options.data.sfeInspectionCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor!: pointer');
+                            .attr('style', 'cursor : pointer');
                             .on("click", () => {
                                 let params = {
                                     "approvalGroup": options.data.approvalGroup,

@@ -39,17 +39,17 @@ import { CmActionHistoryService } from "./cmActionHistory.svc";
 })
 
 export class CmActionHistoryComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmActionHistoryGridContainer: string,
-    cmActionHistoryGenericName: string,
-    cmActionHistoryData: CmAging[],
+    cmActionHistoryGridContainer: string;
+    cmActionHistoryGenericName: string;
+    cmActionHistoryData: CmAging[];
     cmActionHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) cmActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
-    cmActionHistoryGridConfig: TipGridConfig<CmAging>,
-    cmRecord: ExtendedCmRecord,
+    cmActionHistoryGridConfig: TipGridConfig<CmAging>;
+    cmRecord: ExtendedCmRecord;
     departmentMap: Map<string, string>;
-    currentActionHistoryComments: string,
-    commentsAttachSettings: TipAttachmentSettings,
+    currentActionHistoryComments: string;
+    commentsAttachSettings: TipAttachmentSettings;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -189,7 +189,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

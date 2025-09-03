@@ -6,8 +6,8 @@
 /*
 import { CmClosureComponent } from "./cmClosure.component";
 
-    name: "app.changemanagement.cmclosure",
-    url: "/cmclosure",
+    name: "app.changemanagement.cmclosure";
+    url: "/cmclosure";
     component: CmClosureComponent
   };*/
 

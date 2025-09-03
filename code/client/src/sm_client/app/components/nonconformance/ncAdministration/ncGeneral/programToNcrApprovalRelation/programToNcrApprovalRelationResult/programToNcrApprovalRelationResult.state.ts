@@ -6,8 +6,8 @@
 /*
 import {ProgramToNcrApprovalRelationResult} from './programToNcrApprovalRelationResult.component';
 
-  name: "app.programtoncrapprovalrelation.programtoncrapprovalrelationresult",
-  url: "/programtoncrapprovalrelationresult",
+  name: "app.programtoncrapprovalrelation.programtoncrapprovalrelationresult";
+  url: "/programtoncrapprovalrelationresult";
   component: ProgramToNcrApprovalRelationResult
 };*/
 

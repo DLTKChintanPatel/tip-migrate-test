@@ -6,8 +6,8 @@
 /*
 import {RevisionHistory} from './revisionHistory.component';
 
-    name: "app.imsetup.revisionhistory",
-    url: "/revisionhistory",
+    name: "app.imsetup.revisionhistory";
+    url: "/revisionhistory";
     component: RevisionHistory
 };*/
 

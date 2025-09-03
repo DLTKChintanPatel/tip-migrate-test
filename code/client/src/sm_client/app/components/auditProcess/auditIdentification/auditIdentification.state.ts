@@ -6,8 +6,8 @@
 /*
 import { AuditIdentificationComponent } from "./auditIdentification.component";
 
-    name: 'app.auditprocess.auditidentification',
-    url: '/auditidentification',
+    name: 'app.auditprocess.auditidentification';
+    url: '/auditidentification';
     component: AuditIdentificationComponent,
     params: {
         "auditDTO":             null,

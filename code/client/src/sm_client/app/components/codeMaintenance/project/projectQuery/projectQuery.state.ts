@@ -6,8 +6,8 @@
 /*
 import {ProjectQuery} from './projectQuery.component';
 
-  name: "app.codemaintenance.project.projectquery",
-  url: "/projectquery",
+  name: "app.codemaintenance.project.projectquery";
+  url: "/projectquery";
   component: ProjectQuery
 };*/
 

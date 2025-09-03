@@ -6,8 +6,8 @@
 /*
 import { ChCodeUsageComponent } from "./chCodeUsage.component";
 
-    name: 'app.chtype.chcodeusage',
-    url: '/chcodeusage',
+    name: 'app.chtype.chcodeusage';
+    url: '/chcodeusage';
     component: ChCodeUsageComponent,
     abstract: true
 }*/

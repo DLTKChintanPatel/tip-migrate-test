@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetClassificationListService: AssetClassificationListService,
-    domain: AssetClassificationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    assetClassificationListService: AssetClassificationListService;
+    domain: AssetClassificationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtToolClass> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetClassificationListService: AssetClassificationListService, angularDataService: AngularDataService,
-        assetClassificationDomain: AssetClassificationDomain,
+        assetClassificationDomain: AssetClassificationDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetClassificationList", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
 

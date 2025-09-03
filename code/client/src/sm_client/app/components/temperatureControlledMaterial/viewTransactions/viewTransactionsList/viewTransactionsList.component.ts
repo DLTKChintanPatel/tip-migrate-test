@@ -43,19 +43,19 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class ViewTransactionsListComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    viewTransactionsListGridHelper: GridHelper,
-    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>,
-    materialExpirViewOverrideGridContainer: string,
-    materialExpirViewOverrideGridGenericName: string,
-    materialExpirViewOverrideGridData: MaterialExpirSupOverride[],
-    currentSelectedViewOverrideRecord: MaterialExpirSupOverride,
-    gridListContainer: string,
-    gridListGenericName: string,
-    colsrc: any,
-    valsrc: any,
-    currentDate: Date,
-    viewOverrideAttachSettings: TipAttachmentSettings,
-    gridListConfig: TipGridConfig<ViewTransactionDTO>,
+    viewTransactionsListGridHelper: GridHelper;
+    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
+    materialExpirViewOverrideGridContainer: string;
+    materialExpirViewOverrideGridGenericName: string;
+    materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
+    currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
+    gridListContainer: string;
+    gridListGenericName: string;
+    colsrc: any;
+    valsrc: any;
+    currentDate: Date;
+    viewOverrideAttachSettings: TipAttachmentSettings;
+    gridListConfig: TipGridConfig<ViewTransactionDTO>;
     viewTransactionMapSource: TipGridDataSource<ViewTransactionDTO>;
     @ViewChild(GridComponent) viewTransactionsListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -215,7 +215,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             e.component.beginUpdate();
             superContentReady(e);
             this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.viewTransactionMapSource.applyFilterAndSortingChanges(e.component, {

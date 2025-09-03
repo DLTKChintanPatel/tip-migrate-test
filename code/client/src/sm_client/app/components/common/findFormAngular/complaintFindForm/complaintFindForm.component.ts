@@ -44,10 +44,10 @@ export class ComplaintFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -86,45 +86,45 @@ export class ComplaintFindFormComponent implements OnInit {
     getGridColumns() {
         // Add grid columns here
         let columns: TipGridColumn[] = [ {
-            alignment: 'center',
-            dataField: 'chnumber',
+            alignment: 'center';
+            dataField: 'chnumber';
             caption: this.lang.CH_NUMBER
         },
         {
-            alignment: 'center',
-            dataField: 'chSummary',
+            alignment: 'center';
+            dataField: 'chSummary';
             caption: this.lang.SUMMARY
         },
         {
-            alignment: 'center',
-            dataField: 'customerNumber',
+            alignment: 'center';
+            dataField: 'customerNumber';
             caption: this.lang.CUSTOMER
         },
         {
-            alignment: 'center',
-            dataField: 'chType',
+            alignment: 'center';
+            dataField: 'chType';
             caption: this.lang.CH_TYPE
         },
         {
-            alignment: 'center',
-            dataField: 'partNumber',
+            alignment: 'center';
+            dataField: 'partNumber';
             caption: this.lang.PART_NUMBER
         },
         {
-            alignment: 'center',
-            dataField: 'chDateCreat',
+            alignment: 'center';
+            dataField: 'chDateCreat';
             "dataType": 'date',
             caption: this.lang.DATE_CREATED
         },
         {
-            alignment: 'center',
-            dataField: 'dateModified',
+            alignment: 'center';
+            dataField: 'dateModified';
             "dataType": 'date',
             caption: this.lang.DATE_MODIFIED
         },
         {
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: this.lang.BUSINESS_UNIT
         }
         ];
@@ -161,18 +161,18 @@ export class ComplaintFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : ComplaintFindFormRequestDTO = {
-            chnumber: this.findFormData.chnumber,
-            chSummary: this.findFormData.chSummary,
-            chType: this.findFormData.chType,
-            customerNumber: this.findFormData.customerNumber,
-            partNumber: this.findFormData.partNumber,
-            productGroup: this.findFormData.productGroup,
-            project: this.findFormData.project,
-            programCode: this.findFormData.programCode,
-            chDateCreatFrom: chDateCreatFrom,
-            chDateCreatTo: chDateCreatTo,
-            dateModifiedFrom: dateModifiedFrom,
-            dateModifiedTo: dateModifiedTo,
+            chnumber: this.findFormData.chnumber;
+            chSummary: this.findFormData.chSummary;
+            chType: this.findFormData.chType;
+            customerNumber: this.findFormData.customerNumber;
+            partNumber: this.findFormData.partNumber;
+            productGroup: this.findFormData.productGroup;
+            project: this.findFormData.project;
+            programCode: this.findFormData.programCode;
+            chDateCreatFrom: chDateCreatFrom;
+            chDateCreatTo: chDateCreatTo;
+            dateModifiedFrom: dateModifiedFrom;
+            dateModifiedTo: dateModifiedTo;
             businessUnit: this.userData.businessUnit
         };
 

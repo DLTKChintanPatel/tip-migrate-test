@@ -33,25 +33,25 @@ import DevExpress from "devextreme";
     ]    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    operationToCommonCritListGridContainer: string,
-    operationToCommonCritListGridGenericName: string,
-    operationToCommonCritService: OperationToCommonCritService,
-    gridcanupdate: boolean,
-    relationDataEdited: boolean,
-    screenIsViewOnly: boolean,
-    domain: OperationToCommonRelationDomain,
-    queryInactiveCriterias: boolean,
-    operationToCommonCritGridHelper: GridHelper,
-    relationNewRecord: boolean,
-    originalGridData: OperationCodeToCommonCriteriaResponseDTO[],
-    locationGridKey: OperationCodeToCommonCriteriaResponseDTO,
-    oldRecord: OperationCodeToCommonCriteriaResponseDTO,
-    oldData: OperationCodeToCommonCriteriaResponseDTO,
-    commonCritCode: string,
-    commonCritDescription: string,
-    multiSelectCommonCritFindForm: boolean,
-    gridDataCopyBeforeInserting: OperationCodeToCommonCriteriaResponseDTO[],
-    operationToCommonCritGridDataSource: TipGridDataSource<OperationCodeToCommonCriteriaResponseDTO>,
+    operationToCommonCritListGridContainer: string;
+    operationToCommonCritListGridGenericName: string;
+    operationToCommonCritService: OperationToCommonCritService;
+    gridcanupdate: boolean;
+    relationDataEdited: boolean;
+    screenIsViewOnly: boolean;
+    domain: OperationToCommonRelationDomain;
+    queryInactiveCriterias: boolean;
+    operationToCommonCritGridHelper: GridHelper;
+    relationNewRecord: boolean;
+    originalGridData: OperationCodeToCommonCriteriaResponseDTO[];
+    locationGridKey: OperationCodeToCommonCriteriaResponseDTO;
+    oldRecord: OperationCodeToCommonCriteriaResponseDTO;
+    oldData: OperationCodeToCommonCriteriaResponseDTO;
+    commonCritCode: string;
+    commonCritDescription: string;
+    multiSelectCommonCritFindForm: boolean;
+    gridDataCopyBeforeInserting: OperationCodeToCommonCriteriaResponseDTO[];
+    operationToCommonCritGridDataSource: TipGridDataSource<OperationCodeToCommonCriteriaResponseDTO>;
     operationToCommonCritListGridConfig: TipGridConfig<OperationCodeToCommonCriteriaResponseDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
@@ -262,8 +262,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             const maxCritCodeOrder = this.getMaxCritCodeOrder();
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "criteriaCode": selectedCriterias[i].critCode,
-                    "critDesc": selectedCriterias[i].critDesc,
+                    "criteriaCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": maxCritCodeOrder + 1 + i,
                     "originatingBusinessUnit": selectedCriterias[i].businessUnit,
                     "businessUnit": this.userData.businessUnit,

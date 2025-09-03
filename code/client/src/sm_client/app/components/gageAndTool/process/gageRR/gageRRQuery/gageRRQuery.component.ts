@@ -42,13 +42,13 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRQueryService: GageRRQueryService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    dialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    customerNumberMRUValues: any[],
+    gageRRQueryService: GageRRQueryService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    dialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

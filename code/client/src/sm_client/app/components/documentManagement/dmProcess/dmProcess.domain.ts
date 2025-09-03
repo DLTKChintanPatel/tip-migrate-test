@@ -27,40 +27,40 @@ export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_
     providedIn: "root"
 })
 export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEvents> implements DomainInterface{
-    dmResults: DmDocument[],
-    dmType: DmType,
-    currentDmRecordIndex: number,
-    currentGridResults: DmDocument[],
-    selectedListRow: DmDocument,
-    pwAdmin: DmPwadmin,
-    processEnabled: boolean,
-    reassignEnabled: boolean,
-    isProcessEnable: boolean,
-    createNewDisable: boolean,
-    saveDataDisable: boolean,
-    screenViewOnly: boolean,
-    fracasIdentifierList: string[],
-    lockedDmsn: number,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    sessionVariables: any,
-    gridSettings: any,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    defaultContacts: SupplierContactDTO[],
-    dmData: ExtendedDmData,
-    copyDmData: ExtendedDmData,
-    userData: any,
-    userHasViewAccessDmType: boolean,
-    obsoleteDis: boolean,
-    supplierRestrictionObj: SupplierRestrictionObj,
-    dmCreating: boolean,
-    lockedByOther: boolean,
-    lastQuery: QueryBuilderQueryType,
-    deleteDisable: boolean,
-    sName: string,
-    recordLockStatusMessage: string,
-    startMs: number,
-    qfQuery: QueryBuilderQueryType,
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    dmResults: DmDocument[];
+    dmType: DmType;
+    currentDmRecordIndex: number;
+    currentGridResults: DmDocument[];
+    selectedListRow: DmDocument;
+    pwAdmin: DmPwadmin;
+    processEnabled: boolean;
+    reassignEnabled: boolean;
+    isProcessEnable: boolean;
+    createNewDisable: boolean;
+    saveDataDisable: boolean;
+    screenViewOnly: boolean;
+    fracasIdentifierList: string[];
+    lockedDmsn: number;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    sessionVariables: any;
+    gridSettings: any;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    defaultContacts: SupplierContactDTO[];
+    dmData: ExtendedDmData;
+    copyDmData: ExtendedDmData;
+    userData: any;
+    userHasViewAccessDmType: boolean;
+    obsoleteDis: boolean;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    dmCreating: boolean;
+    lockedByOther: boolean;
+    lastQuery: QueryBuilderQueryType;
+    deleteDisable: boolean;
+    sName: string;
+    recordLockStatusMessage: string;
+    startMs: number;
+    qfQuery: QueryBuilderQueryType;
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -77,8 +77,8 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     receiverFindFormOkMethod: ($event: ReceiverFindFormEvent) => void,
     poNumberFindFormOkMethod: ($event: PoNumberFindFormEvent) => void,
     locationFindFormGridClickOKMethod: ($event: LocationFindFormEvent) => void,
-    isFromUIConfiguration: boolean,
-    ignoreUrl: boolean,
+    isFromUIConfiguration: boolean;
+    ignoreUrl: boolean;
     doNotWarnOnCheckout: boolean;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -88,9 +88,9 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    relationDataEdited: boolean,
-    loginIdResolveFunc: Function,
-    viewOnlyMethod: Function,
+    relationDataEdited: boolean;
+    loginIdResolveFunc: Function;
+    viewOnlyMethod: Function;
     topicSubscribers: any[] = [],
     isRecordRefreshing: boolean = false,
     isFetchingDmRecord: boolean = false;

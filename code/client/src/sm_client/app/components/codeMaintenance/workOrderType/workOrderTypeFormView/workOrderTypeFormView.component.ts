@@ -23,12 +23,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeFormViewService: WorkOrderTypeFormViewService,
-    angularDataService: AngularDataService,
-    domain: WorkOrderTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    workOrderTypeFormViewService: WorkOrderTypeFormViewService;
+    angularDataService: AngularDataService;
+    domain: WorkOrderTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -51,9 +51,9 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         }
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                autoAssignSerialNumbers: "F",
-                suppressAutoCreateTc: "F",
+                businessUnit: this.userData.businessUnit;
+                autoAssignSerialNumbers: "F";
+                suppressAutoCreateTc: "F";
                 updateUidOnReassign: "F"
             }
         }
@@ -78,9 +78,9 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                autoAssignSerialNumbers: "F",
-                suppressAutoCreateTc: "F",
+                businessUnit: this.userData.businessUnit;
+                autoAssignSerialNumbers: "F";
+                suppressAutoCreateTc: "F";
                 updateUidOnReassign: "F"
             };
         })

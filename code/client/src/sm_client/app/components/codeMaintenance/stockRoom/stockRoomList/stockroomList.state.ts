@@ -6,8 +6,8 @@
 /*
 import {StockroomList} from './stockroomList.component';
 
-  name: "app.codemaintenance.stockroom.stockroomlist",
-  url: "/stockroomlist",
+  name: "app.codemaintenance.stockroom.stockroomlist";
+  url: "/stockroomlist";
   component: StockroomList
 };*/
 

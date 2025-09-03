@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupLoginIdComponent } from "./acSecurityGroupLoginId.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouploginid",
-  url: "/acsecuritygrouploginid",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouploginid";
+  url: "/acsecuritygrouploginid";
   component: AcSecurityGroupLoginIdComponent
 };*/
 

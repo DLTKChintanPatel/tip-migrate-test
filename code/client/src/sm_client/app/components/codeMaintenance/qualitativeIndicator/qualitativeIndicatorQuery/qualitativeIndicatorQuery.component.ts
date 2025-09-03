@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class QualitativeIndicatorQuery extends BaseComponentController {
-    qualitativeIndicatorQueryService: QualitativeIndicatorQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: QualitativeIndicatorDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: QualitativeIndicatorDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, angularDataService: AngularDataService, 

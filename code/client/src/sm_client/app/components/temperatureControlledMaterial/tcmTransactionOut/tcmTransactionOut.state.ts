@@ -6,8 +6,8 @@
 /*
 import { TcmTransactionOutComponent } from "./tcmTransactionOut.component";
 
-    name: 'app.tcmtransactionout',
-    url: '/tcmtransactionout',
+    name: 'app.tcmtransactionout';
+    url: '/tcmtransactionout';
     component: TcmTransactionOutComponent
 }*/
 

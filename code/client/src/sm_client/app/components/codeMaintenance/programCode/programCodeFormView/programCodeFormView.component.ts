@@ -22,11 +22,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],})
 
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{
-    programCodeFormViewService: ProgramCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: ProgramCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any[],
+    programCodeFormViewService: ProgramCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
     record: any;
     constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {

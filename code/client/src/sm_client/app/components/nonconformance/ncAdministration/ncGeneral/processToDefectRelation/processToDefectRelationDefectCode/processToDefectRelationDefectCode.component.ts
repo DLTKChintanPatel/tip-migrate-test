@@ -36,28 +36,28 @@ interface DefectCodeToSave extends GDefectCodes {
     ]    
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
-    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService,
-    angularDataService: AngularDataService,
-    domain: ProcessToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
+    angularDataService: AngularDataService;
+    domain: ProcessToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>,
-    gridListHelper: GridHelper,
-    processToDefectRelationGridData: ProcessToDefectRelDTO[],
-    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectDefectCodeFindForm: boolean,
-    oldRecord: ProcessToDefectRelDTO,
-    selectedRelation: ProcessToDefectRelDTO,
-    selectedRelationCopy: ProcessToDefectRelDTO,
-    selectedRelationIndex: number,
-    defectGridkey: ProcessToDefectRelDTO,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>;
+    gridListHelper: GridHelper;
+    processToDefectRelationGridData: ProcessToDefectRelDTO[];
+    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectDefectCodeFindForm: boolean;
+    oldRecord: ProcessToDefectRelDTO;
+    selectedRelation: ProcessToDefectRelDTO;
+    selectedRelationCopy: ProcessToDefectRelDTO;
+    selectedRelationIndex: number;
+    defectGridkey: ProcessToDefectRelDTO;
     newRec: number;
 
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
@@ -293,8 +293,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     prepareSaveRequestParams(recordsToSave: DefectCodeToSave[]) {
         let params = {
-            "gProcessToDefectRel": [],
-            "processCode": undefined,
+            "gProcessToDefectRel": []; "processCode": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

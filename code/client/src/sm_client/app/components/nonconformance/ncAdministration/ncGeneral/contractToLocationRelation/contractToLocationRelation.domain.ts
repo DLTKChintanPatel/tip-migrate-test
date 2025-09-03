@@ -15,21 +15,21 @@ export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CON
   providedIn: 'root'
 })
 export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralContractDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralContractDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralContractDataDTO;
     originalGridData: (NcGeneralContractDataDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; contract: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     contractLocationData: ContractLocationRelDTO[];
 
     constructor () {
@@ -52,13 +52,13 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             contract: ''
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             contract: ''
         };
         this.recordEdited = false;
@@ -166,12 +166,12 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             contract: ''
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             contract: ''
         };

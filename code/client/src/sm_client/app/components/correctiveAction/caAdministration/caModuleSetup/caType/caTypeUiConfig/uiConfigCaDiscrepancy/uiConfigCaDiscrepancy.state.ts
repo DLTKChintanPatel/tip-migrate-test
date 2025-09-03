@@ -6,8 +6,8 @@
 /*
 import { CaDiscrepancyComponent } from "../../../../../caDiscrepancy/caDiscrepancy.component";
 
-  name: "app.catype.catypeuiconfig.cadiscrepancy",
-  url: "/cadiscrepancy",
+  name: "app.catype.catypeuiconfig.cadiscrepancy";
+  url: "/cadiscrepancy";
   component: CaDiscrepancyComponent
 };*/
 

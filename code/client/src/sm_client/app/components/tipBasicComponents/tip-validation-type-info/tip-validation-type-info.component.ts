@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'tip-validation-type-info',
   templateUrl: './tip-validation-type-info.component.html',
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule
   ]

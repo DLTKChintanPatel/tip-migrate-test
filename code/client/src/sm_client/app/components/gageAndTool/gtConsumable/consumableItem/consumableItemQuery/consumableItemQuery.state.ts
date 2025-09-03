@@ -6,8 +6,8 @@
 /*
 import {ConsumableItemQuery} from './consumableItemQuery.component';
 
-  name: "app.consumableitem.consumableitemquery",
-  url: "/consumableitemquery",
+  name: "app.consumableitem.consumableitemquery";
+  url: "/consumableitemquery";
   component: ConsumableItemQuery
 };*/
 

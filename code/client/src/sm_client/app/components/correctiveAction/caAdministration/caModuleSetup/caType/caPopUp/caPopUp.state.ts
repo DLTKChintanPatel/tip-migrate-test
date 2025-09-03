@@ -6,8 +6,8 @@
 /*
 import { CaTypeCaPopUp } from "./caPopUp.component";
 
-  name: "app.catype.capopup",
-  url: "/capopup",
+  name: "app.catype.capopup";
+  url: "/capopup";
   component: CaTypeCaPopUp 
 };*/
 

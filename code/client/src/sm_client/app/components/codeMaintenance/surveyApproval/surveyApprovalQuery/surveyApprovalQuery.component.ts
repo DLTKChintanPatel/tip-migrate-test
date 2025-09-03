@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SurveyApprovalQuery extends BaseComponentController {
-    surveyApprovalQueryService: SurveyApprovalQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SurveyApprovalDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    surveyApprovalQueryService: SurveyApprovalQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SurveyApprovalDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(surveyApprovalQueryService: SurveyApprovalQueryService, angularDataService: AngularDataService, 

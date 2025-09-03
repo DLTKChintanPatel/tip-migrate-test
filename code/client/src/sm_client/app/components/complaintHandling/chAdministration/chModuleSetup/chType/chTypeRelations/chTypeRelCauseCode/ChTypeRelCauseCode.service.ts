@@ -38,9 +38,9 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelCauseCodeGrid1',
-                alignment: 'center',
-                dataField: 'causeCode',
-                caption: lang['CAUSE_CODE'],
+                alignment: 'center';
+                dataField: 'causeCode';
+                caption: lang['CAUSE_CODE'];
                 "cellTemplate": "causeCodeViewTemplate",
                 "editCellTemplate": "causeCodeEditTemplate",
                 "validationRules": [,
@@ -51,26 +51,26 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
             },
             {
 				"id": 'ChTypeRelCauseCodeGrid2',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelCauseCodeGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelCauseCodeGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ]

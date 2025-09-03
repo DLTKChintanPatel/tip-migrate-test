@@ -6,8 +6,8 @@
 /*
 import {TmJobToSkillQuery} from './tmJobToSkillQuery.component';
 
-  name: "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
-  url: "/tmjobtoskillquery",
+  name: "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery";
+  url: "/tmjobtoskillquery";
   component: TmJobToSkillQuery
 };*/
 

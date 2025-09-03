@@ -6,8 +6,8 @@
 /*
 import { RiCommonCriteriaReview } from "./riCommonCriteriaReview.component";
 
-    name: "app.ricommoncriteria.ricommoncriteriareview",
-    url: "/ricommoncriteriareview",
+    name: "app.ricommoncriteria.ricommoncriteriareview";
+    url: "/ricommoncriteriareview";
     component: RiCommonCriteriaReview
 };
 */

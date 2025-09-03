@@ -22,13 +22,13 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
     ]
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
-    defectLocationFormViewService: DefectLocationFormViewService,
-    angularDataService: AngularDataService,
-    domain: DefectLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newDefectLocationRecord: any,
-    record: any,
+    defectLocationFormViewService: DefectLocationFormViewService;
+    angularDataService: AngularDataService;
+    domain: DefectLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newDefectLocationRecord: any;
+    record: any;
     vari: any[];
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,

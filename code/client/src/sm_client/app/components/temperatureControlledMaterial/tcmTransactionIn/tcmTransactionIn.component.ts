@@ -54,16 +54,16 @@ interface IMInventoryTransactionRecord extends IMInventoryTransactionRecordDTO {
 }
 
 type CurrentRecordType = {
-    inventoryItemNumber: string,
-    inventoryStatus:     string,
-    toolNum:             string,
-    workOrder:           string,
-    storageType:         string,
-    partNumber:          string,
-    stockRoomLocation:   string,
-    locationCode:        string,
-    transactionType:     string,
-    inventoryOutStatus:  string,
+    inventoryItemNumber: string;
+    inventoryStatus:     string;
+    toolNum:             string;
+    workOrder:           string;
+    storageType:         string;
+    partNumber:          string;
+    stockRoomLocation:   string;
+    locationCode:        string;
+    transactionType:     string;
+    inventoryOutStatus:  string;
     allocationStatus:    string;
 }
 
@@ -84,38 +84,38 @@ type CurrentRecordType = {
     ]    
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
-    visibleItems: IMInventoryTransactionRecord[],
-    tcmSetup: ImSetup,
-    workOrderMRUValues: string[],
-    storageLocMRUValues: string[],
-    nextId: number,
-    transactionGridData: IMInventoryTransactionRecord[],
-    gridListContainer: string,
-    gridListGenericName: string,
-    screenReadOnly: boolean,
-    currentRecord: CurrentRecordType,
-    locationCodeDropDownList: string[],
-    inventoryStatusList: string[],
-    inventoryOutStatusListData: TCMInventoryStatus[],
-    inventoryOutStatusList: string[],
-    currentSelectedRecord: IMInventoryTransactionRecord,
-    pnList: string[],
-    firstLoad: boolean,
-    sortOptions: any,
-    filter: any,
-    gridListConfig: TipGridConfig<IMInventoryTransactionRecord>,
-    validInventoryListAppend: IMInventoryTransactionRecord[],
-    recordEdited: boolean,
-    splitQuantity: number,
-    gtLocationList: GtLocationResponseDTO[],
-    currentRecordIndex: number,
-    transactionInGridHelper: GridHelper,
-    newRemainingContainerQty: number,
-    gridListTotal: number,
-    splitRecordListGenerated: boolean,
-    splitRecordListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    splitRecordListGridConfig: TipGridConfig<IMInventoryTransactionRecord>,
-    splitRecordListData: IMInventoryTransactionRecord[],
+    visibleItems: IMInventoryTransactionRecord[];
+    tcmSetup: ImSetup;
+    workOrderMRUValues: string[];
+    storageLocMRUValues: string[];
+    nextId: number;
+    transactionGridData: IMInventoryTransactionRecord[];
+    gridListContainer: string;
+    gridListGenericName: string;
+    screenReadOnly: boolean;
+    currentRecord: CurrentRecordType;
+    locationCodeDropDownList: string[];
+    inventoryStatusList: string[];
+    inventoryOutStatusListData: TCMInventoryStatus[];
+    inventoryOutStatusList: string[];
+    currentSelectedRecord: IMInventoryTransactionRecord;
+    pnList: string[];
+    firstLoad: boolean;
+    sortOptions: any;
+    filter: any;
+    gridListConfig: TipGridConfig<IMInventoryTransactionRecord>;
+    validInventoryListAppend: IMInventoryTransactionRecord[];
+    recordEdited: boolean;
+    splitQuantity: number;
+    gtLocationList: GtLocationResponseDTO[];
+    currentRecordIndex: number;
+    transactionInGridHelper: GridHelper;
+    newRemainingContainerQty: number;
+    gridListTotal: number;
+    splitRecordListGenerated: boolean;
+    splitRecordListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    splitRecordListGridConfig: TipGridConfig<IMInventoryTransactionRecord>;
+    splitRecordListData: IMInventoryTransactionRecord[];
     invListAfterSplit: IMInventoryTransactionRecord[];
 
     @ViewChild(GridComponent) tcmTransactionInGridComponent: GridComponent;

@@ -10,7 +10,7 @@ import {map} from "rxjs/operators";
 import {firstValueFrom} from "../../../utils/observableUtils";
 
 export class EventsCommonController extends BaseComponentController {
-    navigationService: NavigationService,
+    navigationService: NavigationService;
     domain: EventsDomain;
     constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService);

@@ -18,23 +18,23 @@ export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED'
   providedIn: 'root'
 })
 export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ViewAllocationDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ViewAllocationDTO,
-    currentSelectedRecordList: ViewAllocationDTO[],
+    recordEdited: boolean;
+    currentSelectedRecord: ViewAllocationDTO;
+    currentSelectedRecordList: ViewAllocationDTO[];
     originalGridData: (ViewAllocationDTO) [],
-    newRecord: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    queryArg: QueryBuilderConfig,
-    qfQuery: QueryBuilderQueryType,
-    pwAdmin: TcmPwadmin,
+    newRecord: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    queryArg: QueryBuilderConfig;
+    qfQuery: QueryBuilderQueryType;
+    pwAdmin: TcmPwadmin;
     moduleSetup: boolean;
 
     constructor () {

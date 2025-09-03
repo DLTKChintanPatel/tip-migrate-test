@@ -25,10 +25,10 @@ import { ContractToProgramRelationService } from '../contractToProgramRelation.s
     
   })
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    contractToProgramRelationListService: ContractToProgramRelationListService,
-    domain: ContractToProgramRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    contractToProgramRelationListService: ContractToProgramRelationListService;
+    domain: ContractToProgramRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralContractDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

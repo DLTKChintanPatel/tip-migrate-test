@@ -6,8 +6,8 @@
 /*
 import {TaskCodeList} from './taskCodeList.component';
 
-  name: "app.codemaintenance.taskcode.taskcodelist",
-  url: "/taskcodelist",
+  name: "app.codemaintenance.taskcode.taskcodelist";
+  url: "/taskcodelist";
   component: TaskCodeList
 }*/
 

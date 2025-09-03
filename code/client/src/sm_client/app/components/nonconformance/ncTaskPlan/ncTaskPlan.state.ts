@@ -6,8 +6,8 @@
 /*
 import { NcTaskPlanComponent } from "./ncTaskPlan.component";
 
-  name: "app.nonconformance.nctaskplan",
-  url: "/nctaskplan",
+  name: "app.nonconformance.nctaskplan";
+  url: "/nctaskplan";
   component: NcTaskPlanComponent,
   params: {
     "currentLetter":    null,

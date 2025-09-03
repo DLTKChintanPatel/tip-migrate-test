@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
 })
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    eventsListService: EventsListService,
-    domain: EventsDomain,
-    angularDataService: AngularDataService,
-    vari: anyarray,
+    eventsListService: EventsListService;
+    domain: EventsDomain;
+    angularDataService: AngularDataService;
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<SnEvent> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

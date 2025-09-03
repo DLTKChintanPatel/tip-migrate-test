@@ -62,12 +62,12 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workOrderMRUValues: string[],
-    workCenterMRUValues: string[],
-    employeeCheckedOutGridContainer: string,
-    printSelection: string,
-    employeeCheckedOutGridConfig: TipGridConfig<any>,
-    API_BASE_URL: string,
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    employeeCheckedOutGridContainer: string;
+    printSelection: string;
+    employeeCheckedOutGridConfig: TipGridConfig<any>;
+    API_BASE_URL: string;
     gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -339,8 +339,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (lodash.size(selectedRows) > 0) {
                 let params: DownloadAttachmentHttpParams = {
-                    name: 'gt/downloadTransactionOutPDF',
-                    method: 'POST',
+                    name: 'gt/downloadTransactionOutPDF';
+                    method: 'POST';
                     fields: {
                         "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
                     }
@@ -349,15 +349,15 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             }
         } else if (this.userData.businessUnitObj.printCsvLblFile == "C") {
             let params: DownloadAttachmentHttpParams = {
-                name: 'gt/downloadTransactionOutCSV',
-                method: 'POST',
+                name: 'gt/downloadTransactionOutCSV';
+                method: 'POST';
                 fields: {  
                     "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
                 }
             };
             this.tipDownloadFileComponent.downloadFileFromServer(params).then(success => {
                 if (success) {
-                    // this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+                    // this.$scope.$emit("SET_WARNING_MESS"; this.vari[0].CSV_CREATED);
                     this.domain.dispatchEvent("SET_WARNING_MESS", this.getVariMessage('CSV_CREATED'));
                     this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK);
                 }

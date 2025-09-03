@@ -28,15 +28,15 @@ import * as lodash from 'lodash';
     ]    
   })
   export class TmPersonnelClassList extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
-    tmPersonnelClassListService: TmPersonnelClassListService,
-    tmPersonnelClassListGridContainer: string,
-    tmPersonnelClassListGenericName: string,
-    originalGridData: any[],
-    originalGridDataSource: TipGridDataSource<any>,
-    domain: TmPersonnelClassDomain,
-    tmPersonnelClassListGridConfig: TipGridConfig<any>,
-    tmPersonnelClassGridHelper: GridHelper,
-    navigationService: NavigationService,
+    tmPersonnelClassListService: TmPersonnelClassListService;
+    tmPersonnelClassListGridContainer: string;
+    tmPersonnelClassListGenericName: string;
+    originalGridData: any[];
+    originalGridDataSource: TipGridDataSource<any>;
+    domain: TmPersonnelClassDomain;
+    tmPersonnelClassListGridConfig: TipGridConfig<any>;
+    tmPersonnelClassGridHelper: GridHelper;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmPersonnelClassListService: TmPersonnelClassListService,

@@ -6,8 +6,8 @@
 /*
 import {Validation} from './validation.component';
 
-    name: "app.imsetup.validation",
-    url: "/validation",
+    name: "app.imsetup.validation";
+    url: "/validation";
     component: Validation
 };*/
 

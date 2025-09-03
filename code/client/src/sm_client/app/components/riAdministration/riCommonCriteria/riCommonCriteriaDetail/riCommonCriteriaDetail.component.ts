@@ -76,76 +76,76 @@ type AqlType = {
         TipAttributeDirectivesModule
     ]})
 export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
-	gdtPrimaryList: string[],
-	searchOnAssetType: string,
-	requiredToolsEdit: boolean,
-	requiredToolChanged: boolean,
+	gdtPrimaryList: string[];
+	searchOnAssetType: string;
+	requiredToolsEdit: boolean;
+	requiredToolChanged: boolean;
 	customEditField: { assetName?: string; };
-	isDataModified: boolean,
-	riCommonCriteriaHistoryListGridContainer: string,
-	riCommonCriteriaHistoryListGenericName: string,
-	requiredToolsGridContainer: string,
-	requiredToolsGenericName: string,
-	isToleranceTypeCustom: boolean,
-	dataLoading: boolean,
-	oldMethod: string,
-	oldClassification: string,
-	critDate: Date | string,
-	instructionMemoText: string,
-	isScreenReadOnly: boolean,
-	measurementReqDisable: boolean,
-	toleranceControlDisable: boolean,
-	skillLevelElementArrayList: GeneratedElementType[],
-	skillLevelList: GInspSkillLevel[],
-	classCodeElementArrayList: GeneratedElementType[],
-	classCodeList: GClassCode[],
-	defectLocationList: GDefectLocation[],
-	defectLocationElementArrayList: GeneratedElementType[],
-	methodList: GSamplePlans[],
-	methodElementArrayList: GeneratedElementType[],
+	isDataModified: boolean;
+	riCommonCriteriaHistoryListGridContainer: string;
+	riCommonCriteriaHistoryListGenericName: string;
+	requiredToolsGridContainer: string;
+	requiredToolsGenericName: string;
+	isToleranceTypeCustom: boolean;
+	dataLoading: boolean;
+	oldMethod: string;
+	oldClassification: string;
+	critDate: Date | string;
+	instructionMemoText: string;
+	isScreenReadOnly: boolean;
+	measurementReqDisable: boolean;
+	toleranceControlDisable: boolean;
+	skillLevelElementArrayList: GeneratedElementType[];
+	skillLevelList: GInspSkillLevel[];
+	classCodeElementArrayList: GeneratedElementType[];
+	classCodeList: GClassCode[];
+	defectLocationList: GDefectLocation[];
+	defectLocationElementArrayList: GeneratedElementType[];
+	methodList: GSamplePlans[];
+	methodElementArrayList: GeneratedElementType[];
 	levelList: GSampleLevels[];
 	levelElementArrayList;
-	okExecute: string,
-	aqlDisable: boolean,
-	inspectionLevelDisable: boolean,
-	percentQtyDisable: boolean,
-	aql: number,
-	aqlArrayList: AqlType[],
-	dateExpires: any,
-	specMinDisable: boolean,
-	specMaxDisable: boolean,
-	bilateralToleranceDisable: boolean,
-	positiveToleranceDisable: boolean,
-	negativeToleranceDisable: boolean,
-	targetDisable: boolean,
-	auditMemoText: string,
-	methodDesc: string,
-	classificationCodeDesc: string,
-	skillLevelDesc: string,
-	inspectionLevelDesc: string,
-	assetRecordType: string,
-	searchOnAssetNumber: boolean,
-	searchOnAssetFamily: boolean,
-	reToolsEditRowIndex: any,
+	okExecute: string;
+	aqlDisable: boolean;
+	inspectionLevelDisable: boolean;
+	percentQtyDisable: boolean;
+	aql: number;
+	aqlArrayList: AqlType[];
+	dateExpires: any;
+	specMinDisable: boolean;
+	specMaxDisable: boolean;
+	bilateralToleranceDisable: boolean;
+	positiveToleranceDisable: boolean;
+	negativeToleranceDisable: boolean;
+	targetDisable: boolean;
+	auditMemoText: string;
+	methodDesc: string;
+	classificationCodeDesc: string;
+	skillLevelDesc: string;
+	inspectionLevelDesc: string;
+	assetRecordType: string;
+	searchOnAssetNumber: boolean;
+	searchOnAssetFamily: boolean;
+	reToolsEditRowIndex: any;
 	retrievalMethods: { method: string; }[];
-	customDataCalcGridData: any,
-	customDataCalcGridContainer: string,
-	editCustomDataRow: boolean,
-	numOfCurrentCustomRows: number,
-	currentCustomGrid: any,
-	customDataCalcGridInstance: any,
-	newCustomRowData: CustomDataType,
-	customDataCaptureView: any,
-	htmlEditor: dxHtmlEditor,
-	expanded: boolean,
+	customDataCalcGridData: any;
+	customDataCalcGridContainer: string;
+	editCustomDataRow: boolean;
+	numOfCurrentCustomRows: number;
+	currentCustomGrid: any;
+	customDataCalcGridInstance: any;
+	newCustomRowData: CustomDataType;
+	customDataCaptureView: any;
+	htmlEditor: dxHtmlEditor;
+	expanded: boolean;
 	toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-	riCommonCriteriaHistoryList: RiCommCritHist[],
-	riCommonCriteriaHistoryListGridConfig: TipGridConfig<RiCommCritHist>,
-	requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>,
-	dmTemplateAttachmentSettings: TipAttachmentSettings,
-	visibleAttachmentSettings: TipAttachmentSettings,
-	instructionAttachSettings: TipAttachmentSettings,
-	auditTextAttachSettings: TipAttachmentSettings,
+	riCommonCriteriaHistoryList: RiCommCritHist[];
+	riCommonCriteriaHistoryListGridConfig: TipGridConfig<RiCommCritHist>;
+	requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>;
+	dmTemplateAttachmentSettings: TipAttachmentSettings;
+	visibleAttachmentSettings: TipAttachmentSettings;
+	instructionAttachSettings: TipAttachmentSettings;
+	auditTextAttachSettings: TipAttachmentSettings;
 	accountabilityValues: { label: string; value: string; }[];
 
 	riCommonCritHistGridHelper: GridHelper;
@@ -724,8 +724,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
                 resultElementArrayList.sort((a: GeneratedElementType, b: GeneratedElementType) => (a.label > b.label) ? 1 : -1);
@@ -742,7 +741,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    getFieldValue( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
+    getFieldValue( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

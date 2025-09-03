@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupComments } from './ncTypeSetupComments.component';
 
-  name: "app.nctypesetup.nctypesetupcomments",
-  url: "/comments",
+  name: "app.nctypesetup.nctypesetupcomments";
+  url: "/comments";
   component: NcTypeSetupComments
 };*/
 

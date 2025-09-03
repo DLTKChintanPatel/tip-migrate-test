@@ -66,50 +66,50 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caData: CaData,
-	caRecord: ExtendedCaRecord,
-	caPwadmin: CaPwadmin,
+	stateParams: any;
+	caData: CaData;
+	caRecord: ExtendedCaRecord;
+	caPwadmin: CaPwadmin;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": -1, "letterHighest": "" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
 	defaultContacts: SupplierContactDTO[] = [],
 	userAcceptedAllWarnings: boolean = false,
-	disStdTextElement: any,
-	discrepancyAttachSettings: TipAttachmentSettings,
-	eraAttachSettings: TipAttachmentSettings,
-	containmentAttachSettings: TipAttachmentSettings,
-	riskAssessmentAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
-	closureAttachmentSettings: TipAttachmentSettings,
+	disStdTextElement: any;
+	discrepancyAttachSettings: TipAttachmentSettings;
+	eraAttachSettings: TipAttachmentSettings;
+	containmentAttachSettings: TipAttachmentSettings;
+	riskAssessmentAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
+	closureAttachmentSettings: TipAttachmentSettings;
 	generalView: TipQaUiElement[] = [],
 	responseActionView: TipQaUiElement[] = [],
 	containmentActionView: TipQaUiElement[] = [],
 	riskAssessmentView: TipQaUiElement[] = [],
 	popupView: TipQaUiElement[] = [],
-	sortableOptionsGeneralView: TipUiSortableOptions,
-	sortableOptionsResponseActionView: TipUiSortableOptions,
-	sortableOptionsContainmentActionView: TipUiSortableOptions,
-	sortableOptionsRiskAssessmentView: TipUiSortableOptions,
-	sortableOptionsPopupView: TipUiSortableOptions,
+	sortableOptionsGeneralView: TipUiSortableOptions;
+	sortableOptionsResponseActionView: TipUiSortableOptions;
+	sortableOptionsContainmentActionView: TipUiSortableOptions;
+	sortableOptionsRiskAssessmentView: TipUiSortableOptions;
+	sortableOptionsPopupView: TipUiSortableOptions;
 	caTypeListGridContainer: string = "caTypeListGridContainer",
 	caTypeListConfigGenericName: string = 'catypelist',
 	standardTextGridContainer: string = 'standardTextGridContainer',
-	standardTextGridConfig: TipGridConfig<GStandardText>,
-	standardTextGridData: GStandardText[],
-	caDiscrepancyData: CaData,
-	acceptedDescFailLetterList: any,
-	caLineItemOrig: CaLineItem,
+	standardTextGridConfig: TipGridConfig<GStandardText>;
+	standardTextGridData: GStandardText[];
+	caDiscrepancyData: CaData;
+	acceptedDescFailLetterList: any;
+	caLineItemOrig: CaLineItem;
 	lookUpFieldsForWarning: string[] = [],
-	standardTextModalValue: string,
-	standardTextAttachTemplate: number,
-	warningYesNoMessage: string,
-	descValidFailedLetter: string,
-	loginIdContainer: string,
+	standardTextModalValue: string;
+	standardTextAttachTemplate: number;
+	warningYesNoMessage: string;
+	descValidFailedLetter: string;
+	loginIdContainer: string;
     loginIdGridData: AcIds[] = [],
-    loginIdGridConfig: TipGridConfig<AcIds>,
-	continueWithoutSaving: boolean,
-	closureCommentsModel: string,
+    loginIdGridConfig: TipGridConfig<AcIds>;
+	continueWithoutSaving: boolean;
+	closureCommentsModel: string;
     prevClsAttachGrp: number;
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
@@ -119,7 +119,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
+	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
 	caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element);
@@ -1246,7 +1246,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -1445,8 +1445,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	loadDescMemoTextForLetter(caLineItem): Promise<void> {
 		return new Promise((resolve) => {
 			let descriptionMemoReqDto = {
-				"moduleType": "CA",
-				"rStatus": "A",
+				"moduleType": "CA"; "rStatus": "A",
 				"mtsn": caLineItem?.discrepMtsn,
 				"businessUnit": this.userData.businessUnit
 			};
@@ -1496,7 +1495,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
 				let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caDiscrepancyData.calineD);
 				// Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
-                Promise.all( [ checkPopupCompletePromise, promise1, promise2 ] ).then( () => {
+                Promise.all( [ checkPopupCompletePromise; promise1, promise2 ] ).then( () => {
                     if ( this.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
@@ -1565,7 +1564,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach(element =>  {
-                this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
+                this.addWarningMessageToList(this.isCustomElementValidReturn(element; this.caDiscrepancyData.calineD[i].caLetter));
             });
             this.responseActionView.forEach(element =>  {
                 this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
@@ -1597,7 +1596,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
             if ( !stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!this.acceptedDescFailLetterList || !(this.acceptedDescFailLetterList.indexOf(this.caDiscrepancyData.calineD[i].caLetter) > -1))) {
                 this.warningYesNoMessage = this.vari[0].CA_DESC_EMPTY_YES_NO;
-                this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%", this.caDiscrepancyData.calineD[i].caLetter);
+                this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%"; this.caDiscrepancyData.calineD[i].caLetter);
                 this.descValidFailedLetter = this.caDiscrepancyData.calineD[i].caLetter;
             }
             if (this.warningYesNoMessage) {
@@ -1728,7 +1727,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 		}
 	}
-	saveData(cleanup?: boolean, riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
+	saveData(cleanup?: boolean; riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
 		let resolveFunc;
 		let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
 		if (!this.caRecord) {
@@ -2210,8 +2209,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.caData.caTypes.containment === 'T' && this.caData.caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
 			if (this.caData.caTypes.defaultContainDays) {
 				let params = {
-					"businessUnit": this.userData.businessUnit,
-					"indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
+					"businessUnit": this.userData.businessUnit; "indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
 					"offset": this.caData.caTypes.defaultContainDays
 				};
 				return firstValueFrom(this.caDiscrepancyService.getNextDateInRange(params)).then(data => {
@@ -2358,8 +2356,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownRevisedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.revisedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2368,8 +2366,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownERAPerformedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].ERA_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.eraPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.eraPerformedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2378,8 +2376,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownContainPerformedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].CONTAINMENT_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.containPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.containPerformedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2388,8 +2386,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownRiskCompletedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.riskCompletedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.riskCompletedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2711,9 +2709,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.caSupplierRecoveryPopupCodes = data.documentTypeList;
 				this.caSupplierRecoveryPopUpLoaded = true;
 				let popUpParam: CaSupRecPopUpInitParamType = {
-					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-					caLineItem: this.caLineItem,
-					caRecord: this.caRecord,
+					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes;
+					caLineItem: this.caLineItem;
+					caRecord: this.caRecord;
 					isStatusViewOnly: this.isStatusViewOnly
 				}
 				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
@@ -2793,37 +2791,37 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-					attachmentGrp: savedLine.attachmentGrp ?? 0,
-					moduleType: discrepancyAttachment.settings.moduleType,
-					businessUnit: discrepancyAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+					attachmentGrp: savedLine.attachmentGrp ?? 0;
+					moduleType: discrepancyAttachment.settings.moduleType;
+					businessUnit: discrepancyAttachment.settings.businessUnit;
 					...discrepancyAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
                 eraAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
-					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
-					moduleType: eraAttachment.settings.moduleType,
-					businessUnit: eraAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0;
+					attachmentGrp: savedLine.eraAttachmentGrp ?? 0;
+					moduleType: eraAttachment.settings.moduleType;
+					businessUnit: eraAttachment.settings.businessUnit;
 					...eraAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
                 containmentAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
-					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-					moduleType: containmentAttachment.settings.moduleType,
-					businessUnit: containmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0;
+					attachmentGrp: savedLine.containAttachmentGrp ?? 0;
+					moduleType: containmentAttachment.settings.moduleType;
+					businessUnit: containmentAttachment.settings.businessUnit;
 					...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
                 riskAssessmentAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
-					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
-					moduleType: riskAssessmentAttachment.settings.moduleType,
-					businessUnit: riskAssessmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0;
+					attachmentGrp: savedLine.riskAttachmentGrp ?? 0;
+					moduleType: riskAssessmentAttachment.settings.moduleType;
+					businessUnit: riskAssessmentAttachment.settings.businessUnit;
 					...riskAssessmentAttachment.settings.additionalDmWhereUsedData
                 });
             }

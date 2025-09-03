@@ -6,8 +6,8 @@
 /*
 import {ContractToLocationRelationQuery} from './contractToLocationRelationQuery.component';
 
-  name: "app.contracttolocationrelation.contracttolocationrelationquery",
-  url: "/contracttolocationrelationquery",
+  name: "app.contracttolocationrelation.contracttolocationrelationquery";
+  url: "/contracttolocationrelationquery";
   component: ContractToLocationRelationQuery
 };*/
 

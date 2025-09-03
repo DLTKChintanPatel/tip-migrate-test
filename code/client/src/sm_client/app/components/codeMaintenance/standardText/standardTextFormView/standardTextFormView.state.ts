@@ -6,8 +6,8 @@
 /*
 import {StandardTextFormView} from './standardTextFormView.component';
 
-  name: "app.codemaintenance.standardtext.standardtextformview",
-  url: "/standardtextformview",
+  name: "app.codemaintenance.standardtext.standardtextformview";
+  url: "/standardtextformview";
   component: StandardTextFormView
 };*/
 

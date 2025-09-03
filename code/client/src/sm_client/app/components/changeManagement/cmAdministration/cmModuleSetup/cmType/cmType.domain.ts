@@ -13,31 +13,31 @@ export type CmTypeDomainEventTypes = "CM_TYPE_RECORD_CHANGED" | "CM_SHOW_HISTORY
     providedIn: 'root'
 })
 export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string,
-    cmTypeGridData: CmType[],
-    cmTypeGridResults: CmType[],
-    currentSelectedRecord: CmType,
-    currentRecordIndex: number,
-    cmTypeGridDataSource: TipGridDataSource<CmType>,
-    gridSettings: any,
-    savedCmTypeGridData: CmType[],
-    savedCmTypeGridResults: CmType[],
-    savedCurrentRecordIndex: number,
+    businessUnit: string;
+    cmTypeGridData: CmType[];
+    cmTypeGridResults: CmType[];
+    currentSelectedRecord: CmType;
+    currentRecordIndex: number;
+    cmTypeGridDataSource: TipGridDataSource<CmType>;
+    gridSettings: any;
+    savedCmTypeGridData: CmType[];
+    savedCmTypeGridResults: CmType[];
+    savedCurrentRecordIndex: number;
     savedCurrentSelectedRecord: {};
     savedGridSettings: {};
-    currentSelectedRecordOriginalData: CmType,
-    showHistory: boolean,
-    newRecord: boolean,
-    recordEdited: boolean,
-    saveDataDisable: boolean,
-    isScreenReadOnly: boolean,
-    savedIsScreenReadOnly: boolean,
-    relationDataEdited: boolean,
-    isCommentsUpdated: boolean,
-    comments: string,
-    isStyleEngineering: boolean,
+    currentSelectedRecordOriginalData: CmType;
+    showHistory: boolean;
+    newRecord: boolean;
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    relationDataEdited: boolean;
+    isCommentsUpdated: boolean;
+    comments: string;
+    isStyleEngineering: boolean;
     dmNumberReadOnly: boolean = false;
-    localizationService: LocalizationService,
+    localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
 
     constructor() {

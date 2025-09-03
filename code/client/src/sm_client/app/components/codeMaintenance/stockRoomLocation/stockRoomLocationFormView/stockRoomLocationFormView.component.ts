@@ -35,20 +35,20 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    stockRoomLocationFormViewService: StockRoomLocationFormViewService,
-    angularDataService: AngularDataService,
-    domain: StockRoomLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newStockRoomLocationRecord: any,
-    record: any,
-    vari: any[],
+    stockRoomLocationFormViewService: StockRoomLocationFormViewService;
+    angularDataService: AngularDataService;
+    domain: StockRoomLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newStockRoomLocationRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
 
-    stockRoomObj: GtStockRoomResponseDTO,
+    stockRoomObj: GtStockRoomResponseDTO;
     toolTypeObj: GtType;
     gtStockRoomList?: any;
     toolTypeList?: any;
@@ -200,15 +200,15 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         if (this.validationCheck()) {
             let params : GtLocationRequestDTO = {
                 isNew: this.domain.isNewRecord(),
-                location: this.record.location,
-                gtLocationPk: this.record.gtLocationPk || 0,
-                locationDesc: this.record.locationDesc,
-                stockRoom: this.record.stockRoom,
-                gtype: this.record.gtype,
-                rstatus: "A",
-                businessUnit: this.userData.businessUnit,
-                primaryGtLocationContact: this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined,
-                secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined,
+                location: this.record.location;
+                gtLocationPk: this.record.gtLocationPk || 0;
+                locationDesc: this.record.locationDesc;
+                stockRoom: this.record.stockRoom;
+                gtype: this.record.gtype;
+                rstatus: "A";
+                businessUnit: this.userData.businessUnit;
+                primaryGtLocationContact: this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined;
+                secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined;
                 alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined
             };
     

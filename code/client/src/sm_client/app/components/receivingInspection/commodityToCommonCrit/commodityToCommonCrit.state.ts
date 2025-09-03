@@ -6,8 +6,8 @@
 /*
 import {CommodityToCommonCrit} from './commodityToCommonCrit.component';
 
-  name: "app.ricommoditytocommonrelation",
-  url: "/ricommoditytocommonrelation",
+  name: "app.ricommoditytocommonrelation";
+  url: "/ricommoditytocommonrelation";
   component: CommodityToCommonCrit,
   abstract: true
 };*/

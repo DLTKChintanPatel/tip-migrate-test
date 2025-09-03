@@ -11,7 +11,7 @@ const AP = new WeakMap();
 })
 
 export class AmToCaRelationReportDomain extends EventQueueService<AmToCaRelationReportDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
+    businessUnit: string;
     supplierRestrictionObj: any;
     
     constructor() {

@@ -9,8 +9,8 @@ import { filter } from 'rxjs/operators';
 import * as lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 export type StateInfo = {
-    previousState: string,
-    currentState: string,
+    previousState: string;
+    currentState: string;
     currentStateParams: any
 }
 
@@ -40,8 +40,8 @@ export class StateInfoService {
         ).subscribe((event: NavigationEnd) => {
             let stateTransitionInfoOnSuccess: StateInfo;
             stateTransitionInfoOnSuccess = {
-                currentState: event.url,
-                previousState: this.stateInfo ? this.stateInfo.currentState : '',
+                currentState: event.url;
+                previousState: this.stateInfo ? this.stateInfo.currentState : '';
                 currentStateParams!: {} // Angular Router params are handled differently;
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);

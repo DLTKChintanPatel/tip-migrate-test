@@ -6,8 +6,8 @@
 /*
 import {StandardDispositionList} from './standardDispositionList.component';
 
-  name: "app.codemaintenance.standarddisposition.standarddispositionlist",
-  url: "/standarddispositionlist",
+  name: "app.codemaintenance.standarddisposition.standarddispositionlist";
+  url: "/standarddispositionlist";
   component: StandardDispositionList
 };*/
 

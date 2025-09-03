@@ -6,8 +6,8 @@
 /*
 import {ClauseToCommonCrit} from './clauseToCommonCrit.component';
 
-  name: "app.riclausetocommonrelation",
-  url: "/riclausetocommonrelation",
+  name: "app.riclausetocommonrelation";
+  url: "/riclausetocommonrelation";
   component: ClauseToCommonCrit,
   abstract: true
 };*/

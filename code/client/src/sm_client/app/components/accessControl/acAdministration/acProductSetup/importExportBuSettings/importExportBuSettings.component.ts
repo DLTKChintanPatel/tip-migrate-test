@@ -28,19 +28,19 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
     ]    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    isScreenReadOnly: boolean,
-    moduleTypeValidationMapList: ModuleTypeValidationMap[],
+    messageDialogBoxService: MessageDialogBoxService;
+    isScreenReadOnly: boolean;
+    moduleTypeValidationMapList: ModuleTypeValidationMap[];
     isModuleEnabled: isModuleEnabledType;
     @ViewChild(ExportImportLogComponent) exportImportLogComponent: ExportImportLogComponent;
-    tipQaVersion: string,
-    currentBuSettings: ExportBuSettingsRequestDTO,
-    uiDataSource: ExportBuSettingsRequestDTOExt,
+    tipQaVersion: string;
+    currentBuSettings: ExportBuSettingsRequestDTO;
+    uiDataSource: ExportBuSettingsRequestDTOExt;
     defaultView: BuSettingsTipQaUiElement[];
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
-    attachedDocuments: any[],
-    documentNames: string[],
-    inputElement: HTMLElement,
+    attachedDocuments: any[];
+    documentNames: string[];
+    inputElement: HTMLElement;
     fileRef: FileList;
 
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
@@ -540,8 +540,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             "businessUnit": this.userData.businessUnit
         }
         let params: DownloadAttachmentHttpParams = {
-            name: 'importexportbusettings/exportbusettings',
-            method: 'PUT',
+            name: 'importexportbusettings/exportbusettings';
+            method: 'PUT';
             fields: refactorBuSettings
         }
 

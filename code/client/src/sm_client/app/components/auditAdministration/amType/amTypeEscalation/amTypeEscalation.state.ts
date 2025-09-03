@@ -6,8 +6,8 @@
 /*
 import { AmTypeEscalationComponent } from "./amTypeEscalation.component";
 
-    name: 'app.amtype.amtypeescalation',
-    url: '/amtypeescalation',
+    name: 'app.amtype.amtypeescalation';
+    url: '/amtypeescalation';
     component: AmTypeEscalationComponent
 }*/
 

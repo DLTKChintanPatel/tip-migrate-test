@@ -6,8 +6,8 @@
 /*
 import { CmProcessingComponent } from './cmProcessing.component';
 
-  name: "app.changemanagement.cmprocessing",
-  url: "/cmprocessing",
+  name: "app.changemanagement.cmprocessing";
+  url: "/cmprocessing";
   component: CmProcessingComponent
 };*/
 

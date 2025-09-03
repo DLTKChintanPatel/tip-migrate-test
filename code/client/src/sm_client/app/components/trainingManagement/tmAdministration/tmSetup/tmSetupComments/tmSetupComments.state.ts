@@ -6,8 +6,8 @@
 /*
 import { TmSetupComments } from "./tmSetupComments.component";
 
-    name: 'app.trainingmanagement.tmsetup.tmsetupcomments',
-    url: '/tmsetupcomments',
+    name: 'app.trainingmanagement.tmsetup.tmsetupcomments';
+    url: '/tmsetupcomments';
     component: TmSetupComments
 }*/
 

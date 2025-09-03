@@ -6,8 +6,8 @@
 /*
 import {StandardClosureQuery} from './standardClosureQuery.component';
 
-  name: "app.codemaintenance.standardclosure.standardclosurequery",
-  url: "/standardclosurequery",
+  name: "app.codemaintenance.standardclosure.standardclosurequery";
+  url: "/standardclosurequery";
   component: StandardClosureQuery
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import { GageRR } from "./gageRR.component";
 
-    name: 'app.gagerr',
-    url: '/gagerr',
+    name: 'app.gagerr';
+    url: '/gagerr';
     component: GageRR,
     abstract: true
 }*/

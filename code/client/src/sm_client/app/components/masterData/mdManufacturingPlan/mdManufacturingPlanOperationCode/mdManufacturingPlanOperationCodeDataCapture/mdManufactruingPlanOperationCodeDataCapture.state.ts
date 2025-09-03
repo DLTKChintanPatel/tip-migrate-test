@@ -6,8 +6,8 @@
 /*
 import { OperationCustomDataCaptureComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture",
-  url: "/mdmanufacturingplanoperationcodedatacapture",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture";
+  url: "/mdmanufacturingplanoperationcodedatacapture";
   component: OperationCustomDataCaptureComponent
 };*/
 

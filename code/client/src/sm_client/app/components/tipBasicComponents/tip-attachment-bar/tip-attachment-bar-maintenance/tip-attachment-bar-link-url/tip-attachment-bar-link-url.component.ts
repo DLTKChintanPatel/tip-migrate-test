@@ -16,16 +16,16 @@ const FILE_URL_PREFIX = "file:///"
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     FormsModule
   ]
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
-  url: string,
-  enums: Enums,
+  url: string;
+  enums: Enums;
   allPromisesUsedForSave: Promise<any>[] = [];
-  modalRef: BsModalRef<unknown>,
+  modalRef: BsModalRef<unknown>;
   restoreTabIndex: Function;
 
   @Input() vari: any[];
@@ -64,9 +64,9 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     this.url = "";
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.inputModal, {
-      class: "modal-sm",
-      keyboard: true,
-      ignoreBackdropClick: true,
+      class: "modal-sm";
+      keyboard: true;
+      ignoreBackdropClick: true;
       animated: false
     });
     this.modalRef.onHidden

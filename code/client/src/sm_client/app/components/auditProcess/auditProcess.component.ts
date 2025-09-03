@@ -52,7 +52,7 @@ type ProcessReportOption = {
 @Component({
     selector: 'audit-process',
     templateUrl: './auditProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -65,10 +65,10 @@ type ProcessReportOption = {
         TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    amTypeListGridContainer: string,
-    amTypeListGridConfig: TipGridConfig<AmType>,
-    amTypeListGridData: AmType[],
-    processReport: ProcessReportOption,
+    amTypeListGridContainer: string;
+    amTypeListGridConfig: TipGridConfig<AmType>;
+    amTypeListGridData: AmType[];
+    processReport: ProcessReportOption;
     isSubscribed: boolean = false;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -97,10 +97,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.processReport = {
-            useEmail: false,
-            headerImage: true,
-            reportOption: "selectedAm",
-            printRelatedAttachments: false,
+            useEmail: false;
+            headerImage: true;
+            reportOption: "selectedAm";
+            printRelatedAttachments: false;
             businessUnit: this.userData.businessUnit
         };
 
@@ -300,7 +300,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.router.navigate(['error'], { queryParams: {'data': data.message} });
                 } else {
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }

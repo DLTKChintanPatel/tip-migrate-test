@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.component';
 
-  name: "app.chtype.chtyperelations.chtyperelcomplaintcode",
-  url: "/chtyperelcomplaintcode",
+  name: "app.chtype.chtyperelations.chtyperelcomplaintcode";
+  url: "/chtyperelcomplaintcode";
   component: ChTypeRelComplaintCodeComponent
 };*/
 

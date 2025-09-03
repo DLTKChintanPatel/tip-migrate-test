@@ -24,40 +24,40 @@ export class RiMasterRelationFirstReceiptService {
         let columns : Array<TipGridColumn> = [
             {
 				"id": 'riMasterRelationFirstReceiptGrid1',
-                alignment: 'center',
-                dataField: 'partRevision',
+                alignment: 'center';
+                dataField: 'partRevision';
                 caption: lang['PART_REVISION']
             },
             {
 				"id": 'riMasterRelationFirstReceiptGrid2',
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang['REVISED_BY']
             },
             {
 				"id": 'riMasterRelationFirstReceiptGrid3',
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: "date",
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: "date";
                 caption: lang['DATE_REVISED']
             },
             {
 				"id": 'riMasterRelationFirstReceiptGrid4',
-                alignment: 'center',
-                dataField: 'useAsFirstRcpt',
+                alignment: 'center';
+                dataField: 'useAsFirstRcpt';
                 caption: lang['RECORD_USED_IN_FIRST_RECEIPT']
             },
             {
 				"id": 'riMasterRelationFirstReceiptGrid5',
-                alignment: 'center',
-                dataField: 'firstDate',
-                dataType: "date",
+                alignment: 'center';
+                dataField: 'firstDate';
+                dataType: "date";
                 caption: lang['DATE_OF_FIRST_RECEIPT']
             },
             {
 				"id": 'riMasterRelationFirstReceiptGrid6',
-                alignment: 'center',
-                dataField: 'forceFOnNextR',
+                alignment: 'center';
+                dataField: 'forceFOnNextR';
                 caption: lang['MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT']
             }]
         return columns;

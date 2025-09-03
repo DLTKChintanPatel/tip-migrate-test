@@ -19,23 +19,23 @@ const AP: WeakMap<any, any> = new WeakMap();
 })
 export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes, any> implements DomainInterface {
 
-    isScreenReadOnly: boolean,
-    ipGlobalSetup: any,
-    newRecord: boolean,
-    recordEdited: boolean,
-    gridVisibleItems: IpSkipLot[],
-    currentRecordIndex: number,
-    currentSelectedRecord: IpSkipLot,
-    originalGridData: IpSkipLot[],
-    currentAuditTrailRecordIndex: number,
-    currentSelectedAuditTrailRecord: any,
-    active: boolean,
-    queryData: IpSkipLotListRequestDTO,
-    userData: IpSkipLotListRequestDTO,
-    firstLoad: boolean,
-    ipSkipLotGridComponent: GridComponent,
-    businessUnit: string,
-    ipSkipLotTypeGridState: any,
+    isScreenReadOnly: boolean;
+    ipGlobalSetup: any;
+    newRecord: boolean;
+    recordEdited: boolean;
+    gridVisibleItems: IpSkipLot[];
+    currentRecordIndex: number;
+    currentSelectedRecord: IpSkipLot;
+    originalGridData: IpSkipLot[];
+    currentAuditTrailRecordIndex: number;
+    currentSelectedAuditTrailRecord: any;
+    active: boolean;
+    queryData: IpSkipLotListRequestDTO;
+    userData: IpSkipLotListRequestDTO;
+    firstLoad: boolean;
+    ipSkipLotGridComponent: GridComponent;
+    businessUnit: string;
+    ipSkipLotTypeGridState: any;
     auditTrailGridState: any;
 
     constructor() {

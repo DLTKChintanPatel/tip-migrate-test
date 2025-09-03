@@ -7,7 +7,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 @Component({
   selector: 'tip-qa-ui-label',
   templateUrl: './tip-qa-ui-label.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule
@@ -24,10 +24,10 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
     
-    name: string,
-    editable: boolean,
-    sortableParent: any,
-    displayLabelId: string,
+    name: string;
+    editable: boolean;
+    sortableParent: any;
+    displayLabelId: string;
     watchValue: string;
 
     constructor() {

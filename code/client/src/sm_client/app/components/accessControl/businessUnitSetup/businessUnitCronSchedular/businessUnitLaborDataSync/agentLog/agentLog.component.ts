@@ -40,12 +40,12 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 })
 export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[],
-    gridAgentLogContainer: string,
-    gridAgentLogGenericName: string,
-    customStore: CustomStore,
-    agentLogGridHelper: GridHelper,
-    gridAgentLogConfig: TipGridConfig<AgentLogDTO>,
+    agentLogList: AgentLogDTO[];
+    gridAgentLogContainer: string;
+    gridAgentLogGenericName: string;
+    customStore: CustomStore;
+    agentLogGridHelper: GridHelper;
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
     isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;

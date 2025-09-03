@@ -41,27 +41,27 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class ChLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ChLoginIdRelationService> {
 
-    domain: ApprovalGroupDomain,
-    relationService: ChLoginIdRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: GApprGroupsToLoginRel,
-    selectedRelationOriginalData: GApprGroupsToLoginRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: GApprGroupsToLoginRel[],
-    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    relationDataEdited: boolean,
-    appliesToModule: string,
-    multiSelectFindForm: boolean,
-    gridKey: GApprGroupsToLoginRel,
-    oldRecord: GApprGroupsToLoginRel,
-    loginIdLookUp: FindFormLoginIdDTO,
+    domain: ApprovalGroupDomain;
+    relationService: ChLoginIdRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: GApprGroupsToLoginRel;
+    selectedRelationOriginalData: GApprGroupsToLoginRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: GApprGroupsToLoginRel[];
+    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    relationDataEdited: boolean;
+    appliesToModule: string;
+    multiSelectFindForm: boolean;
+    gridKey: GApprGroupsToLoginRel;
+    oldRecord: GApprGroupsToLoginRel;
+    loginIdLookUp: FindFormLoginIdDTO;
     newRec: number;
 
     @ViewChild("chLoginIdRelationGrid") dataGrid: GridComponent;
@@ -341,8 +341,7 @@ export class ChLoginIdRelationComponent extends ApprovalGroupCommonController im
         if ( !isNullOrEmpty( loginId )) {
             let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
-                "drilldownValue": loginId,
-                "businessUnit":   userData.businessUnit,
+                "drilldownValue": loginId; "businessUnit":   userData.businessUnit,
                 "drilldownType":  this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
             };
             this.infoDrillDown.loadComponent().then(element => {
@@ -464,7 +463,7 @@ export class ChLoginIdRelationComponent extends ApprovalGroupCommonController im
                         for (let k = 0; k < data.invalidLoginIds.length; k++) {
                              warningMessage = warningMessage.concat( "\n" + data.invalidLoginIds[k] );
                         }
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
                         }

@@ -25,14 +25,14 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ]
 })
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
-    fmeProcessReportTypeService: FmeProcessReportTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    fmeProcessReportTypeService: FmeProcessReportTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    booleanFields: string[],
+    booleanFields: string[];
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,

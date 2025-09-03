@@ -39,8 +39,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
-    traceableBOMQueryService: TraceableBOMQueryService,
-    domain: TraceableBOMDomain,
+    traceableBOMQueryService: TraceableBOMQueryService;
+    domain: TraceableBOMDomain;
     softwareTypes: any = {};
     itemTypes: any = {};
     screenIsViewOnly: boolean;

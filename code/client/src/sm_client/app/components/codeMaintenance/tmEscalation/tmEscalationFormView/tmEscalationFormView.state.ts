@@ -6,8 +6,8 @@
 /*
 import {TmEscalationFormView} from './tmEscalationFormView.component';
 
-  name: "app.tmescalation.tmescalationformview",
-  url: "/tmescalationformview",
+  name: "app.tmescalation.tmescalationformview";
+  url: "/tmescalationformview";
   component: TmEscalationFormView
 };*/
 

@@ -18,17 +18,17 @@ import { overwriteSettingsService } from "./overwriteSettings.service";
 @Component({
     selector: 'over-write-settings',
     templateUrl: './overwriteSettings.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    gridAgentOverwriteSettingsContainer: string,
-    overwriteSettings: GAgentOverwriteSettings[],
-    clonedOverwriteSettings: GAgentOverwriteSettings[],
-    gridAgentOverwriteSettingsConfig: TipGridConfig<GAgentOverwriteSettings>,
+    gridAgentOverwriteSettingsContainer: string;
+    overwriteSettings: GAgentOverwriteSettings[];
+    clonedOverwriteSettings: GAgentOverwriteSettings[];
+    gridAgentOverwriteSettingsConfig: TipGridConfig<GAgentOverwriteSettings>;
     queryData: AgentInfoDTO;
 
     constructor(private overwriteSettingsService: overwriteSettingsService ,public domain: ConfigurationInterfaceDomain,

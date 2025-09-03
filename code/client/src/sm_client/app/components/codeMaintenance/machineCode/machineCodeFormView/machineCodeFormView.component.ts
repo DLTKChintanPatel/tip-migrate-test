@@ -22,11 +22,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
-    machineCodeFormViewService: MachineCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: MachineCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    machineCodeFormViewService: MachineCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: MachineCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     record: any = {};
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
@@ -102,7 +102,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         }
         let params = {
             spcMachine: { ...this.record };
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             businessUnit: this.record.businessUnit
         };
 

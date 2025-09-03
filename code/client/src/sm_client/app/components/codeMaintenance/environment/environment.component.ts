@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
-    environmentService: EnvironmentService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: EnvironmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    environmentService: EnvironmentService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: EnvironmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -82,7 +82,7 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
                 ...this.domain.currentSelectedRecord,
                 rstatus: isReactivating ? 'A' : 'I'
             },
-            isNew: false,
+            isNew: false;
             businessUnit: this.userData.businessUnit
         };
         if (isReactivating) {

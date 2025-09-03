@@ -6,8 +6,8 @@
 /*
 import {SpecificCriteria} from './specificCriteria.component';
 
-  name: "app.specificcriteria",
-  url: "/specificcriteria",
+  name: "app.specificcriteria";
+  url: "/specificcriteria";
   component: SpecificCriteria,
   abstract: true
 };*/

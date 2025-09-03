@@ -27,10 +27,10 @@ import { FormsModule } from '@angular/forms';
     ]    
   })
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
-    factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FactoryToDefectRelationDomain,
+    factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FactoryToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

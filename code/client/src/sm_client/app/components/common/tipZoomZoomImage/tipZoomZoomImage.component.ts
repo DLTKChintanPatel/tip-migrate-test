@@ -20,13 +20,13 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() fieldName: any;
     @Input() visibleImage: any;
     @ViewChild("sfeInstructionImageDiv") sfeInstructionImageDiv: ElementRef;
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
     zoom: number = 1;
     expanded: boolean = false;
     isVisible: boolean = true;
-    imageSrc: any,
+    imageSrc: any;
     sanitizer: DomSanitizer;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, snaitizer: DomSanitizer) {

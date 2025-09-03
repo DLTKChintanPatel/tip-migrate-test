@@ -6,8 +6,8 @@
 /*
 import {CaHumanFactoryCategoryFormView} from './caHumanFactoryCategoryFormView.component';
 
-  name: "app.cahumanfactorycategory.cahumanfactorycategoryformview",
-  url: "/cahumanfactorycategoryformview",
+  name: "app.cahumanfactorycategory.cahumanfactorycategoryformview";
+  url: "/cahumanfactorycategoryformview";
   component: CaHumanFactoryCategoryFormView
 };*/
 

@@ -40,50 +40,50 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     ]
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: ExportLicenseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectPartNumberFindForm: boolean,
-    partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    lowerPartNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    bomPartRevListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    partNumberRelationListGridHelper: GridHelper,
-    selectedRelation: AcExportLicenseDetailDTO,
-    selectedRelationLower: AcExportLicenseDetailDTO,
-    selectedRelationCopy: AcExportLicenseDetailDTO,
-    partNumberRelationList: AcExportLicenseDetailDTO[],
-    lowerPartNumberRelationList: AcExportLicenseDetailDTO[],
-    BOMPartRevRowSelectedData: SnBomUpper,
-    snBOMUpperList: SnBomUpper[],
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
-    oldRecord: AcExportLicenseDetailDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    angularDataService: AngularDataService;
+    domain: ExportLicenseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectPartNumberFindForm: boolean;
+    partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    lowerPartNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    bomPartRevListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    partNumberRelationListGridHelper: GridHelper;
+    selectedRelation: AcExportLicenseDetailDTO;
+    selectedRelationLower: AcExportLicenseDetailDTO;
+    selectedRelationCopy: AcExportLicenseDetailDTO;
+    partNumberRelationList: AcExportLicenseDetailDTO[];
+    lowerPartNumberRelationList: AcExportLicenseDetailDTO[];
+    BOMPartRevRowSelectedData: SnBomUpper;
+    snBOMUpperList: SnBomUpper[];
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
+    oldRecord: AcExportLicenseDetailDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     partNumberGridkey: AcExportLicenseDetailDTO;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild('partNumberUpperGrid') dataGrid: GridComponent;
     @ViewChild('partNumberLowerGrid') dataGridLower: GridComponent;
     @ViewChild('bomPartRevGrid') dataGridBom: GridComponent;
-    partNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    partNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    bomPartRevListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    bomPartRevListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGridHelper: GridHelper,
-    bomPartRevListGridHelper: GridHelper,
-    isFromLower: boolean,
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
-    newLowerPartList: SnBOMResponse[],
-    curretntlyWorkedOnUpperPartRow: AcExportLicenseDetailDTO,
-    orignalGridData: AcExportLicenseDetailDTO[],
-    lowerOrignalGridData: AcExportLicenseDetailDTO[],
-    newlyAddedPnArray: AcExportLicenseDetailDTO[],
-    mutliplePnCurrentRec: AcExportLicenseDetailDTO,
+    partNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    partNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    bomPartRevListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    bomPartRevListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGridHelper: GridHelper;
+    bomPartRevListGridHelper: GridHelper;
+    isFromLower: boolean;
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    newLowerPartList: SnBOMResponse[];
+    curretntlyWorkedOnUpperPartRow: AcExportLicenseDetailDTO;
+    orignalGridData: AcExportLicenseDetailDTO[];
+    lowerOrignalGridData: AcExportLicenseDetailDTO[];
+    newlyAddedPnArray: AcExportLicenseDetailDTO[];
+    mutliplePnCurrentRec: AcExportLicenseDetailDTO;
     disableDeleteButtonLower: boolean;
 
     constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, exportLicensePartNumberRelDomain: ExportLicenseDomain, 
@@ -428,7 +428,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         return exists;
     }
 
-    updateRelationList(recordsToSave: PartNumberFindFormEvent, updateLower?: boolean) {
+    updateRelationList(recordsToSave: PartNumberFindFormEvent; updateLower?: boolean) {
         let duplicateList = [];
         this.newlyAddedPnArray = [];
         this.isFromLower = updateLower ? true : false;
@@ -486,7 +486,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         for (let i = 0; i < this.newlyAddedPnArray.length; i++) {
             this.mutliplePnCurrentRec = this.newlyAddedPnArray[i];
             this.curretntlyWorkedOnUpperPartRow = this.partNumberRelationList.find(rec => rec.partNumber == this.mutliplePnCurrentRec.partNumber);
-            this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i], true);
+            this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i]; true);
             return;
         }
         this.mutliplePnCurrentRec = {};
@@ -524,7 +524,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             for (let i = 0; i < this.partNumberRelationList.length; i++) {
                 if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[i].partNumber)) {
                     this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
-                    alreadyAdded.set(this.partNumberRelationList[i].partNumber, true);
+                    alreadyAdded.set(this.partNumberRelationList[i].partNumber; true);
                 } else if (this.partNumberRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.partNumberRelationList[i].acExportLicenseDetailPk, "U")] = this.partNumberRelationList[i];
                 }
@@ -538,7 +538,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk == 0 && this.lowerPartNumberRelationList[i].partNumber) {
                     this.domain.exportLicenseRelations.push(this.lowerPartNumberRelationList[i]);
                 } else if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk > 0) {
-                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.lowerPartNumberRelationList[i].acExportLicenseDetailPk, "P")] = this.lowerPartNumberRelationList[i];
+                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk"; this.lowerPartNumberRelationList[i].acExportLicenseDetailPk, "P")] = this.lowerPartNumberRelationList[i];
                 }
             }
         }

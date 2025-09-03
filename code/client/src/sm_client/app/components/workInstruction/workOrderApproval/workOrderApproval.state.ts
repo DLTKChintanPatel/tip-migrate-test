@@ -7,8 +7,8 @@
 'use strict';
 import { WorkOrderApprovalComponent } from "./workOrderApproval.component";
 
-  name: "app.workinstruction.workorderapproval",
-  url: "/workorderapproval",
+  name: "app.workinstruction.workorderapproval";
+  url: "/workorderapproval";
   component: WorkOrderApprovalComponent
 };*/
 

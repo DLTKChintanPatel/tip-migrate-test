@@ -6,8 +6,8 @@
 /*
 import { ApqIdentificationComponent } from "./apqIdentification.component";
 
-  name: "app.advproductquality.apqidentification",
-  url: "/apqidentification",
+  name: "app.advproductquality.apqidentification";
+  url: "/apqidentification";
   component: ApqIdentificationComponent
 };*/
 

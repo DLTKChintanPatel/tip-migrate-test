@@ -6,8 +6,8 @@
 /*
 import { OutToTransferComponent } from "./outToTransfer.component";
 
-    name: 'app.gtcheckouttransaction.outtotransfer',
-    url: '/outtotransfer',
+    name: 'app.gtcheckouttransaction.outtotransfer';
+    url: '/outtotransfer';
     component: OutToTransferComponent
 }*/
 

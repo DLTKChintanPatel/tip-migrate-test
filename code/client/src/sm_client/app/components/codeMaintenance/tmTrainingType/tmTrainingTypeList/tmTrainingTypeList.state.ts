@@ -6,8 +6,8 @@
 /*
 import {TmTrainingTypeList} from './tmTrainingTypeList.component';
 
-  name: "app.codemaintenance.tmtrainingtype.tmtrainingtypelist",
-  url: "/tmtrainingtypelist",
+  name: "app.codemaintenance.tmtrainingtype.tmtrainingtypelist";
+  url: "/tmtrainingtypelist";
   component: TmTrainingTypeList
 };*/
 

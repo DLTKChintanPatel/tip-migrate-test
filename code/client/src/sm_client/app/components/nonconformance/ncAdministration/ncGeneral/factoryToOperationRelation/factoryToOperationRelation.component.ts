@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
-    factoryToOperationRelationService: FactoryToOperationRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FactoryToOperationRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    factoryToOperationRelationService: FactoryToOperationRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FactoryToOperationRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

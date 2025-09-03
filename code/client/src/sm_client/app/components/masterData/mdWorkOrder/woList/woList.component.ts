@@ -28,27 +28,27 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 @Component({
     selector: 'work-order-list',
     templateUrl: './woList.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxCheckBoxModule,        GridComponent,        FormsModule
     ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    woListGridContainer: string,
-    woListGridGenericName: string,
-    woListgridCanEdit: boolean,
-    woListGridHelper: GridHelper,
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>,
-    gridCanEdit: boolean,
-    woListGridData: WorkOrderQueryResultMod[],
-    mapSource: DataSource,
-    sfeWoPriority: string,
-    prioritySequence: number,
-    clearExisting: boolean,
+    woListGridContainer: string;
+    woListGridGenericName: string;
+    woListgridCanEdit: boolean;
+    woListGridHelper: GridHelper;
+    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
+    gridCanEdit: boolean;
+    woListGridData: WorkOrderQueryResultMod[];
+    mapSource: DataSource;
+    sfeWoPriority: string;
+    prioritySequence: number;
+    clearExisting: boolean;
     priorityAndPrioritySeqMap: Map<string,string>;
-    woRowData: WorkOrderQueryResultMod,
-    firstLoad: boolean,
+    woRowData: WorkOrderQueryResultMod;
+    firstLoad: boolean;
     customStore: CustomStore;
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;

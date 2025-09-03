@@ -22,11 +22,11 @@ import { GageRRAnalysisService } from "./gageRRAnalysis.service";
 })
 
 export class GageRRAnalysis extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRAnalysisService: GageRRAnalysisService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    gageRRAnalysisService: GageRRAnalysisService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(gageRRAnalysisService: GageRRAnalysisService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,

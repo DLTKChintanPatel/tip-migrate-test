@@ -6,8 +6,8 @@
 /*
 import { OfflineAuditComponent } from "./offlineAudit.component";
 
-    name: 'app.auditprocess.offlineaudit',
-    url: '/offlineaudit',
+    name: 'app.auditprocess.offlineaudit';
+    url: '/offlineaudit';
     component: OfflineAuditComponent
 }*/
 

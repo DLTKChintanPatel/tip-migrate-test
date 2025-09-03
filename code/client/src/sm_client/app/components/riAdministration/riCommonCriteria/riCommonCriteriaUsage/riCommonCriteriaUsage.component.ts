@@ -25,26 +25,26 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     ]
 })
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    critRecord: RiCommCrit,
-    noListExpanded: boolean,
-    commodityCodeListExpanded: boolean,
-    partGroupListExpanded: boolean,
-    clauseCodeListExpanded: boolean,
-    riCommonCommodityRelList: RiCommonCritUsageResponse[],
-    riCommonPartGroupRelList: RiCommonCritUsageResponse[],
+    critRecord: RiCommCrit;
+    noListExpanded: boolean;
+    commodityCodeListExpanded: boolean;
+    partGroupListExpanded: boolean;
+    clauseCodeListExpanded: boolean;
+    riCommonCommodityRelList: RiCommonCritUsageResponse[];
+    riCommonPartGroupRelList: RiCommonCritUsageResponse[];
     riCommonClauseRelList: RiCommonCritUsageResponse[];
 
-    riCommonCommodityRelListGridContainer: string,
-    riCommonCommodityRelListGenericName: string,
-    riCommonPartGroupRelListGridContainer: string,
-    riCommonPartGroupRelListGenericName: string,
-    riCommonClauseRelListGridContainer: string,
-    riCommonClauseRelListGenericName: string,
-    riCommonCommodityUsageGridHelper: GridHelper,
-    riCommonPartGroupUsageGridHelper: GridHelper,
-    riCommonClauseUsageGridHelper: GridHelper,
-    riCommonCommodityUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>,
-    riCommonPartGroupUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>,
+    riCommonCommodityRelListGridContainer: string;
+    riCommonCommodityRelListGenericName: string;
+    riCommonPartGroupRelListGridContainer: string;
+    riCommonPartGroupRelListGenericName: string;
+    riCommonClauseRelListGridContainer: string;
+    riCommonClauseRelListGenericName: string;
+    riCommonCommodityUsageGridHelper: GridHelper;
+    riCommonPartGroupUsageGridHelper: GridHelper;
+    riCommonClauseUsageGridHelper: GridHelper;
+    riCommonCommodityUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
+    riCommonPartGroupUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
     riCommonClauseUsageListGridConfig: TipGridConfig<RiCommonCritUsageResponse>;
     @ViewChild(GridComponent) riCommonCommodityUsageGrid: GridComponent;
     @ViewChild(GridComponent) riCommonPartGroupUsageGrid: GridComponent;

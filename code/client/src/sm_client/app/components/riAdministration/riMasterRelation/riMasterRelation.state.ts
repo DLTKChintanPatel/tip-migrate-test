@@ -6,8 +6,8 @@
 /*
 import {RiMasterRelation} from './riMasterRelation.component';
 
-  name: "app.rimasterrelation",
-  url: "/rimasterrelation",
+  name: "app.rimasterrelation";
+  url: "/rimasterrelation";
   component: RiMasterRelation,
   abstract: true
 };*/

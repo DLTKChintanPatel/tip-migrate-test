@@ -15,30 +15,30 @@ export type ChangePriorityDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangePriority, ChangePriorityDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CmChangePriority) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CmChangePriority,
+    recordEdited: boolean;
+    currentSelectedRecord: CmChangePriority;
     originalGridData: (CmChangePriority) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { 
-        active: boolean,
-        usingChildren: boolean,
-        changePriority: string,
+        active: boolean;
+        usingChildren: boolean;
+        changePriority: string;
         changePriorityDesc:string;
     };
     userData: { 
-        active: boolean,
-        usingChildren: boolean,
-        changePriority: string,
+        active: boolean;
+        usingChildren: boolean;
+        changePriority: string;
         changePriorityDesc:string;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -59,15 +59,15 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            changePriority: "",
+            active: true;
+            usingChildren: false;
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            changePriority: "",
+            active: true;
+            usingChildren: false;
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.recordEdited = false;
@@ -174,15 +174,15 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
     }

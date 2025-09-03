@@ -6,8 +6,8 @@
 /*
 import {CmEscalation} from './cmEscalation.component';
 
-  name: "app.cmescalation",
-  url: "/cmescalation",
+  name: "app.cmescalation";
+  url: "/cmescalation";
   component: CmEscalation,
   abstract: true
 };*/

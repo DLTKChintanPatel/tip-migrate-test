@@ -6,8 +6,8 @@
 /*
 import { TcMassDataEntry } from "../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.component";
 
-  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmassdataentry',
-  url:  '/sfetcmassdataentry',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmassdataentry';
+  url:  '/sfetcmassdataentry';
   component: TcMassDataEntry
 };*/
 

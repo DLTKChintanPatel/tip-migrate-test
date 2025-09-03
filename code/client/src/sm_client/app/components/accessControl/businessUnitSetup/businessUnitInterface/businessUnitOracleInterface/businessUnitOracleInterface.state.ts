@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitOracleInterfaceComponent } from "./businessUnitOracleInterface.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitoracleinterface',
-    url: '/businessunitoracleinterface',
+    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitoracleinterface';
+    url: '/businessunitoracleinterface';
     component: BusinessUnitOracleInterfaceComponent
 }*/
 

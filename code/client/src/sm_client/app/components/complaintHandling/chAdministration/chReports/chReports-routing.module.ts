@@ -35,7 +35,7 @@ const routes: Routes = [
         path: 'to-nc-relation',
         component: ChToNcRelation,
         data: { 
-          title: 'CH To NC Relation Report',
+          title: 'CH To NC Relation Report';
           breadcrumb: 'To NC Relation'
         }
       },
@@ -43,7 +43,7 @@ const routes: Routes = [
         path: 'to-ca-relation',
         component: ChToCaRelation,
         data: { 
-          title: 'CH To CA Relation Report',
+          title: 'CH To CA Relation Report';
           breadcrumb: 'To CA Relation'
         }
       },
@@ -51,7 +51,7 @@ const routes: Routes = [
         path: 'listing',
         component: ChListing,
         data: { 
-          title: 'CH Listing Report',
+          title: 'CH Listing Report';
           breadcrumb: 'Listing'
         }
       },
@@ -59,7 +59,7 @@ const routes: Routes = [
         path: 'pareto',
         component: ChPareto,
         data: { 
-          title: 'CH Pareto Report',
+          title: 'CH Pareto Report';
           breadcrumb: 'Pareto'
         }
       },
@@ -67,7 +67,7 @@ const routes: Routes = [
         path: 'letter',
         component: ChLetter,
         data: { 
-          title: 'CH Letter Report',
+          title: 'CH Letter Report';
           breadcrumb: 'Letter'
         }
       }

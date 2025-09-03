@@ -6,8 +6,8 @@
 /*
 import {ChPersonOrApprovalGroup} from './chPersonOrApprovalGroup.component';
 
-  name: "app.chpersonorapprovalgroup",
-  url: "/chpersonorapprovalgroup",
+  name: "app.chpersonorapprovalgroup";
+  url: "/chpersonorapprovalgroup";
   component: ChPersonOrApprovalGroup,
   abstract: true
 };*/

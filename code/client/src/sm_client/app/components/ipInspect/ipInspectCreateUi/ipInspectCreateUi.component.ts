@@ -21,24 +21,24 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
-    ipIdentService: ipInspectCreateUiService,
-    iptypeparamsdomain: IpTypeParamsDomain,
-    domain: IpInspectDomain,
-    historyRecord: boolean,
-    canEditIpUiConfig: boolean,
-    isFromIpUiConfig: boolean,
-    customElementData: any,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
+    ipIdentService: ipInspectCreateUiService;
+    iptypeparamsdomain: IpTypeParamsDomain;
+    domain: IpInspectDomain;
+    historyRecord: boolean;
+    canEditIpUiConfig: boolean;
+    isFromIpUiConfig: boolean;
+    customElementData: any;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[] = [];
-    receiving: boolean,
+    receiving: boolean;
     zoomElement:any;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -854,7 +854,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             });
         }
     }
-    showMessageBox(message, option) {
+    showMessageBox(message; option) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

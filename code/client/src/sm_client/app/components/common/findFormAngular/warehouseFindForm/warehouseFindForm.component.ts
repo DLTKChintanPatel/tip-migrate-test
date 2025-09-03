@@ -33,10 +33,10 @@ export class WarehouseFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WarehouseFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -67,23 +67,23 @@ export class WarehouseFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'warehouse',
+                alignment: 'center';
+                dataField: 'warehouse';
                 caption: this.lang.WAREHOUSE
             },
             {
-                alignment: 'center',
-                dataField: 'location',
+                alignment: 'center';
+                dataField: 'location';
                 caption: this.lang.LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'country',
+                alignment: 'center';
+                dataField: 'country';
                 caption: this.lang.COUNTRY
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -96,9 +96,9 @@ export class WarehouseFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : FindFormWarehouseRequestDTO = {
-            warehouse: this.findFormData.warehouse,
-            location: this.findFormData.location,
-            country: this.findFormData.country,
+            warehouse: this.findFormData.warehouse;
+            location: this.findFormData.location;
+            country: this.findFormData.country;
             reqBaanAutomation: this.findFormData.reqBaanAutomation === true ? 'T' : this.findFormData.reqBaanAutomation === false ? 'F' !: undefined;
             autoCompleteReceiver: this.findFormData.autoCompleteReceiver === true ? 'T' : this.findFormData.autoCompleteReceiver === false ? 'F' !: undefined;
             businessUnit: this.userData.businessUnit

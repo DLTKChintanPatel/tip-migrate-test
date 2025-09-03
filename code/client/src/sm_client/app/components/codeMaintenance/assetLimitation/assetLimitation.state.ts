@@ -6,8 +6,8 @@
 /*
 import {AssetLimitation} from './assetLimitation.component';
 
-  name: "app.codemaintenance.assetlimitation",
-  url: "/assetlimitation",
+  name: "app.codemaintenance.assetlimitation";
+  url: "/assetlimitation";
   component: AssetLimitation,
   abstract: true
 };*/

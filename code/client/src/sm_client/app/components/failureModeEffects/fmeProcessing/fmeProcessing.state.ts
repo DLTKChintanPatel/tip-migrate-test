@@ -6,8 +6,8 @@
 /*
 import { FmeProcessingComponent } from "./fmeProcessing.component";
 
-    name: 'app.failuremodeeffects.fmeprocessing',
-    url: '/fmeprocessing',
+    name: 'app.failuremodeeffects.fmeprocessing';
+    url: '/fmeprocessing';
     component: FmeProcessingComponent
 }*/
 

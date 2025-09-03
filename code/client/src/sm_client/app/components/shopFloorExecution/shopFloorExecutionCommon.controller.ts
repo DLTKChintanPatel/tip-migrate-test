@@ -122,37 +122,37 @@ export enum CommentsType {
     MFG_PLAN_COMMENTS = 'mfgPlanComments'
 }
 export class ShopFloorExecutionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    isStepAlreadyReversedFromComplete: boolean,
-    ignoreActionItemValidationWhenCompleting: boolean,
-    allShopToolsGridData: SFEToolUsageDTO[],
-    critReqToolListingData: OpCritRequiredToolsExtended[],
-    enableCustomDataCapture: boolean,
-    customDataCaptureView: SfeTipQaUiElement[],
-    customDataCalculationElements: SfeTipQaUiElement[],
-    customDataCaptureInstView: SfeTipQaUiElement[],
-    pieceLevelDataCaptureView: SfeTipQaUiElement[],
-    recordIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    isStepAlreadyReversedFromComplete: boolean;
+    ignoreActionItemValidationWhenCompleting: boolean;
+    allShopToolsGridData: SFEToolUsageDTO[];
+    critReqToolListingData: OpCritRequiredToolsExtended[];
+    enableCustomDataCapture: boolean;
+    customDataCaptureView: SfeTipQaUiElement[];
+    customDataCalculationElements: SfeTipQaUiElement[];
+    customDataCaptureInstView: SfeTipQaUiElement[];
+    pieceLevelDataCaptureView: SfeTipQaUiElement[];
+    recordIsViewOnly: boolean;
     multiSelectedStepsForOperations: ShopFloorWorkOrderStep[] = [];
     completedSteps: ShopFloorWorkOrderStep[] = [];
     customElementData: {[key: string]: any;};
-    isCustomElementEdited: boolean,
+    isCustomElementEdited: boolean;
     editCustomDataRow: Map<number, boolean>;
-    pieceLevelDataToDelete: any[],
-    ovenAutoclaveModalInput: string,
-    timeControlledElementForOvenAutoclave: SfeTipQaUiElement,
-    currentElement: SfeTipQaUiElement,
-    currentElementRecord: SfeTipQaUiElement,
-    fromStartTimeStamp: boolean,
-    invItemNumberMultipleSelectGridConfig: TipGridConfig<MaterialAllocationDTO>,
-    currentInvItemNumberSelectedRecord: MaterialAllocationDTO,
+    pieceLevelDataToDelete: any[];
+    ovenAutoclaveModalInput: string;
+    timeControlledElementForOvenAutoclave: SfeTipQaUiElement;
+    currentElement: SfeTipQaUiElement;
+    currentElementRecord: SfeTipQaUiElement;
+    fromStartTimeStamp: boolean;
+    invItemNumberMultipleSelectGridConfig: TipGridConfig<MaterialAllocationDTO>;
+    currentInvItemNumberSelectedRecord: MaterialAllocationDTO;
     customElementMaterialAllocation: Map<TipQaUiElementId, MaterialAllocationDTO[]> = new Map();
     timeLapseInfoGridDataCollection: Map<TipQaUiElementId, any>;
     materialExpirSupOverrides: MaterialExpirSupOverrideDTO[] = [];
-    showActiveCustomElementValue: boolean,
-    customElementsDataFromDb: SnCustomData[],
-    pieceLevelElementsGridData: any,
+    showActiveCustomElementValue: boolean;
+    customElementsDataFromDb: SnCustomData[];
+    pieceLevelElementsGridData: any;
     elementMap: Map<TipQaUiElementId, SfeTipQaUiElement>;
     elementIdtoCustomElement: Map<number, number>;
     currentSnCustomData: Map<TipQaUiElementId, SnCustDataCalcHistDTO>;
@@ -161,138 +161,138 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     customDataCalcGridData: Map<TipQaUiElementId, any[]>;
     currentCustomGrid: Map<TipQaUiElementId, any[]>;
     numOfCustomRows: Map<TipQaUiElementId, number>;
-    recordAssetSavedData: SnAssetCustomData[],
-    elementIdSn: number,
+    recordAssetSavedData: SnAssetCustomData[];
+    elementIdSn: number;
     deletedMaterialAllocation: Map<number, any[]>;
-    customDataCalcIndex: number,
-    notificationService: NotificationService,
-    preventReload: boolean,
-    currentBatchNumber: string,
+    customDataCalcIndex: number;
+    notificationService: NotificationService;
+    preventReload: boolean;
+    currentBatchNumber: string;
     waitingBatchInfo: {"groupManagementInfo": OperationStepBatchDTO, "promise": Promise<void>}[];
-    machineDataRetrievalMethod: MachineRetrievalMethods | "",
-    deviceId: string,
-    testName: string,
-    currentMachineElement: SfeTipQaUiElement,
-    machineVariableActual: any,
+    machineDataRetrievalMethod: MachineRetrievalMethods | "";
+    deviceId: string;
+    testName: string;
+    currentMachineElement: SfeTipQaUiElement;
+    machineVariableActual: any;
     expirationWarningFromMaterialAllocationLoad: boolean = false;
-    spcSetup: SpcSetupDTO,
+    spcSetup: SpcSetupDTO;
     tempInventoryGridData: TCMInventoryListFindFormRecordDTO | MaterialAllocationDTO = {};
     savedInventoryItemData: TcmInventory = {};
-    promptInvItemNumberGridData: MaterialAllocationDTO[],
-    overrideComments: string,
-    overrideInv: boolean = false,
-    supervisorAuthenticateSuccess: boolean,
-    supervisorPassword: string,
-    supervisorLoginId: string,
-    errorMessageShow: boolean,
-    drawRedBorder: boolean,
-    materialExpirSupOverrideFlag: boolean,
-    hideAvailableQuantity: boolean,
-    currentLowerRecord: TcLowerLevel,
-    llQuantity: number,
-    lowerLevelTransactMaterialGridConfig: TipGridConfig<any>,
-    appliedThroughInventoryItemNumber: boolean,
-    lowerLevelTransactMaterialGridData: TransactMaterialGridData[],
-    currentSelectedTransactionModalRecord: TransactMaterialGridData,
-    lowerLevelTransactMaterialRowsSelected: boolean  = false,
-    workingQty: number,
-    totalQuantityIssued: number,
-    sumOfIssuedQuantity: number,
-    totalQtyRequired: number,
-    isInactiveInventoryItemNumber: boolean,
-    transactMaterialModalTransactionQuantity: number,
-    tcMultipleWorkOrders: SfeWorkOrderDTO[],
-    lowerLevelTransactionType: string,
-    lowerLevelTransactionTypeList: TCMAllocationStatusDTO[],
-    suppressingMatAllocForInventory: boolean,
-    hasSelectedLotCode: boolean = false,
-    selectedSerialNumber: string = null,
-    currentLowerLevelTransactionType: TCMAllocationStatusDTO,
-    pieceLevelGridFirstRender: boolean,
-    sortableOptionsCustomDataCaptureView: TipUiSortableOptions,
-    editedCustomDataCalcId: number,
-    completionQty: number,
-    stepOperationQty: number,
-    currentCmpltQty: number,
-    openQty: number,
-    updatePctCmplt: number,
-    witnessCompleteQuantity: number = 0,
-    sfeBatchPartialCompletionGridConfig: TipGridConfig<SfeBatchRecords>,
+    promptInvItemNumberGridData: MaterialAllocationDTO[];
+    overrideComments: string;
+    overrideInv: boolean = false;
+    supervisorAuthenticateSuccess: boolean;
+    supervisorPassword: string;
+    supervisorLoginId: string;
+    errorMessageShow: boolean;
+    drawRedBorder: boolean;
+    materialExpirSupOverrideFlag: boolean;
+    hideAvailableQuantity: boolean;
+    currentLowerRecord: TcLowerLevel;
+    llQuantity: number;
+    lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
+    appliedThroughInventoryItemNumber: boolean;
+    lowerLevelTransactMaterialGridData: TransactMaterialGridData[];
+    currentSelectedTransactionModalRecord: TransactMaterialGridData;
+    lowerLevelTransactMaterialRowsSelected: boolean  = false;
+    workingQty: number;
+    totalQuantityIssued: number;
+    sumOfIssuedQuantity: number;
+    totalQtyRequired: number;
+    isInactiveInventoryItemNumber: boolean;
+    transactMaterialModalTransactionQuantity: number;
+    tcMultipleWorkOrders: SfeWorkOrderDTO[];
+    lowerLevelTransactionType: string;
+    lowerLevelTransactionTypeList: TCMAllocationStatusDTO[];
+    suppressingMatAllocForInventory: boolean;
+    hasSelectedLotCode: boolean = false;
+    selectedSerialNumber: string = null;
+    currentLowerLevelTransactionType: TCMAllocationStatusDTO;
+    pieceLevelGridFirstRender: boolean;
+    sortableOptionsCustomDataCaptureView: TipUiSortableOptions;
+    editedCustomDataCalcId: number;
+    completionQty: number;
+    stepOperationQty: number;
+    currentCmpltQty: number;
+    openQty: number;
+    updatePctCmplt: number;
+    witnessCompleteQuantity: number = 0;
+    sfeBatchPartialCompletionGridConfig: TipGridConfig<SfeBatchRecords>;
     operationComletionObject: { workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO; groupManagementInfo: OperationStepBatchDTO; serialNumberList: string[]; completeAll: boolean; };
     shopToolsGridData: SFEToolUsageDTO[] = [];
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>,
-    reqToolListingData: OpCritRequiredToolsExtended[],
-    sfeRequiredToolListingGridConfiguration: TipGridConfig<OpCritRequiredToolsExtended>,
-    instructionImage: any[],
-    memoText: string,
-    instructionAttachSettings: TipAttachmentSettings,
-    groupNoteAttachSettings: TipAttachmentSettings,
-    memoHeight: number,
-    customRecordDetail: GUiCustomRecords,
-    customInstElementsDataFromDb: SnCustomData[],
-    failedValidationList: FailedValidation[],
-    elementToOverride: FailedValidation,
-    failedMatAllocs: ImMaterialAllocation[],
-    skillLevelOverrideListData: GSkillLevelOverride[],
-    skillLevelWarning: string,
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
+    reqToolListingData: OpCritRequiredToolsExtended[];
+    sfeRequiredToolListingGridConfiguration: TipGridConfig<OpCritRequiredToolsExtended>;
+    instructionImage: any[];
+    memoText: string;
+    instructionAttachSettings: TipAttachmentSettings;
+    groupNoteAttachSettings: TipAttachmentSettings;
+    memoHeight: number;
+    customRecordDetail: GUiCustomRecords;
+    customInstElementsDataFromDb: SnCustomData[];
+    failedValidationList: FailedValidation[];
+    elementToOverride: FailedValidation;
+    failedMatAllocs: ImMaterialAllocation[];
+    skillLevelOverrideListData: GSkillLevelOverride[];
+    skillLevelWarning: string;
     opValidateSkillFor: string = "";
     allowSupervisorOverride: boolean = true;
-    isTcLowerUpdated: boolean,
-    isOperationNotesEdited: boolean,
-    hasDestroyedSerial: boolean,
-    timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[],
-    timeLapseCompletionGridData: any[],
-    timeLapseCommencementGridConfig: TipGridConfig<SfeTimeLapseOperationDataRowDTO>,
-    timeLapseCompletionGridConfig: TipGridConfig<any>,
-    timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO,
-    timeLapseWarningData: any,
-    currentTimeLapseWarneBatchIndex: number,
+    isTcLowerUpdated: boolean;
+    isOperationNotesEdited: boolean;
+    hasDestroyedSerial: boolean;
+    timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[];
+    timeLapseCompletionGridData: any[];
+    timeLapseCommencementGridConfig: TipGridConfig<SfeTimeLapseOperationDataRowDTO>;
+    timeLapseCompletionGridConfig: TipGridConfig<any>;
+    timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO;
+    timeLapseWarningData: any;
+    currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
-    savedCustomDataCalcElementId: number,
-    doExtendChecks: boolean,
-    clockOnFromGroupManagement: boolean,
-    clockOnActive: boolean,
-    materialExpirViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    viewOverrideAttachSettings: TipAttachmentSettings,
-    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
-    materialExpirViewOverrideGridConfig: TipGridConfig<any>,
+    savedCustomDataCalcElementId: number;
+    doExtendChecks: boolean;
+    clockOnFromGroupManagement: boolean;
+    clockOnActive: boolean;
+    materialExpirViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    viewOverrideAttachSettings: TipAttachmentSettings;
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
+    materialExpirViewOverrideGridConfig: TipGridConfig<any>;
     customDataCalcGridHelper: Map<number, GridHelper>;
     invItemNumberGridHelper: Map<number, GridHelper>;
     sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
-    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridContainer: string,
-    customDataCalcGridGenericName: string,
-    newBatchIndex: number,
-    dataCaptureIndex: number,
-    pieceLevelElementsGridCanEdit: boolean,
-    showPieceDataHistory: boolean,
-    pieceLevelElementsConfigGenericName: string,
-    pieceLevelElementsGridConfig: TipGridConfig<any>,
-    pieceLevelGridDataChanged: boolean,
-    pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridcanedit: boolean,
-    currentSelectedPieceRecord: any,
-    oldData: any,
-    incompleteSerialNumbers: string[],
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
-    disableDeletePieceRow: boolean,
-    focusId: string,
-    timeLapseInfoGridConfig: TipGridConfig<any>,
-    customDataCalcGridConfig: TipGridConfig<any>,
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    newBatchIndex: number;
+    dataCaptureIndex: number;
+    pieceLevelElementsGridCanEdit: boolean;
+    showPieceDataHistory: boolean;
+    pieceLevelElementsConfigGenericName: string;
+    pieceLevelElementsGridConfig: TipGridConfig<any>;
+    pieceLevelGridDataChanged: boolean;
+    pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridcanedit: boolean;
+    currentSelectedPieceRecord: any;
+    oldData: any;
+    incompleteSerialNumbers: string[];
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    disableDeletePieceRow: boolean;
+    focusId: string;
+    timeLapseInfoGridConfig: TipGridConfig<any>;
+    customDataCalcGridConfig: TipGridConfig<any>;
     retrievalMethods: {Method: string}[];
-    customCalcNeedToBeSaved: boolean,
-    dataToSave: SfeSnCustomElementDataDTO[],
-    viewSerialValue: string,
-    suppressHostDeAllocation: string,
-    reasonCodeList: TCMAllocationStatusReasonCode[],
-    selectedReasonCode: string,
-    printLabelFlag: string,
-    labelHeader: string,
-    isNcWorkFlowResolved: boolean,
-    isFromPartialBatchComplete: boolean,
+    customCalcNeedToBeSaved: boolean;
+    dataToSave: SfeSnCustomElementDataDTO[];
+    viewSerialValue: string;
+    suppressHostDeAllocation: string;
+    reasonCodeList: TCMAllocationStatusReasonCode[];
+    selectedReasonCode: string;
+    printLabelFlag: string;
+    labelHeader: string;
+    isNcWorkFlowResolved: boolean;
+    isFromPartialBatchComplete: boolean;
     hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, public navigationService: NavigationService, private router: Router) {
@@ -513,7 +513,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (!this.domain.workOrderHasBatch) {
                 this.domain.workOrderHasBatch = new Map();
             }
-            if (!lodash.has(this.domain.workOrderHasBatch, workOrderListRow.workOrder)) {
+            if (!lodash.has(this.domain.workOrderHasBatch; workOrderListRow.workOrder)) {
                 let params: BatchInformationForWorkOrdersRequestDTO = {
                     "workOrders": [ workOrderListRow ],
                     "showGroupOp": this.domain.showGroupOperationList ? 'T' : 'F',
@@ -677,7 +677,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 "mtsn": mtsn
             };
             return firstValueFrom(this.shopFloorExecutionService.getMemoText(params)).then(data => {
-                return data ? data !: null;
+                return data ? data  : null;
             });
         }
     }
@@ -714,7 +714,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    loadWoOperationsList(selectedWorkOrderData: ShopFloorWorkOrderItem, fromNotification = false, reselect = true, afterCompletion = false): Promise<void> {
+    loadWoOperationsList(selectedWorkOrderData: ShopFloorWorkOrderItem; fromNotification = false, reselect = true, afterCompletion = false): Promise<void> {
         return new Promise<void>((resolve) => {
             if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
                 let params = this.getWoOpStepListParams(selectedWorkOrderData);
@@ -735,7 +735,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "workOrder": selectedWorkOrderData.workOrder,
             "routeRev": selectedWorkOrderData.routeRev,
             "businessUnit": selectedWorkOrderData.businessUnit,
-            "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' !: 'F';
+            "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T'  : 'F';
             "partNumber": selectedWorkOrderData.partNumber,
             "planNumber": selectedWorkOrderData.planNumber,
             "planRevision": selectedWorkOrderData.planRevision,
@@ -753,7 +753,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     break;
                 }
             }
-            // WR-I-35480-0034.09 - if all rows are completed, select last row
+            // WR-I-35480-0034.09 - if all rows are completed; select last row
             if (Object.keys(rowToBeSelected).length == 0) {
                 rowToBeSelected = operationsList[operationsList.length - 1];
             }
@@ -855,7 +855,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             superOnContentReady(e);
             if (this.domain.originalOperationGridData.length > 0) {
                 this.domain.opGridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedOpRow.bind(this)
                 })
                 this.domain.opGridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -1420,7 +1420,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.clockOnValidationPerformedForThisOpStep = false;
 
         if (!this.validateOpenNcBeforeCompletingOperation(objectIsEmpty(groupManagementInfo)
-            ? this.domain.currentOperationInfo.woOperationStepRecord !: groupManagementInfo;
+            ? this.domain.currentOperationInfo.woOperationStepRecord  : groupManagementInfo;
         this.isStepAlreadyReversedFromComplete)) {
             return;
         }
@@ -1549,7 +1549,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "operation": objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
             "stepOrder": objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
             "subStepOrder": objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
-            "serialNumbers": serialNumberList ? serialNumberList.map(item => item.serialnum) !: [];
+            "serialNumbers": serialNumberList ? serialNumberList.map(item => item.serialnum)  : [];
         };
         let nextIdx;
         let nextOp;
@@ -1610,7 +1610,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
-        for (let i = selectedRowIndex - 1, i >= 0; i--) {
+        for (let i = selectedRowIndex - 1; i >= 0; i--) {
             if (gridData[i].operationStatus != 'C') {
                 lastInCompleteOperation = gridData[i];
                 break;
@@ -1744,8 +1744,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             /* This request object should always be consistent with instruction fetching api call for sfe instruction screen
             located on sfeInstruction.controller file inside the method getSpecificInstructions */
             let request = {
-                "operationCode": operationStepObj.operationCode,
-                "partNumber": workOrderObj.partNumber,
+                "operationCode": operationStepObj.operationCode; "partNumber": workOrderObj.partNumber,
                 "partRevision": workOrderObj.partRevision,
                 "workOrder": operationStepObj.workOrder,
                 "stepOrder": operationStepObj.stepOrder,
@@ -1753,13 +1752,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 "routeCode": workOrderObj.templateRouterCodeUsed,
                 "routeNumber": workOrderObj.templateRouteNumberUsed,
                 "businessUnit": this.userData.businessUnit,
-                'planNumber'!: operationStepObj.planNumber;
-                'planRevision'!: operationStepObj.planRevision;
-                'isFromSFEInstruction'!: true;
-                'opcodeRevision'!: operationStepObj.opcodeRevision;
-                'goperationHistPk'!: operationStepObj.goperationHistPk;
-                'checkChangeEventNumber'!: this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderObj);
-                'changeEventNumber'!: this.getChangeEventNumberForFetchingSpecInst(workOrderObj);
+                'planNumber' : operationStepObj.planNumber;
+                'planRevision' : operationStepObj.planRevision;
+                'isFromSFEInstruction' : true;
+                'opcodeRevision' : operationStepObj.opcodeRevision;
+                'goperationHistPk' : operationStepObj.goperationHistPk;
+                'checkChangeEventNumber' : this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderObj);
+                'changeEventNumber' : this.getChangeEventNumberForFetchingSpecInst(workOrderObj);
             };
 
             return firstValueFrom(this.shopFloorExecutionService.getSFEInstructionData(request))
@@ -1983,7 +1982,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.editedCustomDataCalcId = null;
         this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
-            'disabled'!: true;
+            'disabled' : true;
         };
         this.customDataCaptureView = [];
         this.pieceLevelGridFirstRender = true;
@@ -2121,7 +2120,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                     }
                     if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
-                        this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
+                        this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings(false; groupManagementInfo);
                         this.customDataCaptureView[i].attachmentSaveEvent = (event?: Event, element?: TipQaUiElement) => {
                             element.attachmentSettings.attachmentGrp = event as unknown as number;
                             this.customeElementDataUpdated();
@@ -2216,7 +2215,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         } else if (this.customDataCaptureView[i].assetInputType == 'assetFamily') {
                                             label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                                         }
-                                        elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                        elem.label = label.replace('%1%'; groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                         elem.id = this.customDataCaptureView[i].id + "-" + j;
                                         elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
                                         elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
@@ -2297,7 +2296,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return elementsByLevel;
     }
 
-    setTimeLapseRowsInfo(timeLapseElement: SfeTipQaUiElement, screenName: string, timeLapseElemIdx: number, modulePk?: number): void{
+    setTimeLapseRowsInfo(timeLapseElement: SfeTipQaUiElement; screenName: string, timeLapseElemIdx: number, modulePk?: number): void{
         if (timeLapseElement) {
             this.domain.timeLapseGridFetchInfo = {
                 "businessUnit": this.userData.businessUnit,
@@ -2330,7 +2329,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData, completeAll)
+                if (this.isIncompletePriorStepOrder(gridData[i]; gridData, completeAll)
                     && !(row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     failedOpCodeList.push(buildfailedOpCode(gridData[i]));
                 }
@@ -2701,7 +2700,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (element.requireInventoryItems == 'T') {
             let params: GetMaterialAllocationListRequestDTO = {
                 "workOrder": this.domain.selectedWorkOrderData.workOrder,
-                "inventoryItemNumber": (this.domain.submitData.invItemNumber != null && this.domain.submitData.invItemNumber != '') ? this.domain.submitData.invItemNumber !: null;
+                "inventoryItemNumber": (this.domain.submitData.invItemNumber != null && this.domain.submitData.invItemNumber != '') ? this.domain.submitData.invItemNumber  : null;
                 "businessUnit": this.userData.businessUnit
             };
             this.fromStartTimeStamp = fromStartTimeStamp;
@@ -3060,7 +3059,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         //Create map to get element by Id
         this.elementMap = new Map();
         this.pieceLevelDataCaptureView.forEach((element) => {
-            this.elementMap.set(element.elementId, element);
+            this.elementMap.set(element.elementId; element);
         });
         //Assign value to dataField in grid list
         for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
@@ -3113,10 +3112,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    updateActivePieceLevelDataRows(dataFromDb: SnCustomData[], batchNumber: string, groupManagementInfo: OperationStepBatchDTO): void {
+    updateActivePieceLevelDataRows(dataFromDb: SnCustomData[]; batchNumber: string, groupManagementInfo: OperationStepBatchDTO): void {
         let qty = objectIsEmpty(groupManagementInfo) ?
             (this.domain.currentSelectedBatch ?
-                this.domain.currentSelectedBatch.quantity !: this.domain.currentOperationInfo.woOperationStepRecord.stepQty);
+                this.domain.currentSelectedBatch.quantity  : this.domain.currentOperationInfo.woOperationStepRecord.stepQty);
             : groupManagementInfo.quantity;
         if (qty > 0) {
             //Generate row for each serialnumber
@@ -3126,9 +3125,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         (this.domain.currentBatchSerialNumbers
                             && this.domain.currentBatchSerialNumbers[index]
                             && this.domain.currentBatchSerialNumbers[index].serialnum)
-                            ? this.domain.currentBatchSerialNumbers[index].serialnum !: "Piece " + (index + 1);
-                    "whoModified": null,
-                    "dateModified": null,
+                            ? this.domain.currentBatchSerialNumbers[index].serialnum  : "Piece " + (index + 1);
+                    "whoModified": null; "dateModified": null,
                     "pieceSequence": null
                 };
                 this.pieceLevelElementsGridData.push(rowData);
@@ -3141,9 +3139,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             "serialNum":
                                 (this.domain.currentBatchSerialNumbers
                                     && this.domain.currentBatchSerialNumbers[index]
-                                    && this.domain.currentBatchSerialNumbers[index].serialnum) ? this.domain.currentBatchSerialNumbers[index].serialnum !: "Piece " + (index + 1);
-                            "whoModified": null,
-                            "dateModified": null,
+                                    && this.domain.currentBatchSerialNumbers[index].serialnum) ? this.domain.currentBatchSerialNumbers[index].serialnum  : "Piece " + (index + 1);
+                            "whoModified": null; "dateModified": null,
                             "pieceSequence": dataFromDb[dataIndex].pieceSequence
                         };
                         this.pieceLevelElementsGridData.push(rowData);
@@ -3185,13 +3182,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureView.length; j++) {
-                    this.updateElementAssign(dataFromDb[i], this.customDataCaptureView[j], batchNumber, groupManagementInfo, frmValidation);
+                    this.updateElementAssign(dataFromDb[i]; this.customDataCaptureView[j], batchNumber, groupManagementInfo, frmValidation);
                 }
             }
             if (this.customDataCaptureInstView) {
                 for (let i = 0; i < dataFromDb.length; i++) {
                     for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
-                        this.updateElementAssign(dataFromDb[i], this.customDataCaptureInstView[j], batchNumber, groupManagementInfo, frmValidation);
+                        this.updateElementAssign(dataFromDb[i]; this.customDataCaptureInstView[j], batchNumber, groupManagementInfo, frmValidation);
                     }
                 }
             }
@@ -3323,7 +3320,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return JSON.stringify(key);
     }
 
-    timeControlledToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any,}): boolean {
+    timeControlledToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any}): boolean {
         let timeDuration = customElementData[customElement.bindValue];
         return this.validateToleranceLevel(timeDuration, customElement.minDuration, customElement.maxDuration);
     }
@@ -3349,7 +3346,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
     }
 
-    numberFieldToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any,}): boolean {
+    numberFieldToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any}): boolean {
         let inputValue = customElementData[customElement.bindValue];
         return this.validateToleranceLevel(inputValue, Number(customElement.tempNumMinValue), Number(customElement.tempNumMaxValue));
     }
@@ -3714,7 +3711,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    updateTimeLapseView(customElements: SfeTipQaUiElement[], saveDataFromDb: SnCustomData[], elementToSaveDataObject: {[key: string]: any,}, 
+    updateTimeLapseView(customElements: SfeTipQaUiElement[], saveDataFromDb: SnCustomData[], elementToSaveDataObject: {[key: string]: any}, 
             groupManagemetnInfo: OperationStepBatchDTO): void {
         let tempTimeLapseBatchData = null;
         if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.batchNumber) {
@@ -3773,7 +3770,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue: SnCustomData, timeLapseElement: SfeTipQaUiElement, savedDataObject: {[key: string]: any,}): void {
+    populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue: SnCustomData, timeLapseElement: SfeTipQaUiElement, savedDataObject: {[key: string]: any}): void {
         var endDate = frmtDateToDate(timeLapseDataSavedValue.dateValue);
         savedDataObject[timeLapseDataSavedValue.elementId] = endDate;
         if (timeLapseElement.dateTimeRow && timeLapseElement.dateTimeRow.completionDate) {
@@ -3813,12 +3810,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getParamsForAssetNumberValidation(element: SfeTipQaUiElement): RecordAssetNumberValidationRequestDTO {
         let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
         let params: RecordAssetNumberValidationRequestDTO = {
-            'elementId'!: element.elementId;
-            'subElementId'!: element.id as string;
-            'assetInputType'!: element.assetInputType;
-            'assetNumber'!: element.dataSource[element.bindValue];
-            'businessUnit'!: this.userData.businessUnit;
-            'allowedAssetNumberOrFamily'!: allowedAssetNumberOrFamily;
+            'elementId' : element.elementId;
+            'subElementId' : element.id as string;
+            'assetInputType' : element.assetInputType;
+            'assetNumber' : element.dataSource[element.bindValue];
+            'businessUnit' : this.userData.businessUnit;
+            'allowedAssetNumberOrFamily' : allowedAssetNumberOrFamily;
         };
         return params;
     }
@@ -4051,8 +4048,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         element.spcDataEntryList.splice(0, element.spcDataEntryList.length);
                         for (let i = 0; i < element.sampleQty; i++) {
                             let entry = {
-                                "piece": i + 1,
-                                "variable": null,
+                                "piece": i + 1; "variable": null,
                                 "whoModified": null,
                                 "dateModified": null
                             };
@@ -4106,7 +4102,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
-                                    this.openMaterialExpirationWarningMessages(warningMessage, data.materialAllocationList[i]);
+                                    this.openMaterialExpirationWarningMessages(warningMessage; data.materialAllocationList[i]);
                                     
                                 } else if (!isNullOrEmpty(data.materialAllocationList[i].shelfLifeWipExpirationDate) && new Date(result.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
@@ -4166,7 +4162,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             TipAttachmentBarComponent.saveAttachmentBars([ this.domain.parentScope.skillLevelResultAttachmentComponent ]).then(() => {
                 this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(data.message; MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let params: MaterialExpirSupOverrideDTO = {
                             "modLinkFrom": "SFE_MAT_ALLOC",
@@ -4260,7 +4256,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!this.suppressingMatAllocForInventory) {
             let lotNumber = inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode;
             this.getLowerLevelTransactMaterialGridData({
-                "lotNumber": this.currentLowerRecord.traceByLotCode == "T" ? lotNumber !: null;
+                "lotNumber": this.currentLowerRecord.traceByLotCode == "T" ? lotNumber  : null;
                 "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
             })
                 .then(() => {
@@ -4741,7 +4737,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (groupManagementInfo) {
                     groupManagementInfo.quantity = serialNumberList.length;
                 }
-                this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch.batchNumber, []);
+                this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch.batchNumber; []);
                 this.formBatchToSerialNumsRelation(serialNumberList);
                 this.setCurrentBatchSerialNumbers();
                 this.updateDataSegmentsAccordingToBatchQuantity();
@@ -5150,10 +5146,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.checkForTimeLapseWarning(true, false, completeAll, groupManagementInfo).then(() =>{
                     this.validateCustomElementData(serialNumberList, this.completionQty, completeAll, groupManagementInfo).then(() => {
                         this.operationComletionObject = {
-                            'workOrderOperationStep'!: workOrderOperationStep;
-                            'groupManagementInfo'!: groupManagementInfo;
-                            'serialNumberList'!: serialNumberList;
-                            'completeAll'!: completeAll;
+                            'workOrderOperationStep' : workOrderOperationStep;
+                            'groupManagementInfo' : groupManagementInfo;
+                            'serialNumberList' : serialNumberList;
+                            'completeAll' : completeAll;
                         };
                         this.validateToleranceLevelForDataSegment(null, groupManagementInfo, completeAll);
                     });
@@ -5189,8 +5185,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
             for (let i = 0 ; i < this.customDataCaptureView.length; i++) {
                 batches.forEach(batchRecord => {
-                    let customElementDataFromDb = this.customElementsDataFromDb,
-                    let customElement = this.customDataCaptureView[i];
+                    let customElementDataFromDb = this.customElementsDataFromDb; let customElement = this.customDataCaptureView[i];
                     this.updateView(customElementDataFromDb, null, batchRecord, true, groupManagementInfo);
                     if (this.enableCustomDataCapture) {
                         this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
@@ -5201,8 +5196,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
             for (let i = 0 ; i < this.customDataCaptureInstView.length; i++) {
                 batches.forEach(batchRecord => {
-                    let customElementDataFromDb = this.customElementsDataFromDb,
-                    let customElement = this.customDataCaptureInstView[i];
+                    let customElementDataFromDb = this.customElementsDataFromDb; let customElement = this.customDataCaptureInstView[i];
                     this.updateInstView(customElementDataFromDb, null, batchRecord);
                     this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
                 });
@@ -5506,7 +5500,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return {};
     }
 
-    actuallyUpdateCompletionQuantities(workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO, serialNumberList: string[], 
+    actuallyUpdateCompletionQuantities(workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO; serialNumberList: string[], 
                 completeAll: boolean, groupManagementInfo?: OperationStepBatchDTO) {
         let currentOperationStep;
         let batchNumber = null;
@@ -5699,7 +5693,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
                     groupManagementWoGridRow.woGridIdx = i;
                     if (groupManagementWoGridRow.groupStatus == "O" && groupManagementWoGridRow.operationStatus != "C") {
-                        this.completions(false, true, groupManagementWoGridRow);
+                        this.completions(false; true, groupManagementWoGridRow);
                         break;
                     }
                 }
@@ -6111,10 +6105,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "routeCode": workOrderObj.templateRouterCodeUsed,
             "routeNumber": workOrderObj.templateRouteNumberUsed,
             "businessUnit": this.userData.businessUnit,
-            'planNumber'!: workOrderObj.planNumber;
-            'planRevision'!: workOrderObj.planRevision;
-            'operator'!: this.userData.loginId;
-            'isFromSFEInstruction'!: true;
+            'planNumber' : workOrderObj.planNumber;
+            'planRevision' : workOrderObj.planRevision;
+            'operator' : this.userData.loginId;
+            'isFromSFEInstruction' : true;
         };
     }
 
@@ -6301,7 +6295,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return gridConfig;
     }
 
-    materialAllocationCureValidation(workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO, serialNumberList: string[]): Promise<void> {
+    materialAllocationCureValidation(workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO; serialNumberList: string[]): Promise<void> {
         let params: WoOperationStepCompletionQtyUpdateRequestDTO = {
             "workOrderOperationStep": workOrderOperationStep,
             "serialNumbers": serialNumberList ? serialNumberList : []
@@ -6331,7 +6325,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return true;
     }
 
-    validateTolerance(customElement: SfeTipQaUiElement, snTransHistSn: number, groupManagementInfo?: OperationStepBatchDTO, 
+    validateTolerance(customElement: SfeTipQaUiElement; snTransHistSn: number, groupManagementInfo?: OperationStepBatchDTO, 
             batchRecord?: SfeBatchRecords, customElementDataFromDb?: SnCustomData[], promiseList?: Promise<void>[]) {
         let validated = true;
         let promise = null;
@@ -6361,7 +6355,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    timeLapseToleranceValidation(customElement: SfeTipQaUiElement, customElementData: {[key: string]: any,}): boolean {
+    timeLapseToleranceValidation(customElement: SfeTipQaUiElement, customElementData: {[key: string]: any}): boolean {
         let endDate = customElementData[customElement.bindValue];
         let completionDate = customElement.dateTimeRow.completionDate;
         let timlapseDurtion = this.getTimeLapseDuration(endDate, completionDate);
@@ -6427,7 +6421,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     let minTolerance = Number(row.toleranceMin);
                     let maxTolerance = Number(row.toleranceMax);
                     let input  = Number(row.measure);
-                    validated = validated && this.validateToleranceLevel(input, minTolerance, maxTolerance);
+                    validated = validated && this.validateToleranceLevel(input; minTolerance, maxTolerance);
                 }
             }
             if (!validated) {
@@ -6618,7 +6612,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "routeRev": operationStepObj.routeRev,
             "partNumber": workOrderObj.partNumber,
             "partRevision": workOrderObj.partRevision,
-            "dateCodeQuantity":           this.completionQty == null ? 0 !: this.completionQty;
+            "dateCodeQuantity":           this.completionQty == null ? 0  : this.completionQty;
             "hostOrganization": workOrderObj.hostOrganization,
             "storedUID": workOrderObj.storedUID ? workOrderObj.storedUID : "",
             "concatenatedUID": workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
@@ -6629,7 +6623,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "overrideBy": operationInfoObj.hasBeenOverridden ? operationInfoObj.hasBeenOverridden : "",
             "overrideComment": operationInfoObj.overrideComments ? operationInfoObj.overrideComments : "",
             "overrideAttachmentGrp": operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
-            'isStepReversedFromComplete'!: operationStepObj.isStepReversedFromComplete;
+            'isStepReversedFromComplete' : operationStepObj.isStepReversedFromComplete;
             "mfgPercentageCmplt":         this.completionQty == this.openQty ? 100 : this.updatePctCmplt
         };
         return workOrderOperationStep;
@@ -6753,8 +6747,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 for (let i = 0; i < this.customDataCaptureView.length; i++) {
                     if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader' && this.enableCustomDataCapture) {
                         batches.forEach(batchRecord => {
-                            this.customElementData = {},
-                            let customElementDataFromDb = this.customElementsDataFromDb;
+                            this.customElementData = {}; let customElementDataFromDb = this.customElementsDataFromDb;
                             this.updateView(customElementDataFromDb, null, batchRecord, true, groupManagementInfo);
                             if (objectIsEmpty(groupManagementInfo) && isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue]);)
                             || (!objectIsEmpty(groupManagementInfo) && isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].elementId])) {
@@ -6802,7 +6795,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             for (let i = 0; i < this.pieceLevelElementsGridData.length; i++) {
                                 if (this.elementMap.get(elementId).isRequired && (isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0) && this.enableCustomDataCapture) {
                                     this.warningMessage = this.warningMessage.concat("\n" + this.elementMap.get(elementId).label + "(" + this.pieceLevelElementsGridData[i].serialNum );
-                                    this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
+                                    this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage; batchRecord.batchNumber, groupManagementInfo);
                                     this.warningMessage = this.warningMessage.concat(" )");
                                     isValid = false;
                                 }
@@ -6814,8 +6807,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
                 if (this.customDataCaptureInstView[i].isRequired && this.customDataCaptureInstView[i].elementType != 'sectionHeader') {
                     batches.forEach(batchRecord => {
-                        this.customElementData = {},
-                        this.updateInstView(this.customElementsDataFromDb, null, batchRecord);
+                        this.customElementData = {}; this.updateInstView(this.customElementsDataFromDb, null, batchRecord);
                         if (isNullOrEmpty(this.customElementData[this.customDataCaptureInstView[i].elementId])) {
                             if (this.customDataCaptureInstView[i].elementType == "recordAsset") {
                                 let element = this.customDataCaptureInstView[i];
@@ -6924,7 +6916,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             }
                             case 'number': {
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
-                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementData);
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j]; this.customElementData);
                                 break;
                             }
                             case 'date':;
@@ -7053,7 +7045,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.customDataCaptureInstView = [];
                 if (instructionData.instructionData && instructionData.instructionData.length > 0) {
                     instructionData.instructionData.forEach(instData => {
-                        let tempElements = instData.customElementsData ? instData.customElementsData !: [];
+                        let tempElements = instData.customElementsData ? instData.customElementsData  : [];
                         this.customDataCaptureInstView = this.customDataCaptureInstView.concat(tempElements as unknown[] as SfeTipQaUiElement[]);
                         this.customRecordDetail = instData.customRecordDetail;
                     });
@@ -7327,7 +7319,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     } else if (element.assetInputType == 'assetFamily') {
                                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
-                                    elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                    elem.label = label.replace('%1%'; groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
                                     elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
                                     elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
@@ -7822,10 +7814,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
   getDataSegmentSupOverrideList(element: any, isInstructionScreen: boolean): void {
         let params: DataSegmentOverrideRequestDTO = {
-            'batchPk'!: this.domain.currentSelectedBatch.sfeBatchRecordsPk;
-            'businessUnit'!: this.userData.businessUnit;
-            'elementId'!: element.elementId;
-            'elementRevision'!: element.revision;
+            'batchPk' : this.domain.currentSelectedBatch.sfeBatchRecordsPk;
+            'businessUnit' : this.userData.businessUnit;
+            'elementId' : element.elementId;
+            'elementRevision' : element.revision;
         };
         this.domain.materialExpirViewOverrideGridData = [];
         this.shopFloorExecutionService.getDataSegmentOverrideList(params).subscribe(data => {
@@ -7852,7 +7844,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
             "mode": 'standard',
-            "showScrollbar" !: 'always';
+            "showScrollbar"  : 'always';
         };
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
@@ -7890,7 +7882,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.setupAttachBars(this.domain.viewOverrideAttachSettings);
     }
 
-    setCustomeElementsReadonlyFlag(customElements, isReadOnly, forInstructions?, groupManagementInfo?) {
+    setCustomeElementsReadonlyFlag(customElements, isReadOnly, forInstructions? groupManagementInfo?) {
         if (customElements && customElements.length > 0) {
             customElements.forEach(element => {
                 element.isReadOnly = isReadOnly,
@@ -8005,7 +7997,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         this.domain.currentSelectedBatch.status = "O";
         this.domain.currentSelectedBatch.businessUnit = !objectIsEmpty(groupManagementInfo) ?
-            groupManagementInfo.businessUnit !: this.domain.currentOperationInfo;
+            groupManagementInfo.businessUnit  : this.domain.currentOperationInfo;
                 .woOperationStepRecord.businessUnit;
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
         this.newBatchIndex = highestBatchNumber - 1;
@@ -8402,13 +8394,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     // Serialized completion
-    manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>|{ value: string, }[]): void {
+    manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>|{ value: string }[]): void {
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
                 let elementIndex = []From.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     []To.push([]From[elementIndex]);
-                    []From.splice(elementIndex, 1);
+                    []From.splice(elementIndex; 1);
                 }
             }
         }
@@ -8525,7 +8517,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.showWarningMessageOk(this.warningMessage);
                     } else {
                         if (ignoreTakingConfirmationToCloseWO) {
-                            let params1 = this.getRequestParmasToCloseWorkOrder(woOperationStepRecord, false);
+                            let params1 = this.getRequestParmasToCloseWorkOrder(woOperationStepRecord; false);
                             this.workOrderCompleteFunction(params1);
                         } else {
                             this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
@@ -8906,7 +8898,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
             }
         }
-        this.customDataCalcGridData.set(customCalcElement.id as number, lodash.cloneDeep(gridData));
+        this.customDataCalcGridData.set(customCalcElement.id as number; lodash.cloneDeep(gridData));
         this.numOfCustomRows.set(customCalcElement.id as number, this.customDataCalcGridData.get(customCalcElement.id as number).length);
         this.currentCustomGrid.set(customCalcElement.id as number, lodash.cloneDeep(this.customDataCalcGridData.get(customCalcElement.id as number)));
     }
@@ -8917,8 +8909,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 let recordAssetElements = allElements.filter(x => x.elementType == 'recordAsset');
                 if (recordAssetElements && recordAssetElements.length > 0) {
                     let params = {
-                        'recordAssets'!: [];
-                        'businessUnit'!: this.userData.businessUnit;
+                        'recordAssets' : [];
+                        'businessUnit' : this.userData.businessUnit;
                     };
                     let subElementsForLabel = [];
                     recordAssetElements.forEach(recordAssetElement => {
@@ -8966,8 +8958,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
-            drilldownValue: value,
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType];
+            drilldownValue: value;
             businessUnit: this.userData.businessUnit
         }
         this.domain.infoDrillDownComponent.loadComponent().then(element => element.showInfoDrilldown(caption, params));
@@ -9217,8 +9209,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getManufacturingPlan(rowData: any) {
         let scope = this.domain.parentScope;
         let params: ManufacturingPlanRequestDTO = {
-            planNumber: rowData.planNumber,
-            planRevision: rowData.planRevision,
+            planNumber: rowData.planNumber;
+            planRevision: rowData.planRevision;
             businessUnit: rowData.businessUnit
         }
         this.shopFloorExecutionService.getManufacturingPlan(params).subscribe(data => {
@@ -9317,7 +9309,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     canPartiallyCompleteBatch(): boolean {
-        return objectIsEmpty(this.domain.currentSelectedBatch) ? !isNullOrEmpty(this.updatePctCmplt) !:  ;
+        return objectIsEmpty(this.domain.currentSelectedBatch) ? !isNullOrEmpty(this.updatePctCmplt)  : ;
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
     }
 

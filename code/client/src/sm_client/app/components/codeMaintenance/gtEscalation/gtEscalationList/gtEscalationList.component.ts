@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class GtEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    gtEscalationListService: GtEscalationListService,
-    domain: GtEscalationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    gtEscalationListService: GtEscalationListService;
+    domain: GtEscalationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtMasterResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
-        gtEscalationDomain: GtEscalationDomain,
+        gtEscalationDomain: GtEscalationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
 

@@ -6,8 +6,8 @@
 /*
 import {CapabilityCodeFormView} from './capabilityCodeFormView.component';
 
-  name: "app.codemaintenance.capabilitycode.capabilitycodeformview",
-  url: "/capabilitycodeformview",
+  name: "app.codemaintenance.capabilitycode.capabilitycodeformview";
+  url: "/capabilitycodeformview";
   component: CapabilityCodeFormView
 };*/
 

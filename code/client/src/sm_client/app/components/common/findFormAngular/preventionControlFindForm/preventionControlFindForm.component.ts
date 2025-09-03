@@ -28,8 +28,8 @@ export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FmePreventionControl[]>();
     multiSelect: boolean = false;
-    findFormData: PreventionControlFindFormType,
-    userData: any,
+    findFormData: PreventionControlFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<FmePreventionControl> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -48,32 +48,32 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
     ]    
 })
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smAssociatedDocumentsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smAssociatedDocumentsGridConfig: TipGridConfig<DmDocumentResultDTO>,
-    smAssociatedDocumentsGridHelper: GridHelper,
-    smAssociatedDocumentsGridData: DmDocumentResultDTO[],
-    smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>,
-    smDocumentsSubmittalGridHelper: GridHelper,
-    smDocumentsSubmittalGridData: smDocumentDTO[],
-    smRowData: DmDocumentResultDTO,
-    attachedDocuments: smDocumentDTO[],
-    smDocumentsSubmittal: any,
-    inputElem: any,
-    fileRef: File[],
-    stateName: string,
-    internalUser: boolean,
-    restrictCustomer: boolean,
-    userCanEdit: boolean,
-    isSmAssocViewOnly: boolean,
-    performClickOk: any,
-    disableSubmitBtn: boolean,
-    initViewOnlyDocSubmittal: boolean,
-    enablePoNumberFindForm: boolean,
-    enableReceiverNumFindForm: boolean,
-    typeCodeNotR: boolean,
+    smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smAssociatedDocumentsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smAssociatedDocumentsGridConfig: TipGridConfig<DmDocumentResultDTO>;
+    smAssociatedDocumentsGridHelper: GridHelper;
+    smAssociatedDocumentsGridData: DmDocumentResultDTO[];
+    smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>;
+    smDocumentsSubmittalGridHelper: GridHelper;
+    smDocumentsSubmittalGridData: smDocumentDTO[];
+    smRowData: DmDocumentResultDTO;
+    attachedDocuments: smDocumentDTO[];
+    smDocumentsSubmittal: any;
+    inputElem: any;
+    fileRef: File[];
+    stateName: string;
+    internalUser: boolean;
+    restrictCustomer: boolean;
+    userCanEdit: boolean;
+    isSmAssocViewOnly: boolean;
+    performClickOk: any;
+    disableSubmitBtn: boolean;
+    initViewOnlyDocSubmittal: boolean;
+    enablePoNumberFindForm: boolean;
+    enableReceiverNumFindForm: boolean;
+    typeCodeNotR: boolean;
     typeCodeNotP: boolean;
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();

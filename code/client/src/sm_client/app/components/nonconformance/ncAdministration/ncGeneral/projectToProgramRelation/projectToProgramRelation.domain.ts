@@ -17,21 +17,21 @@ export type ProjectToProgramRelationDomainEventTypes = DomainEventTypes | "PROJE
   providedIn: 'root'
 })
 export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToProgramRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProjectToProgramRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralProjectDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralProjectDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [],
-    newRecord: boolean,
-    queryData: QueryData,
-    userData: QueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: QueryData;
+    userData: QueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     projectProgramData: (ProjectProgramRelDTO) [] = [];
 
     constructor () {
@@ -54,15 +54,15 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            project: "",
+            active: true;
+            usingChildren: false;
+            project: "";
             projectDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            project: "",
+            active: true;
+            usingChildren: false;
+            project: "";
             projectDesc: ""
         };
         this.recordEdited = false;
@@ -169,15 +169,15 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
     }
@@ -185,7 +185,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 }
 
 export interface QueryData {
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     project?: string;
     projectDesc?: string;

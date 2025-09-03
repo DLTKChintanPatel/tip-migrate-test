@@ -41,7 +41,7 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 @Component({
     selector: 'work-order-step-relation',
     templateUrl: './workOrderStepRelation.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        GridComponent,        FormsModule,
@@ -60,67 +60,67 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
     //vari: any[];
-    deletedStepRelationList: any,
-    allAttachmentBarSettings: any,
-    firstPaneVisible: boolean,
-    secondPaneVisible: boolean,
-    selectCopyStepsGridContainer: string,
-    initOpStepListGridData: WoOpStepResultTextDTO[],
+    deletedStepRelationList: any;
+    allAttachmentBarSettings: any;
+    firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
+    selectCopyStepsGridContainer: string;
+    initOpStepListGridData: WoOpStepResultTextDTO[];
     isScreenReadOnly: boolean;isFetchByStep: boolean;
 ;
-    viewOnly: boolean,
-    stepOrderAttachSettings: TipAttachmentSettings,
-    woOpStepRelGridCanEdit: boolean,
-    gridCanEdit: boolean,
-    workOrderStepGridContainer: string,
-    workOrderStepGridGenericName: string,
-    operationCodes: GOperation[],
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
-    allowEditRouteFromHost: boolean,
-    opStepListGridData: WoOpStepResultTextDTO[],
-    opRecordedEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    continueModel: Function,
-    updatedOpSteps: WoOpStepResultTextDTO[],
-    selectedStepIndex: number,
-    operationNotes: string,
+    viewOnly: boolean;
+    stepOrderAttachSettings: TipAttachmentSettings;
+    woOpStepRelGridCanEdit: boolean;
+    gridCanEdit: boolean;
+    workOrderStepGridContainer: string;
+    workOrderStepGridGenericName: string;
+    operationCodes: GOperation[];
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
+    allowEditRouteFromHost: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    continueModel: Function;
+    updatedOpSteps: WoOpStepResultTextDTO[];
+    selectedStepIndex: number;
+    operationNotes: string;
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper,
-    selectCopyStepsGridHelper: GridHelper,
+    workOrderStepGridHelper: GridHelper;
+    selectCopyStepsGridHelper: GridHelper;
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO,
-    index: number,
+    gridKey: WoOpStepResultTextDTO;
+    index: number;
     lookUpParams: any = {};
-    copyStepsOption: string,
-    isAutoSaving: boolean,
-    currentSelectedIndex: any,
-    defaultSelectAll: boolean,
-    originalSelectCopySteps: any,
-    hasEditedSelectedStep: boolean,
-    currentSelectedStep: any,
-    enableEditOption: boolean,
-    selectCopyStepsGridData: any,
-    saveCopyStepsGridData: any,
-    launchExternalTypeList: any,
-    messageDialogBoxService: any,
-    checkIfNewRecord: boolean,
-    selectCopyStepsGridModalHeader: string,
-    selectCopyStepsGridConfig: any,
+    copyStepsOption: string;
+    isAutoSaving: boolean;
+    currentSelectedIndex: any;
+    defaultSelectAll: boolean;
+    originalSelectCopySteps: any;
+    hasEditedSelectedStep: boolean;
+    currentSelectedStep: any;
+    enableEditOption: boolean;
+    selectCopyStepsGridData: any;
+    saveCopyStepsGridData: any;
+    launchExternalTypeList: any;
+    messageDialogBoxService: any;
+    checkIfNewRecord: boolean;
+    selectCopyStepsGridModalHeader: string;
+    selectCopyStepsGridConfig: any;
     selectCopyStepsGridGenericName: string;
 
     // 4619
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
-    hasDestroyedSerial: boolean,
-    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>,
-    canCreateConfig: boolean,
-    serialNumbersGridContainer: string,
-    isCopyStepOperation: boolean,
-    assignSerialPkList: any,
-    serialOperationStepRelationList: any,
-    stepQuantity: number,
-    prevStepQuantity: number,
-    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    hasDestroyedSerial: boolean;
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
+    canCreateConfig: boolean;
+    serialNumbersGridContainer: string;
+    isCopyStepOperation: boolean;
+    assignSerialPkList: any;
+    serialOperationStepRelationList: any;
+    stepQuantity: number;
+    prevStepQuantity: number;
+    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
@@ -1868,7 +1868,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (!holdStepValidationPassed) {
                 this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
-                this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                this.warningMessage = this.warningMessage.replace("%1%"; lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
                 this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#selectCopyStepsGridForWo"));
             } else if ( hasDup ) {
@@ -2189,7 +2189,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -2208,7 +2208,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
@@ -2482,7 +2482,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
+                    arrayFrom.splice(elementIndex; 1);
                 }
             }
         }
@@ -2512,7 +2512,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let selectedOpts = $('#assignedSerial option');
 
         if (this.isCopyStepOperation ) {
-            if (this.validateAssignSerialLength(selectedOpts.length, this.stepQuantity)) {
+            if (this.validateAssignSerialLength(selectedOpts.length; this.stepQuantity)) {
                 this.isCopyStepOperation = false;
                 this.assignSerialPkList = this.getAssignPkListFromSerialNumber(selectedOpts);
                 this.initiateCopyStep(this.stepsToCopy);
@@ -2589,10 +2589,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             let prevOpStep = this.initOpStepListGridData?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
                 this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
-                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType: this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit,
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0;
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp;
+                    moduleType: this.stepOrderAttachComponent.settings.moduleType;
+                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit;
                     planNumber: savedOpStep.planNumber?.toString(),
                     planRevision: savedOpStep.planRevision?.toString(),
                     operationCode: savedOpStep.operationCode;

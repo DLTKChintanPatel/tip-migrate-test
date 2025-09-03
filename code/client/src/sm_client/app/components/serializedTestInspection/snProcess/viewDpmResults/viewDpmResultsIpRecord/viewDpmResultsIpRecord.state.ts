@@ -6,8 +6,8 @@
 /*
 import { ViewDpmResultsIpRecord } from "./viewDpmResultsIpRecord.component";
 
-    name: 'app.viewdpmresults.viewdpmresultsiprecord',
-    url: '/viewdpmresultsiprecord',
+    name: 'app.viewdpmresults.viewdpmresultsiprecord';
+    url: '/viewdpmresultsiprecord';
     component: ViewDpmResultsIpRecord
 }*/
 

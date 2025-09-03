@@ -38,14 +38,14 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableItemFormViewService: ConsumableItemFormViewService,
-    angularDataService: AngularDataService,
-    domain: ConsumableItemDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    consumableItemFormViewService: ConsumableItemFormViewService;
+    angularDataService: AngularDataService;
+    domain: ConsumableItemDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     newConsumableItemRecord: any;
     record?: any;
-    vari: any[],
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -54,9 +54,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean,
-    memoLoading: boolean,
-    assetCategoryList: any[],
+    commentChanged: boolean;
+    memoLoading: boolean;
+    assetCategoryList: any[];
     categoryList: any[];
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
@@ -152,13 +152,13 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     setAttachmentSettings() {
         this.consumableAttachmentSettings = {
             isViewOnly: this.canEdit(),
-            moduleType: "GT",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: this.userData.businessUnit,
-            attachmentGrp: this.record ? this.record.attachmentGrp : 0,
+            moduleType: "GT";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: this.userData.businessUnit;
+            attachmentGrp: this.record ? this.record.attachmentGrp : 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.consumableAttachmentSettings);
@@ -168,9 +168,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO= {
-                moduleType: "GT",
-                rStatus: "A",
-                mtsn: this.record.commentsMtsn,
+                moduleType: "GT";
+                rStatus: "A";
+                mtsn: this.record.commentsMtsn;
                 businessUnit: this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
@@ -218,8 +218,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     saveData() {
         if (this.validationCheck()) {
             let params : GtConsumablesSaveUpdateRequestDTO = {
-                consumableItem: this.record,
-                comments: this.commentsText,
+                consumableItem: this.record;
+                comments: this.commentsText;
                 commentsUpdated: this.prevCommentsText == this.commentsText ? false !: true;
                 businessUnit: this.userData.businessUnit
             };
@@ -266,7 +266,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     async getAssetCategoryList() {
         if (!this.assetCategoryList) {
             let params : GtCategoryRequestDTO = {
-                status: "A",
+                status: "A";
                 businessUnit: this.userData.businessUnit
             };
             const data = await this.consumableItemFormViewService.listAssetCategory(params).toPromise();

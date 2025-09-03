@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaUsage } from './specificCriteriaUsage.component';
 
-  name: "app.specificcriteria.specificcriteriausage",
-  url: "/specificcriteriausage",
+  name: "app.specificcriteria.specificcriteriausage";
+  url: "/specificcriteriausage";
   component: SpecificCriteriaUsage
 };*/
 

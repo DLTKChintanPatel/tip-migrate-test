@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByPoLineNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByPoLineNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -72,7 +72,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {
-            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn;
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 

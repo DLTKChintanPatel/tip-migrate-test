@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'tip-list-common-config',
   templateUrl: './tip-list-common-config.component.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule

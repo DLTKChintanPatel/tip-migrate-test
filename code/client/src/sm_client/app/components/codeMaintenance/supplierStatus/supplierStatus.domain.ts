@@ -15,38 +15,38 @@ export type SupplierStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrValidStatus, SupplierStatusDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SrValidStatus) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SrValidStatus,
+    recordEdited: boolean;
+    currentSelectedRecord: SrValidStatus;
     originalGridData: (SrValidStatus) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        active: boolean,
-        usingChildren: boolean,
-        statusCode: string,
-        supplierStatus: string,
-        statusDesc: string,
-        appliesToSupplier: boolean,
-        appliesToPart: boolean,
+        active: boolean;
+        usingChildren: boolean;
+        statusCode: string;
+        supplierStatus: string;
+        statusDesc: string;
+        appliesToSupplier: boolean;
+        appliesToPart: boolean;
         appliesToCommodity: boolean;
     };
     userData: {
-        active: boolean,
-        usingChildren: boolean,
-        statusCode: string,
-        supplierStatus: string,
-        statusDesc: string,
-        appliesToSupplier: boolean,
-        appliesToPart: boolean,
+        active: boolean;
+        usingChildren: boolean;
+        statusCode: string;
+        supplierStatus: string;
+        statusDesc: string;
+        appliesToSupplier: boolean;
+        appliesToPart: boolean;
         appliesToCommodity: boolean;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -68,23 +68,23 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
-            appliesToSupplier: null,
-            appliesToPart: null,
+            active: true;
+            usingChildren: false;
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
+            appliesToSupplier: null;
+            appliesToPart: null;
             appliesToCommodity: null
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
-            appliesToSupplier: null,
-            appliesToPart: null,
+            active: true;
+            usingChildren: false;
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
+            appliesToSupplier: null;
+            appliesToPart: null;
             appliesToCommodity: null
         };
         this.recordEdited = false;
@@ -192,13 +192,13 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
-            appliesToSupplier: null,
-            appliesToPart: null,
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
+            appliesToSupplier: null;
+            appliesToPart: null;
             appliesToCommodity: null
         };
     }

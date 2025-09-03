@@ -23,12 +23,12 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 })
 export class TrainingManagementModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     trainingManagement: TmPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('trainingManagementModule') trainingManagementModule: ElementRef;
@@ -56,8 +56,8 @@ export class TrainingManagementModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         }
         return firstValueFrom(this.trainingManagementModuleService.getModuleSetupData(params)).then(data => {

@@ -35,7 +35,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
     selector: 'dm-associated-part-numbers',
     templateUrl: './dmAssociatedPartNumbers.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -43,25 +43,25 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 
-    domain: DmProcessDomain,
-    relationService: DmAssociatedPartNumbersService,
-    selectedRelationIndex: number,
-    selectedRelation: DmItemDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmItemDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmItemDTO>,
+    domain: DmProcessDomain;
+    relationService: DmAssociatedPartNumbersService;
+    selectedRelationIndex: number;
+    selectedRelation: DmItemDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmItemDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmItemDTO>;
     gridContainer: string = "dmAssociatedPartNumbers",
-    gridContainerGenericName: string,
+    gridContainerGenericName: string;
     modifiedList: DmItemDTO[] = [],
-    selectedRelationOriginalData: DmItemDTO,
-    todayDate: Date,
-    stateName: string,
-    supplierPartNumberGridContainer: string ,
-    supplierPartNumberGridData: SupplierPartNumberRelDTO[],
+    selectedRelationOriginalData: DmItemDTO;
+    todayDate: Date;
+    stateName: string;
+    supplierPartNumberGridContainer: string ;
+    supplierPartNumberGridData: SupplierPartNumberRelDTO[];
     supplierPartNumberGridConfig: TipGridConfig<SupplierPartNumberRelDTO>;
     @ViewChild('supplierPartNumberGrid') supplierPartNumberGrid: GridComponent;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;

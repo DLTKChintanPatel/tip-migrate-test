@@ -32,17 +32,17 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    inTransactionService: InTransactionService,
-    domain: ConsumableTransactionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    inTransactionGridContainer: string,
-	inTransactionGridGenericName: string,
-    gridData: any[],
-    inTransactionGridConfig: TipGridConfig<any>,
-    inTransactionGridHelper: GridHelper,
-    transactionAdded: Boolean,
+    inTransactionService: InTransactionService;
+    domain: ConsumableTransactionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    inTransactionGridContainer: string;
+	inTransactionGridGenericName: string;
+    gridData: any[];
+    inTransactionGridConfig: TipGridConfig<any>;
+    inTransactionGridHelper: GridHelper;
+    transactionAdded: Boolean;
     firstLoad: Boolean;
 
     @ViewChild(GridComponent) inTransactionDataGrid: GridComponent;

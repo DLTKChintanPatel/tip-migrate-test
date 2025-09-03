@@ -26,11 +26,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByProjectService: RiPriorityByProjectService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByProjectDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByProjectService: RiPriorityByProjectService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

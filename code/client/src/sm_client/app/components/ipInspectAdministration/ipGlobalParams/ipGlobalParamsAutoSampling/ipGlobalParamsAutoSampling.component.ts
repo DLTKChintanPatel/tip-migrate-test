@@ -19,10 +19,10 @@ import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.
 })
 export class IpGlobalParamsAutoSampling extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService,
-    domain: IpGlobalParamsDomain,
-    initMinorMajorSampLevelArray: string[],
-    initSampleLevelArray: string[],
+    ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService;
+    domain: IpGlobalParamsDomain;
+    initMinorMajorSampLevelArray: string[];
+    initSampleLevelArray: string[];
     autoSampRunDate: string;
 
     constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {

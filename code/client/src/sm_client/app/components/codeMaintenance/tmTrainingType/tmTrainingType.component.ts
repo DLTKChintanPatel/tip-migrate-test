@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
-    tmTrainingTypeService: TmTrainingTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmTrainingTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmTrainingTypeService: TmTrainingTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmTrainingTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -6,8 +6,8 @@
 /*
 import { AmTypePopUpComponent } from "./amTypePopUp.component";
 
-    name: 'app.amtype.amtypepopup',
-    url: '/amtypepopup',
+    name: 'app.amtype.amtypepopup';
+    url: '/amtypepopup';
     component: AmTypePopUpComponent
 }*/
 

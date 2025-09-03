@@ -6,8 +6,8 @@
 /*
 import { RskTrackingReport } from "./rskTrackingReport.component";
 
-    name: 'app.rskreports.rsktrackingreport',
-    url: '/rsktrackingreport',
+    name: 'app.rskreports.rsktrackingreport';
+    url: '/rsktrackingreport';
     component: RskTrackingReport
 }*/
 

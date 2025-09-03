@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{
-    complaintCodeFormViewService: ComplaintCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: ComplaintCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    complaintCodeFormViewService: ComplaintCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: ComplaintCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,navigationService : NavigationService,
                 tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {

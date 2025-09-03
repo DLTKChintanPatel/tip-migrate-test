@@ -6,8 +6,8 @@
 /*
 import { WorkShiftQuery } from "./workShiftQuery.component";
 
-    name: "app.codemaintenance.workshift.workshiftquery",
-    url: "/workShiftQuery",
+    name: "app.codemaintenance.workshift.workshiftquery";
+    url: "/workShiftQuery";
     component: WorkShiftQuery
 };*/
 

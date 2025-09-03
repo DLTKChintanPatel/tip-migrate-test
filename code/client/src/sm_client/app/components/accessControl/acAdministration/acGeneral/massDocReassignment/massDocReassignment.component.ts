@@ -36,11 +36,11 @@ import { CommonModule } from '@angular/common';
     
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
-    massDocReassignmentService: MassDocReassignmentService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MassDocReassignmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    massDocReassignmentService: MassDocReassignmentService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MassDocReassignmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(ReassigneeFindFormComponent) approvalGroupFindForm: ReassigneeFindFormComponent;

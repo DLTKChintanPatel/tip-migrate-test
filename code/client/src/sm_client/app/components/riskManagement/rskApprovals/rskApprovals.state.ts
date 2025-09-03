@@ -6,8 +6,8 @@
 /*
 import { RskApprovalsComponent } from "./rskApprovals.component";
 
-  name: "app.riskmanagement.rskapprovals",
-  url: "/rskapprovals",
+  name: "app.riskmanagement.rskapprovals";
+  url: "/rskapprovals";
   component: RskApprovalsComponent
 };*/
 

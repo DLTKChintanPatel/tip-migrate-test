@@ -6,8 +6,8 @@
 /*
 import {TmSkillClassificationFormView} from './tmSkillClassificationFormView.component';
 
-  name: "app.codemaintenance.tmskillclassification.tmskillclassificationformview",
-  url: "/tmskillclassificationformview",
+  name: "app.codemaintenance.tmskillclassification.tmskillclassificationformview";
+  url: "/tmskillclassificationformview";
   component: TmSkillClassificationFormView
 };*/
 

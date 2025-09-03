@@ -30,12 +30,12 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     appliesToCH     !: any;
     appliesToCM     !: any;
     appliesToDM     !: any;
-    appliesToFleetManagement: any,
+    appliesToFleetManagement: any;
     appliesToFME    !: any;
     appliesToGT     !: any;
     appliesToIP     !: any;
     appliesToNC     !: any;
-    appliesToOperation: any,
+    appliesToOperation: any;
     appliesToRI     !: any;
     appliesToRSK    !: any;
     appliesToSN     !: any;

@@ -28,7 +28,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ri-maintenance-date-detail',
     templateUrl: './riMaintenanceDateDetail.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -36,39 +36,39 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riMaintenanceDateDetailGridHelper: GridHelper,
-    riMaintenanceDateDetailListGridContainer: string,
-    riMaintenanceDateDetailListGenericName: string,
-    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>,
+    riMaintenanceDateDetailGridHelper: GridHelper;
+    riMaintenanceDateDetailListGridContainer: string;
+    riMaintenanceDateDetailListGenericName: string;
+    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>;
     riMaintenanceDateDetailListData:  SrReceiver[] = [];
     currentDateDetailGridResults:  SrReceiver[] = [];
     currentSelectedDateDetail:  SrReceiver = {};
-    currentDateDetailIndex: number,
-    editedDateDetail: SrReceiver,
-    isRecordCreating: boolean,
-    commentsSaved: boolean,
-    origDateDetail: SrReceiver,
-    usedLotQty: number,
-    isFromRiUIConfig: boolean,
-    editAccessBasedOnModuleSetup: boolean,
-    mapSource: DataSource,
+    currentDateDetailIndex: number;
+    editedDateDetail: SrReceiver;
+    isRecordCreating: boolean;
+    commentsSaved: boolean;
+    origDateDetail: SrReceiver;
+    usedLotQty: number;
+    isFromRiUIConfig: boolean;
+    editAccessBasedOnModuleSetup: boolean;
+    mapSource: DataSource;
     RIDrawerView: TipQaUiElement[] = [],
     criticalView: TipQaUiElement[] = [],
-    lotQty: number,
+    lotQty: number;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    firstLoad: boolean,
-    sortableOptionsRIDrawer: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    receiving: boolean,
+    firstLoad: boolean;
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    receiving: boolean;
     updating: boolean;
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
-    riMaintenanceDateDetailDataSource: TipGridDataSource<SrReceiver>,
+    riMaintenanceDateDetailDataSource: TipGridDataSource<SrReceiver>;
     gridSettings:any;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
@@ -364,7 +364,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
             if (this.riMaintenanceDateDetailListData.length > 0) {
                 this.riMaintenanceDateDetailDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.riMaintenanceDateDetailDataSource.applyFilterAndSortingChanges(e.component, {
@@ -571,7 +571,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                         } else {
                             for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                                 if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.currentSelectedDateDetail.srReceiverId) {
-                                    this.riMaintenanceDateDetailListData.splice(i, 1);
+                                    this.riMaintenanceDateDetailListData.splice(i; 1);
                                 }
                             }
                             this.getUsedLotQty();
@@ -697,7 +697,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     handleSaveError(message) {
-        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             if (message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
                 this.editCellInCurrentRow('scheduleDate');
             } else if (message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {

@@ -169,8 +169,8 @@ export interface WOTIRecordsExtendedDTO extends WOTIRecordsDTO {
 }
 
 export type ToolNumberEntryType = {
-    toolNum: string,
-    toolNumDesc: string,
+    toolNum: string;
+    toolNumDesc: string;
     toolBeingValidated: boolean
 }
 
@@ -182,10 +182,10 @@ export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
 }
 
 export type SfeGridInfo<T> = {
-    selectedRow: T,
-    selectedIdx: number,
-    container:   string,
-    gridData:    T[],
+    selectedRow: T;
+    selectedIdx: number;
+    container:   string;
+    gridData:    T[];
     component:  GridComponent
 }
 
@@ -200,8 +200,8 @@ export type SfeCustomElementsInfo = {
 }
 
 export type ValidationFailObj = {
-    message: string,
-    failedField: string,
+    message: string;
+    failedField: string;
     isActionRequired: boolean;
 }
 
@@ -212,8 +212,8 @@ export type DataSegmentListingValidationObj = {
 }
 
 export type OpStepObj = {
-    operationStep: GWorkOrderOperationSteps,
-    workOrder: GWorkOrders,
+    operationStep: GWorkOrderOperationSteps;
+    workOrder: GWorkOrders;
     operationCode: GOperation;
 }
 

@@ -6,8 +6,8 @@
 /*
 import {NcVoidList} from './ncVoidList.component';
 
-  name: "app.ncvoid.ncvoidlist",
-  url: "/ncvoidlist",
+  name: "app.ncvoid.ncvoidlist";
+  url: "/ncvoidlist";
   component: NcVoidList
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelSourceCodeComponent } from './ChTypeRelSourceCode.component';
 
-  name: "app.chtype.chtyperelations.chtyperelsourcecode",
-  url: "/chtyperelsourcecode",
+  name: "app.chtype.chtyperelations.chtyperelsourcecode";
+  url: "/chtyperelsourcecode";
   component: ChTypeRelSourceCodeComponent
 };*/
 

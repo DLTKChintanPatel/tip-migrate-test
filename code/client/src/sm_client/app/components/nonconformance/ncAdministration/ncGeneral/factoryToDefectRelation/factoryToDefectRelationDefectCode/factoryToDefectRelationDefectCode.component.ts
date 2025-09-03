@@ -34,28 +34,28 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
     ]
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
-    factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService,
-    angularDataService: AngularDataService,
-    domain: FactoryToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectDefectCodeFindForm: boolean,
-    relationDataEdited: boolean,
-    factoryToDefectCodeRelGridConfig: TipGridConfig<DefectFactoryRelDTO>,
-    factoryToDefectCodeRelGridHelper: GridHelper,
-    selectedRelation: DefectFactoryRelDTO,
-    selectedRelationCopy: DefectFactoryRelDTO,
-    factoryToDefectRelationGridData: DefectFactoryRelDTO[],
-    originalFactoryToDefectRelGridData: DefectFactoryRelDTO[],
-    oldRecord: DefectFactoryRelDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;
+    angularDataService: AngularDataService;
+    domain: FactoryToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectDefectCodeFindForm: boolean;
+    relationDataEdited: boolean;
+    factoryToDefectCodeRelGridConfig: TipGridConfig<DefectFactoryRelDTO>;
+    factoryToDefectCodeRelGridHelper: GridHelper;
+    selectedRelation: DefectFactoryRelDTO;
+    selectedRelationCopy: DefectFactoryRelDTO;
+    factoryToDefectRelationGridData: DefectFactoryRelDTO[];
+    originalFactoryToDefectRelGridData: DefectFactoryRelDTO[];
+    oldRecord: DefectFactoryRelDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     defectCodeGridkey: DefectFactoryRelDTO;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    factoryToDefectCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    factoryToDefectCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     factoryToDefectCodeRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
     constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, angularDataService: AngularDataService,
@@ -272,7 +272,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     prepareSaveRequestParams(recordsToSave: DefectFactoryRelDTO[]) {
         let params: DefectFactoryRelSaveRequestDTO = {
-            gFctryDfctRel: [],
+            gFctryDfctRel: [];
             factoryCode: null
         };
         let exists = false;
@@ -281,17 +281,17 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     var FactoryDefectRel: GFctryDfctRel = {
-                        gfctryDfctRelPk: recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0,
-                        factoryCode: this.domain.currentSelectedRecord.factoryCode,
-                        defectCode: recordsToSave[i].defectCode,
-                        businessUnit: this.userData.businessUnit,
+                        gfctryDfctRelPk: recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0;
+                        factoryCode: this.domain.currentSelectedRecord.factoryCode;
+                        defectCode: recordsToSave[i].defectCode;
+                        businessUnit: this.userData.businessUnit;
                         origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gFctryDfctRel.push(FactoryDefectRel);
                     params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectDefectCodeFindForm = false;
                     break;
                 }
@@ -303,7 +303,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             }
         }
         return {
-            exists: exists,
+            exists: exists;
             params: params
         }
     }

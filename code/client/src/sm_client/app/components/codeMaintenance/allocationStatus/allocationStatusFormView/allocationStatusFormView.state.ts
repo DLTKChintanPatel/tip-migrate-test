@@ -6,8 +6,8 @@
 /*
 import {AllocationStatusFormView} from './allocationStatusFormView.component';
 
-  name: "app.codemaintenance.allocationstatus.allocationstatusformview",
-  url: "/allocationstatusformview",
+  name: "app.codemaintenance.allocationstatus.allocationstatusformview";
+  url: "/allocationstatusformview";
   component: AllocationStatusFormView
 };*/
 

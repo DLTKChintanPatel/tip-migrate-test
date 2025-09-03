@@ -43,41 +43,41 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         RouteCodeFindFormComponent
     ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    poLineService: PoLineService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    router: Router,
-    vari: any[],
-    purchasingDetailService: PurchasingDetailService,
-    poLineNoteAttachSettings: TipAttachmentSettings,
-    clauseNotesAttachSettings: TipAttachmentSettings,
-    selectedClauseNote: any,
-    canEditAndIsActivePO: boolean,
-    purchaseType: any,
-    mapSource: any,
-    gridContainer: string,
-    purchasePOLineGenericName: string,
-    gridConfig: any,
-    MIN_MEASUREMENT: number,
-    MAX_MEASUREMENT: number,
-    purchaseOrderLineNotes: any[],
-    clauseNotes: any[],
+    poLineService: PoLineService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    router: Router;
+    vari: any[];
+    purchasingDetailService: PurchasingDetailService;
+    poLineNoteAttachSettings: TipAttachmentSettings;
+    clauseNotesAttachSettings: TipAttachmentSettings;
+    selectedClauseNote: any;
+    canEditAndIsActivePO: boolean;
+    purchaseType: any;
+    mapSource: any;
+    gridContainer: string;
+    purchasePOLineGenericName: string;
+    gridConfig: any;
+    MIN_MEASUREMENT: number;
+    MAX_MEASUREMENT: number;
+    purchaseOrderLineNotes: any[];
+    clauseNotes: any[];
     partNumber: any;
     @ViewChild('purchasingDetailsCLauseGrid') dataGrid: GridComponent;
     gridHelper: GridHelper;
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    gridKey: any,
-    clauseCode: any,
-    clauseDesc: any,
-    origBusinessUnit: any,
-    businessUnit: any,
-    oldRecord: any,
-    selectedRelation: any,
-    selectedRelationIndex: number,
-    relationNewRecord: boolean,
-    relationDataEdited: boolean,
+    gridKey: any;
+    clauseCode: any;
+    clauseDesc: any;
+    origBusinessUnit: any;
+    businessUnit: any;
+    oldRecord: any;
+    selectedRelation: any;
+    selectedRelationIndex: number;
+    relationNewRecord: boolean;
+    relationDataEdited: boolean;
     selectedRelationOriginalData: any;
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(element);
@@ -544,7 +544,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             if (clauseInfo.clauseCode !== val) {
                 continue;
             }
-            dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
+            dataGrid.cellValue(0; "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
             dataGrid.cellValue(0, "origBusinessUnit", clauseInfo.businessUnit);
             let userData = self.angularDataService.getUser().getUserData();

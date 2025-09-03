@@ -34,15 +34,15 @@ import { CommonModule } from '@angular/common';
     
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
-    massDocReassignmentQueryService: MassDocReassignmentQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MassDocReassignmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    massDocReassignmentQueryService: MassDocReassignmentQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MassDocReassignmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    moduleListForAssignedTo: any,
-    moduleListForAuthor: any,
+    moduleListForAssignedTo: any;
+    moduleListForAuthor: any;
     moduleListForSupervisor: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -116,13 +116,13 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     queryData(){
         if (this.domain.userData.moduleList && this.domain.userData.moduleList.length > 0) {
             let params : MassDocReassignQueryRequestDTO = {
-                businessUnit: this.userData.businessUnit,
-                seqNumber: this.domain.userData.seqNumber,
-                assignedTo: this.domain.userData.assignedTo,
-                author: this.domain.userData.author,
-                supervisor: this.domain.userData.supervisor,
+                businessUnit: this.userData.businessUnit;
+                seqNumber: this.domain.userData.seqNumber;
+                assignedTo: this.domain.userData.assignedTo;
+                author: this.domain.userData.author;
+                supervisor: this.domain.userData.supervisor;
                 moduleList:   this.domain.userData.moduleList.map(element => element.value),
-                queryLbu: this.domain.userData.usingChildren,
+                queryLbu: this.domain.userData.usingChildren;
                 queryBy: this.domain.userData.queryBy
             };
             this.massDocReassignmentQueryService.getMassDocReassignmentQueryList(params).subscribe(data =>{

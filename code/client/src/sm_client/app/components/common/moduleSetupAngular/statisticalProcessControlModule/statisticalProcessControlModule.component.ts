@@ -23,12 +23,12 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 })
 export class StatisticalProcessControlModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     statisticalProcessControl: SpcPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('statisticalProcessControlModule') statisticalProcessControlModule: ElementRef;
@@ -50,8 +50,8 @@ export class StatisticalProcessControlModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         }
         return firstValueFrom(this.statisticalProcessControlModuleService.getModuleSetupData(params)).then(data => {

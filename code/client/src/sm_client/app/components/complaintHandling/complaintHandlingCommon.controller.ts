@@ -54,34 +54,34 @@ export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaint
 
 export class ComplaintHandlingCommonController extends BaseComponentController {
 
-    focusId: string,
-    currentStateName: string,
-    previousStateName: string,
-    stateInfoService: StateInfoService,
-    messageDialogBoxService: MessageDialogBoxService,
-    chRecord: ChIdentification,
-    chType: string,
-    chTypeObject: ChType,
-    chData: ComplaintHandlingDTO,
-    chDataCopy: ComplaintHandlingDTO,
-    currentNumber: number,
-    sortableOptionsCHDrawer: TipUiSortableOptions,
+    focusId: string;
+    currentStateName: string;
+    previousStateName: string;
+    stateInfoService: StateInfoService;
+    messageDialogBoxService: MessageDialogBoxService;
+    chRecord: ChIdentification;
+    chType: string;
+    chTypeObject: ChType;
+    chData: ComplaintHandlingDTO;
+    chDataCopy: ComplaintHandlingDTO;
+    currentNumber: number;
+    sortableOptionsCHDrawer: TipUiSortableOptions;
     CHDrawerView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
+    receiving: boolean;
+    updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     isCreateApprovalGroup: boolean;
 
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    customElementData: any,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    customElementData: any;
     customDataDivArray: TipQaUiElementId[];
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    zoomElement: ZoomElementDataType,
-    goingToStateWithoutSaving: string,
-    serialToCreateNc: ChSerialEvaluation[],
+    zoomElement: ZoomElementDataType;
+    goingToStateWithoutSaving: string;
+    serialToCreateNc: ChSerialEvaluation[];
     chDomainData: ComplaintHandlingDTO;
 
     ncIdentificationStateRedirectionParams: { 
@@ -90,7 +90,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         ncCreatingFromCH?: boolean;
         fromModule?: string;
     } = {};
-    fiveWhyPopUpTitle: string,
+    fiveWhyPopUpTitle: string;
     recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain, private router: Router) {
@@ -463,7 +463,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    unlockCh(chsn: number, cleanup?: boolean): void {
+    unlockCh(chsn: number; cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
         if (chsn != 0 && !this.domain.lockedByOther ) {
             let params: ChRecordGetRequestDTO = {
@@ -845,7 +845,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");)
-                        , MESSAGE_DIALOG_BOX.OK);
+                        ; MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
@@ -994,8 +994,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
         if (this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params: ChCustomDataGetRequestDTO = {
-                "elementId": elementIdList,
-                "chsn": this.chRecord.chsn,
+                "elementId": elementIdList; "chsn": this.chRecord.chsn,
                 "screenName": this.name,
                 "chLetter":     chLetter;
                 "businessUnit": this.chRecord.businessUnit
@@ -1031,7 +1030,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     if (isFromOtherModule) {
-                                        this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                        this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn; moduleName).then(data => {
                                             value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                             this.customElementData[dataFromDb[i].elementId] = data.text;
                                         });

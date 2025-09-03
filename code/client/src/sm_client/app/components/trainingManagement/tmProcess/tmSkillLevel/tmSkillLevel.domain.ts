@@ -19,19 +19,19 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmSkillLevelDomainEventTypes = DomainEventTypes | 'OPEN_AUDIT_TRAIL' | 'DATA_DELETED_OR_REACTIVATED';
 
 interface TmSkillLevelQueryData {
-    active: boolean,
-    usingChildren: boolean,
-    skillLevel: string,
-    preSkillLevel: string,
-    skillDesc: string,
-    appliesToAm: TipTriStateCheckbox,
-    appliesToCa: TipTriStateCheckbox,
-    appliesToNc: TipTriStateCheckbox,
-    appliesToRi: TipTriStateCheckbox,
-    appliesToGt: TipTriStateCheckbox,
-    appliesToSn: TipTriStateCheckbox,
-    appliesToIp: TipTriStateCheckbox,
-    appliesToTm: TipTriStateCheckbox,
+    active: boolean;
+    usingChildren: boolean;
+    skillLevel: string;
+    preSkillLevel: string;
+    skillDesc: string;
+    appliesToAm: TipTriStateCheckbox;
+    appliesToCa: TipTriStateCheckbox;
+    appliesToNc: TipTriStateCheckbox;
+    appliesToRi: TipTriStateCheckbox;
+    appliesToGt: TipTriStateCheckbox;
+    appliesToSn: TipTriStateCheckbox;
+    appliesToIp: TipTriStateCheckbox;
+    appliesToTm: TipTriStateCheckbox;
     allowSupervisorOverride: TipTriStateCheckbox;
 }
 
@@ -40,40 +40,40 @@ interface TmSkillLevelQueryData {
 })
 
 export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GInspSkillLevel, TmSkillLevelDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GInspSkillLevel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GInspSkillLevel,
-    originalRecord: GInspSkillLevel,
+    recordEdited: boolean;
+    currentSelectedRecord: GInspSkillLevel;
+    originalRecord: GInspSkillLevel;
     originalGridData: (GInspSkillLevel) [],
-    newRecord: boolean,
-    queryData: TmSkillLevelQueryData,
-    userData: TmSkillLevelQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: TmSkillLevelQueryData;
+    userData: TmSkillLevelQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
     startMs?: number;
     tmSetup?: TmSetup;
-    newQueryExecuted: boolean,
-    modifiedCritRecord: GInspSkillLevel,
-    saveDataDisable: boolean,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    dataChanged: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    isGridDataModifiedApplicableGrid: boolean,
-    isGridDataModifiedPreReqGrid: boolean,
-    isGridDataModifiedCourseTempGrid: boolean,
-    applicableProcList: TmSkillToProc[],
-    preqSkillsReqList: TmSkillToPrereqSkill[],
-    courseTempList: TmSkillToCourseTemplate[],
-    skillLevelHistoryList: GInspSkillLevelAudit[],
-    retryDeletionAfterValidationFailure: boolean,
-    commentTextAttachComponent: TipAttachmentBarComponent,
+    newQueryExecuted: boolean;
+    modifiedCritRecord: GInspSkillLevel;
+    saveDataDisable: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    dataChanged: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    isGridDataModifiedApplicableGrid: boolean;
+    isGridDataModifiedPreReqGrid: boolean;
+    isGridDataModifiedCourseTempGrid: boolean;
+    applicableProcList: TmSkillToProc[];
+    preqSkillsReqList: TmSkillToPrereqSkill[];
+    courseTempList: TmSkillToCourseTemplate[];
+    skillLevelHistoryList: GInspSkillLevelAudit[];
+    retryDeletionAfterValidationFailure: boolean;
+    commentTextAttachComponent: TipAttachmentBarComponent;
     trainingCommentAttachmentComponet: TipAttachmentBarComponent;
 
     constructor () {
@@ -208,35 +208,35 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            skillLevel: "",
-            preSkillLevel: "",
-            skillDesc: "",
-            appliesToAm: undefined,
-            appliesToCa: undefined,
-            appliesToNc: undefined,
-            appliesToRi: undefined,
-            appliesToGt: undefined,
-            appliesToSn: undefined,
-            appliesToIp: undefined,
-            appliesToTm: undefined,
+            skillLevel: "";
+            preSkillLevel: "";
+            skillDesc: "";
+            appliesToAm: undefined;
+            appliesToCa: undefined;
+            appliesToNc: undefined;
+            appliesToRi: undefined;
+            appliesToGt: undefined;
+            appliesToSn: undefined;
+            appliesToIp: undefined;
+            appliesToTm: undefined;
             allowSupervisorOverride: undefined
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            skillLevel: "",
-            preSkillLevel: "",
-            skillDesc: "",
-            appliesToAm: undefined,
-            appliesToCa: undefined,
-            appliesToNc: undefined,
-            appliesToRi: undefined,
-            appliesToGt: undefined,
-            appliesToSn: undefined,
-            appliesToIp: undefined,
-            appliesToTm: undefined,
+            skillLevel: "";
+            preSkillLevel: "";
+            skillDesc: "";
+            appliesToAm: undefined;
+            appliesToCa: undefined;
+            appliesToNc: undefined;
+            appliesToRi: undefined;
+            appliesToGt: undefined;
+            appliesToSn: undefined;
+            appliesToIp: undefined;
+            appliesToTm: undefined;
             allowSupervisorOverride: undefined
         };
     }

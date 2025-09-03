@@ -6,8 +6,8 @@
 /*
 import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
 
-  name: "app.ampartgrouptocommonrelation",
-  url: "/ampartgrouptocommonrelation",
+  name: "app.ampartgrouptocommonrelation";
+  url: "/ampartgrouptocommonrelation";
   component: PartGroupToCommonCrit,
   abstract: true
 };*/

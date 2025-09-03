@@ -6,8 +6,8 @@
 /*
 import { CmTypeListComponent } from "./cmTypeList.component";
 
-  name: "app.cmtype.cmtypelist",
-  url: "/cmtypelist",
+  name: "app.cmtype.cmtypelist";
+  url: "/cmtypelist";
   component: CmTypeListComponent
 };*/
 

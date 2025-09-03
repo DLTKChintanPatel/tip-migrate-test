@@ -11,7 +11,7 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 @Component({
     selector: 'enabled-modules',
     templateUrl: './enabledModules.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -21,8 +21,8 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 export class EnabledModulesComponent implements OnInit {
     @Input() scope: AppComponent;
 
-    gridContainer: string,
-	gridGenericName: string,
+    gridContainer: string;
+	gridGenericName: string;
 	gridConfig: TipGridConfig<GSetupModule>;
 	@ViewChild('enabledModulesGrid') dataGrid: GridComponent;
 

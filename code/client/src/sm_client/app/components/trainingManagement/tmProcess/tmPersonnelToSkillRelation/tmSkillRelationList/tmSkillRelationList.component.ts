@@ -38,7 +38,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 export interface FrequencyObject {
-    frequency: number,
+    frequency: number;
     frequencyType: string;
 }
 
@@ -57,42 +57,42 @@ export interface FrequencyObject {
     ]    
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSkillRelationListGridContainer: string,
-    tmSkillRelationListGenericName: string,
-    tmSkillRelationListGridData: SkillRelationRecord[],
-    selectedRelationIndex: number,
-    newRecIndex: number,
-    isGridDataModified: boolean,
-    tmTestResultListGridContainer: string,
-    tmTestResultListGenericName: string,
-    tmTestResultGridData: SkillToEmpTestRecord[],
-    tmEmpToSkillHistListGridContainer: string,
-    tmEmpToSkillHistListGenericName: string,
-    tmEmpToSkillHistList: GSkillsToEmpHist[],
-    gridCanEdit: boolean,
-    qyeryButton: boolean,
-    repaintGrid: boolean,
-    firstLoad: boolean,
-    testResultArray: string[],
+    tmSkillRelationListGridContainer: string;
+    tmSkillRelationListGenericName: string;
+    tmSkillRelationListGridData: SkillRelationRecord[];
+    selectedRelationIndex: number;
+    newRecIndex: number;
+    isGridDataModified: boolean;
+    tmTestResultListGridContainer: string;
+    tmTestResultListGenericName: string;
+    tmTestResultGridData: SkillToEmpTestRecord[];
+    tmEmpToSkillHistListGridContainer: string;
+    tmEmpToSkillHistListGenericName: string;
+    tmEmpToSkillHistList: GSkillsToEmpHist[];
+    gridCanEdit: boolean;
+    qyeryButton: boolean;
+    repaintGrid: boolean;
+    firstLoad: boolean;
+    testResultArray: string[];
     selectedSkillRowData: SkillRelationRecord = {};
-    tmSkillRelationListGridConfig: TipGridConfig<SkillRelationRecord>,
-    tmTestResultListGridConfig: TipGridConfig<SkillToEmpTestRecord>,
-    messageDialogBoxService: MessageDialogBoxService,
-    mapSource: DataSource,
-    commentAttachmentSetting: TipAttachmentSettings,
-    commentAttachmentAuditSetting: TipAttachmentSettings,
-    disableAddRemove: boolean,
-    gridDataKey: SkillRelationRecord,
-    targetRow: any,
+    tmSkillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
+    tmTestResultListGridConfig: TipGridConfig<SkillToEmpTestRecord>;
+    messageDialogBoxService: MessageDialogBoxService;
+    mapSource: DataSource;
+    commentAttachmentSetting: TipAttachmentSettings;
+    commentAttachmentAuditSetting: TipAttachmentSettings;
+    disableAddRemove: boolean;
+    gridDataKey: SkillRelationRecord;
+    targetRow: any;
     testModalRecord: any = {};
-    commentsText: string,
-    currentDate: string,
-    commentsTextAudit: string,
-    isMultiSelectedSkillLevel: boolean,
-    empToSkillHistoryListGridConfig: TipGridConfig<GSkillsToEmpHist>,
-    tmSkillRelationListGridHelper: GridHelper,
-    tmTestResultListGridHelper: GridHelper,
-    tmEmpToSkillHistListGridHelper: GridHelper,
+    commentsText: string;
+    currentDate: string;
+    commentsTextAudit: string;
+    isMultiSelectedSkillLevel: boolean;
+    empToSkillHistoryListGridConfig: TipGridConfig<GSkillsToEmpHist>;
+    tmSkillRelationListGridHelper: GridHelper;
+    tmTestResultListGridHelper: GridHelper;
+    tmEmpToSkillHistListGridHelper: GridHelper;
     listDataUpdated: boolean = false,
     frequencyMap: Map<string, FrequencyObject>;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -524,8 +524,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
         for (let i = 0; i < selectedRowData.length; i++) {
             let  frequencyObject: FrequencyObject = {
-                "frequency": selectedRowData[i].frequency,
-                "frequencyType": selectedRowData[i].frequencyType
+                "frequency": selectedRowData[i].frequency; "frequencyType": selectedRowData[i].frequencyType
             }
             let skillLevelBu: string = selectedRowData[i].skillLevel +'_' +  selectedRowData[i].businessUnit;
             this.frequencyMap.set(skillLevelBu, frequencyObject);
@@ -582,8 +581,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 dataGrid.saveEditData().then(data => {
                     this.convertDate();
                     let params: PersonnelToSkillRelationSaveUpdateDelRequestDTO = {
-                        "personnelToSkillRelList": this.tmSkillRelationListGridData,
-                        "businessUnit": this.userData.businessUnit,
+                        "personnelToSkillRelList": this.tmSkillRelationListGridData; "businessUnit": this.userData.businessUnit,
                         "pisn": this.domain.selectedListRow.pisn
                     };
                     this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).subscribe(data =>{
@@ -709,7 +707,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     isValid = false;
                 } else if (!this.dateSkilledObtainedValidate(this.tmSkillRelationListGridData[i])) {
                     isValid = false;
-                } else if(!this.validFrequncy(this.tmSkillRelationListGridData[i].skillLevel, this.tmSkillRelationListGridData[i].businessUnit)) {
+                } else if(!this.validFrequncy(this.tmSkillRelationListGridData[i].skillLevel; this.tmSkillRelationListGridData[i].businessUnit)) {
                     isValid = false;
                 }
             }
@@ -765,8 +763,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     for (let j = 0; j < selectedRowData.length && !isDuplicateFound; j++) {
                         if (!this.checkIfSameRecordExist(selectedRowData[j].skillLevel)) {
                             let row = {
-                                "GSkillsToEmpPk": 0,
-                                "gSkillsToEmpPk": 0,
+                                "GSkillsToEmpPk": 0; "gSkillsToEmpPk": 0,
                                 "skillLevel": selectedRowData[j].skillLevel,
                                 "skillDesc": selectedRowData[j].skillDesc,
                                 "loginid": this.domain.selectedListRow.loginId,

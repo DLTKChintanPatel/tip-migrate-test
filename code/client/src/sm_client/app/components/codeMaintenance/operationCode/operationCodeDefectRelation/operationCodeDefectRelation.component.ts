@@ -32,19 +32,19 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         DefectCodeFindFormComponent
     ],  })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCodeDefectRelationService: OperationCodeDefectRelationService,
-    domain: OperationCodeDomain,
+    operationCodeDefectRelationService: OperationCodeDefectRelationService;
+    domain: OperationCodeDomain;
     warningMessage !: string;
-    qyeryButton: boolean,
-    operationCodeDefectRelationListGridContainer: string,
-    operationCodeDefectRelationListGenericName: string,
-    operationCodeDefectRelationListData: OperationDefectRelationDTO[],
-    isDataModified: boolean,
-    angularDataService: AngularDataService,
+    qyeryButton: boolean;
+    operationCodeDefectRelationListGridContainer: string;
+    operationCodeDefectRelationListGenericName: string;
+    operationCodeDefectRelationListData: OperationDefectRelationDTO[];
+    isDataModified: boolean;
+    angularDataService: AngularDataService;
     operationCodeDefectRelationListGridConfig: TipGridConfig<any>;
     @ViewChild(DefectCodeFindFormComponent) findFormComponent : DefectCodeFindFormComponent;
-    gridHelper: GridHelper,
-    screenIsViewOnly: boolean,
+    gridHelper: GridHelper;
+    screenIsViewOnly: boolean;
     originalDefectRelationData: OperationDefectRelationDTO[];
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
@@ -249,8 +249,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 //save grid data
                 for (let i = 0; i < selectedRows.length; i++) {
                     let opCodeToDefectRel = {
-                        "defectCode": selectedRows[i].defectCode,
-                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "defectCode": selectedRows[i].defectCode; "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                         "businessUnit": this.userData.businessUnit,
                         "GOperationToSnDefectPk": 0,
                         "origBusinessUnit": selectedRows[i].businessUnit

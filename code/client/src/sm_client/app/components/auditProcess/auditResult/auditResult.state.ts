@@ -6,8 +6,8 @@
 /*
 import { AuditResultComponent } from "./auditResult.component";
 
-    name: 'app.auditprocess.auditresult',
-    url: '/auditresult',
+    name: 'app.auditprocess.auditresult';
+    url: '/auditresult';
     component: AuditResultComponent,
     params: {
         "amIdentificationParams": null,

@@ -15,20 +15,20 @@ export type RiClauseDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, RiClauseDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GClauseCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GClauseCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     isAttachmentAvailable: boolean;
 
     constructor () {
@@ -50,9 +50,9 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            clauseCode: "",
+            active: true;
+            usingChildren: false;
+            clauseCode: "";
             clauseDesc: ""
         };
         this.recordEdited = false;
@@ -160,9 +160,9 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            clauseCode: "",
+            clauseCode: "";
             clauseDesc: ""
         };
     }

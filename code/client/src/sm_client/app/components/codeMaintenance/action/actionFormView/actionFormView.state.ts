@@ -6,8 +6,8 @@
 /*
 import {ActionFormView} from './actionFormView.component';
 
-  name: "app.codemaintenance.action.actionformview",
-  url: "/actionformview",
+  name: "app.codemaintenance.action.actionformview";
+  url: "/actionformview";
   component: ActionFormView
 };*/
 

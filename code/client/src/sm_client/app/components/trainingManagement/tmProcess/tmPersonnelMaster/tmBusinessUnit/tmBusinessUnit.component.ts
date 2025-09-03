@@ -68,21 +68,21 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.infoDrillDownComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tmBusinessUnitService: TmBusinessUnitService,
-    tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tmBusinessUnitListGridListHelper: GridHelper,
-    tmBusinessUnitListGridConfig: TipGridConfig<TmpersonnelJobDTO>,
-    tmBusinessUnitListData: TmpersonnelJobDTO[],
-    originalTmBusinessUnitListData: TmpersonnelJobDTO[],
-    saveJobDataDisable: boolean,
-    jobRecordEdited: boolean,
-    workShifts: string[],
-    gridcanedit: boolean,
-    gridKey: TmpersonnelJobDTO,
-    selectedRelationKey: TmpersonnelJobDTO,
-    newRelation: boolean,
-    selectedDataIndex: number,
+    tmBusinessUnitService: TmBusinessUnitService;
+    tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tmBusinessUnitListGridListHelper: GridHelper;
+    tmBusinessUnitListGridConfig: TipGridConfig<TmpersonnelJobDTO>;
+    tmBusinessUnitListData: TmpersonnelJobDTO[];
+    originalTmBusinessUnitListData: TmpersonnelJobDTO[];
+    saveJobDataDisable: boolean;
+    jobRecordEdited: boolean;
+    workShifts: string[];
+    gridcanedit: boolean;
+    gridKey: TmpersonnelJobDTO;
+    selectedRelationKey: TmpersonnelJobDTO;
+    newRelation: boolean;
+    selectedDataIndex: number;
     fromModule: string;
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
@@ -415,7 +415,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 }
                 if (repeatCount <= 1) {
                     if(lodash.isEmpty(keyData.jobCode)) {
-                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%", "Job Code");
+                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%"; "Job Code");
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                             let index = dataGrid.getRowIndexByKey(keyData);
                             dataGrid.focus(dataGrid.getCellElement(index, 'jobCode'));

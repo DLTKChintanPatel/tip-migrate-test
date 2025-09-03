@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
 
-  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritlist",
-  url: "/workinstructionspeccritlist",
+  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritlist";
+  url: "/workinstructionspeccritlist";
   component: SpecificCriteriaList
 };*/
 

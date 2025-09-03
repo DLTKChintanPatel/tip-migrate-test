@@ -7,8 +7,8 @@
 'use strict';
 import { ApprReject } from './apprReject.component'
 
-  name: "app.codemaintenance.apprreject",
-  url: "/apprreject",
+  name: "app.codemaintenance.apprreject";
+  url: "/apprreject";
   component: ApprReject,
   abstract: true
 };*/

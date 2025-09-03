@@ -6,8 +6,8 @@
 /*
 import { EmailIntegrationSmtpConfigurationComponent } from "./emailntegrationSmtpConfiguration.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationsmtpconfig',
-    url: '/emailintegrationsmtpconfig',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationsmtpconfig';
+    url: '/emailintegrationsmtpconfig';
     component: EmailIntegrationSmtpConfigurationComponent
 }*/
 

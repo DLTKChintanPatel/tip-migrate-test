@@ -32,20 +32,20 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("skillLevelOverrideAttachment") skillLevelOverrideAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("skillLevelOverride") skillLevelOverrideComponent: ElementRef;
-    tipSkillLevelOverrideService: TipSkillLevelOverrideService,
-    skillLevelOverrideListGridContainer: string,
-    skillLevelOverrideGenericName: string,
+    tipSkillLevelOverrideService: TipSkillLevelOverrideService;
+    skillLevelOverrideListGridContainer: string;
+    skillLevelOverrideGenericName: string;
     skillLevelOverrideListGridConfig: TipGridConfig<any>;
     skillLevelOverrideAttachSettings?: TipAttachmentSettings;
-    skillLevelOverrideGridDataSource: TipGridDataSource<any>,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any[],
-    skillLevelOverrideListGridData: GSkillLevelOverride[],
-    userData: any,
-    moduleType: string,
-    moduleType2: string,
-    sn: number,
+    skillLevelOverrideGridDataSource: TipGridDataSource<any>;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
+    skillLevelOverrideListGridData: GSkillLevelOverride[];
+    userData: any;
+    moduleType: string;
+    moduleType2: string;
+    sn: number;
     enums: Enums;
 
     constructor(tipSkillLevelOverrideService: TipSkillLevelOverrideService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

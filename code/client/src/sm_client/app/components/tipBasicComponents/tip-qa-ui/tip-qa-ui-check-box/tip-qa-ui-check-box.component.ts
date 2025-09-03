@@ -8,7 +8,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 @Component({
   selector: 'tip-qa-ui-check-box',
   templateUrl: './tip-qa-ui-check-box.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule

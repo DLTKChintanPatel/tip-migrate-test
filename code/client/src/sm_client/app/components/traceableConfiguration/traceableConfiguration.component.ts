@@ -11,7 +11,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 @Component({
 	selector: 'traceable-configuration',
     templateUrl: './traceableConfiguration.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -20,12 +20,12 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ],  })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 
-    partNumberMRUValues: any,
+    partNumberMRUValues: any;
     clockStatePromise: any;
     
-    processReport: any,
-    disableLimitInput: boolean,
-    disableDeviceHistoryReportOpt: boolean,
+    processReport: any;
+    disableLimitInput: boolean;
+    disableDeviceHistoryReportOpt: boolean;
     tcTabUrlMap: Map<string, string>;
     
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

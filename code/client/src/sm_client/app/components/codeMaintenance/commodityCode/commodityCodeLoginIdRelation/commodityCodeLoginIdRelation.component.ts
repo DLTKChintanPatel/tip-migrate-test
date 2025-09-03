@@ -34,24 +34,24 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService,
-    angularDataService: AngularDataService,
-    domain: CommodityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: CommCodeLoginIdRelationDTO,
-    vari: any[],
-    screenIsViewOnly: boolean,
-    commodityCodeLoginIdRelationListData: CommCodeLoginIdRelationDTO[],
-    originalLoginIdRelationData: CommCodeLoginIdRelationDTO[],
-    newRelation: boolean,
-    selectedRelationKey: CommCodeLoginIdRelationDTO,
-    loginIdKey: CommCodeLoginIdRelationDTO,
+    commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService;
+    angularDataService: AngularDataService;
+    domain: CommodityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: CommCodeLoginIdRelationDTO;
+    vari: any[];
+    screenIsViewOnly: boolean;
+    commodityCodeLoginIdRelationListData: CommCodeLoginIdRelationDTO[];
+    originalLoginIdRelationData: CommCodeLoginIdRelationDTO[];
+    newRelation: boolean;
+    selectedRelationKey: CommCodeLoginIdRelationDTO;
+    loginIdKey: CommCodeLoginIdRelationDTO;
     relationDataEdit: boolean;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListHelper: GridHelper;
     gridListConfig: TipGridConfig<CommCodeLoginIdRelationDTO>;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;

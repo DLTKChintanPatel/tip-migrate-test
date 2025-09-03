@@ -25,11 +25,11 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ]    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
-    tmPersonnelClassService: TmPersonnelClassService,
-    vari: any[],
-    domain: TmPersonnelClassDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    tmPersonnelClassService: TmPersonnelClassService;
+    vari: any[];
+    domain: TmPersonnelClassDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,

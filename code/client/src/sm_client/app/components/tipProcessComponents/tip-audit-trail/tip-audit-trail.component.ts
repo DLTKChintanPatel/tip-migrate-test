@@ -52,23 +52,23 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
-  allAuditTrails: AuditTrailRecordDTO[],
-  auditTrailGridHeaders: string[],
-  auditTrailGridHeaderStrings: any,
-  auditTrailGridContainers: string[],
-  auditTrailGridConfigs: TipGridConfig<any>[],
-  auditTrailGridData: any[],
-  auditTrailMemoAttach: AuditMemoAttach[][],
-  auditTrailModule: string,
-  memoAttachModule: string,
-  currentResultRemarkMemoText: string,
-  customDataParams: AuditTrailCustomDataParams,
+  allAuditTrails: AuditTrailRecordDTO[];
+  auditTrailGridHeaders: string[];
+  auditTrailGridHeaderStrings: any;
+  auditTrailGridContainers: string[];
+  auditTrailGridConfigs: TipGridConfig<any>[];
+  auditTrailGridData: any[];
+  auditTrailMemoAttach: AuditMemoAttach[][];
+  auditTrailModule: string;
+  memoAttachModule: string;
+  currentResultRemarkMemoText: string;
+  customDataParams: AuditTrailCustomDataParams;
   auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
   auditCustomElementDataListByAuditIndex: Map<number, any[]> = new Map();
   auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-  auditCustomElementDataObj: any,
-  enums: Enums,
-  userData: any,
+  auditCustomElementDataObj: any;
+  enums: Enums;
+  userData: any;
   moduleAuditTablesMapper: any = {
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ],
     "IM": [ "PART_NUMBER" ]
@@ -82,9 +82,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     "PART_NUMBER": "itemMasterPartNumber"
   }
   subscriptions: Subscription[] = [];
-  auditTrailGridHelpers: GridHelper[],
-  allAuditTrailsLoaded: boolean,
-  editReversalCommentMemoText: string,
+  auditTrailGridHelpers: GridHelper[];
+  allAuditTrailsLoaded: boolean;
+  editReversalCommentMemoText: string;
   expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
@@ -117,7 +117,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if(lodash.size(this.auditGridComponents) > 0 && this.allAuditTrailsLoaded) {
       this.allAuditTrailsLoaded = false;
       for (let i = 0; i < this.allAuditTrails.length; i++) {
-        this.auditTrailGridHelpers[i] = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainers[i],
+        this.auditTrailGridHelpers[i] = new GridHelper(this.tipSharedService.angularDataService; this.auditTrailGridContainers[i],
           this.auditTrailGridContainers[i], this.auditGridComponents.get(i).getGridInstance());
         this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i,  this.allAuditTrails[i].tableName);
       }
@@ -279,7 +279,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if (this.allAuditTrails && this.auditGridComponents) {
       setTimeout(() => {
         this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
-      }, 100);
+      }; 100);
     }
   }
 
@@ -314,7 +314,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       if (this.allAuditTrails[i].tableName == tableName) {
         for (let memoAttach of this.auditTrailMemoAttach[i]) {
-          this.loadMemoText(data, memoAttach, businessUnit);
+          this.loadMemoText(data; memoAttach, businessUnit);
           this.setupAttachment(data, memoAttach, businessUnit);
         }
       }
@@ -331,7 +331,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       if (this.allAuditTrails[i].tableName == table) {
-        this.loadDataSegmentAndAssignToElements(i, this.tableToScreenName[table], selectedAuditRecord);
+        this.loadDataSegmentAndAssignToElements(i; this.tableToScreenName[table], selectedAuditRecord);
         break;
       }
     }
@@ -656,8 +656,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 }
 
 export type AuditTrailCustomDataParams = {
-  moduleFk: number,
-  moduleRev: number,
-  moduleSn: number,
+  moduleFk: number;
+  moduleRev: number;
+  moduleSn: number;
   filterConditions: (elementData: any, selectedAuditRecord: any) => boolean
 }

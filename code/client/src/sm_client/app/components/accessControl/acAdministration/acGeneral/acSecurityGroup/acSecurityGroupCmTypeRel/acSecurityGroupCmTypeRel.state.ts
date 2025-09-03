@@ -7,8 +7,8 @@
 // 'use strict';
 import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupcmtyperel",
-  url: "/acsecuritygroupcmtyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupcmtyperel";
+  url: "/acsecuritygroupcmtyperel";
   component: AcSecurityGroupCmTypeRelComponent
 };*/
 

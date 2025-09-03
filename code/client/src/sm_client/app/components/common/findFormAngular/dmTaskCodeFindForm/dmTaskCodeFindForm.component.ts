@@ -36,16 +36,16 @@ export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DmTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: DmTaskCodeFindFormType,
-    userData: any,
+    findFormData: DmTaskCodeFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GTaskCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    fromDmModule: boolean,
-    fromAPQModule: boolean,
-    fromCmModule: boolean,
-    attachmentSettings: TipAttachmentSettings,
-    editorConfig: Properties,
+    fromDmModule: boolean;
+    fromAPQModule: boolean;
+    fromCmModule: boolean;
+    attachmentSettings: TipAttachmentSettings;
+    editorConfig: Properties;
     memoText: String;
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
@@ -110,48 +110,48 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     getDmTaskCodeListGridColumns() {
         let columns: TipGridColumn[]  = [
             {
-                alignment: 'center',
-                dataField: 'taskCode',
+                alignment: 'center';
+                dataField: 'taskCode';
                 caption: this.lang.TASK_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'taskDesc',
+                alignment: 'center';
+                dataField: 'taskDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToDM',
+                alignment: 'center';
+                dataField: 'appliesToDM';
                 caption: this.lang.APPLIES_TO_DM
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAPQ',
+                alignment: 'center';
+                dataField: 'appliesToAPQ';
                 caption: this.lang.APPLIES_TO_APQ
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCM',
+                alignment: 'center';
+                dataField: 'appliesToCM';
                 caption: this.lang.APPLIES_TO_CM
             },
             {
-                alignment: 'center',
-                dataField: 'header',
-                caption: this.lang.HEADER,
-                dataType: 'boolean',
+                alignment: 'center';
+                dataField: 'header';
+                caption: this.lang.HEADER;
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.header == 'T') ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'taskPlanCompletion',
+                alignment: 'center';
+                dataField: 'taskPlanCompletion';
                 caption: this.lang.TASK_COMPLETION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];

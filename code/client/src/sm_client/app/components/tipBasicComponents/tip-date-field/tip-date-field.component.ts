@@ -13,7 +13,7 @@ type AllowedTypes = 'date' | 'datetime'
   selector: 'tip-date-field',
   templateUrl: './tip-date-field.component.html',
   styleUrls: ['./tip-date-field.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     DxDateBoxModule
@@ -91,8 +91,8 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
   placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
   showingWarning: boolean = false;
-  vari: any,
-  enums: any,
+  vari: any;
+  enums: any;
   toDeregister: any;
   constructor(private angularDataService: AngularDataService,
     private messageDialogBoxService: MessageDialogBoxService,

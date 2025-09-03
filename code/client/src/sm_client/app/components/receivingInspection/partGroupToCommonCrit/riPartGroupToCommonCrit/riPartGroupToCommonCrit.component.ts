@@ -36,25 +36,25 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     domain !: PartGroupToCommonRelationDomain;
     angularDataService !: AngularDataService;
-    riPartGroupToCommonCritListGridContainer: string,
-    riPartGroupToCommonCritListGenericName: string,
-    queryInactiveCriterias: boolean,
-    isScreenReadOnly: boolean,
-    riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
-    originalGridData: RiPgrpToComCritDTO[],
-    relationDataEdited: boolean,
-    gridcanupdate: boolean,
-    relationNewRecord: boolean,
-    commonCritDescription: string,
-    commonCritCode: string,
-    multiSelectCommonCritFindForm: boolean,
-    oldData: RiPgrpToComCritDTO,
-    commonCritListGridContainer: string,
-    riPGCritGridDataSource: TipGridDataSource<any>,
-    riPGCritGridHelper: GridHelper,
-    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>,
-    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[],
-    locationGridKey: RiPgrpToComCritDTO,
+    riPartGroupToCommonCritListGridContainer: string;
+    riPartGroupToCommonCritListGenericName: string;
+    queryInactiveCriterias: boolean;
+    isScreenReadOnly: boolean;
+    riPartGroupToCommonCritService: RiPartGroupToCommonCritService;
+    originalGridData: RiPgrpToComCritDTO[];
+    relationDataEdited: boolean;
+    gridcanupdate: boolean;
+    relationNewRecord: boolean;
+    commonCritDescription: string;
+    commonCritCode: string;
+    multiSelectCommonCritFindForm: boolean;
+    oldData: RiPgrpToComCritDTO;
+    commonCritListGridContainer: string;
+    riPGCritGridDataSource: TipGridDataSource<any>;
+    riPGCritGridHelper: GridHelper;
+    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>;
+    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[];
+    locationGridKey: RiPgrpToComCritDTO;
     oldRecord: RiPgrpToComCritDTO;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
@@ -243,7 +243,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig.rowDragging = {
-            allowReordering: !this.isScreenReadOnly ,
+            allowReordering: !this.isScreenReadOnly ;
             onReorder: this.handleCommonCriteriaReorder.bind(this),
             showDragIcons: false
         };
@@ -267,7 +267,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep( targetRowKey );
         for (let dataIndex = 0; dataIndex < this.domain.riPartGroupToCommonCritListGridData.length; dataIndex++) {
-            if ((this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+            if ((this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) && (this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.domain.riPartGroupToCommonCritListGridData[dataIndex]);
             }
@@ -330,8 +330,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

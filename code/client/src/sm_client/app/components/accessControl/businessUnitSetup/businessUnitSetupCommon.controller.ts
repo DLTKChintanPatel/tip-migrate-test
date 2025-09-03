@@ -16,14 +16,14 @@ import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils"
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
 
-    softWarningMessageClickYes: Function,
-    softWarningMessageClickNo: Function,
-    alreadyEnabledWarehouseItemRel: boolean,
-    parentBuList: string[],
+    softWarningMessageClickYes: Function;
+    softWarningMessageClickNo: Function;
+    alreadyEnabledWarehouseItemRel: boolean;
+    parentBuList: string[];
     addBusinessUnit: BusinessUnitDTOExt = {};
-    createToolSelect: GtType[],
-    gridGtContainer: string,
-    gridGtConfig: TipGridConfig<any>,
+    createToolSelect: GtType[];
+    gridGtContainer: string;
+    gridGtConfig: TipGridConfig<any>;
     interfaceTabEnabled: boolean;
 
     constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, public businessUnitSetupService: BusinessUnitSetupService, private router: Router) {

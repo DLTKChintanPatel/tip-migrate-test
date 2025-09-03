@@ -6,8 +6,8 @@
 /*
 import { ApqTrackingReport } from "./apqTrackingReport.component";
 
-    name: 'app.apqreports.apqtrackingreport',
-    url: '/apqtrackingreport',
+    name: 'app.apqreports.apqtrackingreport';
+    url: '/apqtrackingreport';
     component: ApqTrackingReport
 }*/
 

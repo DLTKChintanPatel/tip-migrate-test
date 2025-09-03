@@ -29,11 +29,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
-    recordLockQueryService: RecordLockQueryService,
-    angularDataService: AngularDataService,
-    domain: RecordLockDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    recordLockQueryService: RecordLockQueryService;
+    angularDataService: AngularDataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('recordLockQuery', angularDataService, navigationService, recordLockDomain, tipSharedService);
@@ -61,14 +61,14 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            recordLocked: true,
-            includeChild: false,
-            lockDateTo: null,
-            lockDateFrom: null,
-            lockSn: null,
-            lockValue: null,
-            lockBy: null,
-            moduleCode: null,
+            recordLocked: true;
+            includeChild: false;
+            lockDateTo: null;
+            lockDateFrom: null;
+            lockSn: null;
+            lockValue: null;
+            lockBy: null;
+            moduleCode: null;
             lockedForOffline: null
         };
     }
@@ -93,15 +93,15 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         lockDateTo = lockDateTo ? (moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate()) : null;
 
         let params : RecordLockQueryRequestDTO  = {
-            lockSn: this.domain.userData.lockSn,
-            lockValue: this.domain.userData.lockValue,
-            lockBy: this.domain.userData.lockBy,
+            lockSn: this.domain.userData.lockSn;
+            lockValue: this.domain.userData.lockValue;
+            lockBy: this.domain.userData.lockBy;
             lockDateFrom: lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
             lockDateTo: lockDateTo ? dateToFrmtDate(lockDateTo) : null,
-            moduleCode: this.domain.userData.moduleCode,
+            moduleCode: this.domain.userData.moduleCode;
             recordLocked:     this.domain.userData.recordLocked == undefined ? undefined !: (this.domain.userData.recordLocked ? 'T' : 'F');
             lockedForOffline: this.domain.userData.lockedForOffline == undefined ? undefined !: (this.domain.userData.lockedForOffline ? 'T' : 'F');
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             includeChildBU: this.domain.userData.includeChild
         };
 

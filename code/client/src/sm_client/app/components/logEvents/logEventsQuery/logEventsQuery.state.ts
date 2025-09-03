@@ -8,8 +8,8 @@
 
 import { LogEventsQuery } from "./logEventsQuery.component";
 
-    name: "app.logevents.logeventsquery",
-    url: "/logeventsquery",
+    name: "app.logevents.logeventsquery";
+    url: "/logeventsquery";
     component: LogEventsQuery
 }*/
 

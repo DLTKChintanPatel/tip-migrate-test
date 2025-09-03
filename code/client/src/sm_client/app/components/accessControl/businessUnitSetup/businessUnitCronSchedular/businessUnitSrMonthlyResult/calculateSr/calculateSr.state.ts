@@ -6,8 +6,8 @@
 /*
 import { CalculateSrComponent } from "./calculateSr.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.calculateSr',
-    url: '/calculateSr',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.calculateSr';
+    url: '/calculateSr';
     component: CalculateSrComponent
 }
 

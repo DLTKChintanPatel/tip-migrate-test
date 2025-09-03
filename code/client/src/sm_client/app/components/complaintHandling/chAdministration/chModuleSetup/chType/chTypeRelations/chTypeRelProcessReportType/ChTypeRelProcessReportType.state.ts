@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportType.component';
 
-  name: "app.chtype.chtyperelations.chtyperelprocessreporttype",
-  url: "/chtyperelprocessreporttype",
+  name: "app.chtype.chtyperelations.chtyperelprocessreporttype";
+  url: "/chtyperelprocessreporttype";
   component: ChTypeRelProcessReportTypeComponent
 };*/
 

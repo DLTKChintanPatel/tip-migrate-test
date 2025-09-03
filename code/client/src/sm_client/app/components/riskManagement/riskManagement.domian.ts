@@ -63,38 +63,38 @@ export type RskProcessHeaderInfo = {
         providedIn: "root"
     })
 export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any> implements DomainInterface {
-    userData: any,
-    currentGridResults: RskListResultDTO[],
-    originalRskGridData: RskListResultDTO[],
-    selectedRskListRow: RskListResultDTO,
-    allSelectedRskListRows: RskListResultDTO[],
-    currentRskRecordIndex: number,
-    query: RskProcessQueryParams,
-    isRskCreating: boolean,
-    isRskUpdating: boolean,
-    headerInfo: RskProcessHeaderInfo,
-    originalCurrentSelectedRow: RskListResultDTO,
-    lockedSnInCurrentSession: number,
-    currentRecordLockedByOther: boolean,
-    recordLockStatusMessage: string,
-    rskData: RskData,
-    categoryList: GCategory[],
-    riskAssessmentLevelList: string[],
-    currentTab: string,
-    processEnabled: boolean,
-    userHasEditAccess: boolean,
-    subscribedRecords: number[],
-    showDetail: boolean,
+    userData: any;
+    currentGridResults: RskListResultDTO[];
+    originalRskGridData: RskListResultDTO[];
+    selectedRskListRow: RskListResultDTO;
+    allSelectedRskListRows: RskListResultDTO[];
+    currentRskRecordIndex: number;
+    query: RskProcessQueryParams;
+    isRskCreating: boolean;
+    isRskUpdating: boolean;
+    headerInfo: RskProcessHeaderInfo;
+    originalCurrentSelectedRow: RskListResultDTO;
+    lockedSnInCurrentSession: number;
+    currentRecordLockedByOther: boolean;
+    recordLockStatusMessage: string;
+    rskData: RskData;
+    categoryList: GCategory[];
+    riskAssessmentLevelList: string[];
+    currentTab: string;
+    processEnabled: boolean;
+    userHasEditAccess: boolean;
+    subscribedRecords: number[];
+    showDetail: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    lockedByOther: boolean,
-    supplierRestrictionObj: any,
-    defaultContacts: any[],
-    processingGridDataEdited: boolean,
-    rskPwadmin: RskPwadmin,
-    CHANAGE_MANAGEMENT_ENUMS: any,
-    rskTaskPlanGridData: RskTaskPlan[],
-    potentialAreasOfImpactList: RskPotAreaOfImpact[],
-    showDetailed: boolean,
+    lockedByOther: boolean;
+    supplierRestrictionObj: any;
+    defaultContacts: any[];
+    processingGridDataEdited: boolean;
+    rskPwadmin: RskPwadmin;
+    CHANAGE_MANAGEMENT_ENUMS: any;
+    rskTaskPlanGridData: RskTaskPlan[];
+    potentialAreasOfImpactList: RskPotAreaOfImpact[];
+    showDetailed: boolean;
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     allowNavigatingtoIdentification: boolean = false;

@@ -59,45 +59,45 @@ import DataSource from "devextreme/data/data_source";
 export class CaApprovalsComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
+	stateParams: any;
 	caApprovalsGridContainer: string = "caApprovalsGridContainer";
 	caApprovalsGridData: CaAppr[] = [];
 	caApprovalsGridResult: CaAppr[] = [];
 	currentRevision: string = "";
 	caApprovalsgridCanEdit: boolean = false;
-	correctHistList: CorrectHist[],
-	caApprovalsGridConfig: TipGridConfig<CaAppr>,
+	correctHistList: CorrectHist[];
+	caApprovalsGridConfig: TipGridConfig<CaAppr>;
 	forceLoginChange: () => void;
-	ApprUserName: string,
-	addApprovalGrp: boolean,
-	isStatusViewOnly: boolean,
-	selectedRowData: CaAppr,
-	ncRowData: CaAppr,
-	previousComments: string,
-	previousMemoAttachement: number,
-	nextStatusAssignee: string,
-	assignToTemp: string,
-	approveStatus: string,
-	doProcessToNextStatus: boolean,
+	ApprUserName: string;
+	addApprovalGrp: boolean;
+	isStatusViewOnly: boolean;
+	selectedRowData: CaAppr;
+	ncRowData: CaAppr;
+	previousComments: string;
+	previousMemoAttachement: number;
+	nextStatusAssignee: string;
+	assignToTemp: string;
+	approveStatus: string;
+	doProcessToNextStatus: boolean;
 	forceLoginIdApprContainer: string = 'forceLoginIdApprContainer';
-	forceLoginIdApprGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-	forceLoginIdApprGridData: GApprGroupsToLoginRel[],
-	nextOrder: number,
-	ApprPassword: string,
-	thisContext: any,
-	apprRejectReasons: any[],
-	commentsReadOnly: boolean,
-	caRowData: CaAppr,
-	assignToNext: any,
-	forceLoginIdApprAction: Function,
-	changeApprovalType: string,
-	apprRejectReason: any,
-	apprRejectComment: string,
-	apprRejectReasonConfirmed: boolean,
-	reqApprRejectReason: boolean,
-	reqApprRejectComment: boolean,
-	apprRejectCommentConfirmed: boolean,
-	mapSource: DataSource,
+	forceLoginIdApprGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+	forceLoginIdApprGridData: GApprGroupsToLoginRel[];
+	nextOrder: number;
+	ApprPassword: string;
+	thisContext: any;
+	apprRejectReasons: any[];
+	commentsReadOnly: boolean;
+	caRowData: CaAppr;
+	assignToNext: any;
+	forceLoginIdApprAction: Function;
+	changeApprovalType: string;
+	apprRejectReason: any;
+	apprRejectComment: string;
+	apprRejectReasonConfirmed: boolean;
+	reqApprRejectReason: boolean;
+	reqApprRejectComment: boolean;
+	apprRejectCommentConfirmed: boolean;
+	mapSource: DataSource;
 	isReverse: boolean = false;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -110,7 +110,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	@ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
 	@ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
 	@ViewChild("apprRejectComments") apprRejectComments: DxHtmlEditorComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings,
+	updateCommentsAttachSettings: TipAttachmentSettings;
 	commentsAttachSettings: TipAttachmentSettings;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -456,8 +456,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.incrementOrd();
 		let params = {
 
-			"casn": this.caRecord.casn,
-			"caType": this.caType.type,
+			"casn": this.caRecord.casn; "caType": this.caType.type,
 			"enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true !: false;
 			"locateCode": this.caRecord.caLocation,
 			"businessUnit": this.userData.businessUnit,
@@ -1117,8 +1116,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.approvedby,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.approvedby;
 					businessUnit: data.businessUnit
 				});
             });
@@ -1131,8 +1130,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].RESP_FOR_APPROVAL, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.presp,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.presp;
 					businessUnit: data.businessUnit
 				});
             });
@@ -1256,7 +1255,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

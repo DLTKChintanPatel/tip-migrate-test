@@ -13,18 +13,18 @@ export type ApqProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class ApqProcessReportTypeDomain extends EventQueueService<ApqProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ApqProcessReport) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ApqProcessReport,
+    recordEdited: boolean;
+    currentSelectedRecord: ApqProcessReport;
     originalGridData: (ApqProcessReport) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

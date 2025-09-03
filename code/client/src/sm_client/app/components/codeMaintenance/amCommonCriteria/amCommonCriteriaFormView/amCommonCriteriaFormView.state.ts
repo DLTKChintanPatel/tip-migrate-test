@@ -6,8 +6,8 @@
 /*
 import {AmCommonCriteriaFormView} from './amCommonCriteriaFormView.component';
 
-  name: "app.amcommoncriteria.amcommoncriteriadetail",
-  url: "/amcommoncriteriadetail",
+  name: "app.amcommoncriteria.amcommoncriteriadetail";
+  url: "/amcommoncriteriadetail";
   component: AmCommonCriteriaFormView
 };*/
 

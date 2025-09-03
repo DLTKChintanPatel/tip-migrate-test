@@ -15,19 +15,19 @@ export type TmRoomSetupDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmRoomSetup, TmRoomSetupDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TmRoomSetup) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TmRoomSetup,
+    recordEdited: boolean;
+    currentSelectedRecord: TmRoomSetup;
     originalGridData: (TmRoomSetup) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,7 +49,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -158,7 +158,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

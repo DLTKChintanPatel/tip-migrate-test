@@ -6,8 +6,8 @@
 /*
 import {TaskCodeQuery} from './taskCodeQuery.component';
 
-  name: "app.codemaintenance.taskcode.taskcodequery",
-  url: "/taskcodequery",
+  name: "app.codemaintenance.taskcode.taskcodequery";
+  url: "/taskcodequery";
   component: TaskCodeQuery
 };*/
 

@@ -15,28 +15,28 @@ export type FailureModeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class FailureModeDomain extends EventQueueService<FailureModeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeFailureMode, FailureModeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmeFailureMode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmeFailureMode,
+    recordEdited: boolean;
+    currentSelectedRecord: FmeFailureMode;
     originalGridData: (FmeFailureMode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -58,13 +58,13 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             failureMode: null
         };
         this.userData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             failureMode: null
         };
         this.recordEdited = false;
@@ -171,13 +171,13 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             failureMode: null
         };
         this.userData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             failureMode: null
         };
     }

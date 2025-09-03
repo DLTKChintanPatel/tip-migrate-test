@@ -20,26 +20,26 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule
     ],})
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    scheduledTypes: string[],
-    interfaceServer: string[],
-    daysList: string[],
-    loggingLevel: string[],
-    monthList: number[],
+    scheduledTypes: string[];
+    interfaceServer: string[];
+    daysList: string[];
+    loggingLevel: string[];
+    monthList: number[];
     queryData: AgentInfoDTO = {};
-    agentServer: string,
-    interfaceAgentOptionsData: InterfaceAgentOptions,
-    clonedInterfaceAgentOptionsData: InterfaceAgentOptions,
-    ScheduleIntervalNumber: number,
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleDay: string,
+    agentServer: string;
+    interfaceAgentOptionsData: InterfaceAgentOptions;
+    clonedInterfaceAgentOptionsData: InterfaceAgentOptions;
+    ScheduleIntervalNumber: number;
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleDay: string;
     defaultIntervalTime: number;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

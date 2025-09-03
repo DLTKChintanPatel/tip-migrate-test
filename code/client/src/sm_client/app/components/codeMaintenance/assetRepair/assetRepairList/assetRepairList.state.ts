@@ -6,8 +6,8 @@
 /*
 import {AssetRepairList} from './assetRepairList.component';
 
-  name: "app.assetrepair.assetrepairlist",
-  url: "/assetrepairlist",
+  name: "app.assetrepair.assetrepairlist";
+  url: "/assetrepairlist";
   component: AssetRepairList
 };*/
 

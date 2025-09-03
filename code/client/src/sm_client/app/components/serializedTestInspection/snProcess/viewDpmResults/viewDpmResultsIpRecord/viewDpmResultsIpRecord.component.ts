@@ -27,15 +27,15 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 })
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService,
-    angularDataService: AngularDataService,
-    domain: ViewDpmResultsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    viewDpmResultsIpRecordGridContainer: string,
-    viewDpmResultsIpRecordGenericName: string,
-    viewDpmResultsIpRecord: IpRecord[],
+    viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;
+    angularDataService: AngularDataService;
+    domain: ViewDpmResultsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    viewDpmResultsIpRecordGridContainer: string;
+    viewDpmResultsIpRecordGenericName: string;
+    viewDpmResultsIpRecord: IpRecord[];
     viewDpmResultsIpRecordGridConfig: TipGridConfig<IpRecord>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;

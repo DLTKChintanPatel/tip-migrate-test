@@ -23,14 +23,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetLimitationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetLimitationFormViewService: AssetLimitationFormViewService,
-    angularDataService: AngularDataService,
-    domain: AssetLimitationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAssetLimitationRecord: any,
-    record: any,
-    vari: any[],
+    assetLimitationFormViewService: AssetLimitationFormViewService;
+    angularDataService: AngularDataService;
+    domain: AssetLimitationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAssetLimitationRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

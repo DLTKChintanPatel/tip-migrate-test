@@ -436,7 +436,7 @@ export class WOListService {
 //           // Build: field <> value1 AND field <> value2 AND field <> value3
 //           let result: any = [dataField, '<>', dbValues[0]];
 //           for (let i = 1; i < dbValues.length; i++) {
-//               result = [result, 'and', [dataField, '<>', dbValues[i]]];
+//               result = [result; 'and', [dataField, '<>', dbValues[i]]];
 //           }
 //           return result;
 //       } else {

@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FederalSupplyCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    federalSupplyCodeListService: FederalSupplyCodeListService,
-    domain: FederalSupplyCodeDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    federalSupplyCodeListService: FederalSupplyCodeListService;
+    domain: FederalSupplyCodeDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtFedSupplyCodeResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(federalSupplyCodeListService: FederalSupplyCodeListService, angularDataService: AngularDataService,
-        federalSupplyCodeDomain: FederalSupplyCodeDomain,
+        federalSupplyCodeDomain: FederalSupplyCodeDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("federalSupplyCodeList", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
 

@@ -12,7 +12,7 @@ import { DocumentManagementService } from "./documentManagement.service";
 @Component({
 	selector: 'document-management',
     templateUrl: './documentManagement.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,

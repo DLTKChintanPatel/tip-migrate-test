@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupFmeTypeRelComponent } from "./acSecurityGroupFmETypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupfmetyperel",
-  url: "/acsecuritygroupfmetyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupfmetyperel";
+  url: "/acsecuritygroupfmetyperel";
   component: AcSecurityGroupFmeTypeRelComponent
 };*/
 

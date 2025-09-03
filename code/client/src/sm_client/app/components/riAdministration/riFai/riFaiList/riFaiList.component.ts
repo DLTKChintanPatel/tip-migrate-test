@@ -23,9 +23,9 @@ import { RiFaiListService } from './riFaiList.service';
     ]
 })
 export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiListGridName: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiListGridConfig: TipGridConfig<ExtdRiFirstArticle>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiListGridName: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiListGridConfig: TipGridConfig<ExtdRiFirstArticle>;
     gridDataSource: TipGridDataSource<ExtdRiFirstArticle>;
     @ViewChild('riFaiListGrid') riFaiListDataGrid: GridComponent;
     gridHelper: GridHelper;

@@ -30,14 +30,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService,
-    angularDataService: AngularDataService,
-    domain: DmVoidDocumentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newDmVoidDocumentRecord: any,
-    record: any,
-    vari: any[],
+    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
+    angularDataService: AngularDataService;
+    domain: DmVoidDocumentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newDmVoidDocumentRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
     commentText?: string;
     commentsAttachSettings?: TipAttachmentSettings;
@@ -140,8 +140,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             dmDocument: {
                 ...this.record
             },
-            businessUnit: this.userData.businessUnit,
-            commentText: this.commentText,
+            businessUnit: this.userData.businessUnit;
+            commentText: this.commentText;
             attachmentGrp: this.attachmentGrp
         };
         this.angularDataService.voidDocument(params).pipe(map(response => response.body)).subscribe(data => {
@@ -184,14 +184,14 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
-            moduleType: "DM",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
+            isViewOnly: false;
+            moduleType: "DM";
+            canInsertAttachment: false;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

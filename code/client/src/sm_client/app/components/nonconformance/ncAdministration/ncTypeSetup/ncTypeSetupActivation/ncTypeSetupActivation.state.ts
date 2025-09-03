@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupActivation } from './ncTypeSetupActivation.component';
 
-  name: "app.nctypesetup.nctypesetupactivation",
-  url: "/nctypesetup/nctypesetupactivation",
+  name: "app.nctypesetup.nctypesetupactivation";
+  url: "/nctypesetup/nctypesetupactivation";
   component: NcTypeSetupActivation,
   abstract: true
 };*/

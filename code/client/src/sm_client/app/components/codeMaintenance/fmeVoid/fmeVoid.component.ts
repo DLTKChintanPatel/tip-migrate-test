@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class FmeVoid extends BaseComponentController implements OnInit, OnDestroy{
-    fmeVoidService: FmeVoidService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    fmeVoidService: FmeVoidService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -24,12 +24,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeService: PartCriticalityCodeService,
-    angularDataService: AngularDataService,
-    domain: PartCriticalityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    partCriticalityCodeService: PartCriticalityCodeService;
+    angularDataService: AngularDataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     accessType: String;
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
@@ -106,8 +106,8 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
 
     deleteOrReactivatePartCriticality() {
         let params : PartCriticalityUpdateRequestDTO = {
-            partCriticality: this.domain.currentSelectedRecord,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            partCriticality: this.domain.currentSelectedRecord;
+            businessUnit: this.domain.currentSelectedRecord.businessUnit;
             isReactivating:  this.domain.currentSelectedRecord.RStatus === "I" ? true : false
         };
         if (this.domain.currentSelectedRecord.RStatus === "A") {

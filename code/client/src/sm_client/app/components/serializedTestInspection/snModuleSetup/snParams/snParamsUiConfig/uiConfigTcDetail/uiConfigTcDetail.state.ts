@@ -6,8 +6,8 @@
 /*
 import { TcDetail } from "src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.component";
 
-  name: "app.snparams.snparamsuiconfig.tcdetail",
-  url: "/tcdetail",
+  name: "app.snparams.snparamsuiconfig.tcdetail";
+  url: "/tcdetail";
   component: TcDetail
 };*/
 

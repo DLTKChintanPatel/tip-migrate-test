@@ -6,8 +6,8 @@
 /*
 import { RskTypeIntegrationComponent } from "./rskTypeIntegration.component";
 
-  name: "app.rsktype.rsktypeintegration",
-  url: "/rsktypeintegration",
+  name: "app.rsktype.rsktypeintegration";
+  url: "/rsktypeintegration";
   component: RskTypeIntegrationComponent
 };*/
 

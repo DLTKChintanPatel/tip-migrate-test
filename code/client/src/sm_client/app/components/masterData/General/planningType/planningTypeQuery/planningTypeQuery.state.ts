@@ -6,8 +6,8 @@
 /*
 import {PlanningTypeQuery} from './planningTypeQuery.component';
 
-  name: "app.masterdata.planningtype.planningtypequery",
-  url: "/planningtypequery",
+  name: "app.masterdata.planningtype.planningtypequery";
+  url: "/planningtypequery";
   component: PlanningTypeQuery
 };*/
 

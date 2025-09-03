@@ -38,9 +38,9 @@ export class ChTypeRelProductSubgroupService implements RelationTabServiceInterf
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelProductSubGroupGrid1',
-                alignment: 'center',
-                dataField: 'productSubgroup',
-                caption: lang['PRODUCT_SUB_GROUP'],
+                alignment: 'center';
+                dataField: 'productSubgroup';
+                caption: lang['PRODUCT_SUB_GROUP'];
                 "cellTemplate": "productSubgroupViewTemplate",
                 "editCellTemplate": "productSubgroupEditTemplate",
                 "validationRules": [,
@@ -51,26 +51,26 @@ export class ChTypeRelProductSubgroupService implements RelationTabServiceInterf
             },
             {
 				"id": 'ChTypeRelProductSubGroupGrid2',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProductSubGroupGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProductSubGroupGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

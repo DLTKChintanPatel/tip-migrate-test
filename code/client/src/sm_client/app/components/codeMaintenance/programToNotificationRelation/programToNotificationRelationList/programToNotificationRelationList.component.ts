@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 })
 export class ProgramToNotificationRelationListComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    programToNotificationRelationListService: ProgramToNotificationRelationListService,
+    programToNotificationRelationListService: ProgramToNotificationRelationListService;
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     
     constructor(programToNotificationRelationListService: ProgramToNotificationRelationListService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {

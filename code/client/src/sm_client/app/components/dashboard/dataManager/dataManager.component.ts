@@ -41,43 +41,43 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
     ]
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
-    dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>,
-    dataManagerGridContainer: string,
-    dataManagerGridData: DashboardResponseDTO[],
-    dataManagerConfigGenericName: string,
-    isRstatus: boolean,
-    addDataSet: any,
-    isFreeFormDataset: boolean,
-    isQueryViewLengthZero: boolean,
-    isRequiredFieldEmpty: boolean,
-    isFreeFormDataSetAllowed: boolean,
+    dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;
+    dataManagerGridContainer: string;
+    dataManagerGridData: DashboardResponseDTO[];
+    dataManagerConfigGenericName: string;
+    isRstatus: boolean;
+    addDataSet: any;
+    isFreeFormDataset: boolean;
+    isQueryViewLengthZero: boolean;
+    isRequiredFieldEmpty: boolean;
+    isFreeFormDataSetAllowed: boolean;
     entityMapping: { AM: string; CA: string; IP: string; NC: string; RI: string; FME: string; RSK: string; };
     dataSourceForFreeForm: { value: string; }[];
     avaliableBusinessUnitList: {id: number, value: string}[];
-    refreshedDataset: number[],
-    isDrillDown: string,
-    queryView: TipQaUiElement[],
-    plusButtonClicked: boolean,
-    lastClickedCell: CellClickEvent,
-    fieldsForQueryType: QFieldDTO[],
-    fieldOperators: Array<QueryOperationDTO>,
-    queryConditions: QueryCriteria[],
-    dataSourcesData: QueryTypeDTO[],
+    refreshedDataset: number[];
+    isDrillDown: string;
+    queryView: TipQaUiElement[];
+    plusButtonClicked: boolean;
+    lastClickedCell: CellClickEvent;
+    fieldsForQueryType: QFieldDTO[];
+    fieldOperators: Array<QueryOperationDTO>;
+    queryConditions: QueryCriteria[];
+    dataSourcesData: QueryTypeDTO[];
     frequencyOptions: { displayLabel: string; value: string; }[];
     frequencyIntervals: { displayLabel: string; value: string; }[];
-    aggregateFunctionDisabled: boolean,
-    colsrc: any,
-    columns: ColumnType[],
+    aggregateFunctionDisabled: boolean;
+    colsrc: any;
+    columns: ColumnType[];
     ops: Map<any, any>;
     opsrc: {};
     valsrc: {};
-    bindCounter: number,
-    counter: number,
+    bindCounter: number;
+    counter: number;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     currentQuery: { conditions: QueryCriteria[]; };
-    aggregateColumnEnabled: boolean,
+    aggregateColumnEnabled: boolean;
     aggregateFunctions: { id: string; displayLabel: string; value: string; }[];
-    isFromHigh: boolean,
+    isFromHigh: boolean;
     screenIsViewOnly: boolean;
 
     notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
@@ -248,9 +248,9 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing =  {
-            mode: 'row',
-            allowUpdating: true,
-            allowDeleting: true,
+            mode: 'row';
+            allowUpdating: true;
+            allowDeleting: true;
             allowAdding: false
             
         };

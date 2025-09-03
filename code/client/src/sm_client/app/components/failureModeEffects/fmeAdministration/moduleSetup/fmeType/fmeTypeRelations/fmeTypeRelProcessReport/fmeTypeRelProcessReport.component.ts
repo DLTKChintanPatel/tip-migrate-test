@@ -31,18 +31,18 @@ import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fm
 export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeRptTypeRel, FmeTypeDomain, FmeTypeRelProcessReportService> {
 
-    domain: FmeTypeDomain,
-    relationService: FmeTypeRelProcessReportService,
-    selectedRelationIndex: number,
-    selectedRelation: FmeTypeRptTypeRel,
-    selectedRelationOriginalData: FmeTypeRptTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    gridData: FmeTypeRptTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<FmeTypeRptTypeRel>,
-    gridContainer: string,
+    domain: FmeTypeDomain;
+    relationService: FmeTypeRelProcessReportService;
+    selectedRelationIndex: number;
+    selectedRelation: FmeTypeRptTypeRel;
+    selectedRelationOriginalData: FmeTypeRptTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    gridData: FmeTypeRptTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<FmeTypeRptTypeRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("fmeTypeRelProcessReportGrid") dataGrid: GridComponent;
     processReportList: FmeProcessReport[];

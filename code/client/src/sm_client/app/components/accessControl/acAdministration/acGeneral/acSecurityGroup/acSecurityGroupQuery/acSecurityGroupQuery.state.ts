@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupQueryComponent } from "./acSecurityGroupQuery.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
-  url: "/acsecuritygroupquery",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupquery";
+  url: "/acsecuritygroupquery";
   component: AcSecurityGroupQueryComponent
 };*/
 

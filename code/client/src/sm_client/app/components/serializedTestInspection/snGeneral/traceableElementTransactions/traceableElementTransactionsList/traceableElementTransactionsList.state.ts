@@ -6,8 +6,8 @@
 /*
 import {TraceableElementTransactionsList} from './traceableElementTransactionsList.component';
 
-  name: "app.traceableelementtransactions.traceableelementtransactionslist",
-  url: "/traceableelementtransactionslist",
+  name: "app.traceableelementtransactions.traceableelementtransactionslist";
+  url: "/traceableelementtransactionslist";
   component: TraceableElementTransactionsList
 };*/
 

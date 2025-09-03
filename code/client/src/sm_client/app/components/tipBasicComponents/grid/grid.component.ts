@@ -23,14 +23,14 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export type TipGridDxTemplates = {
-	templateName: string,
+	templateName: string;
 	template: TemplateRef<any>
 }
 
 @Component({
 	selector: 'tip-grid',
 	templateUrl: './grid.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -204,8 +204,7 @@ export class GridComponent implements OnInit, OnChanges {
 				for (let i = 0; i < columns.length; i++) {
 					(columns[i] as any).index = columns[i].visibleIndex;
 				}
-			},
-			"onExporting": function (e) {
+			}; "onExporting": function (e) {
 				console.info('onExporting super');
 				let fileName: any = e.component.option('export.fileName');
 				if (!fileName) {
@@ -431,8 +430,8 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					const row: TipPaginatedGridRowMetaData = {
 						rowKey: this.currentGridState.pageData.get(0)[0][this.currentGridState.rowKeyProperty],
-						rowIndex: 0,
-						pageIndex: 0,
+						rowIndex: 0;
+						pageIndex: 0;
 						rowData: this.currentGridState.pageData.get(0)[0]
 					}
 					this.selectGridPageRows([row], false, false, true);
@@ -471,9 +470,9 @@ export class GridComponent implements OnInit, OnChanges {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
 			const rowMetaData: TipPaginatedGridRowMetaData = {
-				rowKey: e.key,
+				rowKey: e.key;
 				rowIndex: this.getCurrentPageRowIndexesByRowKeys([e.key])[0],
-				pageIndex: this.currentGridState.currentPageIndex,
+				pageIndex: this.currentGridState.currentPageIndex;
 				rowData: e.data
 			}
 
@@ -552,9 +551,9 @@ export class GridComponent implements OnInit, OnChanges {
 				    shouldUpdateHeader = true;
 					const rowIndex = this.getCurrentPageRowIndexesByRowKeys([key])[0];
 					allSelectedRows.push({ 
-					rowKey: key,
-					pageIndex: currentPageIndex,
-					rowIndex: rowIndex,
+					rowKey: key;
+					pageIndex: currentPageIndex;
+					rowIndex: rowIndex;
 					rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
             	});
 			}
@@ -581,9 +580,9 @@ export class GridComponent implements OnInit, OnChanges {
 			}
 			const recordToBeSelected = pageData.get(deletedRow.pageIndex)[newRowIndex];
 			const recMetaData: TipPaginatedGridRowMetaData = {
-				rowKey: recordToBeSelected[this.currentGridState.rowKeyProperty],
-				rowData: recordToBeSelected,
-				pageIndex: deletedRow.pageIndex,
+				rowKey: recordToBeSelected[this.currentGridState.rowKeyProperty];
+				rowData: recordToBeSelected;
+				pageIndex: deletedRow.pageIndex;
 				rowIndex: newRowIndex
 			}
 			
@@ -635,9 +634,9 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!exists) {
 				const rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
 				allSelectedRows.push({ 
-					rowKey: newSelectedRow.rowKey,
-					pageIndex: newSelectedRow.pageIndex,
-					rowIndex: rowIndex,
+					rowKey: newSelectedRow.rowKey;
+					pageIndex: newSelectedRow.pageIndex;
+					rowIndex: rowIndex;
 					rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
             	});
 			}
@@ -663,9 +662,9 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRowIndex = selectedRow.rowIndex; 
 		this.currentGridState.selectedHeaderRowPageIndex = selectedRow.pageIndex;
 		this.currentGridState.selectedHeaderRow = { 
-			rowKey: selectedRow.rowKey,
-			pageIndex: selectedRow.pageIndex,
-			rowIndex: selectedRow.rowIndex,
+			rowKey: selectedRow.rowKey;
+			pageIndex: selectedRow.pageIndex;
+			rowIndex: selectedRow.rowIndex;
 			rowData: selectedRow.rowData 
 		};
 
@@ -704,8 +703,8 @@ export class GridComponent implements OnInit, OnChanges {
 	setLoadIndicatorAfterPause(): void {
 		setTimeout(() => {
 			this.gridConfig.loadPanel = {
-				showIndicator: true,
-				showPane: true,
+				showIndicator: true;
+				showPane: true;
 				text: "Loading.."
 			}
 		}, this.LOADING_WHEEL_PAUSE_LATENCY);
@@ -713,8 +712,8 @@ export class GridComponent implements OnInit, OnChanges {
 
 	hideLoadIndicator(): void {
 		this.gridConfig.loadPanel = {
-			showIndicator: false,
-			showPane: false,
+			showIndicator: false;
+			showPane: false;
 			text: ""
 		}
 	}
@@ -969,7 +968,7 @@ export function gridCellDoubleClick(e) {
 export function isGridInGroupMode(dataGrid) {
 	var colCount = 0, colNames = [];
 	for (let i = 0; i < dataGrid.columnCount(); i++) {
-		if (dataGrid.columnOption(i, "groupIndex") > -1) {
+		if (dataGrid.columnOption(i; "groupIndex") > -1) {
 			colCount++;
 			colNames.push(dataGrid.columnOption(i, "dataField"));
 		}

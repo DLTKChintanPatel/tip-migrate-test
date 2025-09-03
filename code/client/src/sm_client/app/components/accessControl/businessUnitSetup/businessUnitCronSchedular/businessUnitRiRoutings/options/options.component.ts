@@ -24,9 +24,9 @@ import { OptionsService } from "./options.service";
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TRIRoutingsOptions,
-    queryData: ExtTRIRoutingsOptions,
-    TRIRoutingsOptions: TRIRoutingsOptions,
+    interfaceAgentOptionsData: TRIRoutingsOptions;
+    queryData: ExtTRIRoutingsOptions;
+    TRIRoutingsOptions: TRIRoutingsOptions;
     interfaceDBType: string[];
 
     constructor(private optionsService: OptionsService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,

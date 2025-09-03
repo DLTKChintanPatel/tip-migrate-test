@@ -25,10 +25,10 @@ import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.serv
         GridComponent],})
 export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
     @ViewChild(GridComponent) dataGrid: GridComponent;
-	planningApprovalTypeGridContainer: string,
-	planningApprovalTypeGridGenericName: string,
-	planningApprovalTypeGridHelper: GridHelper,
-	planningApprovalTypeGridDataSource: TipGridDataSource<GPlanningApprovalType>,
+	planningApprovalTypeGridContainer: string;
+	planningApprovalTypeGridGenericName: string;
+	planningApprovalTypeGridHelper: GridHelper;
+	planningApprovalTypeGridDataSource: TipGridDataSource<GPlanningApprovalType>;
 	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
 
     constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -115,7 +115,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
             e.component.beginUpdate();
             superOnContentReady(e);
             this.planningApprovalTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateFocusedRow.bind(this);
             });
             this.planningApprovalTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

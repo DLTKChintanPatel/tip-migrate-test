@@ -36,13 +36,13 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    fmeEscalationFormViewService: FmeEscalationFormViewService,
-    angularDataService: AngularDataService,
-    domain: FmeEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    newFmeEscalationRecord: any,
-    record: FmeRecord,
-    vari: any[],
+    fmeEscalationFormViewService: FmeEscalationFormViewService;
+    angularDataService: AngularDataService;
+    domain: FmeEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    newFmeEscalationRecord: any;
+    record: FmeRecord;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

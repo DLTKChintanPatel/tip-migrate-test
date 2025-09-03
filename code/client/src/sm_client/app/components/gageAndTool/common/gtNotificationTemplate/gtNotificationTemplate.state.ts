@@ -7,8 +7,8 @@
 'use strict';
 import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 
-  name: "app.gtnotificationtemplate",
-  url: "/gtnotificationtemplate",
+  name: "app.gtnotificationtemplate";
+  url: "/gtnotificationtemplate";
   component: GtNotificationTemplate
 };*/
 

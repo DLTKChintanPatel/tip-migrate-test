@@ -6,8 +6,8 @@
 /*
 import { FmeTypeUiConfigComponent } from './fmeTypeUiConfig.component';
 
-  name: "app.fmetype.fmetypeuiconfig",
-  url: "/fmetypeuiconfig",
+  name: "app.fmetype.fmetypeuiconfig";
+  url: "/fmetypeuiconfig";
   component: FmeTypeUiConfigComponent,
   abstract: true
 };*/

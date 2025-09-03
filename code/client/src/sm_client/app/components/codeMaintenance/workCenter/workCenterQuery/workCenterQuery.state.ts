@@ -6,8 +6,8 @@
 /*
 import { WorkCenterQuery } from './workCenterQuery.component';
 
-  name: "app.codemaintenance.workcenter.workcenterquery",
-  url: "/workcenterquery",
+  name: "app.codemaintenance.workcenter.workcenterquery";
+  url: "/workcenterquery";
   component: WorkCenterQuery
 };*/
 

@@ -39,21 +39,21 @@ import { RskCustomData } from "src/sm_client/app/common/dataservice/domain/rskCu
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
-    rsksn: number,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    focusId: string,
-    isFromUIConfig: boolean,
-    goingToStateWithoutSaving: string,
-    customElementData: any,
-    requireGroupForProcess: boolean,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    dmWhereUsedDataChanged: boolean,
+    rsksn: number;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    focusId: string;
+    isFromUIConfig: boolean;
+    goingToStateWithoutSaving: string;
+    customElementData: any;
+    requireGroupForProcess: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: TipQaUiElement[],
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
+    adminDrawerView: TipQaUiElement[];
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
     BROADCAST_MESSAGES: any = {
         "CREATE_RSK": 'RSK_RECORD_CREATE',
         "SAVE_RSK": 'RSK_RECORD_SAVE',
@@ -445,7 +445,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd: CustomElementDTO = lodash.cloneDeep(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -589,7 +589,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -649,8 +649,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";

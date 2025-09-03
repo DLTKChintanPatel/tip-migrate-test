@@ -22,7 +22,7 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
 @Component({
     selector: 'tc-manage-indenture-config',
     templateUrl: './tcManageIndentureConfig.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -32,13 +32,13 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureConfigService !: TcManageIndentureConfigService;
     domain !: TraceableConfigurationDomain;
-    vari: any[],
+    vari: any[];
     isScreenViewOnly: boolean;
 
-    manageIndenturedConfig: GSerialAssign,
-    manageIndenturedSelectedRow: TraceableIndenturedTreeView,
-    memoText: MemoResponseDTO,
-    memoTextEdited: boolean,
+    manageIndenturedConfig: GSerialAssign;
+    manageIndenturedSelectedRow: TraceableIndenturedTreeView;
+    memoText: MemoResponseDTO;
+    memoTextEdited: boolean;
     serialAssignAttachSettings: TipAttachmentSettings;
 
     snRelation: TipQaUiElement[] = [];

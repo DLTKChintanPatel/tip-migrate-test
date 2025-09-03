@@ -15,19 +15,19 @@ export type TmTrainingTypeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmTrainingType, TmTrainingTypeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TmTrainingType) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TmTrainingType,
+    recordEdited: boolean;
+    currentSelectedRecord: TmTrainingType;
     originalGridData: (TmTrainingType) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,7 +48,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -157,7 +157,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

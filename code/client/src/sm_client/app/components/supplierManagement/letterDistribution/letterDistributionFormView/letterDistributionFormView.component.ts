@@ -35,9 +35,9 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         this.supplierFindForm.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    letterDistributionFormViewService: LetterDistributionFormViewService,
-    record: LetterDistributionGridDataType,
-    siteCodeList: string[],
+    letterDistributionFormViewService: LetterDistributionFormViewService;
+    record: LetterDistributionGridDataType;
+    siteCodeList: string[];
     businessUnit: string;
 
     constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService) {

@@ -29,17 +29,17 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiMaintainLocByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiMaintainLocByInspectionRecord: any,
-    record: any,
-    vari: any[],
+    riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiMaintainLocByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiMaintainLocByInspectionRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
-    locationMRUValues: string[],
+    locationMRUValues: string[];
     warehouseMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

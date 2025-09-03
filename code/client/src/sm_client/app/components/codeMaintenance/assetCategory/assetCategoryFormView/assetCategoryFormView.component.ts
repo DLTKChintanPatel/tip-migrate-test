@@ -24,11 +24,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: AssetCategoryDomain,
-    navigationService: NavigationService,
-    record: GtCategoryResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: AssetCategoryDomain;
+    navigationService: NavigationService;
+    record: GtCategoryResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,

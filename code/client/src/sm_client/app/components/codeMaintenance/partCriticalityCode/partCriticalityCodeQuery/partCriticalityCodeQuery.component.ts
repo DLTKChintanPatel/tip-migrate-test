@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeQueryService: PartCriticalityCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: PartCriticalityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
@@ -68,10 +68,10 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
 
     query() {
         let params : PartCriticalityCodeListRequestDTO = {
-            partCriticalityCode: this.domain.query.partCriticalityCode,
-            partCriticalityDesc: this.domain.query.partCriticalityDesc,
+            partCriticalityCode: this.domain.query.partCriticalityCode;
+            partCriticalityDesc: this.domain.query.partCriticalityDesc;
             RStatus:             this.domain.query.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params ).subscribe(data => {

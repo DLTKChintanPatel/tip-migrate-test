@@ -12,22 +12,22 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentLevelDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    active: boolean,
+    businessUnit: string;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    active: boolean;
     queryData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
     userData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
-    viewOnly: boolean,
-    originalGridData: GRiskAssessmentLevel [],
+    viewOnly: boolean;
+    originalGridData: GRiskAssessmentLevel [];
     gridSettings: {};
-    gridDataResults: GRiskAssessmentLevel [],
-    currentRecordIndex: number,
-    currentSelectedRecord: GRiskAssessmentLevel,
-    dataGrid: GridComponent,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
+    gridDataResults: GRiskAssessmentLevel [];
+    currentRecordIndex: number;
+    currentSelectedRecord: GRiskAssessmentLevel;
+    dataGrid: GridComponent;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
     activeQuery:boolean;
     
     constructor () {
@@ -46,13 +46,13 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
 
     clearQueryData() {
         this.queryData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
+            usingChildren: false;
+            riskAssessmentLevel: null;
             riskAssessmentDescription: null
         };
         this.userData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
+            usingChildren: false;
+            riskAssessmentLevel: null;
             riskAssessmentDescription: null
         };
     }
@@ -78,13 +78,13 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
         AP.set( this, {} );
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
+            usingChildren: false;
+            riskAssessmentLevel: null;
             riskAssessmentDescription: null
         };
         this.userData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
+            usingChildren: false;
+            riskAssessmentLevel: null;
             riskAssessmentDescription: null
         };
         this.recordEdited = false;

@@ -6,8 +6,8 @@
 /*
 import { TraceableConfiguration } from "../../traceableConfiguration/traceableConfiguration.component";
 
-  name: 'app.shopfloorexecution.sfetraceableconfiguration',
-  url:  '/sfetraceableconfiguration',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration';
+  url:  '/sfetraceableconfiguration';
   component: TraceableConfiguration
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {CauseCodeList} from './causeCodeList.component';
 
-  name: "app.codemaintenance.causecode.causecodelist",
-  url: "/causecodelist",
+  name: "app.codemaintenance.causecode.causecodelist";
+  url: "/causecodelist";
   component: CauseCodeList
 };*/
 

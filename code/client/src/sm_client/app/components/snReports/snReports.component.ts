@@ -10,7 +10,7 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
 @Component({
 	selector: 'sn-reports',
     templateUrl: './snReports.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,

@@ -22,8 +22,8 @@ import { CommonModule } from '@angular/common';
     
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
-    spcParametersService: SpcParametersService,
-    domain: SpcParametersDomain,
+    spcParametersService: SpcParametersService;
+    domain: SpcParametersDomain;
     tipSharedService: TipSharedService;
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -189,12 +189,12 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.dmWhereUsedDTOList = [];
             att.settings.dmWhereUsedDTOList.push({
-                attachmentGrp: att.settings.attachmentGrp ?? 0,
-                prevAttachGrp: att.settings.prevAttachGrp ?? 0,
+                attachmentGrp: att.settings.attachmentGrp ?? 0;
+                prevAttachGrp: att.settings.prevAttachGrp ?? 0;
                 whereUsedModule: "SPC(CA)",
-                moduleType: att.settings.moduleType,
-                businessUnit: att.settings.businessUnit,
-                paramTypeCode: "SPC",
+                moduleType: att.settings.moduleType;
+                businessUnit: att.settings.businessUnit;
+                paramTypeCode: "SPC";
                 attachBarName: "SPC Parameter Comments"
             });
         });

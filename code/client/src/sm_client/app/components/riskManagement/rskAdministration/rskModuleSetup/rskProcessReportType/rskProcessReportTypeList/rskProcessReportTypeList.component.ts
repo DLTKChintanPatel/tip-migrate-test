@@ -29,17 +29,17 @@ import * as lodash from 'lodash';
     ]    
   })
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeListService: RskProcessReportTypeListService,
-    domain: RskProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
+    rskProcessReportTypeListService: RskProcessReportTypeListService;
+    domain: RskProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
 
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    rskProcessReportTypeGridHelper: GridHelper,
+    rskProcessReportTypeGridHelper: GridHelper;
     rskProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(rskProcessReportTypeListService: RskProcessReportTypeListService, angularDataService: AngularDataService,
@@ -128,7 +128,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             e.component.beginUpdate();
             superOnContentReady(e);
             this.rskProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.rskProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

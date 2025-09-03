@@ -37,25 +37,25 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         SupplierFindFormComponent
     ],})
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    bidCalculatorService: BidCalculatorService,
-    currentSelectedKeyData: any,
-    commodityCode: string,
-    domain: BidCalculatorDomain,
-    gridcanedit: boolean,
-    gridConfig: TipGridConfig<any>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    gridHelper: GridHelper,
-    isBidCalcViewOnly: boolean,
-    isSiteCodeFindFormActivate: boolean,
-    partNumber: string,
-    partNumberDescription: string,
-    partNumberMRUValues: string[],
-    query: string,
-    siteCodeList: any[],
-    supplierBidsAndData: BidCalculatorDTO[],
-    supplierBidsGenericName: string,
-    supplierList: any[],
+    bidCalculatorService: BidCalculatorService;
+    currentSelectedKeyData: any;
+    commodityCode: string;
+    domain: BidCalculatorDomain;
+    gridcanedit: boolean;
+    gridConfig: TipGridConfig<any>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    gridHelper: GridHelper;
+    isBidCalcViewOnly: boolean;
+    isSiteCodeFindFormActivate: boolean;
+    partNumber: string;
+    partNumberDescription: string;
+    partNumberMRUValues: string[];
+    query: string;
+    siteCodeList: any[];
+    supplierBidsAndData: BidCalculatorDTO[];
+    supplierBidsGenericName: string;
+    supplierList: any[];
     navigationService: NavigationService;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

@@ -56,26 +56,26 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     ]    
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defaultAccessType: string,
-    viewonlyAccessType: string,
-    menuItemAccessListGridCanEdit: boolean,
-    menuItemAccessListGridContainer: string,
-    menuItemAccessListGenericName: string,
+    defaultAccessType: string;
+    viewonlyAccessType: string;
+    menuItemAccessListGridCanEdit: boolean;
+    menuItemAccessListGridContainer: string;
+    menuItemAccessListGenericName: string;
     menuTypeDefinition: {[key: string]: string};
     accessTypes: {[key: string]: string}[];
-    accessTypeOptions: BasicDropdownElement[],
-    viewonlysecgrp: boolean,
-    showSqlQueryOnReport: boolean,
-    currentRecordIndex: number,
-    menuItemAccessListGridConfig: TipGridConfig<ExtendedAcMenuItemDTO>,
-    unChangedMenuItemAccessData: ExtendedAcMenuItemDTO[],
-    menuItemAccessGridData: ExtendedAcMenuItemDTO[],
-    currentGridResults: ExtendedAcMenuItemDTO[],
-    currentSelectedMenuItemAccessRecord: ExtendedAcMenuItemDTO,
-    originalMenuItemAccessRecord: ExtendedAcMenuItemDTO,
-    gridSettings: any,
-    warningNoStockroom: string,
-    menuItemAccessGridHelper: GridHelper,
+    accessTypeOptions: BasicDropdownElement[];
+    viewonlysecgrp: boolean;
+    showSqlQueryOnReport: boolean;
+    currentRecordIndex: number;
+    menuItemAccessListGridConfig: TipGridConfig<ExtendedAcMenuItemDTO>;
+    unChangedMenuItemAccessData: ExtendedAcMenuItemDTO[];
+    menuItemAccessGridData: ExtendedAcMenuItemDTO[];
+    currentGridResults: ExtendedAcMenuItemDTO[];
+    currentSelectedMenuItemAccessRecord: ExtendedAcMenuItemDTO;
+    originalMenuItemAccessRecord: ExtendedAcMenuItemDTO;
+    gridSettings: any;
+    warningNoStockroom: string;
+    menuItemAccessGridHelper: GridHelper;
     menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("MenuItemAccessReportModal") MenuItemAccessReportModal: ElementRef;
@@ -508,7 +508,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 superOnContentReady(e);
             }
             this.menuItemAccessGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.menuItemAccessGridDataSource.applyFilterAndSortingChanges(e.component, {

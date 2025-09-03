@@ -16,21 +16,21 @@ export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCES
   providedIn: 'root'
 })
 export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralProcessDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralProcessDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralProcessDataDTO;
     originalGridData: (NcGeneralProcessDataDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     processDefectData: ProcessToDefectRelDTO[];
 
     constructor () {
@@ -51,15 +51,15 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            processCode: null,
+            active: true;
+            usingChildren: false;
+            processCode: null;
             processDesc: null
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            processCode: null,
+            active: true;
+            usingChildren: false;
+            processCode: null;
             processDesc: null
         };
         this.recordEdited = false;
@@ -167,15 +167,15 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            processCode: null,
+            processCode: null;
             processDesc: null
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            processCode: null,
+            processCode: null;
             processDesc: null
         };
     }

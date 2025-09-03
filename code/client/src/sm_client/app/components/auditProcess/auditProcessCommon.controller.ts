@@ -30,17 +30,17 @@ import { PopupAdditionalParamsType } from 'src/sm_client/app/components/tipBasic
 import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
-    isAmSchedulingDisabled: boolean,
+    isAmSchedulingDisabled: boolean;
     customElementData: any = {};
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     adminDrawerView: TipQaUiElement[] = [],
-    isFromAmUIConfig: boolean,
+    isFromAmUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    amTypeDomain: AmTypeDomain,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
+    amTypeDomain: AmTypeDomain;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -229,7 +229,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true, true);
@@ -270,7 +270,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
                             }                           
-                            this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
+                            this.prepareElementToDisplay(data.elements[i]; this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
                     }
                 }
@@ -415,8 +415,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -660,8 +659,8 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });
@@ -704,7 +703,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId,
+                    popupId: popupId;
                     screenIsViewOnly !: isScreenViewOnly;
                     moduleSn !: amRecord.amsn;
                     record !: amRecord;

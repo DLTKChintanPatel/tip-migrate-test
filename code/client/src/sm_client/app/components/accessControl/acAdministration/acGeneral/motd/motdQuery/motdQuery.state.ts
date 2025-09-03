@@ -6,8 +6,8 @@
 /*
 import { MotdQuery } from "./motdQuery.component";
 
-    name: 'app.motd.motdquery',
-    url: '/motdquery',
+    name: 'app.motd.motdquery';
+    url: '/motdquery';
     component: MotdQuery
 }*/
 

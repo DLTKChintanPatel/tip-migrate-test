@@ -6,8 +6,8 @@
 /*
 import { AmTypeUiConfigComponent } from './amTypeUiConfig.component';
 
-  name: "app.amtype.amtypeuiconfig",
-  url: "/amtypeuiconfig",
+  name: "app.amtype.amtypeuiconfig";
+  url: "/amtypeuiconfig";
   component: AmTypeUiConfigComponent,
   abstract: true
 };*/

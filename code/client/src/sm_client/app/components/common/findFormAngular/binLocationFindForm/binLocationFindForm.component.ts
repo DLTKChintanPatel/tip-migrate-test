@@ -29,10 +29,10 @@ export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<BinLocationDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -61,13 +61,13 @@ export class BinLocationFindFormComponent implements OnInit {
     getGridColumns() {
         let columns : TipGridColumn[]= [
             {
-                alignment: 'center',
-                dataField: 'binLocationCode',
+                alignment: 'center';
+                dataField: 'binLocationCode';
                 caption: this.lang.BIN_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'binLocationCodeDesc',
+                alignment: 'center';
+                dataField: 'binLocationCodeDesc';
                 caption: this.lang.DESCRIPTION
             }
 
@@ -79,8 +79,8 @@ export class BinLocationFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : BinLocationDTO = {
-            binLocationCode: this.findFormData.binLocationCode,
-            binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
+            binLocationCode: this.findFormData.binLocationCode;
+            binLocationCodeDesc: this.findFormData.binLocationCodeDesc;
             locationCode: ""
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{

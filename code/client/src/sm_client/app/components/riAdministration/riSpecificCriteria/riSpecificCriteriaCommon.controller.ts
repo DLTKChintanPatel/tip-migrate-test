@@ -16,14 +16,14 @@ import { frmtDateToDate } from '../../../utils/dateUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
-    domain: RiSpecificCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    dateTypes: string[],
-    riSpecificCriteriaService: any,
-    displayToleranceWarning: boolean,
-    validData: boolean,
+    domain: RiSpecificCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    dateTypes: string[];
+    riSpecificCriteriaService: any;
+    displayToleranceWarning: boolean;
+    validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
-    readOnly: boolean,
+    readOnly: boolean;
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
@@ -33,10 +33,10 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         this.riSpecificCriteriaService = riSpecificCriteriaService;
         this.dateTypes = ['dateRevisedFrom', 'dateRevisedTo', 'dateApproved', 'dateCompleted', 'critDate', 'dateExpires'];
         this.lookupObj = {
-            partNumber: "PART_NUMBER",
-            operationCode: "OPERATION_CODE",
-            processCode: "PROCESS_CODE",
-            supplier: "SUPPLIER",
+            partNumber: "PART_NUMBER";
+            operationCode: "OPERATION_CODE";
+            processCode: "PROCESS_CODE";
+            supplier: "SUPPLIER";
             manufacturer: "MANUFACTURER"
         };
         this.domain.disableCopyHeader = true;
@@ -212,8 +212,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {
                 let params: CustomElementGetRequestDTO = {
-                    moduleFk: record.riCriteriaPk,
-                    moduleRev: record.critRev,
+                    moduleFk: record.riCriteriaPk;
+                    moduleRev: record.critRev;
                     moduleName: "RIS"
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -280,12 +280,12 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         recordCopy.instText = this.domain.memoText;
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
-            critRecord: recordCopy,
-            requiredToolsList: this.domain.requiredToolsList,
-            businessUnit: this.userData.businessUnit,
+            critRecord: recordCopy;
+            requiredToolsList: this.domain.requiredToolsList;
+            businessUnit: this.userData.businessUnit;
             isCreating: this.domain.isNewRecord(),
-            isUpdating: recordCopy.riCriteriaPk > 0,
-            userAcceptedWarnings: this.domain.userAcceptedWarnings,
+            isUpdating: recordCopy.riCriteriaPk > 0;
+            userAcceptedWarnings: this.domain.userAcceptedWarnings;
             customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params)
@@ -451,7 +451,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     createCritFromWizard() {
         let params: SaveMultipleRiSpecCritRequestDTO = {
-            riCritList: this.domain.newSpecCritList,
+            riCritList: this.domain.newSpecCritList;
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.createMultipleRiCriteriaFromCopyWiz(params).subscribe(data => {

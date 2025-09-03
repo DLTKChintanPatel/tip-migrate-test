@@ -15,20 +15,20 @@ export class RiCommodityCodeListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'riCommodityCodeListGrid1',
-            alignment: 'center',
-            dataField: 'commRefNum',
+            alignment: 'center';
+            dataField: 'commRefNum';
             caption: lang["COMMODITY_CODE"]
         }, 
         {
 				"id": 'riCommodityCodeListGrid2',
-            alignment: 'center',
-            dataField: 'commDesc',
+            alignment: 'center';
+            dataField: 'commDesc';
             caption: lang["DESCRIPTION"]
         }, 
         {
 				"id": 'riCommodityCodeListGrid3',
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: lang["BUSINESS_UNIT"]
         }
         ]

@@ -30,17 +30,17 @@ import * as lodash from 'lodash';
     ]
 })
 export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeProcessReportTypeListService: FmeProcessReportTypeListService,
-    domain: FmeProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
+    fmeProcessReportTypeListService: FmeProcessReportTypeListService;
+    domain: FmeProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
 
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    fmeProcessReportTypeGridHelper: GridHelper,
+    fmeProcessReportTypeGridHelper: GridHelper;
     fmeProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(fmeProcessReportTypeListService: FmeProcessReportTypeListService, angularDataService: AngularDataService,
@@ -132,7 +132,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             e.component.beginUpdate();
             superOnContentReady(e);
             this.fmeProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.fmeProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

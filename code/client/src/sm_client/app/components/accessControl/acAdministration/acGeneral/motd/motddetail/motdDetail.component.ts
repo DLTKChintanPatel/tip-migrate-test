@@ -33,15 +33,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
-    motdDetailService: MotdDetailService,
-    modulesToCheckModSpecificMotd: string[],
+    motdDetailService: MotdDetailService;
+    modulesToCheckModSpecificMotd: string[];
     appliesToModuleProperties: {[key: string]: { propertyName: string; enabled: boolean; }; };
     gtDataSource: { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; };
-    messageDialogBoxService: MessageDialogBoxService,
-    record: ExtendedGMotd,
-    recordIsReadOnly: boolean,
-    motdPopUpLoaded: boolean,
-    motdAttachmentSettings: TipAttachmentSettings,
+    messageDialogBoxService: MessageDialogBoxService;
+    record: ExtendedGMotd;
+    recordIsReadOnly: boolean;
+    motdPopUpLoaded: boolean;
+    motdAttachmentSettings: TipAttachmentSettings;
     selectionView: SelectionViewType[];
     motdPopUpComponent = new LazyLoadedChildHelper<MotdPopUp>();
     

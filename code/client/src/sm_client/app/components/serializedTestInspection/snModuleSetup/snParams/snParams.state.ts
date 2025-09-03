@@ -6,8 +6,8 @@
 /*
 import { SnParams } from './snParams.component';
 
-  name: "app.snparams",
-  url: "/snparams",
+  name: "app.snparams";
+  url: "/snparams";
   component: SnParams,
   abstract: true
 };*/

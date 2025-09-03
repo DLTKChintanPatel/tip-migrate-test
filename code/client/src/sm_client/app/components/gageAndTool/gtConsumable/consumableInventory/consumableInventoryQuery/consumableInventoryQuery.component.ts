@@ -35,11 +35,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     
   })
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    consumableInventoryQueryService: ConsumableInventoryQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ConsumableInventoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    consumableInventoryQueryService: ConsumableInventoryQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ConsumableInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -85,7 +85,7 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     queryData(){
         let params : GtInventoryListRequestDTO = {
             ...this.domain.userData,
-            rStatus: this.domain.userData.active ? "A" : "I",
+            rStatus: this.domain.userData.active ? "A" : "I";
             businessUnit: this.userData.businessUnit
         };
         this.consumableInventoryQueryService.getConsumableInventoryList(params).subscribe(data =>{

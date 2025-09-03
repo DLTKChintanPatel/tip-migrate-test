@@ -6,8 +6,8 @@
 /*
 import {SupplierCommAdmin} from './supplierCommAdmin.component';
 
-    name: "app.suppliermanagement.suppliercommadmin",
-    url: "/suppliercommadmin",
+    name: "app.suppliermanagement.suppliercommadmin";
+    url: "/suppliercommadmin";
     component: SupplierCommAdmin,
     abstract: true
 };*/

@@ -28,16 +28,16 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     ]    
   })
 export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    popupListforWD: GDllForms[],
-    popupListforWPD: GDllForms[],
-    popupListforCLS: GDllForms[],
-    popupListforCA: GDllForms[],
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    popupListforWD: GDllForms[];
+    popupListforWPD: GDllForms[];
+    popupListforCLS: GDllForms[];
+    popupListforCA: GDllForms[];
     popupListforPur !: GDllForms[];
-    fiveWhyPopUpTitle: string,
-    popUp75SerialNumGridConfig: TipGridConfig<any>,
+    fiveWhyPopUpTitle: string;
+    popUp75SerialNumGridConfig: TipGridConfig<any>;
     popUp75PnGridConfig: TipGridConfig<any>;
 
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
@@ -184,8 +184,8 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         if (typePopup === 84) {
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly: true,
-                    isPreview: true,
+                    screenIsViewOnly: true;
+                    isPreview: true;
                     isRequired: (isRequired === 'T') ? true !: false;
                 }
                 this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
@@ -229,9 +229,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 }
 
                 let params: any = {
-                    popupId: typePopup,
-                    screenIsViewOnly: true,
-                    isPreview: true,
+                    popupId: typePopup;
+                    screenIsViewOnly: true;
+                    isPreview: true;
                     isRequired:         (isRequired === 'T' || isRequired === true),
                     additionalParams: additionalParams
                 }  

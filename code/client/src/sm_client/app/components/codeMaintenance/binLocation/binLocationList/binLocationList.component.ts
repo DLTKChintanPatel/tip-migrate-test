@@ -30,14 +30,14 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 })
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {
-    binLocationListService: BinLocationListService,
-    binLocationGridContainer: string,
-    binLocationListGridGenericName: string,
+    binLocationListService: BinLocationListService;
+    binLocationGridContainer: string;
+    binLocationListGridGenericName: string;
     binLocationListGridData: GBinLocationCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    binLocationGridConfig: TipGridConfig<any>,
-    binLocationGridHelper: GridHelper,
-    domain: BinLocationDomain,
+    binLocationGridConfig: TipGridConfig<any>;
+    binLocationGridHelper: GridHelper;
+    domain: BinLocationDomain;
     binLocationGridDataSource: any;
 
     constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

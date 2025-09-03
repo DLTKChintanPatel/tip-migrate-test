@@ -6,8 +6,8 @@
 /*
 import {TransactionLogList} from './transactionLogList.component';
 
-  name: "app.accesscontrol.transactionlog.transactionloglist",
-  url: "/transactionloglist",
+  name: "app.accesscontrol.transactionlog.transactionloglist";
+  url: "/transactionloglist";
   component: TransactionLogList
 };*/
 

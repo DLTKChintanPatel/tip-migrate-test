@@ -26,14 +26,14 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    ipCommonCriteriaReviewService: IpCommonCriteriaReviewService,
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
-    isDataModified: boolean,
-    dataLoading: boolean,
-    critRecord: any,
-    dateApproved: string,
-    dateCompleted: string,
-    isScreenReadOnly: boolean,
+    ipCommonCriteriaReviewService: IpCommonCriteriaReviewService;
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
+    isDataModified: boolean;
+    dataLoading: boolean;
+    critRecord: any;
+    dateApproved: string;
+    dateCompleted: string;
+    isScreenReadOnly: boolean;
     reviewComment: string;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;

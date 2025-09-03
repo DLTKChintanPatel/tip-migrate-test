@@ -24,11 +24,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],  })
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeQueryService: MDCategoryCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MDCategoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    mdCategoryCodeQueryService: MDCategoryCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MDCategoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

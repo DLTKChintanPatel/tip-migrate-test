@@ -21,10 +21,10 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     ]    
   })
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    moduleType: string,
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    moduleType: string;
     templateFindFormDataField: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 

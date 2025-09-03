@@ -6,8 +6,8 @@
 /*
 import {TmSkillClassificationQuery} from './tmSkillClassificationQuery.component';
 
-  name: "app.codemaintenance.tmskillclassification.tmskillclassificationquery",
-  url: "/tmskillclassificationquery",
+  name: "app.codemaintenance.tmskillclassification.tmskillclassificationquery";
+  url: "/tmskillclassificationquery";
   component: TmSkillClassificationQuery
 };*/
 

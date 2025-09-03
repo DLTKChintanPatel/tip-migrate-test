@@ -6,8 +6,8 @@
 /*
 import { SnParamsTestInspection } from "./snParamsTestInspection.component";
 
-    name: "app.snparams.snparamstestinspection",
-    url: "/snparamstestinspection",
+    name: "app.snparams.snparamstestinspection";
+    url: "/snparamstestinspection";
     component: SnParamsTestInspection
 };*/
 

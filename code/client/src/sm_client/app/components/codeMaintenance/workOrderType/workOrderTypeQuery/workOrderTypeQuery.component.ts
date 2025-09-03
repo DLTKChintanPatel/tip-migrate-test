@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeQueryService: WorkOrderTypeQueryService,
-    angularDataService: AngularDataService,
-    domain: WorkOrderTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    workOrderTypeQueryService: WorkOrderTypeQueryService;
+    angularDataService: AngularDataService;
+    domain: WorkOrderTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -56,8 +56,8 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            usingChildren: false,
-            workOrderType: "",
+            usingChildren: false;
+            workOrderType: "";
             workOrderTypeDesc: ""
         };
         this.domain.active = true;

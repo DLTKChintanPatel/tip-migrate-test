@@ -6,8 +6,8 @@
 /*
 import { IpInspectListComponent } from "./ipInspectList.component";
 
-  name: "app.ipinspect.ipinspectlist",
-  url: "/ipinspectlist",
+  name: "app.ipinspect.ipinspectlist";
+  url: "/ipinspectlist";
   component: IpInspectListComponent,
   params: {
     "data": null

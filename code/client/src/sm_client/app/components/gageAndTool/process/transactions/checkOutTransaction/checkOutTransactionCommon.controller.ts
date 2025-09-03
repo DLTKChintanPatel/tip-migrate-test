@@ -19,16 +19,16 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     providedIn: 'root'
 })
 export class CheckOutTransactionCommonController extends BaseComponentController {
-    currentSelectedRecord: GtTransUseInfoObj,
-    messageDialogBoxService: MessageDialogBoxService,
-    toolNumbers: string[],
+    currentSelectedRecord: GtTransUseInfoObj;
+    messageDialogBoxService: MessageDialogBoxService;
+    toolNumbers: string[];
     treeNodesByToolNum: Map<string, GtTransUseInfoObj>;
     childList: Map<string, GtTransUseInfoObj[]>;
-    parentIdExpr: string,
-    currentSelectedKey: string,
-    treeListConfig: TipTreeListConfig<GtTransUseInfoObj>,
-    currentCustomerFindFormField: string,
-    partNumberList: string[],
+    parentIdExpr: string;
+    currentSelectedKey: string;
+    treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
+    currentCustomerFindFormField: string;
+    partNumberList: string[];
     partNumberInfoList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
@@ -349,7 +349,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     showWarningMessage(message: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(this.getVariMessage(message); MESSAGE_DIALOG_BOX.OK);
     }
 
     fieldReadOnly(): boolean {

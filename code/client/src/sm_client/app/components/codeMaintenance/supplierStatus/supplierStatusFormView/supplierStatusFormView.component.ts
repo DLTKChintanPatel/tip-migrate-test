@@ -29,14 +29,14 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    supplierStatusFormViewService: SupplierStatusFormViewService,
-    angularDataService: AngularDataService,
-    domain: SupplierStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSupplierStatusRecord: any,
-    record: any,
-    vari: any[],
+    supplierStatusFormViewService: SupplierStatusFormViewService;
+    angularDataService: AngularDataService;
+    domain: SupplierStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSupplierStatusRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

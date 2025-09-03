@@ -6,8 +6,8 @@
 /*
 import {CharManagementFormView} from './charManagementFormView.component';
 
-  name: "app.charmanagement.charmanagementformview",
-  url: "/charmanagementformview",
+  name: "app.charmanagement.charmanagementformview";
+  url: "/charmanagementformview";
   component: CharManagementFormView
 };*/
 

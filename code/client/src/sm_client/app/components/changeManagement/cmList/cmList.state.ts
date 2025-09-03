@@ -6,8 +6,8 @@
 /*
 import { CmListComponent } from "./cmList.component";
 
-  name: "app.changemanagement.cmlist",
-  url: "/cmlist",
+  name: "app.changemanagement.cmlist";
+  url: "/cmlist";
   component: CmListComponent,
   params: {
     "data": null

@@ -14,54 +14,54 @@ export type ProcessCodeDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' |'CANCE
 })
 
 export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    mapSource: any[],
-    active: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    mapSource: any[];
+    active: boolean;
     queryData: {
-        processCode: string,
-        processDesc: string,
-        appliesToAm: boolean,
-        appliesToCa: boolean,
-        appliesToIp: boolean,
-        appliesToNcCreate: boolean,
-        appliesToNcIdent: boolean,
-        appliesToSr: boolean,
-        customerApproval: boolean,
-        processCategory: string,
-        processIntS: string,
-        processIntSRev: string,
-        processSRev: string,
-        processSpec: string,
-        specialProcess: string,
+        processCode: string;
+        processDesc: string;
+        appliesToAm: boolean;
+        appliesToCa: boolean;
+        appliesToIp: boolean;
+        appliesToNcCreate: boolean;
+        appliesToNcIdent: boolean;
+        appliesToSr: boolean;
+        customerApproval: boolean;
+        processCategory: string;
+        processIntS: string;
+        processIntSRev: string;
+        processSRev: string;
+        processSpec: string;
+        specialProcess: string;
         usingChildren: boolean
     };
     userData: {
-        processCode: string,
-        processDesc: string,
-        appliesToAm: boolean,
-        appliesToCa: boolean,
-        appliesToIp: boolean,
-        appliesToNcCreate: boolean,
-        appliesToNcIdent: boolean,
-        appliesToSr: boolean,
-        customerApproval: boolean,
-        processCategory: string,
-        processIntS: string,
-        processIntSRev: string,
-        processSRev: string,
-        processSpec: string,
-        specialProcess: string,
+        processCode: string;
+        processDesc: string;
+        appliesToAm: boolean;
+        appliesToCa: boolean;
+        appliesToIp: boolean;
+        appliesToNcCreate: boolean;
+        appliesToNcIdent: boolean;
+        appliesToSr: boolean;
+        customerApproval: boolean;
+        processCategory: string;
+        processIntS: string;
+        processIntSRev: string;
+        processSRev: string;
+        processSpec: string;
+        specialProcess: string;
         usingChildren: boolean
     };
     originalGridData: (GProcessCode)[],
-    gridSettings: any,
+    gridSettings: any;
     gridDataResults: (GProcessCode)[],
-    currentRecordIndex: number,
-    currentSelectedRecord: GProcessCode,
-    businessUnit: string,
-    viewOnly: boolean,
+    currentRecordIndex: number;
+    currentSelectedRecord: GProcessCode;
+    businessUnit: string;
+    viewOnly: boolean;
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -97,39 +97,39 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         this.mapSource = [];
         this.active = true;
         this.queryData ={
-            processCode: null,
-            processDesc: null,
-            appliesToAm: null,
-            appliesToCa: null,
-            appliesToIp: null,
-            appliesToNcCreate: null,
-            appliesToNcIdent: null,
-            appliesToSr: null,
-            customerApproval: null,
-            processCategory: null,
-            processIntS: null,
-            processIntSRev: null,
-            processSRev: null,
-            processSpec: null,
-            specialProcess: null,
+            processCode: null;
+            processDesc: null;
+            appliesToAm: null;
+            appliesToCa: null;
+            appliesToIp: null;
+            appliesToNcCreate: null;
+            appliesToNcIdent: null;
+            appliesToSr: null;
+            customerApproval: null;
+            processCategory: null;
+            processIntS: null;
+            processIntSRev: null;
+            processSRev: null;
+            processSpec: null;
+            specialProcess: null;
             usingChildren: false
         };
         this.userData ={
-            processCode: null,
-            processDesc: null,
-            appliesToAm: null,
-            appliesToCa: null,
-            appliesToIp: null,
-            appliesToNcCreate: null,
-            appliesToNcIdent: null,
-            appliesToSr: null,
-            customerApproval: null,
-            processCategory: null,
-            processIntS: null,
-            processIntSRev: null,
-            processSRev: null,
-            processSpec: null,
-            specialProcess: null,
+            processCode: null;
+            processDesc: null;
+            appliesToAm: null;
+            appliesToCa: null;
+            appliesToIp: null;
+            appliesToNcCreate: null;
+            appliesToNcIdent: null;
+            appliesToSr: null;
+            customerApproval: null;
+            processCategory: null;
+            processIntS: null;
+            processIntSRev: null;
+            processSRev: null;
+            processSpec: null;
+            specialProcess: null;
             usingChildren: false
         };
         this.recordEdited = false;

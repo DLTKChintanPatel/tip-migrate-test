@@ -14,27 +14,27 @@ export class TmEscalationListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'tmEscalationListGrid1',
-            alignment: 'center',
-            dataField: 'skillLevel',
+            alignment: 'center';
+            dataField: 'skillLevel';
             caption: lang['SKILL_LEVEL']
         },
         {
 				"id": 'tmEscalationListGrid2',
-            alignment: 'center',
-            dataField: 'loginid',
+            alignment: 'center';
+            dataField: 'loginid';
             caption: lang['LOGIN_ID']
         },
         {
 				"id": 'tmEscalationListGrid3',
-            alignment: 'center',
-            dataField: 'nextEscDate',
+            alignment: 'center';
+            dataField: 'nextEscDate';
             dataType !: 'date';
             caption: lang['DATE_NEXT_ESCALATION_DUE']
         },
         {
 				"id": 'tmEscalationListGrid4',
-            alignment: 'center',
-            dataField: 'lastEscLoginid',
+            alignment: 'center';
+            dataField: 'lastEscLoginid';
             caption: lang['LAST_ESCALATION_ID']
         }
         ]

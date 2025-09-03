@@ -40,8 +40,8 @@ import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
 
 export type StateTransitionInfo = {
-    leavingState: string,
-    goingToState: string,
+    leavingState: string;
+    goingToState: string;
     goingToStateParams: any
 }
 export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
@@ -52,35 +52,35 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
-    vari: any,
-    userData: UserData,
-    messageHandler: any,
-    stateTransitionList: string[],
-    stateToList: string[],
+    vari: any;
+    userData: UserData;
+    messageHandler: any;
+    stateTransitionList: string[];
+    stateToList: string[];
     selectBoxInstance: {};
     selectedGridLayoutConfig: {};
     configListMap: {};
     securityGroups: {};
-    gridConfigList: any,
-    enums: Enums,
+    gridConfigList: any;
+    enums: Enums;
     unloadHandler: () => void;
     beforeunloadHandler: () => void;
-    hasLanguageLoadedForUnAuthenticated: any,
-    locale: any,
-    language: any,
-    config: any,
-    tempLayoutArray: any,
-    warningMessage: any,
+    hasLanguageLoadedForUnAuthenticated: any;
+    locale: any;
+    language: any;
+    config: any;
+    tempLayoutArray: any;
+    warningMessage: any;
     lang: any;
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
-    supplierRestrictionObj: SupplierRestrictionObj,
-    lookUpMap: any,
-    workOrderStatusList: any,
-    workOrderStatusListWithEmptyString: any,
-    appDomain: AppDomain,
-    angularDataService: AngularDataService,
+    supplierRestrictionObj: SupplierRestrictionObj;
+    lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
+    appDomain: AppDomain;
+    angularDataService: AngularDataService;
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, private router: Router) {
@@ -555,7 +555,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer], {});
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer]; {});
     }
 
     onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
@@ -1301,7 +1301,7 @@ class BaseComponentController {
                 while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
                     if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
                         let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
-                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                        warningMessage = warningMessage.replace(/%1%/g; currentStepOrder)
                             .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
                         warningMessages.push(warningMessage);
                     }
@@ -1322,7 +1322,7 @@ class BaseComponentController {
         for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
-        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage); this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     checkWorkOrderNotOpen(workOrder) {
@@ -1364,7 +1364,7 @@ class BaseComponentController {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
@@ -1397,7 +1397,7 @@ class BaseComponentController {
         this.tempLayoutArray = allSections;
         for (let j = 0; j < this.tempLayoutArray.length; j++) {
             if (this.tempLayoutArray[j]) {
-                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = this.tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         this.lookUpMap[temp[i].id] = temp[i];
                     }
@@ -1905,13 +1905,13 @@ class BaseComponentController {
     }
 
     /**
-     * Update DM_WHERE_USED data when no attachments are updated, but some associated fields are updated. E.g!: partAssetNum (rskRecord.rskPn);
+     * Update DM_WHERE_USED data when no attachments are updated; but some associated fields are updated. E.g!: partAssetNum (rskRecord.rskPn);
      */
     async applyDmWhereUsedChanges(businessUnit: string, moduleType: string, seqSuppNum: string | number,
         prevSeqSuppNum: string | number, partAssetNum: string): Promise<void> {
         let params : DmWhereUsedChangeRequestDTO = {
-            businessUnit: businessUnit,
-            moduleType: moduleType,
+            businessUnit: businessUnit;
+            moduleType: moduleType;
             prevSeqSuppNum: prevSeqSuppNum?.toString(),
             seqSuppNum: seqSuppNum?.toString(),
             partAssetNum: partAssetNum
@@ -1951,7 +1951,7 @@ class BaseComponentController {
             }
         }
 
-        sourceSerialList.splice(0, sourceSerialList.length, ...validSerialList);
+        sourceSerialList.splice(0; sourceSerialList.length, ...validSerialList);
 
         if (supressedSerialList.length > 0 ) {
             let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
@@ -2079,8 +2079,8 @@ class BaseComponentController {
         messageDialogBoxService
     } = {
         "showPromptIfLockedInOtherSession": true,
-        handleLockInOtherSession: null,
-        onClickOkInPrompt: null,
+        handleLockInOtherSession: null;
+        onClickOkInPrompt: null;
         messageDialogBoxService: null
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)

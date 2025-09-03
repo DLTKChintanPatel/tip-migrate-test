@@ -6,8 +6,8 @@
 /*
 import { RiMasterRelationSkipLot } from "./riMasterRelationSkipLot.component";
 
-  name: "app.rimasterrelation.rimasterrelationskiplot",
-  url: "/rimasterrelationskiplot",
+  name: "app.rimasterrelation.rimasterrelationskiplot";
+  url: "/rimasterrelationskiplot";
   component: RiMasterRelationSkipLot
 };*/
 

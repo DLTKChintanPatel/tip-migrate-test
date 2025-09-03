@@ -6,8 +6,8 @@
 /*
 import { FmeTypeNotificationsComponent } from "./fmeTypeNotifications.component";
 
-    name: 'app.fmetype.fmetypenotifications',
-    url: '/fmetypenotifications',
+    name: 'app.fmetype.fmetypenotifications';
+    url: '/fmetypenotifications';
     component: FmeTypeNotificationsComponent
 }*/
 

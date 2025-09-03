@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component";
 
-  name: "app.catype.catyperelations.catypereltaskplantemplate",
-  url: "/catypereltaskplantemplate",
+  name: "app.catype.catyperelations.catypereltaskplantemplate";
+  url: "/catypereltaskplantemplate";
   component: CaTypeRelTaskPlanTemplate
 };*/
 

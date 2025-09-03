@@ -8,8 +8,8 @@
 
 import { MdRoutingComponent } from "./mdRouting.component";
 
-  name: "app.masterdata.mdrouting",
-  url: "/mdrouting",
+  name: "app.masterdata.mdrouting";
+  url: "/mdrouting";
   component: MdRoutingComponent,
   params: {
     "accessType":               null

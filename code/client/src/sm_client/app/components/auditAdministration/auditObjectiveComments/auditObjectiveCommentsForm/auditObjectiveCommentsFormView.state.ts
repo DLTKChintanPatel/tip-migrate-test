@@ -6,8 +6,8 @@
 /*
 import {AuditObjectiveCommentsFormView} from './auditObjectiveCommentsFormView.component';
 
-  name: "app.auditobjectivecomments.auditobjectivecommentsformview",
-  url: "/auditobjectivecommentsformview",
+  name: "app.auditobjectivecomments.auditobjectivecommentsformview";
+  url: "/auditobjectivecommentsformview";
   component: AuditObjectiveCommentsFormView
 };*/
 

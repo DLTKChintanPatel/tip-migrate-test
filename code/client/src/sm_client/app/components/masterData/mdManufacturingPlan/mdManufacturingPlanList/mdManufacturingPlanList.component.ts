@@ -26,19 +26,19 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     imports: [QueryBuilderComponent, GridComponent]
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
-    domain: MdManufacturingPlanDomain,
-    mdManufacturingPlanListService: MdManufacturingPlanListService,
-    angularDataService: AngularDataService,
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: any,
-    queryArg: any,
-    valsrc: any,
-    colsrc: any,
+    domain: MdManufacturingPlanDomain;
+    mdManufacturingPlanListService: MdManufacturingPlanListService;
+    angularDataService: AngularDataService;
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: any;
+    queryArg: any;
+    valsrc: any;
+    colsrc: any;
     mfgPlanGridListHelper: GridHelper;
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
     mdManufacturingPlanComponent !: MdManufacturingPlanComponent;
-    mapSource: DataSource,
+    mapSource: DataSource;
     filter: any = null;
     sortOptions: any = null;
 

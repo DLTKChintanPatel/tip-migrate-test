@@ -6,8 +6,8 @@
 /*
 import {ApqProcessReportTypeBodyAndClosing} from "./apqProcessReportTypeBodyAndClosing.component";
 
-    name: "app.apqprocessreporttype.apqprocessreporttypebodyandclosing",
-    url: "/apqprocessreporttypebodyandclosing",
+    name: "app.apqprocessreporttype.apqprocessreporttypebodyandclosing";
+    url: "/apqprocessreporttypebodyandclosing";
     component: ApqProcessReportTypeBodyAndClosing
 };*/
 

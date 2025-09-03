@@ -26,15 +26,15 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 })
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    isTraceableRecord: boolean,
-    riPrintSerialLabelData: any[],
-    selectedSerialList: any[],
-    riPrintSerialLabelGridConfig: TipGridConfig<any>,
+    isTraceableRecord: boolean;
+    riPrintSerialLabelData: any[];
+    selectedSerialList: any[];
+    riPrintSerialLabelGridConfig: TipGridConfig<any>;
     form: any = {};
-    completeLabelCount: number,
-    riPrintSerialLabelGridContainer: string,
-    riPrintSerialLabelGenericName: string,
-    RITraceableResultGridContainer: string,
+    completeLabelCount: number;
+    riPrintSerialLabelGridContainer: string;
+    riPrintSerialLabelGenericName: string;
+    RITraceableResultGridContainer: string;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riqtyperlabelmodal', { static: false }) riqtyperlabelmodal: ElementRef;
@@ -228,7 +228,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     createCsv () {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-                name: 'ri/downloadCSV',
+                name: 'ri/downloadCSV';
                 fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
         });
     }

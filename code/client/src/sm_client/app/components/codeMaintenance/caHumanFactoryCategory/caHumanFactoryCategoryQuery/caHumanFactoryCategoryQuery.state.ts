@@ -6,8 +6,8 @@
 /*
 import {CaHumanFactoryCategoryQuery} from './caHumanFactoryCategoryQuery.component';
 
-  name: "app.cahumanfactorycategory.cahumanfactorycategoryquery",
-  url: "/cahumanfactorycategoryquery",
+  name: "app.cahumanfactorycategory.cahumanfactorycategoryquery";
+  url: "/cahumanfactorycategoryquery";
   component: CaHumanFactoryCategoryQuery
 };*/
 

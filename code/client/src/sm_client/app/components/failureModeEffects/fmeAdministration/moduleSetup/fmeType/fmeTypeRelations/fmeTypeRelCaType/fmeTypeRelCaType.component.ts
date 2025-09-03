@@ -35,19 +35,19 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {
 
-    domain: FmeTypeDomain,
-    relationService: FmeTypeRelCaTypeService,
-    selectedRelationIndex: number,
-    selectedRelation: FmeTypeCaTypeRel,
-    selectedRelationOriginalData: FmeTypeCaTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    gridData: ExtendedFmeTypeCaTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<FmeTypeCaTypeRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: FmeTypeDomain;
+    relationService: FmeTypeRelCaTypeService;
+    selectedRelationIndex: number;
+    selectedRelation: FmeTypeCaTypeRel;
+    selectedRelationOriginalData: FmeTypeCaTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    gridData: ExtendedFmeTypeCaTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<FmeTypeCaTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     caTypeList: CaType[];
     @ViewChild("fmeTypeRelCaTypeGrid") dataGrid: GridComponent;
 

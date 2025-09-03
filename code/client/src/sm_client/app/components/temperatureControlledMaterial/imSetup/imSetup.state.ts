@@ -6,8 +6,8 @@
 /*
 import {ImSetup} from './imSetup.component';
 
-    name: "app.imsetup",
-    url: "/imsetup",
+    name: "app.imsetup";
+    url: "/imsetup";
     component: ImSetup,
     abstract: true
 };*/

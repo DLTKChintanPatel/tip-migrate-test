@@ -21,15 +21,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements AfterViewInit {
-    dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
-    domain: DmDepartmentToApprovalRelationDomain,
-    angularDataService: AngularDataService,
-    vari: anyarray,
+    dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
+    domain: DmDepartmentToApprovalRelationDomain;
+    angularDataService: AngularDataService;
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<GDepartments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
-        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain,
+        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
 

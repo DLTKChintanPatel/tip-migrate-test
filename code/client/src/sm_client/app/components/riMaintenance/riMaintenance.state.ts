@@ -6,8 +6,8 @@
 /*
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 
-  name: "app.rimaintenance",
-  url: "/rimaintenance",
+  name: "app.rimaintenance";
+  url: "/rimaintenance";
   component: RiMaintenanceComponent,
   abstract: true
 };*/

@@ -6,8 +6,8 @@
 /*
 import { TraceableResult } from "src/sm_client/app/components/receivingInspection/receivingInspectionResult/traceableResult/traceableResult.component";
 
-  name: "app.riparameters.uiconfiguration.traceableresult",
-  url: "/traceableresult",
+  name: "app.riparameters.uiconfiguration.traceableresult";
+  url: "/traceableresult";
   component: TraceableResult
 };*/
 

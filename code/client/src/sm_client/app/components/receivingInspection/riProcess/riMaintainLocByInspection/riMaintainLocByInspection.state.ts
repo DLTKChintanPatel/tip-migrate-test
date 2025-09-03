@@ -6,8 +6,8 @@
 /*
 import {RiMaintainLocByInspection} from './riMaintainLocByInspection.component';
 
-  name: "app.rimaintainlocbyinspection",
-  url: "/rimaintainlocbyinspection",
+  name: "app.rimaintainlocbyinspection";
+  url: "/rimaintainlocbyinspection";
   component: RiMaintainLocByInspection,
   abstract: true
 };*/

@@ -17,22 +17,22 @@ export type DmVoidDocumentDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmVoidDocumentDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (DmDocument) [],
-    recordEdited: boolean,
-    currentSelectedRecord: DmDocument,
+    recordEdited: boolean;
+    currentSelectedRecord: DmDocument;
     originalGridData: (DmDocument) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    dmTypeCodeList: DmType[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    dmTypeCodeList: DmType[];
     dmTypeList: string[];
     
     toggleBtns: string[];
@@ -82,11 +82,11 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -193,12 +193,12 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             selectedStatus: [ "WE", "WA", "WR" ]
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             selectedStatus: [ "WE", "WA", "WR" ]
         };

@@ -28,8 +28,8 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FindFormGWorkOrderOperationStepsDTO[]>();
     multiSelect: boolean = false;
-    findFormData: WorkOrderOperationStepsFindFormType,
-    userData: any,
+    findFormData: WorkOrderOperationStepsFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

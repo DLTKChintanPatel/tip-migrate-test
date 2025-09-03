@@ -16,7 +16,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 @Component({
     selector: 'tc-manage-indenture-routing',
     templateUrl: './tcManageIndentureRouting.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -25,10 +25,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRoutingService !: TcManageIndentureRoutingService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<WorkOrderOperationsResponseDTO>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<WorkOrderOperationsResponseDTO>;
+    gridHelper: GridHelper;
     traceableConfigRoutingList: WorkOrderOperationsResponseDTO[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

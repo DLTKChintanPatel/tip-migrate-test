@@ -18,7 +18,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 @Component({
 	selector: 'device-approval',
     templateUrl: './deviceApproval.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -26,29 +26,29 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    selectedUpperLevel: any,
-    deviceApproved: boolean,
-    isSerialized: boolean,
-    approveDeviceHistoryButtonDisabled: boolean,
-    isCheckOpenNC: boolean,
-    isCheckClosedNonAcceptedDispoNC: boolean,
-    preventMessageDeviceAppr: string,
-    snSetupObj: any,
-    deviceApprHistGridContainer: string,
-    deviceApprHistGridData: any[],
-    upperLevelIndex: number,
-    exceptionTxt: any,
-    hasItemMasterWarningVisited: boolean,
-    hasOpenNcWarningVisited: boolean,
-    hasUnacceptedNcDispWarningVisited: boolean,
-    hasUnacceptedRecDispWarningVisited: boolean,
-    hasUnacceptedIpDispWarningVisited: boolean,
-    warningMessageDeviceAppr: string,
-    approveDeviceHistoryButtonLabel: string,
-    useDeviceHistoryRecordsOnly: boolean,
-    exceptionResponse: any,
-    ulPartNumber: string,
-    warningMessageYesNo: string,
+    selectedUpperLevel: any;
+    deviceApproved: boolean;
+    isSerialized: boolean;
+    approveDeviceHistoryButtonDisabled: boolean;
+    isCheckOpenNC: boolean;
+    isCheckClosedNonAcceptedDispoNC: boolean;
+    preventMessageDeviceAppr: string;
+    snSetupObj: any;
+    deviceApprHistGridContainer: string;
+    deviceApprHistGridData: any[];
+    upperLevelIndex: number;
+    exceptionTxt: any;
+    hasItemMasterWarningVisited: boolean;
+    hasOpenNcWarningVisited: boolean;
+    hasUnacceptedNcDispWarningVisited: boolean;
+    hasUnacceptedRecDispWarningVisited: boolean;
+    hasUnacceptedIpDispWarningVisited: boolean;
+    warningMessageDeviceAppr: string;
+    approveDeviceHistoryButtonLabel: string;
+    useDeviceHistoryRecordsOnly: boolean;
+    exceptionResponse: any;
+    ulPartNumber: string;
+    warningMessageYesNo: string;
     deviceApprHistGridConfig: TipGridConfig<any>;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
@@ -377,7 +377,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         };
         gridConfig.height = 400;
         
-        // gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
+        // gridConfig.stateStoring = initGridStateStoring( self.Scope; self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
         // gridConfig['onToolbarPreparing'] = (e) => {
         //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         // }

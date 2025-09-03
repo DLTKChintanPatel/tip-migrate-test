@@ -19,35 +19,35 @@ export type ApqTypeDomainEventTypes =
     providedIn: 'root'
   })
 export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    dataToConvert: string[],
-    localizationService: LocalizationService,
-    saveDataWarningModalActive: boolean,
-    recordEdited: boolean,
-    newRecord: boolean,
-    relationDataEdited: boolean,
-    saveDataDisable: boolean,
-    isScreenReadOnly: boolean,
-    savedIsScreenReadOnly: boolean,
-    isCommentsUpdated: boolean,
-    comments: string,
-    currentRecordIndex: number,
-    currentSelectedRecord: ApqType | ApqTypeHist,
-    currentSelectedRecordOriginalData: ApqType | ApqTypeHist,
-    apqTypeGridOriginalData: ApqType[] | ApqTypeHist[],
-    apqTypeGridData: ApqType[] | ApqTypeHist[],
-    apqTypeGridResults: ApqType[] | ApqTypeHist[],
-    savedCurrentRecordIndex: number,
-    savedCurrentSelectedRecord: ApqType | ApqTypeHist,
-    savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[],
-    savedApqTypeGridData: ApqType[] | ApqTypeHist[],
-    savedApqTypeGridResults: ApqType[] | ApqTypeHist[],
-    showHistory: boolean,
-    mapSource: any,
-    timeOfDayWarn: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    businessUnit: string,
-    gridSettings: any,
-    dataGrid: any,
+    dataToConvert: string[];
+    localizationService: LocalizationService;
+    saveDataWarningModalActive: boolean;
+    recordEdited: boolean;
+    newRecord: boolean;
+    relationDataEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    isCommentsUpdated: boolean;
+    comments: string;
+    currentRecordIndex: number;
+    currentSelectedRecord: ApqType | ApqTypeHist;
+    currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
+    apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    apqTypeGridData: ApqType[] | ApqTypeHist[];
+    apqTypeGridResults: ApqType[] | ApqTypeHist[];
+    savedCurrentRecordIndex: number;
+    savedCurrentSelectedRecord: ApqType | ApqTypeHist;
+    savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
+    showHistory: boolean;
+    mapSource: any;
+    timeOfDayWarn: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    businessUnit: string;
+    gridSettings: any;
+    dataGrid: any;
     apqTypeGridDataSource: TipGridDataSource<any>;
 
     constructor () {

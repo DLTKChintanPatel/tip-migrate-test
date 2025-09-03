@@ -31,16 +31,16 @@ import * as lodash from 'lodash';
         GridComponent,        FormsModule
     ],  })
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeListService: FindingCodeListService,
-    findingCodeListGridContainer: string,
-    findingCodeListGenericName: string,
-    originalGridData: any[],
-    originalGridDataSource: TipGridDataSource<any>,
-    domain: FindingCodeDomain,
-    findingCodeListGridConfig: TipGridConfig<any>,
-    findingCodeGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
+    findingCodeListService: FindingCodeListService;
+    findingCodeListGridContainer: string;
+    findingCodeListGenericName: string;
+    originalGridData: any[];
+    originalGridDataSource: TipGridDataSource<any>;
+    domain: FindingCodeDomain;
+    findingCodeListGridConfig: TipGridConfig<any>;
+    findingCodeGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

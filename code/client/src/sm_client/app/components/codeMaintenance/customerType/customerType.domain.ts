@@ -14,29 +14,29 @@ export type DomainEventTypes = 'CUSTOMER_TYPE_RECORD_CHANGED' | 'SAVE_CUSTOMER_T
 })
 
 export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean,
-    newRecord: boolean,
-    currentRecordIndex: number,
-    currentSelectedRecord: ChCustomerType,
+    recordEdited: boolean;
+    newRecord: boolean;
+    currentRecordIndex: number;
+    currentSelectedRecord: ChCustomerType;
     originalGridData: (ChCustomerType)[],
     originalGridDataResults: (ChCustomerType)[],
-    isScreenReadOnly: boolean,
+    isScreenReadOnly: boolean;
     queryData: {
-        active: boolean,
-        usingChildren: boolean,
-        customerType: string,
+        active: boolean;
+        usingChildren: boolean;
+        customerType: string;
         customerTypeDesc: string
     }
     userData: {
-        active: boolean,
-        usingChildren: boolean,
-        customerType: string,
+        active: boolean;
+        usingChildren: boolean;
+        customerType: string;
         customerTypeDesc: string
     };
-    businessUnit: string,
-    saveDataDisable: boolean,
-    mapSource: any,
-    gridSettings: any,
+    businessUnit: string;
+    saveDataDisable: boolean;
+    mapSource: any;
+    gridSettings: any;
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -53,15 +53,15 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            customerType: "",
+            active: true;
+            usingChildren: false;
+            customerType: "";
             customerTypeDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            customerType: "",
+            active: true;
+            usingChildren: false;
+            customerType: "";
             customerTypeDesc: ""
         };
     }

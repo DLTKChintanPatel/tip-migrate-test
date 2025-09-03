@@ -6,8 +6,8 @@
 /*
 import { ChIntegrationComponent } from "./chIntegration.component";
 
-    name: 'app.chtype.chintegration',
-    url: '/chintegration',
+    name: 'app.chtype.chintegration';
+    url: '/chintegration';
     component: ChIntegrationComponent
 }*/
 

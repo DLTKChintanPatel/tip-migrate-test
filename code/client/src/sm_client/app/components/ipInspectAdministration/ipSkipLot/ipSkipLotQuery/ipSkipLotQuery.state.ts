@@ -6,8 +6,8 @@
 /*
 import { IpSkipLotQuery } from './ipSkipLotQuery.component';
 
-    name: "app.ipskiplot.ipskiplotquery",
-    url: "/ipskiplotquery",
+    name: "app.ipskiplot.ipskiplotquery";
+    url: "/ipskiplotquery";
     component: IpSkipLotQuery
 }*/
 

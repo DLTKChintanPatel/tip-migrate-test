@@ -6,8 +6,8 @@
 /*
 import {TmEscalationQuery} from './tmEscalationQuery.component';
 
-  name: "app.tmescalation.tmescalationquery",
-  url: "/tmescalationquery",
+  name: "app.tmescalation.tmescalationquery";
+  url: "/tmescalationquery";
   component: TmEscalationQuery
 };*/
 

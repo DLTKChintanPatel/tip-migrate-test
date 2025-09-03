@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {
-    recordLockListService: RecordLockListService,
-    angularDataService: AngularDataService,
-    domain: RecordLockDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    recordLockListGridContainer: string,
-    recordLockListGridGenericName: string,
-    currentRecordLockGridResults: any[],
-    recordLockGridConfig: TipGridConfig<any>,
-    recordLockGridDataSource: TipGridDataSource<any>,
+    recordLockListService: RecordLockListService;
+    angularDataService: AngularDataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    recordLockListGridContainer: string;
+    recordLockListGridGenericName: string;
+    currentRecordLockGridResults: any[];
+    recordLockGridConfig: TipGridConfig<any>;
+    recordLockGridDataSource: TipGridDataSource<any>;
     recordLockGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -125,7 +125,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.recordLockGridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.recordLockGridDataSource.applyFilterAndSortingChanges(e.component, {

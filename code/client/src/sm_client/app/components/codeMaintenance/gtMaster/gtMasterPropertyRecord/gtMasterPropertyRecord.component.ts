@@ -47,19 +47,19 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     ]
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    validationTypes: string[],
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsContractView: TipUiSortableOptions,
-    sortableOptionsInventoryView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    contractView: TipQaUiElement[],
-    inventoryView: TipQaUiElement[],
-    receiving: boolean,
-    isStatusViewOnly: boolean,
-    dataLoading: boolean,
+    stateName: string;
+    validationTypes: string[];
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsContractView: TipUiSortableOptions;
+    sortableOptionsInventoryView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    contractView: TipQaUiElement[];
+    inventoryView: TipQaUiElement[];
+    receiving: boolean;
+    isStatusViewOnly: boolean;
+    dataLoading: boolean;
     goingToStateWithoutSaving: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -494,7 +494,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             for (let i = 0; i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

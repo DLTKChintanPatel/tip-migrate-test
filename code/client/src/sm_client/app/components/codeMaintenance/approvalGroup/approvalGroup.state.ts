@@ -6,8 +6,8 @@
 /*
 import { ApprovalGroupComponent } from "./approvalGroup.component";
 
-  name: "app.approvalgroup",
-  url: "/approvalgroup",
+  name: "app.approvalgroup";
+  url: "/approvalgroup";
   component: ApprovalGroupComponent,
   abstract: true
 };*/

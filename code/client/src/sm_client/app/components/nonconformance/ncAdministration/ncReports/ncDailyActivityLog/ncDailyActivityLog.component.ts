@@ -44,11 +44,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]    
   })
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncDailyActivityLogService: NcDailyActivityLogService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncDailyActivityLogService: NcDailyActivityLogService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
@@ -84,8 +84,8 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         this.contractFindFormComponent.componentSetter(element);
     }
 
-    record: NCDailyActivityLogRequestDTO,
-    partNumberMRUValues: string[],
+    record: NCDailyActivityLogRequestDTO;
+    partNumberMRUValues: string[];
     ncTypes: string[];
 
     constructor(ncDailyActivityLogService: NcDailyActivityLogService, angularDataService: AngularDataService,

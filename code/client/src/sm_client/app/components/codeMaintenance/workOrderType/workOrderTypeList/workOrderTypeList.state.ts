@@ -6,8 +6,8 @@
 /*
 import {WorkOrderTypeList} from "./workOrderTypeList.component";
 
-    name: "app.codemaintenance.workordertype.workordertypelist",
-    url: "/workordertypelist",
+    name: "app.codemaintenance.workordertype.workordertypelist";
+    url: "/workordertypelist";
     component: WorkOrderTypeList
 };*/
 

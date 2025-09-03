@@ -6,8 +6,8 @@
 /*
 import {AuditObjectiveCommentsQuery} from './auditObjectiveCommentsQuery.component';
 
-  name: "app.auditobjectivecomments.auditobjectivecommentsquery",
-  url: "/auditobjectivecommentsquery",
+  name: "app.auditobjectivecomments.auditobjectivecommentsquery";
+  url: "/auditobjectivecommentsquery";
   component: AuditObjectiveCommentsQuery
 };*/
 

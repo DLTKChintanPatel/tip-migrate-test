@@ -6,8 +6,8 @@
 /*
 import {PlanningApprovalTypeQueryComponent} from './planningApprovalTypeQuery.component';
 
-  name: 'app.planningapprovaltype.planningapprovaltypequery',
-  url: '/planningapprovaltypequery',
+  name: 'app.planningapprovaltype.planningapprovaltypequery';
+  url: '/planningapprovaltypequery';
   component: PlanningApprovalTypeQueryComponent
 };*/
 

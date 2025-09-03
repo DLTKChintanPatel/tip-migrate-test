@@ -8,8 +8,8 @@
 
 import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.component";
 
-  name: "app.assettransaction.assettransactiongridview",
-  url: "/assettransaction/assettransactiongridview",
+  name: "app.assettransaction.assettransactiongridview";
+  url: "/assettransaction/assettransactiongridview";
   component: AssetTransactionGridviewComponent
 };
 */

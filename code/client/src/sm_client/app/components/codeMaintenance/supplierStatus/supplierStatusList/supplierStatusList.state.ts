@@ -6,8 +6,8 @@
 /*
 import {SupplierStatusList} from './supplierStatusList.component';
 
-  name: "app.codemaintenance.supplierstatus.supplierstatuslist",
-  url: "/supplierstatuslist",
+  name: "app.codemaintenance.supplierstatus.supplierstatuslist";
+  url: "/supplierstatuslist";
   component: SupplierStatusList
 };*/
 

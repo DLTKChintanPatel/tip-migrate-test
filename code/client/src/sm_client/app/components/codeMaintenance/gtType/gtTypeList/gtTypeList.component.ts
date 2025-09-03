@@ -30,15 +30,15 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>,
+	stateParams: any;
+	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
 	gtTypeListGridData: ExtendedGtType[];
 	@ViewChild("gtTypeListGrid") dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<ExtendedGtType>,
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<ExtendedGtType>;
 	screenIsViewOnly: boolean;
 	
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, private gtTypeListService: GtTypeListService, gtTypeService: GtTypeService, private router: Router) {
@@ -123,7 +123,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
             superOnContentReady(e);
 			if (this.domain.originalGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-					forceSelection: true,
+					forceSelection: true;
 					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {

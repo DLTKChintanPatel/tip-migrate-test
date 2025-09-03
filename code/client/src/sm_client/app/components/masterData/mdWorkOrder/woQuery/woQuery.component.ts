@@ -32,21 +32,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
     selector: 'work-order-query',
     templateUrl: './woQuery.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    customerNumberMRUValues: string[],
-    allOpenStatusSelected: boolean,
-    toggleBtn: string,
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    customerNumberMRUValues: string[];
+    allOpenStatusSelected: boolean;
+    toggleBtn: string;
     dataObject: QueryType = {};
-    selectedWOStatusList: string[],
-    workOrderQueryResult: WorkOrderQueryResult[],
-    woFindField: string,
+    selectedWOStatusList: string[];
+    workOrderQueryResult: WorkOrderQueryResult[];
+    woFindField: string;
     workOrderStatusList: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -247,7 +247,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     initiateWorkOrderStatusList(): void {
     
-        this.selectedWOStatusList = [ "REL", "WIP"];
+        this.selectedWOStatusList = [ "REL"; "WIP"];
     }
 
     queryApply(): void {
@@ -546,7 +546,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 }
 
 type WoStatusType = {
-    key: string,
+    key: string;
     display: string;
 }
 

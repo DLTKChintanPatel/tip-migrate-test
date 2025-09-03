@@ -61,7 +61,7 @@ class TreeListHelpers {
     // bug: check ExcelJS's GitHub issues #1352 & #2218
     const properties: any = this.worksheet.properties;
     properties.outlineProperties = {
-      summaryBelow: false,
+      summaryBelow: false;
       summaryRight: false
     };
   }
@@ -80,7 +80,7 @@ class TreeListHelpers {
   }
 
   private depthDecorator(
-    data: any[] | any[],
+    data: any[] | any[];
     depth = 1, // started from depth 1
   ): any[] {
     const result: any[] = [];
@@ -100,7 +100,7 @@ class TreeListHelpers {
   }
 
   private convertToHierarchical(
-    data: any[] | any[],
+    data: any[] | any[];
     id = this.rootValue,
   ): any[] {
     const result: any[] = [];
@@ -183,7 +183,7 @@ class TreeListHelpers {
   private generateColumns(): void {
     this.worksheet.columns = this.columns.map(
       ({ caption, dataField }: Column) => ({
-        header: caption,
+        header: caption;
         key: dataField
       }),
     );
@@ -243,8 +243,8 @@ class TreeListHelpers {
       if (rowNumber > 1) {
         if (!isNullOrEmptyString(backgroundColor) && !isNullOrEmptyString(textColor)) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: backgroundColor };
           }
           row.eachCell( (cell, colNumber) => {
@@ -254,21 +254,21 @@ class TreeListHelpers {
         });
         } else if (!isNullOrEmptyString(backgroundColor)) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: backgroundColor };
           }
         } else if (!isNullOrEmptyString(textColor)) {
           if (rowNumber % 2) {
             row.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor!: { argb: 'ddebf7' };
             }
           } else {
             row.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor!: { argb: 'bdd7ee' };
             }
           }
@@ -279,14 +279,14 @@ class TreeListHelpers {
         });
         } else if (rowNumber % 2) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: 'ddebf7' };
           }
         } else {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: 'bdd7ee' };
           }
         }
@@ -302,8 +302,8 @@ class TreeListHelpers {
           let cellElement = row.getCell(key);
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor:{argb:value}
             };
           }
@@ -319,7 +319,7 @@ class TreeListHelpers {
         let rowDepth = this.depthMap.get(rowNumber) * 2;
         let indentationNumber = this.depthMap.get(rowNumber);
         cell.alignment = {
-          indent: rowDepth,
+          indent: rowDepth;
           vertical!: 'top', horizontal: 'left';
         }
         if (rowNumber > 1) {

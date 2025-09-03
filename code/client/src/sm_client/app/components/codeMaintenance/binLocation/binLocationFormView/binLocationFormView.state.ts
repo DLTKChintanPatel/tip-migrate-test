@@ -6,8 +6,8 @@
 /*
 import {BinLocationFormView} from './binLocationFormView.component';
 
-  name: "app.codemaintenance.binlocation.binlocationformview",
-  url: "/binlocationformview",
+  name: "app.codemaintenance.binlocation.binlocationformview";
+  url: "/binlocationformview";
   component: BinLocationFormView
 };*/
 

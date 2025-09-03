@@ -22,27 +22,27 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    fromState: string,
-    riMaintenanceTraceableCodesListGridContainer: string,
-    riMaintenanceTraceableCodesListGenericName: string,
-    currentTraceableCodesIndex: number,
-    commentsSaved: boolean,
-    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>,
-    origTraceableCode: any,
-    editAccessBasedOnModuleSetup: boolean,
-    firstLoad: boolean,
-    qyeryButton: boolean,
-    editedTraceableCode: any,
-    stateParams: any,
-    editableTraceableCode: any,
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<any>,
+    fromState: string;
+    riMaintenanceTraceableCodesListGridContainer: string;
+    riMaintenanceTraceableCodesListGenericName: string;
+    currentTraceableCodesIndex: number;
+    commentsSaved: boolean;
+    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>;
+    origTraceableCode: any;
+    editAccessBasedOnModuleSetup: boolean;
+    firstLoad: boolean;
+    qyeryButton: boolean;
+    editedTraceableCode: any;
+    stateParams: any;
+    editableTraceableCode: any;
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<any>;
     findFormLoaded:any;
    
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
@@ -204,7 +204,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             superOnContentReady(e);
             if (this.domain.riMaintenanceTraceableCodesListData) {
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -342,7 +342,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         } else {
 							for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                                 if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
-                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
+                                   this.domain.riMaintenanceTraceableCodesListData.splice(i; 1);
                                 }
                             }
 							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
@@ -403,7 +403,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                     } else {
                         for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                             if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
-                               this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
+                               this.domain.riMaintenanceTraceableCodesListData.splice(i; 1, data.riTransactRecord);
                             }
                         }
 
@@ -464,7 +464,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             if (this.origTraceableCode) {
                 for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.origTraceableCode.riTransactSn) {
-                       this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, this.origTraceableCode);
+                       this.domain.riMaintenanceTraceableCodesListData.splice(i; 1, this.origTraceableCode);
                     }
                 }
             } else {

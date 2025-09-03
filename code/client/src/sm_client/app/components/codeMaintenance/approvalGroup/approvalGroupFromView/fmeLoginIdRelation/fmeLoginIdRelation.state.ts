@@ -6,8 +6,8 @@
 /*
 import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.fmeloginidrelation",
-  url: "/fmeloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.fmeloginidrelation";
+  url: "/fmeloginidrelation";
   component: FmeLoginIdRelationComponent
 };*/
 

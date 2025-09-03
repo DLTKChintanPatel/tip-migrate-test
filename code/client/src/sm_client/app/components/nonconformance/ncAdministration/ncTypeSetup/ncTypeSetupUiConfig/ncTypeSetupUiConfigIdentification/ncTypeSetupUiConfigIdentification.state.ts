@@ -6,8 +6,8 @@
 /*
 import { NcIdentificationComponent } from 'src/sm_client/app/components/nonconformance/ncIdentification/ncIdentification.component';
 
-  name: "app.nctypesetup.nctypesetupuiconfig.identification",
-  url: "/identification",
+  name: "app.nctypesetup.nctypesetupuiconfig.identification";
+  url: "/identification";
   component: NcIdentificationComponent
 };*/
 

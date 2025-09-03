@@ -24,11 +24,11 @@ import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/
     ]
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
-    complaintCodeQueryService: ComplaintCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: ComplaintCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    complaintCodeQueryService: ComplaintCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: ComplaintCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
@@ -69,7 +69,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
             complaintCode !: this.domain.userData.complaintCode;
             complaintDesc !: this.domain.userData.complaintDesc;
             rStatus :       this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
         this.complaintCodeQueryService.getComplaintCodeList( params ).subscribe( data => {

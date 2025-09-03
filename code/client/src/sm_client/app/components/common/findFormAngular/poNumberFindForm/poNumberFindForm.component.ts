@@ -32,14 +32,14 @@ export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    poCustomStore: CustomStore,
+    poCustomStore: CustomStore;
     isExporting: boolean = false;
 
     poNumberMRUValues: string[] = [],
@@ -50,8 +50,8 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     partGroupMRUValues: string[] = [],
     commodityCodeMRUValues: string[] = [],
     siteCodeMRUValues: string[] = [],
-    readOnlySupplierAndSite: boolean,
-    isSupplierSiteReadOnly: boolean,
+    readOnlySupplierAndSite: boolean;
+    isSupplierSiteReadOnly: boolean;
     auxillaryDataLoaded: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

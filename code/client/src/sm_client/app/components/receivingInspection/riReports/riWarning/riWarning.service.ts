@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 
 export class RiWarningService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

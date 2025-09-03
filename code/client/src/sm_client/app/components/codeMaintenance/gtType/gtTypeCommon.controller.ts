@@ -7,8 +7,8 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
 
 export class GtTypeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: GtTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: GtTypeDomain;
     gtTypeService: GtTypeService;
 
     constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
@@ -24,7 +24,7 @@ export class GtTypeCommonController extends BaseComponentController {
     
     deleteGTType(changeSelectedRow?: Function): void {
         let params: GtTypeRequestDTO = {
-            businessUnit: this.domain.gtType.businessUnit,
+            businessUnit: this.domain.gtType.businessUnit;
             gtype: this.domain.gtType.gtype
         };
         this.gtTypeService.deleteGtType(params).subscribe(data => {

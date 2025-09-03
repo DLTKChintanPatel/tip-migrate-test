@@ -31,16 +31,16 @@ export class FactoryFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<FactoryFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FactoryFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FactoryFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GFactoryCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
     moduleType?: string;
-    isOKDisabled: boolean,
+    isOKDisabled: boolean;
     locateCode: string;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -71,48 +71,48 @@ export class FactoryFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
+                alignment: 'center';
+                dataField: 'factoryCode';
                 caption: this.lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'factoryDesc',
+                alignment: 'center';
+                dataField: 'factoryDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAm',
+                alignment: 'center';
+                dataField: 'appliesToAm';
                 caption: this.lang.APPLIES_TO_AM
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
+                alignment: 'center';
+                dataField: 'appliesToIp';
                 caption: this.lang.APPLIES_TO_IP
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRi',
+                alignment: 'center';
+                dataField: 'appliesToRi';
                 caption: this.lang.APPLIES_TO_RI
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
+                alignment: 'center';
+                dataField: 'appliesToNc';
                 caption: this.lang.APPLIES_TO_NC
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
+                alignment: 'center';
+                dataField: 'appliesToCa';
                 caption: this.lang.APPLIES_TO_CA
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToDm',
+                alignment: 'center';
+                dataField: 'appliesToDm';
                 caption: this.lang.APPLIES_TO_DM
             }
     ];

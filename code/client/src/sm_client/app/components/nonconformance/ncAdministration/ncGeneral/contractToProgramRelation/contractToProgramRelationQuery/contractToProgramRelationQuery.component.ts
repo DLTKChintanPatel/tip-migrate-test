@@ -28,11 +28,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
-    contractToProgramRelationQueryService: ContractToProgramRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ContractToProgramRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ContractToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

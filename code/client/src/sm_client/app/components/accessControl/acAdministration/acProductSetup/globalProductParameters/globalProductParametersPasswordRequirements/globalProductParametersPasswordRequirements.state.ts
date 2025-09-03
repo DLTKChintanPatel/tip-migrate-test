@@ -8,8 +8,8 @@ import {
     GlobalProductParametersPasswordRequirementsComponent
 } from "./globalProductParametersPasswordRequirements.component";
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements",
-    url: "/globalproductparameterspasswordrequirements",
+    name: "app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements";
+    url: "/globalproductparameterspasswordrequirements";
     component: GlobalProductParametersPasswordRequirementsComponent
 };*/
 

@@ -56,16 +56,16 @@ let inputElem = null;
     ]
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiSpecificCriteriaDomain,
-    riSpecificCriteriaService: RiSpecificCriteriaService,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiSpecificCriteriaDomain;
+    riSpecificCriteriaService: RiSpecificCriteriaService;
     navigationService: NavigationService;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    copyWizSiteCodeList: string[],
+    copyWizSiteCodeList: string[];
     newHeaderSiteCodeList: string[];
 	@ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(e: ManufacturerFindFormComponent) {
         this.manufacturerFindForm.componentSetter(e);
@@ -83,23 +83,23 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     @ViewChild('specCritWizDataGrid') specCritWizDataGrid: GridComponent;
     @ViewChild('newSpecCritWizDataGrid') newSpecCritWizDataGrid: GridComponent;
     @ViewChild('prevSpecCritWizDataGrid') prevSpecCritWizDataGrid: GridComponent;
-    findFormTarget: string,
-    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    specCritWizList: RiCriteria[],
-    specCritWizListGridConfig: TipGridConfig<RiCriteria>,
-    specCritWizDataGridHelper: GridHelper,
-    newSpecCritWizDataGridHelper: GridHelper,
-    prevSpecCritWizDataGridHelper: GridHelper,
-    newSpecCritGridConfig: TipGridConfig<RiCriteria>,
-    prevSpecCritGridConfig: TipGridConfig<RiCriteria>,
-    selectedCritCopyFromList: RiCriteria[],
-    prevSpecCritList: RiCriteria[],
-    showError: boolean,
+    findFormTarget: string;
+    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizList: RiCriteria[];
+    specCritWizListGridConfig: TipGridConfig<RiCriteria>;
+    specCritWizDataGridHelper: GridHelper;
+    newSpecCritWizDataGridHelper: GridHelper;
+    prevSpecCritWizDataGridHelper: GridHelper;
+    newSpecCritGridConfig: TipGridConfig<RiCriteria>;
+    prevSpecCritGridConfig: TipGridConfig<RiCriteria>;
+    selectedCritCopyFromList: RiCriteria[];
+    prevSpecCritList: RiCriteria[];
+    showError: boolean;
     uploadedCritRecord: RiCriteria;
 
     constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -174,7 +174,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     getRiPwAdmin () {
         if (!this.domain.riPwadmin || !this.domain.riPwadmin.riPwadminPk) {
             let params: pwAdminRequestDTO = {
-                loginId: this.userData.loginId,
+                loginId: this.userData.loginId;
                 businessUnit: this.userData.businessUnit
             };
             this.riSpecificCriteriaService.getRiPwAdmin(params).subscribe( data => {
@@ -245,9 +245,9 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         let recordCopy = lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
-            critRecord: recordCopy,
-            businessUnit: this.userData.businessUnit,
-            isDeleting: !isReactivating,
+            critRecord: recordCopy;
+            businessUnit: this.userData.businessUnit;
+            isDeleting: !isReactivating;
             isReactivating: isReactivating
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params).subscribe(data => {
@@ -424,7 +424,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     validateNewCritEntries() {
         this.mergeNewHeaderWithSelectedCritRows();
         let params: ValidateRiSpecCritRequestDTO = {
-            riCritList: this.selectedCritCopyFromList,
+            riCritList: this.selectedCritCopyFromList;
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.validateRiSpecCritList(params).subscribe(data =>{
@@ -485,7 +485,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
         } else {
@@ -572,7 +572,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             supplier = this.domain.newHeaderObj.supplier;
         }
         let params: SupplierNameRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             supplier: supplier
         }
         this.riSpecificCriteriaService.getSupplierName(params).subscribe(data => {

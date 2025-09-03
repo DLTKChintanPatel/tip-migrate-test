@@ -79,7 +79,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -121,71 +121,71 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         TipSfeIncompleteOperationComponent
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    performNextOperation: any,
-    inspectionProcessCodeGridContainer: string,
-    keyDataGridContainer: string,
-    currentKeyDataResults: any[],
-    traceBySerialGridContainer: string,
-    disableProcessCodeDelete: boolean,
-    findFormLoaded: any,
-    navigationService: NavigationService,
-    stateInfoService: StateInfoService,
-    disableIncludeInspectionCriteria: boolean,
-    disableIncludeDetailedManagementResult: boolean,
-    disableMeasurements: boolean,
-    isInitiating: boolean,
-    ipTraceGenericName: string,
-    gridContainer: string,
-    ipTraceGridCanEdit: boolean,
-    ipTraceGridConfig: TipGridConfig<any>,
-    adminDrawerView: any,
-    lookUpCreateElementById: any,
-    myType: any,
-    lookUpUIElementById: any,
-    customElementData: any,
-    validData: any,
-    failedOpCodeList: any[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    inspectionProcessCodeGridConfig: TipGridConfig<any>,
-    traceBySerialGridConfig: TipGridConfig<any>,
-    faiRecs: IpFirstReceipt[],
-    createFail: boolean,
-    incompleteOpCodeGridId: string,
-    zoomElement: any,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    additionalDataMessage: string,
-    ipInspectIdent: any,
-    partNumber: string,
-    numberOfSn: number,
-    serialPattern: any,
-    startSerialNum: string,
-    endSerialNum: string,
-    traceBySerialGridSelectedData: string,
-    selectedRowIndex: number,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    performNextOperation: any;
+    inspectionProcessCodeGridContainer: string;
+    keyDataGridContainer: string;
+    currentKeyDataResults: any[];
+    traceBySerialGridContainer: string;
+    disableProcessCodeDelete: boolean;
+    findFormLoaded: any;
+    navigationService: NavigationService;
+    stateInfoService: StateInfoService;
+    disableIncludeInspectionCriteria: boolean;
+    disableIncludeDetailedManagementResult: boolean;
+    disableMeasurements: boolean;
+    isInitiating: boolean;
+    ipTraceGenericName: string;
+    gridContainer: string;
+    ipTraceGridCanEdit: boolean;
+    ipTraceGridConfig: TipGridConfig<any>;
+    adminDrawerView: any;
+    lookUpCreateElementById: any;
+    myType: any;
+    lookUpUIElementById: any;
+    customElementData: any;
+    validData: any;
+    failedOpCodeList: any[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    inspectionProcessCodeGridConfig: TipGridConfig<any>;
+    traceBySerialGridConfig: TipGridConfig<any>;
+    faiRecs: IpFirstReceipt[];
+    createFail: boolean;
+    incompleteOpCodeGridId: string;
+    zoomElement: any;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    additionalDataMessage: string;
+    ipInspectIdent: any;
+    partNumber: string;
+    numberOfSn: number;
+    serialPattern: any;
+    startSerialNum: string;
+    endSerialNum: string;
+    traceBySerialGridSelectedData: string;
+    selectedRowIndex: number;
     processReport: any = {};
     customDataDivArray: any[];
 
-    disOkRemoveSerialBtn: boolean,
-    warningMessForSerial: string,
+    disOkRemoveSerialBtn: boolean;
+    warningMessForSerial: string;
     warningMessForSerialRequired: string;
 
-    keyDataList: any[],
-    currentSelectedKeyData: any,
-    currentSelectedKeyDataIndex: number,
-    keyDataModified: boolean,
-    firstKeyResultLoad: boolean,
-    keyDataMapSource: DataSource,
-    keyDataGridConfig: TipGridConfig<any>,
+    keyDataList: any[];
+    currentSelectedKeyData: any;
+    currentSelectedKeyDataIndex: number;
+    keyDataModified: boolean;
+    firstKeyResultLoad: boolean;
+    keyDataMapSource: DataSource;
+    keyDataGridConfig: TipGridConfig<any>;
     ipTabUrlMap: Map<string, string> = new Map();
-    documentReversalAskComments: boolean,
-    documentReversalCommentModel: string,
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
     documentReversalWarning: string;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    changeStatusTo: string,
+    changeStatusTo: string;
     documentEditClosedCommentModel: string;
 
     @ViewChild('historyModal') historyModal: ElementRef;
@@ -721,7 +721,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             woInfo = this.domain.woInfo;
             step = this.domain.step;
             if (!isPriorStepOrdersIncompleteChecked) {
-                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord; this.domain.externalDomain.originalOperationGridData);
                 if ( failedOpCodeList ) {
                     this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                     this.failedOpCodeList =  failedOpCodeList;
@@ -764,8 +764,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
             this.newRec.ipTypes = [];
             for (let i = 0 ; i < this.domain.ipTypes.length; i++) {
-                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
+                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode; "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -841,7 +840,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     async getPartNumberDataForSFE(woInfo) {
         let pparam: ItemMasterRequestDTO = {
-            partNumber: woInfo.partNumber,
+            partNumber: woInfo.partNumber;
             businessUnit: woInfo.businessUnit
         };
         let data = await firstValueFrom(this.ipInspectService.getItemMaster(pparam));
@@ -927,8 +926,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
             for (let i = 0 ; i < this.domain.ipTypes.length; i++) {
-                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
+                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode; "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -1604,7 +1602,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (this.traceBySerialGridSelectedData) {
             for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
+                    this.traceBySerialGridData.splice(i; 1);
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;
@@ -1658,8 +1656,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto.serialList = [];
             for (let i = 0 ; i < this.traceBySerialGridData.length ; i++) {
                 let obj = {
-                    "serialNum": this.traceBySerialGridData[i].serialNum,
-                    "quantity": 1
+                    "serialNum": this.traceBySerialGridData[i].serialNum; "quantity": 1
                 };
                 this.domain.ipDto.serialList.push( obj );
             }

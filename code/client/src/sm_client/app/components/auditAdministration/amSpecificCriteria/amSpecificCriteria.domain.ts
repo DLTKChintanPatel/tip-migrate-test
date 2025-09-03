@@ -15,28 +15,28 @@ export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmCriteria, AmSpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AmCriteria) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AmCriteria,
-    record: AmCriteria,
+    recordEdited: boolean;
+    currentSelectedRecord: AmCriteria;
+    record: AmCriteria;
     originalGridData: (AmCriteria) [],
-    newRecord: boolean,
-    queryData: AmSpecificCriteriaQueryData,
-    userData: AmSpecificCriteriaQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-     siteCodeMRUValues: string[],
-    siteCodeList: string[],
-    memoText: string,
-    memoTextEdited: boolean,
+    newRecord: boolean;
+    queryData: AmSpecificCriteriaQueryData;
+    userData: AmSpecificCriteriaQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+     siteCodeMRUValues: string[];
+    siteCodeList: string[];
+    memoText: string;
+    memoTextEdited: boolean;
     processCodeMRUValues: string[];
 
     constructor () {
@@ -129,22 +129,22 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     getNewRecord(userData: any): AmCriteria {
         return {
-            critCode: '',
-            critDesc: '',
-            skillLevel: '',
-            critCodeOrder: null,
-            passFailRequired: 'F',
-            minScore: null,
-            maxScore: null,
-            weight: null,
-            auditType: '',
-            location: '',
-            supplier: '',
-            siteCode: '',
-            partNumber: '',
-            businessUnit: userData.businessUnit,
-            instMtsn: 0,
-            attachmentGrp: 0,
+            critCode: '';
+            critDesc: '';
+            skillLevel: '';
+            critCodeOrder: null;
+            passFailRequired: 'F';
+            minScore: null;
+            maxScore: null;
+            weight: null;
+            auditType: '';
+            location: '';
+            supplier: '';
+            siteCode: '';
+            partNumber: '';
+            businessUnit: userData.businessUnit;
+            instMtsn: 0;
+            attachmentGrp: 0;
             attachmentGrpTemplate: 0
         };
     }

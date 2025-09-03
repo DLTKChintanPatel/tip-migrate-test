@@ -6,8 +6,8 @@
 /*
 import {SerialNumAssignmentsTransactions} from './serialNumAssignmentsTransactions.component';
 
-  name: "app.serialnumassignments.serialnumassignmentstransactions",
-  url: "/serialnumassignmentstransactions",
+  name: "app.serialnumassignments.serialnumassignmentstransactions";
+  url: "/serialnumassignmentstransactions";
   component: SerialNumAssignmentsTransactions
 };
 */

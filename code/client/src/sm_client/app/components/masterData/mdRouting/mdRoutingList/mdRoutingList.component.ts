@@ -19,24 +19,24 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 @Component({
     selector: 'md-routing-list',
     templateUrl: './mdRoutingList.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
-    domain: MdRoutingDomain,
-    angularDataService: AngularDataService,
-    mdRoutingListService: MdRoutingListService,
-    routingListGridData: any[],
-    gridListContainer: string,
-    routingListGenericName: string,
-    gridListConfig: TipGridConfig<any>,
-    mdRoutingComponent: MdRoutingComponent,
-    doubleClicked: boolean,
-    firstLoad: boolean,
-    sortOptions: any,
-    filter: any,
+    domain: MdRoutingDomain;
+    angularDataService: AngularDataService;
+    mdRoutingListService: MdRoutingListService;
+    routingListGridData: any[];
+    gridListContainer: string;
+    routingListGenericName: string;
+    gridListConfig: TipGridConfig<any>;
+    mdRoutingComponent: MdRoutingComponent;
+    doubleClicked: boolean;
+    firstLoad: boolean;
+    sortOptions: any;
+    filter: any;
     gridListHelper: GridHelper;
     @ViewChild('gridListComponent') gridListComponent: GridComponent;
 

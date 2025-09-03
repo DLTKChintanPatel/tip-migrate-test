@@ -7,8 +7,8 @@
 'use strict';
 import { SecurityGroupListComponent } from "./securityGroupList.component";
 
-  name: "app.accesscontrol.loginid.loginidsecuritygrouplist",
-  url: "/loginidsecuritygrouplist",
+  name: "app.accesscontrol.loginid.loginidsecuritygrouplist";
+  url: "/loginidsecuritygrouplist";
   component: SecurityGroupListComponent
 };*/
 

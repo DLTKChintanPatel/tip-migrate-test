@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 
-  name: "app.chtype.chtyperelations.chtyperelcausecode",
-  url: "/chtyperelcausecode",
+  name: "app.chtype.chtyperelations.chtyperelcausecode";
+  url: "/chtyperelcausecode";
   component: ChTypeRelCauseCodeComponent
 };*/
 

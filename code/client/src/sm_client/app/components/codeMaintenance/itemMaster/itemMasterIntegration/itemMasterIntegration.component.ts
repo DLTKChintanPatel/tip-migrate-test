@@ -19,7 +19,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 type tcmOverConsumptionValidationType = {
-    id: string,
+    id: string;
     name: string
 }
 
@@ -34,12 +34,12 @@ type tcmOverConsumptionValidationType = {
     ]
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
-    itemMasterIntegrationService: ItemMasterIntegrationService,
+    itemMasterIntegrationService: ItemMasterIntegrationService;
     domain: ItemMasterDomain;
 
-    isDataModified: boolean,
-    dataLoading: boolean,
-    isScreenReadOnly: boolean,
+    isDataModified: boolean;
+    dataLoading: boolean;
+    isScreenReadOnly: boolean;
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     kDefectLimitArray : number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];

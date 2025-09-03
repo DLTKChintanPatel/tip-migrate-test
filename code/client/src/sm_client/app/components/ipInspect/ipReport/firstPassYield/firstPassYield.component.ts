@@ -31,7 +31,7 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
 @Component({
   selector: 'first-pass-yield',
   templateUrl: './firstPassYield.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -48,13 +48,13 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
         ProgramFindFormComponent
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
-  workOrderMRUValues: string[],
-  partNumberMRUValues: string[],
-  workCenterMRUValues: string[],
-  commodityCodeMRUValues: string[],
-  params: QueryParamsType,
+  workOrderMRUValues: string[];
+  partNumberMRUValues: string[];
+  workCenterMRUValues: string[];
+  commodityCodeMRUValues: string[];
+  params: QueryParamsType;
   operationFindFormParams: any = {
-        unsetAll: true,
+        unsetAll: true;
         appliesTo: "APPLIES_TO_IP"
   };
 

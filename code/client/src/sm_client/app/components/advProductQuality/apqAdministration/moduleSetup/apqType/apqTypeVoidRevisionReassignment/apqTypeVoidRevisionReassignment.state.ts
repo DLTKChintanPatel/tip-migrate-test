@@ -6,8 +6,8 @@
 /*
 import {ApqTypeVoidRevisionReassignment} from './apqTypeVoidRevisionReassignment.component';
 
-  name: "app.apqtype.apqtypevoidrevisionreassignment",
-  url: "/apqtypevoidrevisionreassignment",
+  name: "app.apqtype.apqtypevoidrevisionreassignment";
+  url: "/apqtypevoidrevisionreassignment";
   component: ApqTypeVoidRevisionReassignment
 };*/
 

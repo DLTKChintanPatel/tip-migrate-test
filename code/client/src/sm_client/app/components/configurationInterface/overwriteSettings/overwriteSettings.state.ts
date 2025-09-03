@@ -6,8 +6,8 @@
 /*
 import { OverwriteSettingsComponent } from "./overwriteSettings.component";
 
-    name: 'app.configurationinterface.overwritesettings',
-    url: '/overwritesettings ',
+    name: 'app.configurationinterface.overwritesettings';
+    url: '/overwritesettings ';
     component: OverwriteSettingsComponent
   
 }

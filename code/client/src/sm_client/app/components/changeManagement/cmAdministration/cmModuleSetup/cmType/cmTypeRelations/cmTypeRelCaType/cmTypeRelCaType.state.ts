@@ -6,8 +6,8 @@
 /*
 import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
 
-  name: "app.cmtype.cmtyperelations.cmtyperelcatype",
-  url: "/cmtyperelcatype",
+  name: "app.cmtype.cmtyperelations.cmtyperelcatype";
+  url: "/cmtyperelcatype";
   component: CmTypeRelCaTypeComponent
 };*/
 

@@ -43,12 +43,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentQueryService: DmVoidDocumentQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DmVoidDocumentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    dmVoidDocumentQueryService: DmVoidDocumentQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DmVoidDocumentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     assigned: string;
     
     dmNumberMRUValues: string[];
@@ -94,18 +94,18 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
                 this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.userData.dmsn);
             }
             let params : GEscalationDocumentQueryRequestDTO = {
-                dmsn: this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
-                docTitle: this.domain.userData.docTitle ? this.domain.userData.docTitle : null,
-                filename: this.domain.userData.filename ? this.domain.userData.filename : null,
-                dmCategory: this.domain.userData.dmCategory ? this.domain.userData.dmCategory : null,
-                deptNumber: this.domain.userData.deptNumber ? this.domain.userData.deptNumber : null,
-                docAuthor: this.domain.userData.docAuthor ? this.domain.userData.docAuthor : null,
-                owner: this.domain.userData.owner ? this.domain.userData.owner : null,
-                whoResp: this.domain.userData.whoResp ? this.domain.userData.whoResp : null,
-                documentIdentifier: this.domain.userData.documentIdentifier ? this.domain.userData.documentIdentifier : null,
-                businessUnit: this.userData.businessUnit,
-                dmStatusList: this.domain.userData.selectedStatus ? this.domain.userData.selectedStatus : null,
-                dmTypeList: this.domain.userData.selectedType ? this.domain.userData.selectedType : [],
+                dmsn: this.domain.userData.dmsn ? this.domain.userData.dmsn : null;
+                docTitle: this.domain.userData.docTitle ? this.domain.userData.docTitle : null;
+                filename: this.domain.userData.filename ? this.domain.userData.filename : null;
+                dmCategory: this.domain.userData.dmCategory ? this.domain.userData.dmCategory : null;
+                deptNumber: this.domain.userData.deptNumber ? this.domain.userData.deptNumber : null;
+                docAuthor: this.domain.userData.docAuthor ? this.domain.userData.docAuthor : null;
+                owner: this.domain.userData.owner ? this.domain.userData.owner : null;
+                whoResp: this.domain.userData.whoResp ? this.domain.userData.whoResp : null;
+                documentIdentifier: this.domain.userData.documentIdentifier ? this.domain.userData.documentIdentifier : null;
+                businessUnit: this.userData.businessUnit;
+                dmStatusList: this.domain.userData.selectedStatus ? this.domain.userData.selectedStatus : null;
+                dmTypeList: this.domain.userData.selectedType ? this.domain.userData.selectedType : [];
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
             this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params).subscribe(data => {

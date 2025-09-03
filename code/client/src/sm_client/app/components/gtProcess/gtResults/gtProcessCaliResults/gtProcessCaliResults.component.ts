@@ -64,7 +64,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -77,21 +77,21 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    historyList: StandardToolUsedHistoryObj[],
+    messageDialogBoxService: MessageDialogBoxService;
+    historyList: StandardToolUsedHistoryObj[];
     loadDataFlag: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
-    savedDataWarningMsgs: string[],
-    userAcceptedAllWarnings: boolean,
-    skipPassFailValidation: boolean,
-    toolValidWarningAccepted: boolean,
-    calibResultDataModified: boolean,
-    completeLabel: string,
-    inspectorsRemarksSettings: TipAttachmentSettings,
-    orignalCalibRec: GtUpdateCaliResultsRequestObj,
-    gtMaster: GtMaster,
-    lookUpUIElementById: any[],
-    downloadOptions: DropDownType[],
+    savedDataWarningMsgs: string[];
+    userAcceptedAllWarnings: boolean;
+    skipPassFailValidation: boolean;
+    toolValidWarningAccepted: boolean;
+    calibResultDataModified: boolean;
+    completeLabel: string;
+    inspectorsRemarksSettings: TipAttachmentSettings;
+    orignalCalibRec: GtUpdateCaliResultsRequestObj;
+    gtMaster: GtMaster;
+    lookUpUIElementById: any[];
+    downloadOptions: DropDownType[];
     reportType: DropDownType;
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     generalFields: TipQaUiElement[];
@@ -105,15 +105,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     remarkText: string;
     @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
-    warningYesNoMessage: string,
-    critCodeString: string,
-    focusId: string,
-    warningYesNoMessage2: string,
-    validData: boolean,
-    gridKey: any,
-    selectedRelationIndex: number,
-    API_BASE_URL: string,
-    labelType: string,
+    warningYesNoMessage: string;
+    critCodeString: string;
+    focusId: string;
+    warningYesNoMessage2: string;
+    validData: boolean;
+    gridKey: any;
+    selectedRelationIndex: number;
+    API_BASE_URL: string;
+    labelType: string;
     prevAttachGrp: number;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SupplierFindFormComponent) set supplierindFormInit(component: SupplierFindFormComponent) {
@@ -1188,8 +1188,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             for (let i = 0; i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
-                        "letter": this.getLetterFromNumber(i),
-                        "defectCode": "",
+                        "letter": this.getLetterFromNumber(i); "defectCode": "",
                         "ncDesc": this.gtCalResultList[i].memoText
                     });
                 }
@@ -1269,7 +1268,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
-                    this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
+                    this.warningMessage = this.warningMessage.replace("%1%"; response.selectedRows[i].toolNum);
                     showModal("#gtCalibResultsWarningModal");
                     break;
                 } else if (gtRecord.calStandard != 'T') {
@@ -1396,7 +1395,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.screenDataModified();
     }
 
-    cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup ( eventType?: CleanUpEvents; transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -1704,8 +1703,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     downloadGtCertificate(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/gtCertificationLetter',
-            method: 'POST',
+            name: 'gt/gtCertificationLetter';
+            method: 'POST';
             fields: this.prepParamsForCertReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
@@ -1713,8 +1712,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     downloadCsvLabel(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/downloadGtCalCSV',
-            method: 'POST',
+            name: 'gt/downloadGtCalCSV';
+            method: 'POST';
             fields: JSON.stringify(this.prepParamsForCsv())
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
@@ -1722,8 +1721,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     printCsvLabel(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/getLabel',
-            method: 'POST',
+            name: 'gt/getLabel';
+            method: 'POST';
             fields: this.prepParamsForReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);

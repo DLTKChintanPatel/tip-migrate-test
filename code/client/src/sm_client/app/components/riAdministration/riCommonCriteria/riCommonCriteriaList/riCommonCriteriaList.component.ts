@@ -26,14 +26,14 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     ]
 })
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-	riCommonCriteriaListGridContainer: string,
-	riCommonCriteriaListGenericName: string,
-	riCommonCriteriaList: RiCommCrit[],
-	gridCanEdit: boolean,
-	qyeryButton: boolean,
+	riCommonCriteriaListGridContainer: string;
+	riCommonCriteriaListGenericName: string;
+	riCommonCriteriaList: RiCommCrit[];
+	gridCanEdit: boolean;
+	qyeryButton: boolean;
 	repaintGrid: boolean;
 
-    riCommonCritGridHelper: GridHelper,
+    riCommonCritGridHelper: GridHelper;
     riCommonCriteriaListGridConfig: TipGridConfig<RiCommCrit>;
     @ViewChild(GridComponent) riCommonCritGrid: GridComponent;
 	gridDataSource: TipGridDataSource<RiCommCrit>;

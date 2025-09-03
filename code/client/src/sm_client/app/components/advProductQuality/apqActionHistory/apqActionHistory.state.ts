@@ -6,8 +6,8 @@
 /*
 import { ApqActionHistoryComponent } from "./apqActionHistory.component";
 
-  name: "app.advproductquality.apqactionhistory",
-  url: "/apqactionhistory",
+  name: "app.advproductquality.apqactionhistory";
+  url: "/apqactionhistory";
   component: ApqActionHistoryComponent
 };*/
 

@@ -32,18 +32,18 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeCaTypeRel, CmTypeDomain, CmTypeRelCaTypeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: CmTypeCaTypeRel,
-    selectedRelationOriginalData: CmTypeCaTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CmTypeCaTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CmTypeCaTypeRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    selectedRelationIndex: number;
+    selectedRelation: CmTypeCaTypeRel;
+    selectedRelationOriginalData: CmTypeCaTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CmTypeCaTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CmTypeCaTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     caTypeLookUpData: string[];
     @ViewChild("cmTypeRelCaTypeGrid") dataGrid: GridComponent;
 

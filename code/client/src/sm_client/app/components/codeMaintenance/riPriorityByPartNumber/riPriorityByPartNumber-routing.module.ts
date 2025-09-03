@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: RiPriorityByPartNumberQuery,
         data: { 
-          title: 'RI Priority By Part Number Query',
+          title: 'RI Priority By Part Number Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: RiPriorityByPartNumberList,
         data: { 
-          title: 'RI Priority By Part Number List',
+          title: 'RI Priority By Part Number List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: RiPriorityByPartNumberFormView,
         data: { 
-          title: 'RI Priority By Part Number Form',
+          title: 'RI Priority By Part Number Form';
           breadcrumb: 'Form'
         }
       }

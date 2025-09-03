@@ -6,8 +6,8 @@
 /*
 import {AmAuditTypeToCommonRelation} from './amAuditTypeToCommonRelation.component';
 
-  name: "app.amaudittypetocommonrelation",
-  url: "/amaudittypetocommonrelation",
+  name: "app.amaudittypetocommonrelation";
+  url: "/amaudittypetocommonrelation";
   component: AmAuditTypeToCommonRelation,
   abstract: true
 };*/

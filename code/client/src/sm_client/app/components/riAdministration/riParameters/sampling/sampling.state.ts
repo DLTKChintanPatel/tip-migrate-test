@@ -6,8 +6,8 @@
 /*
 import {Sampling} from './sampling.component';
 
-  name: "app.riparameters.sampling",
-  url: "/sampling",
+  name: "app.riparameters.sampling";
+  url: "/sampling";
   component: Sampling
 };*/
 

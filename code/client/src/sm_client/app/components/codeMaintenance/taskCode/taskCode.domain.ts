@@ -17,22 +17,22 @@ export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
 })   
 export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, any> implements DomainInterface {
    
-    mapSource: DataSource,
-    active: boolean,
-    queryData: Query,
-    userData: Query,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
+    mapSource: DataSource;
+    active: boolean;
+    queryData: Query;
+    userData: Query;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
     originalGridData: (NcTaskCode)[],
     currentTaskCodeGridResults: (NcTaskCode)[],
-    currentRecordIndex: number,
-    currentSelectedRecord: NcTaskCode,
-    businessUnit: string,
-    viewOnly: boolean,
-    taskCodeGridState: any,
-    dataGrid: any,
-    allAttachmentBarSettings: any[],
+    currentRecordIndex: number;
+    currentSelectedRecord: NcTaskCode;
+    businessUnit: string;
+    viewOnly: boolean;
+    taskCodeGridState: any;
+    dataGrid: any;
+    allAttachmentBarSettings: any[];
     usingChildren: boolean;
 
     constructor () {

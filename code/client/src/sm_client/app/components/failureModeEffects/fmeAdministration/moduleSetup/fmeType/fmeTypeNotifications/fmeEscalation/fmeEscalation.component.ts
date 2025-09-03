@@ -19,7 +19,7 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
     ]
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    moduleType: string,
+    moduleType: string;
     templateFindFormDataField: string;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

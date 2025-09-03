@@ -9,16 +9,16 @@ import { AngularDataService } from '../dataservice/angularDataService.service';
 const DEFAULT_LANGUAGE = 'en_US';
 
 export class LocalizationService {
-    userData: any,
-    languageList: any[],
-    enabledLanguageInApplication: string,
-    selectedLanguage: string,
-    lastSelectedLanguage: string,
-    lang: any[],
-    modifiedLang: any[],
-    modifications: any,
-    initialized: boolean,
-    edited: boolean,
+    userData: any;
+    languageList: any[];
+    enabledLanguageInApplication: string;
+    selectedLanguage: string;
+    lastSelectedLanguage: string;
+    lang: any[];
+    modifiedLang: any[];
+    modifications: any;
+    initialized: boolean;
+    edited: boolean;
     angularDataService: AngularDataService;
 
     constructor(private tipShareService: TipSharedService, private options: LocalizationServiceType = {}) {

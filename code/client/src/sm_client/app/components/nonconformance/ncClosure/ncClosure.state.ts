@@ -6,8 +6,8 @@
 /*
 import { NcClosureComponent } from "./ncClosure.component";
 
-  name: "app.nonconformance.ncclosure",
-  url: "/ncclosure",
+  name: "app.nonconformance.ncclosure";
+  url: "/ncclosure";
   component: NcClosureComponent,
   params: {
     "reverse":           false,

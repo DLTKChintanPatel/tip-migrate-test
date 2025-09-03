@@ -34,14 +34,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caVoidFormViewService: CaVoidFormViewService,
-    angularDataService: AngularDataService,
-    domain: CaVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCaVoidRecord: any,
-    record: any,
-    vari: any[],
+    caVoidFormViewService: CaVoidFormViewService;
+    angularDataService: AngularDataService;
+    domain: CaVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCaVoidRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
     criticalView?: TipQaUiElement[];
     commentsAttachSettings?: TipAttachmentSettings;
@@ -143,14 +143,14 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CA",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
+            isViewOnly: false;
+            moduleType: "CA";
+            canInsertAttachment: false;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

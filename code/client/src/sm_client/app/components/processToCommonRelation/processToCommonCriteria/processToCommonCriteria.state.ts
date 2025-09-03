@@ -6,8 +6,8 @@
 /*
 import {ProcessToCommonCriteria} from './processToCommonCriteria.component';
 
-  name: "app.processtocommonrelation.processtocommoncriteria",
-  url: "/processtocommoncriteria",
+  name: "app.processtocommonrelation.processtocommoncriteria";
+  url: "/processtocommoncriteria";
   component: ProcessToCommonCriteria
 };*/
 

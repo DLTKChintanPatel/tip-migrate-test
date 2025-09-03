@@ -25,10 +25,10 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 })
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
-    dmHeaderPageService: DmHeaderPageService,
-    angularDataService: AngularDataService,
-    domain: DmHeaderPageDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    dmHeaderPageService: DmHeaderPageService;
+    angularDataService: AngularDataService;
+    domain: DmHeaderPageDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

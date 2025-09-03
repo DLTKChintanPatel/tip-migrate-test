@@ -29,8 +29,8 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
     ]    
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    commentsForType: string,
-    messageDialogBoxService: MessageDialogBoxService,
+    commentsForType: string;
+    messageDialogBoxService: MessageDialogBoxService;
     chTypeAttachmentSettings: TipAttachmentSettings;
 
     @ViewChild("commentsMemoContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;

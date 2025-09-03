@@ -6,8 +6,8 @@
 /*
 import {General} from './general.component';
 
-  name: "app.riparameters.sampling.general",
-  url: "/general",
+  name: "app.riparameters.sampling.general";
+  url: "/general";
   component: General
 };*/
 

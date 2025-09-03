@@ -23,12 +23,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class CommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
-    commodityToCommonCritService: CommodityToCommonCritService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CommodityToCommonCritDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    commodityToCommonCritService: CommodityToCommonCritService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CommodityToCommonCritDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     uiRouter: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

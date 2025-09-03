@@ -6,8 +6,8 @@
 /*
 import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.component";
 
-  name: "app.approvalgroup.approvalgroupformview",
-  url: "/approvalgroupformview",
+  name: "app.approvalgroup.approvalgroupformview";
+  url: "/approvalgroupformview";
   component: ApprovalGroupFormViewComponent
 };*/
 

@@ -17,13 +17,13 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {
-    riParametersService: RiParametersService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    hasSavedAttachmentBars: boolean,
-    dfltCritStatusOptions: any,
+    riParametersService: RiParametersService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    hasSavedAttachmentBars: boolean;
+    dfltCritStatusOptions: any;
     confirmMessage: string;
 
     constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {

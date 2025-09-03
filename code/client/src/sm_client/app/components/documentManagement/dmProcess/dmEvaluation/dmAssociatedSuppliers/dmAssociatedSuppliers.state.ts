@@ -6,8 +6,8 @@
 /*
 import { DmAssociatedSuppliers } from './dmAssociatedSuppliers.component';
 
-  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedsuppliers",
-  url: "/dmassociatedsuppliers",
+  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedsuppliers";
+  url: "/dmassociatedsuppliers";
   component: DmAssociatedSuppliers
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {RepairOrderQuery} from './repairOrderQuery.component';
 
-  name: "app.codemaintenance.repairorder.repairorderquery",
-  url: "/repairorderquery",
+  name: "app.codemaintenance.repairorder.repairorderquery";
+  url: "/repairorderquery";
   component: RepairOrderQuery
 };*/
 

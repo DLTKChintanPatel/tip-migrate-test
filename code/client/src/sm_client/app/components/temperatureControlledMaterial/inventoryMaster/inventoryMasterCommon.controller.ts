@@ -17,7 +17,7 @@ import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
 
 export type keyValueType = {
-    displayValue: string,
+    displayValue: string;
     displayKey: string
 }
 
@@ -34,8 +34,8 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
 };
 
 export class InventoryMasterCommonController extends BaseComponentController {
-    gtLocationList: GtLocationResponseDTO[],
-    record: TcmInventoryRecordType,
+    gtLocationList: GtLocationResponseDTO[];
+    record: TcmInventoryRecordType;
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
 

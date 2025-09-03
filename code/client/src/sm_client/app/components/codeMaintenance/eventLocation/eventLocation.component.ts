@@ -26,11 +26,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
-    eventLocationService: EventLocationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: EventLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    eventLocationService: EventLocationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: EventLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

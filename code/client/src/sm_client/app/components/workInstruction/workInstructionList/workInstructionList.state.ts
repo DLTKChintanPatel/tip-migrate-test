@@ -7,8 +7,8 @@
 'use strict';
 import { WorkInstructionListComponent } from "./workInstructionList.component";
 
-  name: "app.workinstruction.workinstructionlist",
-  url: "/workinstructionlist",
+  name: "app.workinstruction.workinstructionlist";
+  url: "/workinstructionlist";
   component: WorkInstructionListComponent
 };*/
 

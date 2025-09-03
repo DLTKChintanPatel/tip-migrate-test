@@ -65,29 +65,29 @@ export class ChartWizardService {
     getChartWizardGridColumns(lang){
         let columns: TipGridColumn[] = [
             {
-                dataField: "rStatus",
-                width: 35,
-                allowFiltering: false,
-                allowSorting: true,
-                caption: lang.STATUS,
-                visible: false,
+                dataField: "rStatus";
+                width: 35;
+                allowFiltering: false;
+                allowSorting: true;
+                caption: lang.STATUS;
+                visible: false;
                 sortOrder: 'desc'
             },
             {
-                dataField: "actionEdit",
-                width: 35,
-                allowFiltering: false,
-                allowSorting: false,
+                dataField: "actionEdit";
+                width: 35;
+                allowFiltering: false;
+                allowSorting: false;
                 cellTemplate: function (container, options) {
                     $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
                 },
                 caption: lang.EDIT
             },
             {
-                dataField: "actionDeactivate",
-                width: 50,
-                allowFiltering: false,
-                allowSorting: false,
+                dataField: "actionDeactivate";
+                width: 50;
+                allowFiltering: false;
+                allowSorting: false;
                 cellTemplate: function (container, options) {
                     if (options && options.data && options.data.rStatus === 'A') {
                         $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
@@ -98,38 +98,38 @@ export class ChartWizardService {
                 caption: lang.DELETE
             },
             {
-                alignment: 'left',
-                dataField: 'chartName',
-                caption: lang.CHART_NAME,
-                allowSorting: true,
+                alignment: 'left';
+                dataField: 'chartName';
+                caption: lang.CHART_NAME;
+                allowSorting: true;
                 sortOrder: 'asc'
             },
            {
-            alignment: 'left',
-            dataField: 'queryName',
-            caption: lang.DATASET_NAME,
+            alignment: 'left';
+            dataField: 'queryName';
+            caption: lang.DATASET_NAME;
             allowSorting: true
             },
            {
-               alignment: 'left',
-               dataField: 'chartType',
-               allowFiltering: false,
-               allowSorting: false,
+               alignment: 'left';
+               dataField: 'chartType';
+               allowFiltering: false;
+               allowSorting: false;
                caption: lang.CHART_TYPE
            },
            {
-               alignment: 'left',
-               dataField: 'lastModified',
-               allowFiltering: false,
-               allowSorting: false,
+               alignment: 'left';
+               dataField: 'lastModified';
+               allowFiltering: false;
+               allowSorting: false;
                dataType !: 'date';
                caption: lang.DATE_MODIFIED
            },
            {
-               alignment: 'left',
-               dataField: 'whoModified',
-               allowFiltering: false,
-               allowSorting: false,
+               alignment: 'left';
+               dataField: 'whoModified';
+               allowFiltering: false;
+               allowSorting: false;
                caption: lang.WHO_MODIFIED
            }
        ];

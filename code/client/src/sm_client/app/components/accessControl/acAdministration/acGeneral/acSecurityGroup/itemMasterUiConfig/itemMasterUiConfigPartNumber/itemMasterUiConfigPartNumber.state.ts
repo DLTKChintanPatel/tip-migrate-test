@@ -6,8 +6,8 @@
 /*
 // import { ItemMasterPartNumber } from "src/sm_client/app/components/codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.component";
 
-  name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber",
-  url: "/partnumber",
+  name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber";
+  url: "/partnumber";
   component: ItemMasterPartNumber
 };
 

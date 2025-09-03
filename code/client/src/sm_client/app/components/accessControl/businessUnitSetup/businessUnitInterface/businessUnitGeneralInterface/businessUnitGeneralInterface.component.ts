@@ -48,32 +48,32 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
-    interfaceProfiles: InterfaceProfileToBuDTOExt[],
-    mrpTypes: string[],
-    allowProfileAdd: boolean,
-    acPwadmin: AcPwadmin,
-    queryData: InterfaceProfileToBuDTOExt,
-    mrpVersions: string[],
-    isProfileEditable: boolean,
-    srCategoryResults: SrCategoryDTO[],
-    srCategoryList: string[],
-    ipTypeCodeList: string[],
-    ipTypeCodeResults: IpType[],
-    exportDefaultDclDml: string,
-    exportOptionalDeletionTracking: string,
+    interfaceProfiles: InterfaceProfileToBuDTOExt[];
+    mrpTypes: string[];
+    allowProfileAdd: boolean;
+    acPwadmin: AcPwadmin;
+    queryData: InterfaceProfileToBuDTOExt;
+    mrpVersions: string[];
+    isProfileEditable: boolean;
+    srCategoryResults: SrCategoryDTO[];
+    srCategoryList: string[];
+    ipTypeCodeList: string[];
+    ipTypeCodeResults: IpType[];
+    exportDefaultDclDml: string;
+    exportOptionalDeletionTracking: string;
     deltekWebServiceConfigObject: DeltekWebServiceConfigObject = {};
     deltekWebServiceMethodObject: DeltekWebServiceMethodObject = {};
-    usernameLabel: string,
-    passwordLable: string,
-    connectionLabel: string,
-    interfaceProfileEdited: InterfaceProfileToBuDTOExt,
-    agentAdministrationInfoList: AgentAdministrationDTO[],
-    agentAdministrationUpdated: boolean,
-    costpointViewVersion: string,
-    oracleViewVersion: string,
-    interfaceDBType: string[],
-    authModes: string[],
-    screenIsViewOnly: boolean,
+    usernameLabel: string;
+    passwordLable: string;
+    connectionLabel: string;
+    interfaceProfileEdited: InterfaceProfileToBuDTOExt;
+    agentAdministrationInfoList: AgentAdministrationDTO[];
+    agentAdministrationUpdated: boolean;
+    costpointViewVersion: string;
+    oracleViewVersion: string;
+    interfaceDBType: string[];
+    authModes: string[];
+    screenIsViewOnly: boolean;
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
     encryptDecryptService: EncryptDecryptService;

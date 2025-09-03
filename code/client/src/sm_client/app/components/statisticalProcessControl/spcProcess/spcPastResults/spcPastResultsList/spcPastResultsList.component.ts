@@ -24,10 +24,10 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ]    
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsListService: SpcPastResultsListService,
-    spcPastResultsGridContainer: string,
-    spcPastResultsGridGenericName: string,
-    domain: SpcPastResultsDomain,
+    spcPastResultsListService: SpcPastResultsListService;
+    spcPastResultsGridContainer: string;
+    spcPastResultsGridGenericName: string;
+    domain: SpcPastResultsDomain;
     spcPastResultsGridConfig: TipGridConfig<any>;
     @ViewChild('spcPastResultsGridComponent') spcPastResultsGridComponent: GridComponent;
     spcPastResultsGridHelper !: GridHelper;

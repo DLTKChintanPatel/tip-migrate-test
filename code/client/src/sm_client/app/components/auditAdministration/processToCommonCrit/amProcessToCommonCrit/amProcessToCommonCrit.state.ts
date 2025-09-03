@@ -6,8 +6,8 @@
 /*
 import {amProcessToCommonCritComponent} from './amProcessToCommonCrit.component';
 
-  name: "app.amprocesstocommonrelation.amprocesstocommoncrit",
-  url: "/amprocesstocommoncrit",
+  name: "app.amprocesstocommonrelation.amprocesstocommoncrit";
+  url: "/amprocesstocommoncrit";
   component: amProcessToCommonCritComponent
 };*/
 

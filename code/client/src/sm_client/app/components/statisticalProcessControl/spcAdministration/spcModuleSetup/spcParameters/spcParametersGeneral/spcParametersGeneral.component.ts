@@ -42,6 +42,6 @@ export class SpcParametersGeneral extends SpcParametersCommonController implemen
 }
 
 type nmpOptionsType = {
-    id: string,
+    id: string;
     name: string
 }

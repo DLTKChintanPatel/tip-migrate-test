@@ -25,8 +25,8 @@ import { RouterModule } from '@angular/router';
   ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
-    supplierCommAdminService: SupplierCommAdminService,
-    domain: SupplierCommAdminDomain,
+    supplierCommAdminService: SupplierCommAdminService;
+    domain: SupplierCommAdminDomain;
     tipSharedService: TipSharedService;
 
     constructor(supplierCommAdminService: SupplierCommAdminService, supplierCommAdminDomain: SupplierCommAdminDomain,

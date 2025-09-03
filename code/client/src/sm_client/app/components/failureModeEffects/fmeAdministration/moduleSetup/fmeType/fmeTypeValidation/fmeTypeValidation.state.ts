@@ -6,8 +6,8 @@
 /*
 import { FmeTypeValidationComponent } from "./fmeTypeValidation.component";
 
-    name: 'app.fmetype.fmetypevalidation',
-    url: '/fmetypevalidation',
+    name: 'app.fmetype.fmetypevalidation';
+    url: '/fmetypevalidation';
     component: FmeTypeValidationComponent
 }*/
 

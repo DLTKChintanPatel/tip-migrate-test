@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
 
-  name: "app.catype.catyperelations.catyperelprocesscode",
-  url: "/catyperelprocesscode",
+  name: "app.catype.catyperelations.catyperelprocesscode";
+  url: "/catyperelprocesscode";
   component: CaTypeRelProcessCode
 };*/
 

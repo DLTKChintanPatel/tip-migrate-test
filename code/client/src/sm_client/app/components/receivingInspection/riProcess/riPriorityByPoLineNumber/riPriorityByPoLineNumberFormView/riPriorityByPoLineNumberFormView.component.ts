@@ -31,14 +31,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
-    riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByPoLineNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByPoLineNumberRecord: any,
-    record: any,
-    vari: any[],
+    riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByPoLineNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByPoLineNumberRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -131,7 +131,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     updateRiRecordsPrioritys() {
         let params: RiPriorityUpdateRequestDTO = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-            loginId: this.userData.loginId,
+            loginId: this.userData.loginId;
             businessUnit: this.userData.businessUnit
         };
 

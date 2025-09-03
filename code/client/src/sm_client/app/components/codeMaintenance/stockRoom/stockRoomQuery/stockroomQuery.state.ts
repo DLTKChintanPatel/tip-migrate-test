@@ -6,8 +6,8 @@
 /*
 import {StockroomQuery} from './stockroomQuery.component';
 
-  name: "app.codemaintenance.stockroom.stockroomquery",
-  url: "/stockroomquery",
+  name: "app.codemaintenance.stockroom.stockroomquery";
+  url: "/stockroomquery";
   component: StockroomQuery
 };*/
 

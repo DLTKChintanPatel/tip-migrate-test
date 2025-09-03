@@ -6,8 +6,8 @@
 /*
 import {Header} from './header.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.header",
-    url: "/header",
+    name: "app.suppliermanagement.suppliercommadmin.header";
+    url: "/header";
     component: Header
 };*/
 

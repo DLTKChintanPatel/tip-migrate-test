@@ -46,7 +46,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-ident',
     templateUrl: './ipInspectIdent.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -74,19 +74,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
-    goingToStateWithoutSaving: string,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    findFormLoaded: any,
-    isFromIpUiConfig: boolean,
-    customElementData: any,
-    customDataDivArray: any,
-    isFromAmUIConfig: boolean,
-    hasCustomElement: boolean,
+    receiving: boolean;
+    updating: boolean;
+    goingToStateWithoutSaving: string;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    findFormLoaded: any;
+    isFromIpUiConfig: boolean;
+    customElementData: any;
+    customDataDivArray: any;
+    isFromAmUIConfig: boolean;
+    hasCustomElement: boolean;
     tipUiSortableOptions: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -146,20 +146,20 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
     @ViewChild('inspectionIdentSerialModal', { static: false }) inspSerialElement: ElementRef;
-    inspectionIdentSerialGridContainer: string,
-    inspectionIdentSerialGridData: SerialDTO[],
-    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>,
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
-    canEditIpUiConfig: boolean,
-    historyRecord: boolean,
-    focusId: string,
-    ipIdentService: IpInspectIdentService,
-    sfeRO: boolean,
-    inspectionIdentProcessCodeGridContainer: string,
-    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[],
-    revisionLabelElement: TipQaUiElement,
-    revisedByLabelElement: TipQaUiElement,
-    dateRevisedLabelElement: TipQaUiElement,
+    inspectionIdentSerialGridContainer: string;
+    inspectionIdentSerialGridData: SerialDTO[];
+    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>;
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
+    canEditIpUiConfig: boolean;
+    historyRecord: boolean;
+    focusId: string;
+    ipIdentService: IpInspectIdentService;
+    sfeRO: boolean;
+    inspectionIdentProcessCodeGridContainer: string;
+    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[];
+    revisionLabelElement: TipQaUiElement;
+    revisedByLabelElement: TipQaUiElement;
+    dateRevisedLabelElement: TipQaUiElement;
     viewlooker: TipQaUiElement[];
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -1237,8 +1237,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     viewInfoDrilldown() {
         this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified;
                     businessUnit: this.userData.businessUnit
                 });
             })
@@ -1353,7 +1353,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1982,7 +1982,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
@@ -2124,7 +2124,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.setFlagChange(true);
     }
 
-    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+    attachmentModifiedCustomElement(elementToView; attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.domain.setFlagChange(true);
     }

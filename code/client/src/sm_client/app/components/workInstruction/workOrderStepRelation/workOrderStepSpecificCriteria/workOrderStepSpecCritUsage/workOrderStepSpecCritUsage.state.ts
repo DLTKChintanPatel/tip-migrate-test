@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
-  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritusage",
-  url: "/workorderstepspeccritusage",
+  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritusage";
+  url: "/workorderstepspeccritusage";
   component: SpecificCriteriaUsage
 };
 */

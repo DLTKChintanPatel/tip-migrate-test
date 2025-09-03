@@ -6,8 +6,8 @@
 /*
 import { PartGroupToCommonCriteria } from "./partGroupToCommonCriteria.component";
 
-  name: "app.partgrouptocommonrelation.partgrouptocommoncriteria",
-  url: "/partgrouptocommoncriteria",
+  name: "app.partgrouptocommonrelation.partgrouptocommoncriteria";
+  url: "/partgrouptocommoncriteria";
   component: PartGroupToCommonCriteria
 };*/
 

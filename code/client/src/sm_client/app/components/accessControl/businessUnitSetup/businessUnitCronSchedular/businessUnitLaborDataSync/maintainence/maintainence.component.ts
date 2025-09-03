@@ -36,7 +36,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     interfaceServer: string[] = [];
-    queryData: AgentInfoDTO,
+    queryData: AgentInfoDTO;
     agentGrids: {grid: string}[] = [];
     agentMaintenanceGrid: Map<string,any>;
     mapOfGridColumns: Map<string,any>;
@@ -45,20 +45,20 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     editedGridRows: Map<string, number>;
     gridAgentMaintenanceContainer: Map<string, string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any>>;
-    boundType: string,
+    boundType: string;
     gridLabel: Map<string, string>;
-    basicGridContainerName: string,
-    showPendingRecords: boolean,
-    showSentRecords: boolean,
-    showTimeoutsRecords: boolean,
-    showErrorRecords: boolean,
-    showAllRecords: boolean,
+    basicGridContainerName: string;
+    showPendingRecords: boolean;
+    showSentRecords: boolean;
+    showTimeoutsRecords: boolean;
+    showErrorRecords: boolean;
+    showAllRecords: boolean;
     agentStatFilter: {fieldName: string, fieldType: string}[] = [];
-    agentStatSort: any,
+    agentStatSort: any;
     totalCountList: Map<string, number>;
-    allSelected: boolean,
-    gridHelperList: GridHelper[],
-    editedNow: boolean,
+    allSelected: boolean;
+    gridHelperList: GridHelper[];
+    editedNow: boolean;
     isExporting: boolean = false;
 
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
@@ -135,8 +135,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                     if (this.agentGrids.length == agentClasses.length) {
                         for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {},
-                                columnJson.dataField = column.columnName;
+                                let columnJson: any = {}; columnJson.dataField = column.columnName;
                                 columnJson.dataType = column.dataType;
                                 columnJson.allowEditing = column.isEditable ? true : false;
                                 if (!column.isEditable) {
@@ -302,7 +301,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getAgentMaintenanceGridConfigs() {
         for (let i = 0; i < this.agentGrids.length; i++) {
-            this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.mapOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
+            this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.mapOfGridColumns[this.agentGrids[i].grid]; this.agentGrids[i].grid);
         }
     }
 
@@ -424,7 +423,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getUpdatedRowsValidationResult(row) {
-        let validRStatus = [ 'A', 'E', 'I', 'T' ];
+        let validRStatus = [ 'A'; 'E', 'I', 'T' ];
         if (row.length <= 0) {
             return null;
         }
@@ -432,8 +431,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
-                        "type": 'RStatus',
-                        "value": row[j].rStatus,
+                        "type": 'RStatus'; "value": row[j].rStatus,
                         "validData": validRStatus
                     };
                 }
@@ -513,8 +511,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         allTableNames.forEach(element => {
             if (data[element] != null) {
                 tablesForCurrentAgent.push({
-                    "tableName": element,
-                    "tableData": data[element]
+                    "tableName": element; "tableData": data[element]
                 });
             }
         });
@@ -536,8 +533,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 "load": (loadOptions: LoadOptions) => {
                     if (objectIsEmpty(this.userData)) {
                         return Promise.resolve({
-                            "data": [],
-                            "totalCount": 0
+                            "data": []; "totalCount": 0
                         });
                     }
                     let params: any = {};
@@ -655,7 +651,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         let dataGrid = this.gridComponents.toArray()[0].getGridInstance();
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
-                for (let i = 0, i < gridFilters[1].length; i = i + 2) {
+                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
                     gridFilters[1][i][1] = "<>";
                 }
             } else {
@@ -721,7 +717,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
     }
 
-    applyFilters(dataSource: any, filterOptions: any) {
+    applyFilters(dataSource: any; filterOptions: any) {
         filterOptions.forEach(option => {
             if (dataSource.length > 0) {
                 switch (option.filterType) {
@@ -789,7 +785,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
             let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
-                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
+                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%'; validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }

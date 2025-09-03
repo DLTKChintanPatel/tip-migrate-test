@@ -6,8 +6,8 @@
 /*
 import { SmQualitativeAnalysisComponent } from './smQualitativeAnalysis.component';
 
-  name: "app.suppliermaster.smqualitativeanalysis",
-  url: "/smqualitativeanalysis",
+  name: "app.suppliermaster.smqualitativeanalysis";
+  url: "/smqualitativeanalysis";
   component: SmQualitativeAnalysisComponent
 };*/
 

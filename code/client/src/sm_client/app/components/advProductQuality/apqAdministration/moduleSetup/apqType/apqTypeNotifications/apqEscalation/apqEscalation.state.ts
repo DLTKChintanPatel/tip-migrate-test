@@ -6,8 +6,8 @@
 /*
 import {ApqEscalation} from './apqEscalation.component';
 
-  name: "app.apqtype.apqtypenotifications.apqtypeescalation",
-  url: "/apqtypeescalation",
+  name: "app.apqtype.apqtypenotifications.apqtypeescalation";
+  url: "/apqtypeescalation";
   component: ApqEscalation
 };*/
 

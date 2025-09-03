@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsDefault } from "./ipGlobalParamsDefault.component";
 
-    name: "app.ipglobalparams.ipglobalparamsdefault",
-    url: "/ipglobalparamsdefault",
+    name: "app.ipglobalparams.ipglobalparamsdefault";
+    url: "/ipglobalparamsdefault";
     component: IpGlobalParamsDefault
   };*/
 

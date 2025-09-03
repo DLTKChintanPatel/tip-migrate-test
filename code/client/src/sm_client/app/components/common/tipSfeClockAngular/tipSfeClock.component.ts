@@ -56,59 +56,59 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.nonconformanceFindForm.componentSetter(element);
     }
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    formCaption: string,
-    warningMessage: string,
-    enums: Enums,
-    confirmButtonDisabled: boolean,
-    failOnWarn: boolean,
-    userId: string,
-    loginAuthenticated: string,
-    password: string,
-    doExtendChecks: boolean,
-    assigned: any[],
-    unassigned: any[],
-    sfeDomain: any,
-    multiFlag: boolean,
-    formLoaded: any,
-    ncNumber: any,
-    sfeClockGridConfig: TipGridConfig<any>,
-    loginid: string,
-    canClockOffAnyUser: boolean,
-    externalApiEnabled: boolean,
-    isForExternalDataSend: boolean,
-    sfeClockGridData: any,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    formCaption: string;
+    warningMessage: string;
+    enums: Enums;
+    confirmButtonDisabled: boolean;
+    failOnWarn: boolean;
+    userId: string;
+    loginAuthenticated: string;
+    password: string;
+    doExtendChecks: boolean;
+    assigned: any[];
+    unassigned: any[];
+    sfeDomain: any;
+    multiFlag: boolean;
+    formLoaded: any;
+    ncNumber: any;
+    sfeClockGridConfig: TipGridConfig<any>;
+    loginid: string;
+    canClockOffAnyUser: boolean;
+    externalApiEnabled: boolean;
+    isForExternalDataSend: boolean;
+    sfeClockGridData: any;
     sfeClockGridOldData: any = [];
-    clockState: any,
-    onFlag: boolean,
-    ynBranch: string,
-    multiClockedInPendingData: any,
-    failedOpCodeList: any[],
-    laborType: string,
-    isLoginDisabled: boolean,
-    isPwDisabled: boolean,
-    isNcNumberDisabled: boolean,
-    laborTypeDisable: boolean,
-    timeChargeType: string,
-    sfeClockGridContainer: string,
-    sfeMultiClockScreenViewOnly: boolean,
-    barCodeInput: string,
-    chargeTypeList: any,
+    clockState: any;
+    onFlag: boolean;
+    ynBranch: string;
+    multiClockedInPendingData: any;
+    failedOpCodeList: any[];
+    laborType: string;
+    isLoginDisabled: boolean;
+    isPwDisabled: boolean;
+    isNcNumberDisabled: boolean;
+    laborTypeDisable: boolean;
+    timeChargeType: string;
+    sfeClockGridContainer: string;
+    sfeMultiClockScreenViewOnly: boolean;
+    barCodeInput: string;
+    chargeTypeList: any;
     resolveFunc: (val: DeferredReturnVal) => void;
-    incompleteOpCodeGridId: string,
-    failedOpCodeGridData: any[],
-    fromAppHeader: boolean,
-    currentWorkOrderChargesOnly: boolean,
-    currentWorkOrderChargesOnlyViewOnly: boolean,
-    navigationService: NavigationService,
-    fromGroupManagement: any,
-    multipleStepClockState: any,
-    selectedStepInSfeClockModalGrid: any[],
-    operationStepInfo: any,
-    operationInfo: any,
-    workOrderInfo: any,
+    incompleteOpCodeGridId: string;
+    failedOpCodeGridData: any[];
+    fromAppHeader: boolean;
+    currentWorkOrderChargesOnly: boolean;
+    currentWorkOrderChargesOnlyViewOnly: boolean;
+    navigationService: NavigationService;
+    fromGroupManagement: any;
+    multipleStepClockState: any;
+    selectedStepInSfeClockModalGrid: any[];
+    operationStepInfo: any;
+    operationInfo: any;
+    workOrderInfo: any;
     hasSelectedWorkOrder: boolean;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
@@ -408,7 +408,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if (this.fromGroupManagement) {
             let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
             for (let i = 0; i < groupManagementGridData.length; i++) {
-                let newRecord = this.getNewClockRec(currentDateTime, groupManagementGridData[i], groupManagementGridData[i]);
+                let newRecord = this.getNewClockRec(currentDateTime; groupManagementGridData[i], groupManagementGridData[i]);
                 this.validateNewClockDataAndAddToGrid(newRecord);
             }
             this.confirmButtonDisabled = !(this.sfeClockGridData.length > 0);
@@ -590,7 +590,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 let tempSelectedStepInSfeClockModalGrid = this.selectedStepInSfeClockModalGrid;
                 for (let i = 0 ; i < groupManagementGridData.length; i++) {
                     let isRowSelected = tempSelectedStepInSfeClockModalGrid.find(item => {
-                        return this.areStepsEqual(item, groupManagementGridData[i]);
+                        return this.areStepsEqual(item; groupManagementGridData[i]);
                     });
                     if (!isRowSelected) {
                         continue;
@@ -675,7 +675,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         let self = this;
         return this.angularDataService.getClockStateForMultipleStep(param).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('getClockState: ', data);
+            // TODO: Fix hlog usage - $log.info('getClockState: '; data);
             if (data.message) {
                 self.warningMessage = getVariMessage(this.lang, data.message);
                 self.failOnWarn = true;
@@ -721,7 +721,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         let paramsList = [];
         for (let i = 0; i < selectedRowGroupManagementDataList.length; i++) {
             let sfeClock = clockInDataList.find(item => {
-                return this.areStepsEqual(item, selectedRowGroupManagementDataList[i]);
+                return this.areStepsEqual(item; selectedRowGroupManagementDataList[i]);
             });
             if (sfeClock) {
                 let params = {
@@ -1929,7 +1929,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 this.removeClockedOffDataFromPendingList(rows[0]);
                 let index = this.sfeClockGridData.indexOf(rows[i]);
                 if (index > -1) {
-                    this.sfeClockGridData.splice(index, 1);
+                    this.sfeClockGridData.splice(index; 1);
                 }
             }
             this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
@@ -1996,7 +1996,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if (this.fromGroupManagement) {
             let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
             for (let index = 0; index < groupManagementGridData.length; index++) {
-                let alreadyInserted = paramsList.some(param => this.checkStepsEqualWithoutBuOpCode(groupManagementGridData[index], param));
+                let alreadyInserted = paramsList.some(param => this.checkStepsEqualWithoutBuOpCode(groupManagementGridData[index]; param));
                 if (!alreadyInserted) {
                     let obj = {
                         "workOrder": groupManagementGridData[index].workOrder,
@@ -2114,7 +2114,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 }
 
 type DeferredReturnVal = {
-    userId: string,
+    userId: string;
     message: string;
     clockedIn?: boolean;
     clockedOn?: boolean;

@@ -82,7 +82,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 
 type keyValueType = {
-    displayValue: string,
+    displayValue: string;
     displayKey: string
 }
 
@@ -98,26 +98,26 @@ type keyValueType = {
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
-    accessType: string,
-    selectedPartNumber: CustomerPartNumberRelDTO,
-    cancelling: boolean,
-    relationNewRecord: boolean,
-    stateInfoService: StateInfoService,
+    accessType: string;
+    selectedPartNumber: CustomerPartNumberRelDTO;
+    cancelling: boolean;
+    relationNewRecord: boolean;
+    stateInfoService: StateInfoService;
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
     partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    sortableOptionsDurationView: TipUiSortableOptions,
-    sortableOptionsTraceView: TipUiSortableOptions,
-    sortableOptionsExtraView: TipUiSortableOptions,
-    sortableOptionsTemperatureControlView: TipUiSortableOptions,
-    sortableOptionsFleetManagementView: TipUiSortableOptions,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    sortableOptionsDurationView: TipUiSortableOptions;
+    sortableOptionsTraceView: TipUiSortableOptions;
+    sortableOptionsExtraView: TipUiSortableOptions;
+    sortableOptionsTemperatureControlView: TipUiSortableOptions;
+    sortableOptionsFleetManagementView: TipUiSortableOptions;
     durationView: TipQaUiElement[] = [];
     temperatureControlView: TipQaUiElement[] = [];
     revisionView: TipQaUiElement[] = [];
@@ -133,33 +133,33 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView: TipQaUiElement[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
-    isFromUIConfiguration: boolean,
-    isDataModified: boolean,
-    itemMasterRecord: GetItemMasterQueryResponseObject,
-    itemMasterRecordOrig: GetItemMasterQueryResponseObject,
-    customElementData: any,
-    isCustomElementUpdated: boolean,
-    hasCustomElement: boolean,
-    isScreenReadOnly: boolean,
-    syncFieldEnabled: boolean,
-    dateModified: Date,
+    isFromUIConfiguration: boolean;
+    isDataModified: boolean;
+    itemMasterRecord: GetItemMasterQueryResponseObject;
+    itemMasterRecordOrig: GetItemMasterQueryResponseObject;
+    customElementData: any;
+    isCustomElementUpdated: boolean;
+    hasCustomElement: boolean;
+    isScreenReadOnly: boolean;
+    syncFieldEnabled: boolean;
+    dateModified: Date;
     dataLoading: boolean;
 
-    intervalControlListGridResults: GItemMasterIntControl[],
-    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>,
-    gridDataSource: TipGridDataSource<GItemMasterIntControl>,
+    intervalControlListGridResults: GItemMasterIntControl[];
+    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
+    gridDataSource: TipGridDataSource<GItemMasterIntControl>;
 
-    cureTypeArray: keyValueType[],
-    itemTypeArray: keyValueType[],
-    softwareTypeArray: keyValueType[],
-    shelfLifeCalcDateTypeArray: keyValueType[],
-    gridHelper: GridHelper,
-    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>,
-    attachmentSetting: TipAttachmentSettings,
+    cureTypeArray: keyValueType[];
+    itemTypeArray: keyValueType[];
+    softwareTypeArray: keyValueType[];
+    shelfLifeCalcDateTypeArray: keyValueType[];
+    gridHelper: GridHelper;
+    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
+    attachmentSetting: TipAttachmentSettings;
     zoomElement: TipQaUiElement;
 
-    focusId: string,
-    validData: boolean,
+    focusId: string;
+    validData: boolean;
     intervalControlGridSetting: any;
 
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group;
@@ -358,7 +358,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             superOnContentReady(e);
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -907,7 +907,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -965,7 +965,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -2866,7 +2866,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i], true);
@@ -2909,7 +2909,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly = false): TipQaUiElement {
+    prepareElementToDisplay(element: CustomElementDTO; isFieldReadOnly = false): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T";
@@ -3039,8 +3039,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     let params: MemoRequestDTO = {
-                                        "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit,
-                                        "moduleType": "G",
+                                        "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit; "moduleType": "G",
                                         "rStatus": 'A',
                                         "mtsn": dataFromDb[i].textMtsn
                                     };

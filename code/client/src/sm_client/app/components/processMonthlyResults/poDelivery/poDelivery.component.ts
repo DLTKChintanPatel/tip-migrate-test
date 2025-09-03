@@ -22,16 +22,16 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     ]
 })
 export class PoDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ProcessMonthlyResultsDomain,
+    domain: ProcessMonthlyResultsDomain;
     poDeliveryService: PoDeliveryService;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
     gridListConfig: TipGridConfig<SupplierPODelivery>;
 
-    gridContainerEarlyLate: string,
-    gridGenericNameEarlyLate: string,
+    gridContainerEarlyLate: string;
+    gridGenericNameEarlyLate: string;
     gridConfigEarlyLate: TipGridConfig<SrBaseScale>;
 
     @ViewChild("poDeliveryGridData") poDeliveryGridData: GridComponent;

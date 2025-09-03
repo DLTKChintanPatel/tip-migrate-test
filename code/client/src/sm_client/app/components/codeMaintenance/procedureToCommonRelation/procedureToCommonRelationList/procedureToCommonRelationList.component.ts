@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    procedureToCommonRelationListService: ProcedureToCommonRelationListService,
-    domain: ProcedureToCommonRelationDomain,
-    vari: any[],
+    procedureToCommonRelationListService: ProcedureToCommonRelationListService;
+    domain: ProcedureToCommonRelationDomain;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

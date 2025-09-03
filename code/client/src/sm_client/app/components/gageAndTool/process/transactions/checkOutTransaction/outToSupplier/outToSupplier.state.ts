@@ -6,8 +6,8 @@
 /*
 import { OutToSupplierComponent } from "./outToSupplier.component";
 
-    name: 'app.gtcheckouttransaction.outtosupplier',
-    url: '/outtosupplier',
+    name: 'app.gtcheckouttransaction.outtosupplier';
+    url: '/outtosupplier';
     component: OutToSupplierComponent
 }*/
 

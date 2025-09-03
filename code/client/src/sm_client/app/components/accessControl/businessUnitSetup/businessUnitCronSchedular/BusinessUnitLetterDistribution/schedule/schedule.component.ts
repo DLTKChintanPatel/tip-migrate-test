@@ -30,16 +30,16 @@ const NAN_VALUE = NaN;
 })
 export class ScheduleComponent extends BusinessUnitLetterDistributionCommonController implements  OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TSRLetterDistributionOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TSRLetterDistributionOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

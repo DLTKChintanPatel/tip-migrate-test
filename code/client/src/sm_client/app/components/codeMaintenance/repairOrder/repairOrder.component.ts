@@ -29,9 +29,9 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class RepairOrder extends RepairOrderCommonController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RepairOrderDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RepairOrderDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

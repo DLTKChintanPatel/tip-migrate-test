@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
-    fracasQueryService: FracasQueryService,
-    angularDataService: AngularDataService,
-    domain: FracasDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    fracasQueryService: FracasQueryService;
+    angularDataService: AngularDataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -51,8 +51,8 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            fracasIdentifier: "",
-            description: "",
+            fracasIdentifier: "";
+            description: "";
             usingChildren: false
         };
         this.domain.active = true;

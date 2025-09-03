@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workOrderTypeListService: WorkOrderTypeListService,
-    angularDataService: AngularDataService,
-    domain: WorkOrderTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    workOrderTypeListService: WorkOrderTypeListService;
+    angularDataService: AngularDataService;
+    domain: WorkOrderTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridContainerGenericName: string,
-    gridListContainer: string,
+    gridContainerGenericName: string;
+    gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workOrderTypeGridHelper: GridHelper,
+    workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
     constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -104,11 +104,11 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            mode: "row",
+            mode: "row";
             allowUpdating: false
         };
         gridConfig.paging = {
-            enabled: true,
+            enabled: true;
             pageSize: 8
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -117,7 +117,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
             e.component.beginUpdate();
             superOnContentReady(e);
             this.workOrderTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.workOrderTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

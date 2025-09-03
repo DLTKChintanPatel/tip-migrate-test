@@ -16,20 +16,20 @@ export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ViewConsumableTransactionsDomain extends EventQueueService<ViewConsumableTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ViewConsumableTransactionsDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtInventoryTrans) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtInventoryTrans,
+    recordEdited: boolean;
+    currentSelectedRecord: GtInventoryTrans;
     originalGridData: (GtInventoryTrans) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -50,11 +50,11 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -161,14 +161,14 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
 }
 
 type queryDataType = {
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     [key: string]: any;
 }

@@ -6,8 +6,8 @@
 /*
 import {Criteria} from './criteria.component';
 
-  name: "app.riparameters.criteria",
-  url: "/criteria",
+  name: "app.riparameters.criteria";
+  url: "/criteria";
   component: Criteria
 };*/
 

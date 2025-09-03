@@ -27,11 +27,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
-    machineCodeQueryService: MachineCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: MachineCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    machineCodeQueryService: MachineCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: MachineCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);
@@ -73,10 +73,10 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {
-            machine: this.domain.userData.machine,
-            machineDesc: this.domain.userData.machineDesc,
+            machine: this.domain.userData.machine;
+            machineDesc: this.domain.userData.machineDesc;
             RStatus:      this.domain.userData.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.allowQueryLbu
         };
         this.machineCodeQueryService.listSpcMachines( params ).subscribe( data => {

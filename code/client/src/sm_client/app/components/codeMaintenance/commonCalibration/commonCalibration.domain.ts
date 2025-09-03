@@ -16,52 +16,52 @@ export type CommonCalibrationDomainEventTypes = DomainEventTypes;
     providedIn: 'root'
 })
 export class CommonCalibrationDomain extends EventQueueService<CommonCalibrationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCrit, CommonCalibrationDomainEventTypes> {
-    businessUnit: string,
-    originalGridData: GtCommCrit[],
-    currentGridResults: GtCommCrit[],
-    currentSelectedRecord: GtCommCrit,
-    currentRecordIndex: number,
-    gridSettings: any,
-    dataGrid: GridComponent,
-    newRecord: boolean,
-    recordEdited: boolean,
-    viewOnly: boolean,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    originalGridData: GtCommCrit[];
+    currentGridResults: GtCommCrit[];
+    currentSelectedRecord: GtCommCrit;
+    currentRecordIndex: number;
+    gridSettings: any;
+    dataGrid: GridComponent;
+    newRecord: boolean;
+    recordEdited: boolean;
+    viewOnly: boolean;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     queryData: {
-        critCode: string,
-        skillLevel: string,
-        critDesc: string,
-        classification: string,
-        newArticle: boolean,
-        calArticle: boolean,
-        appliesToPmNewArticle: boolean,
-        appliesToPmQuarterly: boolean,
-        appliesToPmUses: boolean,
-        appliesToPmWeekly: boolean,
-        appliesToPmSemiAnnual: boolean,
-        appliesToPmIntervals: boolean,
-        appliesToPmMonthly: boolean,
+        critCode: string;
+        skillLevel: string;
+        critDesc: string;
+        classification: string;
+        newArticle: boolean;
+        calArticle: boolean;
+        appliesToPmNewArticle: boolean;
+        appliesToPmQuarterly: boolean;
+        appliesToPmUses: boolean;
+        appliesToPmWeekly: boolean;
+        appliesToPmSemiAnnual: boolean;
+        appliesToPmIntervals: boolean;
+        appliesToPmMonthly: boolean;
         appliesToPmAnnual: boolean
     }
     userData: {
-        critCode: string,
-        skillLevel: string,
-        critDesc: string,
-        classification: string,
-        newArticle: boolean,
-        calArticle: boolean,
-        appliesToPmNewArticle: boolean,
-        appliesToPmQuarterly: boolean,
-        appliesToPmUses: boolean,
-        appliesToPmWeekly: boolean,
-        appliesToPmSemiAnnual: boolean,
-        appliesToPmIntervals: boolean,
-        appliesToPmMonthly: boolean,
+        critCode: string;
+        skillLevel: string;
+        critDesc: string;
+        classification: string;
+        newArticle: boolean;
+        calArticle: boolean;
+        appliesToPmNewArticle: boolean;
+        appliesToPmQuarterly: boolean;
+        appliesToPmUses: boolean;
+        appliesToPmWeekly: boolean;
+        appliesToPmSemiAnnual: boolean;
+        appliesToPmIntervals: boolean;
+        appliesToPmMonthly: boolean;
         appliesToPmAnnual: boolean
     }
-    skillLevelList: GInspSkillLevel[],
+    skillLevelList: GInspSkillLevel[];
     classCodeList: GClassCode[];
     isReactivating?: boolean;
     

@@ -37,10 +37,10 @@ export class SerialAssignFindFormComponent implements OnInit {
     @Input() woValue: string;
     @Output() onOkClicked= new EventEmitter<SerialAssignFindFormEventType>();
     multiSelect: boolean = false;
-    findForm: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findForm: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GSerialAssign> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

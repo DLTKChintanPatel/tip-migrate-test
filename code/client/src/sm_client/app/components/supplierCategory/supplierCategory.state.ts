@@ -6,8 +6,8 @@
 /*
 import { SupplierCategoryComponent } from "./supplierCategory.component";
 
-  name: "app.suppliercategory",
-  url: "/suppliercategory",
+  name: "app.suppliercategory";
+  url: "/suppliercategory";
   component: SupplierCategoryComponent
 };*/
 

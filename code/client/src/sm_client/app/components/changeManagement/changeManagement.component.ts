@@ -60,9 +60,9 @@ type ProcessReportOption = {
     businessUnit?: string;
 }
 @Component({
-    selector: 'change-management',
-    templateUrl: './changeManagement.html',
-    standalone: true,
+    selector: 'change-management';
+    templateUrl: './changeManagement.html';
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -76,19 +76,19 @@ type ProcessReportOption = {
     ]    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTypeListGridContainer: string,
-    cmTypeListConfigGenericName: string,
-    cmTypeListGridData: CmType[],
-    cmTypeSelect: CmType,
-    cmTypeListGridHelper: GridHelper,
+    cmTypeListGridContainer: string;
+    cmTypeListConfigGenericName: string;
+    cmTypeListGridData: CmType[];
+    cmTypeSelect: CmType;
+    cmTypeListGridHelper: GridHelper;
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild('cmTypeGrid') cmTypeGrid: GridComponent;
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
-    documentReversalCmStatus: string,
-    documentReversalComment: string,
+    documentReversalCmStatus: string;
+    documentReversalComment: string;
     documentReversalAskComments: boolean;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    cmRecord: any,
+    cmRecord: any;
     cmTaskPlanGridData: CmTaskPlan[];
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
@@ -105,38 +105,38 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    requireGroupForProcess: boolean,
-    nextTaskAfterApprovalGroupFindFormClickOk: string,
+    requireGroupForProcess: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
     reassignFindFormSettings: {
-        fromModule?!: string;
-        approvalOnly?!: boolean;
-        selectionModeMultiple?!: boolean;
-        supplierRestObj?!: any;
-        showCCLoginFld?!: boolean;
+        fromModule? : string;
+        approvalOnly? : boolean;
+        selectionModeMultiple? : boolean;
+        supplierRestObj? : any;
+        showCCLoginFld? : boolean;
         parentType?: any;
     } = {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    cmProcessReportTypeList: CmProcessReport[],
-    cmProcessReport: CmProcessReport,
-    cmTypeToCmProcessReportList: CmTypeRptTypeRel[],
-    reportTypeList: string[],
-    reportTypeDisable: boolean,
-    printRelAttachDisable: boolean,
-    processReport: ProcessReportOption,
-    thisContext: any,
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridHelper: GridHelper,
-    assignToTemp: string,
-    forceLoginidUse: boolean,
+    cmProcessReportTypeList: CmProcessReport[];
+    cmProcessReport: CmProcessReport;
+    cmTypeToCmProcessReportList: CmTypeRptTypeRel[];
+    reportTypeList: string[];
+    reportTypeDisable: boolean;
+    printRelAttachDisable: boolean;
+    processReport: ProcessReportOption;
+    thisContext: any;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridHelper: GridHelper;
+    assignToTemp: string;
+    forceLoginidUse: boolean;
     isCreateApprovalGroup: boolean;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
@@ -452,14 +452,14 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     drilldownAssignedTo(): void {
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.getCmRecord().cmWhoResp,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: this.domain.getCmRecord().cmWhoResp;
                     businessUnit: this.userData.businessUnit
                 });
-            })
+            });
     }
 
-    process(){
+    process(): void {
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
             this.getCmTaskPlanGridAndValidate();
         }else{
@@ -472,7 +472,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    getCmTaskPlanGridAndValidate(){
+    getCmTaskPlanGridAndValidate(): void {
             let params: CmTaskPlanListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "cmsn": this.domain.cmData.cmRecord.cmsn
@@ -490,7 +490,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         
     }
 
-    validateDueDateAssignedToforTaskCode(){
+    validateDueDateAssignedToforTaskCode(): void {
         let validationMessage = "";
 	    let dateAndAssgnToList:any[] = [];
 	    let dateList:any[] = [];
@@ -659,8 +659,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let cmStatus = this.domain.getCmRecord().cmStatus;
                     let isApproval = cmStatus == "WP";
                     this.reassignFindFormSettings = {
-                        fromModule: "CM_APPROVAL",
-                        approvalOnly: false,
+                        fromModule: "CM_APPROVAL";
+                        approvalOnly: false;
                         supplierRestObj
                     }
                     this.reassignFindForm
@@ -797,7 +797,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     prepParamsForReport() : CmReportRequestDTO {
         let params: CmReportRequestDTO = {
             ...this.processReport,
-            'businessUnit'!: this.userData.businessUnit;
+            'businessUnit' : this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "selectedCurCm") {
             params.cmsnList = [];
@@ -848,9 +848,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption'!: 'selectedCurCm';
-            'printRelatedAttachments'!: false;
-            'headerImage'!: true;
+            'reportOption' : 'selectedCurCm';
+            'printRelatedAttachments' : false;
+            'headerImage' : true;
         };
         this.cmReportOptionChanged();
         showModal("#processReport")
@@ -869,8 +869,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let isApproval = cmStatus == "WA";
                     this.isCreateApprovalGroup = false;
                     this.reassignFindFormSettings = {
-                        fromModule: "CM",
-                        parentType: cmType,
+                        fromModule: "CM";
+                        parentType: cmType;
                         showCCLoginFld: true
                     }
 
@@ -981,11 +981,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getCmToCaFlowOverData(): ExtendedCaRecord {
         let flowOverParams: FlowOverParams = {
-            source: this.domain.getCmRecord(),
-            sourceType: ModelTypes.ExtendedCmRecord,
-            target!: {};
-            targetType: ModelTypes.ExtendedCaRecord,
-            sourceUiConfig: this.domain.getCmType(),
+            source: this.domain.getCmRecord();
+            sourceType: ModelTypes.ExtendedCmRecord;
+            target : {};
+            targetType: ModelTypes.ExtendedCaRecord;
+            sourceUiConfig: this.domain.getCmType();
             sourceUiConfigType: ModelTypes.CmType
         }
         let flowedRecord = this.flowOverService.flowOver(flowOverParams) as ExtendedCaRecord;

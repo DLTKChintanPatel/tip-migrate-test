@@ -28,20 +28,20 @@ import * as lodash from 'lodash';
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeListService: ChLetterTypeListService,
-    angularDataService: AngularDataService,
-    domain: ChLetterTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    chLetterTypeListService: ChLetterTypeListService;
+    angularDataService: AngularDataService;
+    domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     chLetterTypeRowData: any;
 
-    gridData: any[],
-    gridContainer: string,
-    gridGenericName: string,
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<any>,
+    gridData: any[];
+    gridContainer: string;
+    gridGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<any>;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -102,7 +102,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
     loadData() {
         let params : BaseRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu:     this.showChildBUCheckBox();
         };
         this.chLetterTypeListService.getChLetterTypeList(params).subscribe(data => {
@@ -153,7 +153,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

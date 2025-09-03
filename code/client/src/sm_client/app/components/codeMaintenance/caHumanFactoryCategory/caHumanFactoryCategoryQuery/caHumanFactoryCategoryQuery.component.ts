@@ -21,11 +21,11 @@ import { CaHumanFactoryCategoryListRequestDTO } from 'src/sm_client/app/common/d
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class CaHumanFactoryCategoryQuery extends BaseComponentController {
-    caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaHumanFactoryCategoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaHumanFactoryCategoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService, angularDataService: AngularDataService, 
@@ -41,7 +41,7 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
 
     queryData() {
         let params: CaHumanFactoryCategoryListRequestDTO = {
-            humanFactorCategory: this.domain.userData.humanFactorCategory,
+            humanFactorCategory: this.domain.userData.humanFactorCategory;
             businessUnit: this.userData.businessUnit
         };
 

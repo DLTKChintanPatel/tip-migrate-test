@@ -40,22 +40,22 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
-    gtType: GtType,
-    messageDialogBoxService: MessageDialogBoxService,
-    recalStatusList: string[],
-    focusId: string,
-    userAcceptedAllWarnings: boolean,
-    validData: boolean,
+    gtType: GtType;
+    messageDialogBoxService: MessageDialogBoxService;
+    recalStatusList: string[];
+    focusId: string;
+    userAcceptedAllWarnings: boolean;
+    validData: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    savedDataWarningMsgs: any[],
-    customElementData: any,
-    currentScreenName: string,
-    customElementMemoUpdating: boolean,
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    isFromGtMasterUIConfig: boolean,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    savedDataWarningMsgs: any[];
+    customElementData: any;
+    currentScreenName: string;
+    customElementMemoUpdating: boolean;
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    isFromGtMasterUIConfig: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -460,7 +460,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     let warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     this.prepareElementToDisplay(newElementToAdd);
@@ -717,8 +717,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         //No need to call if there are no custom elements in screen
         if (this.domain.gtMaster.toolNum && elementIdList.length > 0 && !this.domain.newRecord) {
             let params: GtCustomDataGetRequestDTO = {
-                "elementId": elementIdList,
-                "toolNum": this.domain.gtMaster.toolNum,
+                "elementId": elementIdList; "toolNum": this.domain.gtMaster.toolNum,
                 "screenName": this.currentScreenName,
                 "businessUnit": businessUnit
             };
@@ -791,8 +790,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data,
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data; this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -872,8 +870,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });

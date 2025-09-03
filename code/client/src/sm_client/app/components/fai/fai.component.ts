@@ -27,7 +27,7 @@ import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicC
         TipAttachmentBarComponent
     ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    faiWarningMessage: string,
+    faiWarningMessage: string;
     faiYN: string;
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -107,8 +107,8 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             
             this.tipDowloadFileComponent.downloadFileFromServer( 
             {
-                method: "PUT",
-                name: 'ip/getFaiReport',
+                method: "PUT";
+                name: 'ip/getFaiReport';
                 fields: params
             });
         }

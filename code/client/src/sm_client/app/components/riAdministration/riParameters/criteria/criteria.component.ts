@@ -23,22 +23,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
-    criteriaService: CriteriaService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    criteriaService: CriteriaService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     thisContext: Criteria;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    checkBoxes: string[],
+    checkBoxes: string[];
     autofillRcvrCritOptions: { option: string; label: string; }[];
     reqResultTextOptions: { option: string; label: string; }[];
     reqPassFailOptions: { option: string; label: string; }[];
     alwPfEdAftMeasOptions: { option: string; label: string; }[];
     useSupOrPnCertOptions: { option: string; label: string; }[];
-    specGrpOrdOptions: number[],
-    commGrpOrdOptions: number[],
-    pgrpGrpOrdOptions: number[],
+    specGrpOrdOptions: number[];
+    commGrpOrdOptions: number[];
+    pgrpGrpOrdOptions: number[];
     clauseGrpOrdOptions: number[];
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);

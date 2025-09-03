@@ -30,26 +30,26 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	sfeTestInspectionGridContainer: string,
-	sfeListgridCanEdit: boolean,
-	partOnHold: boolean,
-	selectedPartNumber: any,
-	selectedDescription: any,
-	userHasSkillLevel: boolean,
-	selectedPartOnHold: boolean,
-	results: any,
-	disabledMessage: any,
-	sfeTestInspectionGridConfig: TipGridConfig<any>,
-	disableCreatetest: boolean,
-	sfeTestInspectionGridData: TestInspectDTO[],
-	selectedOperationCode: string,
-	selectedStepOrder: number,
-	selectedStepOrderSub: number,
-    skipCreatingTestInspect: any,
-    laborType: string,
-    isNcNumberDisabled: boolean,
-    laborTypeDisable: boolean,
-    ncNumber: any,
+	sfeTestInspectionGridContainer: string;
+	sfeListgridCanEdit: boolean;
+	partOnHold: boolean;
+	selectedPartNumber: any;
+	selectedDescription: any;
+	userHasSkillLevel: boolean;
+	selectedPartOnHold: boolean;
+	results: any;
+	disabledMessage: any;
+	sfeTestInspectionGridConfig: TipGridConfig<any>;
+	disableCreatetest: boolean;
+	sfeTestInspectionGridData: TestInspectDTO[];
+	selectedOperationCode: string;
+	selectedStepOrder: number;
+	selectedStepOrderSub: number;
+    skipCreatingTestInspect: any;
+    laborType: string;
+    isNcNumberDisabled: boolean;
+    laborTypeDisable: boolean;
+    ncNumber: any;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);

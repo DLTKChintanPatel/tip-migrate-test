@@ -28,14 +28,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    revisionHistoryService: RevisionHistoryService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    revisionHistoryGridContainer: string,
-    revisionHistoryGridConfig: TipGridConfig<RiSetupHistDTO>,
-    revisionHistoryGenericName: string,
+    revisionHistoryService: RevisionHistoryService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    revisionHistoryGridContainer: string;
+    revisionHistoryGridConfig: TipGridConfig<RiSetupHistDTO>;
+    revisionHistoryGenericName: string;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     receivingInspectionRowData: RiSetupHistDTO;

@@ -6,8 +6,8 @@
 /*
 import { NcActionHistoryComponent } from "../../../nonconformance/ncActionHistory/ncActionHistory.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfencactionhistory',
-  url:  '/sfencactionhistory',
+  name: 'app.shopfloorexecution.sfenonconformance.sfencactionhistory';
+  url:  '/sfencactionhistory';
   component: NcActionHistoryComponent
 };*/
 

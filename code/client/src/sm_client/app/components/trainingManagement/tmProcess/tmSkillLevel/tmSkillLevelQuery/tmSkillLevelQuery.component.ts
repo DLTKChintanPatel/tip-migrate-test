@@ -33,12 +33,12 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     ]    
   })
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
-    tmSkillLevelQueryService: TmSkillLevelQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmSkillLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    tmSkillLevelQueryService: TmSkillLevelQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmSkillLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     previousStateName: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent), queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -6,8 +6,8 @@
 /*
 import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 
-  name: "app.apqtype.apqtyperelations.apqtyperelapprovalgroup",
-  url: "/apqtyperelapprovalgroup",
+  name: "app.apqtype.apqtyperelations.apqtyperelapprovalgroup";
+  url: "/apqtyperelapprovalgroup";
   component: ApqTypeRelApprovalGroup
 };*/
 

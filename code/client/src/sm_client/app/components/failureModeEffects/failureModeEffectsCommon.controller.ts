@@ -34,20 +34,20 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
-    BROADCAST_MESSAGES: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    customElementData: any,
-    adminDrawerView: TipQaUiElement[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    isFromUIConfig: boolean,
+    BROADCAST_MESSAGES: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    customElementData: any;
+    adminDrawerView: TipQaUiElement[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    focusId: string,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    goingToStateWithoutSaving: string,
-    zoomElement: TipQaUiElement,
-    requireGroupForProcess: boolean,
-    dmWhereUsedDataChanged: boolean,
+    focusId: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    goingToStateWithoutSaving: string;
+    zoomElement: TipQaUiElement;
+    requireGroupForProcess: boolean;
+    dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     isRecordLockProcessing: boolean = false;
@@ -780,7 +780,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -816,7 +816,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -951,8 +951,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -1113,8 +1112,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });

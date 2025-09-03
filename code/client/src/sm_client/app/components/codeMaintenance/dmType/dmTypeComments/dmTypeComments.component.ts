@@ -24,11 +24,11 @@ import { DmTypeService } from '../dmType.service';
     ]
 })
 export class DmTypeComments extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean,
-    commentAttachmentSetting: TipAttachmentSettings,
-    screenIsViewOnly: boolean,
-    gridCanEdit: boolean,
-    isScreenReadOnlyGrid: boolean,
+	hasSavedAttachmentBars: boolean;
+    commentAttachmentSetting: TipAttachmentSettings;
+    screenIsViewOnly: boolean;
+    gridCanEdit: boolean;
+    isScreenReadOnlyGrid: boolean;
     commentsForType: string;
     @ViewChild("dmTypeCommentsAttachment") dmTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;

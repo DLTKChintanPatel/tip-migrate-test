@@ -27,11 +27,11 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     ],})
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    faiListGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<FaiDTO>,
-    gridContainer: string,
-    faiListGridName: string,
-    gridDataSource: TipGridDataSource<FaiDTO>,
+    faiListGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<FaiDTO>;
+    gridContainer: string;
+    faiListGridName: string;
+    gridDataSource: TipGridDataSource<FaiDTO>;
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
@@ -96,7 +96,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             superOnContentReady( e );
             if (this.domain.faiListData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-					forceSelection: true,
+					forceSelection: true;
 					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {

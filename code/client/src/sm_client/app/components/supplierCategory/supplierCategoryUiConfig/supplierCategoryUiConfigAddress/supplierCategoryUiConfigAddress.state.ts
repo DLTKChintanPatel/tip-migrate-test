@@ -6,8 +6,8 @@
 /*
 import { SmAddressComponent } from "../../../supplierMaster/smAddress/smAddress.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig.address",
-    url: "/address",
+    name: "app.suppliercategory.suppliercategoryuiconfig.address";
+    url: "/address";
     component: SmAddressComponent
   };
 */

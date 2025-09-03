@@ -14,44 +14,44 @@ export class SampleMethodToSampleSizeListService {
 
     getListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [{
-                alignment: 'center',
-                dataField: 'planCode',
+                alignment: 'center';
+                dataField: 'planCode';
                 caption: lang["SAMPLE_METHOD"]
             },
             {
 				"id": 'sampleMethodToSampleSizeListGrid1',
-                alignment: 'center',
-                dataField: 'planName',
+                alignment: 'center';
+                dataField: 'planName';
                 caption: lang["DESCRIPTION"]
             },
             {
 				"id": 'sampleMethodToSampleSizeListGrid2',
-                alignment: 'center',
-                dataField: 'planOrder',
+                alignment: 'center';
+                dataField: 'planOrder';
                 caption: lang["DISPLAY_ORDER"]
             },
             {
 				"id": 'sampleMethodToSampleSizeListGrid3',
-                alignment: 'center',
-                dataField: 'samplForRiTrace',
-                caption: lang["APPLIES_TO_RI"],
+                alignment: 'center';
+                dataField: 'samplForRiTrace';
+                caption: lang["APPLIES_TO_RI"];
                 calculateCellValue: (data) => {
                     if(data.samplForRiTrace == 'T' || data.samplForRiTrace == 'F') return data.samplForRiTrace;
                     return data.samplForRiTrace ? 'T' : 'F';
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'samplForIpTrace',
-                caption: lang["APPLIES_TO_IP"],
+                alignment: 'center';
+                dataField: 'samplForIpTrace';
+                caption: lang["APPLIES_TO_IP"];
                 calculateCellValue: (data) => {
                     if(data.samplForIpTrace == 'T' || data.samplForIpTrace == 'F') return data.samplForIpTrace;
                     return data.samplForIpTrace ? 'T' : 'F';
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang["BUSINESS_UNIT"]
             }]
         return columns;

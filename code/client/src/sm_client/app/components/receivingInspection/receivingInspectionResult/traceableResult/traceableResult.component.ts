@@ -71,62 +71,62 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
-    uidEnabled: boolean,
-    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>,
-    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    uidEnabled: boolean;
+    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>;
+    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
-    snPwadmin: SnPwadmin,
-    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES,
-    splitQty: number,
-    RITraceableResultGridHelper: GridHelper,
-    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>,
-    canCreateConfig: boolean,
+    snPwadmin: SnPwadmin;
+    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES;
+    splitQty: number;
+    RITraceableResultGridHelper: GridHelper;
+    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>;
+    canCreateConfig: boolean;
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    assignGridData: RiFirstArticleTransact[],
-    traceGridData: RiTransactDTO[],
-    traceGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    assignGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    configurationPartRev: string,
-    snBOMUpperList: SnBomUpper[],
-    BOMPartRevRowSelectedData: SnBomUpper,
+    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    assignGridData: RiFirstArticleTransact[];
+    traceGridData: RiTransactDTO[];
+    traceGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    assignGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    configurationPartRev: string;
+    snBOMUpperList: SnBomUpper[];
+    BOMPartRevRowSelectedData: SnBomUpper;
     multipleTCBom: boolean = false,
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
-    snSetup: SnSetupDTO,
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    snSetup: SnSetupDTO;
     inspectionViewOnly: boolean = false,
     tccTopView: TipQaUiElement[] = [],
     tccMiddleView: TipQaUiElement[] = [],
     tccBottomView: TipQaUiElement[] = [],
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    createConfigRowsData: RiTransactDTO[],
-    tccData: TcCreateRequestDTO,
-    defaultOperationWarningMessage: string,
-    enableDefaultOperationCodeForNewTC: boolean,
-    promptWhenSNAssignTCCreateIsInited: boolean,
-    partRevWarningMessage: string,
-    onlyCreateSNUpper: boolean,
-    defaultOperationCode: string,
-    bomPartRevExits: boolean,
-    skipOperationCodeValidation: boolean,
-    skipBomUpperLevelValidation: boolean,
-    operationCodeField: boolean,
-    NO_TRACEABLE_BOM_FOR_PN: boolean,
-    failedSerialList: string[],
-    serialNumberValidationFailed: boolean,
-    sortableOptionsRIDrawer: any,
-    sortableOptionsCriticalView: any,
+    createConfigRowsData: RiTransactDTO[];
+    tccData: TcCreateRequestDTO;
+    defaultOperationWarningMessage: string;
+    enableDefaultOperationCodeForNewTC: boolean;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    partRevWarningMessage: string;
+    onlyCreateSNUpper: boolean;
+    defaultOperationCode: string;
+    bomPartRevExits: boolean;
+    skipOperationCodeValidation: boolean;
+    skipBomUpperLevelValidation: boolean;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    failedSerialList: string[];
+    serialNumberValidationFailed: boolean;
+    sortableOptionsRIDrawer: any;
+    sortableOptionsCriticalView: any;
     sortableOptionsQualityView: any;
     @ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
         this.riTraceabilityModal.componentSetter(element);
@@ -375,9 +375,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             return;
         }
         let params: RITransactSplitRequestDTO = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit,
-            sourceTransact: this.domain.currentRiTraceableResultRecord,
+            risn: this.domain.currentSelectedRI.risn;
+            businessUnit: this.userData.businessUnit;
+            sourceTransact: this.domain.currentRiTraceableResultRecord;
             splitAmount: this.splitQty
         };
         this.traceableResultService.splitRiTransact(params).subscribe(data => {
@@ -803,7 +803,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (selectedRows.length > 0 && this.validateQtyAccepted(selectedRows)) {
             for (let selectedRow of selectedRows) {
                 let qty = selectedRow.qtySn;
-                this.decrementQtyBasedOnAction(selectedRow.action, qty);
+                this.decrementQtyBasedOnAction(selectedRow.action; qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
             for (let selectedRow of selectedRows) {
@@ -1124,8 +1124,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     navigateToTc(selectedRow) {
         let params = {
-            "serialNum": selectedRow.beginningSn,
-            "lotCode": selectedRow.lotCode,
+            "serialNum": selectedRow.beginningSn; "lotCode": selectedRow.lotCode,
             "dateCode": selectedRow.dateCode,
             "traceCode": selectedRow.traceCode,
             "heatCode": selectedRow.heatCode,
@@ -1465,7 +1464,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (this.failedSerialList.length > 0) {
                 for (let i = 0; i < selectedRows.length; i++) {
                     if (selectedRows[i].beginningSn == this.failedSerialList[0]) {
-                        dataGrid.selectRows(selectedRows[i], false);
+                        dataGrid.selectRows(selectedRows[i]; false);
                     }
                 }
             }

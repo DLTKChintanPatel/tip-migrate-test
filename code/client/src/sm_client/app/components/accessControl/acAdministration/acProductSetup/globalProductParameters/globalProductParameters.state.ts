@@ -9,8 +9,8 @@ import {
 } from "./globalProductParametersComment/globalProductParametersComment.component";
 import {GlobalProductParametersComponent} from "./globalProductParameters.component";
 
-    name: "app.accesscontrol.globalproductparameters",
-    url: "/globalproductparameters",
+    name: "app.accesscontrol.globalproductparameters";
+    url: "/globalproductparameters";
     component: GlobalProductParametersComponent,
     abstract: true
 };*/

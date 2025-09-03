@@ -22,12 +22,12 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
 })
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    ipCommonCriteriaService: IpCommonCriteriaService,
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    ipCommonCriteriaService: IpCommonCriteriaService;
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
     tipSharedService: TipSharedService;
 
     constructor(ipCommonCriteriaService: IpCommonCriteriaService, angularDataService: AngularDataService,
-        ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+        ipCommonCriteriaDomain: IpCommonCriteriaDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("ipCommonCriteria",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
         

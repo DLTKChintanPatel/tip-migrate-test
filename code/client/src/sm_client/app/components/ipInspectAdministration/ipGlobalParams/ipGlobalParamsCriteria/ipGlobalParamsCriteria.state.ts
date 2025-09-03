@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
 
-    name: "app.ipglobalparams.ipglobalparamscriteria",
-    url: "/ipglobalparamscriteria",
+    name: "app.ipglobalparams.ipglobalparamscriteria";
+    url: "/ipglobalparamscriteria";
     component: IpGlobalParamsCriteria
   };*/
 

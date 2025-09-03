@@ -14,7 +14,7 @@ import { DxGanttModule } from 'devextreme-angular/ui/gantt';
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
   styleUrls: ['./tip-gantt.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     DxGanttModule
@@ -50,7 +50,7 @@ export class TipGanttComponent implements OnInit {
 
   static getGanttDefaultConfig(
     tipGanttComponentGetter: () => TipGanttComponent;
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     { showProgressLine, currentProgressDate, exportConfig }: TipGanttDefaultConfigOptions = {
       "showProgressLine": false,
       "currentProgressDate": undefined,

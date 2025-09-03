@@ -6,8 +6,8 @@
 /*
 import { AmToCaRelationReport } from "./amToCaRelationReport.component";
 
-    name: 'app.auditadministration.amtocarelationreport',
-    url: '/amtocarelationreport',
+    name: 'app.auditadministration.amtocarelationreport';
+    url: '/amtocarelationreport';
     component: AmToCaRelationReport
 }*/
 

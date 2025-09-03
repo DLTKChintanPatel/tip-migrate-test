@@ -56,52 +56,52 @@ type selectType = {
         TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gdtPrimaryList: string[],
-    qtyTypeList: string[],
-    isDataModified: boolean,
-    critRecord: GtCalCriteriaExtendedType,
-    isToolNumberDisable: boolean,
-    specMinDisable: boolean,
-    specMaxDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    targetDisable: boolean,
-    negativeToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    dataLoading: boolean,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    inspectionLevelDesc: string,
-    skillLevelDesc: string,
-    numberRowsPerPiece: boolean,
-    getValue: Function,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    EnableDataCapture: Function,
-    specificCalibrationQueryWarningMessage: string,
-    preloadQtyType: boolean,
-    toleranceControlDisable: boolean,
-    measurementReqDisable: boolean,
-    measurementShowDisable: boolean,
-    critDate: Date,
-    skillLevelElementArrayList: SelectionViewType[],
-    skillLevelList: GInspSkillLevel[],
-    classCodeElementArrayList: selectType[],
-    classCodeList: GClassCode[],
-    defectLocationList: GDefectLocation[],
-    defectLocationElementArrayList: selectType[],
-    methodList: GSamplePlans[],
-    methodElementArrayList: selectType[],
-    levelList: GSampleLevels[],
-    inspectionLevelList: GSampleLevels[],
-    okExecute: string,
-    isScreenReadOnly: boolean,
-    htmlEditor: dxHtmlEditor,
-    expanded: boolean,
-    drawRedBorder: boolean,
-    isRequired: boolean,
-    defaultCalibrationGridHelper: GridHelper,
+    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gdtPrimaryList: string[];
+    qtyTypeList: string[];
+    isDataModified: boolean;
+    critRecord: GtCalCriteriaExtendedType;
+    isToolNumberDisable: boolean;
+    specMinDisable: boolean;
+    specMaxDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    targetDisable: boolean;
+    negativeToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    dataLoading: boolean;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    inspectionLevelDesc: string;
+    skillLevelDesc: string;
+    numberRowsPerPiece: boolean;
+    getValue: Function;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    EnableDataCapture: Function;
+    specificCalibrationQueryWarningMessage: string;
+    preloadQtyType: boolean;
+    toleranceControlDisable: boolean;
+    measurementReqDisable: boolean;
+    measurementShowDisable: boolean;
+    critDate: Date;
+    skillLevelElementArrayList: SelectionViewType[];
+    skillLevelList: GInspSkillLevel[];
+    classCodeElementArrayList: selectType[];
+    classCodeList: GClassCode[];
+    defectLocationList: GDefectLocation[];
+    defectLocationElementArrayList: selectType[];
+    methodList: GSamplePlans[];
+    methodElementArrayList: selectType[];
+    levelList: GSampleLevels[];
+    inspectionLevelList: GSampleLevels[];
+    okExecute: string;
+    isScreenReadOnly: boolean;
+    htmlEditor: dxHtmlEditor;
+    expanded: boolean;
+    drawRedBorder: boolean;
+    isRequired: boolean;
+    defaultCalibrationGridHelper: GridHelper;
     defaultCalibrationGridConfig: TipGridConfig<GtCalCriteria>; 
 
     @ViewChild(GridComponent) defaultCalibrationDetailDataGrid: GridComponent;
@@ -394,7 +394,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
+    getFieldValue ( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

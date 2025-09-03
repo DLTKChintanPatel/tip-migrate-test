@@ -54,10 +54,10 @@ export class AuditFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AuditFindFormDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -102,56 +102,56 @@ export class AuditFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'amsn',
+                alignment: 'center';
+                dataField: 'amsn';
                 caption: this.lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
+                alignment: 'center';
+                dataField: 'supplier';
                 caption: this.lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
+                alignment: 'center';
+                dataField: 'factoryCode';
                 caption: this.lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'location',
+                alignment: 'center';
+                dataField: 'location';
                 caption: this.lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateStarted',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateStarted';
+                dataType: 'date';
                 caption: this.lang.DATE_STARTED
             },
             {
-                alignment: 'center',
-                dataField: 'dateCompleted',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateCompleted';
+                dataType: 'date';
                 caption: this.lang.DATE_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: 'date';
                 caption: this.lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
+                alignment: 'center';
+                dataField: 'customerNumber';
                 caption: this.lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'programCode',
+                alignment: 'center';
+                dataField: 'programCode';
                 caption: this.lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'project',
+                alignment: 'center';
+                dataField: 'project';
                 caption: this.lang.PROJECT
             }
         ];
@@ -198,22 +198,22 @@ export class AuditFindFormComponent implements OnInit {
         }
 
         let params : AuditFindFormRequestDTO = {
-            amsn: this.findFormData.sequenceNumber,
-            supplier: this.findFormData.supplier,
-            factoryCode: this.findFormData.factoryCode,
-            location: this.findFormData.locationCode,
+            amsn: this.findFormData.sequenceNumber;
+            supplier: this.findFormData.supplier;
+            factoryCode: this.findFormData.factoryCode;
+            location: this.findFormData.locationCode;
             dateStartedFrom: dateStartedFrom ? dateStartedFrom.toLocaleDateString() : undefined,
             dateStartedTo: dateStartedTo ? dateStartedTo.toLocaleDateString() : undefined,
             dateCompletedFrom: dateCompletedFrom ? dateCompletedFrom.toLocaleDateString() : undefined,
             dateCompletedTo: dateCompletedTo ? dateCompletedTo.toLocaleDateString() : undefined,
             dateModifiedFrom: dateModifiedFrom ? dateModifiedFrom.toLocaleDateString() : undefined,
             dateModifiedTo: dateModifiedTo ? dateModifiedTo.toLocaleDateString() : undefined,
-            customerNumber: this.findFormData.customer,
-            programCode: this.findFormData.programCode,
-            project: this.findFormData.project,
-            partNumber: this.findFormData.partNumber,
-            commRefNumb: this.findFormData.commodityCode,
-            partGroup: this.findFormData.partGrp,
+            customerNumber: this.findFormData.customer;
+            programCode: this.findFormData.programCode;
+            project: this.findFormData.project;
+            partNumber: this.findFormData.partNumber;
+            commRefNumb: this.findFormData.commodityCode;
+            partGroup: this.findFormData.partGrp;
             businessUnit: this.userData.businessUnit
         };
 

@@ -38,9 +38,9 @@ import { Router } from '@angular/router';
     
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcEscalationDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcEscalationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;

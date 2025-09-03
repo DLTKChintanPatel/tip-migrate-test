@@ -6,7 +6,7 @@ import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } f
 @Component({
   selector: 'tip-qa-ui-drop-down',
   templateUrl: './tip-qa-ui-drop-down.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule
@@ -18,9 +18,9 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
     @Input() multiple: boolean = false;
     @Output() onFocus = new EventEmitter();
-    name: string,
-    uniqueGroups: string[],
-    groupedSelectionOptions: GroupedSelectionOptions[],
+    name: string;
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     
     constructor() {
@@ -47,7 +47,7 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
         if (this.dropDownSelectionOptions.length > 0 && 'group' in this.dropDownSelectionOptions[0]) {
             this.uniqueGroups = [...new Set((this.dropDownSelectionOptions as TipQaDropDownSelectOptions[]).map(item => item.group))];
             this.groupedSelectionOptions =  this.uniqueGroups.map(group => ({
-                name: group,
+                name: group;
                 values: this.dropDownSelectionOptions.filter(d => d.group === group);
             }));
         }

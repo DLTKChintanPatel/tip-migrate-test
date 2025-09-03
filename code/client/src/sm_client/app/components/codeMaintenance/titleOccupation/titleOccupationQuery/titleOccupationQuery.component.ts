@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
-    titleOccupationQueryService: TitleOccupationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TitleOccupationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    titleOccupationQueryService: TitleOccupationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TitleOccupationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     titleOccupationQuery: any;
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 

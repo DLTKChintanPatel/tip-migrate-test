@@ -43,8 +43,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
@@ -57,19 +57,19 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	generalView: TipQaUiElement[] = [],
 	d7EffectivenessView: TipQaUiElement[] = [],
 	teamRecognitionView: TipQaUiElement[] = [],
-	sortableOptionsGeneralView: TipUiSortableOptions,
-	sortableOptionsTeamRecognitionView: TipUiSortableOptions,
-	sortableOptionsD7EffectivenessView: TipUiSortableOptions,
-	savedDataWarningMsgs: any[],
-	closureAttachSettings: TipAttachmentSettings,
-	effectivenessAttachSettings: TipAttachmentSettings,
-	thisContext: any,
+	sortableOptionsGeneralView: TipUiSortableOptions;
+	sortableOptionsTeamRecognitionView: TipUiSortableOptions;
+	sortableOptionsD7EffectivenessView: TipUiSortableOptions;
+	savedDataWarningMsgs: any[];
+	closureAttachSettings: TipAttachmentSettings;
+	effectivenessAttachSettings: TipAttachmentSettings;
+	thisContext: any;
 	lookUp: {};
-	caRecordOrig: ExtendedCaRecord,
-	standardTextModalValue: string,
-	continueWithoutSaving: boolean,
-	caLineItemOrig: CaLineItem,
-	caData: CaData,
+	caRecordOrig: ExtendedCaRecord;
+	standardTextModalValue: string;
+	continueWithoutSaving: boolean;
+	caLineItemOrig: CaLineItem;
+	caData: CaData;
 	updateHeader : boolean = true;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
@@ -404,7 +404,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -886,7 +886,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess = false;
 		if (this.isFromCaUIConfig == false) {
-			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsClosure336)) {
+			if (super.getUserCanViewPage(this; this.userData.menuAccessMap.CAtsClosure336)) {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsClosure336)) {
 					this.setIsStatusViewOnly(false);
 					this.domain.userHasEditAccess = true;
@@ -1136,7 +1136,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach( (element) => {
-                this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
+                this.isCustomElementValid(element; this.caData.caClosure[i].caLetter);
             });
             this.teamRecognitionView.forEach( (element) => {
                 this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
@@ -1287,7 +1287,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateMemosTextForLetter () {
         if ( this.caLineItem.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.caLineItem.closureMtsn, this.caLineItem.closureComment );
+            this.domain.setMemoText( this.caLineItem.closureMtsn; this.caLineItem.closureComment );
         }
 
         if ( this.caLineItem.isCaTextRevised == 'T' ) {
@@ -1329,8 +1329,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	drilldownRevisedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.revisedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1339,8 +1339,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     drilldownTeamRecognizedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].RECOGNITION_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.teamRecognizedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.teamRecognizedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1349,8 +1349,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     drilldownEffectVerifiedBy (): void {
         if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].EFFECTIVENESS_VERIFIED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.effectVerifiedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.effectVerifiedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1455,16 +1455,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType: clsAttachment.settings.moduleType,
-						businessUnit: clsAttachment.settings.businessUnit,
+						moduleType: clsAttachment.settings.moduleType;
+						businessUnit: clsAttachment.settings.businessUnit;
 						partAssetNum: this.domain.getCaRecord().caPn,
-						critTaskSerial: null,
+						critTaskSerial: null;
 						seqSuppNum: this.domain.getCaRecord().casn.toString(),
 						attachBarName: "Closure Comments"
 					};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
-						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-						attachmentGrp: savedLine.attachmentGrp ?? 0,
+						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+						attachmentGrp: savedLine.attachmentGrp ?? 0;
 						...tempObjForDmWhereDTO
 					});
 					dmAttachmentBarComponents.push(clsAttachment);

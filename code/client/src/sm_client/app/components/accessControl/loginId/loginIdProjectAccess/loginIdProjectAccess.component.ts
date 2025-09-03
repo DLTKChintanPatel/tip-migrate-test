@@ -30,23 +30,23 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdProjectAccessGridContainer: string,
-    loginIdProjectAccessGenericName: string,
-    loginIdProjectAccessGridData: ProjectAccessLoginIdDTO[],
-    projectHistoryGridContainer: string,
-    projectHistoryGenericName: string,
-    projectHistoryData: any[],
-    allBusinessUnitsGridContainer: string,
-    allBusinessUnitsGenericName: string,
-    allBusinessUnitsData: any[],
+    loginIdProjectAccessGridContainer: string;
+    loginIdProjectAccessGenericName: string;
+    loginIdProjectAccessGridData: ProjectAccessLoginIdDTO[];
+    projectHistoryGridContainer: string;
+    projectHistoryGenericName: string;
+    projectHistoryData: any[];
+    allBusinessUnitsGridContainer: string;
+    allBusinessUnitsGenericName: string;
+    allBusinessUnitsData: any[];
     globalConfigList:  {};
-    loginIdProjectAccessGridCanEdit: boolean,
-    mapSource: DataSource,
-    loginIdProjectAccessGridConfig: TipGridConfig<any>,
-    loginIdProjectAccessGridHelper: GridHelper,
-    projectHistoryGridHelper: GridHelper,
-    projectHistoryGridConfig: TipGridConfig<any>,
-    allBusinessUnitsGridConfig: TipGridConfig<any>,
+    loginIdProjectAccessGridCanEdit: boolean;
+    mapSource: DataSource;
+    loginIdProjectAccessGridConfig: TipGridConfig<any>;
+    loginIdProjectAccessGridHelper: GridHelper;
+    projectHistoryGridHelper: GridHelper;
+    projectHistoryGridConfig: TipGridConfig<any>;
+    allBusinessUnitsGridConfig: TipGridConfig<any>;
     allBusinessUnitsGridHelper: GridHelper;
 
     @ViewChild(GridComponent) loginIdProjectAccessDataGrid: GridComponent;

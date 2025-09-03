@@ -23,9 +23,9 @@ import {CommentsService} from "./comments.service";
     ]    
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ImSetupDomain,
-    commentsAttachSettings: TipAttachmentSettings,
-    commentsService: CommentsService,
+    domain: ImSetupDomain;
+    commentsAttachSettings: TipAttachmentSettings;
+    commentsService: CommentsService;
     memoLoading: boolean;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;

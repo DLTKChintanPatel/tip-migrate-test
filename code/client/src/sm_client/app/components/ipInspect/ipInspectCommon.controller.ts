@@ -58,75 +58,75 @@ export class IpInspectCommonController extends BaseComponentController {
 
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
-    myType: any,
-    newRec: any,
-    isInitiating: boolean,
-    hasCustomElement: boolean,
-    validData: boolean,
-    customDataDivArray: any[],
+    myType: any;
+    newRec: any;
+    isInitiating: boolean;
+    hasCustomElement: boolean;
+    validData: boolean;
+    customDataDivArray: any[];
     operationFindFormParams: {};
-    goingToStateWithoutSaving: string,
-    isCustomElementUpdated: boolean,
-    focusId: string,
-    showIpCreateFormValidateMessage: boolean,
-    isFromUIConfig: boolean,
+    goingToStateWithoutSaving: string;
+    isCustomElementUpdated: boolean;
+    focusId: string;
+    showIpCreateFormValidateMessage: boolean;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[],
-    standardAuditObjectiveAttachSettings: any,
+    adminDrawerView: any[];
+    standardAuditObjectiveAttachSettings: any;
     findFormLoaded: any = {};
-    iptypeSetFlag: boolean,
+    iptypeSetFlag: boolean;
     createFail: boolean;
 
-    tpTrans: any,
-    validatingSKillLevelValueSn: any,
-    allCreateAttachmentBarSettings: TipAttachmentSettings[],
-    allCreateAttachmentBars: TipAttachmentBarComponent[],
-    ipType: any,
-    workOrderModified: boolean,
-    partNumberModified: boolean,
+    tpTrans: any;
+    validatingSKillLevelValueSn: any;
+    allCreateAttachmentBarSettings: TipAttachmentSettings[];
+    allCreateAttachmentBars: TipAttachmentBarComponent[];
+    ipType: any;
+    workOrderModified: boolean;
+    partNumberModified: boolean;
     clockStatePromise: any;
     //traceable modal
-    traceabilityTitle: string,
-    createMessage: string,
-    ipTraceGridData: any[],
-    dateCode: string,
-    unassigned: string[],
-    lotCode: string,
-    heatCode: string,
-    createView: TipQaUiElement[],
-    traceBySerialGridData: any[],
-    customElementData: any,
-    preventIpCreationForHoldItemMaster: boolean,
-    ipTraceGridContainer: string,
-    workOrderLotInteg: boolean,
-    displayIPInspectList: boolean,
-    displayNCList: boolean,
-    savingNewIpRecord: boolean,
-    lookUpCreateElementById: any,
-    ncGridConfig: TipGridConfig<any>,
-    ipInspectGridConfig: TipGridConfig<any>,
-    ipTraceGridConfig: TipGridConfig<any>,
-    ncGridContainer: string,
-    ncGridData: any[],
-    scrapStatusBySerial: string[],
-    ipInspectGridData: any[],
-    inspectionProcessCodeGridData: any[],
-    ipInspectGridContainer: string,
-    saveFunc: Function,
-    ipInspectMessage: string,
-    ynSelect: string,
-    faiRecs: IpFirstReceipt[],
-    banner: string,
-    ipSkipLotRecord: IpSkipLot,
-    ipSkipLotRecordActual: IpSkipLot,
-    customDataDivArrayforNC: number[],
-    customElementsDataforNC: IpCustomData[],
-    attachmentGrp: number,
-    stepChanged: boolean,
-    previousOpCode: string,
-    previousTypeCode: string,
-    preventIpTypeValiadtion: boolean,
-    showLimitedRecord: boolean,
+    traceabilityTitle: string;
+    createMessage: string;
+    ipTraceGridData: any[];
+    dateCode: string;
+    unassigned: string[];
+    lotCode: string;
+    heatCode: string;
+    createView: TipQaUiElement[];
+    traceBySerialGridData: any[];
+    customElementData: any;
+    preventIpCreationForHoldItemMaster: boolean;
+    ipTraceGridContainer: string;
+    workOrderLotInteg: boolean;
+    displayIPInspectList: boolean;
+    displayNCList: boolean;
+    savingNewIpRecord: boolean;
+    lookUpCreateElementById: any;
+    ncGridConfig: TipGridConfig<any>;
+    ipInspectGridConfig: TipGridConfig<any>;
+    ipTraceGridConfig: TipGridConfig<any>;
+    ncGridContainer: string;
+    ncGridData: any[];
+    scrapStatusBySerial: string[];
+    ipInspectGridData: any[];
+    inspectionProcessCodeGridData: any[];
+    ipInspectGridContainer: string;
+    saveFunc: Function;
+    ipInspectMessage: string;
+    ynSelect: string;
+    faiRecs: IpFirstReceipt[];
+    banner: string;
+    ipSkipLotRecord: IpSkipLot;
+    ipSkipLotRecordActual: IpSkipLot;
+    customDataDivArrayforNC: number[];
+    customElementsDataforNC: IpCustomData[];
+    attachmentGrp: number;
+    stepChanged: boolean;
+    previousOpCode: string;
+    previousTypeCode: string;
+    preventIpTypeValiadtion: boolean;
+    showLimitedRecord: boolean;
     recordLockIsProcessing: boolean = false,
     ipCreationResolveFunc: () => void;
 
@@ -609,7 +609,7 @@ export class IpInspectCommonController extends BaseComponentController {
                             case 'textarea':;
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
+                                    this.getMemoText(dataFromDb[i].textMtsn; isFromOtherModule ? moduleName : "IP").then(data => {
                                         let previousMemoText = this.customElementData[ dataFromDb[i].elementId ],
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         value.memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
@@ -1197,7 +1197,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
             for (let i = 0; i < rows.length; i++) {
                 if ( isNullOrEmptyString(rows[i].result) ) {
-                    failedCriterias = isNullOrEmptyString(failedCriterias) ? failedCriterias + rows[i].critCode : failedCriterias + ", " + rows[i].critCode;
+                    failedCriterias = isNullOrEmptyString(failedCriterias) ? failedCriterias + rows[i].critCode : failedCriterias + "; " + rows[i].critCode;
                 }
             }
 
@@ -1296,7 +1296,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             } else {
                 if (qtySum > this.newRec.lotQty) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum.toString()).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%'; qtySum.toString()).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
@@ -1640,7 +1640,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
                 if (this.domain.isSkipDone) {
                     if (this.domain.ipDto.ipRec.typeCode) {
-                        this.angularDataService.addMRUEntry('ipTypeMRU', this.domain.ipDto.ipRec.typeCode);
+                        this.angularDataService.addMRUEntry('ipTypeMRU'; this.domain.ipDto.ipRec.typeCode);
                     }
                     this.createIpRecord( this.domain.ipDto ).then( data =>{
                         if ( data.message ) {
@@ -1733,7 +1733,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                         this.domain.inspectDetails = {};
                                         this.navigateToIdentTab();
                                     } else {
-                                        // problem with adding data, should never happen
+                                        // problem with adding data; should never happen
                                         this.ipInspectMessage = "Problem with setting record after create. Please requery.";
                                         this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     }
@@ -2704,8 +2704,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
             // get fai ip records if any
             let ipparam = {
-                "partNumber": this.newRec.partNumber,
-                "partRevision": this.newRec.partRevision,
+                "partNumber": this.newRec.partNumber; "partRevision": this.newRec.partRevision,
                 "operationCode": this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit,
                 "typeCode": this.newRec.typeCode
@@ -2727,7 +2726,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.iptypeSetFlag = true;
                 }
                 if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
-                    this.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
+                    this.newRec.enumTypes = [ { "id": 'F'; "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
                     this.newRec.iptype = 'F';
                 } else {
                     this.newRec.enumTypes = this.domain.defaultIptype;
@@ -2985,7 +2984,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openLocationFind () {
         let params = {
-            moduleType: 'IP',
+            moduleType: 'IP';
             contract: this.newRec.contract? this.newRec.contract: null
         };
 
@@ -3096,8 +3095,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 } else if (this.domain.unassigned && this.domain.unassigned.length) {
                     for (let i = 0 ; i < this.domain.unassigned.length ; i++) {
                         let obj = {
-                            "serialNum": this.domain.unassigned[i],
-                            "quantity": 1,
+                            "serialNum": this.domain.unassigned[i]; "quantity": 1,
                             "lotCode": this.newRec.lotNumber
                         };
                         this.domain.ipDto.serialList.push( obj );
@@ -3186,8 +3184,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.domain.ipDto.serialList = [];
                 for (let i = 0 ; i < this.domain.assigned.length ; i++) {
                     let obj = {
-                        "serialNum": this.domain.assigned[i],
-                        "quantity": 1
+                        "serialNum": this.domain.assigned[i]; "quantity": 1
                     };
                     this.domain.ipDto.serialList.push( obj );
                 }
@@ -3274,7 +3271,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openOperationFind () {
         this.operationFindFormParams = {
-            appliesTo: ["APPLIES_TO_IP"],
+            appliesTo: ["APPLIES_TO_IP"];
             filterOpcodeFindForm: this.myType?.filterOpcodeFindForm === 'T'? 'T'!: null;
             workOrder: this.newRec.workOrder
         };
@@ -3430,7 +3427,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             if ( isProcessCodeExist ) {
-                this.showMessageBox("DUPLICATE_PROCESS_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox("DUPLICATE_PROCESS_CODE"; this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 for (let i = 0; i < selectedProcessCodeRows.length; i++) {
                     let element = {
@@ -3826,8 +3823,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn
             && this.customDataDivArrayforNC && this.customDataDivArrayforNC.length > 0) {
             let params: IpCustomDataGetRequestDTO = {
-                "elementId": this.customDataDivArrayforNC,
-                "ipsn": this.domain.inspectDetails.ipRec.ipsn,
+                "elementId": this.customDataDivArrayforNC; "ipsn": this.domain.inspectDetails.ipRec.ipsn,
                 // "screenName":   "ipInspectIdent",
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
             };
@@ -3854,7 +3850,7 @@ export class IpInspectCommonController extends BaseComponentController {
             for (let index = 0; index < this.customElementsDataforNC.length; index++) {
                 this.attachmentGrp = 0;
                 if (this.customElementsDataforNC[index].attachmentGrp > 0) {
-                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforNC[index], "IP").then(()=>{
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforNC[index]; "IP").then(()=>{
                         this.customElementsDataforNC[index].attachmentGrp = this.attachmentGrp;
                     });
                     processPromiseList.push(promise);
@@ -3987,7 +3983,7 @@ export class IpInspectCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             if (this.myType?.useLocationFactoryRel == "T" && lodash.size(factoryCode) && lodash.size(locateCode)) {
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: locateCode,
+                    locateCode: locateCode;
                     businessUnit: this.userData.businessUnit
                 }
                 this.ipInspectService.getLocationFactoryRelList(params).subscribe(data => {
@@ -4229,7 +4225,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].STARTED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.startedBy !:  ;
                                 this.domain.inspectDetails.ipRec.startedBy,
@@ -4242,7 +4238,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.workSupervisor !:  ;
                                 this.domain.inspectDetails.ipRec.workSupervisor,

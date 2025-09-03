@@ -6,8 +6,8 @@
 /*
 import { UiConfiguration } from "./uiConfiguration.component";
 
-  name: "app.riparameters.uiconfiguration",
-  url: "/uiconfiguration",
+  name: "app.riparameters.uiconfiguration";
+  url: "/uiconfiguration";
   component: UiConfiguration,
   abstract: true
 };*/

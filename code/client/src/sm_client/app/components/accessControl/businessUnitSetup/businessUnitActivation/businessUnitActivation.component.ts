@@ -24,10 +24,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
-    screenIsViewOnly: boolean,
-    agencyCodeList: any,
-    currentBuType: string,
-    modalType: string,
+    screenIsViewOnly: boolean;
+    agencyCodeList: any;
+    currentBuType: string;
+    modalType: string;
     thisContext: any; // storing this for reassignee find form;
     approvalOnly : boolean;
 

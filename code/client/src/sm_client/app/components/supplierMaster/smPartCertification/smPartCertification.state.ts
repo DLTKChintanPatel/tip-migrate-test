@@ -6,8 +6,8 @@
 /*
 import { SmPartCertificationComponent } from './smPartCertification.component';
 
-  name: "app.suppliermaster.smpartcertification",
-  url: "/smpartcertification",
+  name: "app.suppliermaster.smpartcertification";
+  url: "/smpartcertification";
   component: SmPartCertificationComponent
 };*/
 

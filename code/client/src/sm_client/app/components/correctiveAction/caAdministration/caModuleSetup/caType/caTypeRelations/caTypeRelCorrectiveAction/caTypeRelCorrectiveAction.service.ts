@@ -32,26 +32,26 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'caTypeRelCorrectiveActionGrid1',
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption: lang.CORRECTIVE_ACTION_CODE,
-                cellTemplate: "correctCodeViewTemplate",
+                alignment: 'center';
+                dataField: 'correctCode';
+                caption: lang.CORRECTIVE_ACTION_CODE;
+                cellTemplate: "correctCodeViewTemplate";
                 editCellTemplate: "correctCodeEditTemplate"
             },
             {
 				"id": 'caTypeRelCorrectiveActionGrid2',
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'correctLongDesc';
+                caption: lang.DESCRIPTION;
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'caTypeRelCorrectiveActionGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang.ORIGINATING_BUSINESS_UNIT;
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {

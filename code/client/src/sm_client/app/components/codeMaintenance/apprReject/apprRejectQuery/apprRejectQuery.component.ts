@@ -24,8 +24,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
 
-    apprRejectQueryService: ApprRejectQueryService,
-    domain: ApprRejectDomain,
+    apprRejectQueryService: ApprRejectQueryService;
+    domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

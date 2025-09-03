@@ -30,7 +30,7 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -38,19 +38,19 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain,
-    messageDialogBoxService: any,
-    angularDataService: AngularDataService,
-    mdRoutingOpStepService: MdRoutingOpStepService,
-    operationCodes: any[],
-    opStepListGridData: any[],
-    gridListContainer: string,
-    opStepListGenericName: string,
-    opRecordedEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    continueModel: any[],
-    forceNavigateToRouteTab: boolean,
+    domain: MdRoutingDomain;
+    messageDialogBoxService: any;
+    angularDataService: AngularDataService;
+    mdRoutingOpStepService: MdRoutingOpStepService;
+    operationCodes: any[];
+    opStepListGridData: any[];
+    gridListContainer: string;
+    opStepListGenericName: string;
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    continueModel: any[];
+    forceNavigateToRouteTab: boolean;
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -66,13 +66,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.workCenterFindFormComponent.componentSetter(element);
     }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
-    opStepGridHelper: GridHelper,
-    selectedStepIndex: number,
-    selectedStep: any,
-    selectedStepCopy: any,
-    oldRouteCode: any,
-    gridListConfig: TipGridConfig<any>,
-    gridKey: any,
+    opStepGridHelper: GridHelper;
+    selectedStepIndex: number;
+    selectedStep: any;
+    selectedStepCopy: any;
+    oldRouteCode: any;
+    gridListConfig: TipGridConfig<any>;
+    gridKey: any;
     opFindFormParams: any;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService, private router: Router){
@@ -444,7 +444,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.fillOpCodeDesc();
                         this.openMassUpdate();
-                        this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+                        this.resetRecordSubscription(routingPrevSn; this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
                     }
                 });
         }
@@ -569,13 +569,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {
-                        dataSource: [,
+                        dataSource: [;
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
                             { "key": 'P', "value": 'P' }
                         ],
-                        valueExpr: 'key',
+                        valueExpr: 'key';
                         displayExpr: 'value'
                     };
                 }
@@ -1180,7 +1180,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     fillOpCodeDesc() {
         if (this.opStepListGridData) {
             for (let i = 0; i < this.opStepListGridData.length ; i++) {
-                this.fillRowOpCodeDesc(this.opStepListGridData[i], true);
+                this.fillRowOpCodeDesc(this.opStepListGridData[i]; true);
             }
         }
     }
@@ -1290,7 +1290,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1309,7 +1309,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'

@@ -133,7 +133,7 @@ export  class IpInspectInspectService {
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
-        for (let i = 0, (i < criteriaToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++) {
             if (criteriaToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -142,7 +142,7 @@ export  class IpInspectInspectService {
             criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
         }
         index = -1;
-        for (let i = 0, (i < ipToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0; (i < ipToolUsageData.length) && (index == -1); i++) {
             if (ipToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }

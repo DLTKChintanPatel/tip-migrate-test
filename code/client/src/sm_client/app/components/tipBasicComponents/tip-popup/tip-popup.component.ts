@@ -38,7 +38,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'tip-popup',
     templateUrl: './tip-popup.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -57,25 +57,25 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() moduleType: any;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
     @Output() onCancelClicked = new EventEmitter<void>();
-    angularDataService: AngularDataService,
-    userData: any,
-    name: string,
-    currentPopupData: any,
-    currentPopupHistDataList: any[],
-    currentPopupHistData: any,
-    currentPopupInfo: TipPopupUiElement,
-    currentPopupHistInfo: TipPopupUiElement,
+    angularDataService: AngularDataService;
+    userData: any;
+    name: string;
+    currentPopupData: any;
+    currentPopupHistDataList: any[];
+    currentPopupHistData: any;
+    currentPopupInfo: TipPopupUiElement;
+    currentPopupHistInfo: TipPopupUiElement;
     screenIsViewOnly: boolean = false;
-    popupId: number,
-    record: any,
-    lineItem: any,
-    letter: string,
-    letterOrd: number,
-    isPreview: boolean,
-    isRequired: boolean,
-    dataEdited: boolean,
+    popupId: number;
+    record: any;
+    lineItem: any;
+    letter: string;
+    letterOrd: number;
+    isPreview: boolean;
+    isRequired: boolean;
+    dataEdited: boolean;
     lineNumber: number = 0;
-    activeTabTitle: HTMLElement,
+    activeTabTitle: HTMLElement;
     tabTitlePrefix: string = 'tabTitle';
     activeClassName: string = 'active';
     activeTabIndex: number = 0;
@@ -89,9 +89,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     additionalParams: PopupAdditionalParamsType;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    moduleSn: any,
-    dropDownStaticValues: any[],
-    isDataSaveEnabled: boolean,
+    moduleSn: any;
+    dropDownStaticValues: any[];
+    isDataSaveEnabled: boolean;
     logInIdFoRespForDefect: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
@@ -115,11 +115,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.partNumberFindForm.componentSetter(element);
     }
 
-    auditGridContainer: string,
-	auditGridGenericName: string,
+    auditGridContainer: string;
+	auditGridGenericName: string;
 	auditGridConfig: TipGridConfig<any>;
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
-    selectedFieldForFindForm: string,
+    selectedFieldForFindForm: string;
     selectedFieldDesc: string;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -199,7 +199,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     prepareParamsForOkFunction() {
         let popupParams: TipPopupRequestResponseDTO = {
-            popupId: this.popupId,
+            popupId: this.popupId;
             moduleType: this.moduleType
         };
         let params = lodash.cloneDeep(this.currentPopupData);
@@ -1020,12 +1020,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 }
 
 export type TipPopupUiElement = {
-    popupId: number,
+    popupId: number;
     popupTitle: string;
     popupAuditTitle?: string;
-    model: string,
-    moduleType: string,
-    auditTrail: boolean,
+    model: string;
+    moduleType: string;
+    auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
     prepareElements?(self: TipPopupComponent, fromAuditTrail?: boolean): void;
@@ -1034,7 +1034,7 @@ export type TipPopupUiElement = {
 }
 
 export type popupOkClickType = {
-    record: any,
+    record: any;
     letter: string
 }
 
@@ -1050,7 +1050,7 @@ export type PopupAdditionalParamsType = {
 }
 
 export type TipPopupParamsType = {
-    popupId: number,
+    popupId: number;
     screenIsViewOnly: boolean; 
     letter?: string; 
     record?: any;

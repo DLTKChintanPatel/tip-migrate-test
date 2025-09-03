@@ -24,38 +24,38 @@ export type IpMasterRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpMaster, IpMasterRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (IpMaster) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ExtendedIpMaster,
+    recordEdited: boolean;
+    currentSelectedRecord: ExtendedIpMaster;
     originalGridData: (IpMaster) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: IpMasterQueryType; //Add properties, or create a separate type for queryData;
-    userData: IpMasterQueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberDisabled: boolean,
-    operationCodeDisabled: boolean,
-    newQueryExecuted: boolean,
-    ipSetup: IpSetup,
-    selectedIpMasterRec: boolean,
-    ipMasterRelGridData: IpMaster[],
-    currentIpMasterRelRecordIndex: number,
-    originalRecord: ExtendedIpMaster,
+    userData: IpMasterQueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberDisabled: boolean;
+    operationCodeDisabled: boolean;
+    newQueryExecuted: boolean;
+    ipSetup: IpSetup;
+    selectedIpMasterRec: boolean;
+    ipMasterRelGridData: IpMaster[];
+    currentIpMasterRelRecordIndex: number;
+    originalRecord: ExtendedIpMaster;
     ipPwAdmin: IpPwadmin;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    dataChanged: boolean,
-    recordModified: boolean,
-    saveDataDisable: boolean,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    recordCreationInProcess: boolean,
+    dataChanged: boolean;
+    recordModified: boolean;
+    saveDataDisable: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    recordCreationInProcess: boolean;
     lookupParams: any = {};
 
     constructor () {
@@ -237,11 +237,11 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
@@ -256,7 +256,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 export interface IpMasterQueryType extends IpMasterRelationQueryDTO {
     reasonChangedSampling?: string;
     dateRevised?: string;
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
 }
 

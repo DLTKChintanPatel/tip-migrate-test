@@ -6,8 +6,8 @@
 /*
 import {WorkOrderTypeQuery} from "./workOrderTypeQuery.component";
 
-    name: "app.codemaintenance.workordertype.workordertypequery",
-    url: "/workordertypequery",
+    name: "app.codemaintenance.workordertype.workordertypequery";
+    url: "/workordertypequery";
     component: WorkOrderTypeQuery
 };*/
 

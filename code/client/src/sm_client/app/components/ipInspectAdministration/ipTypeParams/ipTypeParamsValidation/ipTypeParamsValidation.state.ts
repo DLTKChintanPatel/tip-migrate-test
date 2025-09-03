@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsValidation } from './iptypeParamsValidation.component';
 
-  name: "app.iptypeparams.iptypeparamsvalidation",
-  url: "/iptypeparamsvalidation",
+  name: "app.iptypeparams.iptypeparamsvalidation";
+  url: "/iptypeparamsvalidation";
   component: IpTypeParamsValidation
 };*/
 

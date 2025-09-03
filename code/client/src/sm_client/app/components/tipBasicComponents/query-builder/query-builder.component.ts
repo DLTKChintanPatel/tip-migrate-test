@@ -71,7 +71,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
   selector: 'tip-query-builder',
   templateUrl: './query-builder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -163,7 +163,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent; 
     //Find form component view child - end
 
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     defaultQueryId: number = null;
     isDefault: TipBooleanType = 'F';
     ogDefaults: Map<string, string> = new Map<string, string>(); 
@@ -176,48 +176,48 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     origSrc: ValueSourceType = {};
     relationSrc: RelationSrcType = {};
     queryView: TipQaUiElement[] = [],
-    quickFindView: TipQaUiElement[],
-    column: TipQaUiElement,
-    operation: TipQaUiElement,
-    criteria: TipQaUiElement,
+    quickFindView: TipQaUiElement[];
+    column: TipQaUiElement;
+    operation: TipQaUiElement;
+    criteria: TipQaUiElement;
     rowCounter: number = 0,
     counter: number = 1,
     showActive: boolean = false,
     isQueryViewOnly: boolean = false,
-    internalUser: boolean,
+    internalUser: boolean;
     showList: boolean = true,
 	findFormLoad: Map<string, boolean> = new Map<string, boolean>();
-	delimiters: string,
-    splitRegEx: RegExp,
+	delimiters: string;
+    splitRegEx: RegExp;
 	allowedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
 	selectedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
     isSingleSecGrp: boolean = false,
     showSavePublicQueryOption: boolean = false,
-	dropdownSettings: IDropdownSettings,
-	newQuery: QueryRecord,
-    angularDataService: AngularDataService,
+	dropdownSettings: IDropdownSettings;
+	newQuery: QueryRecord;
+    angularDataService: AngularDataService;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    setup: QuerySetupResponseDTO,
-    firstQuick: number,
-    selectQueryId: number,
-    rows: QueryBuilderRowType[],
-    level: number,
-    savedQueries: QueryRecord[],
-    queryDdList: QueryRecord[],
-    quickFindDetails: QueryDetailsType,
-    supplierField: number,
-    currentQuery: QueryRecord,
-    defaultQuery: QueryRecord,
-    currentQueryId: number,
-    newDefQueryId: number,
-    dataSource: TipQaUiElement,
-    dropdownselection: string,
-    bindValue: string,
-    index: number,
-    querySaveComplete: boolean,
-    findElementId: string|number,
-    findElementMulti: boolean,
-    findFormModuleType: string,
+    setup: QuerySetupResponseDTO;
+    firstQuick: number;
+    selectQueryId: number;
+    rows: QueryBuilderRowType[];
+    level: number;
+    savedQueries: QueryRecord[];
+    queryDdList: QueryRecord[];
+    quickFindDetails: QueryDetailsType;
+    supplierField: number;
+    currentQuery: QueryRecord;
+    defaultQuery: QueryRecord;
+    currentQueryId: number;
+    newDefQueryId: number;
+    dataSource: TipQaUiElement;
+    dropdownselection: string;
+    bindValue: string;
+    index: number;
+    querySaveComplete: boolean;
+    findElementId: string|number;
+    findElementMulti: boolean;
+    findFormModuleType: string;
     scope: QueryBuilderComponent;
 
     // Constants
@@ -900,12 +900,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
         let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
-        for(let conditionIndex = 0, conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
+        for (let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
             if(conditions[conditionIndex]["conditions"]){
                 return this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
             }
             else if(conditions[conditionIndex]["columnValue"] && supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
-                for(let valueIndex = 0, valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                for (let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
                     conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase();
                 }
             }
@@ -1711,7 +1711,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
                 let operation: QueryOperationType = this.getOpById(operationValue);
                 if (operation && operation.valueAllowed == "T") {
-                    let criteriaValue = this.captureValue(row.elements[2], operation);
+                    let criteriaValue = this.captureValue(row.elements[2]; operation);
                     // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                     isValid = this.validateCriteriaValueBasedOnValidationType(operation.valueType, criteriaValue, operation.name);
                     if (!isValid) {
@@ -1808,7 +1808,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 return "RI";
                 break;
             default:;
-                return ["AM", "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.queryBuilderConfig.queryType);
+                return ["AM"; "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.queryBuilderConfig.queryType);
                 break;
         }
     }

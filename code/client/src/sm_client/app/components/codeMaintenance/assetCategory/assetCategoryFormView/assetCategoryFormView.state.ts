@@ -6,8 +6,8 @@
 /*
 import {AssetCategoryFormView} from './assetCategoryFormView.component';
 
-  name: "app.codemaintenance.assetcategory.assetcategoryformview",
-  url: "/assetcategoryformview",
+  name: "app.codemaintenance.assetcategory.assetcategoryformview";
+  url: "/assetcategoryformview";
   component: AssetCategoryFormView
 };*/
 

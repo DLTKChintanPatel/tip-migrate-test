@@ -67,7 +67,7 @@ export class TipAttachmentBarService {
       if (data.body.resultList && data.body.resultList.length > 0) {
         data.body.resultList.sort(this.compareDocRevs);
         let attachmentExtra: ExtendedTipAttachment = {
-          filenameShort: data.body.resultList[0].filename,
+          filenameShort: data.body.resultList[0].filename;
           ...lodash.cloneDeep(attachment);
         };
         this.fillExtendedAttachmentWithDmInfo(attachmentExtra, data.body.resultList[0]);
@@ -129,7 +129,7 @@ export class TipAttachmentBarService {
       }
     }
     if (intLen > 0) {
-      return { "major": parseInt(docRev.substring(0, intLen)), "minor": docRev.substring(intLen, docRev.length) };
+      return { "major": parseInt(docRev.substring(0; intLen)), "minor": docRev.substring(intLen, docRev.length) };
     } else {
       return { "major": 0, "minor": docRev };
     }
@@ -323,11 +323,11 @@ export class TipAttachmentBarService {
   }
 
   async uploadFileChecks(isImageOrVideo!: boolean;
-    fileRefList: TipAttachmentFileRef[],
-    cameraAttachment: TipCameraAttachmentRef,
-    settings: TipAttachmentSettings,
-    vari: any[],
-    existingAttachments: ExtendedTipAttachment[],
+    fileRefList: TipAttachmentFileRef[];
+    cameraAttachment: TipCameraAttachmentRef;
+    settings: TipAttachmentSettings;
+    vari: any[];
+    existingAttachments: ExtendedTipAttachment[];
     onSaveEachAttachment: SaveEachAttachmentResponse) {
     let fileRefExist = fileRefList && fileRefList.length > 0;
     //User presses cancel on the file dialog the fileRef can be null.
@@ -405,8 +405,8 @@ export class TipAttachmentBarService {
   }
 
   uploadFileRefList(fileRefList: TipAttachmentFileRef[],
-    settings: TipAttachmentSettings,
-    vari: any[],
+    settings: TipAttachmentSettings;
+    vari: any[];
     onSaveEachAttachment: SaveEachAttachmentResponse) { // will upload one file at a time,
     if (fileRefList && fileRefList.length > 0) {
       let fileObj = fileRefList.pop(); // stack; LIFO
@@ -424,10 +424,10 @@ export class TipAttachmentBarService {
   }
 
   uploadFile(attachmentUploadDTO: AttachmentUpdateRequestDTO,
-    attachmentFile: File,
-    fileName: string,
-    settings: TipAttachmentSettings,
-    vari: any[],
+    attachmentFile: File;
+    fileName: string;
+    settings: TipAttachmentSettings;
+    vari: any[];
     onSaveEachAttachment: SaveEachAttachmentResponse) {
     attachmentUploadDTO.moduleType = settings.moduleType;
     if (!attachmentUploadDTO.updateKind) {
@@ -478,7 +478,7 @@ export class TipAttachmentBarService {
   convertUploadRequestToExtendedAttachment(attachmentUploadDTO: AttachmentUpdateRequestDTO): ExtendedTipAttachment {
     return {
       ...attachmentUploadDTO,
-      isDmTemplate: false,
+      isDmTemplate: false;
       filenameShort: this.generateFileNameShortForNonDm(attachmentUploadDTO),
       index: 0
     }

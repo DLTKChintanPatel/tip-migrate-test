@@ -6,8 +6,8 @@
 /*
 import {FirstPassYield} from './firstPassYield.component';
 
-  name: "app.firstpassyield",
-  url: "/firstpassyield",
+  name: "app.firstpassyield";
+  url: "/firstpassyield";
   component: FirstPassYield,
   abstract: false
 };*/

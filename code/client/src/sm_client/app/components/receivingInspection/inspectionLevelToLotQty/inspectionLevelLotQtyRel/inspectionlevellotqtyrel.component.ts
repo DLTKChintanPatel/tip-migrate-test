@@ -28,25 +28,25 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 })
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
-    inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService,
-    angularDataService: AngularDataService,
-    domain: InspectionLevelToLotQtyDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    originalGridData: GSampleLettersDTO[],
-    gridCanUpdate: boolean,
-    inspectionLevelLotQtyRelListGridConfig: TipGridConfig<GSampleLettersDTO>,
-    inspectionLevelLotQtyRelListGridContainer: string,
-    inspectionLevelLotQtyRelListGenericName: string,
-    isScreenReadOnly: boolean,
+    inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;
+    angularDataService: AngularDataService;
+    domain: InspectionLevelToLotQtyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    originalGridData: GSampleLettersDTO[];
+    gridCanUpdate: boolean;
+    inspectionLevelLotQtyRelListGridConfig: TipGridConfig<GSampleLettersDTO>;
+    inspectionLevelLotQtyRelListGridContainer: string;
+    inspectionLevelLotQtyRelListGenericName: string;
+    isScreenReadOnly: boolean;
     currentSelectedRecord: GSampleLettersDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    currentSelectedRecordOriginalData: GSampleLettersDTO,
-    gridHelper: GridHelper,
-    useHistory: boolean,
-    inspectionLevelRowData: any,
-    isFilteredOrSorted: any,
+    currentSelectedRecordOriginalData: GSampleLettersDTO;
+    gridHelper: GridHelper;
+    useHistory: boolean;
+    inspectionLevelRowData: any;
+    isFilteredOrSorted: any;
     mapSource: any;
 
     constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,

@@ -74,21 +74,21 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService,
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: RiSpecificCriteriaDomain,
-    navigationService: NavigationService,
+    angularDataService: AngularDataService;
+    riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: RiSpecificCriteriaDomain;
+    navigationService: NavigationService;
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    critRecord: any,
-    numOfCurrentCustomRows: number,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
-    inspectionLevelDesc: string,
+    critRecord: any;
+    numOfCurrentCustomRows: number;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
     classCodeOrMethodToggling: boolean;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -109,72 +109,72 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     @ViewChild('riSpecificCriteriaHistoryGrid') auditDataGrid: GridComponent;
     @ViewChild('requiredToolGrid') requiredToolDataGrid: GridComponent;
     @ViewChild('customDataCalcGrid') customDataGrid: GridComponent;
-    instructionAttachSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    dmTemplateAttachSettings: TipAttachmentSettings,
-    auditTextAttachSettings: TipAttachmentSettings,
-    gdtPrimaryList: string[],
-    frequencyTypeList: string[],
-    qtyTypeList: string[],
+    instructionAttachSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    dmTemplateAttachSettings: TipAttachmentSettings;
+    auditTextAttachSettings: TipAttachmentSettings;
+    gdtPrimaryList: string[];
+    frequencyTypeList: string[];
+    qtyTypeList: string[];
     accountabilityValues: { label: string; value: string; }[];
-    riSpecificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riSpecificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riSpecificCriteriaHistoryListGridHelper: GridHelper,
-    requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>,
-    classCodeList: GClassCode[],
-    skillLevelList: GInspSkillLevel[],
-    defectLocationList: GDefectLocation[],
-    methodList: GSamplePlans[],
-    levelList: GSampleLevels[],
+    riSpecificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riSpecificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riSpecificCriteriaHistoryListGridHelper: GridHelper;
+    requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>;
+    classCodeList: GClassCode[];
+    skillLevelList: GInspSkillLevel[];
+    defectLocationList: GDefectLocation[];
+    methodList: GSamplePlans[];
+    levelList: GSampleLevels[];
     aqlArrayList: {aql: number[], order: number}[];
-    auditMemoText: string,
-    riSpecificCriteriaHistoryList: RiCriteria[],
-    riSpecificCriteriaHistoryListGridConfig: TipGridConfig<RiCriteria>,
-    requiredToolsGridHelper: GridHelper,
-    customDataCaptureView: CustomElementDTO,
-    customDataCalcGridData: any[],
-    currentCustomGrid: any[],
+    auditMemoText: string;
+    riSpecificCriteriaHistoryList: RiCriteria[];
+    riSpecificCriteriaHistoryListGridConfig: TipGridConfig<RiCriteria>;
+    requiredToolsGridHelper: GridHelper;
+    customDataCaptureView: CustomElementDTO;
+    customDataCalcGridData: any[];
+    currentCustomGrid: any[];
     retrievalMethods: { method: string; }[];
-    customDataCalcGridHelper: GridHelper,
-    customDataCalcGridConfig: TipGridConfig<any>,
-    editCustomDataRow: boolean,
-    assetRecordType: string,
-    selectedRequiredTool: RiCritRequiredTools,
-    searchOnAssetType: string,
-    isToleranceControlCustom: boolean,
-    dateExpiresDisable: boolean,
-    quantityDisable: boolean,
-    quantityTypeDisable: boolean,
-    frequencyDisable: boolean,
-    frequencyTypeDisable: boolean,
-    measurementReqDisable: boolean,
-    toleranceControlDisable: boolean,
+    customDataCalcGridHelper: GridHelper;
+    customDataCalcGridConfig: TipGridConfig<any>;
+    editCustomDataRow: boolean;
+    assetRecordType: string;
+    selectedRequiredTool: RiCritRequiredTools;
+    searchOnAssetType: string;
+    isToleranceControlCustom: boolean;
+    dateExpiresDisable: boolean;
+    quantityDisable: boolean;
+    quantityTypeDisable: boolean;
+    frequencyDisable: boolean;
+    frequencyTypeDisable: boolean;
+    measurementReqDisable: boolean;
+    toleranceControlDisable: boolean;
     classCodeElementArrayList: {value?: string, label?: string}[];
     skillLevelElementArrayList: { value?: string; label?: string; }[];
     defectLocationElementArrayList: { value?: string; label?: string; }[];
     methodElementArrayList: { value?: string; label?: string; }[];
     levelElementArrayList: { value?: string; label?: string; }[];
-    aqlDisable: boolean,
-    percentQtyDisable: boolean,
-    isToolNumberDisable: boolean,
+    aqlDisable: boolean;
+    percentQtyDisable: boolean;
+    isToolNumberDisable: boolean;
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
-    specMinDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
-    targetDisable: boolean,
-    positionDimEnabled: boolean,
-    specMaxDisable: boolean,
-    stepVal: number,
-    reToolsEditRowIndex: number,
-    requiredToolsEdit: boolean,
-    externalScope: CharManagementFormView,
-    expanded: boolean,
-    isRequired: boolean,
+    specMinDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
+    targetDisable: boolean;
+    positionDimEnabled: boolean;
+    specMaxDisable: boolean;
+    stepVal: number;
+    reToolsEditRowIndex: number;
+    requiredToolsEdit: boolean;
+    externalScope: CharManagementFormView;
+    expanded: boolean;
+    isRequired: boolean;
     dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -322,15 +322,15 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             isViewOnly: this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || ,
                                     this.domain.record.businessUnit != this.userData.businessUnit || 
                                     (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
-            moduleType: "RI",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            moduleType: "RI";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpViewable', 0),
-            viewingDoc: false,
-            maxNumberOfAttachments: 1,
+            viewingDoc: false;
+            maxNumberOfAttachments: 1;
             allowedFileTypes:       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             insertFileOnly: true
         };
@@ -338,40 +338,40 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             isViewOnly: this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || ,
                                     this.domain.record.businessUnit != this.userData.businessUnit || 
                                     (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
-            moduleType: "RI",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            moduleType: "RI";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc: false,
+            viewingDoc: false;
             excludeDocRev: true
         };
         this.dmTemplateAttachSettings = {
             isViewOnly: this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || ,
                                     this.domain.record.businessUnit != this.userData.businessUnit || 
                                     (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
-            moduleType: "RI",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            moduleType: "RI";
+            canInsertAttachment: false;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc: false,
-            useDmTemplate: true,
+            viewingDoc: false;
+            useDmTemplate: true;
             excludeDocRev: true            
         };
         this.auditTextAttachSettings = {
-            isViewOnly: true,
-            moduleType: "RI",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: '',
-            attachmentGrp: 0,
+            isViewOnly: true;
+            moduleType: "RI";
+            canInsertAttachment: false;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: '';
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachSettings);
@@ -797,7 +797,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     getAqlSampleListByPlanCode () {
         if ( this.domain.record && this.domain.record.planCode && this.domain.record.businessUnit ) {
             let params: GetAQLListRequestDTO = {
-                businessUnit: this.domain.record.businessUnit,
+                businessUnit: this.domain.record.businessUnit;
                 planCode: this.domain.record.planCode
             };
             this.riSpecificCriteriaFormViewService.getAqlSampleList( params ).subscribe( data =>{
@@ -815,7 +815,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            aql: item,
+                            aql: item;
                             order: index++
                         });
                     }
@@ -834,11 +834,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        value: objectArrayToBeConverted[i][fieldName],
+                        value: objectArrayToBeConverted[i][fieldName];
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
-                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+                resultElementArrayList.sort((a; b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -852,7 +852,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
+    getFieldValue ( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {
@@ -1085,7 +1085,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     openRiCriteriaHistory() {
         if (this.domain.record && this.domain.record.critSn > 0) {
             let params: RiSpecificCriteriaHistoryRequestDTO = {
-                critSn: this.domain.record.critSn,
+                critSn: this.domain.record.critSn;
                 businessUnit: this.domain.record.businessUnit
             };
             this.riSpecificCriteriaFormViewService.getRiSpecificCriteriaHistory(params).subscribe(data =>{
@@ -1134,9 +1134,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     loadAuditInstructionMemoText (rowData: RiCriteria) {
         let memoTextReqDto: MemoRequestDTO = {
-            moduleType: "RI",
-            rStatus: "A",
-            mtsn: rowData.instMtsn,
+            moduleType: "RI";
+            rStatus: "A";
+            mtsn: rowData.instMtsn;
             businessUnit: rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
@@ -1193,7 +1193,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
         this.selectedRequiredTool = {
-            assetName: "",
+            assetName: "";
             assetType: ""
         };
         // let datagrid = this.requiredToolDataGrid.getGridInstance();
@@ -1308,23 +1308,23 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     createNewCustomElement() {
         this.domain.segmentRecord = {
-            guiElementsPk: 0,
-            businessUnit: this.userData.businessUnit,
-            screenName: "PIS",
-            elementType: "customDataCalculation",
-            label: this.domain.record.critCode + " - " + this.domain.record.critSn,
-            mruCapable: 'F',
-            appliesToOperation: 'F',
-            appliesToAM: 'F',
-            appliesToDM: 'F',
-            appliesToGT: 'F',
-            appliesToSN: 'F',
-            appliesToCA: 'F',
-            appliesToNC: 'F',
-            appliesToCH: 'F',
-            appliesToRI: 'F',
-            appliesToIP: 'T',
-            appliesToSR: "F",
+            guiElementsPk: 0;
+            businessUnit: this.userData.businessUnit;
+            screenName: "PIS";
+            elementType: "customDataCalculation";
+            label: this.domain.record.critCode + " - " + this.domain.record.critSn;
+            mruCapable: 'F';
+            appliesToOperation: 'F';
+            appliesToAM: 'F';
+            appliesToDM: 'F';
+            appliesToGT: 'F';
+            appliesToSN: 'F';
+            appliesToCA: 'F';
+            appliesToNC: 'F';
+            appliesToCH: 'F';
+            appliesToRI: 'F';
+            appliesToIP: 'T';
+            appliesToSR: "F";
             dataCaptureLevel: 'O'
         };
     }
@@ -1344,7 +1344,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             mode: "none"
         };
         gridConfig.headerFilter =  {
-            visible: false,
+            visible: false;
             allowSearch: false
         };
         gridConfig.editing = {
@@ -1506,9 +1506,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params: any = {
-                deviceId: this.domain.record.machineDataDeviceId ?? "",
-                testName: this.domain.record.machineDataTestName ?? "",
-                orderNumber: "",
+                deviceId: this.domain.record.machineDataDeviceId ?? "";
+                testName: this.domain.record.machineDataTestName ?? "";
+                orderNumber: "";
                 operationCode: ""
             };
             this.riSpecificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{

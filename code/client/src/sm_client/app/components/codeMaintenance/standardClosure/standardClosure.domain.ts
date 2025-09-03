@@ -14,20 +14,20 @@ export type StandardClosureDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class StandardClosureDomain extends EventQueueService<StandardClosureDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardClosure, StandardClosureDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GStandardClosure) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GStandardClosure,
+    recordEdited: boolean;
+    currentSelectedRecord: GStandardClosure;
     originalGridData: (GStandardClosure) [],
-    newRecord: boolean,
-    queryData: StandardClosureQueryData,
-    userData: StandardClosureQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: StandardClosureQueryData;
+    userData: StandardClosureQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

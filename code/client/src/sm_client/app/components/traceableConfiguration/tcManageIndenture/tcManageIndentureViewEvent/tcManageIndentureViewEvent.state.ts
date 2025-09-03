@@ -6,8 +6,8 @@
 /*
 import {LogEventsViewEventComponent} from "../../../logEvents/logEventsViewEvent/logEventsViewEvent.components";
 
-    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureviewevent",
-    url: "/tcmanageindentureviewevent",
+    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureviewevent";
+    url: "/tcmanageindentureviewevent";
     component: LogEventsViewEventComponent
 }*/
 

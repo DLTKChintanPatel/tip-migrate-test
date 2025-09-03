@@ -6,8 +6,8 @@
 /*
 import {NcEscalationFormView} from './ncEscalationFormView.component';
 
-  name: "app.ncescalation.ncescalationformview",
-  url: "/ncescalationformview",
+  name: "app.ncescalation.ncescalationformview";
+  url: "/ncescalationformview";
   component: NcEscalationFormView
 };*/
 

@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
-    sampleMethodService: SampleMethodService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SampleMethodDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    sampleMethodService: SampleMethodService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SampleMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

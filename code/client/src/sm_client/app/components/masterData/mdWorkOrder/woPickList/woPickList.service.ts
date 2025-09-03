@@ -20,94 +20,94 @@ export class WOPickListService {
     getListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'picklistSeqNo',
+                alignment: 'center';
+                dataField: 'picklistSeqNo';
                 caption: lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'component',
+                alignment: 'center';
+                dataField: 'component';
                 caption: lang.COMPONENT
             },
             {
-                alignment: 'center',
-                dataField: 'componentDesc',
+                alignment: 'center';
+                dataField: 'componentDesc';
                 caption: lang.COMPONENT_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'warehouse',
+                alignment: 'center';
+                dataField: 'warehouse';
                 caption: lang.WAREHOUSE
             },
             {
-                alignment: 'center',
-                dataField: 'operation',
+                alignment: 'center';
+                dataField: 'operation';
                 caption: lang.OPERATION
             },
             {
-                alignment: 'center',
-                dataField: 'floorStockCode',
+                alignment: 'center';
+                dataField: 'floorStockCode';
                 caption: lang.FLOOR_STOCK_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'stockLocation',
+                alignment: 'center';
+                dataField: 'stockLocation';
                 caption: lang.STOCK_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'qtyRequired',
+                alignment: 'center';
+                dataField: 'qtyRequired';
                 caption: lang.REQ_QTY
             },
             {
-                alignment: 'center',
-                dataField: 'qtyIssued',
+                alignment: 'center';
+                dataField: 'qtyIssued';
                 caption: lang.ISSUED_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'batchLotCode',
+                alignment: 'center';
+                dataField: 'batchLotCode';
                 caption: lang.BATCH_LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
+                alignment: 'center';
+                dataField: 'dateCode';
                 caption: lang.DATE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'receiverNumber',
+                alignment: 'center';
+                dataField: 'receiverNumber';
                 caption: lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                alignment: 'center';
+                dataField: 'serialNumber';
                 caption: lang.SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: "date",
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: "date";
                 caption: lang.REVISED_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
+                alignment: 'center';
+                dataField: 'heatCode';
                 caption: lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'lowerWorkOrder',
+                alignment: 'center';
+                dataField: 'lowerWorkOrder';
                 caption: lang.LOWER_LEVEL_WORK_ORDER
             }
        ];

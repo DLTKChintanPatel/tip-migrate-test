@@ -26,12 +26,12 @@ import * as lodash from 'lodash'
 
   export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
 
-    domain: CriteriaClassificationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    userData: any,
+    domain: CriteriaClassificationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
     constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

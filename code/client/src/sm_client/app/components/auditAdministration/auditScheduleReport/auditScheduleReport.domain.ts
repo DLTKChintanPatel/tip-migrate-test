@@ -9,8 +9,8 @@ export type AuditScheduleReportDomainEventTypes = "";
 })
 
 export class AuditScheduleReportDomain extends EventQueueService<AuditScheduleReportDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    viewOnly: boolean,
+    businessUnit: string;
+    viewOnly: boolean;
     supplierRestrictionObj: SupplierRestrictionType;
     
     constructor() {

@@ -6,8 +6,8 @@
 /*
 import { SnParamsTraceableConfig } from "./snParamsTraceableConfig.component";
 
-    name: "app.snparams.snparamstraceableconfig",
-    url: "/snparamstraceableconfig",
+    name: "app.snparams.snparamstraceableconfig";
+    url: "/snparamstraceableconfig";
     component: SnParamsTraceableConfig,
     abstract: true
 };*/

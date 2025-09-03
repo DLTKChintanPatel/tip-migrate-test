@@ -6,8 +6,8 @@
 /*
 import {AmPassFailCode} from './amPassFailCode.component';
 
-  name: "app.ampassfailcode",
-  url: "/ampassfailcode",
+  name: "app.ampassfailcode";
+  url: "/ampassfailcode";
   component: AmPassFailCode,
   abstract: true
 };*/

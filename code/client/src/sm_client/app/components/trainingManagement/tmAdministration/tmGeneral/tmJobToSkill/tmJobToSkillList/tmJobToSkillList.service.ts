@@ -15,20 +15,20 @@ export class TmJobToSkillListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'tmJobToSkillListGrid1',
-            alignment: 'center',
-            dataField: 'jobCode',
+            alignment: 'center';
+            dataField: 'jobCode';
             caption: lang["JOB_CODE"]
         },
         {
 				"id": 'tmJobToSkillListGrid2',
-            alignment: 'center',
-            dataField: 'jobCodeDesc',
+            alignment: 'center';
+            dataField: 'jobCodeDesc';
             caption: lang["DESCRIPTION"]
         },
         {
 				"id": 'tmJobToSkillListGrid3',
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: lang["BUSINESS_UNIT"]
         }]
         return columns;

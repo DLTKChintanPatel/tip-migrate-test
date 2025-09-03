@@ -6,8 +6,8 @@
 /*
 import {SupplierStatusFormView} from './supplierStatusFormView.component';
 
-  name: "app.codemaintenance.supplierstatus.supplierstatusformview",
-  url: "/supplierstatusformview",
+  name: "app.codemaintenance.supplierstatus.supplierstatusformview";
+  url: "/supplierstatusformview";
   component: SupplierStatusFormView
 };*/
 

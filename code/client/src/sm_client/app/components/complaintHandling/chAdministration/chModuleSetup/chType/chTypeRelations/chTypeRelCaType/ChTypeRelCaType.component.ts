@@ -36,20 +36,20 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeCaTypeDTO, ChTypeDomain, ChTypeRelCaTypeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeCaTypeDTO,
-    selectedRelationOriginalData: ChTypeCaTypeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeCaTypeDTO;
+    selectedRelationOriginalData: ChTypeCaTypeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;
     
-    gridData: ChTypeCaTypeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeCaTypeDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    messageDialogBoxService: MessageDialogBoxService,
-    caTypeLookUpData: string[],
+    gridData: ChTypeCaTypeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeCaTypeDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    messageDialogBoxService: MessageDialogBoxService;
+    caTypeLookUpData: string[];
     caTypeDataMap: CaType;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

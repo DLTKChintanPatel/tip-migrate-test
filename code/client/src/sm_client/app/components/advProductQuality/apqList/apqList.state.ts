@@ -6,8 +6,8 @@
 /*
 import { ApqListComponent } from "./apqList.component";
 
-  name: "app.advproductquality.apqlist",
-  url: "/apqlist",
+  name: "app.advproductquality.apqlist";
+  url: "/apqlist";
   component: ApqListComponent,
   params: {
     "data": null

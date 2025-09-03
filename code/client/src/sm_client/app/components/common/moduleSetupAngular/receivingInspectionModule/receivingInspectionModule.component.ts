@@ -23,11 +23,11 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
 export class ReceivingInspectionModuleComponent {
 
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
     selectedModule: string;
 
     @ViewChild('receivingInspectionModule') receivingInspectionModule: ElementRef;

@@ -6,8 +6,8 @@
 /*
 import { ChartWizardComponent } from "./chartWizard.component";
 
-  name: "app.dashboardchartWizard",
-  url: "/dashboardchartWizard",
+  name: "app.dashboardchartWizard";
+  url: "/dashboardchartWizard";
   component: ChartWizardComponent
 };*/
 

@@ -7,8 +7,8 @@
 'use strict';
 import { SessionVariables } from "./sessionVariables.component";
 
-  name: "app.documentmanagement.sessionvariables",
-  url: "/sessionvariables",
+  name: "app.documentmanagement.sessionvariables";
+  url: "/sessionvariables";
   component: SessionVariables
 };*/
 

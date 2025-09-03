@@ -6,8 +6,8 @@
 /*
 import { AuditIdentificationComponent } from './../../../../auditProcess/auditIdentification/auditIdentification.component';
 
-  name: "app.amtype.amtypeuiconfig.identification",
-  url: "/identification",
+  name: "app.amtype.amtypeuiconfig.identification";
+  url: "/identification";
   component: AuditIdentificationComponent
 };*/
 

@@ -48,12 +48,12 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
   ]
   })
 export class RiMasterRelation extends RiMasterRelationCommonController {
-    riMasterRelationService: RiMasterRelationService,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiMasterRelationDomain,
-    navigationService: NavigationService,
+    riMasterRelationService: RiMasterRelationService;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiMasterRelationDomain;
+    navigationService: NavigationService;
     siteCodeArray: string[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;

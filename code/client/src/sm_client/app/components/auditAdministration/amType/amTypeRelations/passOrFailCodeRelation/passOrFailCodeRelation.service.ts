@@ -37,9 +37,9 @@ export class PassOrFailCodeRelationService {
         let columns: Array<TipGridColumn> = [
             {
                 "id": 'amTypePfCodeId',
-                alignment: 'center',
-                dataField: 'pfCode',
-                caption: lang["PASS_OR_FAIL_CODE"],
+                alignment: 'center';
+                dataField: 'pfCode';
+                caption: lang["PASS_OR_FAIL_CODE"];
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -52,15 +52,15 @@ export class PassOrFailCodeRelationService {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'description';
+                allowEditing: false;
                 caption: lang["DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                allowEditing: false;
                 caption: lang["BUSINESS_UNIT"]
             }
         ];

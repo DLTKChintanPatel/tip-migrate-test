@@ -6,8 +6,8 @@
 /*
 import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.component';
 
-    name: "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
-    url: "/spcparametersrevisionhistory",
+    name: "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory";
+    url: "/spcparametersrevisionhistory";
     component: SpcParametersRevisionHistory
 };
 */

@@ -15,19 +15,19 @@ export type SurveyApprovalDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GAppClass, SurveyApprovalDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GAppClass) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GAppClass,
+    recordEdited: boolean;
+    currentSelectedRecord: GAppClass;
     originalGridData: (GAppClass) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; appClass:string; appDescription: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,9 +49,9 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            appClass: "",
+            active: true;
+            usingChildren: false;
+            appClass: "";
             appDescription: ""
         };
         this.recordEdited = false;
@@ -159,9 +159,9 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            appClass: "",
+            appClass: "";
             appDescription: ""
         };
     }

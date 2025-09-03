@@ -23,11 +23,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DmVoidDocument extends BaseComponentController implements OnInit, OnDestroy{
-    dmVoidDocumentService: DmVoidDocumentService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DmVoidDocumentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    dmVoidDocumentService: DmVoidDocumentService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DmVoidDocumentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

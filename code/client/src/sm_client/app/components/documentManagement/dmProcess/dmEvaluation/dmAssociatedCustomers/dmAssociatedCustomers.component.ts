@@ -32,7 +32,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 @Component({
     selector: 'dm-associated-customers',
     templateUrl: './dmAssociatedCustomers.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -40,21 +40,21 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {
 
-    domain: DmProcessDomain,
-    relationService: DmAssociatedCustomerService,
-    selectedRelationIndex: number,
-    selectedRelation: DmCustomersDTO,
-    selectedRelationOriginalData: DmCustomersDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmCustomersDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmCustomersDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    stateName: string,
+    domain: DmProcessDomain;
+    relationService: DmAssociatedCustomerService;
+    selectedRelationIndex: number;
+    selectedRelation: DmCustomersDTO;
+    selectedRelationOriginalData: DmCustomersDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmCustomersDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmCustomersDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    stateName: string;
     todayDate: Date;
     @ViewChild("dmAssociatedCustomerGrid") dataGrid: GridComponent;
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

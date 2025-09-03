@@ -6,8 +6,8 @@
 /*
 import { RskClosureComponent } from "src/sm_client/app/components/riskManagement/rskClosure/rskClosure.component";
 
-  name: "app.rsktype.rsktypeuiconfig.rskclosure",
-  url: "/rskclosure",
+  name: "app.rsktype.rsktypeuiconfig.rskclosure";
+  url: "/rskclosure";
   component: RskClosureComponent
 };
 */

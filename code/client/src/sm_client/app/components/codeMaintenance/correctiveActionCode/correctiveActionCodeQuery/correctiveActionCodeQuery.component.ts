@@ -21,11 +21,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
-    correctiveActionCodeQueryService: CorrectiveActionCodeQueryService,
-    dataSerice: AngularDataService,
-    domain: CorrectiveActionCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
+    dataSerice: AngularDataService;
+    domain: CorrectiveActionCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     correctiveActionCodeMRUValues: any;
 
     constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
@@ -52,12 +52,12 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            usingChildren: false,
-            correctCode: null,
-            correctLongDesc: null,
-            appliesToFracas: null,
-            caTrace: null,
-            chTrace: null,
+            usingChildren: false;
+            correctCode: null;
+            correctLongDesc: null;
+            appliesToFracas: null;
+            caTrace: null;
+            chTrace: null;
             ncTrace: null
         };
         this.domain.active = true;

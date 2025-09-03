@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
-    locationCodeService: LocationCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: LocationCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    locationCodeService: LocationCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: LocationCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

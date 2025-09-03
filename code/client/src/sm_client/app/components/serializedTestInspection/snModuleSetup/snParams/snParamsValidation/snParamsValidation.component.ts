@@ -18,11 +18,11 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
         FormsModule
     ]})
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
-    validationTypes: string[],
-    screenIsViewOnly: boolean,
-    cdbOptions: string[],
-    validationTypes2: BasicDropdownElement[],
-    nmpOptions: BasicDropdownElement[],
+    validationTypes: string[];
+    screenIsViewOnly: boolean;
+    cdbOptions: string[];
+    validationTypes2: BasicDropdownElement[];
+    nmpOptions: BasicDropdownElement[];
     serialPartNumberOptions: BasicDropdownElement[];
 
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 

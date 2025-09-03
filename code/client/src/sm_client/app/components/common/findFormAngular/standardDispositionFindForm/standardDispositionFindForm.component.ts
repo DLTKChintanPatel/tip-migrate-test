@@ -36,18 +36,18 @@ export class StandardDispositionFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GStandardDisp> = {};
 
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    editorConfig: Properties,
-    attachmentSettings: TipAttachmentSettings,
-    memoText: string,
+    editorConfig: Properties;
+    attachmentSettings: TipAttachmentSettings;
+    memoText: string;
     copyToAttachmentDTO: AttachmentRequestDTO;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

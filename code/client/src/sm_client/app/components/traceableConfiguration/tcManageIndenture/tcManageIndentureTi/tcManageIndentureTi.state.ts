@@ -6,8 +6,8 @@
 /*
 import {TcManageIndentureTiComponent} from "./tcManageIndentureTi.component";
 
-    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti",
-    url: "/tcmanageindentureti",
+    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti";
+    url: "/tcmanageindentureti";
     component: TcManageIndentureTiComponent
 }*/
 

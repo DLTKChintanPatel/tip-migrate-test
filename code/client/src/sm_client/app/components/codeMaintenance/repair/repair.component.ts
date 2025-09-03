@@ -24,12 +24,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class Repair extends BaseComponentController implements OnInit, OnDestroy{
-    repairService: RepairService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RepairDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    repairService: RepairService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

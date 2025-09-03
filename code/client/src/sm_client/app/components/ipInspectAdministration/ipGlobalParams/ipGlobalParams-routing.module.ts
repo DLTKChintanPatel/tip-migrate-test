@@ -27,7 +27,7 @@ const routes: Routes = [
         path: 'params',
         component: IpGlobalParams,
         data: { 
-          title: 'IP Global Parameters',
+          title: 'IP Global Parameters';
           breadcrumb: 'Parameters'
         }
       },
@@ -35,7 +35,7 @@ const routes: Routes = [
         path: 'history',
         component: IpGlobalParamsHistory,
         data: { 
-          title: 'IP Global Parameters History',
+          title: 'IP Global Parameters History';
           breadcrumb: 'History'
         }
       }

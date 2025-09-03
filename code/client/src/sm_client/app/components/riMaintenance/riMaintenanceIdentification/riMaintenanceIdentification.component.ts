@@ -45,7 +45,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -75,23 +75,23 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         TipUiSortableComponent
     ],  })
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
-    riMaintenanceIdentificationService: ReceivingInspectionIdentificationService,
-    isFromRiUIConfig: boolean,
-    domain: RiMaintenanceDomain,
-    riParametersDomain: RiParametersDomain,
-    editAccessBasedOnModuleSetup: boolean,
-    findFormLoaded: any,
+    riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
+    isFromRiUIConfig: boolean;
+    domain: RiMaintenanceDomain;
+    riParametersDomain: RiParametersDomain;
+    editAccessBasedOnModuleSetup: boolean;
+    findFormLoaded: any;
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     revisionView: TipQaUiElement[] = [];
     RIDrawerView: TipQaUiElement[] = [];
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsRIDrawer: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
     focusId:string;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -2611,9 +2611,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         if(self.domain.riSetup?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.factoryCode) && !isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.location)){
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: self.domain.modifiedRiIdentRec.riRecord.location,
-                    appliesToRi: 'T',
-                    businessUnit: self.userData.businessUnit,
+                    locateCode: self.domain.modifiedRiIdentRec.riRecord.location;
+                    appliesToRi: 'T';
+                    businessUnit: self.userData.businessUnit;
                     queryLbu: false
                 }
                 self.riMaintenanceIdentificationService.getLocationFactoryRelList(params).subscribe(data => {

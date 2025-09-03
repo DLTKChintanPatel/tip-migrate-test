@@ -43,36 +43,36 @@ export class FmeApprovalsService {
 
     getApprovalsGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [{
-                alignment: 'center',
-                dataField: 'revision',
-                dataType: 'string',
-                caption: lang['REVISION'],
+                alignment: 'center';
+                dataField: 'revision';
+                dataType: 'string';
+                caption: lang['REVISION'];
                 sortOrder: "desc"
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                dataType: 'string',
-                caption: lang['RESPONSIBLE_FOR_APPROVAL'],
+                alignment: 'center';
+                dataField: 'presp';
+                dataType: 'string';
+                caption: lang['RESPONSIBLE_FOR_APPROVAL'];
                 cellTemplate: "prespViewTemplate"
             },
             {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'datetimeAppr';
+                dataType: 'date';
                 caption: lang['TRANSACTION_COMPLETED']
             },
             {
-                alignment: 'center',
-                dataField: 'approvedby',
-                dataType: 'string',
-                caption: lang['TRANSACTED_BY'],
+                alignment: 'center';
+                dataField: 'approvedby';
+                dataType: 'string';
+                caption: lang['TRANSACTED_BY'];
                 cellTemplate: "approvedByViewTemplate"
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                dataType: 'string',
+                alignment: 'center';
+                dataField: 'approvalStatus';
+                dataType: 'string';
                 caption: lang['APPROVAL_STATUS']
             }
         ];

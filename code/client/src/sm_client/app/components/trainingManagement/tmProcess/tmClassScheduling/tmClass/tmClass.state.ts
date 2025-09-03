@@ -6,8 +6,8 @@
 /*
 import { TmClassComponent } from "./tmClass.component";
 
-  name: "app.trainingmanagement.tmclassscheduling.tmclass",
-  url: "/tmclass",
+  name: "app.trainingmanagement.tmclassscheduling.tmclass";
+  url: "/tmclass";
   component: TmClassComponent
 };*/
 

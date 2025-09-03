@@ -30,14 +30,14 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetFamilyFormViewService: AssetFamilyFormViewService,
-    angularDataService: AngularDataService,
-    domain: AssetFamilyDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAssetFamilyRecord: any,
-    record: any,
-    vari: any[],
+    assetFamilyFormViewService: AssetFamilyFormViewService;
+    angularDataService: AngularDataService;
+    domain: AssetFamilyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAssetFamilyRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -99,8 +99,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         if (this.validationCheck()) {
             let params : GtToolFamilyRequestDTO = {
                 ...this.record,
-                activateFreqAdj: this.activateFreqAdj ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? "A" : this.record.status,
+                activateFreqAdj: this.activateFreqAdj ? 'T' : 'F';
+                rstatus: this.domain.newRecord ? "A" : this.record.status;
                 isNew: this.domain.newRecord
             };
             if (params.revision) {
@@ -114,8 +114,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 params.reqCalAdjustment = 'N';
             }
             this.assetFamilyFormViewService.saveOrUpdateAssetFamily(params).subscribe(data => {
-                let self = this,
-                console.log(data);
+                let self = this;
+            console.log(data);
                 if (data?.message) {
                     let message = data.message;
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 
-  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritformview",
-  url: "/workorderstepspeccritformview",
+  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritformview";
+  url: "/workorderstepspeccritformview";
   component: SpecificCriteriaFormView
 };
 

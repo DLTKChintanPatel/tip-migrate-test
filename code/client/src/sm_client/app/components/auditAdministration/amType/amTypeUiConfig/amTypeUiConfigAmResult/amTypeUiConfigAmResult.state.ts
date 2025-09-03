@@ -6,8 +6,8 @@
 /*
 import { AuditResultComponent } from './../../../../auditProcess/auditResult/auditResult.component';
 
-  name: "app.amtype.amtypeuiconfig.result",
-  url: "/result",
+  name: "app.amtype.amtypeuiconfig.result";
+  url: "/result";
   component: AuditResultComponent
 };*/
 

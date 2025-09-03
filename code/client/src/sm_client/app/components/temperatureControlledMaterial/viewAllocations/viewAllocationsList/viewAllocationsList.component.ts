@@ -55,42 +55,42 @@ import { FormsModule } from '@angular/forms';
     
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    viewAllocationsListService: ViewAllocationsListService,
-    domain: ViewAllocationsDomain,
-    currentDate: Date,
-    gridContainer: string,
-    gridGenericName: string,
-    mapSource: DataSource,
-    viewAllocationsGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>,
-    viewAllocationsListGridHelper: GridHelper,
+    viewAllocationsListService: ViewAllocationsListService;
+    domain: ViewAllocationsDomain;
+    currentDate: Date;
+    gridContainer: string;
+    gridGenericName: string;
+    mapSource: DataSource;
+    viewAllocationsGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
+    viewAllocationsListGridHelper: GridHelper;
     viewAllocationsRowData: ViewAllocationDTO;
     @ViewChild('viewAllocationsListGrid') viewAllocationsListGrid: GridComponent;
-    materialExpirViewOverrideGridData: MaterialExpirSupOverride[],
-    currentSelectedViewOverrideRecord: MaterialExpirSupOverride,
-    viewOverrideAttachSettings: TipAttachmentSettings,
-    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings,
-    viewAllocChangeAttachmentSettings: TipAttachmentSettings,
-    materialExpViewOverGridContainer: string,
-    materialExpViewOverGridGenericName: string,
-    viewAllocationsMassUpdateGridGenericName: string,
+    materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
+    currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
+    viewOverrideAttachSettings: TipAttachmentSettings;
+    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings;
+    viewAllocChangeAttachmentSettings: TipAttachmentSettings;
+    materialExpViewOverGridContainer: string;
+    materialExpViewOverGridGenericName: string;
+    viewAllocationsMassUpdateGridGenericName: string;
     viewAllocationsMassUpdateGridContainer: string;
     selectedRowsDataForMassUpdate = [];
-    newShelfLifeExpirationDate: Date,
-    newRoomTempExpirationDate: Date,
-    newCoolerExpirationDate: Date,
-    newMatHandLifeExpirationDate: Date,
-    newShelfLifeWipExpirationDate: Date,
-    newRemainingRoomMinutes: number,
-    newRemainingCoolerMinutes: number,
-    newRemainingHandlingLifeMinutes: number,
-    newHandlingLifeExpirationDate: Date,
-    massAttachmentGrp: number,
-    changeCommentsText: string,
-    massCommentsText: string,
-    viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>,
+    newShelfLifeExpirationDate: Date;
+    newRoomTempExpirationDate: Date;
+    newCoolerExpirationDate: Date;
+    newMatHandLifeExpirationDate: Date;
+    newShelfLifeWipExpirationDate: Date;
+    newRemainingRoomMinutes: number;
+    newRemainingCoolerMinutes: number;
+    newRemainingHandlingLifeMinutes: number;
+    newHandlingLifeExpirationDate: Date;
+    massAttachmentGrp: number;
+    changeCommentsText: string;
+    massCommentsText: string;
+    viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
     viewAllocationsMassUpdateGridHelper: GridHelper;
     @ViewChild('viewAllocMassUpdateGrid') viewAllocationsMassUpdateGrid: GridComponent;
-    matAllocOvrrideGridConfig: TipGridConfig<MaterialExpirSupOverride>,
+    matAllocOvrrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
     matAllocOvrrideGridHelper: GridHelper;
     @ViewChild('viewOverrideGrid') matAllocOvrrideGrid: GridComponent;
 
@@ -182,8 +182,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         if (parentWorkOrderList != null) {
             let screenName = "viewAllocation";
             let params : WOMaterialInfoRequestDTO = {
-                "parentWorkOrderList": parentWorkOrderList,
-                "screenName": screenName,
+                "parentWorkOrderList": parentWorkOrderList; "screenName": screenName,
                 "rStatus": "A"
             };
             return params;
@@ -626,12 +625,12 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 let prevRow = this.domain.currentGridResults.find(row => row.imMaterialAllocationPk == savedRow.imMaterialAllocationPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
                     this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
-                        attachmentGrp: savedRow.attachmentGrp ?? 0,
-                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType: this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit: this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
-                        seqSuppNum: prevRow.inventoryItemNumber,
-                        partAssetNum: prevRow.partNumber,
+                        attachmentGrp: savedRow.attachmentGrp ?? 0;
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0;
+                        moduleType: this.viewAllocMassUpdateAttachementComponent.settings.moduleType;
+                        businessUnit: this.viewAllocMassUpdateAttachementComponent.settings.businessUnit;
+                        seqSuppNum: prevRow.inventoryItemNumber;
+                        partAssetNum: prevRow.partNumber;
                         attachBarName: "Change Comments"
                     });
                 }

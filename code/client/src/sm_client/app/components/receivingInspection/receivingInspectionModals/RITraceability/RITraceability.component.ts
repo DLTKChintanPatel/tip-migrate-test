@@ -35,33 +35,33 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     @Input() lang: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() cancelTraceableModal= new EventEmitter<any>();
-    riTraceabilityGridContainer: string,
-    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string,
-    RIAddRemoveTraceabilityGridGenericNameSerialized: string,
-    riTraceGridCanEdit: boolean,
-    RiTraceCount: number,
-    riDomain: ReceivingInspectionDomain,
-    isViewOnly: boolean,
-    disableInventoryItemNumberField: boolean,
-    riTraceGridData: RiTransact[],
-    inventoryItemNumber: string,
-    manufacturerDesc: string,
-    traceabilityTitle: string,
-    ipTraceGridConfig: TipGridConfig<RiTransact>,
-    hostLot: boolean,
-    hostDate: boolean,
-    hostHeat: boolean,
-    hostTrace: boolean,
-    hostSerial: boolean,
-    hostSystem: boolean,
-    dateCode: string,
-    lotCode: string,
-    heatCode: string,
-    traceCode: string,
-    shelfLifeExpire: string,
-    manufacturer: string,
-    currentSelectedTrace: RiTransact,
-    clickedRow: RiTransact,
+    riTraceabilityGridContainer: string;
+    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
+    RIAddRemoveTraceabilityGridGenericNameSerialized: string;
+    riTraceGridCanEdit: boolean;
+    RiTraceCount: number;
+    riDomain: ReceivingInspectionDomain;
+    isViewOnly: boolean;
+    disableInventoryItemNumberField: boolean;
+    riTraceGridData: RiTransact[];
+    inventoryItemNumber: string;
+    manufacturerDesc: string;
+    traceabilityTitle: string;
+    ipTraceGridConfig: TipGridConfig<RiTransact>;
+    hostLot: boolean;
+    hostDate: boolean;
+    hostHeat: boolean;
+    hostTrace: boolean;
+    hostSerial: boolean;
+    hostSystem: boolean;
+    dateCode: string;
+    lotCode: string;
+    heatCode: string;
+    traceCode: string;
+    shelfLifeExpire: string;
+    manufacturer: string;
+    currentSelectedTrace: RiTransact;
+    clickedRow: RiTransact;
     hostInventoryItemNumber: boolean;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
@@ -292,7 +292,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO; this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
@@ -371,7 +371,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
         }
         if (!this.ipTraceGridConfig) {
-            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0], true);
+            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0]; true);
         }
     }
 

@@ -31,19 +31,19 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypeCcCdRel, NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupCauseCodeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: NcTypeCcCdRel,
-    selectedRelationOriginalData: NcTypeCcCdRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcTypeCcCdRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcTypeCcCdRel>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupCauseCodeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: NcTypeCcCdRel;
+    selectedRelationOriginalData: NcTypeCcCdRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcTypeCcCdRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcTypeCcCdRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupCauseCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent;
@@ -190,8 +190,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         if (selectedRowData && selectedRowData.length > 0) {
             for (let i = 0; i < selectedRowData.length; i++) {
                 let row = {
-                    "ncTypeCcCdRelPk":  0,
-                    "ncType":           this.domain.ncType.typeCode,
+                    "ncTypeCcCdRelPk":  0; "ncType":           this.domain.ncType.typeCode,
                     "causeCode":        selectedRowData[i].causeCode,
                     "origBusinessUnit": selectedRowData[i].businessUnit,
                     "businessUnit":     this.domain.ncType.businessUnit,
@@ -268,14 +267,14 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].causeCode) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_CAUSE_CODE");
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             }
         }
         if (!error) {
             for (let i = 0; i < this.gridData.length && !error; i++) {
-                for (let j = 0, i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+                for (let j = 0; i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].causeCode == this.gridData[i].causeCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

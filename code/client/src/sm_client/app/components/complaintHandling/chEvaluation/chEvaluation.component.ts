@@ -77,27 +77,27 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    stateName: string,
+    stateName: string;
     previousStateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    siState: string,
-    complaintVisible: boolean,
-    chEvaluation: ChEvaluationExtendedDTO,
+    stateParams: any;
+    siState: string;
+    complaintVisible: boolean;
+    chEvaluation: ChEvaluationExtendedDTO;
     chEvaluationOrig: ChEvaluationExtendedDTO;
 
-    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    serialAssignGridData: ChSerialEvaluation[],
+    serialAssignGridData: ChSerialEvaluation[];
     serialAssignGridConfig: TipGridConfig<ChSerialEvaluation>;
 
-    serialAssignGridHelper: GridHelper,
-    loginIdGridHelper: GridHelper,
+    serialAssignGridHelper: GridHelper;
+    loginIdGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
     sortableOptionsGeneralView !: TipUiSortableOptions;
@@ -107,37 +107,37 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     standardView: TipQaUiElement[] = [];
     commentView: TipQaUiElement[] = [];
 
-    currentNumber: number,
-    letterHighest: string,
-    chTypeObject: ChType,
-    chPwAdmin: ChPwadmin,
-    isChNonTraceable: boolean,
-    currentLineIndex: number,
-    origIdx: number,
-    validData: boolean,
-    isStatusViewOnly: boolean,
-    nextStatusAssignee: string,
-    userAcceptedAllWarnings: boolean,
-    processClick: boolean,
-    creatingCH: boolean,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    assignToTemp: string,
-    userClickedOkayForChDescWarning: number[],
-    internalUser: boolean,
-    textLoadedSet: Set<number>,
-    hasDependency: boolean,
-    canEditWithoutReverse: boolean,
-    canEditThisStatus: boolean,
-    dataLoading: boolean,
-    savedDataWarningMsgs: WarningMessageType[],
-    invalidField: WarningMessageType,
+    currentNumber: number;
+    letterHighest: string;
+    chTypeObject: ChType;
+    chPwAdmin: ChPwadmin;
+    isChNonTraceable: boolean;
+    currentLineIndex: number;
+    origIdx: number;
+    validData: boolean;
+    isStatusViewOnly: boolean;
+    nextStatusAssignee: string;
+    userAcceptedAllWarnings: boolean;
+    processClick: boolean;
+    creatingCH: boolean;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    assignToTemp: string;
+    userClickedOkayForChDescWarning: number[];
+    internalUser: boolean;
+    textLoadedSet: Set<number>;
+    hasDependency: boolean;
+    canEditWithoutReverse: boolean;
+    canEditThisStatus: boolean;
+    dataLoading: boolean;
+    savedDataWarningMsgs: WarningMessageType[];
+    invalidField: WarningMessageType;
     originalCasn: number;
 
-    letterListGridData: ChLetterListResponseDTO[],
+    letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
-    chStdDisElement: TipQaUiElement,
+    chStdDisElement: TipQaUiElement;
     commentAttachSettings: TipAttachmentSettings;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
@@ -386,7 +386,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         // }
         setTimeout( function () {
             this.dataLoading = false;
-        }, 250 );
+        }; 250 );
     }
 
     activate (): void {
@@ -489,8 +489,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chEvaluation.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chEvaluation.whoModified;
             businessUnit: this.chEvaluation.businessUnit
         });
     }
@@ -849,7 +849,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1071,7 +1071,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     validateChEvaluationData (): Promise<any> {
         this.origIdx = this.currentNumber;
         let promise1 = this.preloadAllMemos();
-        return new Promise<any>((resolve, reject) => {
+        return new Promise<any>((resolve; reject) => {
             promise1.then( () => {
                 this.validateChEvaluationRequired( 0, resolve, reject );
             }, () => {
@@ -1175,8 +1175,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             } else if ( this.chRecord.chSerials == 'T' ) {
                 //Do this for serialized
                 let params = {
-                    "chsn": this.chRecord.chsn,
-                    "businessUnit": this.userData.businessUnit
+                    "chsn": this.chRecord.chsn; "businessUnit": this.userData.businessUnit
                 };
                 this.chEvaluationService.validateSerialAllotment( params )
                     .subscribe( data =>{
@@ -1206,8 +1205,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             }
 
             let params = {
-                "chEvaluation": chEvaluationList,
-                "chsn": this.chRecord.chsn,
+                "chEvaluation": chEvaluationList; "chsn": this.chRecord.chsn,
                 "businessUnit": this.chRecord.businessUnit,
                 "loginId": this.userData.loginId
             };
@@ -1469,7 +1467,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
                     this.lookUpUIElementById.get(errors[i].fieldName).drawRedBorder = true;
                     str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
+                    errorMsg += str.replace("%1%"; this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
                     if (this.focusId == "") {
                         this.focusId = errors[i].fieldName;
                         letterHavingError = errors[i].letter;
@@ -1685,7 +1683,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
-            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView );
+            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView; this.standardView, this.commentView, this.CHDrawerView );
             this.updateUiElementDataSource();
 
         } );
@@ -1706,7 +1704,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     updateMemosTextForLetter (): void {
         for (let i = 0; i < this.chData.chEvaluation.length; i++) {
             if ( this.chData.chEvaluation[i].isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn, this.chData.chEvaluation[i].commentsText );
+                this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn; this.chData.chEvaluation[i].commentsText );
             }
         }
     }
@@ -1814,8 +1812,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
+                "loginId": this.userData.loginId; "screenName": this.name,
                 "typeCode": this.chTypeObject.chType,
                 "typeRev": this.chTypeObject.typeRev,
                 "businessUnit": this.chTypeObject.businessUnit
@@ -2378,10 +2375,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 let prevLine = this.chDataCopy.chEvaluation?.find(row => row.chEvaluationPk == savedLine.chEvaluationPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     commentAttachment.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                        attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType: commentAttachment.settings.moduleType,
-                        businessUnit: commentAttachment.settings.businessUnit,
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                        attachmentGrp: savedLine.attachmentGrp ?? 0;
+                        moduleType: commentAttachment.settings.moduleType;
+                        businessUnit: commentAttachment.settings.businessUnit;
                         seqSuppNum: savedLine.chsn?.toString(),
                         attachBarName: "Evaluation Comments"
                     });

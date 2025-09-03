@@ -28,17 +28,17 @@ import * as lodash from 'lodash';
     ]    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ncProcessReportTypeListService: NcProcessReportTypeListService,
-    domain: NcProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
+    ncProcessReportTypeListService: NcProcessReportTypeListService;
+    domain: NcProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
 
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncProcessReportTypeGridHelper: GridHelper,
+    ncProcessReportTypeGridHelper: GridHelper;
     ncProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(ncProcessReportTypeListService: NcProcessReportTypeListService, angularDataService: AngularDataService,
@@ -137,7 +137,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
             e.component.beginUpdate();
             superOnContentReady(e);
             this.ncProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.ncProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

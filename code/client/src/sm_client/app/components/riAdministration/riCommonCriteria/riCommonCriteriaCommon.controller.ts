@@ -21,7 +21,7 @@ import { RiCommonCritListResponseDTO } from 'src/sm_client/app/common/dataservic
 
 export class RiCommonCriteriaCommonController extends BaseCommonCriteriaController {
 
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     displayToleranceWarning: boolean;
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {

@@ -9,7 +9,7 @@ type EventType = "INITIALIZE_LABOR_DATA_SYNC_CRON" | "SAVE_LABOR_DATA_SYNC_CHANG
 })
 export class BusinessUnitLaborDataSyncDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    recordEdited: boolean,
+    recordEdited: boolean;
     agentData: AgentInfoDTO;
 
     constructor() {

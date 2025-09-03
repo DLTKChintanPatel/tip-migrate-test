@@ -20,11 +20,11 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ]
 })
 export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonController implements OnInit, OnDestroy {
-    snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService,
-    domain: SnProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
+    snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService;
+    domain: SnProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
     vari: any[];
 
     constructor(snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService, angularDataService: AngularDataService,

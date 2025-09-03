@@ -6,8 +6,8 @@
 /*
 import {RiMasterRelationQuery} from './riMasterRelationQuery.component';
 
-  name: "app.rimasterrelation.rimasterrelationquery",
-  url: "/rimasterrelationquery",
+  name: "app.rimasterrelation.rimasterrelationquery";
+  url: "/rimasterrelationquery";
   component: RiMasterRelationQuery
 };*/
 

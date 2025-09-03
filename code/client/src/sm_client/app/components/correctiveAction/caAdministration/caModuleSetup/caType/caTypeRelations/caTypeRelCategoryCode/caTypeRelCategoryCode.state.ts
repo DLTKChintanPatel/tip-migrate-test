@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
 
-  name: "app.catype.catyperelations.catyperelcategorycode",
-  url: "/catyperelcategorycode",
+  name: "app.catype.catyperelations.catyperelcategorycode";
+  url: "/catyperelcategorycode";
   component: CaTypeRelCategoryCode
 };*/
 

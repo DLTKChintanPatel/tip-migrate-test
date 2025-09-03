@@ -17,22 +17,22 @@ export type DefectToFactoryRelationDomainEventTypes = DomainEventTypes | "DEFECT
   providedIn: 'root'
 })
 export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFactoryRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, DefectToFactoryRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData;
-    userData: defectToFactoryRelationQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    selectedDefect: any,
+    userData: defectToFactoryRelationQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    selectedDefect: any;
     defectFactoryData: any;
 
     constructor () {
@@ -59,15 +59,15 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            defectCode: null,
+            active: true;
+            usingChildren: false;
+            defectCode: null;
             defLongDesc: null
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            defectCode: null,
+            active: true;
+            usingChildren: false;
+            defectCode: null;
             defLongDesc: null
         };
         this.recordEdited = false;
@@ -174,9 +174,9 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            defectCode: null,
+            defectCode: null;
             defLongDesc: null
         };
     }

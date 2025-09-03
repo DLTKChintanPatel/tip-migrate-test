@@ -6,8 +6,8 @@
 /*
 import { MdManufacturingPlanListComponent } from "./mdManufacturingPlanList.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-  url: "/mdmanufacturingplanlist",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist";
+  url: "/mdmanufacturingplanlist";
   component: MdManufacturingPlanListComponent,
   params: {
     "data": null

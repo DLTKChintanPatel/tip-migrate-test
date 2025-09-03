@@ -41,17 +41,17 @@ type ApqValidationError = {
 }
 
 export class AdvProductQualityCommonController extends BaseComponentController {
-    focusId: string,
-    isFromUIConfig: boolean,
+    focusId: string;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    dmWhereUsedDataChanged: boolean,
-    customElementData: any,
-    goingToStateWithoutSaving: string,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
+    adminDrawerView: any[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
+    customElementData: any;
+    goingToStateWithoutSaving: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private router: Router) {
         super(name, angularDataService, navigationService, domain, tipSharedService);
@@ -256,7 +256,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -380,7 +380,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -481,8 +481,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text,
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                        this.customElementData[dataFromDb[i].elementId] = data.text; element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";

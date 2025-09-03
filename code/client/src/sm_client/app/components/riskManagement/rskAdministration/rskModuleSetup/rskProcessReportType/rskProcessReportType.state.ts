@@ -6,8 +6,8 @@
 /*
 import {RskProcessReportType} from './rskProcessReportType.component';
 
-  name: "app.rskprocessreporttype",
-  url: "/rskprocessreporttype",
+  name: "app.rskprocessreporttype";
+  url: "/rskprocessreporttype";
   component: RskProcessReportType,
   abstract: true
 };*/

@@ -16,19 +16,19 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 @Component({
     selector: 'work-order-bom',
     templateUrl: './woBom.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    woBOMGridContainer: string,
-    woBOMGridGenericName: string,
-    woBOMGridCanEdit: boolean,
-    gridCanEdit: boolean,
-    woBOMGridConfig: TipGridConfig<SnBomLower>,
-    woBOMGridData: SnBomLower[],
+    woBOMGridContainer: string;
+    woBOMGridGenericName: string;
+    woBOMGridCanEdit: boolean;
+    gridCanEdit: boolean;
+    woBOMGridConfig: TipGridConfig<SnBomLower>;
+    woBOMGridData: SnBomLower[];
     woBOMGridHelper: GridHelper;
 
     @ViewChild(GridComponent) woBOMGridComponent: GridComponent;

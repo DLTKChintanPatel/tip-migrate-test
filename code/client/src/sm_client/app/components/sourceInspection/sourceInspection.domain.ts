@@ -18,38 +18,38 @@ type eventType = "SI_RECORD_CHANGED" | "CANCEL_CHANGES" | "SAVE_SI_RECORD" | "PR
 })
 export class SourceInspectionDomain extends EventQueueService<eventType,any> implements DomainInterface {
 
-    siResults: RiRecordListDTO[],
-    siAuth: RiPwadmin,
+    siResults: RiRecordListDTO[];
+    siAuth: RiPwadmin;
     vendorDetail: any; // to be remove;
-    shipmentList: RiPoLineShipment[],
-    siPoRecord: RiPoLineItem,
-    siPartRecord: GItemMaster,
-    riPwadmin: RiPwadmin,
-    siConfig: RiSetup,
-    siInitData: SiIdentificationResponseDTO,
-    siCritData: SiIdentificationResponseDTO,
-    siRecord: RiRecord,
-    ncType: any,
-    currentSiRecordIndex: number,
-    ncSerailMasterList: any,
+    shipmentList: RiPoLineShipment[];
+    siPoRecord: RiPoLineItem;
+    siPartRecord: GItemMaster;
+    riPwadmin: RiPwadmin;
+    siConfig: RiSetup;
+    siInitData: SiIdentificationResponseDTO;
+    siCritData: SiIdentificationResponseDTO;
+    siRecord: RiRecord;
+    ncType: any;
+    currentSiRecordIndex: number;
+    ncSerailMasterList: any;
     isNcNonTraceble !: boolean;
     isNcLotControlled !: boolean;
     isNcSerialized !: boolean;
-    highestLetter: any,
-    currentGridResults: any,
+    highestLetter: any;
+    currentGridResults: any;
     selectedListRow !: any;
     enablePurchaseDetail !: boolean;
     createFlag !: boolean;
     deleteFlag !: boolean;
     saveFlag !: boolean;
     cancelFlag !: boolean;
-    ncData: any,
-    screenIsViewOnly: boolean,
-    qfQuery: any,
-    lastQuery: any,
-    currentSelectedRI: any,
-    riSetup: any,
-    headerData: any,
+    ncData: any;
+    screenIsViewOnly: boolean;
+    qfQuery: any;
+    lastQuery: any;
+    currentSelectedRI: any;
+    riSetup: any;
+    headerData: any;
     businessUnit: string;
 
     constructor() {

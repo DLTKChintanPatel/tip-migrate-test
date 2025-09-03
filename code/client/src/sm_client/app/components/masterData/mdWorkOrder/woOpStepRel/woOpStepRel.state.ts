@@ -7,8 +7,8 @@
 'use strict';
 import { WOOpStepRelComponent } from "./woOpStepRel.component";
 
-  name: "app.masterdata.mdworkorder.woopsteprel",
-  url: "/woopsteprel",
+  name: "app.masterdata.mdworkorder.woopsteprel";
+  url: "/woopsteprel";
   component: WOOpStepRelComponent
 };*/
 

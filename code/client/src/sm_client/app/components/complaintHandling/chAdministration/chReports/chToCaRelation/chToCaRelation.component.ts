@@ -24,11 +24,11 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chToCaRelationService: ChToCaRelationService,
-    chNumberMRUValues: string[],
-    location: string,
-    showSql: boolean,
-    domain: ChReportsDomain,
+    chToCaRelationService: ChToCaRelationService;
+    chNumberMRUValues: string[];
+    location: string;
+    showSql: boolean;
+    domain: ChReportsDomain;
     findFormLoaded: {
         location: boolean;
     } = { location: false }

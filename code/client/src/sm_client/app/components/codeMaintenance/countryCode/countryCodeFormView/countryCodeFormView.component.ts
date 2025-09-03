@@ -28,14 +28,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class CountryCodeFormView extends BaseComponentController {
-    countryCodeFormViewService: CountryCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: CountryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCountryCodeRecord: any,
-    record: any,
-    vari: any[],
+    countryCodeFormViewService: CountryCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: CountryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCountryCodeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

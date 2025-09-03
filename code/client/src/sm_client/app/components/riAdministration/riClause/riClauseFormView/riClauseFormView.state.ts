@@ -6,8 +6,8 @@
 /*
 import {RiClauseFormView} from './riClauseFormView.component';
 
-  name: "app.riclause.riclauseformview",
-  url: "/riclauseformview",
+  name: "app.riclause.riclauseformview";
+  url: "/riclauseformview";
   component: RiClauseFormView
 };*/
 

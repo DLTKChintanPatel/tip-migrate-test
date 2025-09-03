@@ -6,8 +6,8 @@
 /*
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
 
-  name: "app.complainthandling",
-  url: "/complainthandling",
+  name: "app.complainthandling";
+  url: "/complainthandling";
   component: ComplaintHandlingComponent,
   abstract: true
 };*/

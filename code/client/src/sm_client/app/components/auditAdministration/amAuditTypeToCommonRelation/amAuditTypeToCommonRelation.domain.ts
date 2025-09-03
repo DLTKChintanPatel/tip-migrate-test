@@ -16,21 +16,21 @@ export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAuditTypeToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmType, AmAuditTypeToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AmType) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AmType,
+    recordEdited: boolean;
+    currentSelectedRecord: AmType;
     originalGridData: (AmType) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
     userData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     auditTypeCritList: AmAuditToCrit[];
 
     constructor () {
@@ -51,15 +51,15 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            auditTypeCode: null,
+            active: true;
+            usingChildren: false;
+            auditTypeCode: null;
             description: null
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            auditTypeCode: null,
+            active: true;
+            usingChildren: false;
+            auditTypeCode: null;
             description: null
         };
         this.recordEdited = false;
@@ -167,15 +167,15 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            auditTypeCode: null,
+            auditTypeCode: null;
             description: null
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            auditTypeCode: null,
+            auditTypeCode: null;
             description: null
         };
     }

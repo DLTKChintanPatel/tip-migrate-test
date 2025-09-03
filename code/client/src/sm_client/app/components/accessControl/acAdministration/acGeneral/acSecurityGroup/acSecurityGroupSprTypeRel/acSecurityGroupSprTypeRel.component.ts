@@ -28,27 +28,27 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
     ]    
 })
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService,
-    angularDataService: AngularDataService,
-    secGrpToSprTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    gridListConfig: TipGridConfig<any>,
-    sprTypeList: any[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    newRec: number,
-    continueModel: any[],
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService;
+    angularDataService: AngularDataService;
+    secGrpToSprTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>;
+    sprTypeList: any[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    newRec: number;
+    continueModel: any[];
+    messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToSprTypeGridComponent') secGrpToSprTypeGridComponent: GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
-    selectedRelationCopy: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
+    selectedRelationCopy: any;
     selectedRow: any;
 
     constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){

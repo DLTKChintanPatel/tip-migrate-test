@@ -16,7 +16,7 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
 @Component({
     selector: 'tc-manage-indenture-ip',
     templateUrl: './tcManageIndentureIp.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -25,10 +25,10 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureIpService !: TcManageIndentureIpService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<IPInspectRecord>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<IPInspectRecord>;
+    gridHelper: GridHelper;
     traceableConfigIpList: IPInspectRecord[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

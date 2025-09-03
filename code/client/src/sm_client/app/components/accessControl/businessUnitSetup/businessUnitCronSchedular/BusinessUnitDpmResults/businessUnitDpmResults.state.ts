@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitDpmResultsComponent } from "./businessUnitDpmResults.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults',
-    url: '/businessunitdpmresults',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults';
+    url: '/businessunitdpmresults';
     component: BusinessUnitDpmResultsComponent,
     abstract: true
 }*/

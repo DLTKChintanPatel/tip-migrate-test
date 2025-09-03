@@ -6,8 +6,8 @@
 /*
 import { RecordLockList } from './recordLockList.component';
 
-    name: 'app.codemaintenance.recordlock.recordlocklist',
-    url: '/recordlocklist',
+    name: 'app.codemaintenance.recordlock.recordlocklist';
+    url: '/recordlocklist';
     component: RecordLockList
 };*/
 

@@ -34,23 +34,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService,
-    angularDataService: AngularDataService,
-    domain: AmAuditTypeToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
+    angularDataService: AngularDataService;
+    domain: AmAuditTypeToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
 
     amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER;
     amAuditTypeToCommonCritGridGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME;
-    gridListConfig: TipGridConfig<AmAuditToCrit>,
-    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<AmAuditToCrit>;
+    gridListHelper: GridHelper;
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
 
     queryInactiveCriterias: boolean = false;
     originalCommonCritGridData: AmAuditToCrit[] = [];
-    selectedRelationRecord: AmAuditToCrit,
+    selectedRelationRecord: AmAuditToCrit;
     gridDataCopyBeforeInserting: AmAuditToCrit[] = [];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
@@ -225,7 +225,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         const changedCriterias: AmAuditToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
-            if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
+            if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) 
                 && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence)));
             {
                 this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
@@ -276,8 +276,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj: AmAuditToCrit = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": (selectedCriterias[i] as AmCommCrit).critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,
@@ -330,8 +329,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         if (selectedCriterias && selectedCriterias.length > 0) {
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj: AmAuditToCrit = {
-                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
-                    "critCode": selectedCriterias[i].critCode,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk; "critCode": selectedCriterias[i].critCode,
                     "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,

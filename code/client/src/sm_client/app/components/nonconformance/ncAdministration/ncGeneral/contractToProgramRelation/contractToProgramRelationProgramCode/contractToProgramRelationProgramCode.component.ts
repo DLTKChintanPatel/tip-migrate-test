@@ -37,29 +37,29 @@ interface ProgramCodeToSave extends GProgramCode {
     ]    
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
-    contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService,
-    angularDataService: AngularDataService,
-    domain: ContractToProgramRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newContractToProgramRelationRecord: ContractProgramRelDTO,
-    record: ContractProgramRelDTO,
-    vari: any[],
-    readOnly: boolean,
+    contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService;
+    angularDataService: AngularDataService;
+    domain: ContractToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newContractToProgramRelationRecord: ContractProgramRelDTO;
+    record: ContractProgramRelDTO;
+    vari: any[];
+    readOnly: boolean;
     relationDataEdited: boolean = false;
     disableDeleteButton: boolean = false;
     selectedRelation: ContractProgramRelDTO = null;
     relationNewRecord: boolean = false;
     contractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
     multiSelectProgramFindForm: boolean = false;
-    contractToProgramRelGridContainer: string,
-    contractToProgramRelGridGenericName: string,
-    contractToProgramRelGridHelper: GridHelper,
-    contractToProgramRelGridConfig: TipGridConfig<ContractProgramRelDTO>,
-    selectedRelationCopy: ContractProgramRelDTO,
+    contractToProgramRelGridContainer: string;
+    contractToProgramRelGridGenericName: string;
+    contractToProgramRelGridHelper: GridHelper;
+    contractToProgramRelGridConfig: TipGridConfig<ContractProgramRelDTO>;
+    selectedRelationCopy: ContractProgramRelDTO;
     originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
     oldRecord: ContractProgramRelDTO = {};
-    selectedRelationIndex: number,
+    selectedRelationIndex: number;
     programGridkey: ContractProgramRelDTO = null;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -310,8 +310,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     prepareSaveRequestParams(recordsToSave: ProgramCodeToSave[]) {
         let params: ContractProgramRelSaveRequestDTO = {
-            "gContractProgramRel": [],
-            "contract": undefined,
+            "gContractProgramRel": []; "contract": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

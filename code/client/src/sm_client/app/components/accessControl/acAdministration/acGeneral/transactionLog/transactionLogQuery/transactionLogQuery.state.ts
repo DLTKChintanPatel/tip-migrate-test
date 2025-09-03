@@ -6,8 +6,8 @@
 /*
 import {TransactionLogQuery} from './transactionLogQuery.component';
 
-  name: "app.accesscontrol.transactionlog.transactionlogquery",
-  url: "/transactionlogquery",
+  name: "app.accesscontrol.transactionlog.transactionlogquery";
+  url: "/transactionlogquery";
   component: TransactionLogQuery
 };*/
 

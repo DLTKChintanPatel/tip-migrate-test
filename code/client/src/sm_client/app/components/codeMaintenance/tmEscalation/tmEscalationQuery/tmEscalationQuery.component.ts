@@ -34,11 +34,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    tmEscalationQueryService: TmEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmEscalationQueryService: TmEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -66,10 +66,10 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         let params = {
-            skillLevel: this.domain.userData.skillLevel,
-            loginid: this.domain.userData.loginId,
-            nextEscDateFrom: this.domain.userData.nextEscDateFrom,
-            nextEscDateTo: this.domain.userData.nextEscDateTo,
+            skillLevel: this.domain.userData.skillLevel;
+            loginid: this.domain.userData.loginId;
+            nextEscDateFrom: this.domain.userData.nextEscDateFrom;
+            nextEscDateTo: this.domain.userData.nextEscDateTo;
             businessUnit: this.userData.businessUnit
         };
         this.tmEscalationQueryService.getTmEscalationList(params).subscribe( data => {

@@ -7,7 +7,7 @@
 import { SupplierMasterComponent } from "./supplierMaster.component";
 
     name : "app.suppliermaster",
-    url: "/suppliermaster",
+    url: "/suppliermaster";
     component: SupplierMasterComponent,
     abstract: true
 };*/

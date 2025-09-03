@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
-    causeCodeQueryService: CauseCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CauseCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    causeCodeQueryService: CauseCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CauseCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
@@ -55,7 +55,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.userData = {
-            usingChildren: false,
+            usingChildren: false;
             preventClosureIfUsed: ""
         };
     }

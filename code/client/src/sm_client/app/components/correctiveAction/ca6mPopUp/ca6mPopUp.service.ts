@@ -26,13 +26,13 @@ export class Ca6mPopUpService {
     getCa6mPopUpGridColumns(lang: Map<string, string>): TipTreeListColumn[] {
         let columns: TipTreeListColumn[] = [
             {
-                alignment: 'left',
-                dataField: 'codeId',
+                alignment: 'left';
+                dataField: 'codeId';
                 caption: lang['CA_6M_POPUP_CODE']
             },
             {
-                alignment: 'center',
-                dataField: 'codeDesc',
+                alignment: 'center';
+                dataField: 'codeDesc';
                 caption: lang['DESCRIPTION']
             }
         ];

@@ -7,8 +7,8 @@
 import { SfeDashboard } from "./sfeDashboard.component";
 // export const sfeDashboardState : any = {
     // Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js
-    name: 'app.sfedashboard',
-    url: '/sfedashboard',
+    name: 'app.sfedashboard';
+    url: '/sfedashboard';
     component: SfeDashboard
 };
 */

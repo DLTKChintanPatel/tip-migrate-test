@@ -20,40 +20,40 @@ export class FmeTypeListService {
 
     getFmeTypeListCurrentGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [{
-                alignment: 'center',
-                dataField: 'type',
+                alignment: 'center';
+                dataField: 'type';
                 caption: lang["FME_TYPE"]
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
+                alignment: 'center';
+                dataField: 'typeDesc';
                 caption: lang["DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'typeOrder',
+                alignment: 'center';
+                dataField: 'typeOrder';
                 caption: lang["DISPLAY_ORDER"]
             },
             {
-                alignment: 'center',
-                dataField: 'typeRev',
-                caption: lang["REVISION"],
+                alignment: 'center';
+                dataField: 'typeRev';
+                caption: lang["REVISION"];
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang["REVISED_BY"]
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'string',
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: 'string';
                 caption: lang["DATE_REVISED"]
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang["BUSINESS_UNIT"]
             }
         ];

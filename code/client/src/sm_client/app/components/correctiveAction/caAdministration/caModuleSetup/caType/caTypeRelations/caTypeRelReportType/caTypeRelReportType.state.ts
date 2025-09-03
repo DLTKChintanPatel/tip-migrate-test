@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelReportType } from "./caTypeRelReportType.component";
 
-  name: "app.catype.catyperelations.catyperelreporttype",
-  url: "/catyperelreporttype",
+  name: "app.catype.catyperelations.catyperelreporttype";
+  url: "/catyperelreporttype";
   component: CaTypeRelReportType
 };*/
 

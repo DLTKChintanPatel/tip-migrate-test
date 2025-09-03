@@ -13,18 +13,18 @@ export type CaProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class CaProcessReportTypeDomain extends EventQueueService<CaProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CaProcessReportFullDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CaProcessReportFullDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: CaProcessReportFullDTO;
     originalGridData: (CaProcessReportFullDTO) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

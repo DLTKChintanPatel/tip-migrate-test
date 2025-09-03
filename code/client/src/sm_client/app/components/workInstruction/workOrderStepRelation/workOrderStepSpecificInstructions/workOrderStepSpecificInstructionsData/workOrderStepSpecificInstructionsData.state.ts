@@ -6,8 +6,8 @@
 /*
 import { WorkInstructionSpecificInstructionsDataComponent } from '../../../workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component';
 
-  name: "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata",
-  url: "/workorderstepspecificinstructionsdata",
+  name: "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
+  url: "/workorderstepspecificinstructionsdata";
   component: WorkInstructionSpecificInstructionsDataComponent
 };
 */

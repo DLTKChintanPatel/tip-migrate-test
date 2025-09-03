@@ -8,8 +8,8 @@
 
 import { SerialAssignComponent } from "./serialAssign.component";
 
-  name: "app.serialassign",
-  url: "/serialassign",
+  name: "app.serialassign";
+  url: "/serialassign";
   component: SerialAssignComponent
 };
 

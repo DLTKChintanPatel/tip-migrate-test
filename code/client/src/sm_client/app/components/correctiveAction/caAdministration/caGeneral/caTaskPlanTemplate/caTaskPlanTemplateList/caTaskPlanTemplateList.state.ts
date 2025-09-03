@@ -6,8 +6,8 @@
 /*
 import {CaTaskPlanTemplateList} from './caTaskPlanTemplateList.component';
 
-  name: "app.cataskplantemplate.cataskplantemplatelist",
-  url: "/cataskplantemplatelist",
+  name: "app.cataskplantemplate.cataskplantemplatelist";
+  url: "/cataskplantemplatelist";
   component: CaTaskPlanTemplateList
 };*/
 

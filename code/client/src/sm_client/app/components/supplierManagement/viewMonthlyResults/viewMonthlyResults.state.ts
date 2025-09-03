@@ -7,8 +7,8 @@
 /*
 import { ViewMonthlyResults } from "./viewMonthlyResults.component";
 
-    name: 'app.suppliermanagement.viewmonthlyresults',
-    url: 'viewmonthlyresults',
+    name: 'app.suppliermanagement.viewmonthlyresults';
+    url: 'viewmonthlyresults';
     component: ViewMonthlyResults,
     abstract: true
 }*/

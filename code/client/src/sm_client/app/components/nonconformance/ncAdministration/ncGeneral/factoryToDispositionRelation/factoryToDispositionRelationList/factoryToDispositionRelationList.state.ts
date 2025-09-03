@@ -6,8 +6,8 @@
 /*
 import { FactoryToDispositionRelationList } from './factoryToDispositionRelationList.component';
 
-  name: "app.factorytodispositionrelation.factorytodispositionrelationlist",
-  url: "/factorytodispositionrelationlist",
+  name: "app.factorytodispositionrelation.factorytodispositionrelationlist";
+  url: "/factorytodispositionrelationlist";
   component: FactoryToDispositionRelationList
 };*/
 

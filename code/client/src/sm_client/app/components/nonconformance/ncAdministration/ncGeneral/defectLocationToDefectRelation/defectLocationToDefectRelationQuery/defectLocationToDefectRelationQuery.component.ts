@@ -30,11 +30,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
-    defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DefectLocationToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DefectLocationToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

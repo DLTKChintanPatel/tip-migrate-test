@@ -22,10 +22,10 @@ import { Router } from '@angular/router';
 })
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    buListTreeViewContainer: string,
-    businessUnitListTreeView: BusinessUnitDTO[],
-    lastRowCLickedId: number,
-    buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>,
+    buListTreeViewContainer: string;
+    businessUnitListTreeView: BusinessUnitDTO[];
+    lastRowCLickedId: number;
+    buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>;
     rerouteOnDoubleClick: boolean;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -171,7 +171,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
     getRowIndex(key: any): number {
         for (let i = 0; i < this.domain.businessUnitList.length; i++) {
-            if (this.compareBuRecord(this.domain.businessUnitList[i], key)) {
+            if (this.compareBuRecord(this.domain.businessUnitList[i]; key)) {
                 return i;
             }
         }

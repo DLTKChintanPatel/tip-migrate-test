@@ -6,8 +6,8 @@
 /*
 import { PartGroupToCommonList } from './partGroupToCommonList.component';
 
-  name: "app.partgrouptocommonrelation.partgrouptocommonlist",
-  url: "/partgrouptocommonlist",
+  name: "app.partgrouptocommonrelation.partgrouptocommonlist";
+  url: "/partgrouptocommonlist";
   component: PartGroupToCommonList
 };*/
 

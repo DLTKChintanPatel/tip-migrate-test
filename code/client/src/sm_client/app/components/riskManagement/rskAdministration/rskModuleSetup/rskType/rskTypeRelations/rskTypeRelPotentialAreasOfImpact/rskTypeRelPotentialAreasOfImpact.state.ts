@@ -6,8 +6,8 @@
 /*
 import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfImpact.component';
 
-  name: "app.rsktype.rsktyperelations.rsktyperelpotentialareasofimpact",
-  url: "/rsktyperelpotentialareasofimpact",
+  name: "app.rsktype.rsktyperelations.rsktyperelpotentialareasofimpact";
+  url: "/rsktyperelpotentialareasofimpact";
   component: RskTypeRelPotentialAreasOfImpact
 };*/
 

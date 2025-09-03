@@ -37,12 +37,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]    
   })
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
-    tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmReportsDomain,
-    navigationService: NavigationService,
-    screenIsViewOnly: boolean,
+    tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmReportsDomain;
+    navigationService: NavigationService;
+    screenIsViewOnly: boolean;
     queryActive: any; 
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -50,7 +50,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    record: TmSkillsReportRequestDTO,
+    record: TmSkillsReportRequestDTO;
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,

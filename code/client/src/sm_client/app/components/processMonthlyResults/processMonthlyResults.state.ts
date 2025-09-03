@@ -6,8 +6,8 @@
 /*
 import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 
-    name: "app.processmonthlyresults",
-    url: "/processmonthlyresults",
+    name: "app.processmonthlyresults";
+    url: "/processmonthlyresults";
     component: ProcessMonthlyResults,
     abstract: true
 };

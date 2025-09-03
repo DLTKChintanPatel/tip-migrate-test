@@ -15,24 +15,24 @@ export type PlanningTypeDomainEventTypes = 'CREATE_RECORD' |
 })
 export class PlanningTypeDomain extends EventQueueService<PlanningTypeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean,
-    query: Query,
+    active: boolean;
+    query: Query;
     originalGridData: (GPlanningType) [],
     originalGridDataResults: (GPlanningType) [],
-    currentSelectedRecord: GPlanningType,
-    saveDataDisable: boolean,
-    currentRecordIndex: number,
-    isNew: any,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    isScreenReadOnly: boolean,
-    module: any,
-    businessUnit: string,
-    firstLoad: boolean,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    recordEdited: boolean,
-    newRecord: boolean,
+    currentSelectedRecord: GPlanningType;
+    saveDataDisable: boolean;
+    currentRecordIndex: number;
+    isNew: any;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    isScreenReadOnly: boolean;
+    module: any;
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    recordEdited: boolean;
+    newRecord: boolean;
     jumpToListTab: number;
     
     constructor() {

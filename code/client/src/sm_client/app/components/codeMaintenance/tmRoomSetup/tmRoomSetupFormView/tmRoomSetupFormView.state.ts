@@ -6,8 +6,8 @@
 /*
 import {TmRoomSetupFormView} from './tmRoomSetupFormView.component';
 
-  name: "app.codemaintenance.tmroomsetup.tmroomsetupformview",
-  url: "/tmroomsetupformview",
+  name: "app.codemaintenance.tmroomsetup.tmroomsetupformview";
+  url: "/tmroomsetupformview";
   component: TmRoomSetupFormView
 };*/
 

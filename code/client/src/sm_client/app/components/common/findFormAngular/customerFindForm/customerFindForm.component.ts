@@ -30,11 +30,11 @@ export class CustomerFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CustomerFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: CustomerFindFormData,
+    findFormData: CustomerFindFormData;
     customerNumberMRUValues: string[] = [];
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindFormCustomerResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

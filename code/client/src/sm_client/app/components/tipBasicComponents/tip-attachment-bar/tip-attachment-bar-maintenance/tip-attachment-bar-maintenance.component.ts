@@ -19,7 +19,7 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
   selector: 'tip-attachment-bar-maintenance',
   templateUrl: './tip-attachment-bar-maintenance.component.html',
   styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     FormsModule,
@@ -37,10 +37,10 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
   @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
   maintenanceVisible: boolean = false;
-  popOverPosition: PositionConfig,
+  popOverPosition: PositionConfig;
   showDelete: boolean = false;
-  maintenanceType: TipAttachmentMaintenanceType,
-  userData: any,
+  maintenanceType: TipAttachmentMaintenanceType;
+  userData: any;
   businessUnitObj: any;
   selectedAttachment?: ExtendedTipAttachment;
   forFileUrl: boolean= false;
@@ -51,8 +51,8 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
     this.maintenanceType = "";
     this.popOverPosition = {
-      my: 'left top',
-      at: 'left bottom',
+      my: 'left top';
+      at: 'left bottom';
       collision: 'fit flip'
     }
     if (angularDataService.getUser()) {

@@ -28,11 +28,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
-    stockroomService: StockroomService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StockroomDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    stockroomService: StockroomService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -75,11 +75,11 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtStockRoomRequestDTO = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            stockRoom: this.domain.currentSelectedRecord.stockRoom,
-            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
-            rstatus: "I",
+            isNew: false;
+            businessUnit: this.userData.businessUnit;
+            stockRoom: this.domain.currentSelectedRecord.stockRoom;
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc;
+            rstatus: "I";
             empNumScanOnly: "F"
         };
         if (isReactivating) {

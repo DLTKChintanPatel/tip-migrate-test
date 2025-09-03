@@ -37,16 +37,16 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: CmTypeTaskPlanTempRelDTO,
-    selectedRelationOriginalData: CmTypeTaskPlanTempRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    gridData: CmTypeTaskPlanTempRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CmTypeTaskPlanTempRelDTO>,
-    gridContainer: string,
+    selectedRelationIndex: number;
+    selectedRelation: CmTypeTaskPlanTempRelDTO;
+    selectedRelationOriginalData: CmTypeTaskPlanTempRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    gridData: CmTypeTaskPlanTempRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CmTypeTaskPlanTempRelDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     taskPlanTemplateFindForm = new LazyLoadedChildHelper<TaskPlanTemplateFindFormComponent>();
     @ViewChild(TaskPlanTemplateFindFormComponent) set taskPlanTemplateFindFormInit(element: TaskPlanTemplateFindFormComponent) {

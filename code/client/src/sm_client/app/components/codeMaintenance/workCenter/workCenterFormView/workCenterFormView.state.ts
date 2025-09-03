@@ -6,8 +6,8 @@
 /*
 import { WorkCenterFormView } from './workCenterFormView.component';
 
-  name: "app.codemaintenance.workcenter.workcenterformview",
-  url: "/workcenterformview",
+  name: "app.codemaintenance.workcenter.workcenterformview";
+  url: "/workcenterformview";
   component: WorkCenterFormView
 };*/
 

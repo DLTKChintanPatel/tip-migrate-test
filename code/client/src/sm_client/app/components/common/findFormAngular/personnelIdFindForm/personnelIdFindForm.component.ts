@@ -33,18 +33,18 @@ export class PersonnelIdFindFormComponent implements OnInit {
     @Output() onOkClicked = new EventEmitter<PersonnelIdFindFormEvent>();
 
     multiSelect: boolean = false;
-    findForm: PersonnelIdFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findForm: PersonnelIdFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<PersonnelIdResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    supplierMRUValues: any,
-    ignoreFld: string,
-    isInstructor: boolean,
-    stateInfoService: StateInfoService,
-    moduleName: string,
+    supplierMRUValues: any;
+    ignoreFld: string;
+    isInstructor: boolean;
+    stateInfoService: StateInfoService;
+    moduleName: string;
     allowOnlyDepartment: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, stateInfoService: StateInfoService) {
 		this.findForm = {}
@@ -224,8 +224,8 @@ type PersonnelIdFindFormDataType = {
 }
 
 type ModuleInfo = {
-    allowOnlyDepartment: boolean,
-    moduleName: string,
+    allowOnlyDepartment: boolean;
+    moduleName: string;
     deptNumber: string;
 }
 

@@ -15,7 +15,7 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
 @Component({
     selector: 'tc-manage-indenture-dm',
     templateUrl: './tcManageIndentureDm.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -24,10 +24,10 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureDmService !: TcManageIndentureDmService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<any>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<any>;
+    gridHelper: GridHelper;
     traceableConfigDmList: [];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

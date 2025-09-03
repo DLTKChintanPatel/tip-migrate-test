@@ -16,22 +16,22 @@ export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes | 
   providedIn: 'root'
 })
 export class DefectLocationToDefectRelationDomain extends EventQueueService<DefectLocationToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralDefectLocationDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralDefectLocationDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralDefectLocationDataDTO;
     originalGridData: (NcGeneralDefectLocationDataDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    defectLocationDefectData: DefectLocationDefectRelDTO[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    defectLocationDefectData: DefectLocationDefectRelDTO[];
 
     constructor () {
         super();
@@ -51,15 +51,15 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            defectLocation: null,
+            active: true;
+            usingChildren: false;
+            defectLocation: null;
             defectLocDesc: null
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            defectLocation: null,
+            active: true;
+            usingChildren: false;
+            defectLocation: null;
             defectLocDesc: null
         };
         this.recordEdited = false;
@@ -167,15 +167,15 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            defectLocation: null,
+            defectLocation: null;
             defectLocDesc: null
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            defectLocation: null,
+            defectLocation: null;
             defectLocDesc: null
         };
     }

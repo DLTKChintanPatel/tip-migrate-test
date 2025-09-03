@@ -31,15 +31,15 @@ import * as lodash from 'lodash';
     ]    
   })
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeListService: TmJobTypeListService,
-    tmJobTypeListGridContainer: string,
-    tmJobTypeListGenericName: string,
-    originalGridData: any[],
-    originalGridDataSource: TipGridDataSource<any>,
-    domain: TmJobTypeDomain,
-    tmJobTypeListGridConfig: TipGridConfig<any>,
-    tmJobTypeGridHelper: GridHelper,
-    navigationService: NavigationService,
+    tmJobTypeListService: TmJobTypeListService;
+    tmJobTypeListGridContainer: string;
+    tmJobTypeListGenericName: string;
+    originalGridData: any[];
+    originalGridDataSource: TipGridDataSource<any>;
+    domain: TmJobTypeDomain;
+    tmJobTypeListGridConfig: TipGridConfig<any>;
+    tmJobTypeGridHelper: GridHelper;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,

@@ -7,8 +7,8 @@
 'use strict';
 import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
 
-  name: "app.tcmnotificationtemplate",
-  url: "/tcmnotificationtemplate",
+  name: "app.tcmnotificationtemplate";
+  url: "/tcmnotificationtemplate";
   component: TcmNotificationTemplate
 };*/
 

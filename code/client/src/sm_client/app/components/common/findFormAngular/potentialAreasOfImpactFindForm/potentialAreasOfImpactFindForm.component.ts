@@ -28,8 +28,8 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
     multiSelect: boolean = false;
-    findFormData: PotentialAreasOfImpactFindFormType,
-    userData: any,
+    findFormData: PotentialAreasOfImpactFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<RskPotAreaOfImpact> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

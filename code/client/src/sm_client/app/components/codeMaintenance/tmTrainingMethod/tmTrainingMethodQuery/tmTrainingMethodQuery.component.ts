@@ -30,11 +30,11 @@ import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservi
     ]
     })
 export class TmTrainingMethodQuery extends BaseComponentController {
-    tmTrainingMethodQueryService: TmTrainingMethodQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmTrainingMethodDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmTrainingMethodQueryService: TmTrainingMethodQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmTrainingMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(tmTrainingMethodQueryService: TmTrainingMethodQueryService, angularDataService: AngularDataService, 
@@ -50,8 +50,8 @@ export class TmTrainingMethodQuery extends BaseComponentController {
 
     queryData() {
         let params: TrainingMethodListRequestDTO = {
-            trainingMethod: this.domain.userData.trainingMethod,
-            trainingMethodDesc: this.domain.userData.trainingMethodDesc,
+            trainingMethod: this.domain.userData.trainingMethod;
+            trainingMethodDesc: this.domain.userData.trainingMethodDesc;
             businessUnit: this.userData.businessUnit
         };
 

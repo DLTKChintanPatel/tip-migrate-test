@@ -29,29 +29,29 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   @ViewChild('updateOperationCodeModal', { static: false }) updateOperationCodeModal: ElementRef;
   @ViewChild('operationCodeNoChangesWarningModal', { static: false }) operationCodeNoChangesWarningModal: ElementRef;
   
-  angularDataService: AngularDataService,
-  enums: Enums,
+  angularDataService: AngularDataService;
+  enums: Enums;
   warningMessage !: string;
-  tipOperationUpdateFormService: TipOperationUpdateFormService,
-  isFromMfgPlan: boolean,
-  operationCode: string,
-  businessUnit: string,
-  operationRecord: GOperation,
+  tipOperationUpdateFormService: TipOperationUpdateFormService;
+  isFromMfgPlan: boolean;
+  operationCode: string;
+  businessUnit: string;
+  operationRecord: GOperation;
   routeCodeOrOpenWOUpdated: boolean;
 
-  openWorkOrderListGridConfig: any,
-  openWorkOrderListGridContainer: string,
-  openWorkOrderListGenericName: string,
+  openWorkOrderListGridConfig: any;
+  openWorkOrderListGridContainer: string;
+  openWorkOrderListGenericName: string;
   openWorkOrderListGridCanEdit !: boolean;
-  openWorkOrderGridHelper: GridHelper,
+  openWorkOrderGridHelper: GridHelper;
   openWorkOrderListGridData: OpenWOWaitingOperationRoutingRecordResponseDTO[];
   @ViewChild(GridComponent) openWorkOrderDataGrid: GridComponent;
   
-  routeCodeTemplateListGridConfig: any,
-  routeCodeTemplateListGridContainer: string,
-  routeCodeTemplateListGenericName: string,
-  routeCodeTemplateListGridCanEdit: boolean,
-  routeCodeTemplateGridHelper: GridHelper,
+  routeCodeTemplateListGridConfig: any;
+  routeCodeTemplateListGridContainer: string;
+  routeCodeTemplateListGenericName: string;
+  routeCodeTemplateListGridCanEdit: boolean;
+  routeCodeTemplateGridHelper: GridHelper;
   routeCodeTemplateListGridData: RouteCodeTemplateResponseDTO[];
   @ViewChild(GridComponent) routeCodeTemplateDataGrid: GridComponent;
 
@@ -523,8 +523,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   updateOpenWOWithOperationRoutingRecords () {
       let params = {
-          "openWOWaitingOperationRoutingList": [],
-          "operationRecord": this.operationRecord
+          "openWOWaitingOperationRoutingList": []; "operationRecord": this.operationRecord
       };
       let []OfSelectedRowIndexes = [];
       for (let i = 0; i < this.openWorkOrderListGridData.length; i++) {

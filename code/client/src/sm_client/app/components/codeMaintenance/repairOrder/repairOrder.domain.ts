@@ -17,28 +17,28 @@ export type RepairOrderDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GRepairOrders, RepairOrderDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GRepairOrders) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GRepairOrders,
-    record: GRepairOrders,
+    recordEdited: boolean;
+    currentSelectedRecord: GRepairOrders;
+    record: GRepairOrders;
     originalGridData: (GRepairOrders) [],
-    newRecord: boolean,
-    queryData: RepairOrderQueryData,
-    userData: RepairOrderQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberMRUValues: string[],
-    customerNumberMRUValues: string[],
-    customTabSettings: CustomTabInfoListSettings,
-    workOrderGridState: any,
-    originalWorkOrdersGridData: GWorkOrders[],
-    currentSelectedWorkOrderRecord: GWorkOrders,
+    newRecord: boolean;
+    queryData: RepairOrderQueryData;
+    userData: RepairOrderQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    customerNumberMRUValues: string[];
+    customTabSettings: CustomTabInfoListSettings;
+    workOrderGridState: any;
+    originalWorkOrdersGridData: GWorkOrders[];
+    currentSelectedWorkOrderRecord: GWorkOrders;
     currentWorkOrderRecordIndex: Number;
 
     constructor () {
@@ -53,23 +53,23 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'REPAIR_ORDER',
-                url: 'formview',
+                title: 'REPAIR_ORDER';
+                url: 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'WORK_ORDERS',
-                url: 'workorders',
+                title: 'WORK_ORDERS';
+                url: 'workorders';
                 name: 'workorders'
             }]
     }
@@ -169,8 +169,8 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
 
     getNewRecord(userData: any): GRepairOrders {
         return {
-            businessUnit: userData.businessUnit,
-            RStatus: "A",
+            businessUnit: userData.businessUnit;
+            RStatus: "A";
             customerNumber: userData.restrictCustomer ? userData.restrictCustomer : ""
         };
     }
@@ -209,13 +209,13 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             // customerNumber: this.userData.restrictCustomer
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             // customerNumber: this.userData.restrictCustomer
         };
     }

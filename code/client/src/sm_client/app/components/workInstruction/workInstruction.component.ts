@@ -47,7 +47,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
 	selector: 'work-instruction',
     templateUrl: './workInstruction.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -74,24 +74,24 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    workOrderMRUValues: any,
-    routeCodeMRUValues: any,
-    partNumberMRUValues: any,
-    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[],
-    messageDialogBoxService: any,
-    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[],
-    opGridData: any,
-    pnQueryRouteCode: string,
-    pnData: GItemMaster,
-    queryData: any,
-    dataObject: DataObject,
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO,
-    approvalTypeChanged: boolean,
-    opGridContainer: string,
-    sfeOperationsGenericName: string,
-    travelerReportGridConfig: any,
-    travelerReportGridHelper: GridHelper,
-    printOneReportForEachSerial: boolean,
+    workOrderMRUValues: any;
+    routeCodeMRUValues: any;
+    partNumberMRUValues: any;
+    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[];
+    messageDialogBoxService: any;
+    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[];
+    opGridData: any;
+    pnQueryRouteCode: string;
+    pnData: GItemMaster;
+    queryData: any;
+    dataObject: DataObject;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
+    approvalTypeChanged: boolean;
+    opGridContainer: string;
+    sfeOperationsGenericName: string;
+    travelerReportGridConfig: any;
+    travelerReportGridHelper: GridHelper;
+    printOneReportForEachSerial: boolean;
     isChangeCommentsEdited: boolean;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;

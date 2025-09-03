@@ -19,35 +19,35 @@ export class IpTypeParamsListService {
     getIpTypeListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'typeCode',
+                alignment: 'center';
+                dataField: 'typeCode';
                 caption: lang.INSPECTION_TYPE
             },
             {            
-                alignment: 'center',
-                dataField: 'typeDesc',
+                alignment: 'center';
+                dataField: 'typeDesc';
                 caption: lang.DESCRIPTION
             },
             {            
-                alignment: 'center',
-                dataField: 'revisionDate',
+                alignment: 'center';
+                dataField: 'revisionDate';
                 dataType !: 'datetime';
                 caption: lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'typeRev',
-                caption: lang.REVISION,
+                alignment: 'center';
+                dataField: 'typeRev';
+                caption: lang.REVISION;
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             }, 
             {
-                alignment: 'center',
-                dataField: 'typeAdmin',
+                alignment: 'center';
+                dataField: 'typeAdmin';
                 caption: lang.ADMINISTRATOR
             }];
 

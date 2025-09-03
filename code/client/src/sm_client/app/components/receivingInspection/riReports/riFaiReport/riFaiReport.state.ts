@@ -6,8 +6,8 @@
 /*
 import {RiFaiReport} from './riFaiReport.component';
 
-  name: "app.rifaireport",
-  url: "/rifaireport",
+  name: "app.rifaireport";
+  url: "/rifaireport";
   component: RiFaiReport
 };*/
 

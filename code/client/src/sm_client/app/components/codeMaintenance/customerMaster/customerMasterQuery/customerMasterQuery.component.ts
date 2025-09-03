@@ -26,8 +26,8 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
     ]
 })
 export class CustomerMasterQuery extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    customerMasterQueryService: CustomerMasterQueryService,
-    domain: CustomerMasterDomain,
+    customerMasterQueryService: CustomerMasterQueryService;
+    domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     customerNumberMRUValues: string[];

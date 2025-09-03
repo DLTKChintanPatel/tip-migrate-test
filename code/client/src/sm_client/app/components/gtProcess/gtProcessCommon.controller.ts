@@ -42,39 +42,39 @@ type PmType = {
 };
 
 export class GtProcessCommonController extends BaseComponentController {
-    domain: GtProcessDomain,
-    procedureCodeGridContainer: string,
+    domain: GtProcessDomain;
+    procedureCodeGridContainer: string;
     calibrationTypeList: { id: string; name: string; }[];
-    defaultPmType: PmType,
-    temperature: number,
-    humidity: number,
-    allPreventMaintenanceData: GtPreventMaintenance[],
-    procedureCodeList: GtPreventMaintenance[],
-    pmTypeList: PmType[],
-    messageDialogBoxService: MessageDialogBoxService,
-    isInit: boolean,
-    assetNumber: string,
+    defaultPmType: PmType;
+    temperature: number;
+    humidity: number;
+    allPreventMaintenanceData: GtPreventMaintenance[];
+    procedureCodeList: GtPreventMaintenance[];
+    pmTypeList: PmType[];
+    messageDialogBoxService: MessageDialogBoxService;
+    isInit: boolean;
+    assetNumber: string;
     dynamicPrefixType: { id: string; name: string; };
-    initModalLabel: string,
-    typeLabel: string,
-    procedureListGridConfig: TipGridConfig<GtPreventMaintenance>,
-    enableInitOk: boolean,
+    initModalLabel: string;
+    typeLabel: string;
+    procedureListGridConfig: TipGridConfig<GtPreventMaintenance>;
+    enableInitOk: boolean;
     processReport: any = {};
-    gtPreviewCritGridContainer: string,
-    gtPreviewCritGridConfig: TipGridConfig<any>,
-    gtInspectMessage: string,
-    gtProcessYesNoMessage: string,
-    ynSelect: string,
+    gtPreviewCritGridContainer: string;
+    gtPreviewCritGridConfig: TipGridConfig<any>;
+    gtInspectMessage: string;
+    gtProcessYesNoMessage: string;
+    ynSelect: string;
     detailedMeasurementDisable: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
     recordLockIsProcessing: boolean = false;
     
-    self: GtProcessCommonController,
-    downloadParams: DownloadAttachmentHttpParams,
-    procedureCodeGridGenericName: string,
-    procedureCodeGridGridHelper: GridHelper,
-    gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    self: GtProcessCommonController;
+    downloadParams: DownloadAttachmentHttpParams;
+    procedureCodeGridGenericName: string;
+    procedureCodeGridGridHelper: GridHelper;
+    gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     procedureListGridComponent: GridComponent;
  
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, private router: Router) {
@@ -254,7 +254,7 @@ export class GtProcessCommonController extends BaseComponentController {
         }
         let self = this;
         this.gtProcessService.saveUpdateGtProcess(params).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: ", data);
+            // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: "; data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -383,7 +383,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.enableInitOk = hasCheckedPmType;
         let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
-            dataGrid.selectRows(selectedRowsInInitModal, false);
+            dataGrid.selectRows(selectedRowsInInitModal; false);
         }
     }
 

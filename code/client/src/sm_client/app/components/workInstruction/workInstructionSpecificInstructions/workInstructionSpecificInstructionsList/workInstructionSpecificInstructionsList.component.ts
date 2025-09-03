@@ -16,7 +16,7 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
     templateUrl: './workInstructionSpecificInstructionsList.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        GridModule
@@ -24,10 +24,10 @@ import * as lodash from 'lodash';
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 
-    domain: WorkInstructionDomain,
-    specificListGridContainer: string,
-    specificListGridGenericName: string,
-    specificListGridData: any[],
+    domain: WorkInstructionDomain;
+    specificListGridContainer: string;
+    specificListGridGenericName: string;
+    specificListGridData: any[];
     specificListGridConfig: any;
 
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;

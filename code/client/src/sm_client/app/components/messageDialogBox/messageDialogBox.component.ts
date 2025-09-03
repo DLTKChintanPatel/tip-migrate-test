@@ -18,22 +18,22 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 })
 
 export class MessageDialogBox implements OnInit {
-    vari: any[],
-    modalMode: String,
-    showOk: boolean,
-    showYes: boolean,
-    showNo: boolean,
-    showCancel: boolean,
-    showWipe: boolean,
-    showKeep: boolean,
-    showOkToContinue: boolean,
+    vari: any[];
+    modalMode: String;
+    showOk: boolean;
+    showYes: boolean;
+    showNo: boolean;
+    showCancel: boolean;
+    showWipe: boolean;
+    showKeep: boolean;
+    showOkToContinue: boolean;
     ok: (response: any) => void;
     cancel: (response: any) => void;
-    modalHeader: string,
-    isHtmlMessage: boolean,
-    message: string,
-    onClose: Subject<string>,
-    angularDataService: AngularDataService,
+    modalHeader: string;
+    isHtmlMessage: boolean;
+    message: string;
+    onClose: Subject<string>;
+    angularDataService: AngularDataService;
     preserveSpace: boolean;
 
     constructor(public bsModalService: BsModalService, public tipSharedService: TipSharedService, public bsModalRef: BsModalRef) {

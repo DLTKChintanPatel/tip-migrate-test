@@ -27,8 +27,8 @@ import { CommonModule } from '@angular/common';
     
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
-    globalProductParametersService: GlobalProductParametersService,
-    domain: GlobalProductParametersDomain,
+    globalProductParametersService: GlobalProductParametersService;
+    domain: GlobalProductParametersDomain;
     tipSharedService: TipSharedService;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

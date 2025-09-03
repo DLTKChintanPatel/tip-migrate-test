@@ -25,20 +25,20 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
         TipDownloadFileComponent
     ]})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
-    riLotCertificationLetterService: RiLotCertificationLetterService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    messageDialogBoxService: MessageDialogBoxService,
+    riLotCertificationLetterService: RiLotCertificationLetterService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
-    lotCertLetterReportParam: RiRecordRequestDTO,
+    lotCertLetterReportParam: RiRecordRequestDTO;
     receiverNumberMRUValues: string[];
     @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
         this.receiverFindFormComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     constructor(riLotCertificationLetterService: RiLotCertificationLetterService, angularDataService: AngularDataService,
-        messageDialogBoxService: MessageDialogBoxService,
+        messageDialogBoxService: MessageDialogBoxService;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riLotCertificationLetter", angularDataService, navigationService, null, tipSharedService);
         this.angularDataService = angularDataService;

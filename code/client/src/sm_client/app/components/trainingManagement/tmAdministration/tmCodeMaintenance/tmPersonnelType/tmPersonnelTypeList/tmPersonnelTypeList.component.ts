@@ -29,15 +29,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
     
-    tmPersonnelTypeListService: TmPersonnelTypeListService,
-    tmPersonnelTypeGridContainer: string,
-    tmPersonnelTypeListGridGenericName: string,
+    tmPersonnelTypeListService: TmPersonnelTypeListService;
+    tmPersonnelTypeGridContainer: string;
+    tmPersonnelTypeListGridGenericName: string;
     tmPersonnelTypeListGridData: TmPersonnelType[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tmPersonnelTypeGridConfig: TipGridConfig<any>,
-    tmPersonnelTypeGridHelper: GridHelper,
-    domain: TmPersonnelTypeDomain,
-    tmPersonnelTypeGridDataSource: any,
+    tmPersonnelTypeGridConfig: TipGridConfig<any>;
+    tmPersonnelTypeGridHelper: GridHelper;
+    domain: TmPersonnelTypeDomain;
+    tmPersonnelTypeGridDataSource: any;
     firstLoad: boolean;
 
     constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {

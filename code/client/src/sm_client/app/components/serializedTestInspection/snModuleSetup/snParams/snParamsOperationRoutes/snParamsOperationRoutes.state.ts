@@ -6,8 +6,8 @@
 /*
 import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 
-    name: "app.snparams.snparamsoperationroutes",
-    url: "/snparamsoperationroutes",
+    name: "app.snparams.snparamsoperationroutes";
+    url: "/snparamsoperationroutes";
     component: SnParamsOperationRoutes
 };
 */

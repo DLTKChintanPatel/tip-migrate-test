@@ -27,14 +27,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
-    stockroomFormViewService: StockroomFormViewService,
-    angularDataService: AngularDataService,
-    domain: StockroomDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newStockroomRecord: any,
-    record: GtStockRoomResponseDTO,
-    vari: any[],
+    stockroomFormViewService: StockroomFormViewService;
+    angularDataService: AngularDataService;
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newStockroomRecord: any;
+    record: GtStockRoomResponseDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -73,11 +73,11 @@ export class StockroomFormView extends BaseComponentController implements OnInit
     saveData() {
         if (this.validationCheck()) {
             let params : GtStockRoomRequestDTO = {
-                isNew: this.domain.newRecord,
-                businessUnit: this.userData.businessUnit,
-                stockRoom: this.record.stockRoom,
-                stockRoomDesc: this.record.stockRoomDesc,
-                rstatus: "A",
+                isNew: this.domain.newRecord;
+                businessUnit: this.userData.businessUnit;
+                stockRoom: this.record.stockRoom;
+                stockRoomDesc: this.record.stockRoomDesc;
+                rstatus: "A";
                 empNumScanOnly: "F"
             };
             this.stockroomFormViewService.saveUpdateStockRoom( params ).subscribe( data => {

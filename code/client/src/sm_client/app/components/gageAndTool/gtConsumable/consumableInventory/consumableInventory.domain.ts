@@ -15,20 +15,20 @@ export type ConsumableInventoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ConsumableInventoryDomain extends EventQueueService<ConsumableInventoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtInventory, ConsumableInventoryDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtInventory) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtInventory,
+    recordEdited: boolean;
+    currentSelectedRecord: GtInventory;
     originalGridData: (GtInventory) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,11 +49,11 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -161,18 +161,18 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
 }
 
 type queryDataType = {
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     [key: string]: any;
 }

@@ -176,7 +176,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     warningClickOk (): void {
     }
 
-    cleanup(eventType?: CleanUpEvents,  transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents; transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;

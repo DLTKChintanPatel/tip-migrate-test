@@ -6,8 +6,8 @@
 /*
 import { CmTypeVoidRevisionReassignComponent } from "./cmTypeVoidRevisionReassign.component";
 
-  name: "app.cmtype.cmtypevoidrevisionreassign",
-  url: "/cmtypevoidrevisionreassign",
+  name: "app.cmtype.cmtypevoidrevisionreassign";
+  url: "/cmtypevoidrevisionreassign";
   component: CmTypeVoidRevisionReassignComponent
 };*/
 

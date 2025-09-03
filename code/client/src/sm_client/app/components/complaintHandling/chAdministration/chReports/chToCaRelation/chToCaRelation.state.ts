@@ -6,8 +6,8 @@
 /*
 import { ChToCaRelation } from "./chToCaRelation.component";
 
-  name: "app.chreports.chtocarelation",
-  url: "/chtocarelation",
+  name: "app.chreports.chtocarelation";
+  url: "/chtocarelation";
   component: ChToCaRelation
 };*/
 

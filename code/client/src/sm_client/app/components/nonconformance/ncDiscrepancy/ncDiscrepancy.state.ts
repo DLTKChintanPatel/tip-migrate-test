@@ -6,8 +6,8 @@
 /*
 import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 
-  name: "app.nonconformance.ncdiscrepancy",
-  url: "/ncdiscrepancy",
+  name: "app.nonconformance.ncdiscrepancy";
+  url: "/ncdiscrepancy";
   component: NcDiscrepancyComponent,
   params: {
     "ncData":             null,

@@ -6,8 +6,8 @@
 /*
 import { NcDispositionComponent } from "../../../nonconformance/ncDisposition/ncDisposition.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfencdisposition',
-  url:  '/sfencdisposition',
+  name: 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
+  url:  '/sfencdisposition';
   component: NcDispositionComponent
 };*/
 

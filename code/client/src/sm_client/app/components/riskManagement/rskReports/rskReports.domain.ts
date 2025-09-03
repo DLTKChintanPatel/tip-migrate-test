@@ -6,9 +6,9 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 })
 
 export class RskReportsDomain implements DomainInterface {
-    businessUnit: string,
-    supplierRestrictionObj: any,
-    activeRskTypes: string[],
+    businessUnit: string;
+    supplierRestrictionObj: any;
+    activeRskTypes: string[];
     allRskTypes: string[];
 
     constructor () {

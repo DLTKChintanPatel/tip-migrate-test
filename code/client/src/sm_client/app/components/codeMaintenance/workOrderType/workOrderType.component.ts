@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeService: WorkOrderTypeService,
-    angularDataService: AngularDataService,
-    domain: WorkOrderTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    workOrderTypeService: WorkOrderTypeService;
+    angularDataService: AngularDataService;
+    domain: WorkOrderTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {

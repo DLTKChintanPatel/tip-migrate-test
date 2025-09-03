@@ -31,27 +31,27 @@ export type LogEventsDomainEventTypes = DomainEventTypes
 
 export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, LogEventsDomainEventTypes> {
 
-    buIndependent: boolean,
-    menuAccessKey: string,
+    buIndependent: boolean;
+    menuAccessKey: string;
     tabInfoList: TabInfo[];
 
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SnLogEventSummaryDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SnLogEventSummaryDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: SnLogEventSummaryDTO;
     originalGridData: (SnLogEventSummaryDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
-        segment: string,
+        segment: string;
         segmentResult:string;
     };
     userData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
-        segment: string,
+        segment: string;
         segmentResult:string;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
     viewOnly: boolean;
 
     active: boolean = true;
@@ -62,13 +62,13 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
-    originalLogEventGridData: SnLogEventDTO[],
-    currentLogEventGridResults: SnLogEventDTO[],
-    currentSelectedLogEvent: SnLogEventDTO,
-    currentLogEventIndex: number,
+    originalLogEventGridData: SnLogEventDTO[];
+    currentLogEventGridResults: SnLogEventDTO[];
+    currentSelectedLogEvent: SnLogEventDTO;
+    currentLogEventIndex: number;
     allAttachmentBarSettings: TipAttachmentSettings[];
 
-    accessType: string,
+    accessType: string;
     uiConfig: any;
     constructor(){
         super();
@@ -107,21 +107,21 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
 
     clear (): void {
         this.queryData = {
-            active: true,
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            active: true;
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.userData = {
-            active: true,
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            active: true;
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.recordEdited = false;
@@ -239,21 +239,21 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            active: true;
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.userData = {
-            active: true,
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            active: true;
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
     }

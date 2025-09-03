@@ -6,8 +6,8 @@
 /*
 import { WorkOrderTraveller } from './workOrderTraveller.component';
 
-    name: "app.workordertraveller",
-    url: "/workordertraveller",
+    name: "app.workordertraveller";
+    url: "/workordertraveller";
     component: WorkOrderTraveller
 }*/
 

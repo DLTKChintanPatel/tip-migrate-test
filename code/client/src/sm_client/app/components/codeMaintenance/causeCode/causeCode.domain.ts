@@ -36,9 +36,9 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
     gridDataResults !: any [];
     currentRecordIndex !: number;
     currentSelectedRecord !: any;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    viewOnly: boolean;
     isDELTEKMrp: boolean;
 
     constructor () {
@@ -57,11 +57,11 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
     clear() {
         this.active = true;
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             preventClosureIfUsed: ""
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             preventClosureIfUsed: ""
         };
         this.recordEdited = false;

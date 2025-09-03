@@ -32,13 +32,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]    
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsService: SpcPastResultsService,
-    angularDataService: AngularDataService,
-    domain: SpcPastResultsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    spcPartResultsCaTypeGridContainer: string,
+    spcPastResultsService: SpcPastResultsService;
+    angularDataService: AngularDataService;
+    domain: SpcPastResultsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    spcPartResultsCaTypeGridContainer: string;
     tipSharedService !: TipSharedService;
-    caTypeListGridConfig: TipGridConfig<any>,
+    caTypeListGridConfig: TipGridConfig<any>;
     caTypeListGridData: CaType[] ;
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;

@@ -6,8 +6,8 @@
 /*
 import {ApqTypeComments} from './apqTypeComments.component';
 
-  name: "app.apqtype.apqtypecomments",
-  url: "/apqtypecomments",
+  name: "app.apqtype.apqtypecomments";
+  url: "/apqtypecomments";
   component: ApqTypeComments
 };*/
 

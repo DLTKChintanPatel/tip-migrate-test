@@ -22,9 +22,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class AssetClassification extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetClassificationDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetClassificationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

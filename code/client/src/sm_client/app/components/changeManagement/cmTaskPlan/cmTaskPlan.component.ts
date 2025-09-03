@@ -68,47 +68,47 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     ]    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTaskPlanGridContainer: string,
-    cmTaskPlanGridGenericName: string,
-    cmTaskPlanGridData: CmTaskPlanDTO[],
-    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>,
-    cmTaskPlanGridHelper: GridHelper,
-    cmTaskCodeGridContainer: string,
-    cmTaskCodeGridData: GTaskCode[],
-    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>,
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
-    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>,
-    taskPlanTemplateLowerGridContainer: string,
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
-    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
-    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[],
-    currentSelectedRecordCmType: string,
-    cmRecord: ExtendedCmRecord,
-    cmTaskCodeList: GTaskCode[],
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    taskDescriptionComment: TipQaUiElement,
-    taskResultsComment: TipQaUiElement,
-    selectedCmTaskPlanRowIndex: number,
-    indexNeedsToBeSelectedAfterUpdate: number,
-    isTaskPlanGridCellUpdating: boolean,
-    isModified: boolean,
-    taskDescriptionAttachSettings: TipAttachmentSettings,
-    taskResultsAttachSettings: TipAttachmentSettings,
-    cmTaskCodeAttachSettings: TipAttachmentSettings,
-    cmTaskTemplateAttachSettings: TipAttachmentSettings,
-    cmTaskTemplateText: string,
-    cmTaskCodeText: string,
-    taskDescText: string,
-    taskResultsText: string,
-    loginIdFindFormClickIndex: number,
-    rowIndexForTaskCodeFindForm: number,
+    cmTaskPlanGridContainer: string;
+    cmTaskPlanGridGenericName: string;
+    cmTaskPlanGridData: CmTaskPlanDTO[];
+    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>;
+    cmTaskPlanGridHelper: GridHelper;
+    cmTaskCodeGridContainer: string;
+    cmTaskCodeGridData: GTaskCode[];
+    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>;
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
+    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
+    taskPlanTemplateLowerGridContainer: string;
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
+    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
+    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[];
+    currentSelectedRecordCmType: string;
+    cmRecord: ExtendedCmRecord;
+    cmTaskCodeList: GTaskCode[];
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    taskDescriptionComment: TipQaUiElement;
+    taskResultsComment: TipQaUiElement;
+    selectedCmTaskPlanRowIndex: number;
+    indexNeedsToBeSelectedAfterUpdate: number;
+    isTaskPlanGridCellUpdating: boolean;
+    isModified: boolean;
+    taskDescriptionAttachSettings: TipAttachmentSettings;
+    taskResultsAttachSettings: TipAttachmentSettings;
+    cmTaskCodeAttachSettings: TipAttachmentSettings;
+    cmTaskTemplateAttachSettings: TipAttachmentSettings;
+    cmTaskTemplateText: string;
+    cmTaskCodeText: string;
+    taskDescText: string;
+    taskResultsText: string;
+    loginIdFindFormClickIndex: number;
+    rowIndexForTaskCodeFindForm: number;
     thisContext: CmTaskPlanComponent = this;
-    navigatingBackToProcessing: boolean,
-    taskPlanGridDataCopy: CmTaskPlanDTO[],
-	isGridRowForceSelected: boolean,
-    islastSelectedTypeOpen: boolean,
+    navigatingBackToProcessing: boolean;
+    taskPlanGridDataCopy: CmTaskPlanDTO[];
+	isGridRowForceSelected: boolean;
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -232,13 +232,13 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getCmTaskPlanGridConfig(): TipGridConfig<CmTaskPlanDTO> {
         const params: TaskPlanUtilParamsType<CmTaskPlanComponent> = {
-			parentComponent: this,
-			module: "CM",
-			container: this.cmTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			parentComponent: this;
+			module: "CM";
+			container: this.cmTaskPlanGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.cmTaskPlanService.getCmTaskPlanGridColumns(this),
-			taskPlanGridDataName: "cmTaskPlanGridData",
-			taskPlanGridName: "cmTaskPlanGrid",
+			taskPlanGridDataName: "cmTaskPlanGridData";
+			taskPlanGridName: "cmTaskPlanGrid";
 			gridHelper: this.cmTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -470,7 +470,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-				errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
+				errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%"; row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
@@ -850,8 +850,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: CmTaskPlanDTO = {
-                "cmsn": this.cmRecord.cmsn,
-                "businessUnit": this.userData.businessUnit,
+                "cmsn": this.cmRecord.cmsn; "businessUnit": this.userData.businessUnit,
                 "taskCode": selectedRows[i].taskCode,
                 "taskDesc": selectedRows[i].taskDesc,
                 "whoModified": this.userData.loginId,
@@ -1271,25 +1270,25 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.cmRecord.cmPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Task Instructions",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.cmRecord.cmPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Task Instructions";
                     seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType: this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.cmRecord.cmPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Results/Action Taken",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0;
+                    attachmentGrp: savedRow.attachGrpResult ?? 0;
+                    moduleType: this.taskResultAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.cmRecord.cmPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Results/Action Taken";
                     seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }

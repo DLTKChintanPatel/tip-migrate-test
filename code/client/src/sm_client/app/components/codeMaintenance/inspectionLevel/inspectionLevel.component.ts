@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
-    inspectionLevelService: InspectionLevelService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: InspectionLevelDomain,
+    inspectionLevelService: InspectionLevelService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -80,8 +80,8 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
             inspectionLevel: {
                 ...this.domain.currentSelectedRecord
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false,
+            businessUnit: this.userData.businessUnit;
+            isNew: false;
             isDeleting: true
         };
 

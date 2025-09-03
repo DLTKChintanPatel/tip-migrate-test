@@ -6,8 +6,8 @@
 /*
 import {IpInspectCreateUi} from 'src/sm_client/app/components/ipInspect/ipInspectCreateUi/ipInspectCreateUi.component';
 
-  name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate",
-  url: "/ipinspectcreateuiuiconfigcreate",
+  name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate";
+  url: "/ipinspectcreateuiuiconfigcreate";
   component: IpInspectCreateUi
 };*/
 

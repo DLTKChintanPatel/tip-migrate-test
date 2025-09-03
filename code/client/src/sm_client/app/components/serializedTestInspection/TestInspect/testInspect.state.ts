@@ -7,7 +7,7 @@
 import { TestInspectComponent } from "./testInspect.component";
 
     name : "app.testinspect",
-    url: "/testinspect",
+    url: "/testinspect";
     component: TestInspectComponent,
     abstract: true
 };*/

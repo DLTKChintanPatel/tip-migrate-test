@@ -6,8 +6,8 @@
 /*
 import { ChEscalationComponent } from "./chEscalation.component";
 
-    name: 'app.chtype.chtypeescalation',
-    url: '/chtypeescalation',
+    name: 'app.chtype.chtypeescalation';
+    url: '/chtypeescalation';
     component: ChEscalationComponent
 }*/
 

@@ -6,8 +6,8 @@
 /*
 import {AcWorkDay} from './acWorkDay.component';
 
-  name: "app.accesscontrol.acworkday",
-  url: "/acworkday",
+  name: "app.accesscontrol.acworkday";
+  url: "/acworkday";
   component: AcWorkDay,
   abstract: true
 };*/

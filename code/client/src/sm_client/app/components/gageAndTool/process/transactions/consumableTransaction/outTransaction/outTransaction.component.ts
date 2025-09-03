@@ -47,18 +47,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class OutTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    outTransactionService: OutTransactionService,
-    domain: ConsumableTransactionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    outTransactionGridContainer: string,
-	outTransactionGridGenericName: string,
-    gridData: any[],
-    outTransactionGridConfig: TipGridConfig<any>,
-    outTransactionGridHelper: GridHelper,
-    transactionAdded: Boolean,
-    firstLoad: Boolean,
+    outTransactionService: OutTransactionService;
+    domain: ConsumableTransactionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    outTransactionGridContainer: string;
+	outTransactionGridGenericName: string;
+    gridData: any[];
+    outTransactionGridConfig: TipGridConfig<any>;
+    outTransactionGridHelper: GridHelper;
+    transactionAdded: Boolean;
+    firstLoad: Boolean;
     fieldLabels: any;
 
     @ViewChild(GridComponent) outTransactionDataGrid: GridComponent;

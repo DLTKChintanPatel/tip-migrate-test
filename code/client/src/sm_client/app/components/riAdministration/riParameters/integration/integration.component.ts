@@ -20,9 +20,9 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
-    integrationService: IntegrationService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
+    integrationService: IntegrationService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
     checkBoxes: string[];
 
     constructor(integrationService: IntegrationService, 

@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupQueryService: PartGroupQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: PartGroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    partGroupQueryService: PartGroupQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: PartGroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

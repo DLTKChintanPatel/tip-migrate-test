@@ -32,14 +32,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    apqEscalationFormViewService: ApqEscalationFormViewService,
-    angularDataService: AngularDataService,
-    domain: ApqEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newApqEscalationRecord: any,
-    record: ApqRecord,
-    vari: any[],
+    apqEscalationFormViewService: ApqEscalationFormViewService;
+    angularDataService: AngularDataService;
+    domain: ApqEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newApqEscalationRecord: any;
+    record: ApqRecord;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

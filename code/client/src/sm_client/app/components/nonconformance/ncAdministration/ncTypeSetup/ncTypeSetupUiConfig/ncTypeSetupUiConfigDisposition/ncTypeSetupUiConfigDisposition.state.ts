@@ -6,8 +6,8 @@
 /*
 import { NcDispositionComponent } from 'src/sm_client/app/components/nonconformance/ncDisposition/ncDisposition.component';
 
-  name: "app.nctypesetup.nctypesetupuiconfig.disposition",
-  url: "/disposition",
+  name: "app.nctypesetup.nctypesetupuiconfig.disposition";
+  url: "/disposition";
   component: NcDispositionComponent
 };*/
 

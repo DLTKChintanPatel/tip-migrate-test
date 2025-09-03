@@ -34,29 +34,29 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	siRecordData: any,
-	serialNums: any,
-	sourceNcGridContainer: string,
-	ncTypeListGridContainer: string,
-	hasSelected: boolean,
-	sourceNcgridCanEdit: boolean,
-	isSerialized: any,
-	sourceNCGenericName: string,
-	gridConfiguration: TipGridConfig<any>,
-	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-	isNcCreating: boolean,
-	ncRecord: Nonconform,
-	ncLineItem: Ncline,
-	ncRecordParams: NcCreateAndUpdateRequestDTO,
-	ncType: any,
-	serialMaster: any[],
-	defectList: any[],
-	entryStateParams: any,
-	ncTypeListGridData: NcTypeExtDTO[],
-	validData: boolean,
+	siRecordData: any;
+	serialNums: any;
+	sourceNcGridContainer: string;
+	ncTypeListGridContainer: string;
+	hasSelected: boolean;
+	sourceNcgridCanEdit: boolean;
+	isSerialized: any;
+	sourceNCGenericName: string;
+	gridConfiguration: TipGridConfig<any>;
+	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+	isNcCreating: boolean;
+	ncRecord: Nonconform;
+	ncLineItem: Ncline;
+	ncRecordParams: NcCreateAndUpdateRequestDTO;
+	ncType: any;
+	serialMaster: any[];
+	defectList: any[];
+	entryStateParams: any;
+	ncTypeListGridData: NcTypeExtDTO[];
+	validData: boolean;
 	warningYesNoMessage: any;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     defects: any[];
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
@@ -156,8 +156,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            "mode": 'row',
-            "allowUpdating": this.sourceNcgridCanEdit
+            "mode": 'row'; "allowUpdating": this.sourceNcgridCanEdit
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -328,7 +327,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: {
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]); { queryParams: {
                     "ncType": this.domain.getNcType( }),
                     "stateToReturn": "app.testinspect.testinspectcreate",
                     "fromModule": "SN",

@@ -23,11 +23,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: AssetCriticalityCodeDomain,
-    navigationService: NavigationService,
-    record: GtToolCriticalityResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: AssetCriticalityCodeDomain;
+    navigationService: NavigationService;
+    record: GtToolCriticalityResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     priorityArray: string[];
@@ -105,7 +105,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
                     this.domain.originalGridData = data.toolCriticalities;
                     this.domain.currentRecordIndex = 0;
                     if (this.domain.currentSelectedRecord) {
-                        for (let i = 0, i < this.domain.currentGridResults.length; ++i) {
+                        for (let i = 0; i < this.domain.currentGridResults.length; ++i) {
                             if (this.domain.currentGridResults[i].businessUnit == this.domain.currentSelectedRecord.businessUnit &&
                                 this.domain.currentGridResults[i].toolCriticalityCode == this.domain.currentSelectedRecord.toolCriticalityCode) {
                                 this.domain.currentRecordIndex = i;

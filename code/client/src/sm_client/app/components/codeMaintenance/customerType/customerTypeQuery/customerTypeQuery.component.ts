@@ -25,11 +25,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeQueryService: CustomerTypeQueryService,
-    angularDataService: AngularDataService,
-    domain: CustomerTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    customerTypeQueryService: CustomerTypeQueryService;
+    angularDataService: AngularDataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);
@@ -57,9 +57,9 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            active: true,
-            usingChildren: false,
-            customerType: "",
+            active: true;
+            usingChildren: false;
+            customerType: "";
             customerTypeDesc: ""
         };
     }
@@ -67,10 +67,10 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : CustomerTypeListRequestDTO= {
-            customerType: this.domain.userData.customerType,
-            customerTypeDesc: this.domain.userData.customerTypeDesc,
+            customerType: this.domain.userData.customerType;
+            customerTypeDesc: this.domain.userData.customerTypeDesc;
             rStatus:          this.domain.userData.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
         this.customerTypeQueryService.getCustomerTypeList(params).subscribe(data => {

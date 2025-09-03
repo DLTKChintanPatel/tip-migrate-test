@@ -6,8 +6,8 @@
 /*
 import {RiClauseQuery} from './riClauseQuery.component';
 
-  name: "app.riclause.riclausequery",
-  url: "/riclausequery",
+  name: "app.riclause.riclausequery";
+  url: "/riclausequery";
   component: RiClauseQuery
 };*/
 

@@ -56,32 +56,32 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class GtMasterIdentificationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    dataLoading: boolean,
-    creationInitiated: boolean,
-    currentScreenName: string,
-    tabViewOnly: boolean,
-    receiving: boolean,
-    criticalView: TipQaUiElement[],
-    poDetailView: TipQaUiElement[],
-    contractView: TipQaUiElement[],
-    inventoryView: TipQaUiElement[],
-    commentsView: TipQaUiElement[],
-    revisionHistoryView: TipQaUiElement[],
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPoDetailView: TipUiSortableOptions,
-    sortableOptionsContractView: TipUiSortableOptions,
-    sortableOptionsInventoryView: TipUiSortableOptions,
-    sortableOptionsCommentsView: TipUiSortableOptions,
-    sortableOptionsRevisionHistoryView: TipUiSortableOptions,
-    commentAttachSettings: TipAttachmentSettings,
-    isStatusViewOnly: boolean,
-    focusId: string,
-    validData: boolean,
-    goingToStateWithoutSaving: string,
-    gtLabelVersion: any,
-    API_BASE_URL: any,
+    stateName: string;
+    dataLoading: boolean;
+    creationInitiated: boolean;
+    currentScreenName: string;
+    tabViewOnly: boolean;
+    receiving: boolean;
+    criticalView: TipQaUiElement[];
+    poDetailView: TipQaUiElement[];
+    contractView: TipQaUiElement[];
+    inventoryView: TipQaUiElement[];
+    commentsView: TipQaUiElement[];
+    revisionHistoryView: TipQaUiElement[];
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPoDetailView: TipUiSortableOptions;
+    sortableOptionsContractView: TipUiSortableOptions;
+    sortableOptionsInventoryView: TipUiSortableOptions;
+    sortableOptionsCommentsView: TipUiSortableOptions;
+    sortableOptionsRevisionHistoryView: TipUiSortableOptions;
+    commentAttachSettings: TipAttachmentSettings;
+    isStatusViewOnly: boolean;
+    focusId: string;
+    validData: boolean;
+    goingToStateWithoutSaving: string;
+    gtLabelVersion: any;
+    API_BASE_URL: any;
     isToolNumDisabled: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -752,7 +752,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             for (let i = 0; i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

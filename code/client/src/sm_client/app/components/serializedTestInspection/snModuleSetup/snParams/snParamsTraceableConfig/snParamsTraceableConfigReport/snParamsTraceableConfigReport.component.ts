@@ -21,8 +21,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         GridComponent]
 })
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-	snTraceTemplateContainer: string,
-	snTraceTemplateGridGenericName: string,
+	snTraceTemplateContainer: string;
+	snTraceTemplateGridGenericName: string;
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	firstLoad: boolean;

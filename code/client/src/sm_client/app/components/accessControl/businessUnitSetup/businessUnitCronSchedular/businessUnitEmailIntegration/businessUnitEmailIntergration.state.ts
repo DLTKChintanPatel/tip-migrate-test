@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntegration.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration',
-    url: '/businessunitemailintegration',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration';
+    url: '/businessunitemailintegration';
     component: BusinessUnitEmailIntegrationComponent,
     abstract: true
 }*/

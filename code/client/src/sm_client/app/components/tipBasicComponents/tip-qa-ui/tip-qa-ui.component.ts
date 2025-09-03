@@ -18,7 +18,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -33,11 +33,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class TipQaUiComponent implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
-    name: string,
-    uniqueGroups: string[],
-    groupedSelectionOptions: GroupedSelectionOptions[],
+    name: string;
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
-    checkBoxValue: boolean,
+    checkBoxValue: boolean;
     vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;

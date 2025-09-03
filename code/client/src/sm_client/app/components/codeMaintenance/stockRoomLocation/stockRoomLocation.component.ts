@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
-    stockRoomLocationService: StockRoomLocationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StockRoomLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    stockRoomLocationService: StockRoomLocationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockRoomLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -74,13 +74,13 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtLocationRequestDTO= {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            rstatus: "A",
-            location: this.domain.currentSelectedRecord.location,
-            locationDesc: this.domain.currentSelectedRecord.locationDesc,
-            stockRoom: this.domain.currentSelectedRecord.stockRoom,
-            gtype: this.domain.currentSelectedRecord.gtype,
+            isNew: false;
+            businessUnit: this.userData.businessUnit;
+            rstatus: "A";
+            location: this.domain.currentSelectedRecord.location;
+            locationDesc: this.domain.currentSelectedRecord.locationDesc;
+            stockRoom: this.domain.currentSelectedRecord.stockRoom;
+            gtype: this.domain.currentSelectedRecord.gtype;
             gtLocationPk: this.domain.currentSelectedRecord.gtLocationPk || 0
 
         };

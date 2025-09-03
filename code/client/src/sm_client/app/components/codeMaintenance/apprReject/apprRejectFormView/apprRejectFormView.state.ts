@@ -6,8 +6,8 @@
 /*
 import {ApprRejectFormView} from './apprRejectFormView.component';
 
-  name: "app.codemaintenance.apprreject.apprrejectformview",
-  url: "/apprrejectformview",
+  name: "app.codemaintenance.apprreject.apprrejectformview";
+  url: "/apprrejectformview";
   component: ApprRejectFormView
 }*/
 

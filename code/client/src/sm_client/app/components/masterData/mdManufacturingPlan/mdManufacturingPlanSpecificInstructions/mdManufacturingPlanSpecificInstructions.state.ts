@@ -7,8 +7,8 @@
 // 'use strict';
 import { SpecificInstructionComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstruction.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions",
-  url: "/mdmanufacturingplanspecificinstructions",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions";
+  url: "/mdmanufacturingplanspecificinstructions";
   component: SpecificInstructionComponent
 };
 */

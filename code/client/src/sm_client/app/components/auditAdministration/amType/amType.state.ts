@@ -6,8 +6,8 @@
 /*
 import { AmTypeComponent } from './amType.component';
 
-    name: 'app.amtype',
-    url: '/amtype',
+    name: 'app.amtype';
+    url: '/amtype';
     component: AmTypeComponent,
     abstract: true
 };*/

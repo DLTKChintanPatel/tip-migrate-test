@@ -21,8 +21,8 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     ]    
   })
 export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService,
-    apqTypeService: ApqTypeService,
+    apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService;
+    apqTypeService: ApqTypeService;
     domain: ApqTypeDomain;
 
     constructor(apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService, 

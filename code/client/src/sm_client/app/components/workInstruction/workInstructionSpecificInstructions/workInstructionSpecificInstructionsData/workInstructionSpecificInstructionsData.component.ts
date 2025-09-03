@@ -35,7 +35,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'work-instruction-specific-instruction-data',
     templateUrl: './workinstructionspecificinstructionsdata.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule,
@@ -51,64 +51,64 @@ import { FormsModule } from '@angular/forms';
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
-    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService,
-    customElementData: any,
-    domain: WorkInstructionDomain,
-    recordAssetGroupsGridContainer: string,
-    customDataCaptureView: any,
-    visibleAttachSettings: any,
-    specificAttachSettings: any,
-    auditTrailVisibleAttachmentSettings: any,
-    specificInstructionAuditTrailAttachmentSettings: any,
-    isFromMfgPlan: boolean,
-    specificInstructionAuditTrailSelectedRecord: any,
-    mdManufacturingPlanDomain: any,
-    isDataModified: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    originalTimeLapseEvents: any,
-    auditTrailCustomDataCaptureView: any,
-    retrievalMethods: any,
-    assetSegmentRecordToAdd: any,
-    segmentRecord: any,
-    customDataCalcGridData: any,
-    enableCustomDataCaptureOriginal: boolean,
-    enableCustomDataCapture: boolean,
-    dateModified: Date | string,
-    whoModified: string,
-    customRecordRev: number | null,
-    assetTypePromtLabel: string,
-    assetTypePromtHeader: string,
-    assetTypeLabel: string,
-    currentRecordIndex: number,
-    timeLapseEventListData: any,
-    selectedRecordAssetRowIndex: number,
-    currentInstOperation: GOperation,
-    recordAssetGroupsGridConfig: any,
-    htmlElementTemp: any,
-    buildElementsList: any,
-    specificInstructionAuditTrailListGridContainer: string,
-    specificInstructionAuditTrailListGenericName: string,
-    specificInstructionAuditTrailListGridData: any,
-    specificInstructionAuditTrailListGridCanEdit: boolean,
-    qyeryButton: boolean,
-    auditTrailFirstLoad: boolean,
-    mapSource: any,
-    customDataCalcGridContainer: string,
-    operationCodeCollections: any,
-    currentSpecificInstructionAuditTrailGridResults: any,
-    customDataCalcGridInstance: any,
-    customDataCalcGridConfig: any,
-    specificInstructionAuditListHelper: GridHelper,
-    opCodeCustomDataCalcGridHelper: GridHelper,
-    customDataCalcGridGenericName: string,
-    timeLapseEventListGridConainer: string,
-    specificInstructionAuditTrailListGridConfig: any,
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
-    tinyMceDisabled: boolean,
-    tinyMceLoaded: boolean,
-    tinyMceConfig: any,
-    tinymceFirstLoad: boolean,
-    isAuditTrailGridContentReady: boolean,
+    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
+    customElementData: any;
+    domain: WorkInstructionDomain;
+    recordAssetGroupsGridContainer: string;
+    customDataCaptureView: any;
+    visibleAttachSettings: any;
+    specificAttachSettings: any;
+    auditTrailVisibleAttachmentSettings: any;
+    specificInstructionAuditTrailAttachmentSettings: any;
+    isFromMfgPlan: boolean;
+    specificInstructionAuditTrailSelectedRecord: any;
+    mdManufacturingPlanDomain: any;
+    isDataModified: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    originalTimeLapseEvents: any;
+    auditTrailCustomDataCaptureView: any;
+    retrievalMethods: any;
+    assetSegmentRecordToAdd: any;
+    segmentRecord: any;
+    customDataCalcGridData: any;
+    enableCustomDataCaptureOriginal: boolean;
+    enableCustomDataCapture: boolean;
+    dateModified: Date | string;
+    whoModified: string;
+    customRecordRev: number | null;
+    assetTypePromtLabel: string;
+    assetTypePromtHeader: string;
+    assetTypeLabel: string;
+    currentRecordIndex: number;
+    timeLapseEventListData: any;
+    selectedRecordAssetRowIndex: number;
+    currentInstOperation: GOperation;
+    recordAssetGroupsGridConfig: any;
+    htmlElementTemp: any;
+    buildElementsList: any;
+    specificInstructionAuditTrailListGridContainer: string;
+    specificInstructionAuditTrailListGenericName: string;
+    specificInstructionAuditTrailListGridData: any;
+    specificInstructionAuditTrailListGridCanEdit: boolean;
+    qyeryButton: boolean;
+    auditTrailFirstLoad: boolean;
+    mapSource: any;
+    customDataCalcGridContainer: string;
+    operationCodeCollections: any;
+    currentSpecificInstructionAuditTrailGridResults: any;
+    customDataCalcGridInstance: any;
+    customDataCalcGridConfig: any;
+    specificInstructionAuditListHelper: GridHelper;
+    opCodeCustomDataCalcGridHelper: GridHelper;
+    customDataCalcGridGenericName: string;
+    timeLapseEventListGridConainer: string;
+    specificInstructionAuditTrailListGridConfig: any;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceDisabled: boolean;
+    tinyMceLoaded: boolean;
+    tinyMceConfig: any;
+    tinymceFirstLoad: boolean;
+    isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -484,7 +484,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let operationTimeLapseDataList: any = [];
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
-            let, operationTimeLapseObj: any = {
+            let; operationTimeLapseObj: any = {
                 "gOperationPk": this.domain.workInstructions.selectedOperationStep.goperationPk,
                 "gUiElementPk": customDataCaptureView.guiElementsPk,
                 "dataSegmentPk": attributes[i].guiElementsPk,
@@ -804,7 +804,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         }
     }
 
-    getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
+    getOperationTimeLapseData(gOperationPk; gUiElementPk, specInstPk) {
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
@@ -1105,8 +1105,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
                 if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                     this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                        this.domain.saveDataDisable = true,
-                        if (data.operationUpdated) {
+                        this.domain.saveDataDisable = true; if (data.operationUpdated) {
                             this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
                             // let formParams = {
                             //     "operationRecord": this.operationRecord
@@ -1400,7 +1399,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         let numberPattern = /id="\d+"/g,
                         let ids = data.text.match(numberPattern) || [];
                         for (let i = 0; i < ids.length ; i++) {
-                            let negativeId = ids[i].replace('="', '="-');
+                            let negativeId = ids[i].replace('="'; '="-');
                             data.text = data.text.replace(ids[i], negativeId);
                         }
                         self.specificInstructionAuditTrailSelectedRecord.specificInstruction = this.sanitizer.bypassSecurityTrustHtml(data.text);
@@ -1854,7 +1853,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                 }
-                elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
+                elem.label = label.replace('%1%'; groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                 elem.id = elementToView.id + '-' + i;
                 subElements.push(elem);
             }

@@ -17,12 +17,12 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 @Component({
     selector: 'ip-type-list',
     templateUrl: './ipTypeList.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule,
         FormsModule,
         GridComponent],})
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
-    ipTypeListGridContainerUI: string,
+    ipTypeListGridContainerUI: string;
     ipTypeListGridConfig:TipGridConfig<IpType>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

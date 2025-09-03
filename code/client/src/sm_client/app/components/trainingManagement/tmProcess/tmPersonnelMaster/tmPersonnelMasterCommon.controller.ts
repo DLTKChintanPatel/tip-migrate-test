@@ -10,10 +10,10 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {
-    domain: TmPersonnelMasterDomain,
-    tmPersonnelMasterService: TmPersonnelMasterService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userAcceptedAllWarnings: boolean,
+    domain: TmPersonnelMasterDomain;
+    tmPersonnelMasterService: TmPersonnelMasterService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userAcceptedAllWarnings: boolean;
     isDeleteLoginIdRecords: boolean;
 
     constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, private router: Router) {
@@ -200,7 +200,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
-                    errorMsg += str.replace("%1%", element) + '\n';
+                    errorMsg += str.replace("%1%"; element) + '\n';
                 } else {
                     savedDataWarningMsgs.push(errors[i].fieldName);
                 }

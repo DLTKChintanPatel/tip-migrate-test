@@ -16,22 +16,22 @@ export type ProgramToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ProgramToNcrApprovalRelationDomain extends EventQueueService<ProgramToNcrApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProgramDataDTO, ProgramToNcrApprovalRelationDomainEventTypes> {
-    currentRecordIndex: number,
-    currentGridResults: NcGeneralProgramDataDTO[],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralProgramDataDTO,
-    originalGridData: NcGeneralProgramDataDTO[],
-    newRecord: boolean,
-    queryData: ProgramToNcrApprovalRelationQueryType,
-    userData: ProgramToNcrApprovalRelationQueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    programCodeNcrApprovalData: ProgramLoginRelDTO[],
+    currentRecordIndex: number;
+    currentGridResults: NcGeneralProgramDataDTO[];
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralProgramDataDTO;
+    originalGridData: NcGeneralProgramDataDTO[];
+    newRecord: boolean;
+    queryData: ProgramToNcrApprovalRelationQueryType;
+    userData: ProgramToNcrApprovalRelationQueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    programCodeNcrApprovalData: ProgramLoginRelDTO[];
     screenIsViewOnly: boolean;
 
     constructor () {
@@ -82,11 +82,11 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     clear () {
         this.originalGridData = [];
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -193,11 +193,11 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

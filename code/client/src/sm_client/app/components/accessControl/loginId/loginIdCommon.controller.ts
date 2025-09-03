@@ -19,13 +19,13 @@ import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.
 
 export class LoginIdCommonController extends BaseComponentController {
 
-    hasSavedAttachmentBars: boolean,
-    createPersonnelRecord: boolean,
-    isPersonnelIdRecordModified: boolean,
-    currentLoggedInUserAuthenticated: boolean,
+    hasSavedAttachmentBars: boolean;
+    createPersonnelRecord: boolean;
+    isPersonnelIdRecordModified: boolean;
+    currentLoggedInUserAuthenticated: boolean;
     modifyPassword: modifyPasswordType = {};
-    error: string,
-    personnelIdRecord: PersonnelIdResponseDTOMod,
+    error: string;
+    personnelIdRecord: PersonnelIdResponseDTOMod;
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -905,8 +905,8 @@ export class LoginIdCommonController extends BaseComponentController {
             } else {
                 this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
-                    let message = result.message,
-                    console.log(message);
+                    let message = result.message;
+            console.log(message);
                     if (message == "SUCCESS") {
                         hideModal("#modifyPassword");
                         showModal("#successUpdate");

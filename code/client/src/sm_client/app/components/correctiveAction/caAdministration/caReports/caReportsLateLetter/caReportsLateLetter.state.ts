@@ -6,8 +6,8 @@
 /*
 import {CaReportsLateLetter} from './caReportsLateLetter.component';
 
-  name: "app.careports.careportslateletter",
-  url: "/careportslateletter",
+  name: "app.careports.careportslateletter";
+  url: "/careportslateletter";
   component: CaReportsLateLetter
 };*/
 

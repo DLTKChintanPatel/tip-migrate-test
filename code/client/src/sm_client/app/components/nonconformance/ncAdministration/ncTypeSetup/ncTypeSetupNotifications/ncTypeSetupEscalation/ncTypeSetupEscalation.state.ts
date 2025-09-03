@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupEscalation } from './ncTypeSetupEscalation.component';
 
-  name: "app.nctypesetup.nctypesetupnotifications.escalation",
-  url: "/escalation",
+  name: "app.nctypesetup.nctypesetupnotifications.escalation";
+  url: "/escalation";
   component: NcTypeSetupEscalation
 };*/
 

@@ -21,15 +21,15 @@ import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dt
     
   })
 export class FactoryToOperationRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    factoryToOperationRelationListService: FactoryToOperationRelationListService,
-    domain: FactoryToOperationRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    factoryToOperationRelationListService: FactoryToOperationRelationListService;
+    domain: FactoryToOperationRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(factoryToOperationRelationListService: FactoryToOperationRelationListService, angularDataService: AngularDataService,
-        factoryToOperationRelationDomain: FactoryToOperationRelationDomain,
+        factoryToOperationRelationDomain: FactoryToOperationRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("factoryToOperationRelationList", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
 

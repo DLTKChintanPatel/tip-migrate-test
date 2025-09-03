@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: CommodityToCommonQuery,
         data: { 
-          title: 'Commodity To Common Relation Query',
+          title: 'Commodity To Common Relation Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: CommodityToCommonList,
         data: { 
-          title: 'Commodity To Common Relation List',
+          title: 'Commodity To Common Relation List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'criteria',
         component: CommodityToCommonCriteria,
         data: { 
-          title: 'Commodity To Common Criteria',
+          title: 'Commodity To Common Criteria';
           breadcrumb: 'Criteria'
         }
       }

@@ -6,8 +6,8 @@
 /*
 import {ContractToProgramRelationProgramCode} from './contractToProgramRelationProgramCode.component';
 
-  name: "app.contracttoprogramrelation.contracttoprogramrelationprogramcode",
-  url: "/contracttoprogramrelationprogramcode",
+  name: "app.contracttoprogramrelation.contracttoprogramrelationprogramcode";
+  url: "/contracttoprogramrelationprogramcode";
   component: ContractToProgramRelationProgramCode
 };*/
 

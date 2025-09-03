@@ -6,10 +6,10 @@
 /*
 import {CharManagement} from './charManagement.component';
 
-  name: "app.charmanagement",
-  url: "/charmanagement",
+  name: "app.charmanagement";
+  url: "/charmanagement";
   component: CharManagement,
-  abstract: true,
+  abstract: true;
   "params":   {
     "accessType": null,
     "module":     null

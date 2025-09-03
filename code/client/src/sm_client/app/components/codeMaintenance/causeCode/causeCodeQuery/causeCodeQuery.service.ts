@@ -8,7 +8,7 @@ import { CauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dt
   providedIn: 'root'
 })
 export class CauseCodeQueryService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

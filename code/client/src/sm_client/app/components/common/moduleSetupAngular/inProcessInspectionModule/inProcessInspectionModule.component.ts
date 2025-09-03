@@ -69,13 +69,13 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
 })
 export class InProcessInspectionModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    inProcessInspectionModuleService: InProcessInspectionModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    inProcessInspectionModuleService: InProcessInspectionModuleService;
     inProcessInspection: ipPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

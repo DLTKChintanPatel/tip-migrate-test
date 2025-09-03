@@ -16,7 +16,7 @@ import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
   styleUrls: ['./tip-tree-list.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     DxTreeListModule,
@@ -149,7 +149,7 @@ export class TipTreeListComponent implements OnInit {
             should be just longer than your double click interval test */
         setTimeout( function () {
             component.clickTime = 0; component.clickCount = 0;
-        }, 350 );
+        }; 350 );
     } else if ( component.clickCount == 2 ) {
         // Check your click interval.
         if ( ( ( new Date().getTime() ) - component.clickTime ) < 300 ) {

@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
-    potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService,
-    angularDataService: AngularDataService,
-    domain: PotentialAreasOfImpactDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newPotentialAreasOfImpactRecord: any,
-    record: any,
-    vari: any[],
+    potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;
+    angularDataService: AngularDataService;
+    domain: PotentialAreasOfImpactDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newPotentialAreasOfImpactRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

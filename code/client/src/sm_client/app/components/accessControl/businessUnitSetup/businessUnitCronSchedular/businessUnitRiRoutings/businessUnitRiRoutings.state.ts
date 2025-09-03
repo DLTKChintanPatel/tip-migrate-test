@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitRiRoutingsComponent } from "./businessUnitRiRoutings.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings',
-    url: '/businessunitriroutings',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings';
+    url: '/businessunitriroutings';
     component: BusinessUnitRiRoutingsComponent,
     abstract: true
 }*/

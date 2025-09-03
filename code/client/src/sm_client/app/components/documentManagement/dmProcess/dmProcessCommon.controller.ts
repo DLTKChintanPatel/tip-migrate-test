@@ -64,23 +64,23 @@ export interface ExtendedDmData extends DmRecordGetResponseDTO {
 export type DocumentStoredAsType = "P" | "S";
 
 export class DmProcessCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     pwAdmin: DmPwadmin;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-	customElementData: any,
-    isFromUIConfiguration: boolean,
-    goToApprovals: boolean,
-    receiving: boolean,
-    goingToStateWithoutSaving: string,
-    userAcceptedAllWarnings: boolean,
-    focusId: string,
-    assignToTemp: string,
-    loginIdContainer: string,
-    screenIsViewOnly: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+	customElementData: any;
+    isFromUIConfiguration: boolean;
+    goToApprovals: boolean;
+    receiving: boolean;
+    goingToStateWithoutSaving: string;
+    userAcceptedAllWarnings: boolean;
+    focusId: string;
+    assignToTemp: string;
+    loginIdContainer: string;
+    screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, private router: Router) {
@@ -270,7 +270,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     if (this.adminDrawerView) {
                         this.adminDrawerView.push(newElementToAdd);
                     }
-                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
+                    this.lookUpUIElementById.set(newElementToAdd.id; newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.domain.updateDmType();
@@ -391,7 +391,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this; elementToView);
         }
         return elementToView;
     }
@@ -473,8 +473,7 @@ export class DmProcessCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -868,7 +867,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         errorMsg += this.vari[0][label] + '\n';
                     }else{
                         str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                        errorMsg += str.replace("%1%"; this.vari[0][label]) + '\n';
                     }
                     
                     this.focusId = errors[i].fieldName;

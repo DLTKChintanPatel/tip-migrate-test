@@ -54,24 +54,24 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService,
-    angularDataService: AngularDataService,
-    domain: NcTaskPlanTemplateDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>,
-    ncTaskPlanTemplateLowerGridHelper: GridHelper,
-    selectedRelation: TaskPlanTemplateLowerDTO,
-    selectedRelationCopy: TaskPlanTemplateLowerDTO,
-    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    relationNewRecord: boolean,
+    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
+    angularDataService: AngularDataService;
+    domain: NcTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
+    ncTaskPlanTemplateLowerGridHelper: GridHelper;
+    selectedRelation: TaskPlanTemplateLowerDTO;
+    selectedRelationCopy: TaskPlanTemplateLowerDTO;
+    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    relationNewRecord: boolean;
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     disabledDeleteRelationBtn: boolean = false;
@@ -86,11 +86,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("ncTaskCodeAttachment") ncTaskCodeAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskCodeHtmlEditor") ncTaskCodeHtmlEditorComponent: DxHtmlEditorComponent;
-    ncTaskCodeAttachmentSettings: TipAttachmentSettings,
-    memoText: string,
-    record: NcTaskPlanTemplateUpper,
-    readOnly: boolean,
-    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>,
+    ncTaskCodeAttachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    record: NcTaskPlanTemplateUpper;
+    readOnly: boolean;
+    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
     multiSelectFormViewFindForm: boolean;
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -195,11 +195,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     getAttachmentSettings() {
         this.ncTaskCodeAttachmentSettings = {
             isViewOnly: this.readOnly || this.domain.isRecordEdited(),
-            moduleType: "NC",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            moduleType: "NC";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
             viewingDoc: false
@@ -452,7 +452,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     prepareSaveRequestParams(recordsToSave: TaskPlanTemplateLowerDTO[]) {
         let params: NcTaskPlanTaskCodeTemplateSaveRequestDTO = {
-            taskPlanTemplateLowerData: [],
+            taskPlanTemplateLowerData: [];
             templateUlsn: this.domain.currentSelectedRecord.templateUlsn
         }
         let warningMessage: string | null = null;
@@ -461,17 +461,17 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             if (recordToSave.taskCode) {
                 recordToSave.templateUlsn = this.record.templateUlsn;
                 const ncTaskCodeRelation: TaskPlanTemplateLowerDTO = {
-                    ncTaskPlanTemplateLowPk: recordToSave.ncTaskPlanTemplateLowPk ? recordToSave.ncTaskPlanTemplateLowPk : 0,
-                    templateUlsn: this.domain.currentSelectedRecord.templateUlsn,
-                    taskCode: recordToSave.taskCode,
-                    taskDesc: recordToSave.taskDesc,
-                    taskSequence: recordToSave.taskSequence || nextSeqNum++,
-                    preventPriorTaskEditSeq: recordToSave.preventPriorTaskEditSeq,
-                    taskPlanType: recordToSave.taskPlanType,
-                    businessUnit: recordToSave.businessUnit,
-                    assignTo: recordToSave.assignTo,
-                    attachGrpTaskPlan: recordToSave.attachGrpTaskPlan,
-                    memoText: recordToSave.memoText,
+                    ncTaskPlanTemplateLowPk: recordToSave.ncTaskPlanTemplateLowPk ? recordToSave.ncTaskPlanTemplateLowPk : 0;
+                    templateUlsn: this.domain.currentSelectedRecord.templateUlsn;
+                    taskCode: recordToSave.taskCode;
+                    taskDesc: recordToSave.taskDesc;
+                    taskSequence: recordToSave.taskSequence || nextSeqNum++;
+                    preventPriorTaskEditSeq: recordToSave.preventPriorTaskEditSeq;
+                    taskPlanType: recordToSave.taskPlanType;
+                    businessUnit: recordToSave.businessUnit;
+                    assignTo: recordToSave.assignTo;
+                    attachGrpTaskPlan: recordToSave.attachGrpTaskPlan;
+                    memoText: recordToSave.memoText;
                     skillLevel:                 recordToSave.skillLevel;
                 };
                 params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
@@ -481,7 +481,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         if (warningMessage != null) {
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
             if (this.relationNewRecord) {
                 this.setParamOnError();
             } else {
@@ -802,11 +802,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.ncTaskCodeAttachment.settings.moduleType,
-                    businessUnit: savedRow.businessUnit,
-                    critTaskSerial: savedRow.taskCode,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.ncTaskCodeAttachment.settings.moduleType;
+                    businessUnit: savedRow.businessUnit;
+                    critTaskSerial: savedRow.taskCode;
                     attachBarName: "Corrective Action/Preventive Action Description"
                 });
             }

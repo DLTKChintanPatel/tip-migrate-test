@@ -14,7 +14,7 @@ export default class TaskPlanUtil {
         let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
         gridConfig.columns = params.columns;
         gridConfig.editing = {
-    mode: "cell",
+    mode: "cell";
             allowUpdating: params.gridCanEdit
         };
         gridConfig.selection = {
@@ -34,7 +34,7 @@ export default class TaskPlanUtil {
             }
         };
         gridConfig.rowDragging = {
-            allowReordering: params.gridCanEdit,
+            allowReordering: params.gridCanEdit;
             onReorder: this.onReorderTask.bind(,
                 params.parentComponent,
                 params.module,
@@ -57,10 +57,10 @@ export default class TaskPlanUtil {
     }
 
     static onReorderTask(
-        module: string,
-        taskPlanGridDataName: string,
-        taskPlanGridName: string,
-        e: RowDraggingReorderEvent,
+        module: string;
+        taskPlanGridDataName: string;
+        taskPlanGridName: string;
+        e: RowDraggingReorderEvent;
     ): void {
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this[taskPlanGridDataName].indexOf(
@@ -82,7 +82,7 @@ export default class TaskPlanUtil {
 
     static draggingAllowed(module: string, taskPlanGridData: any[], draggingIndex: number, targetIndex: number): boolean {
         if (module == "APQ") {
-            for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
+            for (let index = Math.min(draggingIndex; targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
                 if (taskPlanGridData[index] && taskPlanGridData[index].isHeader === "T") {
                     return false;
                 }

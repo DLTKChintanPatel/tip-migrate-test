@@ -67,7 +67,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
 @Component({
 	selector: 'tc-detail',
     templateUrl: './tcDetail.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -87,137 +87,137 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         TipSfeIncompleteOperationComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
-    stateParams: any,
-    isTcDetailFromChange: boolean,
-    enableTcLowerApply: boolean,
-    tcLowerAuditGridGenericName: string,
-    tcLowerAuditGridContainer: string,
-    tcLowerLevelConfigGenericName: string,
-    tcLowerLevelGridContainer: string,
-    tcUpperLevelAuditGridGenericName: string,
-    tcUpperLevelAuditGridContainer: string,
-    tcUpperLevelAuditList: SnUpperLevelDTO[],
-    deletedLowerLevelList: any[],
-    snLowerLevelEntry: any,
-    isOperationalizedBom: boolean,
+    stateParams: any;
+    isTcDetailFromChange: boolean;
+    enableTcLowerApply: boolean;
+    tcLowerAuditGridGenericName: string;
+    tcLowerAuditGridContainer: string;
+    tcLowerLevelConfigGenericName: string;
+    tcLowerLevelGridContainer: string;
+    tcUpperLevelAuditGridGenericName: string;
+    tcUpperLevelAuditGridContainer: string;
+    tcUpperLevelAuditList: SnUpperLevelDTO[];
+    deletedLowerLevelList: any[];
+    snLowerLevelEntry: any;
+    isOperationalizedBom: boolean;
     snUpperLevelFilter: any = {};
-    oldSnUpperLevelFilter: any,
+    oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
-    tcLowerLevelList: TcLowerLevel[],
-    tcModifiedLowerLevelList: any[],
-    isUpperLevelCommentsChange: boolean,
-    otherFilter: any,
-    sortableObptions3: any,
-    snSetupObj: SnSetupDTO,
-    snPwadmin: SnPwadmin,
-    opStepSub: boolean,
-    tiOnly: boolean,
-    tiMissing: boolean,
-    partNumFilter: string,
-    workOrderMRUValues: any,
-    receiverNumberMRUValues: any,
-    warningMessageYesNo: string,
-    allowShowConfirmRow: boolean,
-    savedEnableConfirmRow: boolean,
-    enableConfirmRow: any,
-    showConfirmRow: any,
-    showUnconfirmRow: boolean,
-    uidLowerEnabled: boolean,
-    uidUpperEnabled: boolean,
-    targetRow: TcLowerLevel,
-    isFromUIConfig: boolean,
-    stateName: string,
-    snParamsDomain: any,
-    gridCanEdit: boolean,
-    userCanEditLower: boolean,
-    selectBOMPartRevContainer: string,
-    tcLowerAuditList: LowerLevelResponseDTO[],
-    nextId: number,
-    upperLevelAuditComments: string,
-    lowerLevelAuditComments: string,
-    tcLowerLevelGridConfig: TipGridConfig<any>,
-    bomPartRevGridConfig: TipGridConfig<any>,
-    confirmRowButtonClicked: boolean,
-    self: any,
-    upperLevelAuditTextArea: any,
-    lowerLevelAuditTextArea: any,
-    upperLevelAuditAttachSettings: any,
-    lowerLevelAuditAttachSettings: any,
-    upperLevelFilterElements: any,
-    lowerLevelEntryElements: any,
-    configurationComplete: any,
-    isScreenViewOnly: any,
-    upperLevelTextArea: any,
-    lowerLevelTextArea: any,
-    upperLevelAttachSettings: any,
-    lowerLevelAttachSettings: any,
-    currentLowerRecord: any,
-    lowerRowData: any,
-    currentLowerRecordOrig: TcLowerLevel,
-    lowerGridResults: any,
-    customEditField: any,
-    oldDataForCancel: any,
-    oldLlSerialNumber: any,
-    evaluatedLowerRecord: TcLowerLevel,
-    isTcLowerUpdated: boolean,
-    latestSnUpperLevel: any,
-    errorMessageKeyValue: string,
-    tcUpperLevelAuditGridConfig: TipGridConfig<any>,
-    tcLowerAuditGridConfig: TipGridConfig<any>,
-    deviceApprovalListGridConfig: TipGridConfig<any>,
-    deviceApprovalListGridData: any,
-    isSerialized: boolean,
-    selectedRow: any,
-    password: string,
-    filterLockedUpperLevels: any[],
-    failedOpCodeList: any[],
-    warningMessage: string,
+    tcLowerLevelList: TcLowerLevel[];
+    tcModifiedLowerLevelList: any[];
+    isUpperLevelCommentsChange: boolean;
+    otherFilter: any;
+    sortableObptions3: any;
+    snSetupObj: SnSetupDTO;
+    snPwadmin: SnPwadmin;
+    opStepSub: boolean;
+    tiOnly: boolean;
+    tiMissing: boolean;
+    partNumFilter: string;
+    workOrderMRUValues: any;
+    receiverNumberMRUValues: any;
+    warningMessageYesNo: string;
+    allowShowConfirmRow: boolean;
+    savedEnableConfirmRow: boolean;
+    enableConfirmRow: any;
+    showConfirmRow: any;
+    showUnconfirmRow: boolean;
+    uidLowerEnabled: boolean;
+    uidUpperEnabled: boolean;
+    targetRow: TcLowerLevel;
+    isFromUIConfig: boolean;
+    stateName: string;
+    snParamsDomain: any;
+    gridCanEdit: boolean;
+    userCanEditLower: boolean;
+    selectBOMPartRevContainer: string;
+    tcLowerAuditList: LowerLevelResponseDTO[];
+    nextId: number;
+    upperLevelAuditComments: string;
+    lowerLevelAuditComments: string;
+    tcLowerLevelGridConfig: TipGridConfig<any>;
+    bomPartRevGridConfig: TipGridConfig<any>;
+    confirmRowButtonClicked: boolean;
+    self: any;
+    upperLevelAuditTextArea: any;
+    lowerLevelAuditTextArea: any;
+    upperLevelAuditAttachSettings: any;
+    lowerLevelAuditAttachSettings: any;
+    upperLevelFilterElements: any;
+    lowerLevelEntryElements: any;
+    configurationComplete: any;
+    isScreenViewOnly: any;
+    upperLevelTextArea: any;
+    lowerLevelTextArea: any;
+    upperLevelAttachSettings: any;
+    lowerLevelAttachSettings: any;
+    currentLowerRecord: any;
+    lowerRowData: any;
+    currentLowerRecordOrig: TcLowerLevel;
+    lowerGridResults: any;
+    customEditField: any;
+    oldDataForCancel: any;
+    oldLlSerialNumber: any;
+    evaluatedLowerRecord: TcLowerLevel;
+    isTcLowerUpdated: boolean;
+    latestSnUpperLevel: any;
+    errorMessageKeyValue: string;
+    tcUpperLevelAuditGridConfig: TipGridConfig<any>;
+    tcLowerAuditGridConfig: TipGridConfig<any>;
+    deviceApprovalListGridConfig: TipGridConfig<any>;
+    deviceApprovalListGridData: any;
+    isSerialized: boolean;
+    selectedRow: any;
+    password: string;
+    filterLockedUpperLevels: any[];
+    failedOpCodeList: any[];
+    warningMessage: string;
     modifyTcRecord: any = {};
     itemMasterRec: any = {};
-    partSelectWarnMessage: string,
+    partSelectWarnMessage: string;
     newTcRecord: any = {};
-    currentState: string,
-    ulPartRevFromServer: any,
-    isTraceBomConfirmed: any,
-    specifyUseTraceBom: boolean,
+    currentState: string;
+    ulPartRevFromServer: any;
+    isTraceBomConfirmed: any;
+    specifyUseTraceBom: boolean;
     processReport:any = {};
-    skipValidation: boolean,
-    warningMessageYesNo2: string,
-    softWarningClickYes2: any,
-    softWarningClickNo2: any,
-    forModifyKeyData: boolean,
-    llPartNumberFindFormOpened: boolean,
-    lowerLevelToSet: any,
-    serialAssignListGridData: any,
-    receiverFindFromLowerLevelGrid: boolean,
-    woFindFromLowerLevelGrid: boolean,
-    warningMessage2: string,
-    warningMessageYesNo3: string,
-    snBOMUpperList: any[],
-    showInspectionText: boolean,
-    upperLevelUidForm: any,
-    adminDrawerView: TipQaUiElement[],
+    skipValidation: boolean;
+    warningMessageYesNo2: string;
+    softWarningClickYes2: any;
+    softWarningClickNo2: any;
+    forModifyKeyData: boolean;
+    llPartNumberFindFormOpened: boolean;
+    lowerLevelToSet: any;
+    serialAssignListGridData: any;
+    receiverFindFromLowerLevelGrid: boolean;
+    woFindFromLowerLevelGrid: boolean;
+    warningMessage2: string;
+    warningMessageYesNo3: string;
+    snBOMUpperList: any[];
+    showInspectionText: boolean;
+    upperLevelUidForm: any;
+    adminDrawerView: TipQaUiElement[];
     upperLevelView: TipQaUiElement[] = [],
-    lowerLevelView: TipQaUiElement[],
+    lowerLevelView: TipQaUiElement[];
     lookUpUIElementById: Map<any,any>;
-    customElementData: any,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsUpperLevelView: any,
-    sortableOptionsLowerLevelView: any,
-    receiving: boolean,
-    updating: boolean,
-    movedFromView: string,
+    customElementData: any;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsUpperLevelView: any;
+    sortableOptionsLowerLevelView: any;
+    receiving: boolean;
+    updating: boolean;
+    movedFromView: string;
     operationFindFormParams: {};
-    requiredCustomElementWarningMessage: any,
-    onlyToleranceVal: any,
-    toleranceValidationWarningMessages: any,
-    onlyRequiredVal: any,
-    tcLowerLevelListGridHelper: GridHelper,
-    deviceApprovalListGridGenericName: string,
-    deviceApprovalListGridContainer: string,
-    recordSaved: any,
+    requiredCustomElementWarningMessage: any;
+    onlyToleranceVal: any;
+    toleranceValidationWarningMessages: any;
+    onlyRequiredVal: any;
+    tcLowerLevelListGridHelper: GridHelper;
+    deviceApprovalListGridGenericName: string;
+    deviceApprovalListGridContainer: string;
+    recordSaved: any;
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
     recordLockIsProcessing: boolean = false;
@@ -292,7 +292,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
      @ViewChild('stockRoomLocation', { static: false }) stockRoomLocationField: ElementRef;
      @ViewChild('incompleteOpModalTcDetail') incompleteOpModalTcDetail: ElementRef;
-     incompleteOpCodeGridId: string,
+     incompleteOpCodeGridId: string;
      priorOpNotCompletedMsg: string;
 
      @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -1247,7 +1247,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             superOnContentReady( e );
 
             this.domain.tcLowerLevelListGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -2739,7 +2739,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if ( row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn ) {
-                    this.tcModifiedLowerLevelList.splice( i, 1, row );
+                    this.tcModifiedLowerLevelList.splice( i; 1, row );
                     return;
                 }
             }
@@ -5052,7 +5052,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -5211,7 +5211,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                this.lookUpUIElementById.forEach((value, key) => {
+                this.lookUpUIElementById.forEach((value; key) => {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -5437,7 +5437,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -5801,7 +5801,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     lowerLevel.customElementDataMap[key].numberValue = lowerLevel[key];
                     break;
                 case 'date':
-                    lowerLevel.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key], true);
+                    lowerLevel.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key]; true);
                     break;
                 default:
                     break;
@@ -6059,11 +6059,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
                 if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
                     lowerLevelAttachment.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
-                        attachmentGrp: savedLowerLevel.attachmentGrp,
-                        moduleType:    lowerLevelAttachment.settings.moduleType,
-                        businessUnit:  lowerLevelAttachment.settings.businessUnit,
-                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0;
+                        attachmentGrp: savedLowerLevel.attachmentGrp;
+                        moduleType:    lowerLevelAttachment.settings.moduleType;
+                        businessUnit:  lowerLevelAttachment.settings.businessUnit;
+                        partAssetNum:  savedLowerLevel.llPartNumber;
                         attachBarName: "Lower Level Comments"
                     });
                 }

@@ -36,15 +36,15 @@ export class ProjectFindFormComponent implements AfterViewInit {
     @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
-    projectFindFormCustomStore: CustomStore,
+    projectFindFormCustomStore: CustomStore;
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "project";
     additionalParams: any;

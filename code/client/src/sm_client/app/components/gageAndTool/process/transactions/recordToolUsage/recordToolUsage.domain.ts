@@ -6,17 +6,17 @@ import { DomainInterface } from "../../../../../interfaces/domain.interface";
 })
 
 export class RecordToolUsageDomain implements DomainInterface{
-    recordToolEdited: Boolean,
-    originalGridData: any[],
-    currentRecordIndex: number,
-    currentSelectedRecord: any,
-    workOrder: string,
-    stepOrder: number,
-    subStepOrder: number,
-    toolNumber: string,
-    operationCode: string,
-    oldWorkOrder: string,
-    workOrderMRUValues: string[],
+    recordToolEdited: Boolean;
+    originalGridData: any[];
+    currentRecordIndex: number;
+    currentSelectedRecord: any;
+    workOrder: string;
+    stepOrder: number;
+    subStepOrder: number;
+    toolNumber: string;
+    operationCode: string;
+    oldWorkOrder: string;
+    workOrderMRUValues: string[];
     businessUnit: string;
     
     constructor() {

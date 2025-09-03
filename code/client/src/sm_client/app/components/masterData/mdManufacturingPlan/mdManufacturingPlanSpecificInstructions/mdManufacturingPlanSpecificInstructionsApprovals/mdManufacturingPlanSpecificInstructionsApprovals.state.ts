@@ -6,8 +6,8 @@
 /*
 import { SpecificInstructionApprovalsComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionApprovals/specificInstructionApprovals.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals",
-  url: "/mdmanufacturingplanspecificsnstructionapprovals",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
+  url: "/mdmanufacturingplanspecificsnstructionapprovals";
   component: SpecificInstructionApprovalsComponent
 };
 

@@ -45,7 +45,7 @@ export const routes: Routes = [
           caData: caDataResolver
         },
         data: { 
-          title: 'CA List - By Status',
+          title: 'CA List - By Status';
           breadcrumb: 'List (Status)'
         }
       },

@@ -6,8 +6,8 @@
 /*
 import { NcDiscrepancyComponent } from 'src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.component';
 
-  name: "app.nctypesetup.nctypesetupuiconfig.discrepancy",
-  url: "/discrepancy",
+  name: "app.nctypesetup.nctypesetupuiconfig.discrepancy";
+  url: "/discrepancy";
   component: NcDiscrepancyComponent
 };*/
 

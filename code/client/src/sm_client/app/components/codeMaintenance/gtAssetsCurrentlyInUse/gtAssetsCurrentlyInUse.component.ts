@@ -51,11 +51,11 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         stockRoom?: boolean;
     } = {}
     record: QueryValues = {};
-    supplierMRUValues: string[],
-    siteCodeList: string[],
+    supplierMRUValues: string[];
+    siteCodeList: string[];
     workCenterMRUValues: string[];
 
-    locationFindFormComponent: LocationFindFormComponent,
+    locationFindFormComponent: LocationFindFormComponent;
     reportType: ReportType = {};
     @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.location) {

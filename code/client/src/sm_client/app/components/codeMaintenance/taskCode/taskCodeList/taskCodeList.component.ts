@@ -31,15 +31,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 })
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
 
-    taskCodeListService: TaskCodeListService,
-    taskCodeGridContainer: string,
-    taskCodeListGridGenericName: string,
+    taskCodeListService: TaskCodeListService;
+    taskCodeGridContainer: string;
+    taskCodeListGridGenericName: string;
     taskCodeListGridData: GTaskCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    taskCodeGridConfig: TipGridConfig<any>,
-    taskCodeGridHelper: GridHelper,
-    domain: TaskCodeDomain,
-    taskCodeGridDataSource: any,
+    taskCodeGridConfig: TipGridConfig<any>;
+    taskCodeGridHelper: GridHelper;
+    domain: TaskCodeDomain;
+    taskCodeGridDataSource: any;
     firstLoad: boolean;
 
     constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

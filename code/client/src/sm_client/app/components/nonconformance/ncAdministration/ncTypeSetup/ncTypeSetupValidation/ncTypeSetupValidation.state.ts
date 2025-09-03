@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupValidation } from './ncTypeSetupValidation.component';
 
-  name: "app.nctypesetup.nctypesetupvalidation",
-  url: "/validation",
+  name: "app.nctypesetup.nctypesetupvalidation";
+  url: "/validation";
   component: NcTypeSetupValidation
 };*/
 

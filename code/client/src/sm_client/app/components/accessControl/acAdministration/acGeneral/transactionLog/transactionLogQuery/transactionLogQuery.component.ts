@@ -37,12 +37,12 @@ import { CommonModule } from '@angular/common';
     
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
-    transactionLogQueryService: TransactionLogQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TransactionLogDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    transactionLogQueryService: TransactionLogQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TransactionLogDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     transactionType: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -73,10 +73,10 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
         fillUpFromToDatesIfNull(this.domain.userData, "fromDate", "toDate");
         if (this.validateDates(this.domain.userData.fromDate, this.domain.userData.toDate, '#transactionLogQuery1')) {
             let params : GTransactLogRequestDTO = {
-                loginId: this.domain.userData.loginId,
-                businessUnit: this.userData.businessUnit,
-                fromDate: this.domain.userData.fromDate,
-                toDate: this.domain.userData.toDate,
+                loginId: this.domain.userData.loginId;
+                businessUnit: this.userData.businessUnit;
+                fromDate: this.domain.userData.fromDate;
+                toDate: this.domain.userData.toDate;
                 //fromDate: this.dateTimeConvertion(this.domain.userData.fromDate),
                 //toDate: this.dateTimeConvertion(this.domain.userData.toDate),
                 userType: this.domain.userData.userType

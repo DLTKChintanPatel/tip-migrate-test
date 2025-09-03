@@ -15,21 +15,21 @@ export type ViewDpmResultsDomainEventTypes = DomainEventTypes | '';
   providedIn: 'root'
 })
 export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ViewDpmResultsResponse) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ViewDpmResultsResponse,
+    recordEdited: boolean;
+    currentSelectedRecord: ViewDpmResultsResponse;
     originalGridData: (ViewDpmResultsResponse) [],
-    newRecord: boolean,
-    queryData: any,
-    userData: any,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: any;
+    userData: any;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     accessType: string;
 
     constructor () {
@@ -161,31 +161,31 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
     clearQueryData(){
         this.queryData = {
-            partNumber: "",
-            partGrp: "",
-            operationCode: "",
-            opportunities: null,
-            defects: null,
-            onePointDpm: null,
-            threePointDpm: null,
-            dateCalculatedFrom: null,
-            dateCalculatedTo: null,
-            appliesToAll: false,
-            appliesToIp: false,
+            partNumber: "";
+            partGrp: "";
+            operationCode: "";
+            opportunities: null;
+            defects: null;
+            onePointDpm: null;
+            threePointDpm: null;
+            dateCalculatedFrom: null;
+            dateCalculatedTo: null;
+            appliesToAll: false;
+            appliesToIp: false;
             appliesToSn: true
         };
         this.userData = {
-            partNumber: "",
-            partGrp: "",
-            operationCode: "",
-            opportunities: null,
-            defects: null,
-            onePointDpm: null,
-            threePointDpm: null,
-            dateCalculatedFrom: null,
-            dateCalculatedTo: null,
-            appliesToAll: false,
-            appliesToIp: false,
+            partNumber: "";
+            partGrp: "";
+            operationCode: "";
+            opportunities: null;
+            defects: null;
+            onePointDpm: null;
+            threePointDpm: null;
+            dateCalculatedFrom: null;
+            dateCalculatedTo: null;
+            appliesToAll: false;
+            appliesToIp: false;
             appliesToSn: true
         };
     }

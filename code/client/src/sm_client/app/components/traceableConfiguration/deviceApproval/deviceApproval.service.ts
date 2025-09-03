@@ -54,7 +54,7 @@ export class DeviceApprovalService {
                 "alignment": 'center',
                 "dataField": 'isConfigComplete',
                 "caption": lang['CONFIGURATION_COMPLETE'],
-                dataType: 'boolean',
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
                     return cellvalue;
@@ -64,7 +64,7 @@ export class DeviceApprovalService {
                 "alignment": 'center',
                 "dataField": 'deviceApproved',
                 "caption": lang['DEVICE_APPROVED'],
-                dataType: 'boolean',
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
                     return cellvalue;

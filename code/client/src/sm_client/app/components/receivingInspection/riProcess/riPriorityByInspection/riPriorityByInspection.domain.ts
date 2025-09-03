@@ -16,20 +16,20 @@ export type RiPriorityByInspectionDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityByInspDTO, RiPriorityByInspectionDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RiPriorityByInspDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RiPriorityByInspDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RiPriorityByInspDTO;
     originalGridData: (RiPriorityByInspDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -50,11 +50,11 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -161,11 +161,11 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

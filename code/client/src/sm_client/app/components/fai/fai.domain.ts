@@ -26,24 +26,24 @@ export interface FaiDTOExtendedType extends Omit<FaiDTO, modifiedType> {
     providedIn: 'root'
 })
 export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implements DomainInterface {
-    userData: any,
-    userCanEdit: boolean,
-    userViewOnly: boolean,
-    recAreActive: boolean,
-    isNewRecord: boolean,
-    opCodeRequired: boolean,
+    userData: any;
+    userCanEdit: boolean;
+    userViewOnly: boolean;
+    recAreActive: boolean;
+    isNewRecord: boolean;
+    opCodeRequired: boolean;
     currentModified: boolean;
 
-    mapSource: DataSource,
-    selectedRow: FaiDTO,
-    faiListData: FaiDTO[],
-    faiListIdx: number,
-    currentRecord: FaiDTOExtendedType,
-    gridResults: FaiDTO[],
-    ipTypes: IpType[],
+    mapSource: DataSource;
+    selectedRow: FaiDTO;
+    faiListData: FaiDTO[];
+    faiListIdx: number;
+    currentRecord: FaiDTOExtendedType;
+    gridResults: FaiDTO[];
+    ipTypes: IpType[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
-    allAttachmentBarSettings: TipAttachmentBarComponent[],
-    ipPwadmin: IpPwadmin,
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    ipPwadmin: IpPwadmin;
     ipSetup: IpSetup;
 
     lookUpParams: any = {

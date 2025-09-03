@@ -6,8 +6,8 @@
 /*
 import { FmeClosureComponent } from "src/sm_client/app/components/failureModeEffects/fmeClosure/fmeClosure.component";
 
-  name: "app.fmetype.fmetypeuiconfig.fmeclosure",
-  url: "/fmeclosure",
+  name: "app.fmetype.fmetypeuiconfig.fmeclosure";
+  url: "/fmeclosure";
   component: FmeClosureComponent
 };
 */

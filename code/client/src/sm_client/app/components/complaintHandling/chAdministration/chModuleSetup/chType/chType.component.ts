@@ -31,9 +31,9 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    goingToStateParam: StateTransitionInfo["goingToStateParams"],
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    goingToStateParam: StateTransitionInfo["goingToStateParams"];
     hasSavedAttachmentBars: boolean;
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;

@@ -18,8 +18,8 @@ import { GtTypeService } from '../gtType.service';
         DxHtmlEditorModule,        FormsModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
-    domain: GtTypeDomain,
-    screenIsViewOnly: boolean,
+    domain: GtTypeDomain;
+    screenIsViewOnly: boolean;
     validationTypes: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     cdbOptions: { id: string; name: string; }[];

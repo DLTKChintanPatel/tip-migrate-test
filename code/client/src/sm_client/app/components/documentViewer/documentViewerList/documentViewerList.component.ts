@@ -29,9 +29,9 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 type DmDocumentDownloadRequestDTO = {
-    dmsn: number,
-    docRev: string,
-    fileName: string,
+    dmsn: number;
+    docRev: string;
+    fileName: string;
     businessUnit: string
 }
 @Component({
@@ -52,21 +52,21 @@ type DmDocumentDownloadRequestDTO = {
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    documentViewerListService: DocumentViewerListService,
-    domain: DocumentViewerDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any[],
+    documentViewerListService: DocumentViewerListService;
+    domain: DocumentViewerDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
     chartWidth: string = "col-md-12",
     pageWidth: string = "hide",
     showChartView: string = "T",
     treeView: boolean = true,
-    dmType: DmType,
-    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO,
-    dmTreeGridList: DocumentFamilyTreeView[],
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
-    dmNodeView: DocumentFamilyNodeView,
+    dmType: DmType;
+    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO;
+    dmTreeGridList: DocumentFamilyTreeView[];
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
+    dmNodeView: DocumentFamilyNodeView;
     treeViewListGridContainer: string = "treeViewListGridContainer",
     isUnauthorizedDmViewer: boolean = false,
     dmViewerGridConfigString: string;

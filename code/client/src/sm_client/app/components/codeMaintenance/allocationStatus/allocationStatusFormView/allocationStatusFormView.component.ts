@@ -35,23 +35,23 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    allocationStatusFormViewService: AllocationStatusFormViewService,
-    angularDataService: AngularDataService,
-    domain: AllocationStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAllocationStatusRecord: any,
-    record: any,
-    vari: any[],
+    allocationStatusFormViewService: AllocationStatusFormViewService;
+    angularDataService: AngularDataService;
+    domain: AllocationStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAllocationStatusRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
     reasonCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_CONTAINER;
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
-    reasonCodeGridConfig: TipGridConfig<any>,
-    reasonCodeGridHelper: GridHelper,
+    reasonCodeGridConfig: TipGridConfig<any>;
+    reasonCodeGridHelper: GridHelper;
     reasonCodeGridData: TCMAllocationStatusReasonCode[] = [];
-	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[],
+	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[];
 	reasonCodeModified: boolean = false;
-	selectedReasonCodeRecord: TCMAllocationStatusReasonCode,
+	selectedReasonCodeRecord: TCMAllocationStatusReasonCode;
     selectedDataIndex: number;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

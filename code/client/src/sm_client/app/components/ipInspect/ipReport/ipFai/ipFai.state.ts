@@ -6,8 +6,8 @@
 /*
 import {IpFai} from './ipFai.component';
 
-  name: "app.ipfai",
-  url: "/ipfai",
+  name: "app.ipfai";
+  url: "/ipfai";
   component: IpFai,
   abstract: false
 };*/

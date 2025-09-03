@@ -6,8 +6,8 @@
 /*
 import { CaTypeUiConfig } from "./caTypeUiConfig.component";
 
-  name: "app.catype.catypeuiconfig",
-  url: "/catypeuiconfig",
+  name: "app.catype.catypeuiconfig";
+  url: "/catypeuiconfig";
   component: CaTypeUiConfig,
   abstract: true
 };*/

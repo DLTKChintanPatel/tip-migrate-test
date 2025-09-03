@@ -6,8 +6,8 @@
 /*
 import { DataManagerComponent } from "./dataManager.component";
 
-  name: "app.dashboarddataManager",
-  url: "/dataManager",
+  name: "app.dashboarddataManager";
+  url: "/dataManager";
   component: DataManagerComponent
 };*/
 

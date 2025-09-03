@@ -14,156 +14,156 @@ export class CheckInTransactionFromSupplierService {
     getTreeListColumns(lang: Map<string, string>): Array<TipTreeListColumn> {
         let columns: Array<TipTreeListColumn> = [
             {
-                alignment: 'left',
-                dataField: 'toolNum',
+                alignment: 'left';
+                dataField: 'toolNum';
                 caption: lang['ASSET_NUMBER']
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
+                alignment: 'center';
+                dataField: 'toolNumDesc';
                 caption: lang['DESCRIPTION']
             },
             {
-                alignment: 'center',
-                dataField: 'testStationNum',
+                alignment: 'center';
+                dataField: 'testStationNum';
                 caption: lang['TEST_STATION_NUMBER']
             },
             {
-                alignment: 'center',
+                alignment: 'center';
                 dataField!: 'outLocation', // vend use only;
                 caption: lang['OUT_STOCK_ROOM_LOCATION']
             },
             {
-                alignment: 'center',
-                dataField: 'vnumber',
+                alignment: 'center';
+                dataField: 'vnumber';
                 caption: lang['SUPPLIER']
             },
             {
-                alignment: 'center',
-                dataField: 'vname',
+                alignment: 'center';
+                dataField: 'vname';
                 caption: lang['SUPPLIER_NAME']
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
+                alignment: 'center';
+                dataField: 'siteCode';
                 caption: lang['SITE_CODE']
             },
             {
-                alignment: 'center',
+                alignment: 'center';
                 dataField!: 'shipperNumber', // vend use only;
                 caption: lang['SHIPPER_NUMBER']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
+                alignment: 'center';
+                dataType: 'date';
                 dataField!: 'shipperDate', // vend use only;
                 caption: lang['DATE_OF_SHIPPER_DOCUMENT']
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang['PART_NUMBER']
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
+                alignment: 'center';
+                dataField: 'partDesc';
                 caption: lang['PART_DESCRIPTION']
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
+                alignment: 'center';
+                dataField: 'partRevision';
                 caption: lang['PART_REVISION']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'lastCalDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'lastCalDate';
                 caption: lang['DATE_LAST_CALIBRATED']
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
+                alignment: 'center';
+                dataField: 'poNumber';
                 caption: lang['PO_NUMBER']
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
+                alignment: 'center';
+                dataField: 'lineNumber';
                 caption: lang['PO_LINE_NUMBER']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dueDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'dueDate';
                 caption: lang['DATE_OF_EXPECTED_RETURN']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
+                alignment: 'center';
+                dataType: 'date';
                 dataField!: 'outDate', // vend use only;
                 caption: lang['DATE_SENT']
             },
             {
-                alignment: 'center',
+                alignment: 'center';
                 dataField!: 'outStockRoom', // vend use only;
                 caption: lang['OUT_STOCK_ROOM']
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
+                alignment: 'center';
+                dataField: 'certificateNum';
                 caption: lang['CERTIFICATION_NUMBER']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'calDueDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'calDueDate';
                 caption: lang['DATE_NEXT_CALIBRATION_DUE']
             },
             {
-                alignment: 'center',
-                dataField: 'contractAuthDoc',
+                alignment: 'center';
+                dataField: 'contractAuthDoc';
                 caption: lang['AUTHORIZING_DOCUMENT_NUMBER']
             },
             {
-                alignment: 'center',
-                dataField: 'location',
+                alignment: 'center';
+                dataField: 'location';
                 caption: lang['IN_STOCK_ROOM_LOCATION']
             },
             {
-                alignment: 'center',
-                dataField: 'calibrationCost',
+                alignment: 'center';
+                dataField: 'calibrationCost';
                 caption: lang['CALIBRATION_COST']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'contractAuthDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'contractAuthDate';
                 caption: lang['DATE_OF_AUTHORIZING_DOCUMENT']
             },
             {
-                alignment: 'center',
-                dataField: 'maintenanceDetailsUpdated',
+                alignment: 'center';
+                dataField: 'maintenanceDetailsUpdated';
                 caption: lang['MAINTENANCE_DETAILS_UPDATED']
             },
             {
-                alignment: 'center',
-                dataField: 'maintenanceDetailsNeeded',
-                dataType: 'boolean',
+                alignment: 'center';
+                dataField: 'maintenanceDetailsNeeded';
+                dataType: 'boolean';
                 caption: lang['MAINTENANCE_DETAILS_NEEDED']
             },
             {
-                alignment: 'center',
-                dataField: 'gtStatusCode',
+                alignment: 'center';
+                dataField: 'gtStatusCode';
                 caption: lang['ASSET_STATUS']
             },
             {
-                alignment: 'center',
-                dataType: 'date',
+                alignment: 'center';
+                dataType: 'date';
                 dataField!: 'inDateCompleted', // vend use only;
                 caption: lang['DATE_CALIBRATION_COMPLETED']
             },
             {
-                alignment: 'center',
-                dataField: '???',
+                alignment: 'center';
+                dataField: '???';
                 caption: lang['IS_DATE_CALIBRATION_COMPLETED_CHANGED']
             }];
         return columns;

@@ -6,8 +6,8 @@
 /*
 import { DayOfWeek } from './dayOfWeek.component';
 
-    name: 'app.dayofweek',
-    url: '/dayofweek',
+    name: 'app.dayofweek';
+    url: '/dayofweek';
     component: DayOfWeek
 };*/
 

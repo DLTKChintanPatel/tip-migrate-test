@@ -53,43 +53,43 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gdtPrimaryList: string[],
-    getValue: any,
-    critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt,
-    numberRowsPerPiece: boolean,
-    toolNumberBtnDisable: stringToBoolean,
-    searchOnAssetType: string,
-    searchOnAssetNumber: boolean,
-    searchOnAssetFamily: boolean,
-    requiredToolsEdit: boolean,
-    customEditField: GtCritRequiredTools,
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGridConfig: TipGridConfig<any>,
-    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    angularDataService: AngularDataService,
-    isDataModified: boolean,
-    qtyTypeList: string[],
-    assetRecordType: string,
+    gdtPrimaryList: string[];
+    getValue: any;
+    critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
+    numberRowsPerPiece: boolean;
+    toolNumberBtnDisable: stringToBoolean;
+    searchOnAssetType: string;
+    searchOnAssetNumber: boolean;
+    searchOnAssetFamily: boolean;
+    requiredToolsEdit: boolean;
+    customEditField: GtCritRequiredTools;
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGridConfig: TipGridConfig<any>;
+    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    angularDataService: AngularDataService;
+    isDataModified: boolean;
+    qtyTypeList: string[];
+    assetRecordType: string;
     reToolsEditRowIndex: number;
     @ViewChild('requiredToolsGrid') dataGrid: GridComponent;
     @ViewChild('specificCalibrationHistoryGrid') historyGrid: GridComponent;
-    dataLoading: boolean,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    auditTextAttachSettings: TipAttachmentSettings,
-    preloadQtyType: boolean,
-    toleranceControlDisable: boolean,
-    measurementReqDisable: boolean,
-    measurementShowDisable: boolean,
-    critDate: Date,
-    isToolNumberDisable: boolean,
-    isScreenReadOnly: boolean,
-    specificCalibrationHistoryListGridConfig: TipGridConfig<any>,
-    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[],
-    classCodeList: GClassCode[],
+    dataLoading: boolean;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    auditTextAttachSettings: TipAttachmentSettings;
+    preloadQtyType: boolean;
+    toleranceControlDisable: boolean;
+    measurementReqDisable: boolean;
+    measurementShowDisable: boolean;
+    critDate: Date;
+    isToolNumberDisable: boolean;
+    isScreenReadOnly: boolean;
+    specificCalibrationHistoryListGridConfig: TipGridConfig<any>;
+    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[];
+    classCodeList: GClassCode[];
     historyGridHelper: GridHelper;
     @ViewChild('memoTextContainer') memoTextContainerComponent: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainerComponent: DxHtmlEditorComponent;
@@ -98,28 +98,28 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     @ViewChild('dmTemplateToolbar') dmTemplateAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('instructionsAttachmentToolbar') instructionsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('auditTextAttachmentToolbar') auditTextAttachmentComponent: TipAttachmentBarComponent;
-    specMinDisable: boolean,
-    specMaxDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
-    targetDisable: boolean,
-    auditMemoText: string,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
-    inspectionLevelDesc: string,
-    okExecute: string,
-    expanded: boolean,
+    specMinDisable: boolean;
+    specMaxDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
+    targetDisable: boolean;
+    auditMemoText: string;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
+    okExecute: string;
+    expanded: boolean;
     htmlEditor: dxHtmlEditor;
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    skillLevelList: GInspSkillLevel[],
-    defectLocationList: GDefectLocation[],
-    methodList: GSamplePlans[],
-    levelList: GSampleLevels[],
-    classCodeElementArrayList: string[],
-    skillLevelElementArrayList: string[],
+    skillLevelList: GInspSkillLevel[];
+    defectLocationList: GDefectLocation[];
+    methodList: GSamplePlans[];
+    levelList: GSampleLevels[];
+    classCodeElementArrayList: string[];
+    skillLevelElementArrayList: string[];
     isRequired: boolean;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(component: PartNumberFindFormComponent) {
@@ -692,7 +692,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    getFieldValue ( fieldName: string, value: any, indexField: string, listOfObjects: any[] ): any {
+    getFieldValue ( fieldName: string; value: any, indexField: string, listOfObjects: any[] ): any {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

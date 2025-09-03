@@ -6,8 +6,8 @@
 /*
 import {TmRoomSetupList} from './tmRoomSetupList.component';
 
-  name: "app.codemaintenance.tmroomsetup.tmroomsetuplist",
-  url: "/tmroomsetuplist",
+  name: "app.codemaintenance.tmroomsetup.tmroomsetuplist";
+  url: "/tmroomsetuplist";
   component: TmRoomSetupList
 };*/
 

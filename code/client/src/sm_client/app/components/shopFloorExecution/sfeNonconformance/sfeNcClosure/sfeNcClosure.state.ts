@@ -6,8 +6,8 @@
 /*
 import { NcClosureComponent } from "../../../nonconformance/ncClosure/ncClosure.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfencclosure',
-  url:  '/sfencclosure',
+  name: 'app.shopfloorexecution.sfenonconformance.sfencclosure';
+  url:  '/sfencclosure';
   component: NcClosureComponent
 };*/
 

@@ -47,74 +47,74 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
-    riDefaultCriteriaService: RiDefaultCriteriaService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiDefaultCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riDefaultCriteriaService: RiDefaultCriteriaService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiDefaultCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    recordEdited: boolean,
-    dataLoading: boolean,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    accountabilityValues: LabelValueType,
-    oldMethod: string,
-    oldClassification: string,
-    critDate: Date,
-    dateExpires: Date,
-    dateApproved: Date,
-    dateCompleted: Date,
-    dateNextLoad: Date,
-    hostLastImportDate: Date,
-    okExecute: string,
-    instructionMemoText: string,
-    skillLevelElementArrayList: LabelValueType,
-    skillLevelList: GInspSkillLevel[],
-    classCodeElementArrayList: LabelValueType,
-    defectLocationList: GDefectLocation[],
-    defectLocationElementArrayList: LabelValueType,
-    methodList: GSamplePlans[],
-    methodElementArrayList: LabelValueType,
-    levelList: GSampleLevels[],
-    inspectionLevelList: LabelValueType,
+    recordEdited: boolean;
+    dataLoading: boolean;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    accountabilityValues: LabelValueType;
+    oldMethod: string;
+    oldClassification: string;
+    critDate: Date;
+    dateExpires: Date;
+    dateApproved: Date;
+    dateCompleted: Date;
+    dateNextLoad: Date;
+    hostLastImportDate: Date;
+    okExecute: string;
+    instructionMemoText: string;
+    skillLevelElementArrayList: LabelValueType;
+    skillLevelList: GInspSkillLevel[];
+    classCodeElementArrayList: LabelValueType;
+    defectLocationList: GDefectLocation[];
+    defectLocationElementArrayList: LabelValueType;
+    methodList: GSamplePlans[];
+    methodElementArrayList: LabelValueType;
+    levelList: GSampleLevels[];
+    inspectionLevelList: LabelValueType;
     aqlArrayList: {
         "aql"?!: number;
         "order"?!: number;
     }[];
-    aqlDisable: boolean,
-    inspectionLevelDisable: boolean,
-    percentageQtyDisable: boolean,
-    aql: number,
-    percentQtyDisable: boolean,
-    measurementReqDisable: boolean,
-    specMinDisable: boolean,
-    specMaxDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
-    targetDisable: boolean,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
-    inspectionLevelDesc: string,
-    riDefaultCriteriaHistoryList: ExtendedRiCriteria[],
-    htmlEditor: any,
-    drawRedBorder: boolean,
-    expanded: boolean,
-    toleranceControlDisable: boolean,
-    critRecord: ExtendedRiCriteria,
+    aqlDisable: boolean;
+    inspectionLevelDisable: boolean;
+    percentageQtyDisable: boolean;
+    aql: number;
+    percentQtyDisable: boolean;
+    measurementReqDisable: boolean;
+    specMinDisable: boolean;
+    specMaxDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
+    targetDisable: boolean;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
+    riDefaultCriteriaHistoryList: ExtendedRiCriteria[];
+    htmlEditor: any;
+    drawRedBorder: boolean;
+    expanded: boolean;
+    toleranceControlDisable: boolean;
+    critRecord: ExtendedRiCriteria;
     classCodeList: GClassCode[];
     @ViewChild('criteriaAuditTrailModal', { static: false }) auditTrailElement: ElementRef;
     @ViewChild("instAttachment") instAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateToolbar") dmTemplateToolBar: TipAttachmentBarComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riDefaultCriteriaHistoryListGridContainer: string,
-    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>,
-    riDefaultCriteriaHistoryListGenericName: string,
-    riDefaultCriteriaHistoryGridHelper: GridHelper,
+    riDefaultCriteriaHistoryListGridContainer: string;
+    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>;
+    riDefaultCriteriaHistoryListGenericName: string;
+    riDefaultCriteriaHistoryGridHelper: GridHelper;
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
         riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
@@ -516,8 +516,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -536,7 +535,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
-            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
+            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode"; this.critRecord.classification, "classification", this.classCodeList)) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);

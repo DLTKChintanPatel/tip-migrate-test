@@ -33,18 +33,18 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
-    tmSkillLevelService: TmSkillLevelService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmSkillLevelService: TmSkillLevelService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     skillLevelHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    domain: TmSkillLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: TmSkillLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild('skillLevelAuditTrailGrid') skillLevelHistoryDataGrid: GridComponent;
-    skillLevelHistoryListGridConfig: TipGridConfig<GInspSkillLevelAudit>,
+    skillLevelHistoryListGridConfig: TipGridConfig<GInspSkillLevelAudit>;
     skillLevelHistoryGridListHelper: GridHelper;
 
     constructor(tmSkillLevelService: TmSkillLevelService,

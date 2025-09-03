@@ -6,8 +6,8 @@
 /*
 import { ChApprovalsComponent } from "./chApprovals.component";
 
-    name: 'app.complainthandling.chapprovals',
-    url: '/chapprovals',
+    name: 'app.complainthandling.chapprovals';
+    url: '/chapprovals';
     component: ChApprovalsComponent,
     params: {
         "canAutoProcess": null

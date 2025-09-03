@@ -73,26 +73,26 @@ interface TcmInventoryExtenedType extends TcmInventory {
     ]    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    memoEdited: boolean,
-    memoText: string,
-    poNumChanged: boolean,
-    receiverNumberList: RiRecord[],
-    gtLocationList: GtLocationResponseDTO[],
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    storageLocMRUValues: string[],
-    initContainerQtyFromModal: number,
-    prevInitialContainerQty: number,
-    inventoryMasterAttachSettings: TipAttachmentSettings,
-    prevMemoText: string,
-    inventoryList: TcmInventoryExtenedType[],
-    locationList: string[],
-    locationCodeEdited: boolean,
-    previousLocation: string,
-    shelfLifeCalcDateType: string,
-    reasonForAdjustmentText: string,
-    adjustmentQty: number,
-    newRemainingContainerQty: number,
+    memoEdited: boolean;
+    memoText: string;
+    poNumChanged: boolean;
+    receiverNumberList: RiRecord[];
+    gtLocationList: GtLocationResponseDTO[];
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    storageLocMRUValues: string[];
+    initContainerQtyFromModal: number;
+    prevInitialContainerQty: number;
+    inventoryMasterAttachSettings: TipAttachmentSettings;
+    prevMemoText: string;
+    inventoryList: TcmInventoryExtenedType[];
+    locationList: string[];
+    locationCodeEdited: boolean;
+    previousLocation: string;
+    shelfLifeCalcDateType: string;
+    reasonForAdjustmentText: string;
+    adjustmentQty: number;
+    newRemainingContainerQty: number;
     updateRemQtyFromAdjustModal: boolean = false;
 	isCommentModified: boolean;
 
@@ -327,7 +327,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });
@@ -1693,12 +1693,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
             for (let inventory of inventoryList) {
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    attachmentGrp: inventory.attachmentGrp ?? 0,
-                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp,
-                    moduleType: this.inventoryMasterAttachmentComponent.settings.moduleType,
-                    businessUnit: this.inventoryMasterAttachmentComponent.settings.businessUnit,
-                    seqSuppNum: inventory.inventoryItemNumber,
-                    partAssetNum: inventory.partNumber,
+                    attachmentGrp: inventory.attachmentGrp ?? 0;
+                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp;
+                    moduleType: this.inventoryMasterAttachmentComponent.settings.moduleType;
+                    businessUnit: this.inventoryMasterAttachmentComponent.settings.businessUnit;
+                    seqSuppNum: inventory.inventoryItemNumber;
+                    partAssetNum: inventory.partNumber;
                     attachBarName: "Inventory Master Comments"
                 });
             }

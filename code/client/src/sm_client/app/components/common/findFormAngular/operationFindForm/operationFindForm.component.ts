@@ -38,19 +38,19 @@ export class OperationFindFormComponent implements OnInit {
     @Input() lookupParams: any = {};
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
-    findForm: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findForm: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GOperation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(FindFormSaveQueryComponent) saveQueryFindForm : FindFormSaveQueryComponent;
 
-    ocMRU: string[],
-    methodTypes: any[],
-    setupDone: boolean,
-    fixedPlanNumber: boolean,
+    ocMRU: string[];
+    methodTypes: any[];
+    setupDone: boolean;
+    fixedPlanNumber: boolean;
     disableAllAppliesToFields: boolean;
     fixedAppliesTo?: boolean;
     @ViewChild(MfgPlanFindFormComponent ) mfgPlanFindFormComponent  : MfgPlanFindFormComponent ;

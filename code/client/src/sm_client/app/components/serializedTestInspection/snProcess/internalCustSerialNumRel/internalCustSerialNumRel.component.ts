@@ -25,7 +25,7 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
     ]
 })
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
-    domain: InternalCustSerialNumRelDomain,
+    domain: InternalCustSerialNumRelDomain;
     internalcustserialnumrelservice: InternalCustSerialNumRelService;
     constructor ( internalcustserialnumreldomain: InternalCustSerialNumRelDomain, internalcustserialnumrelservice: InternalCustSerialNumRelService, public tipSharedService: TipSharedService ) {
         super( 'InternalCustSerialNumRel', internalcustserialnumreldomain, tipSharedService );

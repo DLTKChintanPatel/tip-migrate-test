@@ -6,8 +6,8 @@
 /*
 import {CaVoid} from './caVoid.component';
 
-  name: "app.cavoid",
-  url: "/cavoid",
+  name: "app.cavoid";
+  url: "/cavoid";
   component: CaVoid,
   abstract: true
 };*/

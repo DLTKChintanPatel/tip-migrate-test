@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.component";
 
-    name: "app.ipglobalparams.ipglobalparamsautosampling",
-    url: "/ipglobalparamsautosampling",
+    name: "app.ipglobalparams.ipglobalparamsautosampling";
+    url: "/ipglobalparamsautosampling";
     component: IpGlobalParamsAutoSampling
   };*/
 

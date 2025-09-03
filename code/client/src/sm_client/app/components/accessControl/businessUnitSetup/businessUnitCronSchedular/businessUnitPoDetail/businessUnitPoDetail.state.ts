@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitPoDetailComponent } from "./businessUnitPoDetail.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail',
-    url: '/businessunitpodetail',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail';
+    url: '/businessunitpodetail';
     component: BusinessUnitPoDetailComponent,
     abstract: true
 }*/

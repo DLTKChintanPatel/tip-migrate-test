@@ -29,8 +29,8 @@ export class DetectionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FmeDetectionControl[]>();
     multiSelect: boolean = false;
-    findFormData: DetectionControlFindFormType,
-    userData: any,
+    findFormData: DetectionControlFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<FmeDetectionControl> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

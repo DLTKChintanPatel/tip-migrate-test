@@ -16,22 +16,22 @@ export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDT
   providedIn: 'root'
 })
 export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrApprovalGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RecordType, ChPersonOrApprovalGroupDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RecordType) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RecordType,
+    recordEdited: boolean;
+    currentSelectedRecord: RecordType;
     originalGridData: (RecordType) [],
-    userData: QueryType,
-    queryData: QueryType,
-    businessUnit: string,
-    newRecord: boolean,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    queryScreen: string,
+    userData: QueryType;
+    queryData: QueryType;
+    businessUnit: string;
+    newRecord: boolean;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    queryScreen: string;
     queriedScreen: string;
 
     constructor () {
@@ -200,7 +200,7 @@ type ApprovalGroupType = {
 }
 
 type QueryType = {
-    person: PersonType,
-    approvalGroup: ApprovalGroupType,
+    person: PersonType;
+    approvalGroup: ApprovalGroupType;
     usingChildren: boolean;
 }

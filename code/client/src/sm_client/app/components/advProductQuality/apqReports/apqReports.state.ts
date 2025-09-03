@@ -9,8 +9,8 @@ import { ApqReports } from "./apqReports.component";
 // MIGRATION: UI-Router state converted to Angular Router - see routing module
 /* export const apqReportsState : Ng2StateDeclaration = {
     //* Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js //
-    name: 'app.apqreports',
-    url: '/apqreports',
+    name: 'app.apqreports';
+    url: '/apqreports';
     component: ApqReports
 }// */
 

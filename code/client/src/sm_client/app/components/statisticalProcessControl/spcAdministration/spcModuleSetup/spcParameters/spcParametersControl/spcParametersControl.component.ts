@@ -20,7 +20,7 @@ import {
     ]    
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
-    domain: SpcParametersDomain,
+    domain: SpcParametersDomain;
     loginIdFor: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
 

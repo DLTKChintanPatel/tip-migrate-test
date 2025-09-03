@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class ApqEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    apqEscalationService: ApqEscalationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ApqEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    apqEscalationService: ApqEscalationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ApqEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

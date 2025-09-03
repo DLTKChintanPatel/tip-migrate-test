@@ -39,23 +39,23 @@ import { NcTaskPlanTemplateLower } from 'src/sm_client/app/common/dataservice/do
 export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<TaskPlanTemplateForNcTypeDTO, NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupTaskPlanTemplateService,
-    selectedRelationIndex: number,
-    selectedRelation: TaskPlanTemplateForNcTypeDTO,
-    selectedRelationOriginalData: TaskPlanTemplateForNcTypeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: TaskPlanTemplateForNcTypeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<TaskPlanTemplateForNcTypeDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateLowerGridContainer: string,
-    ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupTaskPlanTemplateService;
+    selectedRelationIndex: number;
+    selectedRelation: TaskPlanTemplateForNcTypeDTO;
+    selectedRelationOriginalData: TaskPlanTemplateForNcTypeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: TaskPlanTemplateForNcTypeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<TaskPlanTemplateForNcTypeDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateLowerGridContainer: string;
+    ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
     ncTaskTemplateCodeText : string,
     warningMessOkAction: Function;
     @ViewChild("ncTypeSetupTaskPlanTemplateGrid") dataGrid: GridComponent;
@@ -66,12 +66,12 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     @ViewChild("ncTypeTaskPlanTemplateUpperGrid") ncTypeTaskPlanTemplateUpperGrid: GridComponent;
     @ViewChild("ncTypeTaskPlanTemplateLowerGrid") ncTypeTaskPlanTemplateLowerGrid: GridComponent;
 
-    warningMessage: string,
-    taskPlanTemplateLookupKey: any,
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
-    taskPlanTemplateUpper: NcTaskPlanTemplateUpper,
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>,
+    warningMessage: string;
+    taskPlanTemplateLookupKey: any;
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
+    taskPlanTemplateUpper: NcTaskPlanTemplateUpper;
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>;
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
 
     constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, private router: Router) {
@@ -278,7 +278,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].disposition) {
                 this.warningMessage = this.vari[0].INVALID_DISPOSITION;
-                this.setDelayEditCell(i, 'disposition');
+                this.setDelayEditCell(i; 'disposition');
                 showModal(this.warningMessageModal.nativeElement);
                 error = true;
                 break;
@@ -292,7 +292,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         }
         if (!error) {
             for (let i = 0; i < this.gridData.length && !error; i++) {
-                for (let j = 0, j!=i && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+                for (let j = 0; j!=i && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].disposition == this.gridData[i].disposition && this.gridData[j].templateName == this.gridData[i].templateName) {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD;
                         this.setDelayEditCell(i, 'disposition');
@@ -312,7 +312,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         for (let i = 0; i < rows.length; i++) {
             if (rows[i].ncTypeTaskPlanTemplatePk === ncTypeTaskPlanTemplatePk) {
                 this.warningMessOkAction = () => {
-                    this.dataGrid.getGridInstance().editCell(i, dataField);
+                    this.dataGrid.getGridInstance().editCell(i; dataField);
                 };
             }
         }

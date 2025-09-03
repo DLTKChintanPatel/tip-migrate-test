@@ -7,8 +7,8 @@
 'use strict';
 import { WOListComponent } from "./woList.component";
 
-  name: "app.masterdata.mdworkorder.wolist",
-  url: "/wolist",
+  name: "app.masterdata.mdworkorder.wolist";
+  url: "/wolist";
   component: WOListComponent
 };*/
 

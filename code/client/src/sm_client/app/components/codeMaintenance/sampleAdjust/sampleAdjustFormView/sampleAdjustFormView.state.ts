@@ -6,8 +6,8 @@
 /*
 import {SampleAdjustFormView} from './sampleAdjustFormView.component';
 
-  name: "app.codemaintenance.sampleadjust.sampleadjustformview",
-  url: "/sampleadjustformview",
+  name: "app.codemaintenance.sampleadjust.sampleadjustformview";
+  url: "/sampleadjustformview";
   component: SampleAdjustFormView
 };*/
 

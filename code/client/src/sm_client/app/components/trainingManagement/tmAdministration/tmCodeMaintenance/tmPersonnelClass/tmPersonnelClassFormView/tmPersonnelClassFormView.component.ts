@@ -22,15 +22,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]    
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
-    tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
-    domain: TmPersonnelClassDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: TmPersonnelClass,
-    vari: any[],
-    readOnly: boolean,
-    segmentRecord: any,
-    viewOnly: boolean,
+    tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
+    domain: TmPersonnelClassDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: TmPersonnelClass;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
     dataChanged: boolean;
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -89,9 +89,9 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
 
     getNewTmPersonnelClassRecord(): TmPersonnelClass {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            personnelClass: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            personnelClass: "";
             personnelClassDesc: ""
         }
     }

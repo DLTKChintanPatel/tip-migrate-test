@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeList extends CauseCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    causeCodeListService: CauseCodeListService,
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridDataResults: any[],
-    domain: CauseCodeDomain,
-    gridListConfig: TipGridConfig<any>,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    causeCodeRowData: any,
-    vari: any[],
-    causeCodeGridHelper: GridHelper,
+    causeCodeListService: CauseCodeListService;
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridDataResults: any[];
+    domain: CauseCodeDomain;
+    gridListConfig: TipGridConfig<any>;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    causeCodeRowData: any;
+    vari: any[];
+    causeCodeGridHelper: GridHelper;
     causeCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -126,7 +126,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
             e.component.beginUpdate();
             superOnContentReady(e);
             this.causeCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.causeCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

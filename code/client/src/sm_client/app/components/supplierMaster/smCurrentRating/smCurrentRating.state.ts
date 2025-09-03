@@ -6,8 +6,8 @@
 /*
 import { SmCurrentRatingComponent } from "./smCurrentRating.component";
 
-    name: "app.suppliermaster.smcurrentrating",
-    url: "/smcurrentrating",
+    name: "app.suppliermaster.smcurrentrating";
+    url: "/smcurrentrating";
     component: SmCurrentRatingComponent
   };*/
 

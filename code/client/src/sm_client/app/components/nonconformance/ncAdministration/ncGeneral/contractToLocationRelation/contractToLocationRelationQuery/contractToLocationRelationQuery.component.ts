@@ -30,11 +30,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
-    contractToLocationRelationQueryService: ContractToLocationRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ContractToLocationRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ContractToLocationRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -63,8 +63,8 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract: this.domain.userData.contract,
-            businessUnit: this.userData.businessUnit,
+            contract: this.domain.userData.contract;
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         }
 

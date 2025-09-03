@@ -16,7 +16,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
   selector: 'tip-popup-ui-elements',
   templateUrl: './tip-popup-ui-elements.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
-    name: string,
+    name: string;
     vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;

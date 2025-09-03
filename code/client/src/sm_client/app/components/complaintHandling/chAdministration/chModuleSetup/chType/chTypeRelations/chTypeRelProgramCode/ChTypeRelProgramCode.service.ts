@@ -38,9 +38,9 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelProgramCodeGrid1',
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang['PROGRAM_CODE'],
+                alignment: 'center';
+                dataField: 'programCode';
+                caption: lang['PROGRAM_CODE'];
                 "cellTemplate": "programCodeViewTemplate",
                 "editCellTemplate": "programCodeEditTemplate",
                 "validationRules": [,
@@ -51,26 +51,26 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
             },
             {
 				"id": 'ChTypeRelProgramCodeGrid2',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProgramCodeGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProgramCodeGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

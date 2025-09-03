@@ -7,8 +7,8 @@
 'use strict';
 import { WOQueryComponent } from "./woQuery.component";
 
-  name: "app.masterdata.mdworkorder.woquery",
-  url: "/woquery",
+  name: "app.masterdata.mdworkorder.woquery";
+  url: "/woquery";
   component: WOQueryComponent,
   params: {
     module: null

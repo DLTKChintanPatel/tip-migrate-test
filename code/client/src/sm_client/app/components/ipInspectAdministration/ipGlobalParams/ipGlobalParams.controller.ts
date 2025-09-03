@@ -17,12 +17,12 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 export class IpGlobalParamsController extends BaseComponentController {
 
-    domain: IpGlobalParamsDomain,
-    ipGlobalParamsService: IpGlobalParamsService,
-    hasSavedAttachmentBars: boolean,
-    methodList: GSamplePlans[],
-    levelList: GSampleLevels[],
-    classCodeList: GClassCode[],
+    domain: IpGlobalParamsDomain;
+    ipGlobalParamsService: IpGlobalParamsService;
+    hasSavedAttachmentBars: boolean;
+    methodList: GSamplePlans[];
+    levelList: GSampleLevels[];
+    classCodeList: GClassCode[];
     autoLevelList: GAutoLevel[];
 
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null, private router: Router) {
@@ -183,7 +183,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
             let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+            this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             return true;
         }
         return false;

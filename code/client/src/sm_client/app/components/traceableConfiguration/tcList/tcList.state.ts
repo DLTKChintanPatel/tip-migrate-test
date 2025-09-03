@@ -7,8 +7,8 @@
 'use strict';
 import { TcList } from "./tcList.component";
 
-  name: "app.traceableconfiguration.tclist",
-  url: "/tclist",
+  name: "app.traceableconfiguration.tclist";
+  url: "/tclist";
   component: TcList,
   params:   {
     "accessType": null

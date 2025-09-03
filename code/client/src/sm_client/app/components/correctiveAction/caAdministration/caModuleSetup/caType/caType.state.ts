@@ -6,8 +6,8 @@
 /*
 import { CaType } from './caType.component';
 
-  name: "app.catype",
-  url: "/catype",
+  name: "app.catype";
+  url: "/catype";
   component: CaType,
   abstract: true
 };*/

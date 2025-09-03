@@ -36,10 +36,10 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
   ]
   })
 export class FmeEscalationQuery extends BaseComponentController {
-    fmeEscalationQueryService: FmeEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeEscalationDomain,
+    fmeEscalationQueryService: FmeEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     fmeTypeList?: FmeType[];
 

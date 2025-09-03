@@ -26,9 +26,9 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 
 export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
    
-    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService,
-    domain: TmPersonnelTypeDomain,
-    record: TmPersonnelType,
+    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService;
+    domain: TmPersonnelTypeDomain;
+    record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -86,9 +86,9 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
 
     getNewTmPersonnelTypeRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            personnelType: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            personnelType: "";
             personnelTypeDesc: ""
         }
     }

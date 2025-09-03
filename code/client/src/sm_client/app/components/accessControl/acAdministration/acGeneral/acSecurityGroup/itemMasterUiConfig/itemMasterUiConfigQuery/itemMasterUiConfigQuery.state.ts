@@ -6,8 +6,8 @@
 /*
 // import { ItemMasterQuery } from "src/sm_client/app/components/codeMaintenance/itemMaster/itemMasterQuery/itemMasterQuery.component";
 
-  name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query",
-  url: "/query",
+  name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query";
+  url: "/query";
   component: ItemMasterQuery
 };
 */

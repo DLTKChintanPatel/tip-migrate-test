@@ -6,8 +6,8 @@
 /*
 import {CmProcessReportTypeIntroduction} from './cmProcessReportTypeIntroduction.component';
 
-  name: "app.cmprocessreporttype.cmprocessreporttypeintroduction",
-  url: "/cmprocessreporttypeintroduction",
+  name: "app.cmprocessreporttype.cmprocessreporttypeintroduction";
+  url: "/cmprocessreporttypeintroduction";
   component: CmProcessReportTypeIntroduction
 };*/
 

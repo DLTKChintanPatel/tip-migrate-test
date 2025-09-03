@@ -6,8 +6,8 @@
 /*
 import { Receipts } from "./receipts.component";
 
-    name: 'app.suppliermanagement.purchasingdetail.receipts',
-    url: '/receipts',
+    name: 'app.suppliermanagement.purchasingdetail.receipts';
+    url: '/receipts';
     component: Receipts
 }*/
 

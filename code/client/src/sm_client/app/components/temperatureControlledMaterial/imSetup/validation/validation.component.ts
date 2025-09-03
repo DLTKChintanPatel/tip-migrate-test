@@ -31,19 +31,19 @@ import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
     ]    
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ImSetupDomain,
+    domain: ImSetupDomain;
     validationService: ValidationService;
 
     olnvOptions = ['O', 'L', 'N', 'V'];
     updatingIndex = -1;
     allSelectedLocation = [];
-    gridContainer: string,
-    genericName: string,
-    gridConfig: TipGridConfig<string>,
-    gridDataSource: TipGridDataSource<string>,
-    gridHelper: GridHelper,
-    excludeLocationDataGrid: GridComponent,
-    selectMultipleLocation: boolean,
+    gridContainer: string;
+    genericName: string;
+    gridConfig: TipGridConfig<string>;
+    gridDataSource: TipGridDataSource<string>;
+    gridHelper: GridHelper;
+    excludeLocationDataGrid: GridComponent;
+    selectMultipleLocation: boolean;
     moduleType: string;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();

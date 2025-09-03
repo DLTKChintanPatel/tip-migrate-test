@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.component';
 
-  name: "app.chtype.chtyperelations.chtyperelapprovalgroup",
-  url: "/chtyperelapprovalgroup",
+  name: "app.chtype.chtyperelations.chtyperelapprovalgroup";
+  url: "/chtyperelapprovalgroup";
   component: ChTypeRelApprovalGroupComponent
 };*/
 

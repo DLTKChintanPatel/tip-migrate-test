@@ -6,8 +6,8 @@
 /*
 import { ScheduleComponent } from "./schedule.component";
 
-    name: 'app.configurationinterface.schedule',
-    url: '/schedule',
+    name: 'app.configurationinterface.schedule';
+    url: '/schedule';
     component: ScheduleComponent
    
 }

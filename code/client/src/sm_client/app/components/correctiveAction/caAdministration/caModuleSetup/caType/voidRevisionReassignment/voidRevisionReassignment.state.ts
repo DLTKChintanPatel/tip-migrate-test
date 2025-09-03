@@ -6,8 +6,8 @@
 /*
 import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.component";
 
-  name: "app.catype.voidrevisionreassignment",
-  url: "/voidrevisionreassignment",
+  name: "app.catype.voidrevisionreassignment";
+  url: "/voidrevisionreassignment";
   component: CaTypeVoidRevisionReassignment
 };*/
 

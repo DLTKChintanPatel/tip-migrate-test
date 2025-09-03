@@ -6,8 +6,8 @@
 /*
 import {AmCommonCriteria} from './amCommonCriteria.component';
 
-  name: "app.amcommoncriteria",
-  url: "/amcommoncriteria",
+  name: "app.amcommoncriteria";
+  url: "/amcommoncriteria";
   component: AmCommonCriteria,
   abstract: true
 };*/

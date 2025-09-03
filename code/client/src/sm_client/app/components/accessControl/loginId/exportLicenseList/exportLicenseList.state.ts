@@ -7,8 +7,8 @@
 'use strict';
 import { ExportLicenseListComponent } from "./exportLicenseList.component";
 
-  name: "app.accesscontrol.loginid.exportlicenselist",
-  url: "/exportlicenselist",
+  name: "app.accesscontrol.loginid.exportlicenselist";
+  url: "/exportlicenselist";
   component: ExportLicenseListComponent
 };*/
 

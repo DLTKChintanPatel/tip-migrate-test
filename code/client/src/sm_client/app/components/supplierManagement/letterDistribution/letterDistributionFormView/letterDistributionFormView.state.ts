@@ -6,8 +6,8 @@
 /*
 import { LetterDistributionFormViewComponent } from "./letterDistributionFormView.component";
 
-  name: "app.suppliermanagement.letterdistribution.letterdistributionformview",
-  url: "/letterdistributionformview",
+  name: "app.suppliermanagement.letterdistribution.letterdistributionformview";
+  url: "/letterdistributionformview";
   component: LetterDistributionFormViewComponent
 };*/
 

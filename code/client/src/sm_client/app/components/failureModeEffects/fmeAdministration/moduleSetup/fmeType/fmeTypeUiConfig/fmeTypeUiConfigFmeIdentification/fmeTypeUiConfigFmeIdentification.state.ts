@@ -6,8 +6,8 @@
 /*
 import { FmeIdentificationComponent } from "src/sm_client/app/components/failureModeEffects/fmeIdentification/fmeIdentification.component";
 
-  name: "app.fmetype.fmetypeuiconfig.fmeidentification",
-  url: "/fmeidentification",
+  name: "app.fmetype.fmetypeuiconfig.fmeidentification";
+  url: "/fmeidentification";
   component: FmeIdentificationComponent
 };*/
 

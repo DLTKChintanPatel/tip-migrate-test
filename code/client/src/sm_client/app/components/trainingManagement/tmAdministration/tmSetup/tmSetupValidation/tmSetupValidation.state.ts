@@ -6,8 +6,8 @@
 /*
 import { TmSetupValidation } from "./tmSetupValidation.component";
 
-    name: 'app.trainingmanagement.tmsetup.tmsetupvalidation',
-    url: '/tmsetupvalidation',
+    name: 'app.trainingmanagement.tmsetup.tmsetupvalidation';
+    url: '/tmsetupvalidation';
     component: TmSetupValidation
 }*/
 

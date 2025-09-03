@@ -11,7 +11,7 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false,
+  _isCanceled: false;
   received: boolean
 }
 
@@ -104,9 +104,9 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
   initializeSortable() {
     const jqSortable = $(this.sortable.nativeElement) as any;
     jqSortable.sortable({
-      helper: 'clone',
-      connectWith: this.connectWith,
-      items: this.itemSelector,
+      helper: 'clone';
+      connectWith: this.connectWith;
+      items: this.itemSelector;
       stop: this.stopCallback.bind(this),
       start: this.startCallback.bind(this),
       update: this.updateCallback.bind(this),
@@ -126,11 +126,11 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
   startCallback(e, ui) {
     const index = this.getItemIndex(ui.item);
     ui.item.sortable = {
-      model: this.list[index],
-      index: index,
-      source: this.sortable.nativeElement,
+      model: this.list[index];
+      index: index;
+      source: this.sortable.nativeElement;
       sourceList: ui.item.parent(),
-      sourceModel: this.list,
+      sourceModel: this.list;
       cancel: function () {
         ui.item.sortable._isCanceled = true;
       },

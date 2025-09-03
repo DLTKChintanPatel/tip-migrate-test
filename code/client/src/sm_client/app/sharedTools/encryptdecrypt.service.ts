@@ -33,8 +33,8 @@ export class EncryptDecryptService {
       }
       generateKey(salt, passPhrase) {
         return CryptoJS.PBKDF2(passPhrase, CryptoJS.enc.Hex.parse(salt), {
-          keySize: this.keySize / 32,
-          iterations: this._iterationCount,
+          keySize: this.keySize / 32;
+          iterations: this._iterationCount;
           hasher: CryptoJS.algo.SHA1
         })
       }

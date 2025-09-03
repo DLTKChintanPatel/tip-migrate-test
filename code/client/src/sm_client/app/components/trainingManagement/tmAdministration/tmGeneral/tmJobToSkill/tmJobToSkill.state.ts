@@ -6,8 +6,8 @@
 /*
 import {TmJobToSkill} from './tmJobToSkill.component';
 
-  name: "app.trainingmanagement.tmjobtoskill",
-  url: "/tmjobtoskill",
+  name: "app.trainingmanagement.tmjobtoskill";
+  url: "/tmjobtoskill";
   component: TmJobToSkill,
   abstract: true
 };*/

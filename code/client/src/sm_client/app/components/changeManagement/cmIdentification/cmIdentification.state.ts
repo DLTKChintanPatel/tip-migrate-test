@@ -6,8 +6,8 @@
 /*
 import { CmIdentificationComponent } from "./cmIdentification.component";
 
-  name: "app.changemanagement.cmidentification",
-  url: "/cmidentification",
+  name: "app.changemanagement.cmidentification";
+  url: "/cmidentification";
   component: CmIdentificationComponent,
   params: {
     "cmsn": null

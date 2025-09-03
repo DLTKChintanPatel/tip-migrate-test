@@ -28,148 +28,148 @@ export class CheckInTransactionByEmployeeService {
     getTreeListColumns(lang: Map<string, string>): Array<TipTreeListColumn> {
         let columns: Array<TipTreeListColumn> = [
             {
-                alignment: 'left',
-                dataField: 'toolNum',
+                alignment: 'left';
+                dataField: 'toolNum';
                 caption: lang["ASSET_NUMBER"]
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
+                alignment: 'center';
+                dataField: 'toolNumDesc';
                 caption: lang["DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'testStationNum',
+                alignment: 'center';
+                dataField: 'testStationNum';
                 caption: lang["PARENT_TOOLNUMBER"]
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'outDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'outDate';
                 caption: lang["DATE_TAKEN"]
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'calDueDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'calDueDate';
                 caption: lang["DATE_NEXT_CALIBRATION_DUE"]
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dueDate',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'dueDate';
                 caption: lang["DATE_OF_RETURN"]
             },
             {
-                alignment: 'center',
-                dataField: 'locationCode',
+                alignment: 'center';
+                dataField: 'locationCode';
                 caption: lang["LOCATION_CODE"]
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: lang["WORK_ORDER"]
             },
             {
-                alignment: 'center',
-                dataField: 'project',
+                alignment: 'center';
+                dataField: 'project';
                 caption: lang["PROJECT"]
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang["PART_NUMBER"]
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
+                alignment: 'center';
+                dataField: 'partDesc';
                 caption: lang["PART_DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
+                alignment: 'center';
+                dataField: 'partRevision';
                 caption: lang["PART_REVISION"]
             },
             {
-                alignment: 'center',
-                dataField: 'outEmployee',
+                alignment: 'center';
+                dataField: 'outEmployee';
                 caption: lang["REQUESTING_EMPLOYEE"]
             },
             {
-                alignment: 'center',
-                dataField: 'firstName',
+                alignment: 'center';
+                dataField: 'firstName';
                 caption: lang["FIRST_NAME"]
             },
             {
-                alignment: 'center',
-                dataField: 'lastName',
+                alignment: 'center';
+                dataField: 'lastName';
                 caption: lang["LAST_NAME"]
             },
             {
-                alignment: 'center',
-                dataField: 'deptNum',
+                alignment: 'center';
+                dataField: 'deptNum';
                 caption: lang["DEPARTMENT_NUMBER"]
             },
             {
-                alignment: 'center',
-                dataField: 'outLocation',
+                alignment: 'center';
+                dataField: 'outLocation';
                 caption: lang["OUT_STOCK_ROOM_LOCATION"]
             },
             
             {
-                alignment: 'center',
-                dataField: 'outStockRoom',
+                alignment: 'center';
+                dataField: 'outStockRoom';
                 caption: lang["OUT_STOCK_ROOM"]
             },
             {
-                alignment: 'center',
-                dataField: 'inLocation',
+                alignment: 'center';
+                dataField: 'inLocation';
                 caption: lang["IN_STOCK_ROOM_LOCATION"]
             },
             {
-                alignment: 'center',
-                dataField: 'outQty',
+                alignment: 'center';
+                dataField: 'outQty';
                 caption: lang["OUT_QUANTITY"]
             },
             {
-                alignment: 'center',
-                dataField: '1',
+                alignment: 'center';
+                dataField: '1';
                 caption: lang["IN_QUANTITY"]
             },
             {
-                alignment: 'center',
-                dataField: 'unitOfMeasure',
+                alignment: 'center';
+                dataField: 'unitOfMeasure';
                 caption: lang["UNIT_OF_MEASURE"]
             },
             {
-                alignment: 'center',
-                dataField: 'maintenanceDetailsNeeded',
+                alignment: 'center';
+                dataField: 'maintenanceDetailsNeeded';
                 caption: lang["MAINTENANCE_DETAILS_NEEDED"]
             },
             {
-                alignment: 'center',
-                dataType: 'boolean',
-                dataField: 'maintenanceDetailsUpdated',
+                alignment: 'center';
+                dataType: 'boolean';
+                dataField: 'maintenanceDetailsUpdated';
                 caption: lang["MAINTENANCE_DETAILS_UPDATED"]
             },
             {
-                alignment: 'center',
-                dataField: 'gtStatusCode',
+                alignment: 'center';
+                dataField: 'gtStatusCode';
                 caption: lang["ASSET_STATUS"]
             },
             {
-                alignment: 'center',
-                dataField: 'issuedToLocation',
+                alignment: 'center';
+                dataField: 'issuedToLocation';
                 caption: lang["LAST_ISSUED_TO_LOCATION_CODE"]
             },
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityCode',
+                alignment: 'center';
+                dataField: 'toolCriticalityCode';
                 caption: lang["TOOL_CRITICALITY_CODE"]
             },
             {
-                alignment: 'center',
-                dataField: 'priority',
+                alignment: 'center';
+                dataField: 'priority';
                 caption: lang["PRIORITY"]
             }];
         return columns;

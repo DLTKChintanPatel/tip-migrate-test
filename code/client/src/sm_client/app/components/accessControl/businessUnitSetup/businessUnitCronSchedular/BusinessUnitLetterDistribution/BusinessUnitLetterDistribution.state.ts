@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitLetterDistributionComponent } from "./businessUnitLetterDistribution.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitletterdistribution',
-    url: '/businessunitletterdistribution',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitletterdistribution';
+    url: '/businessunitletterdistribution';
     component: BusinessUnitLetterDistributionComponent,
     abstract: true
 }*/

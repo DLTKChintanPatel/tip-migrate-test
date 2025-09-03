@@ -115,7 +115,7 @@ export  class ReceivingInspectionCriteriaService {
         return count;
     }
 
-    shouldShowPassFailQty(options: any, riCriteriaListData: RICriteriaRecordDTO[]): boolean {
+    shouldShowPassFailQty(options: any; riCriteriaListData: RICriteriaRecordDTO[]): boolean {
         let showPassFailQty = true;
         if (options.data && options.data.sampleSize > 1
             && this.countRIResultRows(options.data.riResultPk, riCriteriaListData) == options.data.sampleSize

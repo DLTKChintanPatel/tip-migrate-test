@@ -6,8 +6,8 @@
 /*
 import {RiParameters} from './riParameters.component';
 
-  name: "app.riparameters",
-  url: "/riparameters",
+  name: "app.riparameters";
+  url: "/riparameters";
   component: RiParameters,
   abstract: true
 };*/

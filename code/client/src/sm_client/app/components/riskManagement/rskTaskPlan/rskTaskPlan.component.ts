@@ -60,34 +60,34 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>,
-    rskTaskPlanGridHelper: GridHelper,
-    rskTaskPlanGridData: RskTaskPlanDTO[],
-    originalRskTaskPlanGridData: RskTaskPlanDTO[],
-    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>,
-    rskTaskPlanForCaGridHelper: GridHelper,
-    rskTaskPlanForCaList: RskTaskPlanDTO[],
-    rskRecord: ExtendedRskRecord,
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    isModified: boolean,
-    isTaskPlanRestrictToClose: boolean,
-    forceLoadRskTaskRelatedMemo: boolean,
-    enableRskTaskPlanRecordsForCaOk: boolean,
-    selectedRskTaskPlanRowIndex: number,
-    loginIdFindFormClickIndex: number,
-    taskDescriptionComment: TipQaUiElement,
-    taskDescText: string,
-    assignToField: string,
+    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>;
+    rskTaskPlanGridHelper: GridHelper;
+    rskTaskPlanGridData: RskTaskPlanDTO[];
+    originalRskTaskPlanGridData: RskTaskPlanDTO[];
+    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>;
+    rskTaskPlanForCaGridHelper: GridHelper;
+    rskTaskPlanForCaList: RskTaskPlanDTO[];
+    rskRecord: ExtendedRskRecord;
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    isModified: boolean;
+    isTaskPlanRestrictToClose: boolean;
+    forceLoadRskTaskRelatedMemo: boolean;
+    enableRskTaskPlanRecordsForCaOk: boolean;
+    selectedRskTaskPlanRowIndex: number;
+    loginIdFindFormClickIndex: number;
+    taskDescriptionComment: TipQaUiElement;
+    taskDescText: string;
+    assignToField: string;
     thisContext: RskTaskPlanComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    dateExtendedRecordIndex: number,
-    isRowFocusedAfterWarning: boolean,
+    dateExtendedRecordIndex: number;
+    isRowFocusedAfterWarning: boolean;
     editableColumns: string[] = [];
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -924,7 +924,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
                 if (dateExtended < dateActionDue) {
                     this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.rskTaskPlanGridData[i].taskSequence;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     setTimeout(() => {
                         this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[i]);
                     })

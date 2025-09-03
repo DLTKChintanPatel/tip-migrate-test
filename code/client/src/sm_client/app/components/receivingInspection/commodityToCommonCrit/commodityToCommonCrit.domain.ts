@@ -16,22 +16,22 @@ export type CommodityToCommonCritDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface< GCommCode, CommodityToCommonCritDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: ( GCommCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GCommCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GCommCode;
     originalGridData: ( GCommCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData;
-    userData: RiCommodityQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    usingChildren: boolean,
+    userData: RiCommodityQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    usingChildren: boolean;
     commodityCritList: RiCommodityToCommonDTO[];
 
     constructor () {
@@ -186,15 +186,15 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            commodityCode: null,
+            commodityCode: null;
             description: null
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            commodityCode: null,
+            commodityCode: null;
             description: null
         };
     }

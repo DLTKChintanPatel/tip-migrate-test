@@ -15,20 +15,20 @@ export type ConsumableItemDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtConsumables, ConsumableItemDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtConsumables) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtConsumables,
+    recordEdited: boolean;
+    currentSelectedRecord: GtConsumables;
     originalGridData: (GtConsumables) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,11 +49,11 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -122,7 +122,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             active: true
         };
     }
@@ -161,11 +161,11 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
@@ -173,7 +173,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 }
 
 type queryDataType = {
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     [key: string]: any;
 }

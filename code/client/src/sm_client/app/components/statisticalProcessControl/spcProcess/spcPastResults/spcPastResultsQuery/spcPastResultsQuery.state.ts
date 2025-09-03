@@ -8,8 +8,8 @@
 
 import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
 
-  name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-  url: "/spcpastresultsquery",
+  name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery";
+  url: "/spcpastresultsquery";
   component: SpcPastResultsQueryComponent,
   params: {
       "sessionSn": null

@@ -45,24 +45,24 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         WorkOrderFindFormComponent
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
-    domain: MdManufacturingPlanDomain,
-    angularDataService: AngularDataService,
-    mdManufacturingPlanService: MdManufacturingPlanService,
-    routingAccessType: string,
-    hideRoutingTab: boolean,
-    planAccessType: any,
-    tipSharedService: TipSharedService,
-    printPlanHeader: boolean,
-    printSumPlanApprovals: boolean,
-    defaultSelectAll: boolean,
-    printPlanApprovals: boolean,
-    printSumRoutingList: boolean,
-    printRoutingDetail: boolean,
-    printOpCodeDetail: boolean,
-    printSpecificInsDetail: boolean,
-    isWasReport: boolean,
-    routingData: RoutingStepRelationResponseDTO,
-    messageDialogBoxService: any,
+    domain: MdManufacturingPlanDomain;
+    angularDataService: AngularDataService;
+    mdManufacturingPlanService: MdManufacturingPlanService;
+    routingAccessType: string;
+    hideRoutingTab: boolean;
+    planAccessType: any;
+    tipSharedService: TipSharedService;
+    printPlanHeader: boolean;
+    printSumPlanApprovals: boolean;
+    defaultSelectAll: boolean;
+    printPlanApprovals: boolean;
+    printSumRoutingList: boolean;
+    printRoutingDetail: boolean;
+    printOpCodeDetail: boolean;
+    printSpecificInsDetail: boolean;
+    isWasReport: boolean;
+    routingData: RoutingStepRelationResponseDTO;
+    messageDialogBoxService: any;
     mfgPlanGridHelper: GridHelper;
     @ViewChild('mfgPlanReportGrid') mfgPlanReportGrid: GridComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;

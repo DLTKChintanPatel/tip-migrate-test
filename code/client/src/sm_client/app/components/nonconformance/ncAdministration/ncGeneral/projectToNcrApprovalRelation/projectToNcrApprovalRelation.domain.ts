@@ -16,21 +16,21 @@ export type ProjectToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ProjectToNcrApprovalRelationDomain extends EventQueueService<ProjectToNcrApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProjectDataDTO, ProjectToNcrApprovalRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralProjectDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralProjectDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [],
-    newRecord: boolean,
-    queryData: ProjectToNcrApprovalRelationQueryType,
-    userData: ProjectToNcrApprovalRelationQueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: ProjectToNcrApprovalRelationQueryType;
+    userData: ProjectToNcrApprovalRelationQueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     projectNcrApprovalData: ProjectLoginRelDTO[];
 
     constructor () {
@@ -51,11 +51,11 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -162,11 +162,11 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

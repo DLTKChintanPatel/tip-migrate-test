@@ -6,8 +6,8 @@
 /*
 import {NcVoidQuery} from './ncVoidQuery.component';
 
-  name: "app.ncvoid.ncvoidquery",
-  url: "/ncvoidquery",
+  name: "app.ncvoid.ncvoidquery";
+  url: "/ncvoidquery";
   component: NcVoidQuery
 };*/
 

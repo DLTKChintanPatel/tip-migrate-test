@@ -6,8 +6,8 @@
 /*
 import { CheckInTransactionComponent } from "./checkInTransaction.component";
 
-    name: 'app.gtcheckintransaction',
-    url: '/gtcheckintransaction',
+    name: 'app.gtcheckintransaction';
+    url: '/gtcheckintransaction';
     component: CheckInTransactionComponent
 }*/
 

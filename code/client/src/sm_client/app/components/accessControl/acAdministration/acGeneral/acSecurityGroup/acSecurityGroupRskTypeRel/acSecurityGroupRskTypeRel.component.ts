@@ -26,24 +26,24 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     ]    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService,
-    secGrpToRskTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    rskTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    continueModel: any[],
-    newRec: number,
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;
+    secGrpToRskTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    rskTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    continueModel: any[];
+    newRec: number;
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToRskTypeGridComponent') secGrpToRskTypeGridComponent:GridComponent;
-    selectedRelationIndex: any,
-    selectedRelation: any,
+    selectedRelationIndex: any;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -353,7 +353,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
                     params.secGrpToRskTypeRelList.push(secGrpToRskTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_RSK_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_RSK_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToRskTypePk == 0) {
                         this.setParamOnError();
                     }

@@ -6,8 +6,8 @@
 /*
 import { ChIdentificationComponent } from "./chIdentification.component";
 
-  name: "app.complainthandling.chidentification",
-  url: "/chidentification",
+  name: "app.complainthandling.chidentification";
+  url: "/chidentification";
   component: ChIdentificationComponent,
   params: {
     "data": null,

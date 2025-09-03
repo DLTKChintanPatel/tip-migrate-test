@@ -19,7 +19,7 @@ import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInte
 })
 export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     sendCompleteInspectionEnabled: string;
 
     constructor(private businessUnitOutboundInterfaceService: BusinessUnitOutboundInterfaceService

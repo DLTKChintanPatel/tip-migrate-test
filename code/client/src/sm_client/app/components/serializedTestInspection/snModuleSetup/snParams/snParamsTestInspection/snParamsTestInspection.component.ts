@@ -19,10 +19,10 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
     ]
 })
 export class SnParamsTestInspection extends SnParamsCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean,
-    isScreenReadOnlyGrid: boolean,
-    gridCanEdit: boolean,
-    templateFindFormDataField: string,
+    screenIsViewOnly: boolean;
+    isScreenReadOnlyGrid: boolean;
+    gridCanEdit: boolean;
+    templateFindFormDataField: string;
     alreadySelectedTemplateDescription: string;
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 

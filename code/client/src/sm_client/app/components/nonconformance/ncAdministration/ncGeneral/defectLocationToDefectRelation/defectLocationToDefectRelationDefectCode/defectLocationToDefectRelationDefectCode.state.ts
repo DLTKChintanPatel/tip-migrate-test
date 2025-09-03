@@ -6,8 +6,8 @@
 /*
 import {DefectLocationToDefectRelationDefectCode} from './defectLocationToDefectRelationDefectCode.component';
 
-  name: "app.defectlocationtodefectrelation.defectlocationtodefectrelationdefectcode",
-  url: "/defectlocationtodefectrelationdefectcode",
+  name: "app.defectlocationtodefectrelation.defectlocationtodefectrelationdefectcode";
+  url: "/defectlocationtodefectrelationdefectcode";
   component: DefectLocationToDefectRelationDefectCode
 };*/
 

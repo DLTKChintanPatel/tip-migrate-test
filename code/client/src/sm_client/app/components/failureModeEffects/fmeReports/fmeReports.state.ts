@@ -6,8 +6,8 @@
 /*
 import {FmeReports} from './fmeReports.component';
 
-  name: "app.fmereports",
-  url: "/fmereports",
+  name: "app.fmereports";
+  url: "/fmereports";
   component: FmeReports,
   abstract: true
 };*/

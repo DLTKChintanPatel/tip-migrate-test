@@ -6,8 +6,8 @@
 /*
 import { TcList } from "../../../traceableConfiguration/tcList/tcList.component";
 
-  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetclist',
-  url:  '/sfetclist',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetclist';
+  url:  '/sfetclist';
   component: TcList,
   params: {
     "accessType": null

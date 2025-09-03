@@ -24,10 +24,10 @@ import { CommonModule } from '@angular/common';
     imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent]
 })
 export class FederalSupplyClassificationQuery extends BaseComponentController {
-    federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FederalSupplyClassificationDomain,
+    federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, angularDataService: AngularDataService, 
@@ -43,8 +43,8 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
 
     queryData() {
         let params: GtFedSupplyClassRequestDTO = {
-            fedSupplyClass: this.domain.userData.fedSupplyClass,
-            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc,
+            fedSupplyClass: this.domain.userData.fedSupplyClass;
+            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc;
             businessUnit: this.userData.businessUnit
         };
 

@@ -37,31 +37,31 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipInfoDrilldownComponent
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: any,
-    assetTransactionFormViewService: AssetTransactionFormViewService,
-    assetTransactionService: AssetTransactionService,
-    domain: AssetTransactionDomain,
-    warningMessOkClickAction: any,
-    isScreenReadOnly: boolean,
-    record: any,
-    angularDataService: AngularDataService,
-    tipSharedService: TipSharedService,
-    workOrderMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    inCommentsUpdated: any,
-    outCommentsUpdated: any,
-    inComments: any,
-    outComments: any,
+    fromState: any;
+    assetTransactionFormViewService: AssetTransactionFormViewService;
+    assetTransactionService: AssetTransactionService;
+    domain: AssetTransactionDomain;
+    warningMessOkClickAction: any;
+    isScreenReadOnly: boolean;
+    record: any;
+    angularDataService: AngularDataService;
+    tipSharedService: TipSharedService;
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    inCommentsUpdated: any;
+    outCommentsUpdated: any;
+    inComments: any;
+    outComments: any;
     assetTransactionComponent: AssetTransactionComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent : CustomerFindFormComponent;
     @ViewChild('outCommentsEditor') outCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('inCommentsEditor') inCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('updateCommentsEditor') updateCommentsEditor: DxHtmlEditorComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    resultEditor: any,
-    updateCommentsHeader: any,
-    fromInComments: any,
+    resultEditor: any;
+    updateCommentsHeader: any;
+    fromInComments: any;
     updateComments: string;
 
     constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private route: ActivatedRoute){

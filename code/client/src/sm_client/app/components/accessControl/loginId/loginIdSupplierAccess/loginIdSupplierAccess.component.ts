@@ -32,24 +32,24 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    loginIdSupplierAccessGridContainer: string,
-    loginIdSupplierAccessGenericName: string,
-    supplierHistoryGridContainer: string,
+    loginIdSupplierAccessGridContainer: string;
+    loginIdSupplierAccessGenericName: string;
+    supplierHistoryGridContainer: string;
     supplierHistoryGenericName !: string;
-    supplierHistoryData: LoginIdSupplierAccessHistoryDTO[],
-    allBusinessUnitsGridContainer: string,
-    allBusinessUnitsGenericName: string,
-    allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[],
-    activateBySiteCode: boolean,
-    loginIdSupplierAccessGridCanEdit: boolean,
-    mapSource: DataSource,
-    loginIdSupplierAccessGridConfig: TipGridConfig<any>,
-    supplierAccessRowData: LoginIdSupplierAccessDTO,
-    loginIdSupplierAccessGridHelper: GridHelper,
-    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[],
-    supplierHistoryGridHelper: GridHelper,
-    supplierHistoryGridConfig: TipGridConfig<any>,
-    allBusinessUnitsGridHelper: GridHelper,
+    supplierHistoryData: LoginIdSupplierAccessHistoryDTO[];
+    allBusinessUnitsGridContainer: string;
+    allBusinessUnitsGenericName: string;
+    allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[];
+    activateBySiteCode: boolean;
+    loginIdSupplierAccessGridCanEdit: boolean;
+    mapSource: DataSource;
+    loginIdSupplierAccessGridConfig: TipGridConfig<any>;
+    supplierAccessRowData: LoginIdSupplierAccessDTO;
+    loginIdSupplierAccessGridHelper: GridHelper;
+    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
+    supplierHistoryGridHelper: GridHelper;
+    supplierHistoryGridConfig: TipGridConfig<any>;
+    allBusinessUnitsGridHelper: GridHelper;
     allBusinessUnitsGridConfig: TipGridConfig<any>;
 
     @ViewChild(GridComponent) loginIdSupplierAccessDataGrid: GridComponent;

@@ -25,14 +25,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController {
-    riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByInspectionRecord: any,
-    record: any,
-    vari: any[],
+    riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByInspectionRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -60,8 +60,8 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
 
     saveData() {
         let params : RiRecordPriorityUpdateRequestDTO = {
-            risn: this.record.risn,
-            businessUnit: this.record.businessUnit,
+            risn: this.record.risn;
+            businessUnit: this.record.businessUnit;
             inspPriority: this.record.inspPriority
         };
         this.riPriorityByInspectionFormViewService.updateRiRecordPriority(params).subscribe(data => {

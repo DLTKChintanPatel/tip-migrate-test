@@ -35,17 +35,17 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeApprGroupRelDTO, RskTypeDomain, RskTypeRelApprovalGroupService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: RskTypeApprGroupRelDTO,
-    selectedRelationOriginalData: RskTypeApprGroupRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: RskTypeApprGroupRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<RskTypeApprGroupRelDTO>,
-    gridContainer: string,
+    selectedRelationIndex: number;
+    selectedRelation: RskTypeApprGroupRelDTO;
+    selectedRelationOriginalData: RskTypeApprGroupRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: RskTypeApprGroupRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<RskTypeApprGroupRelDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     thisContext = this;
     isAddingApprovalGroupRelation: boolean;

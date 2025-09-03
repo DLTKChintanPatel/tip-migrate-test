@@ -23,9 +23,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 
 export class LoggedInUsersComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
-    loggedInUsersService: LoggedInUsersService,
-    vari: any[],
-    domain: LoggedInUsersDomain,
+    loggedInUsersService: LoggedInUsersService;
+    vari: any[];
+    domain: LoggedInUsersDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;

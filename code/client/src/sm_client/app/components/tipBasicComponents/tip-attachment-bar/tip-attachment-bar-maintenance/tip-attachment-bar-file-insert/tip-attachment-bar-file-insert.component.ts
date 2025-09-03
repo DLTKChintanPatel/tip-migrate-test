@@ -7,8 +7,8 @@ import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 
 export type TipAttachmentFileRef = {
-  name: string,
-  fileRef: File,
+  name: string;
+  fileRef: File;
   attachmentDTO: AttachmentUpdateRequestDTO
 }
 
@@ -77,7 +77,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
     if (selectedFiles) { // converting the file list to array list with populating some other attributes
       fileRefList = [];
       for (let i = 0; i < selectedFiles.length; i++) {
-        fileRefList.push({ "name": selectedFiles[i].name, "fileRef": selectedFiles[i], "attachmentDTO": null });
+        fileRefList.push({ "name": selectedFiles[i].name; "fileRef": selectedFiles[i], "attachmentDTO": null });
         if (this.isImageFile(selectedFiles[i]) && this.isEligibleToCheckImageDimension()) {
           let promise = this.isImageDimensionValid(selectedFiles[i]);
           imageDimensionValidPromise.push(promise);

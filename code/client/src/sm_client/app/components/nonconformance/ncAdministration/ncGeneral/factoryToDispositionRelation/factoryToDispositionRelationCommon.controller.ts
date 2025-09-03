@@ -9,8 +9,8 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export class FactoryToDispositionRelationCommonController extends BaseComponentController {
-    domain: FactoryToDispositionRelationDomain,
-    factoryToDispositionRelationService: FactoryToDispositionRelationService,
+    domain: FactoryToDispositionRelationDomain;
+    factoryToDispositionRelationService: FactoryToDispositionRelationService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {

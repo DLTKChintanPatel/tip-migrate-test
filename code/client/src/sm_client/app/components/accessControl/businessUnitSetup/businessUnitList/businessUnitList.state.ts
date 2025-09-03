@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitListComponent } from "./businessUnitList.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitlist',
-    url: '/businessunitlist',
+    name: 'app.accesscontrol.businessunitsetup.businessunitlist';
+    url: '/businessunitlist';
     component: BusinessUnitListComponent,
     params: {
         accessType : null  

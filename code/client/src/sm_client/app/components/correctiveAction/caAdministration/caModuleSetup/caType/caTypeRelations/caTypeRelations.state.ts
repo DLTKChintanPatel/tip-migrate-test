@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelations } from "./caTypeRelations.component";
 
-  name: "app.catype.catyperelations",
-  url: "/catyperelations",
+  name: "app.catype.catyperelations";
+  url: "/catyperelations";
   component: CaTypeRelations
 };*/
 

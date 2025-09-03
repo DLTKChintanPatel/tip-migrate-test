@@ -29,7 +29,7 @@ const TIC = new WeakMap();
 const AP = new WeakMap();
 
 export type PartitionedHtmlStringsAndSpanIds = {
-    instructionStringsPartionedBySpan: string[],
+    instructionStringsPartionedBySpan: string[];
     customElementSpanIds: number[];
 }
 
@@ -38,52 +38,52 @@ export type PartitionedHtmlStringsAndSpanIds = {
 })
 export class WorkInstructionDomain extends EventQueueService<WorkInstructionDomainEventTypes, any> implements DomainInterface {
 
-    queryData: QueryType,
-    userData: QueryType,
-    isOperationAccesible: boolean,
-    fullScreenDisable: boolean,
-    dataObject: DataObject,
-    screenIsViewOnly: boolean,
-    workInstructions: WorkInstructionsDTO,
-    ipSetup: IpSetup,
-    moduleSetupCanEdit: boolean,
-    planningApprovalType: string,
-    sfeSetup: any,
-    alwEditRouteInspStepOnly: boolean,
-    recordEdited: boolean,
-    accessType: string,
-    woMaxStepOrder: number,
-    woMaxStepOrderSub: number,
-    selectedRouting: RoutingListDTO,
-    queryRouteType: any,
-    mapSource: DataSource,
-    specificInstructionAttachmentBarSettings: any,
-    specificInstructionAttachmentBars: TipAttachmentBarComponent[],
-    allAttachmentBars: TipAttachmentBarComponent[],
-    current: any,
-    customDataCaptureView: any,
-    allowedOpMethods: string[],
-    attachmentGrpList: TipAttachmentSettings | null,
-    visibleAttachmentGrpList: TipAttachmentSettings | null,
-    canEditCurrentOperationStep: boolean,
-    saveDataDisable: boolean,
-    recordAssetGroupsGridData: any,
-    newRecord: boolean,
-    active: boolean,
-    gridSettings: any,
-    woListGridData: WorkOrderQueryResult[],
-    routeListGridData: RoutingListDTO[],
-    auditTrailRouteRev: number | null,
-    maxRouteRev: number | null,
+    queryData: QueryType;
+    userData: QueryType;
+    isOperationAccesible: boolean;
+    fullScreenDisable: boolean;
+    dataObject: DataObject;
+    screenIsViewOnly: boolean;
+    workInstructions: WorkInstructionsDTO;
+    ipSetup: IpSetup;
+    moduleSetupCanEdit: boolean;
+    planningApprovalType: string;
+    sfeSetup: any;
+    alwEditRouteInspStepOnly: boolean;
+    recordEdited: boolean;
+    accessType: string;
+    woMaxStepOrder: number;
+    woMaxStepOrderSub: number;
+    selectedRouting: RoutingListDTO;
+    queryRouteType: any;
+    mapSource: DataSource;
+    specificInstructionAttachmentBarSettings: any;
+    specificInstructionAttachmentBars: TipAttachmentBarComponent[];
+    allAttachmentBars: TipAttachmentBarComponent[];
+    current: any;
+    customDataCaptureView: any;
+    allowedOpMethods: string[];
+    attachmentGrpList: TipAttachmentSettings | null;
+    visibleAttachmentGrpList: TipAttachmentSettings | null;
+    canEditCurrentOperationStep: boolean;
+    saveDataDisable: boolean;
+    recordAssetGroupsGridData: any;
+    newRecord: boolean;
+    active: boolean;
+    gridSettings: any;
+    woListGridData: WorkOrderQueryResult[];
+    routeListGridData: RoutingListDTO[];
+    auditTrailRouteRev: number | null;
+    maxRouteRev: number | null;
     planningApprovalTypeForChangeEvent: string;
 
     // 4619
-    serialNumbers: any,
-    failedPreReleaseMaterialSerialNumbers: any,
-    failedOpSerialNumbers: any,
-    assignedSerialNumbers: any,
+    serialNumbers: any;
+    failedPreReleaseMaterialSerialNumbers: any;
+    failedOpSerialNumbers: any;
+    assignedSerialNumbers: any;
     scrapStatusBySerial: Map<any,any>;
-    openNcSerialNumbers: any,
+    openNcSerialNumbers: any;
     changeCommentsAttachSettings: TipAttachmentSettings;
 
     constructor () {

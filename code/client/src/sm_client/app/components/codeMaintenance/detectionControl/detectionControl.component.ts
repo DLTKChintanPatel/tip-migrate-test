@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DetectionControl extends BaseComponentController implements OnInit, OnDestroy{
-    detectionControlService: DetectionControlService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DetectionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    detectionControlService: DetectionControlService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DetectionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -6,10 +6,10 @@
 /*
 import { CaTaskPlanTemplate } from "./caTaskPlanTemplate.component";
 
-  name: "app.cataskplantemplate",
-  url: "/cataskplantemplate",
+  name: "app.cataskplantemplate";
+  url: "/cataskplantemplate";
   component: CaTaskPlanTemplate,
-  abstract: true,
+  abstract: true;
   params:   {
     "accessType": null,
     "module":     null

@@ -62,21 +62,21 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         "workSupervisor"?!: boolean;
         "owner"?!: boolean ;
     };
-    isFromUIConfig: boolean,
-    fmeRecord: ExtendedFmeRecord,
-    receiving: boolean,
-    updating: boolean,
-    criticalView: TipQaUiElement[],
-    partView: TipQaUiElement[],
-    standardView: TipQaUiElement[],
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    focusId: string,
-    isOwnerValid: boolean,
-    originalPONumber: string,
-    originalPOLineNumber: number,
+    isFromUIConfig: boolean;
+    fmeRecord: ExtendedFmeRecord;
+    receiving: boolean;
+    updating: boolean;
+    criticalView: TipQaUiElement[];
+    partView: TipQaUiElement[];
+    standardView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    focusId: string;
+    isOwnerValid: boolean;
+    originalPONumber: string;
+    originalPOLineNumber: number;
     originalReleaseNumber: number;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;

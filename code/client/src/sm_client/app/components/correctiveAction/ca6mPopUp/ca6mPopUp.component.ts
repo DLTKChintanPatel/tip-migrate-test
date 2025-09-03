@@ -27,34 +27,34 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
 	@Output() onOkClicked = new EventEmitter<void>();
 
-    angularDataService: AngularDataService,
-    userData: any,
-    vari: any[],
-    enums: Enums,
-    name: string,
-    ca6mPopUpGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ca6mPopUpAddCodesGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ca6mPopupGridData: Ca6MPopupDTO[],
-    lookupKeys: number[],
-    ca6mPopupCodes: Ca6MPopupDTO[],
-    ca6mPopupData: Ca6MPopup,
-    isStatusViewOnly: boolean,
-    selectedRowKeys: number[],
-    expandRowKey: number[],
-    ca6mPopupAddCodesGridData: Ca6MPopupDTO[],
-    recordEdited: boolean,
-    saveDataDisable: boolean,
-    addCauseSelectedRows: Ca6MPopupDTO[],
-    selectedRows: Ca6MPopupDTO[],
-    addCodeData: Ca6MPopupDTO,
-    codeTypeOptions: Ca6MPopupDTO[],
+    angularDataService: AngularDataService;
+    userData: any;
+    vari: any[];
+    enums: Enums;
+    name: string;
+    ca6mPopUpGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ca6mPopUpAddCodesGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ca6mPopupGridData: Ca6MPopupDTO[];
+    lookupKeys: number[];
+    ca6mPopupCodes: Ca6MPopupDTO[];
+    ca6mPopupData: Ca6MPopup;
+    isStatusViewOnly: boolean;
+    selectedRowKeys: number[];
+    expandRowKey: number[];
+    ca6mPopupAddCodesGridData: Ca6MPopupDTO[];
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    addCauseSelectedRows: Ca6MPopupDTO[];
+    selectedRows: Ca6MPopupDTO[];
+    addCodeData: Ca6MPopupDTO;
+    codeTypeOptions: Ca6MPopupDTO[];
     primaryCauseList: { value: number; label: string; }[];
     secondaryCauseList: { value: number; label: string; }[];
     tertiaryCauseList: { value: number; label: string; }[];
-    ca6mPopUpGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
-    ca6mPopUpAddCodesGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
+    ca6mPopUpGridConfig: TipTreeListConfig<Ca6MPopupDTO>;
+    ca6mPopUpAddCodesGridConfig: TipTreeListConfig<Ca6MPopupDTO>;
     screenIsViewOnly: boolean = false;
-    caRecord: ExtendedCaRecord,
+    caRecord: ExtendedCaRecord;
     caLineItem: CaLineItem;
     
     @ViewChild('ca6mPopUpGridTree') popUpGridTreeListComponent: TipTreeListComponent;   

@@ -21,31 +21,31 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 @Component({
     selector: 'host-mapping',
     templateUrl: './hostMapping.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    hostOrganization: string,
-    inboundOptionsDataKey: string,
-    outboundOptionsDataKey: string,
-    gridAgentOrganizationIdContainer: string,
-    gridAgentWarehouseIdContainer: string,
-    mrpType: string,
-    transactionOwner: string,
-    plantCodes: string,
-    NLCharsForOrgFilter: number,
-    outboundTransactionHelpMsg: string,
-    WarehouseID: string,
-    CompanyID: string,
-    organizations: OrganizationFilterItem[],
-    warehouses: WarehouseFilterItem[],
-    masterOrganizationCode: any,
-    organizationList: OrganizationFilterItem[],
-    warehouseList: WarehouseFilterItem[],
-    gridAgentOrganizationConfig: TipGridConfig<any>,
+    hostOrganization: string;
+    inboundOptionsDataKey: string;
+    outboundOptionsDataKey: string;
+    gridAgentOrganizationIdContainer: string;
+    gridAgentWarehouseIdContainer: string;
+    mrpType: string;
+    transactionOwner: string;
+    plantCodes: string;
+    NLCharsForOrgFilter: number;
+    outboundTransactionHelpMsg: string;
+    WarehouseID: string;
+    CompanyID: string;
+    organizations: OrganizationFilterItem[];
+    warehouses: WarehouseFilterItem[];
+    masterOrganizationCode: any;
+    organizationList: OrganizationFilterItem[];
+    warehouseList: WarehouseFilterItem[];
+    gridAgentOrganizationConfig: TipGridConfig<any>;
     gridAgentWarehouseConfig: TipGridConfig<any>;
 
     constructor(private hostMappingService: HostMappingService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, private router: Router) {

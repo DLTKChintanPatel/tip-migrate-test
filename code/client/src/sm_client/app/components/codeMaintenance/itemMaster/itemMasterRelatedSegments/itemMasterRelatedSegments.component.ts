@@ -38,22 +38,22 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
     ]
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain,
+    domain: ItemMasterDomain;
     itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService;
 
-    relatedSegmentListGridContainer: string,
-    relatedSegmentListGenericName: string,
-    gridHelper: GridHelper,
-    relatedSegmentListGridConfig: TipGridConfig<ItemMasterRelSegmentDTO>,
-    allRelatedSegmentList: ItemMasterRelSegmentDTO[],
-    relatedSegmentList: ItemMasterRelSegmentDTO[],
-    itemMasterRecord: GetItemMasterQueryResponseObject,
-    isSavingRelatedSegments: boolean,
-    isScreenReadOnly: boolean,
-    active: boolean,
-    deleteReactivateEnabled: boolean,
-    isDataModified: boolean,
-    dataLoading: boolean,
+    relatedSegmentListGridContainer: string;
+    relatedSegmentListGenericName: string;
+    gridHelper: GridHelper;
+    relatedSegmentListGridConfig: TipGridConfig<ItemMasterRelSegmentDTO>;
+    allRelatedSegmentList: ItemMasterRelSegmentDTO[];
+    relatedSegmentList: ItemMasterRelSegmentDTO[];
+    itemMasterRecord: GetItemMasterQueryResponseObject;
+    isSavingRelatedSegments: boolean;
+    isScreenReadOnly: boolean;
+    active: boolean;
+    deleteReactivateEnabled: boolean;
+    isDataModified: boolean;
+    dataLoading: boolean;
     itemMasterRelatedSegmentsGridSetting: any;
 
     messageDialogBoxService: MessageDialogBoxService;

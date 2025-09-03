@@ -87,21 +87,21 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    isFieldsReadOnly: boolean,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
-    findFormLoaded: any,
-    savedManufacturer: any,
-    editAccessBasedOnModuleSetup: boolean,
-    RIIdentDeliveryDateDetailGridContainer: string,
+    isFieldsReadOnly: boolean;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
+    findFormLoaded: any;
+    savedManufacturer: any;
+    editAccessBasedOnModuleSetup: boolean;
+    RIIdentDeliveryDateDetailGridContainer: string;
     RIIdentDeliveryDateDetailGridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) deliveryDateDetailGrid: GridComponent;
-    sortableOptionsRIDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
     parentScope: ReceivingInspectionIdentification;
     // @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -2354,8 +2354,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     whoModifiedDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.modifiedRiIdentRec.riRecord.whoModified,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: this.domain.modifiedRiIdentRec.riRecord.whoModified;
                     businessUnit: this.userData.businessUnit
                 });
             });
@@ -2364,8 +2364,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     partNumberDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].PART_NUMBER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partNumber;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2374,8 +2374,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     supplierDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].SUPPLIER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2384,8 +2384,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     commRefNumDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].COMMODITY_CODE, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.COMMODITY,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.commRefNum,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.COMMODITY;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.commRefNum;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2394,8 +2394,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     startedByDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].STARTED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.startedBy,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.startedBy;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2404,8 +2404,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     partBuyerDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].BUYER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partBuyer,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partBuyer;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2414,8 +2414,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     manufacturerDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].MANUFACTURER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.manufacturer,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.manufacturer;
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2424,8 +2424,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     customerNumberDrillDownOpen() {
         this.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].CUSTOMER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.customerNumber,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER;
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.customerNumber;
                 businessUnit: this.userData.businessUnit
             });
         });

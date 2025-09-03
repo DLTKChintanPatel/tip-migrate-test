@@ -6,8 +6,8 @@
 /*
 import { ChCauseCorrectiveActionComponent } from "./chCauseCorrectiveAction.component";
 
-  name: "app.complainthandling.chcausecorrectiveaction",
-  url: "/chcausecorrectiveaction",
+  name: "app.complainthandling.chcausecorrectiveaction";
+  url: "/chcausecorrectiveaction";
   component: ChCauseCorrectiveActionComponent,
   params: {
     "autoDisplayPopup83": false

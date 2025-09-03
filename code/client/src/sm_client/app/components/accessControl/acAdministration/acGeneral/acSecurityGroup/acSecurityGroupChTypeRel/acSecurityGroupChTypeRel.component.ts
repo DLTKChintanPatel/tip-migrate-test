@@ -28,27 +28,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]    
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupChTypeRelService: AcSecurityGroupChTypeRelService,
-    angularDataService: AngularDataService,
-    secGrpToChTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    activeChTypeList: any[],
-    activeInactiveChTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationNewRecord: boolean,
-    relationDataEdited: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    newRec: number,
-    continueModel: any[],
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupChTypeRelService: AcSecurityGroupChTypeRelService;
+    angularDataService: AngularDataService;
+    secGrpToChTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    activeChTypeList: any[];
+    activeInactiveChTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationNewRecord: boolean;
+    relationDataEdited: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    newRec: number;
+    continueModel: any[];
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToChTypeGridComponent') secGrpToChTypeGridComponent:GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){

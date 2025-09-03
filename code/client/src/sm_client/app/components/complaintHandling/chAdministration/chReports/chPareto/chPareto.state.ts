@@ -6,8 +6,8 @@
 /*
 import { ChPareto } from "./chPareto.component";
 
-  name: "app.chreports.chpareto",
-  url: "/chpareto",
+  name: "app.chreports.chpareto";
+  url: "/chpareto";
   component: ChPareto
 };*/
 

@@ -39,20 +39,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES,
-    userCanEdit: boolean,
-    userViewOnly: boolean,
-    turnOffComplete: boolean,
-    opCodeRequired: boolean,
-    faiScopeAttachSettings: any,
-    noReview: boolean,
-    focusId: string,
-    validData: boolean,
-    savedDataWarningMsgs: string[][],
-    goingToStateWithoutSaving: string,
-    isReviewed: boolean,
-    linkedNCExist: boolean,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;
+    userCanEdit: boolean;
+    userViewOnly: boolean;
+    turnOffComplete: boolean;
+    opCodeRequired: boolean;
+    faiScopeAttachSettings: any;
+    noReview: boolean;
+    focusId: string;
+    validData: boolean;
+    savedDataWarningMsgs: string[][];
+    goingToStateWithoutSaving: string;
+    isReviewed: boolean;
+    linkedNCExist: boolean;
     gridHelper: GridHelper;
     @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
     @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;

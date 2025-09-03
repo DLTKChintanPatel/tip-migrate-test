@@ -18,16 +18,16 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 @Component({
     selector: 'dm-secondary-document',
     templateUrl: './dmSecondaryDocument.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
     ],})
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
-	stateName: string,
-	relationIsScreenReadOnly: boolean,
-	fileRef: File,
+	stateName: string;
+	relationIsScreenReadOnly: boolean;
+	fileRef: File;
 	checkInFileChooser: HTMLElement;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
@@ -162,8 +162,8 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
 
     drilldownAssignedTo(): void {
         this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue:this.domain.dmData.dmRecord.whoModifiedSecondary,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue:this.domain.dmData.dmRecord.whoModifiedSecondary;
                 businessUnit: this.domain.dmData.dmRecord.businessUnit
             });
     }

@@ -26,12 +26,12 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
 export class ShopFloorExecutionModuleComponent {
 
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     shopFloorExecution: sfePwadminExtended;
 
     @ViewChild('shopFloorExecutionModule') shopFloorExecutionModule: ElementRef;
@@ -111,8 +111,8 @@ export class ShopFloorExecutionModuleComponent {
     initializeData(): Promise<any> {
 
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         };
         return firstValueFrom(this.shopFloorExecutionModuleService.getModuleSetupDataForSFE(params)).then(data => {

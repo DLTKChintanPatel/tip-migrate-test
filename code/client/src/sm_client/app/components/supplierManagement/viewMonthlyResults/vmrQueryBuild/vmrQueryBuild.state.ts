@@ -7,8 +7,8 @@ import { NavigationService } from "../../../../services/navigation.service";
 /*
 import { VmrQueryBuild } from "./vmrQueryBuild.component";
 
-    name: 'app.suppliermanagement.viewmonthlyresults.vmrquerybuild',
-    url: '/vmrquerybuild',
+    name: 'app.suppliermanagement.viewmonthlyresults.vmrquerybuild';
+    url: '/vmrquerybuild';
     component: VmrQueryBuild
 }*/
 

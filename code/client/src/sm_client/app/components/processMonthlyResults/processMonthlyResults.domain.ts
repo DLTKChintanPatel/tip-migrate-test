@@ -24,47 +24,47 @@ import { DomainInterface } from "../../interfaces/domain.interface";
 })
 export class ProcessMonthlyResultsDomain implements DomainInterface {
     monthlyResultsData = {};
-    receivingDeliveryGridData: SupplierRIDelivery[],
-    receivingQualityData: SupplierRIQuality[],
-    poDeliveriesData: SupplierPODelivery[],
-    caTransactionsData: SupplierCaTransaction[],
-    ncLineRecordsData: SupplierNCLineRecords[],
-    supplierQualitativeRecords: SrVendorRateQic[],
-    settings: SpSettings,
-    riDelivery: SpRIDelivery,
-    riQuality: SpRIQuality,
-    poDelivery: SpPoDelivery,
-    caRate: SpCaRate,
-    ncRate: SpNcRate,
+    receivingDeliveryGridData: SupplierRIDelivery[];
+    receivingQualityData: SupplierRIQuality[];
+    poDeliveriesData: SupplierPODelivery[];
+    caTransactionsData: SupplierCaTransaction[];
+    ncLineRecordsData: SupplierNCLineRecords[];
+    supplierQualitativeRecords: SrVendorRateQic[];
+    settings: SpSettings;
+    riDelivery: SpRIDelivery;
+    riQuality: SpRIQuality;
+    poDelivery: SpPoDelivery;
+    caRate: SpCaRate;
+    ncRate: SpNcRate;
     qualitativeRate: SpQualitative;
 
-    resultType: string,
-    currentResultType: string,
+    resultType: string;
+    currentResultType: string;
     qtyOnTime: number;
 
-    month1Matrix: SpBlendMonthMatrix,
-    month3Matrix: SpBlendMonthMatrix,
-    month6Matrix: SpBlendMonthMatrix,
-    month12Matrix: SpBlendMonthMatrix,
-    month1Summary: SpBlendMonthSummary,
-    month3Summary: SpBlendMonthSummary,
-    month6Summary: SpBlendMonthSummary,
+    month1Matrix: SpBlendMonthMatrix;
+    month3Matrix: SpBlendMonthMatrix;
+    month6Matrix: SpBlendMonthMatrix;
+    month12Matrix: SpBlendMonthMatrix;
+    month1Summary: SpBlendMonthSummary;
+    month3Summary: SpBlendMonthSummary;
+    month6Summary: SpBlendMonthSummary;
     month12Summary: SpBlendMonthSummary;
 
-    formulaMessage: string,
-    partNumber: string,
-    supplier: string,
-    commodityCode: string,
-    supplierDescription: string,
-    ratingYear: number,
+    formulaMessage: string;
+    partNumber: string;
+    supplier: string;
+    commodityCode: string;
+    supplierDescription: string;
+    ratingYear: number;
     ratingMonth: number;
 
-    businessUnit: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     menuAccessKey: string;
 
-    fromDateData: Date,
+    fromDateData: Date;
     toDateData: Date;
 
     constructor () {

@@ -6,8 +6,8 @@
 /*
 import {PmrNonconformance} from "./pmrNonconformance.component";
 
-    name: "app.processmonthlyresults.pmrnonconformance",
-    url: "/pmrnonconformance",
+    name: "app.processmonthlyresults.pmrnonconformance";
+    url: "/pmrnonconformance";
     component: PmrNonconformance
 };
 */

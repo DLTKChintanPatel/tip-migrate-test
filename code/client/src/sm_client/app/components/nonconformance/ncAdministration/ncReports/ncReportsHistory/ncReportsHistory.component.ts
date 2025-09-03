@@ -63,23 +63,23 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]    
   })
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsHistoryService: NcReportsHistoryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncReportsHistoryService: NcReportsHistoryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    record: NcHistoryReportRequestDTO,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    ncTypes: string[],
+    record: NcHistoryReportRequestDTO;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    ncTypes: string[];
     hasSetNcStatus: boolean;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindFormComponent.componentSetter(element);
@@ -238,7 +238,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         
         if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
             this.warningMessage = this.getVariMessage("PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING");
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage; MESSAGE_DIALOG_BOX.OK);
             return;
         }
         

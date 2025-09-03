@@ -6,8 +6,8 @@
 /*
 import {ApqVoidForm} from './apqVoidForm.component';
 
-  name: "app.apqvoid.apqvoidform",
-  url: "/apqvoidform",
+  name: "app.apqvoid.apqvoidform";
+  url: "/apqvoidform";
   component: ApqVoidForm
 };*/
 

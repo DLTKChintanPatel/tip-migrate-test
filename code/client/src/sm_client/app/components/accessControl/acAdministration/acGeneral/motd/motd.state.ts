@@ -6,8 +6,8 @@
 /*
 import { Motd } from "./motd.component";
 
-    name: 'app.motd',
-    url: '/motd',
+    name: 'app.motd';
+    url: '/motd';
     component: Motd,
     abstract: true
 }*/

@@ -6,8 +6,8 @@
 /*
 import {AssetLimitationList} from './assetLimitationList.component';
 
-  name: "app.codemaintenance.assetlimitation.assetlimitationlist",
-  url: "/assetlimitationlist",
+  name: "app.codemaintenance.assetlimitation.assetlimitationlist";
+  url: "/assetlimitationlist";
   component: AssetLimitationList
 };*/
 

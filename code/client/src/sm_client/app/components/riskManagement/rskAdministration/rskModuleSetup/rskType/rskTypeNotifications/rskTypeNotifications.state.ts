@@ -6,8 +6,8 @@
 /*
 import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component";
 
-  name: "app.rsktype.rsktypenotifications",
-  url: "/rsktypenotifications",
+  name: "app.rsktype.rsktypenotifications";
+  url: "/rsktypenotifications";
   component: RskTypeNotificationsComponent,
   abstract: true
 };*/

@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
-    sfeWorkOrderPriorityService: SfeWorkOrderPriorityService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SfeWorkOrderPriorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SfeWorkOrderPriorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

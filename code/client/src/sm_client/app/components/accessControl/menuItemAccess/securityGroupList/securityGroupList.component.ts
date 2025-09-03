@@ -32,12 +32,12 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;
-    copySource: AcSecurityGroupDTO,
-    copyTarget: AcSecurityGroupDTO,
-    securityGroupListGridContainer: string,
-    securityGroupListGenericName: string,
-    securityGroupListGridCanEdit: boolean,
-    securityGroupGridData: AcSecurityGroupDTO[],
+    copySource: AcSecurityGroupDTO;
+    copyTarget: AcSecurityGroupDTO;
+    securityGroupListGridContainer: string;
+    securityGroupListGenericName: string;
+    securityGroupListGridCanEdit: boolean;
+    securityGroupGridData: AcSecurityGroupDTO[];
     securityGroupListGridConfig: TipGridConfig<AcSecurityGroupDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     securityGroupGridHelper: GridHelper;
@@ -158,7 +158,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 superOnContentReady(e);
             }
             this.domain.securityGroupGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.securityGroupGridDataSource.applyFilterAndSortingChanges(e.component, {

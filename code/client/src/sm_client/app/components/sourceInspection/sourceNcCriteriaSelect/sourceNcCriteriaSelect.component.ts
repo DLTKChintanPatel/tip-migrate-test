@@ -33,33 +33,33 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     entryStateParams: any; // data from state params;
-    sourceNcGridContainer: string,
-    ncTypeListGridContainer: string,
-    processMode: string,
+    sourceNcGridContainer: string;
+    ncTypeListGridContainer: string;
+    processMode: string;
     failedCriteria: any; // data from state params;
-    selectedfailedCritData: any,
-    selectedCriteria: any[],
-    hasSelected: boolean,
-    sourceNcgridCanEdit: boolean,
-    sourceNCGenericName: string,
-    isSerialized: any,
+    selectedfailedCritData: any;
+    selectedCriteria: any[];
+    hasSelected: boolean;
+    sourceNcgridCanEdit: boolean;
+    sourceNCGenericName: string;
+    isSerialized: any;
     siRecordData: any; // data from state params;
-    gridConfiguration: TipGridConfig<any>,
-    isNcCreating: boolean,
-    ncRecord: Nonconform,
-    ncLineItem: NcLineMod,
-    ncRecordParams: NcCreateAndUpdateRequestDTO,
-    ncType: any,
-    serialMaster: TraceableElementDTO[],
-    measurementRows: any,
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-    ncTypeListGridData: NcTypeExtDTO[],
-    sortcriera: string[],
-    sortcrieraQty: any[],
-    ncdefects: DefectDTO,
-    ncStatus: string,
-    ncNumber: string,
-    saveMode: any,
+    gridConfiguration: TipGridConfig<any>;
+    isNcCreating: boolean;
+    ncRecord: Nonconform;
+    ncLineItem: NcLineMod;
+    ncRecordParams: NcCreateAndUpdateRequestDTO;
+    ncType: any;
+    serialMaster: TraceableElementDTO[];
+    measurementRows: any;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+    ncTypeListGridData: NcTypeExtDTO[];
+    sortcriera: string[];
+    sortcrieraQty: any[];
+    ncdefects: DefectDTO;
+    ncStatus: string;
+    ncNumber: string;
+    saveMode: any;
     ncPwAdmin: any = {};
 
     @ViewChild('sourceNcGrid') sourceNcGridComponent: GridComponent;

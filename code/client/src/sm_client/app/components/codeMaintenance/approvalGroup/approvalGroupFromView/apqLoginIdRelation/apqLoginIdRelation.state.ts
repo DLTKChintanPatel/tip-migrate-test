@@ -6,8 +6,8 @@
 /*
 import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.apqloginidrelation",
-  url: "/apqloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.apqloginidrelation";
+  url: "/apqloginidrelation";
   component: ApqLoginIdRelationComponent
 };*/
 

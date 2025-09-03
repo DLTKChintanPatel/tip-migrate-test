@@ -40,7 +40,7 @@ export type changeApprType = {
 @Component({
     selector: 'dm-approvals',
     templateUrl: './dmApprovals.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -50,26 +50,26 @@ export type changeApprType = {
     ]
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string,
-	dmApprovalsGridContainer: string,
-	todayDate: Date,
-	internalUser: boolean,
-	dmApprovalsgridCanEdit: boolean,
-	changeAppr: changeApprType,
-	nextOrder: number,
-	commentsAttachSettings: TipAttachmentSettings,
-	updatecommentsAttachSettings: TipAttachmentSettings,
-	isStatusViewOnly: boolean,
-	selectedRowData: DmAppr,
-	selectedRowIndex: number,
-	addApprovalGrp: boolean,
-	showInvalidLogin: boolean,
-	descriptionText: string,
-	memoChanged: boolean,
-	descriptionTextUpdate: string,
-	currentRevision: string,
-	dmApprovalsGridConfig: TipGridConfig<DmAppr>,
-    gridHelper: GridHelper,
+	stateName: string;
+	dmApprovalsGridContainer: string;
+	todayDate: Date;
+	internalUser: boolean;
+	dmApprovalsgridCanEdit: boolean;
+	changeAppr: changeApprType;
+	nextOrder: number;
+	commentsAttachSettings: TipAttachmentSettings;
+	updatecommentsAttachSettings: TipAttachmentSettings;
+	isStatusViewOnly: boolean;
+	selectedRowData: DmAppr;
+	selectedRowIndex: number;
+	addApprovalGrp: boolean;
+	showInvalidLogin: boolean;
+	descriptionText: string;
+	memoChanged: boolean;
+	descriptionTextUpdate: string;
+	currentRevision: string;
+	dmApprovalsGridConfig: TipGridConfig<DmAppr>;
+    gridHelper: GridHelper;
     previousMemoAttachement: number;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
@@ -265,7 +265,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     addRequirement(): void {
         this.addApprovalGrp = true;
         this.domain.reassignFindFormSettings = {
-            fromModule: "DM_APPROVALS",
+            fromModule: "DM_APPROVALS";
             context: this
         }
         this.domain.reassignFindForm.loadComponent().then(element => {
@@ -672,7 +672,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             //call main update function
             let params: DmDocumentManagementRequestDTO = {};
-            copyProperties(this.domain.dmData.dmRecord, params);
+            copyProperties(this.domain.dmData.dmRecord; params);
             params.dmDocumentToKeywordList = lodash.cloneDeep(this.domain.dmData.keyword);
             params.attachGrpAppr = this.updatecommentsAttachSettings.attachmentGrp;
             params.approvalStringMtsn = this.descriptionTextUpdate;
@@ -791,7 +791,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         for (let record of dmApprovalsGridData) {
             if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
                 let dataGrid = this.dataGrid.getGridInstance();
-                dataGrid.selectRows([record], false);
+                dataGrid.selectRows([record]; false);
                 dataGrid.refresh();
                 break;
             }

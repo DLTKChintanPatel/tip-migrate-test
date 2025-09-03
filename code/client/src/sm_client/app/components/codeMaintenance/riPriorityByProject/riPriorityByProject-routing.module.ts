@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: RiPriorityByProjectQuery,
         data: { 
-          title: 'RI Priority By Project Query',
+          title: 'RI Priority By Project Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: RiPriorityByProjectList,
         data: { 
-          title: 'RI Priority By Project List',
+          title: 'RI Priority By Project List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: RiPriorityByProjectFormView,
         data: { 
-          title: 'RI Priority By Project Form',
+          title: 'RI Priority By Project Form';
           breadcrumb: 'Form'
         }
       }

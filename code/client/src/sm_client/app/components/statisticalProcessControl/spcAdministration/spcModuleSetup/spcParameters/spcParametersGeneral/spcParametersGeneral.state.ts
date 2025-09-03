@@ -6,8 +6,8 @@
 /*
 import {SpcParametersGeneral} from './spcParametersGeneral.component';
 
-    name: "app.statisticalprocesscontrol.spcparameters.spcparametersgeneral",
-    url: "/spcparametersgeneral",
+    name: "app.statisticalprocesscontrol.spcparameters.spcparametersgeneral";
+    url: "/spcparametersgeneral";
     component: SpcParametersGeneral
 };
 */

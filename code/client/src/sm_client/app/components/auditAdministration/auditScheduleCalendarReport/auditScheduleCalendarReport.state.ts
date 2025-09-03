@@ -6,8 +6,8 @@
 /*
 import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.component";
 
-    name: 'app.auditadministration.auditschedulecalendarreport',
-    url: '/auditschedulecalendarreport',
+    name: 'app.auditadministration.auditschedulecalendarreport';
+    url: '/auditschedulecalendarreport';
     component: AuditScheduleCalendarReport
 }*/
 

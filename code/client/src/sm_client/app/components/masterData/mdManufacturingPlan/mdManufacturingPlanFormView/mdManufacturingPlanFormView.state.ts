@@ -8,8 +8,8 @@
 
 import { MdManufacturingPlanFormViewComponent } from "./mdManufacturingPlanFormView.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview",
-  url: "/mdmanufacturingplanformview",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
+  url: "/mdmanufacturingplanformview";
   component: MdManufacturingPlanFormViewComponent
 };
 */

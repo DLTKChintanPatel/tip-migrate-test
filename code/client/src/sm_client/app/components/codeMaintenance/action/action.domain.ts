@@ -15,20 +15,20 @@ export type ActionDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GActionCodes, ActionDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GActionCodes) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GActionCodes,
+    recordEdited: boolean;
+    currentSelectedRecord: GActionCodes;
     originalGridData: (GActionCodes) [],
-    newRecord: boolean,
-    queryData: ActionQueryData,
-    userData: ActionQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: ActionQueryData;
+    userData: ActionQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

@@ -29,11 +29,11 @@ export class AssetCategoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetCategoryFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: AssetCategoryFindFormType,
-    assetCategoryMRUValues: string[],
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: AssetCategoryFindFormType;
+    assetCategoryMRUValues: string[];
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<CaCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

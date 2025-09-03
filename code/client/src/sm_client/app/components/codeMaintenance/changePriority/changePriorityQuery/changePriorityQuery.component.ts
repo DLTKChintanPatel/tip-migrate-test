@@ -31,11 +31,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class ChangePriorityQuery extends BaseComponentController {
-    changePriorityQueryService: ChangePriorityQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ChangePriorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    changePriorityQueryService: ChangePriorityQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ChangePriorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(changePriorityQueryService: ChangePriorityQueryService, angularDataService: AngularDataService, 
@@ -51,8 +51,8 @@ export class ChangePriorityQuery extends BaseComponentController {
 
     queryData() {
         let params: ChangePriorityListRequestDTO = {
-            changePriority: this.domain.userData.changePriority,
-            changePriorityDesc: this.domain.userData.changePriorityDesc,
+            changePriority: this.domain.userData.changePriority;
+            changePriorityDesc: this.domain.userData.changePriorityDesc;
             businessUnit: this.userData.businessUnit
         };
 

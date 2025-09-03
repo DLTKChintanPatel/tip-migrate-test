@@ -28,11 +28,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardTextQuery extends StandardTextCommonController {
-    standardTextQueryService: StandardTextQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StandardTextDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    standardTextQueryService: StandardTextQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StandardTextDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(standardTextQueryService: StandardTextQueryService, angularDataService: AngularDataService, 

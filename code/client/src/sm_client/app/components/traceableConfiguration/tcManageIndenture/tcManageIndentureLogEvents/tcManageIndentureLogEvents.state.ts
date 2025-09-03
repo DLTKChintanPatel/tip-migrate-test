@@ -6,8 +6,8 @@
 /*
 import {LogEventsLogEvent} from "../../../logEvents/logEventsLogEvent/logEventsLogEvent.component";
 
-    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindenturelogevents",
-    url: "/tcmanageindenturelogevents",
+    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindenturelogevents";
+    url: "/tcmanageindenturelogevents";
     component: LogEventsLogEvent
 }*/
 

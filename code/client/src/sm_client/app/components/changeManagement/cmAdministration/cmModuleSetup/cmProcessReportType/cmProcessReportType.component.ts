@@ -26,14 +26,14 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ]    
   })
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
-    cmProcessReportTypeService: CmProcessReportTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CmProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    cmProcessReportTypeService: CmProcessReportTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CmProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    booleanFields: string[],
+    booleanFields: string[];
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,

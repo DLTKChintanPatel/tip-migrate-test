@@ -30,10 +30,10 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     ]    
 })
 export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTypeListGridHelper: GridHelper,
-    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>,
+    rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTypeListGridHelper: GridHelper;
+    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
     rskTypeListGridConfig: TipGridConfig<RskTypeHist>;
     @ViewChild(GridComponent) dataGrid: GridComponent;    
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -136,7 +136,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 superOnContentReady(e);
             }
             this.rskTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.rskTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {

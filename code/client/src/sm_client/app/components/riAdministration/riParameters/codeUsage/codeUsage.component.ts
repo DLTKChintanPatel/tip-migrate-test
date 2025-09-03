@@ -21,9 +21,9 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
-    codeusageService: CodeusageService,
-    domain: RiParametersDomain,
-    angularDataService: AngularDataService,
+    codeusageService: CodeusageService;
+    domain: RiParametersDomain;
+    angularDataService: AngularDataService;
     frcDefectCodeFailCritOptions: { id: string; name: string; }[];
    
     constructor(codeusageService: CodeusageService, 

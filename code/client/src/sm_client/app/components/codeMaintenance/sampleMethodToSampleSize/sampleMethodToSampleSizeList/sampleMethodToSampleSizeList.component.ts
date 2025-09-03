@@ -26,12 +26,12 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     ]
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: SampleMethodToSampleSizeDomain,
-    sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService,
-    sampleMethodGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sampleMethodGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sampleMethodGridConfig: TipGridConfig<GSamplePlans>,
-    sampleMethodGridHelper: GridHelper,
+    domain: SampleMethodToSampleSizeDomain;
+    sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService;
+    sampleMethodGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sampleMethodGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sampleMethodGridConfig: TipGridConfig<GSamplePlans>;
+    sampleMethodGridHelper: GridHelper;
     sampleMethodGridDataSource: TipGridDataSource<GSamplePlans>;
 
     @ViewChild(GridComponent) sampleMethodDataGrid: GridComponent;
@@ -106,7 +106,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             superOnContentReady(e);
             this.domain.firstLoad = false;
             this.sampleMethodGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleMethodGridDataSource.applyFilterAndSortingChanges(e.component, {

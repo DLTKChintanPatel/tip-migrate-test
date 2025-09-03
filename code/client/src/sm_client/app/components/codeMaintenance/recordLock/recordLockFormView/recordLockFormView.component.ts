@@ -28,13 +28,13 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
     //     this.changeRecordTo(this.domain.currentSelectedRecord); 
-    recordLockFormViewService: RecordLockFormViewService,
-    angularDataService: AngularDataService,
-    domain: RecordLockDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: GLockFile,
+    recordLockFormViewService: RecordLockFormViewService;
+    angularDataService: AngularDataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: GLockFile;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,

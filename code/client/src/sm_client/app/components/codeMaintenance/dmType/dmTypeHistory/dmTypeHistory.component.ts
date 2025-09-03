@@ -30,12 +30,12 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     ]
 })
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	dmTypeHistoryListGridContainer: string,
-	dmTypeHistoryListGenericName: string,
-	dmTypeHistoryList: DmTypeHist[],
-	dmTypeHistoryListGridConfig: TipGridConfig<DmTypeHist>,
-	commentAttachmentSetting: TipAttachmentSettings,
-	commentsForType: string,
+	dmTypeHistoryListGridContainer: string;
+	dmTypeHistoryListGenericName: string;
+	dmTypeHistoryList: DmTypeHist[];
+	dmTypeHistoryListGridConfig: TipGridConfig<DmTypeHist>;
+	commentAttachmentSetting: TipAttachmentSettings;
+	commentsForType: string;
 	gridHelper: GridHelper;
 	@ViewChild("dmTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("dmTypeHistoryAttachment") dmTypeHistoryAttachmentComponent: TipAttachmentBarComponent;

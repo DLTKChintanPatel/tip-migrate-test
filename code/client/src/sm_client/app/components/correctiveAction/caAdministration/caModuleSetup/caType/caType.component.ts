@@ -28,12 +28,12 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ]    
   })
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeService: CaTypeService,
-    caTypeDomain: CaTypeDomain,
-    navigationService: NavigationService,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    useHistory: boolean | null,
+    caTypeService: CaTypeService;
+    caTypeDomain: CaTypeDomain;
+    navigationService: NavigationService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    useHistory: boolean | null;
     domain: CaTypeDomain;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

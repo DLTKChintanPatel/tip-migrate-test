@@ -6,8 +6,8 @@
 /*
 import {NcNcToCaRelation} from './ncNcToCaRelation.component';
 
-  name: "app.ncreports.ncnctocarelation",
-  url: "/ncnctocarelation",
+  name: "app.ncreports.ncnctocarelation";
+  url: "/ncnctocarelation";
   component: NcNcToCaRelation
 };*/
 

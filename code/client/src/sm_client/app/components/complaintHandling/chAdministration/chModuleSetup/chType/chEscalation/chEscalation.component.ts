@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
     ]    
 })
 export class ChEscalationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    dataField: string,
+    dataField: string;
     moduleType: string;
 
     notificationTemplateFindFormComponent = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

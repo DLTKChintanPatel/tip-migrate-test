@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeService: ProcessCodeService,
-    angularDataService: AngularDataService,
-    domain: ProcessCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    processCodeService: ProcessCodeService;
+    angularDataService: AngularDataService;
+    domain: ProcessCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -88,9 +88,9 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
     deleteSegment() {
         let params = {
-            isNew: false,
-            processRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
+            isNew: false;
+            processRecord: this.domain.currentSelectedRecord;
+            businessUnit: this.userData.businessUnit;
             isReactivating: false
         };
         params.processRecord.rstatus = "I";
@@ -114,9 +114,9 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        isNew: false,
-                        processRecord: this.domain.currentSelectedRecord,
-                        businessUnit: this.userData.businessUnit,
+                        isNew: false;
+                        processRecord: this.domain.currentSelectedRecord;
+                        businessUnit: this.userData.businessUnit;
                         isReactivating: true
                     };
                     params.processRecord.RStatus = "A";

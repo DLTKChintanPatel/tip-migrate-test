@@ -40,53 +40,53 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
         ReassigneeFindFormComponent
     ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService,
-    gaApprovalsGridContainer: string,
-    gaListConfigGenericName: string,
-    gaApprovalsgridCanEdit: boolean,
-    isAllApproved: boolean,
-    isAllNotPlanItemSelected: boolean,
-    checkDisabled: boolean,
-    domain: MdManufacturingPlanDomain,
-    sfeSetup: SfePwadmin,
-    angularDataService: AngularDataService,
-    planRevision: any,
-    planNumber: any,
-    ApprUserName: any,
-    planItem: string,
-    businessUnit: any,
-    itemValue: any,
-    parentObject: any,
-    specInstSn: any,
-    revision: any,
-    planApprovalStatus: any,
-    planApprovalType: any,
-    viewOnly: boolean,
-    dateCompleted: any,
-    whoModified: any,
-    commentsAttachSettings: TipAttachmentSettings,
-    authorizedOnly: boolean,
-    selectedRowDataList: any[],
-    memoText: string,
-    gaApprovalsGridData: GPlanAppr[],
-    planAccessType: string,
+    mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
+    gaApprovalsGridContainer: string;
+    gaListConfigGenericName: string;
+    gaApprovalsgridCanEdit: boolean;
+    isAllApproved: boolean;
+    isAllNotPlanItemSelected: boolean;
+    checkDisabled: boolean;
+    domain: MdManufacturingPlanDomain;
+    sfeSetup: SfePwadmin;
+    angularDataService: AngularDataService;
+    planRevision: any;
+    planNumber: any;
+    ApprUserName: any;
+    planItem: string;
+    businessUnit: any;
+    itemValue: any;
+    parentObject: any;
+    specInstSn: any;
+    revision: any;
+    planApprovalStatus: any;
+    planApprovalType: any;
+    viewOnly: boolean;
+    dateCompleted: any;
+    whoModified: any;
+    commentsAttachSettings: TipAttachmentSettings;
+    authorizedOnly: boolean;
+    selectedRowDataList: any[];
+    memoText: string;
+    gaApprovalsGridData: GPlanAppr[];
+    planAccessType: string;
     gaApprovalsGridConfig: any;
     @ViewChild('gaApprovalsGridComponent') gaApprovalsGridComponent: GridComponent;
-    gaApprovalsGridHelper: GridHelper,
-    gaRowData: any[] & Promise<any[]>,
-    selectedRowData: any[] & Promise<any[]>,
-    messageDialogBoxService: MessageDialogBoxService,
-    addApprovalGrp: boolean,
-    currentSelectedIndex: number,
-    nextStatus: any,
-    ApprPassword: any,
-    memoTextModal: string,
+    gaApprovalsGridHelper: GridHelper;
+    gaRowData: any[] & Promise<any[]>;
+    selectedRowData: any[] & Promise<any[]>;
+    messageDialogBoxService: MessageDialogBoxService;
+    addApprovalGrp: boolean;
+    currentSelectedIndex: number;
+    nextStatus: any;
+    ApprPassword: any;
+    memoTextModal: string;
     displayDetail: boolean;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
     @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
-    updatecommentsAttachSettings: TipAttachmentSettings,
+    updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -245,7 +245,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         } else {
                             this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         }
-                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a; b) => {
                             if (a.planRevision === b.planRevision) {
                                 if (a.planItem == b.planItem) {
                                     return 1;
@@ -386,7 +386,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let message = this.getVariMessage(responseMessage);
         let opCodesString = opCodesList[0];
         for (let i = 1; i < opCodesList.length; i++) {
-            opCodesString = opCodesString.concat(', ', opCodesList[i]);
+            opCodesString = opCodesString.concat('; ', opCodesList[i]);
         }
         message = message.replace('%1%', opCodesString);
         return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);

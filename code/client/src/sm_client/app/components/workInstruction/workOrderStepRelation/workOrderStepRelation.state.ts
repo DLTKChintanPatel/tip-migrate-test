@@ -8,8 +8,8 @@
 
 import { WorkOrderStepRelationComponent } from "./workOrderStepRelation.component";
 
-  name: "app.workinstruction.workordersteprelation",
-  url: "/workordersteprelation",
+  name: "app.workinstruction.workordersteprelation";
+  url: "/workordersteprelation";
   component: WorkOrderStepRelationComponent
 };
 

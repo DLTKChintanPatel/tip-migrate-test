@@ -6,8 +6,8 @@
 /*
 import { ApqApprovalsComponent } from "./apqApprovals.component";
 
-  name: "app.advproductquality.apqapprovals",
-  url: "/apqapprovals",
+  name: "app.advproductquality.apqapprovals";
+  url: "/apqapprovals";
   component: ApqApprovalsComponent
 };*/
 

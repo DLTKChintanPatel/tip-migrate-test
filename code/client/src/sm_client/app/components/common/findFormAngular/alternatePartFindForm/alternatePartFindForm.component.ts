@@ -40,10 +40,10 @@ export class AlternatePartFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -59,8 +59,8 @@ export class AlternatePartFindFormComponent implements OnInit {
     manufacturerPartNumberMRUValues: string [] = [],
     manufacturerPartRevisionMRUValues: string [] = [],
     alternatePartRowData: {
-        partNumber: string,
-        supplierPartNumber: string,
+        partNumber: string;
+        supplierPartNumber: string;
         mfgPartNumber: string
     };
     auxillaryDataLoaded: boolean = false;
@@ -74,8 +74,8 @@ export class AlternatePartFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.alternatePartRowData = {
-            partNumber: "",
-            supplierPartNumber: "",
+            partNumber: "";
+            supplierPartNumber: "";
             mfgPartNumber: ""
         };
         this.prepareGridInfo();
@@ -251,8 +251,8 @@ export class AlternatePartFindFormComponent implements OnInit {
 
     clearAlternatePartHeaderField() {
         this.alternatePartRowData = {
-            partNumber: "",
-            supplierPartNumber: "",
+            partNumber: "";
+            supplierPartNumber: "";
             mfgPartNumber: ""
         };
     }

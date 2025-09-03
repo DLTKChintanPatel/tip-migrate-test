@@ -68,34 +68,34 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smGeneralData: SupplierListResultDTOExt,
+    smGeneralData: SupplierListResultDTOExt;
     criticalView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsQuantityView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
-    commentsAttachSettings: TipAttachmentSettings,
-    standardTextAttachSettings: TipAttachmentSettings,
-    orignalSmRecord: GVendorResultDTO,
-    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGridConfig: TipGridConfig<SrQicRanks>,
-    smQAGridHelper: GridHelper,
-    previewQicData: SrQICRanksPreviewDTO,
-    previewQicList: SrQICRanksPreviewDTO[],
-    previewQicIndex: number,
-    previewTotalScore: number,
-    previewTotalWeight: number,
-    userCanEdit: boolean,
-    isSmGeneralViewOnly: boolean,
-    receiving: boolean,
-    updating: boolean,
-    tempCurrSiteCode: string,
-    stateName: string,
-    smLineItem: any,
-    smRecord: any,
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    commentsAttachSettings: TipAttachmentSettings;
+    standardTextAttachSettings: TipAttachmentSettings;
+    orignalSmRecord: GVendorResultDTO;
+    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGridConfig: TipGridConfig<SrQicRanks>;
+    smQAGridHelper: GridHelper;
+    previewQicData: SrQICRanksPreviewDTO;
+    previewQicList: SrQICRanksPreviewDTO[];
+    previewQicIndex: number;
+    previewTotalScore: number;
+    previewTotalWeight: number;
+    userCanEdit: boolean;
+    isSmGeneralViewOnly: boolean;
+    receiving: boolean;
+    updating: boolean;
+    tempCurrSiteCode: string;
+    stateName: string;
+    smLineItem: any;
+    smRecord: any;
     assetManagementArray: TipQaUiElement[] = [];
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -1125,7 +1125,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

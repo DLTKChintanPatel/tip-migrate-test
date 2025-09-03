@@ -37,7 +37,7 @@ import { NavigationService } from '../../services/navigation.service';
 @Component({
     selector: 'serial-assign',
     templateUrl: './serialAssign.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -51,96 +51,96 @@ import { NavigationService } from '../../services/navigation.service';
         CustomerFindFormComponent
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
-    serialAssignService: SerialAssignService,
-    messageDialogBoxService: MessageDialogBoxService,
-    tipSharedService: TipSharedService,
-    findFormLoaded: any,
-    seeAutoCustAssign: boolean,
-    angularDataService: AngularDataService,
-    accessType: any,
-    customerData: any,
-    viewOnly: boolean,
-    choice: string,
-    reassignCount: number,
-    userCanEdit: boolean,
-    canEditThisPage: boolean,
-    canCreateConfig: boolean,
-    canAutoAssign: boolean,
-    canUnAssign: boolean,
-    canManualAssign: boolean,
-    canAutoCustAssign: boolean,
-    reassignModified: boolean,
-    buildUid: boolean,
-    serialQtyExceeded: boolean,
-    custSerialAssignFailed: boolean,
-    userAcceptedWarningMsgs: boolean,
-    partHoldChecks: number[],
-    partIsOnHold: boolean,
-    proceedNoUid: boolean,
-    proceedRevDiff: boolean,
-    autoAssignmentInProgress: boolean,
-    softValidateReassignRow: boolean,
-    softValidateReassignRowConfirm: boolean,
-    softValidateReassignRowFunc: any,
-    attemptedToAssign: boolean,
-    rejectedItemMasterControl: boolean,
-    headerData: any,
-    tccData: any,
-    workOrderData: any,
-    domain: SerialAssignDomain,
-    sfeSnAssignGridContainer: string,
-    sfeSnAssignGenericName: string,
-    assignGridConfig: TipGridConfig<any>,
-    assignGridData: AssignedSerialNumberForWorkOrderDTO[],
-    assignGridCanEdit: boolean,
-    sfeSnRangeGridContainer: string,
-    sfeSnRangeGenericName: string,
-    snRangeGridConfig: TipGridConfig<any>,
-    snRangeGridData: any[],
-    snRangeGridCanEdit: boolean,
-    sfeSnReassignGridContainer: string,
-    sfeSnReassignGenericName: string,
-    reassignGridConfig: TipGridConfig<any>,
-    reassignGridData: any[],
-    reassignGridCanEdit: boolean,
-    sfeSnIntCustGridContainer: string,
-    sfeSnIntCustGenericName: string,
-    snIntCustGridConfig: TipGridConfig<any>,
-    snIntCustGridData: any[],
-    selectBOMPartRevContainer: string,
-    selectBOMPartRev: any,
-    bomPartRevGridConfig: TipGridConfig<any>,
-    itemMaster: any,
-    snSetup: any,
-    snGtrThanWoQty: any,
-    snPwadmin: any,
-    criticalView: any,
-    standardView: any,
-    tccTopView: any,
-    tccMiddleView: any,
-    tccBottomView: any,
-    lookUpUIElementById: any,
-    BOMPartRevRowSelectedData: any,
-    multipleTCBom: any,
-    configurationPartRev: any,
-    validatingPhantomPart: any,
-    serialAddCancel: any,
-    reassignQtyExceeded: any,
-    processManualCheck: any,
-    assignRevDiffFlag: any,
-    autoAssignSerialFlag: any,
-    autoAssignRevDiffFlag: any,
-    reassignRevDiffFlag: any,
-    assignCancelFlag: any,
-    origWoPartNumber: any,
-    focusId: any,
-    workOrderType: any,
-    canEditThispage: any,
-    woFrom: string,
-    currentWoNumber: any,
-    customerPart: GCustomerParts,
-    partFrom: string,
-    isPhantomPart: boolean,
+    serialAssignService: SerialAssignService;
+    messageDialogBoxService: MessageDialogBoxService;
+    tipSharedService: TipSharedService;
+    findFormLoaded: any;
+    seeAutoCustAssign: boolean;
+    angularDataService: AngularDataService;
+    accessType: any;
+    customerData: any;
+    viewOnly: boolean;
+    choice: string;
+    reassignCount: number;
+    userCanEdit: boolean;
+    canEditThisPage: boolean;
+    canCreateConfig: boolean;
+    canAutoAssign: boolean;
+    canUnAssign: boolean;
+    canManualAssign: boolean;
+    canAutoCustAssign: boolean;
+    reassignModified: boolean;
+    buildUid: boolean;
+    serialQtyExceeded: boolean;
+    custSerialAssignFailed: boolean;
+    userAcceptedWarningMsgs: boolean;
+    partHoldChecks: number[];
+    partIsOnHold: boolean;
+    proceedNoUid: boolean;
+    proceedRevDiff: boolean;
+    autoAssignmentInProgress: boolean;
+    softValidateReassignRow: boolean;
+    softValidateReassignRowConfirm: boolean;
+    softValidateReassignRowFunc: any;
+    attemptedToAssign: boolean;
+    rejectedItemMasterControl: boolean;
+    headerData: any;
+    tccData: any;
+    workOrderData: any;
+    domain: SerialAssignDomain;
+    sfeSnAssignGridContainer: string;
+    sfeSnAssignGenericName: string;
+    assignGridConfig: TipGridConfig<any>;
+    assignGridData: AssignedSerialNumberForWorkOrderDTO[];
+    assignGridCanEdit: boolean;
+    sfeSnRangeGridContainer: string;
+    sfeSnRangeGenericName: string;
+    snRangeGridConfig: TipGridConfig<any>;
+    snRangeGridData: any[];
+    snRangeGridCanEdit: boolean;
+    sfeSnReassignGridContainer: string;
+    sfeSnReassignGenericName: string;
+    reassignGridConfig: TipGridConfig<any>;
+    reassignGridData: any[];
+    reassignGridCanEdit: boolean;
+    sfeSnIntCustGridContainer: string;
+    sfeSnIntCustGenericName: string;
+    snIntCustGridConfig: TipGridConfig<any>;
+    snIntCustGridData: any[];
+    selectBOMPartRevContainer: string;
+    selectBOMPartRev: any;
+    bomPartRevGridConfig: TipGridConfig<any>;
+    itemMaster: any;
+    snSetup: any;
+    snGtrThanWoQty: any;
+    snPwadmin: any;
+    criticalView: any;
+    standardView: any;
+    tccTopView: any;
+    tccMiddleView: any;
+    tccBottomView: any;
+    lookUpUIElementById: any;
+    BOMPartRevRowSelectedData: any;
+    multipleTCBom: any;
+    configurationPartRev: any;
+    validatingPhantomPart: any;
+    serialAddCancel: any;
+    reassignQtyExceeded: any;
+    processManualCheck: any;
+    assignRevDiffFlag: any;
+    autoAssignSerialFlag: any;
+    autoAssignRevDiffFlag: any;
+    reassignRevDiffFlag: any;
+    assignCancelFlag: any;
+    origWoPartNumber: any;
+    focusId: any;
+    workOrderType: any;
+    canEditThispage: any;
+    woFrom: string;
+    currentWoNumber: any;
+    customerPart: GCustomerParts;
+    partFrom: string;
+    isPhantomPart: boolean;
     phantomPart: any;
     @ViewChild('sfeSnAssignGridComponent') sfeSnAssignGridComponent: GridComponent;
     @ViewChild('sfeSnRangeGridComponent') sfeSnRangeGridComponent: GridComponent;
@@ -151,32 +151,32 @@ export class SerialAssignComponent extends BaseComponentController implements On
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
     @ViewChild('bomPartRevGridComponent') bomPartRevGridComponent: GridComponent;
     @ViewChild(TipZoomMemoFormComponent) tipZoomMemoFormComponent: TipZoomMemoFormComponent;
-    currentSerialPattern: any,
-    assignableSerialLotQty: number,
-    rangePattern: string,
-    rangeStart: string,
-    rangeEnd: string,
-    totalSerialAssign: number,
-    rangeLotQty: any,
-    rangeFrom: any,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    serialNumbersToAdd: string[],
-    createConfigRowsData: any,
-    enableDefaultOperationCodeForNewTC: any,
-    promptWhenSNAssignTCCreateIsInited: any,
-    defaultOperationCode: any,
-    partRevWarningMessage: any,
-    snBOMUpperList: SnBomUpper[],
-    onlyCreateSNUpper: boolean,
-    bomPartRevExits: any,
-    skipOperationCodeValidation: any,
-    skipBomUpperLevelValidation: any,
-    validationWarningMessage: any,
-    operationCodeField: boolean,
-    NO_TRACEABLE_BOM_FOR_PN: boolean,
-    zoomElement: any,
-    lookupParams: any,
+    currentSerialPattern: any;
+    assignableSerialLotQty: number;
+    rangePattern: string;
+    rangeStart: string;
+    rangeEnd: string;
+    totalSerialAssign: number;
+    rangeLotQty: any;
+    rangeFrom: any;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    serialNumbersToAdd: string[];
+    createConfigRowsData: any;
+    enableDefaultOperationCodeForNewTC: any;
+    promptWhenSNAssignTCCreateIsInited: any;
+    defaultOperationCode: any;
+    partRevWarningMessage: any;
+    snBOMUpperList: SnBomUpper[];
+    onlyCreateSNUpper: boolean;
+    bomPartRevExits: any;
+    skipOperationCodeValidation: any;
+    skipBomUpperLevelValidation: any;
+    validationWarningMessage: any;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    zoomElement: any;
+    lookupParams: any;
     disOkRemoveSerialBtn: boolean;
    
     constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router, private activatedRoute: ActivatedRoute){
@@ -387,7 +387,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         for (let i = 0; i < rows.length; i++) {
             if (rows[i].custSerialNumber) {
                 let message = "CUSTOMER_SERIAL_NUMBER_ALREADY_ASSIGNED";
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(message; this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -1402,7 +1402,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     this.doFocus();
                 }
             });
-        }, 0);
+        }; 0);
     }
 
     assignPhantomPart () {
@@ -1524,8 +1524,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             for (let i = 0; i < rowData.length; i++) {
                 serialNum = rowData[i].serialNum;
                 let serialNumObj = {
-                    "workOrder": this.workOrderData.workOrder,
-                    "businessUnit": this.userData.businessUnit,
+                    "workOrder": this.workOrderData.workOrder; "businessUnit": this.userData.businessUnit,
                     "configCreated": null,
                     "operator": this.userData.loginId,
                     "serialNum": serialNum,
@@ -1768,7 +1767,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             rowData = this.snRangeGridData[i];
             if ( this.isNullOrEmpty( rowData.custSerialNumber ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0].CUSTOMER_SERIAL_NUMBER );
+                this.warningMessage = this.warningMessage.replace( "%1%"; this.vari[0].CUSTOMER_SERIAL_NUMBER );
                 showModal('#snAssignWarnModel');
                 //angular.element( "#snAssignWarnModel" ).modal( "show" );
                 return false;
@@ -1823,7 +1822,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             rowData = this.snRangeGridData[i];
             let uids;
             if (enterpriseId && agencyCode == 'D') {
-                uids = this.generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
+                uids = this.generateUid(enterpriseId; agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
             } else {
                 uids = {
                     "storedUid": "",
@@ -2213,8 +2212,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         let self = this;
 
         let params = {
-            "workOrder":               this.workOrderData.workOrder,
-            "businessUnit":            this.userData.businessUnit,
+            "workOrder":               this.workOrderData.workOrder; "businessUnit":            this.userData.businessUnit,
             "operator":                this.userData.loginId,
             "partNumber":              this.itemMaster.partNumber,
             "partRevision":            this.itemMaster.partRevision,
@@ -2396,8 +2394,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     retrievePartRev () {
         let params = {
-            "loginId":      this.userData.loginId,
-            "workOrder":    this.workOrderData.workOrder,
+            "loginId":      this.userData.loginId; "workOrder":    this.workOrderData.workOrder,
             "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.workOrderData.partRevision
@@ -2713,8 +2710,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         for (let i = 0; i < this.reassignGridData.length; i++) {
             rowData = this.reassignGridData[i];
             let serialNumObj = {
-                "workOrder":        this.workOrderData.workOrder,
-                "businessUnit":     this.userData.businessUnit,
+                "workOrder":        this.workOrderData.workOrder; "businessUnit":     this.userData.businessUnit,
                 "configCreated":    null,
                 "operator":         this.userData.loginId,
                 "serialNum":        rowData.serialNumber,

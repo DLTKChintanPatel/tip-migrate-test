@@ -6,8 +6,8 @@
 /*
 import {ApqProcessReportType} from './apqProcessReportType.component';
 
-  name: "app.apqprocessreporttype",
-  url: "/apqprocessreporttype",
+  name: "app.apqprocessreporttype";
+  url: "/apqprocessreporttype";
   component: ApqProcessReportType,
   abstract: true
 };*/

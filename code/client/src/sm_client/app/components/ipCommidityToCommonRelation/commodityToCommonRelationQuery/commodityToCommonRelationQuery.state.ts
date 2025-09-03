@@ -6,8 +6,8 @@
 /*
 import { CommodityToCommonQuery } from "./commodityToCommonRelationQuery.component";
 
-  name: "app.ipcommoditytocommonrelation.commoditytocommonquery",
-  url: "/commoditytocommonquery",
+  name: "app.ipcommoditytocommonrelation.commoditytocommonquery";
+  url: "/commoditytocommonquery";
   component: CommodityToCommonQuery
 };*/
 

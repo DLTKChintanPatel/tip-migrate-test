@@ -7,10 +7,10 @@
 import {AssetInventory} from './assetInventory.component';
 
 export const assetInventoryState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
-  name: "app.assetinventory",
-  url: "/assetinventory",
+  name: "app.assetinventory";
+  url: "/assetinventory";
   component: AssetInventory,
-  abstract: true,
+  abstract: true;
   params: {
     "accessType": null
   }

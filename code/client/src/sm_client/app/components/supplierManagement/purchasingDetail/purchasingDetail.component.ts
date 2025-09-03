@@ -31,18 +31,18 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
         TipAttachmentBarComponent
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    purchasingDetailService: PurchasingDetailService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    router: Router,
-    vari: any[],
-    hasOracleInterface: boolean,
-    poAuditGridContainer: string,
-    poAuditGenericName: string,
-    poAuditGridData: PurchasingDetailAuditTrailDTO[],
-    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>,
-    currentShipmentIndex: number,
+    purchasingDetailService: PurchasingDetailService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    router: Router;
+    vari: any[];
+    hasOracleInterface: boolean;
+    poAuditGridContainer: string;
+    poAuditGenericName: string;
+    poAuditGridData: PurchasingDetailAuditTrailDTO[];
+    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>;
+    currentShipmentIndex: number;
     purchaseData: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
@@ -488,8 +488,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             let keys = dataGrid.getSelectedRowKeys();
             for (let dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                 let poLine = {
-                    "poNumber": keys[dataIndex].poNumber,
-                    "poLine": keys[dataIndex].poLine,
+                    "poNumber": keys[dataIndex].poNumber; "poLine": keys[dataIndex].poLine,
                     "releaseNumber": keys[dataIndex].releaseNumber,
                     "businessUnit": keys[dataIndex].businessUnit,
                     "routeCode": keys[dataIndex].routeCode,

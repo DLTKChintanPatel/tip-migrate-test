@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmRoomSetupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    tmRoomSetupListService: TmRoomSetupListService,
-    domain: TmRoomSetupDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    tmRoomSetupListService: TmRoomSetupListService;
+    domain: TmRoomSetupDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmRoomSetup> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
-        tmRoomSetupDomain: TmRoomSetupDomain,
+        tmRoomSetupDomain: TmRoomSetupDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmRoomSetupList", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 

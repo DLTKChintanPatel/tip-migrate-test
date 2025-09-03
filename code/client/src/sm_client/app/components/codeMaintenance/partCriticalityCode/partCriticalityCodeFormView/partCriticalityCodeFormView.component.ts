@@ -25,12 +25,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: PartCriticalityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -117,8 +117,8 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
         }
         let params : PartCriticalityUpdateRequestDTO = {
             partCriticality!: { ...this.record };
-            businessUnit: this.record.businessUnit,
-            isNew: this.domain.newRecord,
+            businessUnit: this.record.businessUnit;
+            isNew: this.domain.newRecord;
             isReactivating: false
         };
 

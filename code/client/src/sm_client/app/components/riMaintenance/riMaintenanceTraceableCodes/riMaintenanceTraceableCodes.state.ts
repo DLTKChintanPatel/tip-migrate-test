@@ -6,8 +6,8 @@
 /*
 import { ReceivingInspectionTraceableCodes } from "./riMaintenanceTraceableCodes.component";
 
-  name: "app.rimaintenance.rimaintenancetraceablecodes",
-  url: "/rimaintenancetraceablecodes",
+  name: "app.rimaintenance.rimaintenancetraceablecodes";
+  url: "/rimaintenancetraceablecodes";
   component: ReceivingInspectionTraceableCodes,
   params:   {
     "focusId": null

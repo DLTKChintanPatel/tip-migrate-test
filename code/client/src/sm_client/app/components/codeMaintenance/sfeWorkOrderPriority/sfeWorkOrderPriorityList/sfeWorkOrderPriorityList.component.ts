@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SfeWorkOrderPriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService,
-    domain: SfeWorkOrderPriorityDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;
+    domain: SfeWorkOrderPriorityDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SfeWorkOrderPriority> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, angularDataService: AngularDataService,
-        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain,
+        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sfeWorkOrderPriorityList", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 

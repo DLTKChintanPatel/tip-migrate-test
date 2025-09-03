@@ -6,8 +6,8 @@
 /*
 import { CaNotification } from "./notification.component";
 
-  name: "app.catype.canotifications.notification",
-  url: "/notification",
+  name: "app.catype.canotifications.notification";
+  url: "/notification";
   component: CaNotification
 };*/
 

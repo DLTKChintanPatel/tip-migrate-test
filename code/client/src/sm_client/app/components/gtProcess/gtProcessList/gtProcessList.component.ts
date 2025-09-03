@@ -39,28 +39,28 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
-    standalone: true,
+    standalone: true;
     imports: [QueryBuilderComponent, FormsModule, GridComponent]
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gtTypeList: string[],
-    stockroomList: string[],
-    gtype: string,
-    stockRoom: string,
+    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gtTypeList: string[];
+    stockroomList: string[];
+    gtype: string;
+    stockRoom: string;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>,
-    gtProcessGridHelper: GridHelper,
+    queryArg: QueryBuilderConfig;
+    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
+    gtProcessGridHelper: GridHelper;
     gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
-    gtStockRoomListWithDups: AcGtAccess[],
+    gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
-    gtStockRoomList: AcGtAccess[],
-    pivotDataSource: PivotGridDataSource,
-    clickTimer: any,
+    gtStockRoomList: AcGtAccess[];
+    pivotDataSource: PivotGridDataSource;
+    clickTimer: any;
     lastRowCLickedId: number;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
@@ -220,7 +220,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
         let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.vari[0] );
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari, dataGrid, this.domain.gtProcessListGridData, columns, []);
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari; dataGrid, this.domain.gtProcessListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -294,8 +294,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
         if (!this.domain.pmTypes) {
             this.domain.pmTypes = [
-                'New Article',
-                'Weekly',
+                'New Article'; 'Weekly',
                 'Monthly',
                 'Quarterly',
                 'Semi-Annual',

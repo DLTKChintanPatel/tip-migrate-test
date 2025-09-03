@@ -6,8 +6,8 @@
 /*
 import { SfeListComponent } from "./sfeList.component";
 
-  name: "app.shopfloorexecution.sfelist",
-  url: "/sfelist",
+  name: "app.shopfloorexecution.sfelist";
+  url: "/sfelist";
   component: SfeListComponent,
   params: {
     "data": null

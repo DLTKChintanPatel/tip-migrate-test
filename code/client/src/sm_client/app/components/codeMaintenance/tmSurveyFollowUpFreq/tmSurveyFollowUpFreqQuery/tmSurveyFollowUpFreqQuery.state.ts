@@ -6,8 +6,8 @@
 /*
 import {TmSurveyFollowUpFreqQuery} from './tmSurveyFollowUpFreqQuery.component';
 
-  name: "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
-  url: "/tmsurveyfollowupfreqquery",
+  name: "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery";
+  url: "/tmsurveyfollowupfreqquery";
   component: TmSurveyFollowUpFreqQuery
 };*/
 

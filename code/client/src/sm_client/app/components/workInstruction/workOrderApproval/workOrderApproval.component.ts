@@ -14,14 +14,14 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 @Component({
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
-    standalone: true,
+    standalone: true;
     imports: [
         GenericApprovalComponent
     ]
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    gridIsViewOnly: boolean,
+    gridIsViewOnly: boolean;
     thisContext: any;
     
     constructor(public, domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {

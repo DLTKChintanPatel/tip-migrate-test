@@ -34,19 +34,19 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupDispCodeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: NcTypDisCdRel,
-    selectedRelationOriginalData: NcTypDisCdRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcTypDisCdRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcTypDisCdRel>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupDispCodeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: NcTypDisCdRel;
+    selectedRelationOriginalData: NcTypDisCdRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcTypDisCdRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcTypDisCdRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupDispCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
@@ -195,8 +195,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         if (selectedRowData && selectedRowData.length > 0) {
             for (let i = 0; i < selectedRowData.length; i++) {
                 let row = {
-                    "ncTypDisCdRelPk":  0,
-                    "ncType":           this.domain.ncType.typeCode,
+                    "ncTypDisCdRelPk":  0; "ncType":           this.domain.ncType.typeCode,
                     "disCode":          selectedRowData[i].disCode,
                     "origBusinessUnit": selectedRowData[i].businessUnit,
                     "businessUnit":     this.domain.ncType.businessUnit,
@@ -274,14 +273,14 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].disCode) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_DEFECT_CODE");
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             }
         }
         if (!error) {
             for (let i = 0; i < this.gridData.length && !error; i++) {
-                for (let j = 0, i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+                for (let j = 0; i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].disCode == this.gridData[i].disCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

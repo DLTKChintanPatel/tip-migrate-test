@@ -29,8 +29,8 @@ export class ModelNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ModelNumberFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: ModelNumberFindFormType,
-    userData: any,
+    findFormData: ModelNumberFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GModelNumber> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

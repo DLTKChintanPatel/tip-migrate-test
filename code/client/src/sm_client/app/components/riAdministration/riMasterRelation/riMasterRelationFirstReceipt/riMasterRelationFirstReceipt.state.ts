@@ -6,8 +6,8 @@
 /*
 import { RiMasterRelationFirstReceipt } from "./riMasterRelationFirstReceipt.component";
 
-  name: "app.rimasterrelation.rimasterrelationfirstreceipt",
-  url: "/rimasterrelationfirstreceipt",
+  name: "app.rimasterrelation.rimasterrelationfirstreceipt";
+  url: "/rimasterrelationfirstreceipt";
   component: RiMasterRelationFirstReceipt
 };*/
 

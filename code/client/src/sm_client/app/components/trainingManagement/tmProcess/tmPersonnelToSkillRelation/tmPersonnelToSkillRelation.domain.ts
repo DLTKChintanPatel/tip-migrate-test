@@ -20,29 +20,29 @@ export interface ExtendedPersonnelToSkillRelationObject extends PersonnelToSkill
     providedIn: 'root'
 })
 export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPersonnelToSkillRelationDomainEventType, any> implements DomainInterface {
-    userData: any,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    recordCreationInProcess: boolean,
-    newQueryExecuted: boolean,
-    saveDataDisable: boolean,
-    dataChanged: boolean,
+    userData: any;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    recordCreationInProcess: boolean;
+    newQueryExecuted: boolean;
+    saveDataDisable: boolean;
+    dataChanged: boolean;
     queryObject: {};
-    tmPersonnelToSkillRelGridData: ExtendedPersonnelToSkillRelationObject[],
-    selectedListRow: ExtendedPersonnelToSkillRelationObject,
-    originalRecord: ExtendedPersonnelToSkillRelationObject,
-    currentTmPersonalToSkillRelationRecordIndex: number,
-    currentRecordIndex: number,
-    currentGridResults: ExtendedPersonnelToSkillRelationObject[],
-    tmPwadmin: TmPwadmin,
-    allAttachmentBarSettings: TipAttachmentSettings[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    gridSettings: any,
-    startMs: number,
-    accessType: string,
+    tmPersonnelToSkillRelGridData: ExtendedPersonnelToSkillRelationObject[];
+    selectedListRow: ExtendedPersonnelToSkillRelationObject;
+    originalRecord: ExtendedPersonnelToSkillRelationObject;
+    currentTmPersonalToSkillRelationRecordIndex: number;
+    currentRecordIndex: number;
+    currentGridResults: ExtendedPersonnelToSkillRelationObject[];
+    tmPwadmin: TmPwadmin;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    gridSettings: any;
+    startMs: number;
+    accessType: string;
     addCol: {[key: string]: QueryBuilderField;};
-    qfQuery: QueryBuilderQueryType,
-    modifiedCritRecord: ExtendedPersonnelToSkillRelationObject,
+    qfQuery: QueryBuilderQueryType;
+    modifiedCritRecord: ExtendedPersonnelToSkillRelationObject;
     tmSkillRelationListData: SkillRelationRecord[];
 
     constructor() {

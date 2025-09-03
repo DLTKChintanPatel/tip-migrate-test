@@ -6,8 +6,8 @@
 /*
 import {ProgramToPlanApprovalRelationQuery} from './programToPlanApprovalRelationQuery.component';
 
-  name: "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
-  url: "/programtoplanapprovalrelationquery",
+  name: "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery";
+  url: "/programtoplanapprovalrelationquery";
   component: ProgramToPlanApprovalRelationQuery
 };*/
 

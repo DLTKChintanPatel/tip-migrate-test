@@ -6,8 +6,8 @@
 /*
 import {Qualitative} from "./qualitative.component";
 
-    name: "app.processmonthlyresults.qualitative",
-    url: "/qualitative",
+    name: "app.processmonthlyresults.qualitative";
+    url: "/qualitative";
     component: Qualitative
 };
 */

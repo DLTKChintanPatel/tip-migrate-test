@@ -6,8 +6,8 @@
 /*
 import { CaClosureComponent } from "../../../../../caClosure/caClosure.component";
 
-  name: "app.catype.catypeuiconfig.caclosure",
-  url: "/caclosure",
+  name: "app.catype.catypeuiconfig.caclosure";
+  url: "/caclosure";
   component: CaClosureComponent
 };*/
 

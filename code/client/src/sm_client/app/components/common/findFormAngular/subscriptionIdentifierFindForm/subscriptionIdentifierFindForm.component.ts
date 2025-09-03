@@ -28,8 +28,8 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GSubscriptionIdent[]>();
     multiSelect: boolean = false;
-    findFormData: SubscriptionIdentifierFindFormType,
-    userData: any,
+    findFormData: SubscriptionIdentifierFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

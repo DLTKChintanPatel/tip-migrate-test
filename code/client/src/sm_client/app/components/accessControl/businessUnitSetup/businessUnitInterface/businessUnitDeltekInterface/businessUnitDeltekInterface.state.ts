@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitDeltekInterfaceComponent } from "./businessUnitDeltekInterface.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitdeltekinterface',
-    url: '/businessunitdeltekinterface',
+    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitdeltekinterface';
+    url: '/businessunitdeltekinterface';
     component: BusinessUnitDeltekInterfaceComponent
 }*/
 

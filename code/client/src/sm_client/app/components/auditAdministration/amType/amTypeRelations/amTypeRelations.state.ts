@@ -6,8 +6,8 @@
 /*
 import { AmTypeRelations } from "./amTypeRelations.component";
 
-  name: "app.amtype.amtyperelations",
-  url: "/amtyperelations",
+  name: "app.amtype.amtyperelations";
+  url: "/amtyperelations";
   component: AmTypeRelations
 };*/
 

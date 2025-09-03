@@ -19,10 +19,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    viewDpmResultsListService: ViewDpmResultsListService,
-    domain: ViewDpmResultsDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    viewDpmResultsListService: ViewDpmResultsListService;
+    domain: ViewDpmResultsDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ViewDpmResultsResponse> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

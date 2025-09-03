@@ -19,28 +19,28 @@ export type DepartmentDomainEventTypes =
 })
 
 export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTypes, any> implements DomainInterface {
-    active: boolean,
+    active: boolean;
     queryData: {
-        deptNumber: string,
-        deptCode: string,
+        deptNumber: string;
+        deptCode: string;
         deptName: string
     };
     userData: {
-        deptNumber: string,
-        deptCode: string,
+        deptNumber: string;
+        deptCode: string;
         deptName: string
     };
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: GDepartments [],
-    gridDataResults: GDepartments [],
-    departmentGridState: any,
-    currentRecordIndex: number,
-    currentSelectedRecord: GDepartments,
-    businessUnit: string,
-    viewOnly: boolean,
-    includeChild: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: GDepartments [];
+    gridDataResults: GDepartments [];
+    departmentGridState: any;
+    currentRecordIndex: number;
+    currentSelectedRecord: GDepartments;
+    businessUnit: string;
+    viewOnly: boolean;
+    includeChild: boolean;
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -76,13 +76,13 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            deptNumber: "",
-            deptCode: "",
+            deptNumber: "";
+            deptCode: "";
             deptName: ""
         };
         this.userData = {
-            deptNumber: "",
-            deptCode: "",
+            deptNumber: "";
+            deptCode: "";
             deptName: ""
         };
         this.recordEdited = false;

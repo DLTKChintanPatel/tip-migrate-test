@@ -17,25 +17,25 @@ const AP = new WeakMap();
 })
 export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean,
-    queryData: Query,
-    userData: Query,
+    active: boolean;
+    queryData: Query;
+    userData: Query;
     originalGridData: (GProject) [],
     currentProjectGridResults: (GProject) [],
-    currentSelectedRecord: GProject,
-    saveDataDisable: boolean,
-    currentRecordIndex: number,
-    newRecord: any,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    screenReadOnly: boolean,
-    module: any,
-    businessUnit: string,
-    firstLoad: boolean,
-    dataGrid: GridComponent,
+    currentSelectedRecord: GProject;
+    saveDataDisable: boolean;
+    currentRecordIndex: number;
+    newRecord: any;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    screenReadOnly: boolean;
+    module: any;
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
     gridSettings: any;
 
-    recordEdited: boolean,
+    recordEdited: boolean;
     contractCodeOptions: string[];
     constructor() {
         super();

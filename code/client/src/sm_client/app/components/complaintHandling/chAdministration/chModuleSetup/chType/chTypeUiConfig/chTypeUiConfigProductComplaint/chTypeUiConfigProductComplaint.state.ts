@@ -6,8 +6,8 @@
 /*
 import { ChProductComplaintComponent } from "../../../../../chProductComplaint/chProductComplaint.component";
 
-  name: "app.chtype.chtypeuiconfig.productcomplaint",
-  url: "/productcomplaint",
+  name: "app.chtype.chtypeuiconfig.productcomplaint";
+  url: "/productcomplaint";
   component: ChProductComplaintComponent
 };*/
 

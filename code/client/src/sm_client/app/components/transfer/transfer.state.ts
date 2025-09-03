@@ -7,8 +7,8 @@
 'use strict';
 import { TransferComponent } from "./transfer.component";
 
-  name: "app.transfer",
-  url: "/transfer",
+  name: "app.transfer";
+  url: "/transfer";
   component: TransferComponent,
   params: {
     "state":  null,

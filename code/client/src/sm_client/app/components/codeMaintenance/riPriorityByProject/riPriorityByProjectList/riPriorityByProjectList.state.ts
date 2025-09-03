@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByProjectList} from './riPriorityByProjectList.component';
 
-  name: "app.riprioritybyproject.riprioritybyprojectlist",
-  url: "/riprioritybyprojectlist",
+  name: "app.riprioritybyproject.riprioritybyprojectlist";
+  url: "/riprioritybyprojectlist";
   component: RiPriorityByProjectList
 };*/
 

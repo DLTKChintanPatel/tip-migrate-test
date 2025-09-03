@@ -6,8 +6,8 @@
 /*
 import { FaiListComponent } from "./faiList.component";
 
-    name: 'app.fai.failist',
-    url: '/failist',
+    name: 'app.fai.failist';
+    url: '/failist';
     component: FaiListComponent
 }*/
 

@@ -25,18 +25,18 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
     ],})
 
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {
-    warehouseListService: WarehouseListService,
-    angularDataService: AngularDataService,
-    domain: WarehouseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    warehouseListService: WarehouseListService;
+    angularDataService: AngularDataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridData: GWarehouse[],
-    gridContainer: string,
-    gridGenericName: string,
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<any>,
+    gridData: GWarehouse[];
+    gridContainer: string;
+    gridGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<any>;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -121,7 +121,7 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

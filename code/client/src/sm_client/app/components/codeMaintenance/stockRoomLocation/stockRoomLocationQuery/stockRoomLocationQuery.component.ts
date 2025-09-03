@@ -32,11 +32,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    stockRoomLocationQueryService: StockRoomLocationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StockRoomLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    stockRoomLocationQueryService: StockRoomLocationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockRoomLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
@@ -96,15 +96,15 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
 
     queryData(){
         let params : GtLocationRequestDTO = {
-            location: this.domain.userData.location,
-            locationDesc: this.domain.userData.locationDesc,
-            stockRoom: this.domain.userData.stockRoom,
-            gtype: this.domain.userData.gtype,
+            location: this.domain.userData.location;
+            locationDesc: this.domain.userData.locationDesc;
+            stockRoom: this.domain.userData.stockRoom;
+            gtype: this.domain.userData.gtype;
             rstatus:                       this.domain.userData.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
-            primaryGtLocationContact: this.domain.userData.primaryGtLocationContact ? this.domain.userData.primaryGtLocationContact : null,
-            secondaryGtLocationContact: this.domain.userData.secondaryGtLocationContact ? this.domain.userData.secondaryGtLocationContact : null,
-            alternateGtLocationContact: this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null,
+            businessUnit: this.userData.businessUnit;
+            primaryGtLocationContact: this.domain.userData.primaryGtLocationContact ? this.domain.userData.primaryGtLocationContact : null;
+            secondaryGtLocationContact: this.domain.userData.secondaryGtLocationContact ? this.domain.userData.secondaryGtLocationContact : null;
+            alternateGtLocationContact: this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null;
             queryLbu: this.domain.userData.usingChildren
         };
         this.stockRoomLocationQueryService.listStockRoomLocation(params).subscribe(data => {

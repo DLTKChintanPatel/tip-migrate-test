@@ -14,8 +14,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ContractToLocationRelationService } from './contractToLocationRelation.service';
  
 export class ContractToLocationRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    contractToLocationRelationService: ContractToLocationRelationService,
+    messageDialogBoxService: MessageDialogBoxService;
+    contractToLocationRelationService: ContractToLocationRelationService;
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 

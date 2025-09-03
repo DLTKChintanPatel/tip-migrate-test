@@ -37,12 +37,12 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
     ]
 })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
-    valueChanged: boolean,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    newPn: string,
-    newSn: string,
-    newWo: string,
+    valueChanged: boolean;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    newPn: string;
+    newSn: string;
+    newWo: string;
     modifyComment: string;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {

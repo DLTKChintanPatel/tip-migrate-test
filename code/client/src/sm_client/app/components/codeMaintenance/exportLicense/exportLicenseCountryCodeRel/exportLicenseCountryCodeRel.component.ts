@@ -32,28 +32,28 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: ExportLicenseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectCountryCodeFindForm: boolean,
-    countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    countryCodeRelationListGridHelper: GridHelper,
-    selectedRelation: AcExportLicenseDetailDTO,
-    selectedRelationCopy: AcExportLicenseDetailDTO,
-    countryCodeRelationList: AcExportLicenseDetailDTO[],
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
-    oldRecord: AcExportLicenseDetailDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    angularDataService: AngularDataService;
+    domain: ExportLicenseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectCountryCodeFindForm: boolean;
+    countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    countryCodeRelationListGridHelper: GridHelper;
+    selectedRelation: AcExportLicenseDetailDTO;
+    selectedRelationCopy: AcExportLicenseDetailDTO;
+    countryCodeRelationList: AcExportLicenseDetailDTO[];
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
+    oldRecord: AcExportLicenseDetailDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     countryCodeGridkey: AcExportLicenseDetailDTO;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    countryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    countryCodeRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    countryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    countryCodeRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, exportLicenseCountryCodeRelDomain: ExportLicenseDomain, 
@@ -246,8 +246,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].countryCode) {
                 let row: AcExportLicenseDetailDTO = {
-                    "acExportLicenseDetailPk": 0,
-                    "detailElsn": 0,
+                    "acExportLicenseDetailPk": 0; "detailElsn": 0,
                     "elsn": this.domain.currentSelectedRecord.elsn,
                     "revision": 0,
                     "recordType": "C",
@@ -293,7 +292,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             for (let i = 0; i < this.countryCodeRelationList.length; i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
-                    alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);
+                    alreadyAdded.set(this.countryCodeRelationList[i].countryCode; true);
                 } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk, "C")] = this.countryCodeRelationList[i];
                 }

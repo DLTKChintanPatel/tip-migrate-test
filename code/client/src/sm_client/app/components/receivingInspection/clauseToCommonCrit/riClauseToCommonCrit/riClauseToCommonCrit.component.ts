@@ -40,14 +40,14 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
-    riClauseToCommonCritService: RiClauseToCommonCritService,
-    angularDataService: AngularDataService,
-    domain: ClauseToCommonCritDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newClauseToCommonCritRecord: RiClauseToCommonCrit,
-    record: GClauseCode,
-    vari: any[],
+    riClauseToCommonCritService: RiClauseToCommonCritService;
+    angularDataService: AngularDataService;
+    domain: ClauseToCommonCritDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newClauseToCommonCritRecord: RiClauseToCommonCrit;
+    record: GClauseCode;
+    vari: any[];
     readOnly: boolean;
     commonCriteriaFindFormComponent = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
     @ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormInit(element: CommonCriteriaFindFormComponent) {
@@ -63,22 +63,22 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
    
     mapSource: DataSource<RiClauseToCommonCrit, RiClauseToCommonCrit>;
-    riClauseToCommonCritListGridData: RiClauseToCommonCrit[],
-    originalGridData: RiClauseToCommonCrit[],
-    relationDataEdited: boolean,
-    currentSelectedRecord: RiClauseToCommonCrit,
-    selectedRelationIndex: number,
-    isScreenReadOnly: boolean,
-    oldRecord: RiClauseToCommonCrit,
-    gridDataCopyBeforeInserting: RiClauseToCommonCrit[],
-    locationGridKey: RiClauseToCommonCrit,
-    relationNewRecord: boolean,
-    multiSelectCommonCritFindForm: boolean,
-    commonCritDescription: string,
-    commonCritCode: string,
-    riClauseToCommonCritListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riClauseToCommonCritListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riClauseToCommonCritListGridConfig: TipGridConfig<RiClauseToCommonCrit>,
+    riClauseToCommonCritListGridData: RiClauseToCommonCrit[];
+    originalGridData: RiClauseToCommonCrit[];
+    relationDataEdited: boolean;
+    currentSelectedRecord: RiClauseToCommonCrit;
+    selectedRelationIndex: number;
+    isScreenReadOnly: boolean;
+    oldRecord: RiClauseToCommonCrit;
+    gridDataCopyBeforeInserting: RiClauseToCommonCrit[];
+    locationGridKey: RiClauseToCommonCrit;
+    relationNewRecord: boolean;
+    multiSelectCommonCritFindForm: boolean;
+    commonCritDescription: string;
+    commonCritCode: string;
+    riClauseToCommonCritListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riClauseToCommonCritListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riClauseToCommonCritListGridConfig: TipGridConfig<RiClauseToCommonCrit>;
     riClauseToCommonCritListGridHelper: GridHelper;
 
     constructor(riClauseToCommonCritService: RiClauseToCommonCritService,
@@ -238,7 +238,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
 
         gridConfig.rowDragging = {
-            allowReordering: true,
+            allowReordering: true;
             onReorder: this.onReorderTask.bind(this),
             showDragIcons: false
         };
@@ -309,8 +309,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                 const newCriterias : RiClauseToCommonCrit[]= [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj :RiClauseToCommonCrit = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         //"critCodeOrder":    selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

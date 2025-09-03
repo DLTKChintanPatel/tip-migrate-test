@@ -6,8 +6,8 @@
 /*
 import {TmJobTypeList} from './tmJobTypeList.component';
 
-  name: "app.trainingmanagement.tmjobtype.tmjobtypelist",
-  url: "/tmjobtypelist",
+  name: "app.trainingmanagement.tmjobtype.tmjobtypelist";
+  url: "/tmjobtypelist";
   component: TmJobTypeList
 };
 */

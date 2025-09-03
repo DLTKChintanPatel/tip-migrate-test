@@ -6,8 +6,8 @@
 /*
 import {StandardText} from './standardText.component';
 
-  name: "app.codemaintenance.standardtext",
-  url: "/standardtext",
+  name: "app.codemaintenance.standardtext";
+  url: "/standardtext";
   component: StandardText,
   abstract: true
 };*/

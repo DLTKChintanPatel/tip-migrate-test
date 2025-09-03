@@ -20,14 +20,14 @@ import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCr
 
 export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
-    ipCommonCriteriaService: IpCommonCriteriaService,
-    displayToleranceWarning: boolean,
-    focusId: string,
-    saveFunc: any,
-    validData: boolean,
-    lookupObj: any[],
-    warningYesNoMessage: string,
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
+    ipCommonCriteriaService: IpCommonCriteriaService;
+    displayToleranceWarning: boolean;
+    focusId: string;
+    saveFunc: any;
+    validData: boolean;
+    lookupObj: any[];
+    warningYesNoMessage: string;
     yesAction: any;
 
     constructor(name, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null, private router: Router) {

@@ -6,8 +6,8 @@
 /*
 import { RskTypeRelationsComponent } from './rskTypeRelations.component';
 
-  name: "app.rsktype.rsktyperelations",
-  url: "/rsktyperelations",
+  name: "app.rsktype.rsktyperelations";
+  url: "/rsktyperelations";
   component: RskTypeRelationsComponent,
   abstract: true
 };*/

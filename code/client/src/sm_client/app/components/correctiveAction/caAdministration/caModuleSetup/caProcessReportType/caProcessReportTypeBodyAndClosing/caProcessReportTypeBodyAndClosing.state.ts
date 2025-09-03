@@ -6,8 +6,8 @@
 /*
 import {CaProcessReportTypeBodyAndClosing} from "./caProcessReportTypeBodyAndClosing.component";
 
-    name: "app.caprocessreporttype.caprocessreporttypebodyandclosing",
-    url: "/caprocessreporttypebodyandclosing",
+    name: "app.caprocessreporttype.caprocessreporttypebodyandclosing";
+    url: "/caprocessreporttypebodyandclosing";
     component: CaProcessReportTypeBodyAndClosing
 };*/
 

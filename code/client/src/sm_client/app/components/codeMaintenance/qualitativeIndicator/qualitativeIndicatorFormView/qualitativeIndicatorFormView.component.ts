@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
-    qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService,
-    angularDataService: AngularDataService,
-    domain: QualitativeIndicatorDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newQualitativeIndicatorRecord: any,
-    record: any,
-    vari: any[],
+    qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;
+    angularDataService: AngularDataService;
+    domain: QualitativeIndicatorDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newQualitativeIndicatorRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

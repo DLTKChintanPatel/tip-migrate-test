@@ -8,8 +8,8 @@
 
 import { MdRoutingListComponent } from "./mdRoutingList.component";
 
-  name: "app.masterdata.mdrouting.mdroutinglist",
-  url: "/mdroutinglist",
+  name: "app.masterdata.mdrouting.mdroutinglist";
+  url: "/mdroutinglist";
   component: MdRoutingListComponent
 };*/
 

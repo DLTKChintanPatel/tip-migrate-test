@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler',
-    url: '/businessunitcronscheduler',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler';
+    url: '/businessunitcronscheduler';
     component: BusinessUnitCronSchedularComponent
 
 }*/

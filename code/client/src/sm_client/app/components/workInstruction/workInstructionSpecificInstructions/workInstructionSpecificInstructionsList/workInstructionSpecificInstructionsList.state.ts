@@ -9,8 +9,8 @@
 
 import { WorkInstructionSpecificInstructionsListComponent } from "./workInstructionSpecificInstructionsList.component";
 
-  name: "app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionslist",
-  url: "/workinstructionspecificinstructions",
+  name: "app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionslist";
+  url: "/workinstructionspecificinstructions";
   component: WorkInstructionSpecificInstructionsListComponent
 };
 

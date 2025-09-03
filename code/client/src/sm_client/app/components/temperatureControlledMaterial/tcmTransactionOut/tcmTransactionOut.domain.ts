@@ -12,8 +12,8 @@ type TcmTransactionOutDomainEventType ="";
 })
 
 export class TcmTransactionOutDomain extends EventQueueService<TcmTransactionOutDomainEventType, any> implements DomainInterface {
-    userData: any,
-    supplierRestrictionObj: SupplierRestrictionObj,
+    userData: any;
+    supplierRestrictionObj: SupplierRestrictionObj;
     supplierRestricted: boolean;
 
     constructor() {

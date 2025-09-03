@@ -6,8 +6,8 @@
 /*
 import { LocationToWorkCenterRelationQueryComponent } from "./locationToWorkCenterRelationQuery.component";
 
-  name: "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
-  url: "/locationtoworkCenterrelationquery",
+  name: "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery";
+  url: "/locationtoworkCenterrelationquery";
   component: LocationToWorkCenterRelationQueryComponent
 };*/
 

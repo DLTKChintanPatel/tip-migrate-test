@@ -6,8 +6,8 @@
 /*
 import {ApqTypeActivation} from './apqTypeActivation.component';
 
-  name: "app.apqtype.apqtypeactivation",
-  url: "/apqtypeactivation",
+  name: "app.apqtype.apqtypeactivation";
+  url: "/apqtypeactivation";
   component: ApqTypeActivation
 };*/
 

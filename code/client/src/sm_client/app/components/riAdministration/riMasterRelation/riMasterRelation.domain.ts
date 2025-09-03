@@ -24,44 +24,44 @@ export type RiMasterRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RiMasterQueryResultRecordDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RiMasterQueryResultRecordDTO,
-    record: RiMasterQueryResultRecordDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RiMasterQueryResultRecordDTO;
+    record: RiMasterQueryResultRecordDTO;
     originalGridData: (RiMasterQueryResultRecordDTO) [],
-    newRecord: boolean,
-    queryData: RiMasterRelationQueryData,
-    userData: RiMasterRelationQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-     siteCodeMRUValues: string[],
-    siteCodeList: string[],
-    memoText: string,
-    memoTextEdited: boolean,
-    customTabSettings: CustomTabInfoListSettings,
-    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO,
-    readOnly: boolean,
-    siteCodeArrayForQuery: string[],
-    riPwAdmin: RiPwadmin,
-    riSetup: RiSetup,
-    currentRiMasterRelRecordIndex: number,
-    originalRecord: RiMaster,
-    riMasterRelationSamplingList: RiSampLevel[],
-    partNumberDisabled: boolean,
-    partRevisionDisabled: boolean,
-    supplierSiteCodeDisabled: boolean,
-    partFamilyDisabled: boolean,
-    manufacturerDisabled: boolean,
-    navigationService: NavigationService,
-    relationDataEdited: boolean,
+    newRecord: boolean;
+    queryData: RiMasterRelationQueryData;
+    userData: RiMasterRelationQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+     siteCodeMRUValues: string[];
+    siteCodeList: string[];
+    memoText: string;
+    memoTextEdited: boolean;
+    customTabSettings: CustomTabInfoListSettings;
+    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO;
+    readOnly: boolean;
+    siteCodeArrayForQuery: string[];
+    riPwAdmin: RiPwadmin;
+    riSetup: RiSetup;
+    currentRiMasterRelRecordIndex: number;
+    originalRecord: RiMaster;
+    riMasterRelationSamplingList: RiSampLevel[];
+    partNumberDisabled: boolean;
+    partRevisionDisabled: boolean;
+    supplierSiteCodeDisabled: boolean;
+    partFamilyDisabled: boolean;
+    manufacturerDisabled: boolean;
+    navigationService: NavigationService;
+    relationDataEdited: boolean;
     newRecordNavigationState: string;
 
     constructor (tipSharedService: TipSharedService) {
@@ -77,28 +77,28 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'SKIP_LOT',
-                url: 'skiplot',
+                title: 'SKIP_LOT';
+                url: 'skiplot';
                 name: 'skipLot'
             },
             {
-                title: 'FIRST_RECEIPT',
-                url: 'firstreceipt',
+                title: 'FIRST_RECEIPT';
+                url: 'firstreceipt';
                 name: 'firstReceipt'
             },
             {
-                title: 'SAMPLING',
-                url: 'sampling',
+                title: 'SAMPLING';
+                url: 'sampling';
                 name: 'sampling'
             }
         ]
@@ -186,25 +186,25 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     getNewRecord(userData: any): RiMasterQueryResultRecordDTO {
         return {
-            isSkipLotModified: false,
-            isFirstReceiptModified: false,
-            isSamplingModified: false,
-            rstatus: "A",
+            isSkipLotModified: false;
+            isFirstReceiptModified: false;
+            isSamplingModified: false;
+            rstatus: "A";
             partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
                                         !: null;
-            partNumber: "",
-            manufacturer: "",
-            supplier: "",
-            siteCode: "",
-            partFamily: "",
-            businessUnit: userData.businessUnit,
-            riMasterPk: 0,
-            useAsFirstRcpt: "F",
-            firstDate: null,
-            forceFOnNextR: "F",
-            useAsSkipLot: "T",
-            allowSkipLotTmpl: "T",
+            partNumber: "";
+            manufacturer: "";
+            supplier: "";
+            siteCode: "";
+            partFamily: "";
+            businessUnit: userData.businessUnit;
+            riMasterPk: 0;
+            useAsFirstRcpt: "F";
+            firstDate: null;
+            forceFOnNextR: "F";
+            useAsSkipLot: "T";
+            allowSkipLotTmpl: "T";
             qualLotsReq: 1
         };
     }
@@ -243,19 +243,19 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            recordUsedInFirstRcptChk: undefined,
-            recordUsedInSkipLotChk: undefined,
-            disContSampl: undefined,
+            active: true;
+            usingChildren: false;
+            recordUsedInFirstRcptChk: undefined;
+            recordUsedInSkipLotChk: undefined;
+            disContSampl: undefined;
             recordUsedInSampling: undefined
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            recordUsedInFirstRcptChk: undefined,
-            recordUsedInSkipLotChk: undefined,
-            disContSampl: undefined,
+            active: true;
+            usingChildren: false;
+            recordUsedInFirstRcptChk: undefined;
+            recordUsedInSkipLotChk: undefined;
+            disContSampl: undefined;
             recordUsedInSampling: undefined
         };
         this.siteCodeArrayForQuery = [];

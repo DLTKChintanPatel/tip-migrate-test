@@ -7,8 +7,8 @@
 // 'use strict';
 import { SpecificInstructionDetailsComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionDetails/specificInstructionDetails.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails",
-  url: "/mfgspecificinstructiondetails",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
+  url: "/mfgspecificinstructiondetails";
   component: SpecificInstructionDetailsComponent,
   "params":   {
     "invokeCreateNew": false,

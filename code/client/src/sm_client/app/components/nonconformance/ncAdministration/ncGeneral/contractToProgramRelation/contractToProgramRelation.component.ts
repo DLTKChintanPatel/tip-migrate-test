@@ -23,11 +23,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
-    contractToProgramRelationService: ContractToProgramRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ContractToProgramRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    contractToProgramRelationService: ContractToProgramRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ContractToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

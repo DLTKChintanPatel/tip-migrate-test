@@ -22,14 +22,14 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSetupListService: TmSetupListService,
-    domain: TmSetupDomain,
-    gridListContainer: string,
-    gridListGenericName: string,
-    listGridData: ExtendedTmSetup[],
-    stateParams: any,
-    gridListConfig: TipGridConfig<any>,
-    gridHelper: GridHelper,
+    tmSetupListService: TmSetupListService;
+    domain: TmSetupDomain;
+    gridListContainer: string;
+    gridListGenericName: string;
+    listGridData: ExtendedTmSetup[];
+    stateParams: any;
+    gridListConfig: TipGridConfig<any>;
+    gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent), dataGrid: GridComponent;
 
@@ -201,7 +201,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             }
             
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {

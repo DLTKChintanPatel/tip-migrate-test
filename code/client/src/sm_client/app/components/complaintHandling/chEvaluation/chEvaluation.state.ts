@@ -6,8 +6,8 @@
 /*
 import { ChEvaluationComponent } from "./chEvaluation.component";
 
-  name: "app.complainthandling.chevaluation",
-  url: "/chevaluation",
+  name: "app.complainthandling.chevaluation";
+  url: "/chevaluation";
   component: ChEvaluationComponent,
   params: {
     "autoDisplayPopup83": false

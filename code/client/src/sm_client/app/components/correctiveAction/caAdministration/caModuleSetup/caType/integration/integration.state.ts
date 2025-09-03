@@ -6,8 +6,8 @@
 /*
 import { CaTypeIntegration } from "./integration.component";
 
-  name: "app.catype.integration",
-  url: "/integration",
+  name: "app.catype.integration";
+  url: "/integration";
   component: CaTypeIntegration
 };*/
 

@@ -29,93 +29,93 @@ export class SerialNumAssignmentsFormViewService {
     getHistoryListGridColumns(lang: Map<string, string>): TipGridColumn[]{
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'operator',
+                alignment: 'center';
+                dataField: 'operator';
                 caption: lang["OPERATOR"]
             },
             {
-                alignment: 'center',
-                dataField: 'operatorName',
+                alignment: 'center';
+                dataField: 'operatorName';
                 caption: lang["OPERATOR_NAME"]
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                alignment: 'center';
+                dataField: 'revision';
                 caption: lang["REVISION"]
             },
             {
-                alignment: 'center',
-                dataField: 'serialnum',
+                alignment: 'center';
+                dataField: 'serialnum';
                 caption: lang["INTERNAL_SERIAL_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'assignRevision',
+                alignment: 'center';
+                dataField: 'assignRevision';
                 caption: lang["ASSIGN_REVISION"]
             },
             {            
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang["PART_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'modelNumber',
+                alignment: 'center';
+                dataField: 'modelNumber';
                 caption: lang["MODEL_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: lang["WORK_ORDER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'custSerialNumber',
+                alignment: 'center';
+                dataField: 'custSerialNumber';
                 caption: lang["CUSTOMER_SERIAL_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'assetId',
+                alignment: 'center';
+                dataField: 'assetId';
                 caption: lang["ASSET_ID"]
             },
             {            
-                alignment: 'center',
-                dataField: 'salesOrderNum',
+                alignment: 'center';
+                dataField: 'salesOrderNum';
                 caption: lang["SALES_ORDER_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'assetNumber',
+                alignment: 'center';
+                dataField: 'assetNumber';
                 caption: lang["ASSET_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'project',
+                alignment: 'center';
+                dataField: 'project';
                 caption: lang["PROJECT"]
             },
             {            
-                alignment: 'center',
-                dataField: 'contract',
+                alignment: 'center';
+                dataField: 'contract';
                 caption: lang["CONTRACT"]
             },
              {            
-                alignment: 'center',
-                dataField: 'contractLine',
+                alignment: 'center';
+                dataField: 'contractLine';
                 caption: lang["CONTRACT_LINE"]
             },
             {            
-                alignment: 'center',
-                dataField: 'customerNumber',
+                alignment: 'center';
+                dataField: 'customerNumber';
                 caption: lang["CUSTOMER_NUMBER"]
             },
             {            
-                alignment: 'center',
-                dataField: 'lastOperation',
+                alignment: 'center';
+                dataField: 'lastOperation';
                 caption: lang["LAST_OPERATION"]
             },
             {            
-                alignment: 'center',
-                dataField: 'locateCode',
+                alignment: 'center';
+                dataField: 'locateCode';
                 caption: lang["LOCATION_CODE"]
             }
         ];

@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: CaTaskPlanTemplateQuery,
         data: { 
-          title: 'CA Task Plan Template Query',
+          title: 'CA Task Plan Template Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: CaTaskPlanTemplateList,
         data: { 
-          title: 'CA Task Plan Template List',
+          title: 'CA Task Plan Template List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: CaTaskPlanTemplateFormView,
         data: { 
-          title: 'CA Task Plan Template Form',
+          title: 'CA Task Plan Template Form';
           breadcrumb: 'Form'
         }
       }

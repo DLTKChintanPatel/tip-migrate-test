@@ -6,8 +6,8 @@
 /*
 import { DmParentDocumentComponent } from "./dmParentDocument.component";
 
-  name: "app.documentmanagement.dmprocess.dmevaluation.dmparentdocument",
-  url: "/dmparentdocument",
+  name: "app.documentmanagement.dmprocess.dmevaluation.dmparentdocument";
+  url: "/dmparentdocument";
   component: DmParentDocumentComponent,
   params: {
     "dmsn":          null,

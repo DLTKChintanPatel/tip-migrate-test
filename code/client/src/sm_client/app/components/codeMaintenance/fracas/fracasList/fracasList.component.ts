@@ -26,17 +26,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {
-    fracasListService: FracasListService,
-    angularDataService: AngularDataService,
-    domain: FracasDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    fracasListService: FracasListService;
+    angularDataService: AngularDataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridListGenericName: string,
-    gridListContainer: string,
-    gridListConfig: TipGridConfig<any>,
-    fracasGridHelper: GridHelper,
+    gridListGenericName: string;
+    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>;
+    fracasGridHelper: GridHelper;
     fracasGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -112,7 +112,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
             e.component.beginUpdate();
             superOnContentReady(e);
             this.fracasGridDataSource.initializeSelectionOnContentReady(e.component, {
-               forceSelection: true,
+               forceSelection: true;
                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.fracasGridDataSource.applyFilterAndSortingChanges(e.component, {

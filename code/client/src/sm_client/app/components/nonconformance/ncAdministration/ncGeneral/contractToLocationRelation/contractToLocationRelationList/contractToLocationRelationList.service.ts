@@ -14,14 +14,14 @@ export class ContractToLocationRelationListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'contractToLocationRelationListGrid1',
-            alignment: 'center',
-            dataField: 'contract',
+            alignment: 'center';
+            dataField: 'contract';
             caption: lang["CONTRACT"]
           },
           {
 				"id": 'contractToLocationRelationListGrid2',
-              alignment: 'center',
-              dataField: 'businessUnit',
+              alignment: 'center';
+              dataField: 'businessUnit';
               caption: lang["BUSINESS_UNIT"]
           }
         ]

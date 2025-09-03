@@ -6,8 +6,8 @@
 /*
 import {TmReports} from './tmReports.component';
 
-  name: "app.trainingmanagement.tmreports",
-  url: "/tmreports",
+  name: "app.trainingmanagement.tmreports";
+  url: "/tmreports";
   component: TmReports,
   abstract: true
 };*/

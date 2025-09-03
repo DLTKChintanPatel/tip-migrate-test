@@ -8,8 +8,8 @@
 import { NonTraceableResult } from "./nonTraceableResult.component";
 
 export const NonTraceableResultState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
-    name: "app.receivinginspection.nontraceableresult",
-    url: "/nontraceableresult",
+    name: "app.receivinginspection.nontraceableresult";
+    url: "/nontraceableresult";
     component: NonTraceableResult,
     params: {
         "ncsn": null,

@@ -37,9 +37,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
     
-    userCanEdit: any,
-    partNumberMRUValues: any,
-    supplierMRUValues: any,
+    userCanEdit: any;
+    partNumberMRUValues: any;
+    supplierMRUValues: any;
     siteCodeList: string[];
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

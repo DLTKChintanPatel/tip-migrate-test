@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupApprovalGroup } from './ncTypeSetupApprovalGroup.component';
 
-  name: "app.nctypesetup.nctypesetupapprovalgroup",
-  url: "/approvalgroup",
+  name: "app.nctypesetup.nctypesetupapprovalgroup";
+  url: "/approvalgroup";
   component: NcTypeSetupApprovalGroup
 };*/
 

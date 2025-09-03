@@ -6,8 +6,8 @@
 /*
 import {RepairOrder} from './repairOrder.component';
 
-  name: "app.codemaintenance.repairorder",
-  url: "/repairorder",
+  name: "app.codemaintenance.repairorder";
+  url: "/repairorder";
   component: RepairOrder,
   abstract: true
 };*/

@@ -44,7 +44,7 @@ type ProcessReportOption = {
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
-    watchValue: string,
+    watchValue: string;
     isCopyWizardToolNumEditable: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

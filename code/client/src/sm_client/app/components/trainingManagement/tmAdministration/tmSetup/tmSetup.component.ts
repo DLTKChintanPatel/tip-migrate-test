@@ -26,10 +26,10 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{
-    tmSetupService: TmSetupService,
-    domain: TmSetupDomain,
-    warningYesNoMessage: any,
-    softWarningMessageClickYes: Function,
+    tmSetupService: TmSetupService;
+    domain: TmSetupDomain;
+    warningYesNoMessage: any;
+    softWarningMessageClickYes: Function;
     softWarningMessageClickNo: Function;
     
     @ViewChild(DownloadModuleTypeSettingsComponent), downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

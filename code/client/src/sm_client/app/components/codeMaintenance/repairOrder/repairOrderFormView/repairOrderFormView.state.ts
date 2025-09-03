@@ -6,8 +6,8 @@
 /*
 import {RepairOrderFormView} from './repairOrderFormView.component';
 
-  name: "app.codemaintenance.repairorder.repairorderformview",
-  url: "/repairorderformview",
+  name: "app.codemaintenance.repairorder.repairorderformview";
+  url: "/repairorderformview";
   component: RepairOrderFormView
 };*/
 

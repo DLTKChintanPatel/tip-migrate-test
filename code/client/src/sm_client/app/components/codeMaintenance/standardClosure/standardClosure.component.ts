@@ -24,9 +24,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StandardClosureDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StandardClosureDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -17,43 +17,43 @@ export class RiCommonCriteriaUsageService {
     getCommodityCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] =  [
             {            
-                alignment: 'center',
-                dataField: 'critCode',
+                alignment: 'center';
+                dataField: 'critCode';
                 caption: lang['CRITERIA_CODE']
             },
             {            
-                alignment: 'center',
-                dataField: 'appliesToCertified',
+                alignment: 'center';
+                dataField: 'appliesToCertified';
                 caption: lang['CERTIFIED']
             },
             {
-                alignment: 'center',
-                dataField: 'critBusinessUnit',
+                alignment: 'center';
+                dataField: 'critBusinessUnit';
                 caption: lang['BUSINESS_UNIT']
             }, 
             {    
-                alignment: 'center',
-                dataField: 'commodityCode',
+                alignment: 'center';
+                dataField: 'commodityCode';
                 caption: lang['COMMODITY_CODE']
             }, 
             {
-                alignment: 'center',
-                dataField: 'description',
+                alignment: 'center';
+                dataField: 'description';
                 caption: lang['DESCRIPTION']
             }, 
             {
-                alignment: 'center',
-                dataField: 'displayOrder',
+                alignment: 'center';
+                dataField: 'displayOrder';
                 caption: lang['DISPLAY_ORDER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['ORIGINATING_BUSINESS_UNIT']
             }, 
             {
-                alignment: 'center',
-                dataField: 'warehouse',
+                alignment: 'center';
+                dataField: 'warehouse';
                 caption: lang['WAREHOUSE']
             }
         ];
@@ -64,43 +64,43 @@ export class RiCommonCriteriaUsageService {
     getPartGroupCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] =  [
             {            
-                alignment: 'center',
-                dataField: 'critCode',
+                alignment: 'center';
+                dataField: 'critCode';
                 caption: lang['CRITERIA_CODE']
             },
             {            
-                alignment: 'center',
-                dataField: 'appliesToCertified',
+                alignment: 'center';
+                dataField: 'appliesToCertified';
                 caption: lang['CERTIFIED']
             },
             {
-                alignment: 'center',
-                dataField: 'critBusinessUnit',
+                alignment: 'center';
+                dataField: 'critBusinessUnit';
                 caption: lang['BUSINESS_UNIT']
             }, 
             {    
-                alignment: 'center',
-                dataField: 'partGroup',
+                alignment: 'center';
+                dataField: 'partGroup';
                 caption: lang['PART_GROUP']
             }, 
             {
-                alignment: 'center',
-                dataField: 'description',
+                alignment: 'center';
+                dataField: 'description';
                 caption: lang['DESCRIPTION']
             }, 
             {
-                alignment: 'center',
-                dataField: 'displayOrder',
+                alignment: 'center';
+                dataField: 'displayOrder';
                 caption: lang['DISPLAY_ORDER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['ORIGINATING_BUSINESS_UNIT']
             }, 
             {
-                alignment: 'center',
-                dataField: 'warehouse',
+                alignment: 'center';
+                dataField: 'warehouse';
                 caption: lang['WAREHOUSE']
             }
         ];
@@ -111,43 +111,43 @@ export class RiCommonCriteriaUsageService {
     getClauseCodeCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] =  [
             {            
-                alignment: 'center',
-                dataField: 'critCode',
+                alignment: 'center';
+                dataField: 'critCode';
                 caption: lang['CRITERIA_CODE']
             },
             {            
-                alignment: 'center',
-                dataField: 'appliesToCertified',
+                alignment: 'center';
+                dataField: 'appliesToCertified';
                 caption: lang['CERTIFIED']
             },
             {
-                alignment: 'center',
-                dataField: 'critBusinessUnit',
+                alignment: 'center';
+                dataField: 'critBusinessUnit';
                 caption: lang['BUSINESS_UNIT']
             }, 
             {    
-                alignment: 'center',
-                dataField: 'clauseId',
+                alignment: 'center';
+                dataField: 'clauseId';
                 caption: lang['CLAUSE_ID']
             }, 
             {
-                alignment: 'center',
-                dataField: 'description',
+                alignment: 'center';
+                dataField: 'description';
                 caption: lang['DESCRIPTION']
             }, 
             {
-                alignment: 'center',
-                dataField: 'displayOrder',
+                alignment: 'center';
+                dataField: 'displayOrder';
                 caption: lang['DISPLAY_ORDER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['ORIGINATING_BUSINESS_UNIT']
             }, 
             {
-                alignment: 'center',
-                dataField: 'warehouse',
+                alignment: 'center';
+                dataField: 'warehouse';
                 caption: lang['WAREHOUSE']
             }
         ];

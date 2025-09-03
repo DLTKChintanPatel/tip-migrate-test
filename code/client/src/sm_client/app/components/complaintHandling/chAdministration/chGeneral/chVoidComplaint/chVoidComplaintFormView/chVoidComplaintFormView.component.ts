@@ -34,15 +34,15 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ChVoidComplaintFormView extends BaseComponentController {
-    chVoidComplaintFormViewService: ChVoidComplaintFormViewService,
-    angularDataService: AngularDataService,
-    domain: ChVoidComplaintDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newChVoidComplaintRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
+    chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
+    angularDataService: AngularDataService;
+    domain: ChVoidComplaintDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newChVoidComplaintRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
     partNumberMRUValues: string[];
     commentsAttachSettings?: TipAttachmentSettings;
     chDateAware?: string;
@@ -83,9 +83,9 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     voidComplaint() {
         let params : VoidChIdentificationStatusRequestDTO = {
-            chsn: this.domain.currentSelectedRecord.chsn,
-            commentText: this.domain.currentSelectedRecord.voidComment,
-            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            chsn: this.domain.currentSelectedRecord.chsn;
+            commentText: this.domain.currentSelectedRecord.voidComment;
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp;
             businessUnit: this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).subscribe(data => {
@@ -124,14 +124,14 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CH",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
+            isViewOnly: false;
+            moduleType: "CH";
+            canInsertAttachment: false;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

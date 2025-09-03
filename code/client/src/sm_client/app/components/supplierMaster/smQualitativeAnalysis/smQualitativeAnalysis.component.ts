@@ -35,30 +35,30 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]    
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGridConfig: TipGridConfig<SrQicRanks>,
-    smQAGridHelper: GridHelper,
-    smQAGridData: SrQicRanks[],
-    smQAAuditGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAAuditGridConfig: TipGridConfig<SrQicRanksAudit>,
-    smQAAuditGridHelper: GridHelper,
-    smQAAuditGridData: SrQicRanksAudit[],
-    originalSmQAGridData: SrQicRanks[],
-    targetRow: SrQicRanks,
-    selectedRow: SrQicRanks,
-    selectedRowAudit: SrQicRanksAudit,
-    commentAttachSettings: TipAttachmentSettings,
-    auditAttachmentSettings: TipAttachmentSettings,
-    siteCode: string,
-    stateName: string,
-    gridCanEdit: boolean,
-    userCanEdit: boolean,
-    isSmQualitativeViewOnly: boolean,
-    recordEdited: boolean,
-    selectedQaRowIndex: number,
-    totalScore: number,
+    smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGridConfig: TipGridConfig<SrQicRanks>;
+    smQAGridHelper: GridHelper;
+    smQAGridData: SrQicRanks[];
+    smQAAuditGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAAuditGridConfig: TipGridConfig<SrQicRanksAudit>;
+    smQAAuditGridHelper: GridHelper;
+    smQAAuditGridData: SrQicRanksAudit[];
+    originalSmQAGridData: SrQicRanks[];
+    targetRow: SrQicRanks;
+    selectedRow: SrQicRanks;
+    selectedRowAudit: SrQicRanksAudit;
+    commentAttachSettings: TipAttachmentSettings;
+    auditAttachmentSettings: TipAttachmentSettings;
+    siteCode: string;
+    stateName: string;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmQualitativeViewOnly: boolean;
+    recordEdited: boolean;
+    selectedQaRowIndex: number;
+    totalScore: number;
     totalWeight: number;
 
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
@@ -481,18 +481,18 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         for (let savedRow of this.smQAGridData ) {
             let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);
             let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
-                paramTypeCode: null,
-                partAssetNum: null,
-                critTaskSerial: null,
-                attachBarName: "Qualitative Comments",
+                paramTypeCode: null;
+                partAssetNum: null;
+                critTaskSerial: null;
+                attachBarName: "Qualitative Comments";
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
-                    attachmentGrp: savedRow.attachmentGrp,
-                    moduleType: this.commentAttachment.settings.moduleType,
-                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0;
+                    attachmentGrp: savedRow.attachmentGrp;
+                    moduleType: this.commentAttachment.settings.moduleType;
+                    businessUnit: this.commentAttachment.settings.businessUnit;
                     ...additionalDmWhereUsedData
                 });
             }

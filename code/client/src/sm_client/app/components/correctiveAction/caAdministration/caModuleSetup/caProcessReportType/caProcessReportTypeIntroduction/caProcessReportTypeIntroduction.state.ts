@@ -6,8 +6,8 @@
 /*
 import {CaProcessReportTypeIntroduction} from './caProcessReportTypeIntroduction.component';
 
-  name: "app.caprocessreporttype.caprocessreporttypeintroduction",
-  url: "/caprocessreporttypeintroduction",
+  name: "app.caprocessreporttype.caprocessreporttypeintroduction";
+  url: "/caprocessreporttypeintroduction";
   component: CaProcessReportTypeIntroduction
 };*/
 

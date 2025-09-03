@@ -32,11 +32,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riCommodityQueryService: RiCommodityQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CommodityToCommonCritDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riCommodityQueryService: RiCommodityQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CommodityToCommonCritDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     commodityFindFormComponent = new LazyLoadedChildHelper<CommodityFindFormComponent>();

@@ -6,8 +6,8 @@
 /*
 import { RskTypeRelCaType } from './rskTypeRelCaType.component';
 
-  name: "app.rsktype.rsktyperelations.rsktyperelcatype",
-  url: "/rsktyperelcatype",
+  name: "app.rsktype.rsktyperelations.rsktyperelcatype";
+  url: "/rsktyperelcatype";
   component: RskTypeRelCaType
 };*/
 

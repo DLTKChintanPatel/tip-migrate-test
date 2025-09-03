@@ -40,18 +40,18 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.loginIdFindFormComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService,
-    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>,
-    programToNotificationRelationGridHelper: GridHelper,
-    disableDeleteButton: boolean,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    multiSelectLoginIdFindForm: boolean,
-    newRec: number,
-    selectedRelation: FactoryDisposionCommentRelDTO,
-    selectedRelationCopy: FactoryDisposionCommentRelDTO,
+    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService;
+    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>;
+    programToNotificationRelationGridHelper: GridHelper;
+    disableDeleteButton: boolean;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    multiSelectLoginIdFindForm: boolean;
+    newRec: number;
+    selectedRelation: FactoryDisposionCommentRelDTO;
+    selectedRelationCopy: FactoryDisposionCommentRelDTO;
     selectedRelationIndex: number;
 
     constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
@@ -331,7 +331,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
                 this.domain.setRecordEdited(true);
             } else {
                 this.warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage; MESSAGE_DIALOG_BOX.OK);
             }
         }
     }

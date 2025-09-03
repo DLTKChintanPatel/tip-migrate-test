@@ -6,8 +6,8 @@
 /*
 import IpDefaultCriteria from "./ipDefaultCriteria.component";
 
-    name: "app.ipdefaultcriteria",
-    url: "/ipdefaultcriteria",
+    name: "app.ipdefaultcriteria";
+    url: "/ipdefaultcriteria";
     component: IpDefaultCriteria
   };*/
 

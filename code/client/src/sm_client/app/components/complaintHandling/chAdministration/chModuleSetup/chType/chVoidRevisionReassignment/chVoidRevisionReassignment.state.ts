@@ -6,8 +6,8 @@
 /*
 import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignment.component";
 
-    name: 'app.chtype.chvoidrevisionreassignment',
-    url: '/chvoidrevisionreassignment',
+    name: 'app.chtype.chvoidrevisionreassignment';
+    url: '/chvoidrevisionreassignment';
     component: ChVoidRevisionReassignmentComponent
 }*/
 

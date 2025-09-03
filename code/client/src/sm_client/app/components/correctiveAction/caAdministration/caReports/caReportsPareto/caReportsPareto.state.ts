@@ -6,8 +6,8 @@
 /*
 import {CaReportsPareto} from './caReportsPareto.component';
 
-  name: "app.careports.careportspareto",
-  url: "/careportspareto",
+  name: "app.careports.careportspareto";
+  url: "/careportspareto";
   component: CaReportsPareto
 };
 */

@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: CaEscalationQuery,
         data: { 
-          title: 'CA Escalation Query',
+          title: 'CA Escalation Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: CaEscalationList,
         data: { 
-          title: 'CA Escalation List',
+          title: 'CA Escalation List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: CaEscalationFormView,
         data: { 
-          title: 'CA Escalation Form',
+          title: 'CA Escalation Form';
           breadcrumb: 'Form'
         }
       }

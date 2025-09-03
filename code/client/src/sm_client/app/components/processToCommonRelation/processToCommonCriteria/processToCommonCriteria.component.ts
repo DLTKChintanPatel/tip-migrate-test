@@ -26,31 +26,31 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'process-to-common-criteria',
     templateUrl: './processToCommonCriteria.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    processToCommonCriteriaService: ProcessToCommonCriteriaService,
-    angularDataService: AngularDataService,
-    domain: ProcessToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    newProcessToCommonRelationRecord: any,
+    processToCommonCriteriaService: ProcessToCommonCriteriaService;
+    angularDataService: AngularDataService;
+    domain: ProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    newProcessToCommonRelationRecord: any;
     vari: any[];
 
     ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
     ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
-    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>,
-    ipProcessToCommonRelationGridListHelper: GridHelper,
+    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
+    ipProcessToCommonRelationGridListHelper: GridHelper;
     ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
     processToCommonCriteriaOriginalGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
 
-    selectedRelation: IpProcessToCommonCriteriaResponseDTO,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO,
+    selectedRelation: IpProcessToCommonCriteriaResponseDTO;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO;
     currentCriteriaRowIndex: number;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -332,7 +332,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return false;
     }
 
-    checkDuplicatedCritCodeExist( critCode: string, warehouse: string): boolean {
+    checkDuplicatedCritCodeExist( critCode: string; warehouse: string): boolean {
         let recordExist: boolean = false;
         for (let i = 0; i < this.ipProcessToCommonCritGridData.length; i++) {
             if(this.ipProcessToCommonCritGridData[i].criteriaCode === critCode && this.ipProcessToCommonCritGridData[i].warehouse === warehouse) {
@@ -361,8 +361,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
         for (let i = 0; i < selectedCriterias.length; i++) {
             let processToCrit : IpProcessToCommonCriteriaRequestDTO = {
-                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
-                "criteriaCode": selectedCriterias[i].critCode,
+                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(); "criteriaCode": selectedCriterias[i].critCode,
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId
             };

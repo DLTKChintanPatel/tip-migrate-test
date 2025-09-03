@@ -15,26 +15,26 @@ export class DmDepartmentToApprovalRelationListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'dmDepartmentToApprovalRelationListGrid1',
-            alignment: 'center',
-            dataField: 'deptNumber',
+            alignment: 'center';
+            dataField: 'deptNumber';
             caption: lang["DEPARTMENT_NUMBER"]
         },
         {
 				"id": 'dmDepartmentToApprovalRelationListGrid2',
-            alignment: 'center',
-            dataField: 'deptCode',
+            alignment: 'center';
+            dataField: 'deptCode';
             caption: lang["DEPARTMENT_CODE"]
         },
         {
 				"id": 'dmDepartmentToApprovalRelationListGrid3',
-            alignment: 'center',
-            dataField: 'deptName',
+            alignment: 'center';
+            dataField: 'deptName';
             caption: lang["DEPARTMENT_NAME"]
         },
         {
 				"id": 'dmDepartmentToApprovalRelationListGrid4',
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: lang["BUSINESS_UNIT"]
         }
         ]

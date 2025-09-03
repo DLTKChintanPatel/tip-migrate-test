@@ -47,18 +47,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{
-    auditScheduleReportService: AuditScheduleReportService,
-    angularDataService: AngularDataService,
-    domain: AuditScheduleReportDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    auditScheduleReportService: AuditScheduleReportService;
+    angularDataService: AngularDataService;
+    domain: AuditScheduleReportDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    record: RecordType,
-    auditTypes: AmType[],
-    siteCodeList: string[],
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
+    record: RecordType;
+    auditTypes: AmType[];
+    siteCodeList: string[];
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
     fromWhich: string;
 
     @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;

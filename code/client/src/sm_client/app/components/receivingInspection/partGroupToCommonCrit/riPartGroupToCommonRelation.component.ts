@@ -26,9 +26,9 @@ import {
 })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
-    domain: PartGroupToCommonRelationDomain,
-    angularDataService: AngularDataService,
-    riPartGroupToCommmonRelationService: RiPartGroupToCommonRelationService,
+    domain: PartGroupToCommonRelationDomain;
+    angularDataService: AngularDataService;
+    riPartGroupToCommmonRelationService: RiPartGroupToCommonRelationService;
     partGroupToCommonRelationDomainEventTypes: PartGroupToCommonRelationDomainEventTypes;
     constructor ( angularDataService:AngularDataService,navigationService:NavigationService, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
         super( 'partGroupToCommonRelation', angularDataService,navigationService, ripartgrouptocommonrelationdomain, tipSharedService);

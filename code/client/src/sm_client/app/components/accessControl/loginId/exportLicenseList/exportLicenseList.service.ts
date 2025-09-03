@@ -20,18 +20,18 @@ export class ExportLicenseListService {
     getListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'exportLicense',
+                alignment: 'center';
+                dataField: 'exportLicense';
                 caption: lang.EXPORT_LICENSE
             },
             {
-                alignment: 'center',
-                dataField: 'exportLicenseDesc',
+                alignment: 'center';
+                dataField: 'exportLicenseDesc';
                 caption: lang.EXPORT_LICENSE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang.BUSINESS_UNIT
             }
        ];

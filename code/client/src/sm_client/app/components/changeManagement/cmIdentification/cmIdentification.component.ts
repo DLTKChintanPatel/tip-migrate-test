@@ -80,13 +80,13 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     referenceDocView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsReferenceDocView: TipUiSortableOptions,
-    cmRecord: CmIdentificationCmRecord,
-    receiving: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsReferenceDocView: TipUiSortableOptions;
+    cmRecord: CmIdentificationCmRecord;
+    receiving: boolean;
     updating: boolean;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {

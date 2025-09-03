@@ -6,8 +6,8 @@
 /*
 import {RiSpecificCriteriaFormView} from './riSpecificCriteriaFormView.component';
 
-  name: "app.rispecificcriteria.rispecificcriteriaformview",
-  url: "/rispecificcriteriaformview",
+  name: "app.rispecificcriteria.rispecificcriteriaformview";
+  url: "/rispecificcriteriaformview";
   component: RiSpecificCriteriaFormView
 };*/
 

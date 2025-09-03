@@ -31,7 +31,7 @@ export class SourceNcCriteriaSelectService {
     getNcTypeList() {
         let userData = this.angularDataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             loginId!: userData.loginId, // rjw: required, users may be restricted access to some types;
             modLinkFrom: 'RI'
         }
@@ -49,39 +49,39 @@ export class SourceNcCriteriaSelectService {
     getListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {
-                caption: 'Serial Number',
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: "center",
-                dataField: 'serialNumber',
-                sortIndex: 0,
-                sortOrder: "asc",
+                caption: 'Serial Number';
+                allowEditing: false;
+                cssClass: 'readonly';
+                alignment: "center";
+                dataField: 'serialNumber';
+                sortIndex: 0;
+                sortOrder: "asc";
                 // visible: this.isSerialized
             }, {
-                caption: 'Criteria Code',
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: "center",
-                dataField: 'critCode',
-                sortIndex: 1,
+                caption: 'Criteria Code';
+                allowEditing: false;
+                cssClass: 'readonly';
+                alignment: "center";
+                dataField: 'critCode';
+                sortIndex: 1;
                 sortOrder: "asc"
             }, {
-                caption: 'Description',
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: "center",
+                caption: 'Description';
+                allowEditing: false;
+                cssClass: 'readonly';
+                alignment: "center";
                 dataField: 'critDesc'
             }, {
-                caption: 'Quantity',
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: "center",
+                caption: 'Quantity';
+                allowEditing: false;
+                cssClass: 'readonly';
+                alignment: "center";
                 dataField: 'failQty'
             }, {
-                caption: 'Defect Code',
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: "center",
+                caption: 'Defect Code';
+                allowEditing: false;
+                cssClass: 'readonly';
+                alignment: "center";
                 dataField: 'defectCode'
             }
 

@@ -43,16 +43,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionQueryService: SpecificInstructionQueryService,
-    domain: SpecificInstructionDomain,
-    angularDataService: AngularDataService,
-    tipSharedService: TipSharedService,
-    navigationService: NavigationService,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    operationStepsGridContainer: string,
-    operationStepsGridGenericName: string,
-    operationStepsGridConfig: any,
+    specificInstructionQueryService: SpecificInstructionQueryService;
+    domain: SpecificInstructionDomain;
+    angularDataService: AngularDataService;
+    tipSharedService: TipSharedService;
+    navigationService: NavigationService;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    operationStepsGridContainer: string;
+    operationStepsGridGenericName: string;
+    operationStepsGridConfig: any;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;

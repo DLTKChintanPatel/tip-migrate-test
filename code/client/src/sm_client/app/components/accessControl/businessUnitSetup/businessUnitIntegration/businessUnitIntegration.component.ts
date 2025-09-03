@@ -27,7 +27,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     contractTypeArray: { id: string, name: string}[];
     limitArray: number[];
 

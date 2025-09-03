@@ -10,7 +10,7 @@ type BusinessUnitAutoSamplingEvent =  "INITIALIZE_AUTO_SAMPLING_CRON" |
 })
 export class BusinessUnitAutoSamplingDomain extends EventQueueService<BusinessUnitAutoSamplingEvent,any> implements DomainInterface {
 
-    recordEdited: boolean,
+    recordEdited: boolean;
     agentData: AgentInfoDTO;
 
     constructor() {

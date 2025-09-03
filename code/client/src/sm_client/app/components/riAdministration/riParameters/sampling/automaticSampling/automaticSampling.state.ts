@@ -6,8 +6,8 @@
 /*
 import {AutomaticSampling} from './automaticSampling.component';
 
-  name: "app.riparameters.sampling.automatic",
-  url: "/automaticsampling",
+  name: "app.riparameters.sampling.automatic";
+  url: "/automaticsampling";
   component: AutomaticSampling
 };*/
 

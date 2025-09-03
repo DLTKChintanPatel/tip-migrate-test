@@ -11,7 +11,7 @@ import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 
 export class PurchasingDetailCommonController extends BaseComponentController {
-    domain: PurchasingDetailDomain,
+    domain: PurchasingDetailDomain;
     purchasingDetailService: PurchasingDetailService;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService, private router: Router) {
         super(name, angularDataService, navigationService, purchasingDetailDomain, tipSharedService);

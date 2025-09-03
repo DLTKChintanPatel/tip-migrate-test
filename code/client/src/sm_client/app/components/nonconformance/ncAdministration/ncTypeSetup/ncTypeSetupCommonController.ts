@@ -9,9 +9,9 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 
 //Place any required functionality for ncTypeSetup state in NcTypeSetupController, not here.
 export class NcTypeSetupCommonController extends BaseComponentController {
-    domain: NcTypeSetupDomain,
-    angularDataService: AngularDataService,
-    stateInfoService: StateInfoService,
+    domain: NcTypeSetupDomain;
+    angularDataService: AngularDataService;
+    stateInfoService: StateInfoService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain,

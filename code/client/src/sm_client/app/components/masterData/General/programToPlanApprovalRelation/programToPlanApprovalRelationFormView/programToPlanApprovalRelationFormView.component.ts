@@ -39,26 +39,26 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         LoginIdFindFormComponent
     ],})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService,
-    domain: ProgramToPlanApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectFormViewFindForm: boolean,
-    relationDataEdited: boolean,
-    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>,
-    programToPlanApprovalRelGridHelper: GridHelper,
-    selectedRelation: GdProgramToLoginDTO,
-    selectedRelationCopy: GdProgramToLoginDTO,
-    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
-    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
-    oldRecord: GdProgramToLoginDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
+    domain: ProgramToPlanApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectFormViewFindForm: boolean;
+    relationDataEdited: boolean;
+    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>;
+    programToPlanApprovalRelGridHelper: GridHelper;
+    selectedRelation: GdProgramToLoginDTO;
+    selectedRelationCopy: GdProgramToLoginDTO;
+    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
+    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
+    oldRecord: GdProgramToLoginDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     formViewGridkey: GdProgramToLoginDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     programToPlanApprovalRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
@@ -277,16 +277,16 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 exists = this.isNewLoginIdAlreadyExists(recordsToSave[i].loginid);
                 if (!exists) {
                     let loginIdRelation: GdProgramToLogin = {
-                        gdProgramToLoginPk: recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0,
-                        programCode: this.domain.currentSelectedRecord.programCode,
-                        loginid: recordsToSave[i].loginid,
-                        businessUnit: this.userData.businessUnit,
+                        gdProgramToLoginPk: recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0;
+                        programCode: this.domain.currentSelectedRecord.programCode;
+                        loginid: recordsToSave[i].loginid;
+                        businessUnit: this.userData.businessUnit;
                         origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gdProgramToLoginList.push(loginIdRelation);
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PROGRAM_TO_APPROVAL_RELATION);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                     if (!this.relationNewRecord) {
                         this.multiSelectFormViewFindForm = false;
                     }
@@ -302,7 +302,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             }
         }
         return {
-            exists: exists,
+            exists: exists;
             params: params
         }
     }

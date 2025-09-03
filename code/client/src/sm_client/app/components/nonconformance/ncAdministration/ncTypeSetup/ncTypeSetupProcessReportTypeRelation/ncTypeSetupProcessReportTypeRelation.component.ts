@@ -30,19 +30,19 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupProcessReportTypeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: GetNcTypeToNcProcessReportTypeDTO,
-    selectedRelationOriginalData: GetNcTypeToNcProcessReportTypeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: GetNcTypeToNcProcessReportTypeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GetNcTypeToNcProcessReportTypeDTO>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupProcessReportTypeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: GetNcTypeToNcProcessReportTypeDTO;
+    selectedRelationOriginalData: GetNcTypeToNcProcessReportTypeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: GetNcTypeToNcProcessReportTypeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GetNcTypeToNcProcessReportTypeDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 
@@ -234,14 +234,14 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
         for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].ncRptType) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_REPORT_SETUP_TYPE");
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             }
         }
         if (!error) {
             for (let i = 0; i < this.gridData.length && !error; i++) {
-                for (let j = 0, i!= j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+                for (let j = 0; i!= j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].ncRptType == this.gridData[i].ncRptType) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
                         let warningMessage = this.getVariMessage("PLEASE_ENTER_REPORT_SETUP_TYPE");

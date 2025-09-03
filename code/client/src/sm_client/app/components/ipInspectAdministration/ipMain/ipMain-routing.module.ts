@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'serial',
         component: IpMainSerial,
         data: { 
-          title: 'IP Main Serial',
+          title: 'IP Main Serial';
           breadcrumb: 'Serial'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'identification',
         component: IpMainIdent,
         data: { 
-          title: 'IP Main Identification',
+          title: 'IP Main Identification';
           breadcrumb: 'Identification'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'list',
         component: IpMainList,
         data: { 
-          title: 'IP Main List',
+          title: 'IP Main List';
           breadcrumb: 'List'
         }
       }

@@ -29,24 +29,24 @@ import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.se
     ]    
 })
 export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService,
-    secGrpToApqTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    apqTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    newRec: number,
-    continueModel: any[],
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService;
+    secGrpToApqTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    apqTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    newRec: number;
+    continueModel: any[];
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApqTypeGridComponent') secGrpToApqTypeGridComponent: GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -355,7 +355,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
                     params.secGrpToApqTypeRelList.push(secGrpToApqTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_APQ_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_APQ_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToApqTypePk == 0) {
                         this.setParamOnError();
                     }

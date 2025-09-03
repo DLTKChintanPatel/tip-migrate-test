@@ -19,10 +19,10 @@ import { DmTypeService } from '../dmType.service';
         FormsModule
     ],  })
 export class DmTypeEscalation extends DmTypeCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean,
-    isScreenReadOnlyGrid: boolean,
-    gridCanEdit: boolean,
-    templateFindFormDataField: string,
+    screenIsViewOnly: boolean;
+    isScreenReadOnlyGrid: boolean;
+    gridCanEdit: boolean;
+    templateFindFormDataField: string;
     alreadySelectedTemplateDescription: string;
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {

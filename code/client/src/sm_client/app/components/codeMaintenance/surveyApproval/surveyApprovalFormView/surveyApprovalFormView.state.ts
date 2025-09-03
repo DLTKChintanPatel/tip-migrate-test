@@ -6,8 +6,8 @@
 /*
 import {SurveyApprovalFormView} from './surveyApprovalFormView.component';
 
-  name: "app.codemaintenance.surveyapproval.surveyapprovalformview",
-  url: "/surveyapprovalformview",
+  name: "app.codemaintenance.surveyapproval.surveyapprovalformview";
+  url: "/surveyapprovalformview";
   component: SurveyApprovalFormView
 };*/
 

@@ -19,18 +19,18 @@ import { WOPriorityService } from "./woPriority.service";
 @Component({
     selector: 'work-order-priority',
     templateUrl: './woPriority.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule
     ],})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
-    recordEdited: boolean,
+    recordEdited: boolean;
     sfePriority: SfePriority = {};
     curresntSfePriority: SfePriority = {};
     workOrderData: WorkOrderQueryResultMod = {};
-    prioritySequence: number,
+    prioritySequence: number;
     isLoading: boolean;
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();

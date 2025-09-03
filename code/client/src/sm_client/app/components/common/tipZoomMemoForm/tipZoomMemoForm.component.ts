@@ -26,12 +26,12 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Output() onOkClicked= new EventEmitter<any>();
     @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    header: string,
-    zoomElement: ZoomElementDataType,
-    zoomMemoTextValue: string,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    header: string;
+    zoomElement: ZoomElementDataType;
+    zoomMemoTextValue: string;
     textChanged: boolean;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {

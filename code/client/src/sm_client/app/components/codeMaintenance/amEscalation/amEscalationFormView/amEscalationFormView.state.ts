@@ -6,8 +6,8 @@
 /*
 import {AmEscalationFormView} from './amEscalationFormView.component';
 
-  name: "app.amescalation.amescalationform",
-  url: "/amescalationform",
+  name: "app.amescalation.amescalationform";
+  url: "/amescalationform";
   component: AmEscalationFormView
 };*/
 

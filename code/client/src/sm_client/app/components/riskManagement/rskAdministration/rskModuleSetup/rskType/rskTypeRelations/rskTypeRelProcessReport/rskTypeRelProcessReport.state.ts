@@ -6,8 +6,8 @@
 /*
 import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 
-  name: "app.rsktype.rsktyperelations.rsktyperelprocessreport",
-  url: "/rsktyperelprocessreport",
+  name: "app.rsktype.rsktyperelations.rsktyperelprocessreport";
+  url: "/rsktyperelprocessreport";
   component: RskTypeRelProcessReport
 };*/
 

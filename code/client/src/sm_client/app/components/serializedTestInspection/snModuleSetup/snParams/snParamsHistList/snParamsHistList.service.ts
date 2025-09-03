@@ -17,19 +17,19 @@ export class SnParamsHistListService {
     getSnParamsListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'snsetupSn',
+                alignment: 'center';
+                dataField: 'snsetupSn';
                 caption: lang['REVISION']
             },
             {            
-                alignment: 'center',
-                dataField: 'revisionDate',
+                alignment: 'center';
+                dataField: 'revisionDate';
                 dataType !: 'date';
                 caption: lang['DATE_REVISED']
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang['REVISED_BY']
             }
         ];

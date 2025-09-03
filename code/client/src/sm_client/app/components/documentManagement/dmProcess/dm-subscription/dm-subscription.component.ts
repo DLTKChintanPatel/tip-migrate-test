@@ -11,7 +11,7 @@ import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common
 @Component({
     selector: "tip-dm-subscription",
     templateUrl: './dm-subscription.component.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -21,11 +21,11 @@ import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common
     ]
 })
 export class DmSubscriptionComponent {
-    dmSubscriptionGridContainer: string,
-    dmSubscriptionGridGenericName: string,
+    dmSubscriptionGridContainer: string;
+    dmSubscriptionGridGenericName: string;
     userData: any;
     @Input() vari: any;
-    parentInfo: DmSubscriptionParentInfo,
+    parentInfo: DmSubscriptionParentInfo;
     dmProcessSubscriptionDataSource: DmSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

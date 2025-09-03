@@ -25,12 +25,12 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() cancelfunction= new EventEmitter<any>();
-    riSelectSIListGridContainer: string,
-    riSelectSIListGenericName: string,
-    riSelectSIListGridConfig: TipGridConfig<any>,
-    selectedRow: any,
-    riSelectSIListGridData: any[],
-    selectedRelationIndex: number,
+    riSelectSIListGridContainer: string;
+    riSelectSIListGenericName: string;
+    riSelectSIListGridConfig: TipGridConfig<any>;
+    selectedRow: any;
+    riSelectSIListGridData: any[];
+    selectedRelationIndex: number;
     selectedReceiverNum: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;

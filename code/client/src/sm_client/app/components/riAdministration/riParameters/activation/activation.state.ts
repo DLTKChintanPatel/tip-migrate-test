@@ -6,8 +6,8 @@
 /*
 import {Activation} from './activation.component';
 
-  name: "app.riparameters.activation",
-  url: "/activation",
+  name: "app.riparameters.activation";
+  url: "/activation";
   component: Activation
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {GlobalProductParametersCompanySetupComponent} from "./globalProductParametersCompanySetup.component";
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparameterscompanysetup",
-    url: "/globalproductparameterscompanysetup",
+    name: "app.accesscontrol.globalproductparameters.globalproductparameterscompanysetup";
+    url: "/globalproductparameterscompanysetup";
     component: GlobalProductParametersCompanySetupComponent
 };*/
 

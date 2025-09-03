@@ -11,12 +11,12 @@ export type ClipboardLinkParamsType = {
 };
 
 export type TaskPlanUtilParamsType<ComponentType> = {
-    parentComponent: ComponentType,
-    module: string,
-    container: string,
-    gridCanEdit: boolean,
-    columns: TipGridColumn[],
-    taskPlanGridDataName: string,
-    taskPlanGridName: string,
+    parentComponent: ComponentType;
+    module: string;
+    container: string;
+    gridCanEdit: boolean;
+    columns: TipGridColumn[];
+    taskPlanGridDataName: string;
+    taskPlanGridName: string;
     gridHelper: GridHelper
 }

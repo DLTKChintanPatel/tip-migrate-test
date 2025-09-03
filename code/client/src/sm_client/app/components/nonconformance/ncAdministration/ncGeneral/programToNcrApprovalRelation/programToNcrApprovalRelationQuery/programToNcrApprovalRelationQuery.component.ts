@@ -36,11 +36,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     
   })
 export class ProgramToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProgramToNcrApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProgramToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();

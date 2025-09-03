@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{
-    motdQueryService: MotdQueryService,
+    motdQueryService: MotdQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {

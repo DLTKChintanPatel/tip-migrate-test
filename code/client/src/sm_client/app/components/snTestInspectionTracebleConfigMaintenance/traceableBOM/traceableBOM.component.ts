@@ -49,19 +49,19 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    domain: TraceableBOMDomain,
-    traceableBOMService: TraceableBOMService,
-    traceableBOMUpperHistoryGridContainer: string,
-    traceableBOMUpperHistoryGenericName: string,
-    traceableBOMLowerHistoryGridContainer: string,
-    traceableBOMLowerHistoryGenericName: string,
-    copyBomMemoText: string,
-    upperHistoryGridConfig: TipGridConfig<SnBomUpper>,
-    lowerHistoryGridConfig: TipGridConfig<SnBomLower>,
-    ulHistoryCommentsAttachSettings: TipAttachmentSettings,
+    domain: TraceableBOMDomain;
+    traceableBOMService: TraceableBOMService;
+    traceableBOMUpperHistoryGridContainer: string;
+    traceableBOMUpperHistoryGenericName: string;
+    traceableBOMLowerHistoryGridContainer: string;
+    traceableBOMLowerHistoryGenericName: string;
+    copyBomMemoText: string;
+    upperHistoryGridConfig: TipGridConfig<SnBomUpper>;
+    lowerHistoryGridConfig: TipGridConfig<SnBomLower>;
+    ulHistoryCommentsAttachSettings: TipAttachmentSettings;
     llHistoryCommentsAttachSettings: TipAttachmentSettings;
 
-    traceableBOMUppderHistoryGridHelper: GridHelper,
+    traceableBOMUppderHistoryGridHelper: GridHelper;
     traceableBOMLowerHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) traceableBOMUppderHistoryDataGrid: GridComponent;
     @ViewChild(GridComponent)  traceableBOMLowerHistoryDataGrid: GridComponent;
@@ -762,11 +762,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
                 if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
                     this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
-                        attachmentGrp: savedBOMLower.attachmentGrp,
-                        moduleType: this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
-                        businessUnit: this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
-                        partAssetNum: savedBOMLower.llPartNumber,
+                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0;
+                        attachmentGrp: savedBOMLower.attachmentGrp;
+                        moduleType: this.domain.lowerRelAttachmentBarComponent.settings.moduleType;
+                        businessUnit: this.domain.lowerRelAttachmentBarComponent.settings.businessUnit;
+                        partAssetNum: savedBOMLower.llPartNumber;
                         attachBarName: "BOM Lower Level Comments"
                     });
                 }

@@ -18,16 +18,16 @@ export type TitleOccupationDomainEventTypes =
   providedIn: 'root'
 })
 export class TitleOccupationDomain extends EventQueueService<TitleOccupationDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
-    recordEdited: boolean,
-    currentSelectedTitleOccupationRecord: AcPersonnelTitle,
+    currentRecordIndex: number;
+    recordEdited: boolean;
+    currentSelectedTitleOccupationRecord: AcPersonnelTitle;
     titleOccupationGridData: (AcPersonnelTitle) [],
-    isCreatingNewTitleOccupation: boolean,
-    saveDataDisable: boolean,
-    active: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
+    isCreatingNewTitleOccupation: boolean;
+    saveDataDisable: boolean;
+    active: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
     currentTitleOccupationGridResults: (AcPersonnelTitle) [],
     titleOccupationRecordEdited: boolean;
     

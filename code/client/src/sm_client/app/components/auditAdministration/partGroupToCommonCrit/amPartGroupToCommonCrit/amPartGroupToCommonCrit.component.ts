@@ -36,37 +36,37 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService,
-    angularDataService: AngularDataService,
-    domain: PartGroupToCommonCritDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newPartGroupToCommonCritRecord: AmPgrpToCrit,
-    vari: any[],
+    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;
+    angularDataService: AngularDataService;
+    domain: PartGroupToCommonCritDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newPartGroupToCommonCritRecord: AmPgrpToCrit;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    originalGridData: AmPgrpToCrit[],
-    amPartGroupToCommonCritListGridData: AmPgrpToCrit[],
-    commonCritListGridData: AmPgrpToCrit[],
-    relatedCriteriaCodeList: AmPgrpToCrit[],
-    relationDataEdited: boolean,
-    gridcanupdate: boolean,
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>,
-    partGuoupToCommCritRelationGridHelper: GridHelper,
-    partGuoupToCommCritRelationGridContainer: string,
+    originalGridData: AmPgrpToCrit[];
+    amPartGroupToCommonCritListGridData: AmPgrpToCrit[];
+    commonCritListGridData: AmPgrpToCrit[];
+    relatedCriteriaCodeList: AmPgrpToCrit[];
+    relationDataEdited: boolean;
+    gridcanupdate: boolean;
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>;
+    partGuoupToCommCritRelationGridHelper: GridHelper;
+    partGuoupToCommCritRelationGridContainer: string;
     partGuoupToCommCritRelationGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    relationNewRecord: boolean,
-    multiSelectCommonCritFindForm: boolean,
+    relationNewRecord: boolean;
+    multiSelectCommonCritFindForm: boolean;
     queryInactiveCriterias: boolean = false;
-    currentSelectedRecord: AmPgrpToCrit,
-    oldData: AmPgrpToCrit,
-    gridDataCopyBeforeInserting: AmPgrpToCrit[],
-    commonCritDescription: string,
-    commonCritCode: string,
-    locationGridKey: AmPgrpToCrit,
-    oldRecord: AmPgrpToCrit,
+    currentSelectedRecord: AmPgrpToCrit;
+    oldData: AmPgrpToCrit;
+    gridDataCopyBeforeInserting: AmPgrpToCrit[];
+    commonCritDescription: string;
+    commonCritCode: string;
+    locationGridKey: AmPgrpToCrit;
+    oldRecord: AmPgrpToCrit;
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
@@ -344,8 +344,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,
@@ -397,8 +396,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         if (selectedCriterias && selectedCriterias.length > 0) {
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
-                    "critCode": selectedCriterias[i].critCode,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk; "critCode": selectedCriterias[i].critCode,
                     "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,

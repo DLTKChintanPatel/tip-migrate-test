@@ -34,20 +34,20 @@ import { Router } from '@angular/router';
   ]
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
-    cmVoidFormViewService: CmVoidFormViewService,
-    angularDataService: AngularDataService,
-    domain: CmVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCmVoidRecord: any,
-    vari: any[],
-    readOnly: boolean,
+    cmVoidFormViewService: CmVoidFormViewService;
+    angularDataService: AngularDataService;
+    domain: CmVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCmVoidRecord: any;
+    vari: any[];
+    readOnly: boolean;
     criticalView: TipQaUiElement[];
     
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent; 
-    lookUpUIElementById: any,
+    lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     query: any;
     constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

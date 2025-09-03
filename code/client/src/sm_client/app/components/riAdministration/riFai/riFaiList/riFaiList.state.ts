@@ -6,8 +6,8 @@
 /*
 import { RiFaiList } from "./riFaiList.component";
 
-    name: "app.rifai.rifailist",
-    url: "/rifailist",
+    name: "app.rifai.rifailist";
+    url: "/rifailist";
     component: RiFaiList
 };*/
 

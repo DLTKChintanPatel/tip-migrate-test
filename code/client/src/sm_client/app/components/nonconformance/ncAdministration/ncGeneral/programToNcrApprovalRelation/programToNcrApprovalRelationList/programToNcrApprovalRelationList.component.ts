@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ProgramToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService,
-    domain: ProgramToNcrApprovalRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService;
+    domain: ProgramToNcrApprovalRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProgramDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

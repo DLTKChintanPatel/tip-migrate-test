@@ -6,8 +6,8 @@
 /*
 import { SourceNcCriteriaSelectComponent } from "./sourceNcCriteriaSelect.component";
 
-  name: "app.sourceinspection.sourcenccriteriaselect",
-  url: "/sourcenccriteriaselect",
+  name: "app.sourceinspection.sourcenccriteriaselect";
+  url: "/sourcenccriteriaselect";
   component: SourceNcCriteriaSelectComponent,
   params: { data: null }     
 };*/

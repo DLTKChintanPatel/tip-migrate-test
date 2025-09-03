@@ -12,20 +12,20 @@ export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED'
 })
 export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEventTypes, any> implements DomainInterface {
     
-    mapSource: DataSource,
-    active: boolean,
-    queryData: Query,
-    userData: Query,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
+    mapSource: DataSource;
+    active: boolean;
+    queryData: Query;
+    userData: Query;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
     originalGridData: (ChProductGroup)[],
     currentGridDataResults: (ChProductGroup)[],
-    currentRecordIndex: number,
-    currentSelectedRecord: ChProductGroup,
-    businessUnit: string,
-    viewOnly: boolean,
-    productGroupGridState: any,
+    currentRecordIndex: number;
+    currentSelectedRecord: ChProductGroup;
+    businessUnit: string;
+    viewOnly: boolean;
+    productGroupGridState: any;
     dataGrid: any;
 
     constructor () {

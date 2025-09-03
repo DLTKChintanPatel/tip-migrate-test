@@ -26,17 +26,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProcessCodeList extends ProcessCodeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    processCodeListService: ProcessCodeListService,
-    angularDataService: AngularDataService,
-    domain: ProcessCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    processCodeGridContainer: string,
-    processCodeGridGenericName: string,
-    processCodeGridData: any[],
-    processCodeGridConfig: TipGridConfig<any>,
-    processCodeGridDataSource: TipGridDataSource<any>,
+    processCodeListService: ProcessCodeListService;
+    angularDataService: AngularDataService;
+    domain: ProcessCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    processCodeGridContainer: string;
+    processCodeGridGenericName: string;
+    processCodeGridData: any[];
+    processCodeGridConfig: TipGridConfig<any>;
+    processCodeGridDataSource: TipGridDataSource<any>;
     processCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(processCodeListService: ProcessCodeListService, angularDataService: AngularDataService,
@@ -152,7 +152,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
                 // }
                 if (this.domain.originalGridData.length > 0) {
                     this.processCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                        forceSelection: true,
+                        forceSelection: true;
                         changeRecordSelection: this.updateGridRow.bind(this);
                     });
                     this.processCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

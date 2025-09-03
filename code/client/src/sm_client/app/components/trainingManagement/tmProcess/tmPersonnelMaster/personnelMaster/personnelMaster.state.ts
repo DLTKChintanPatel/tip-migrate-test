@@ -6,8 +6,8 @@
 /*
 import { PersonnelMasterComponent } from "./personnelMaster.component";
 
-  name: "app.trainingmanagement.tmpersonnelmaster.personnelmaster",
-  url: "/personnelmaster",
+  name: "app.trainingmanagement.tmpersonnelmaster.personnelmaster";
+  url: "/personnelmaster";
   component: PersonnelMasterComponent
 };*/
 

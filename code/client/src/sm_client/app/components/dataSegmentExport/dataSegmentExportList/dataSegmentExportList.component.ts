@@ -18,15 +18,15 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     selector: 'data-segment-export-list',
     templateUrl: './dataSegmentExportList.html',
-    standalone: true,
+    standalone: true;
     imports: [QueryBuilderComponent, GridComponent] 
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentExportListGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<DataSegmentExportDTO>,
-    dataSegmentExportGridListContainer: string,
-    dataSegmentExportListGridGenericName: string,
+    dataSegmentExportListGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<DataSegmentExportDTO>;
+    dataSegmentExportGridListContainer: string;
+    dataSegmentExportListGridGenericName: string;
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
@@ -170,7 +170,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
                 let repeatedRow = lodash.cloneDeep(segmentRecord);
                 repeatedRow.identifier = this.startingIdentifier;
                 this.startingIdentifier += 1;
-                populateMethod(repeatedRow, row);
+                populateMethod(repeatedRow; row);
                 this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord);)
                     , 0, repeatedRow);
             } else {

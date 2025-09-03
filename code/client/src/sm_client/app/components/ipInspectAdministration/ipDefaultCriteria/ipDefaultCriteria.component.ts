@@ -40,52 +40,52 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 
-    ipDefaultCriteriaService: IpDefaultCriteriaService,
-    ipDefaultCriteriaDomain: IpDefaultCriteriaDomain,
-    isScreenReadOnly: boolean,
-    critRecord: IpCriteriaMod,
-    recordEdited: boolean,
-    dataLoading: boolean,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    gdtPrimaryList: string[],
-    dateApproved: Date,
-    dateCompleted: Date,
-    dateNextLoad: Date,
-    hostLastImportDate: Date,
-    critDate: Date,
-    dateExpires: Date,
-    instructionMemoText: string,
-    skillLevelElementArrayList: string[],
-    skillLevelList: GInspSkillLevel[],
-    classCodeElementArrayList: string[],
-    classCodeList: GClassCode[],
-    defectLocationList: GDefectLocation[],
-    defectLocationElementArrayList: GSamplePlans[],
-    methodList: GSamplePlans[],
-    methodElementArrayList: string[],
-    levelList: GSampleLevels[],
-    levelElementArrayList: elementType[],
-    okExecute: string,
+    ipDefaultCriteriaService: IpDefaultCriteriaService;
+    ipDefaultCriteriaDomain: IpDefaultCriteriaDomain;
+    isScreenReadOnly: boolean;
+    critRecord: IpCriteriaMod;
+    recordEdited: boolean;
+    dataLoading: boolean;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    gdtPrimaryList: string[];
+    dateApproved: Date;
+    dateCompleted: Date;
+    dateNextLoad: Date;
+    hostLastImportDate: Date;
+    critDate: Date;
+    dateExpires: Date;
+    instructionMemoText: string;
+    skillLevelElementArrayList: string[];
+    skillLevelList: GInspSkillLevel[];
+    classCodeElementArrayList: string[];
+    classCodeList: GClassCode[];
+    defectLocationList: GDefectLocation[];
+    defectLocationElementArrayList: GSamplePlans[];
+    methodList: GSamplePlans[];
+    methodElementArrayList: string[];
+    levelList: GSampleLevels[];
+    levelElementArrayList: elementType[];
+    okExecute: string;
     aqlArrayList: aqlType[] = [];
     aqlDisable !: boolean;
     inspectionLevelDisable !: boolean;
     percentageQtyDisable !: boolean;
-    aql: aqlType,
-    measurementReqDisable: boolean,
-    specMinDisable: boolean,
-    specMaxDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
+    aql: aqlType;
+    measurementReqDisable: boolean;
+    specMinDisable: boolean;
+    specMaxDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
     targetDisable !: boolean;
-    htmlEditor: dxHtmlEditor,
-    expanded: boolean,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
-    inspectionLevelDesc: string,
+    htmlEditor: dxHtmlEditor;
+    expanded: boolean;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
     toleranceControlDisable: boolean;
    
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -490,8 +490,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -513,7 +512,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             if (!this.critRecord.classification) {
                 let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
                 })
                 return;

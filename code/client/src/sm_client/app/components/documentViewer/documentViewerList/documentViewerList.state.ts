@@ -6,8 +6,8 @@
 /*
 import {DocumentViewerList} from './documentViewerList.component';
 
-  name: "app.documentviewer.documentviewerlist",
-  url: "/documentviewerlist",
+  name: "app.documentviewer.documentviewerlist";
+  url: "/documentviewerlist";
   component: DocumentViewerList
 };*/
 

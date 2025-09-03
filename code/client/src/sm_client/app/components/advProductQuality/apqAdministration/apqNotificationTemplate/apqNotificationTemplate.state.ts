@@ -7,8 +7,8 @@
 'use strict';
 import { ApqNotificationTemplate } from "./apqNotificationTemplate.component";
 
-  name: "app.apqnotificationtemplate",
-  url: "/apqnotificationtemplate",
+  name: "app.apqnotificationtemplate";
+  url: "/apqnotificationtemplate";
   component: ApqNotificationTemplate
 };*/
 

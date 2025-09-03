@@ -6,8 +6,8 @@
 /*
 import { CaTypeComments } from "./caTypeComments.component";
 
-  name: "app.catype.catypecomments",
-  url: "/catypecomments",
+  name: "app.catype.catypecomments";
+  url: "/catypecomments";
   component: CaTypeComments
 };*/
 

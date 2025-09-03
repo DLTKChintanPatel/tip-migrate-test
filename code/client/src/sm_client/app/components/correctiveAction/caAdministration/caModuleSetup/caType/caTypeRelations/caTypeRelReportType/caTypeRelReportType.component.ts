@@ -31,24 +31,24 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class CaTypeRelReportType extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRptTypeRel, CaTypeDomain, CaTypeRelReportTypeService> {
 
-    domain: CaTypeDomain,
-    relationService: CaTypeRelReportTypeService,
-    selectedRelationIndex: number,
-    selectedRelation: CaTypeRptTypeRel,
-    selectedRelationOriginalData: CaTypeRptTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaTypeRptTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaTypeRptTypeRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: CaTypeDomain;
+    relationService: CaTypeRelReportTypeService;
+    selectedRelationIndex: number;
+    selectedRelation: CaTypeRptTypeRel;
+    selectedRelationOriginalData: CaTypeRptTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaTypeRptTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaTypeRptTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     parentScope: CaTypeRelReportType;
 
     @ViewChild("caTypeRelReportTypeGrid") dataGrid: GridComponent;
-    userData: any,
+    userData: any;
     reportTypeList: CaProcessReport[];
 
     constructor(relationService: CaTypeRelReportTypeService, caTypeDomain: CaTypeDomain,

@@ -10,11 +10,11 @@ type DomainEventTypes = "";
 })
 export class TcmHostInventoryDomain extends EventQueueService<DomainEventTypes, any> implements DomainInterface {
 
-    currentTcmHostInventoryGridData: GLotTransactions[],
-    currentSelectedRecord: GLotTransactions,
-    currentSelectedIndex: number,
-    businessUnit: string,
-    tcmHostInventoryGridData: GLotTransactions[],
+    currentTcmHostInventoryGridData: GLotTransactions[];
+    currentSelectedRecord: GLotTransactions;
+    currentSelectedIndex: number;
+    businessUnit: string;
+    tcmHostInventoryGridData: GLotTransactions[];
     gridSettings: any;
     
     constructor() {

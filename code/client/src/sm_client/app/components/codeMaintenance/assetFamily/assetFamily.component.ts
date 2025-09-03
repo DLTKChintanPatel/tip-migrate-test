@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class AssetFamily extends BaseComponentController implements OnInit, OnDestroy{
-    assetFamilyService: AssetFamilyService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetFamilyDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    assetFamilyService: AssetFamilyService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetFamilyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -72,7 +72,7 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtToolFamilyRequestDTO = {
             ...this.domain.currentSelectedRecord,
-            rstatus: 'I',
+            rstatus: 'I';
             isNew: false
         };
 

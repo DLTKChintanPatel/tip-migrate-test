@@ -24,12 +24,12 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 })
 export class TemperatureControlledInventoryModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     tcmPwadmin: TcmPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('tcmPwadminModule') tcmPwadminModule: ElementRef;
@@ -61,8 +61,8 @@ export class TemperatureControlledInventoryModuleComponent {
     initializeData() {
         this.tcmPwadmin = {};
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         };
         return firstValueFrom(this.temperatureControlledInventoryModuleService.getModuleSetupData(params)).then(data => {
@@ -88,8 +88,8 @@ export class TemperatureControlledInventoryModuleComponent {
 
     performUpdate() {
         let params: TcmPwAdminResponseDTO = {
-            tcmPwadmin: this.tcmPwadmin,
-            securityGroup: this.securityGroup,
+            tcmPwadmin: this.tcmPwadmin;
+            securityGroup: this.securityGroup;
             businessUnit: this.userData.businessUnit
         }
 

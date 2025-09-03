@@ -6,8 +6,8 @@
 /*
 import { SmAssociatedDocumentsComponent } from './smAssociatedDocuments.component';
 
-  name: "app.suppliermaster.smassociateddocuments",
-  url: "/smassociateddocuments",
+  name: "app.suppliermaster.smassociateddocuments";
+  url: "/smassociateddocuments";
   component: SmAssociatedDocumentsComponent
 };*/
 

@@ -18,17 +18,17 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 @Component({
     selector: 'dm-where-used',
     templateUrl: './dmWhereUsed.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    dmWhereUsedGridHelper: GridHelper,
-    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>,
-    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    stateName: string;
+    dmWhereUsedGridHelper: GridHelper;
+    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>;
+    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     dmWhereUsedGridData: DmWhereUsed[];
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
@@ -86,8 +86,8 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
 
     drilldownRevisedBy(value): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: value,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: value;
             businessUnit: this.userData.businessUnit
         });
     }

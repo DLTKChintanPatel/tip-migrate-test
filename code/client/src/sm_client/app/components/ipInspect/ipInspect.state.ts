@@ -6,8 +6,8 @@
 /*
 import { IpInspectComponent } from "./ipInspect.component";
 
-  name: "app.ipinspect",
-  url: "/ipinspect",
+  name: "app.ipinspect";
+  url: "/ipinspect";
   component: IpInspectComponent,
   abstract: true
 };*/

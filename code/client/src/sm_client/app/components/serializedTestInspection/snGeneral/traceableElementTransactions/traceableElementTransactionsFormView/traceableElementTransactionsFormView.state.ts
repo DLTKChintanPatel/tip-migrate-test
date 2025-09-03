@@ -6,8 +6,8 @@
 /*
 import {TraceableElementTransactionsFormView} from './traceableElementTransactionsFormView.component';
 
-  name: "app.traceableelementtransactions.traceableelementtransactionsformview",
-  url: "/traceableelementtransactionsformview",
+  name: "app.traceableelementtransactions.traceableelementtransactionsformview";
+  url: "/traceableelementtransactionsformview";
   component: TraceableElementTransactionsFormView
 };*/
 

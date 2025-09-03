@@ -6,8 +6,8 @@
 /*
 import { IpInspectInspect } from "../../../ipInspect/ipInspectInspect/ipInspectInspect.component";
 
-  name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect',
-  url:  '/sfeipinspectinspect',
+  name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect';
+  url:  '/sfeipinspectinspect';
   component: IpInspectInspect
 };*/
 

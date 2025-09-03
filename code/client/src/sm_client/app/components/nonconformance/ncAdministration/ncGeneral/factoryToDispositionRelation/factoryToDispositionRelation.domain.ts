@@ -15,29 +15,29 @@ export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | '
     providedIn: 'root'
 })
 export class FactoryToDispositionRelationDomain extends EventQueueService<FactoryToDispositionRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDispositionRelationDomainEventTypes> {
-    businessUnit: string,
+    businessUnit: string;
     originalGridData: (NcGeneralFactoryDataDTO) [],
     currentGridResults: (NcGeneralFactoryDataDTO) [],
-    currentSelectedRecord: NcGeneralFactoryDataDTO,
-    currentRecordIndex: number,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    newRecord: boolean,
+    currentSelectedRecord: NcGeneralFactoryDataDTO;
+    currentRecordIndex: number;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    newRecord: boolean;
     queryData: {
-        usingChildren: boolean,
-        factoryCode: string,
+        usingChildren: boolean;
+        factoryCode: string;
         factoryDesc: string
     };
     userData: {
-        usingChildren: boolean,
-        factoryCode: string,
+        usingChildren: boolean;
+        factoryCode: string;
         factoryDesc: string
     };
-    dataGrid: GridComponent,
-    viewOnly: boolean,
-    recordEdited: boolean,
+    dataGrid: GridComponent;
+    viewOnly: boolean;
+    recordEdited: boolean;
     factoryDispositionData: FactoryDisposionCommentRelDTO;
     
     constructor() {
@@ -162,13 +162,13 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            factoryCode: '',
+            usingChildren: false;
+            factoryCode: '';
             factoryDesc: ''
         };
         this.userData = {
-            usingChildren: false,
-            factoryCode: '',
+            usingChildren: false;
+            factoryCode: '';
             factoryDesc: ''
         };
     }

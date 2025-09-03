@@ -56,10 +56,10 @@ export class CorrectiveActionFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<Correct> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -121,96 +121,96 @@ export class CorrectiveActionFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'canumber',
+                alignment: 'center';
+                dataField: 'canumber';
                 caption: this.lang.CA_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'caPn',
+                alignment: 'center';
+                dataField: 'caPn';
                 caption: this.lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'caRecNum',
+                alignment: 'center';
+                dataField: 'caRecNum';
                 caption: this.lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: this.lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'caSupplier',
+                alignment: 'center';
+                dataField: 'caSupplier';
                 caption: this.lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'caSummary',
+                alignment: 'center';
+                dataField: 'caSummary';
                 caption: this.lang.SUMMARY
             },
             {
-                alignment: 'center',
-                dataField: 'caCommodity',
+                alignment: 'center';
+                dataField: 'caCommodity';
                 caption: this.lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'caFactoryCode',
+                alignment: 'center';
+                dataField: 'caFactoryCode';
                 caption: this.lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'caLocation',
+                alignment: 'center';
+                dataField: 'caLocation';
                 caption: this.lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
+                alignment: 'center';
+                dataField: 'customerNumber';
                 caption: this.lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'caDateCreat',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'caDateCreat';
+                dataType: 'date';
                 caption: this.lang.DATE_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'processDateCls',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'processDateCls';
+                dataType: 'date';
                 caption: this.lang.DATE_CLOSED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: 'date';
                 caption: this.lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'caProject',
+                alignment: 'center';
+                dataField: 'caProject';
                 caption: this.lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'caProgramcode',
+                alignment: 'center';
+                dataField: 'caProgramcode';
                 caption: this.lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'caPartCriticality',
+                alignment: 'center';
+                dataField: 'caPartCriticality';
                 caption: this.lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'productGroup',
+                alignment: 'center';
+                dataField: 'productGroup';
                 caption: this.lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
         ];
@@ -244,23 +244,23 @@ export class CorrectiveActionFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : FindFormCorrectiveActionRequestDTO = {
-            caNumber: this.findFormData.caNumber || undefined,
-            partNumber: this.findFormData.partNumber || undefined,
-            receiverNumber: this.findFormData.receiverNumber || undefined,
-            workOrder: this.findFormData.workOrder || undefined,
-            supplier: this.findFormData.supplier || undefined,
-            commodityCode: this.findFormData.commodityCode || undefined,
-            factoryCode: this.findFormData.factoryCode || undefined,
-            locationCode: this.findFormData.locationCode || undefined,
-            customer: this.findFormData.customer || undefined,
+            caNumber: this.findFormData.caNumber || undefined;
+            partNumber: this.findFormData.partNumber || undefined;
+            receiverNumber: this.findFormData.receiverNumber || undefined;
+            workOrder: this.findFormData.workOrder || undefined;
+            supplier: this.findFormData.supplier || undefined;
+            commodityCode: this.findFormData.commodityCode || undefined;
+            factoryCode: this.findFormData.factoryCode || undefined;
+            locationCode: this.findFormData.locationCode || undefined;
+            customer: this.findFormData.customer || undefined;
             dateCreated: this.findFormData.dateCreated ? this.convertDate(this.findFormData.dateCreated) : undefined,
             dateClosed: this.findFormData.dateClosed ? this.convertDate(this.findFormData.dateClosed) : undefined,
             dateModified: this.findFormData.dateModified ? this.convertDate(this.findFormData.dateModified) : undefined,
-            project: this.findFormData.project || undefined,
-            programCode: this.findFormData.programCode || undefined,
-            partCriticalityCode: this.findFormData.partCriticalityCode || undefined,
-            productGroup: this.findFormData.productGroup || undefined,
-            businessUnit: this.userData.businessUnit,
+            project: this.findFormData.project || undefined;
+            programCode: this.findFormData.programCode || undefined;
+            partCriticalityCode: this.findFormData.partCriticalityCode || undefined;
+            productGroup: this.findFormData.productGroup || undefined;
+            businessUnit: this.userData.businessUnit;
             ncTypeToLimitTo: this.ncTypeToLimitTo
         };
 

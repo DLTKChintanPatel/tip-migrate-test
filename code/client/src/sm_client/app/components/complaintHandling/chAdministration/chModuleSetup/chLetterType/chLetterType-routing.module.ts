@@ -33,7 +33,7 @@ const routes: Routes = [
         path: 'closing',
         component: ChLetterTypeClosing,
         data: { 
-          title: 'Letter Type Closing',
+          title: 'Letter Type Closing';
           breadcrumb: 'Closing'
         }
       },
@@ -41,7 +41,7 @@ const routes: Routes = [
         path: 'introduction',
         component: ChLetterTypeIntroduction,
         data: { 
-          title: 'Letter Type Introduction',
+          title: 'Letter Type Introduction';
           breadcrumb: 'Introduction'
         }
       },
@@ -49,7 +49,7 @@ const routes: Routes = [
         path: 'general',
         component: ChLetterTypeGeneral,
         data: { 
-          title: 'Letter Type General',
+          title: 'Letter Type General';
           breadcrumb: 'General'
         }
       },
@@ -57,7 +57,7 @@ const routes: Routes = [
         path: 'list',
         component: ChLetterTypeList,
         data: { 
-          title: 'Letter Type List',
+          title: 'Letter Type List';
           breadcrumb: 'List'
         }
       }

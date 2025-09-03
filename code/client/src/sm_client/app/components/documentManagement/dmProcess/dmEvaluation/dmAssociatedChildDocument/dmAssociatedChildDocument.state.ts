@@ -6,8 +6,8 @@
 /*
 import { DmAssociatedChildDocument } from './dmAssociatedChildDocument.component';
 
-  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedchilddocument",
-  url: "/dmassociatedchilddocument",
+  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedchilddocument";
+  url: "/dmassociatedchilddocument";
   component: DmAssociatedChildDocument
 };*/
 

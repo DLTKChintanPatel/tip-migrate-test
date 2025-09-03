@@ -26,13 +26,13 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Output() onEditReceiverNumber = new EventEmitter<any>();
     @ViewChild('riTraceSelect', { static: false }) riTraceSelect: ElementRef;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    enums: Enums,
-    riTraceListGridContainer: string,
-    messageDialogBoxService: MessageDialogBoxService,
-    tipRiTraceSelectService: TipRiTraceSelectService,
-    riTraceListGridConfig: TipGridConfig<RiTransact>,
-    riTraceListGridData: RiTransact[],
-    receiverNum: string,
+    enums: Enums;
+    riTraceListGridContainer: string;
+    messageDialogBoxService: MessageDialogBoxService;
+    tipRiTraceSelectService: TipRiTraceSelectService;
+    riTraceListGridConfig: TipGridConfig<RiTransact>;
+    riTraceListGridData: RiTransact[];
+    receiverNum: string;
     userData: any;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipRiTraceSelectService: TipRiTraceSelectService) { 

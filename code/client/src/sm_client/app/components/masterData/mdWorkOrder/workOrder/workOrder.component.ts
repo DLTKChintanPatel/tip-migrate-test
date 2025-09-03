@@ -53,34 +53,34 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderQueryResultMod,
-    partNumberMRUValues: string[],
-    customerNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    isDataLoading: boolean,
-    pnChanged: boolean,
-    isPnMessageFromSave: boolean,
-    skipPartValidation: boolean,
+    workOrderData: WorkOrderQueryResultMod;
+    partNumberMRUValues: string[];
+    customerNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    isDataLoading: boolean;
+    pnChanged: boolean;
+    isPnMessageFromSave: boolean;
+    skipPartValidation: boolean;
     duplicateWO !: boolean;
     isOrderQtyBlank !: boolean;
-    skipSpecificRouting: boolean,
-    mfgPlan: WorkOrderManufacturingDTO,
-    workOrderStatusList: StatusType[],
-    fracasIdentifierList: string[],
-    gWarehouseList: string[],
-    typeList: TypeList[],
-    specificRoutingInit: boolean,
-    opStepListGridData: WoOpStepResultTextDTO[],
-    viewOnlyState: boolean,
-    woStatusReadOnly: boolean,
-    useWorkOrderRouting: boolean,
-    useRoutingTemp: boolean,
-    useRoutingTemplate: boolean,
-    useWORouting: boolean,
-    queryWO: boolean,
-    queryWOTemplateUsed: boolean,
-    dateModifiedRouting: string,
-    orderCloseValidationResultsList: string[],
+    skipSpecificRouting: boolean;
+    mfgPlan: WorkOrderManufacturingDTO;
+    workOrderStatusList: StatusType[];
+    fracasIdentifierList: string[];
+    gWarehouseList: string[];
+    typeList: TypeList[];
+    specificRoutingInit: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
+    viewOnlyState: boolean;
+    woStatusReadOnly: boolean;
+    useWorkOrderRouting: boolean;
+    useRoutingTemp: boolean;
+    useRoutingTemplate: boolean;
+    useWORouting: boolean;
+    queryWO: boolean;
+    queryWOTemplateUsed: boolean;
+    dateModifiedRouting: string;
+    orderCloseValidationResultsList: string[];
     woCanClose: string;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -255,7 +255,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
                     });
-                    this.typeList = tempList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                    this.typeList = tempList.sort((a; b) => (a.name > b.name) ? 1 : -1);
                 }
             }
         });
@@ -857,7 +857,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                             finalMessage = finalMessage + "\n" + message;
                         }
                         let warningMessage = finalMessage;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
                     } else if (completeWorkOrder && this.woCanClose != "N") {

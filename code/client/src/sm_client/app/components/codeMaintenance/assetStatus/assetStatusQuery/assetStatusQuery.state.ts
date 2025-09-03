@@ -6,8 +6,8 @@
 /*
 import {AssetStatusQuery} from './assetStatusQuery.component';
 
-  name: "app.codemaintenance.assetstatus.assetstatusquery",
-  url: "/assetstatusquery",
+  name: "app.codemaintenance.assetstatus.assetstatusquery";
+  url: "/assetstatusquery";
   component: AssetStatusQuery
 };*/
 

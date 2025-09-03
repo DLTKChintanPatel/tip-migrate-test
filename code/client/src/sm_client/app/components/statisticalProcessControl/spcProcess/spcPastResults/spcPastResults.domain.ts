@@ -12,19 +12,19 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupEventTypes, any> implements DomainInterface{
-    currentSelectedRecord: SpcSubgroupDTO,
-    currentRecordIndex: number,
-    gridData: SpcSubgroupDTO[],
-    originalData: SpcSubgroupDTO[],
-    gridDataResults: any[],
-    points: any[],
-    firstLoad: boolean,
-    mapSource: any,
-    standalone: boolean,
-    readOnly: boolean,
-    caPwadmin: any,
-    sessionAvailable: boolean,
-    query: any,
+    currentSelectedRecord: SpcSubgroupDTO;
+    currentRecordIndex: number;
+    gridData: SpcSubgroupDTO[];
+    originalData: SpcSubgroupDTO[];
+    gridDataResults: any[];
+    points: any[];
+    firstLoad: boolean;
+    mapSource: any;
+    standalone: boolean;
+    readOnly: boolean;
+    caPwadmin: any;
+    sessionAvailable: boolean;
+    query: any;
     userData: any;
     constructor () {
         super();

@@ -43,17 +43,17 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
 })
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    goingToStateWithoutSaving: string,
+    goingToStateWithoutSaving: string;
     criticalView: TipQaUiElement[] = [];
     calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
     passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
     freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
     siteCodeList: TipQaDropDownSelectOptions[] = [];
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    receiving: boolean,
-    isStatusViewOnly: boolean,
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    receiving: boolean;
+    isStatusViewOnly: boolean;
     dataLoading: any;
     
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -155,11 +155,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getCalibrateCateogoryObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'I',
+                id: 'I';
                 name: 'I'
             },
             {
-                id: 'E',
+                id: 'E';
                 name: 'E'
             }
         ];
@@ -168,11 +168,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getPassFailListObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'P',
+                id: 'P';
                 name: 'P'
             },
             {
-                id: 'F',
+                id: 'F';
                 name: 'F'
             }
         ];
@@ -181,19 +181,19 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getFreqTypeListObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'Days',
+                id: 'Days';
                 name: 'Days'
             },
             {
-                id: 'Weeks',
+                id: 'Weeks';
                 name: 'Weeks'
             },
             {
-                id: 'Months',
+                id: 'Months';
                 name: 'Months'
             },
             {
-                id: 'Uses',
+                id: 'Uses';
                 name: 'Uses'
             }
         ];
@@ -504,7 +504,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             for (let i = 0; i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

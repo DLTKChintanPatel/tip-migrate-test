@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: SpecificCriteriaDomain,
-    specificCriteriaReviewService: SpecificCriteriaReviewService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    angularDataService: AngularDataService;
+    domain: SpecificCriteriaDomain;
+    specificCriteriaReviewService: SpecificCriteriaReviewService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: anyarray;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;

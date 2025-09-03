@@ -16,7 +16,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 @Component({
     selector: 'ip-lot-certification-letter',
     templateUrl: './ipLotCertificationLetter.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -24,8 +24,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ],})
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {
-    ipLotCertificationLetterService: IpLotCertificationLetterService,
-    messageDialogBoxService: MessageDialogBoxService,
+    ipLotCertificationLetterService: IpLotCertificationLetterService;
+    messageDialogBoxService: MessageDialogBoxService;
     sequenceNumber: number;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
@@ -83,8 +83,8 @@ export class IpLotCertificationLetter extends BaseComponentController implements
         };
         this.tipDownloadReportComponent.downloadFileFromServer( 
             {
-              method: "PUT",
-              name: 'ip/getIpLotCertificationLetterReport',
+              method: "PUT";
+              name: 'ip/getIpLotCertificationLetterReport';
               fields: params
             });
     }

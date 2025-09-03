@@ -36,10 +36,10 @@ export class SupplierFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<SupplierFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindSupplierRecordDataDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,9 +47,9 @@ export class SupplierFindFormComponent implements OnInit {
     mfgReadOnly: boolean;
     siteReturn?: boolean;
     parentScope?: any;
-    readOnlySupplierAndSite: boolean,
-    supplierMRUValues: string[],
-    gridContainer: string,
+    readOnlySupplierAndSite: boolean;
+    supplierMRUValues: string[];
+    gridContainer: string;
     gridGenericName: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -83,54 +83,54 @@ export class SupplierFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'supplierNumber',
+                alignment: 'center';
+                dataField: 'supplierNumber';
                 caption: this.lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: this.lang.SITE_CODE,
+                alignment: 'center';
+                dataField: 'siteCode';
+                caption: this.lang.SITE_CODE;
                 visible:      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true !: false;
             },
             {
-                alignment: 'center',
-                dataField: 'vName',
+                alignment: 'center';
+                dataField: 'vName';
                 caption: this.lang.NAME
             },
             {
-                alignment: 'center',
-                dataField: 'subtierType',
+                alignment: 'center';
+                dataField: 'subtierType';
                 caption: this.lang.SM_SUPPLIER_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'vStatus',
+                alignment: 'center';
+                dataField: 'vStatus';
                 caption: this.lang.MRP_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'parentVNumber',
+                alignment: 'center';
+                dataField: 'parentVNumber';
                 caption: this.lang.PARENT_SUPPLIER_ID
             },
             {
-                alignment: 'center',
-                dataField: 'toolMfgOnly',
+                alignment: 'center';
+                dataField: 'toolMfgOnly';
                 caption: this.lang.ASSET_MANUFACTURER
             },
             {
-                alignment: 'center',
-                dataField: 'issuingAgencyCode',
+                alignment: 'center';
+                dataField: 'issuingAgencyCode';
                 caption: this.lang.ISSUING_AGENCY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'enterprizeIdentifier',
+                alignment: 'center';
+                dataField: 'enterprizeIdentifier';
                 caption: this.lang.ENTERPRISE_IDENTIFIER
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -155,26 +155,26 @@ export class SupplierFindFormComponent implements OnInit {
         }
         this.gridInfo.gridData = [];
         let params : FindSupplierRequestDTO = {
-            supplier: this.findFormData.supplier,
-            siteCode: this.findFormData.siteCode,
-            supplierName: this.findFormData.supplierName,
-            supplierName2: this.findFormData.supplierName2,
-            srCategory: this.findFormData.srCategory,
-            city: this.findFormData.city,
-            state: this.findFormData.state,
-            purchasingContact: this.findFormData.purchasingContact,
-            qualityContact: this.findFormData.qualityContact,
-            supplierType: this.findFormData.supplierType,
+            supplier: this.findFormData.supplier;
+            siteCode: this.findFormData.siteCode;
+            supplierName: this.findFormData.supplierName;
+            supplierName2: this.findFormData.supplierName2;
+            srCategory: this.findFormData.srCategory;
+            city: this.findFormData.city;
+            state: this.findFormData.state;
+            purchasingContact: this.findFormData.purchasingContact;
+            qualityContact: this.findFormData.qualityContact;
+            supplierType: this.findFormData.supplierType;
             dateLastSurvayedFrom: this.findFormData.dateLastSurvayedFrom ?  this.angularDataService.dateToFrmtDate(this.findFormData.dateLastSurvayedFrom) : null,
             dateLastSurvayedTo: this.findFormData.dateLastSurvayedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateLastSurvayedTo) : null,
             certified:            this.findFormData.certified == true ? 'T' : (this.findFormData.certified == false ? 'F' !: this.findFormData.certified);
-            mrpStatus: this.findFormData.mrpStatus,
+            mrpStatus: this.findFormData.mrpStatus;
             mfgOnly:              this.findFormData.mfgOnly == true ? 'T' : (this.findFormData.mfgOnly == false ? 'F' !: this.findFormData.mfgOnly);
             calibrationSupplier:  this.findFormData.calibrationSupplier == true ? 'T' : (this.findFormData.calibrationSupplier == false ? 'F' !: this.findFormData.calibrationSupplier);
-            parentSupplierId: this.findFormData.parentSupplierId,
-            businessUnit: this.userData.businessUnit,
-            subtierType: null,
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            parentSupplierId: this.findFormData.parentSupplierId;
+            businessUnit: this.userData.businessUnit;
+            subtierType: null;
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap;
             useReqBuOnly: this.findFormData.useReqBuOnly
         };
         if (this.parentScope?.name == "smAssociatedSubtiers") {

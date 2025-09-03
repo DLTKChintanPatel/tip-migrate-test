@@ -15,21 +15,21 @@ export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHAN
   providedIn: 'root'
 })
 export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TraceElementQueryResponseObj) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TraceElementQueryResponseObj,
-    originalSelectedRecord: TraceElementQueryResponseObj,
+    recordEdited: boolean;
+    currentSelectedRecord: TraceElementQueryResponseObj;
+    originalSelectedRecord: TraceElementQueryResponseObj;
     originalGridData: (TraceElementQueryResponseObj) [],
-    newRecord: boolean,
-    queryData: any,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: any;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     accessType: string;
 
     constructor () {
@@ -155,44 +155,44 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
 
     clearQueryData(){
         this.queryData = {
-            serialNumber: "",
-            partNumber: "",
-            workOrder: "",
-            partRevision: null,
-            lastOperation: null,
-            stepOrder: null,
-            subStepOrder: null,
-            insp: undefined,
-            manuf: undefined,
-            osp: undefined,
-            passOrFail: "",
-            nextOperation: "",
-            nextOpStepOrder: "",
-            nextOpSubStepOrder: "",
-            factoryCode: "",
-            locationCode: "",
-            operator: "",
-            dateOfOperationFrom: null,
-            dateOfOperationTo: null,
-            ncSeqNumber: "",
-            workCenter: "",
-            engineering: "F",
-            manufacturing: "F",
-            phatom: "F",
-            dateCode: "",
-            lotCode: "",
-            heatCode: "",
-            traceCode: "",
-            project: "",
-            routeTempUsed: "",
-            routeTempRev: null,
-            planner: "",
-            dateReleasedFrom: null,
-            dateReleasedTo: null,
-            dateCompSchedFrom: null,
-            dateCompSchedTo: null,
-            workOrderStatus: "",
-            priority: "",
+            serialNumber: "";
+            partNumber: "";
+            workOrder: "";
+            partRevision: null;
+            lastOperation: null;
+            stepOrder: null;
+            subStepOrder: null;
+            insp: undefined;
+            manuf: undefined;
+            osp: undefined;
+            passOrFail: "";
+            nextOperation: "";
+            nextOpStepOrder: "";
+            nextOpSubStepOrder: "";
+            factoryCode: "";
+            locationCode: "";
+            operator: "";
+            dateOfOperationFrom: null;
+            dateOfOperationTo: null;
+            ncSeqNumber: "";
+            workCenter: "";
+            engineering: "F";
+            manufacturing: "F";
+            phatom: "F";
+            dateCode: "";
+            lotCode: "";
+            heatCode: "";
+            traceCode: "";
+            project: "";
+            routeTempUsed: "";
+            routeTempRev: null;
+            planner: "";
+            dateReleasedFrom: null;
+            dateReleasedTo: null;
+            dateCompSchedFrom: null;
+            dateCompSchedTo: null;
+            workOrderStatus: "";
+            priority: "";
             nextWorkCenter: ""
         };
     }

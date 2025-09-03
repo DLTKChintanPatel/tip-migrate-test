@@ -6,8 +6,8 @@
 /*
 import { SmPartStatusComponent } from './smPartStatus.component';
 
-  name: "app.suppliermaster.smpartstatus",
-  url: "/smpartstatus",
+  name: "app.suppliermaster.smpartstatus";
+  url: "/smpartstatus";
   component: SmPartStatusComponent
 };*/
 

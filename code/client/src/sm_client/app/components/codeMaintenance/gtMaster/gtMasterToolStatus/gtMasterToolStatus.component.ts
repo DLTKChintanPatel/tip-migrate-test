@@ -58,21 +58,21 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ]
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsCalibrationDueView: TipUiSortableOptions,
-    sortableOptionsCommentView: TipUiSortableOptions,
-    sortableOptionsSfeMaterialView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    calibrationDueView: TipQaUiElement[],
-    commentView: TipQaUiElement[],
-    sfeMaterialView: TipQaUiElement[],
-    receiving: boolean,
-    commentAttachSettings: TipAttachmentSettings,
-    isStatusViewOnly: boolean,
-    goingToStateWithoutSaving: string,
+    stateName: string;
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsCalibrationDueView: TipUiSortableOptions;
+    sortableOptionsCommentView: TipUiSortableOptions;
+    sortableOptionsSfeMaterialView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    calibrationDueView: TipQaUiElement[];
+    commentView: TipQaUiElement[];
+    sfeMaterialView: TipQaUiElement[];
+    receiving: boolean;
+    commentAttachSettings: TipAttachmentSettings;
+    isStatusViewOnly: boolean;
+    goingToStateWithoutSaving: string;
     priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
     
     criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
@@ -191,43 +191,43 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     getPriorityListObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: '0',
+                id: '0';
                 name: '0'
             },
             {
-                id: '1',
+                id: '1';
                 name: '1'
             },
             {
-                id: '2',
+                id: '2';
                 name: '2'
             },
             {
-                id: '3',
+                id: '3';
                 name: '3'
             },
             {
-                id: '4',
+                id: '4';
                 name: '4'
             },
             {
-                id: '5',
+                id: '5';
                 name: '5'
             },
             {
-                id: '6',
+                id: '6';
                 name: '6'
             },
             {
-                id: '7',
+                id: '7';
                 name: '7'
             },
             {
-                id: '8',
+                id: '8';
                 name: '8'
             },
             {
-                id: '9',
+                id: '9';
                 name: '9'
             }
         ]
@@ -642,7 +642,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             for (let i = 0; i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

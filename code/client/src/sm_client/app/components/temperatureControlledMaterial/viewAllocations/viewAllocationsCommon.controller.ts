@@ -8,7 +8,7 @@ import { ViewAllocationsDomain } from "./viewAllocations.domain";
 import { ViewAllocationsService } from "./viewAllocations.service";
 
 export class ViewAllocationsCommonController extends BaseComponentController {
-    navigationService: NavigationService,
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     constructor(public name: string,
         public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,

@@ -6,8 +6,8 @@
 /*
 import { RskClosureComponent } from './rskClosure.component';
 
-  name: "app.riskmanagement.rskclosure",
-  url: "/rskclosure",
+  name: "app.riskmanagement.rskclosure";
+  url: "/rskclosure";
   component: RskClosureComponent
 };*/
 

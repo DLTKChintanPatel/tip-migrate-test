@@ -6,8 +6,8 @@
 /*
 import {CharManagementQuery} from './charManagementQuery.component';
 
-  name: "app.charmanagement.charmanagementquery",
-  url: "/charmanagementquery",
+  name: "app.charmanagement.charmanagementquery";
+  url: "/charmanagementquery";
   component: CharManagementQuery
 };*/
 

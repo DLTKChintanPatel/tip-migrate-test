@@ -7,8 +7,8 @@ import { NavigationService } from "../../../../services/navigation.service";
 /*
 import { SupplierGridView } from "./supplierGridView.component";
 
-    name: 'app.suppliermanagement.viewmonthlyresults.suppliergridview',
-    url: '/suppliergridview',
+    name: 'app.suppliermanagement.viewmonthlyresults.suppliergridview';
+    url: '/suppliergridview';
     component: SupplierGridView
 }*/
 

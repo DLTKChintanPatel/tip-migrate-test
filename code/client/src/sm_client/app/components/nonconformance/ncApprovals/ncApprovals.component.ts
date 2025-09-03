@@ -62,7 +62,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
     @ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings,
+	updateCommentsAttachSettings: TipAttachmentSettings;
 	commentsAttachSettings: TipAttachmentSettings;
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -71,30 +71,30 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
+	stateParams: any;
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
 	ncApprovalsgridCanEdit: boolean = false;
 	forceLoginChange: () => void;
-	ncApprovalsGridConfig: TipGridConfig<NcAppr>,
-	ApprUserName: string,
-	addApprovalGrp: boolean,
-	isStatusViewOnly: boolean,
-	selectedRowData: NcAppr,
-	ncRowData: NcAppr,
-	previousComments: string,
-	previousMemoAttachement: number,
-	nextStatusAssignee: string,
-	loginIdGridData: GApprGroupsToLoginRel[],
-	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-	assignToTemp: string,
-	approveStatus: string,
-	doProcessToNextStatus: boolean,
+	ncApprovalsGridConfig: TipGridConfig<NcAppr>;
+	ApprUserName: string;
+	addApprovalGrp: boolean;
+	isStatusViewOnly: boolean;
+	selectedRowData: NcAppr;
+	ncRowData: NcAppr;
+	previousComments: string;
+	previousMemoAttachement: number;
+	nextStatusAssignee: string;
+	loginIdGridData: GApprGroupsToLoginRel[];
+	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+	assignToTemp: string;
+	approveStatus: string;
+	doProcessToNextStatus: boolean;
 	loginIdContainer: string = 'loginIdContainer';
-	nextOrder: number,
-	ApprPassword: string,
-	thisContext: any,
+	nextOrder: number;
+	ApprPassword: string;
+	thisContext: any;
     splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, private router: Router) {
@@ -405,8 +405,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loadCommentMemoText(): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType": "NC",
-            "rStatus": "A",
+            "moduleType": "NC"; "rStatus": "A",
             "mtsn": this.ncRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };
@@ -485,7 +484,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 if (processButtonPressed) {
                     this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
@@ -1240,8 +1239,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].TRANSACTED_BY, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.approvedby,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.approvedby;
 					businessUnit: data.businessUnit
 				});
             });
@@ -1254,8 +1253,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].RESP_FOR_APPROVAL, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.presp,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.presp;
 					businessUnit: data.businessUnit
 				});
             });

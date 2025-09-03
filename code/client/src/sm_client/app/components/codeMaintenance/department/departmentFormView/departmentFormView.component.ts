@@ -20,12 +20,12 @@ import * as lodash from 'lodash';
     ]
 })
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
-    departmentFormViewService: DepartmentFormViewService,
-    angularDataService: AngularDataService,
-    domain: DepartmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    departmentFormViewService: DepartmentFormViewService;
+    angularDataService: AngularDataService;
+    domain: DepartmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {

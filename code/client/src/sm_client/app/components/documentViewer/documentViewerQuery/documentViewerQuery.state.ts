@@ -6,8 +6,8 @@
 /*
 import {DocumentViewerQuery} from './documentViewerQuery.component';
 
-  name: "app.documentviewer.documentviewerquery",
-  url: "/documentviewerquery",
+  name: "app.documentviewer.documentviewerquery";
+  url: "/documentviewerquery";
   component: DocumentViewerQuery
 };*/
 

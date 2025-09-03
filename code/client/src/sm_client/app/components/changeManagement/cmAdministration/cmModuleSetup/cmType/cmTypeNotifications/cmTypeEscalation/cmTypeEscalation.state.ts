@@ -6,8 +6,8 @@
 /*
 import { CmTypeEscalationComponent } from "./cmTypeEscalation.component";
 
-  name: "app.cmtype.cmtypenotifications.cmtypeescalation",
-  url: "/cmtypeescalation",
+  name: "app.cmtype.cmtypenotifications.cmtypeescalation";
+  url: "/cmtypeescalation";
   component: CmTypeEscalationComponent
 };*/
 

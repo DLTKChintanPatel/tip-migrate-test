@@ -45,23 +45,23 @@ type CmValidationError = {
     [key: string]: string
 }
 export class ChangemanagementCommonController extends BaseComponentController {
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    messageDialogBoxService: MessageDialogBoxService,
-    isFromUIConfig: boolean,
-    focusId: string,
-    customElementData: any,
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    adminDrawerView: TipQaUiElement[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    messageDialogBoxService: MessageDialogBoxService;
+    isFromUIConfig: boolean;
+    focusId: string;
+    customElementData: any;
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    adminDrawerView: TipQaUiElement[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     goingToStateWithoutSaving: string;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    cmsn: number,
-    dmWhereUsedDataChanged: boolean,
+    cmsn: number;
+    dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, private router: Router) {
@@ -314,7 +314,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -452,7 +452,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -512,8 +512,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -1355,7 +1354,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getCmRecord().whoModified,
                     businessUnit: this.userData.businessUnit
                 });

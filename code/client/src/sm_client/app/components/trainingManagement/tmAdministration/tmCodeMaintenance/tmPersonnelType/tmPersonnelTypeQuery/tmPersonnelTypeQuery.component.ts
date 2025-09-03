@@ -23,8 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    
-    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService,
-    domain: TmPersonnelTypeDomain,
+    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService;
+    domain: TmPersonnelTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

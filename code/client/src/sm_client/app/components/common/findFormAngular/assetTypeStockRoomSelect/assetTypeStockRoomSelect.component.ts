@@ -33,15 +33,15 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
     multiSelect: boolean = false;
-    angularDataService: AngularDataService,
-    userData: any,
-    vari: any[],
-    navigationService: NavigationService,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    userData: any;
+    vari: any[];
+    navigationService: NavigationService;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
-    gtStockRoomListWithDups: any[],
+    gtStockRoomListWithDups: any[];
     stockRoomMap: {};
-    selectedRow: any,
+    selectedRow: any;
     isOKDisabled: boolean;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, private router: Router) {
@@ -135,7 +135,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                 this.gridInfo.gridData = gtStockRoomList;
                 if (this.gridInfo?.gridData?.length == 0) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
-                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
+                    this.onOkClicked.emit({ gtStockRoom: null; gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                 } else if (this.gridInfo?.gridData?.length == 1) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
                     this.onOkClicked.emit({ gtStockRoom: this.gridInfo.gridData[0], gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });

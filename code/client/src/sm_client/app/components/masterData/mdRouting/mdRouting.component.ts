@@ -25,36 +25,36 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 @Component({
     selector: 'md-routing',
     templateUrl: './mdRouting.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        GridComponent,        FormsModule
     ],})
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain,
-    mdRoutingService: MdRoutingService,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    tipSharedService: TipSharedService,
-    selectFirstRouteHistory: boolean,
-    continueModelGen: any[],
-    isBUOracleERPIntegrated: Promise<boolean>,
-    newRouteCode: any,
-    newRouteCodeNumber: any,
-    copyRoute: any,
-    newRouteCodeDesc: any,
-    mrpRouteRev: any,
-    historyRouteCodeGridData: any[],
-    historyRouteCodeGridContainer: string,
-    historyRouteCodeGenericName: string,
-    historyRouteCodeGridConfig: TipGridConfig<any>,
-    historyOpStepsGridData: any[],
-    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    domain: MdRoutingDomain;
+    mdRoutingService: MdRoutingService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    tipSharedService: TipSharedService;
+    selectFirstRouteHistory: boolean;
+    continueModelGen: any[];
+    isBUOracleERPIntegrated: Promise<boolean>;
+    newRouteCode: any;
+    newRouteCodeNumber: any;
+    copyRoute: any;
+    newRouteCodeDesc: any;
+    mrpRouteRev: any;
+    historyRouteCodeGridData: any[];
+    historyRouteCodeGridContainer: string;
+    historyRouteCodeGenericName: string;
+    historyRouteCodeGridConfig: TipGridConfig<any>;
+    historyOpStepsGridData: any[];
+    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     historyOpStepsGridConfig: TipGridConfig<any>;
     @ViewChild('historyRouteCodeGridComponent')  historyRouteCodeGridComponent: GridComponent;
     @ViewChild('historyOpStepGridComponent') historyOpStepGridComponent: GridComponent;
-    historyGridRouteHelper: GridHelper,
+    historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
     constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute){

@@ -24,11 +24,11 @@ import $log from 'hlog'
     imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class IntervalTypeQuery extends BaseComponentController {
-    intervalTypeQueryService: IntervalTypeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: IntervalTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    intervalTypeQueryService: IntervalTypeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: IntervalTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(intervalTypeQueryService: IntervalTypeQueryService, angularDataService: AngularDataService, 

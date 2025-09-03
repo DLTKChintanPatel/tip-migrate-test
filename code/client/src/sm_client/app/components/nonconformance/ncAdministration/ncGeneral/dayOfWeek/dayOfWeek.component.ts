@@ -25,34 +25,34 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
-    dayOfWeekService: DayOfWeekService,
-    angularDataService: AngularDataService,
-    domain: DayOfWeekDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    dayOfWeekService: DayOfWeekService;
+    angularDataService: AngularDataService;
+    domain: DayOfWeekDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
 
-    dayDataEdited: boolean,
-    recordEdited: boolean,
-    disabledNavigationBar: boolean,
-    screenIsViewOnly: boolean,
-    tempDayArray: number[],
-    selectedDayOfWeekIndex: number,
+    dayDataEdited: boolean;
+    recordEdited: boolean;
+    disabledNavigationBar: boolean;
+    screenIsViewOnly: boolean;
+    tempDayArray: number[];
+    selectedDayOfWeekIndex: number;
     objectData: {
-        currentSelectedData: GAgeHours,
+        currentSelectedData: GAgeHours;
         currentSelectedDay: { 
             day?!: string;
             dow?!: number;
         }
     };
-    dayOfWeekListData: any,
-    dayOfWeekListDataInDb: any,
-    currentSelectedDay: any,
-    copyCurrentSelectedDay: any,
-    copyDayOfWeekListData: any,
-    copyListOfDays: any,
-    listOfDays: any,
+    dayOfWeekListData: any;
+    dayOfWeekListDataInDb: any;
+    currentSelectedDay: any;
+    copyCurrentSelectedDay: any;
+    copyDayOfWeekListData: any;
+    copyListOfDays: any;
+    listOfDays: any;
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -82,29 +82,29 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     activate() {
         this.objectData = {
             currentSelectedData: {
-                h1: "",
-                h2: "",
-                h3: "",
-                h4: "",
-                h5: "",
-                h6: "",
-                h7: "",
-                h8: "",
-                h9: "",
-                h10: "",
-                h11: "",
-                h12: "",
-                h13: "",
-                h14: "",
-                h15: "",
-                h16: "",
-                h17: "",
-                h18: "",
-                h19: "",
-                h20: "",
-                h21: "",
-                h23: "",
-                h24: "",
+                h1: "";
+                h2: "";
+                h3: "";
+                h4: "";
+                h5: "";
+                h6: "";
+                h7: "";
+                h8: "";
+                h9: "";
+                h10: "";
+                h11: "";
+                h12: "";
+                h13: "";
+                h14: "";
+                h15: "";
+                h16: "";
+                h17: "";
+                h18: "";
+                h19: "";
+                h20: "";
+                h21: "";
+                h23: "";
+                h24: "";
                 hrs: 0
             },
             currentSelectedDay!: {};
@@ -290,7 +290,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekDay(dow) {
         let data = {
-            day: null,
+            day: null;
             dow: null
         };
         switch (dow) {

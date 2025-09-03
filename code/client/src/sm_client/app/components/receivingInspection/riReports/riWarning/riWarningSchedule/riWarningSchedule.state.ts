@@ -6,8 +6,8 @@
 /*
 import { RiWarningSchedule } from "./riWarningSchedule.component";
 
-    name: 'app.riwarning.riwarningschedule',
-    url: '/riwarningschedule',
+    name: 'app.riwarning.riwarningschedule';
+    url: '/riwarningschedule';
     component: RiWarningSchedule
 }*/
 

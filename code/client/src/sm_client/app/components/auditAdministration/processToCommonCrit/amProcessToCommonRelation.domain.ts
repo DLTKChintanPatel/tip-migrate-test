@@ -15,20 +15,20 @@ export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes | "PROCES
   providedIn: 'root'
 })
 export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProcessCode, ProcessToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GProcessCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GProcessCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GProcessCode;
     originalGridData: (GProcessCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { usingChildren: boolean; processCode: string; description: string;};
     userData: { usingChildren: boolean; processCode: string; description: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -50,13 +50,13 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            processCode: "",
+            usingChildren: false;
+            processCode: "";
             description: ""
         };
         this.userData = {
-            usingChildren: false,
-            processCode: "",
+            usingChildren: false;
+            processCode: "";
             description: ""
         };
         this.recordEdited = false;
@@ -164,12 +164,12 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     clearQueryData(){
         this.queryData = {
             usingChildren !: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
         this.userData = {
             usingChildren !: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
     }

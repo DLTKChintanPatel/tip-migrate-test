@@ -16,9 +16,9 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
         FormsModule
     ]})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	isDataModified: boolean,
-	dataLoading: boolean,
-	dateApproved: string,
+	isDataModified: boolean;
+	dataLoading: boolean;
+	dateApproved: string;
 	isScreenReadOnly: boolean;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 

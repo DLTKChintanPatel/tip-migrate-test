@@ -30,11 +30,11 @@ import { SampleAdjustRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     ]
 })
 export class SampleAdjustQuery extends BaseComponentController {
-    sampleAdjustQueryService: SampleAdjustQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SampleAdjustDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    sampleAdjustQueryService: SampleAdjustQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SampleAdjustDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(sampleAdjustQueryService: SampleAdjustQueryService, angularDataService: AngularDataService,
@@ -50,12 +50,12 @@ export class SampleAdjustQuery extends BaseComponentController {
 
     queryData() {
         let params: SampleAdjustRequestDTO = {
-            autoLevel: this.domain.userData.autoLevel,
-            autoLevelDesc: this.domain.userData.autoLevelDesc,
-            planCode: this.domain.userData.planCode,
-            inspectionLevel: this.domain.userData.inspectionLevel,
-            aql: this.domain.userData.aql,
-            sampleType: this.domain.userData.sampleType,
+            autoLevel: this.domain.userData.autoLevel;
+            autoLevelDesc: this.domain.userData.autoLevelDesc;
+            planCode: this.domain.userData.planCode;
+            inspectionLevel: this.domain.userData.inspectionLevel;
+            aql: this.domain.userData.aql;
+            sampleType: this.domain.userData.sampleType;
             businessUnit: this.userData.businessUnit
         };
 

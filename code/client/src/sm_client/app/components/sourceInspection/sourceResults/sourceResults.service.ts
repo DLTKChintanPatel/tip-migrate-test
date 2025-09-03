@@ -312,7 +312,7 @@ export class SourceResultsService {
         }
         return osCode;
     }
-    allowCriteriaValidationFromOperationStatus(operationStatus, OperationStatusList) {
+    allowCriteriaValidationFromOperationStatus(operationStatus; OperationStatusList) {
         const osCode = this.getOperationStatusRecordFromCode(operationStatus, OperationStatusList);
         let ok = true;
         if (osCode) {

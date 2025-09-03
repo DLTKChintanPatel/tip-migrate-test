@@ -6,11 +6,11 @@ import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/doma
 import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 interface QueryModel {
-    active: boolean,
-    usingChildren: boolean,
-    approvalType: string,
-    approvalDesc: string,
-    approvalGroup: string,
+    active: boolean;
+    usingChildren: boolean;
+    approvalType: string;
+    approvalDesc: string;
+    approvalGroup: string;
     requireCompleteCm?: boolean
 }
 
@@ -23,22 +23,22 @@ export type PlanningApprovalTypeEventType = "APPROVAL_TYPE_RECORD_CHANGED" | "AP
     providedIn: "root"
 })
 export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprovalTypeEventType, any> implements DomainInterface {
-    recordEdited: boolean,
-    newRecord: boolean,
-    gridData: GPlanningApprovalType[],
-    currentRecordIndex: number,
-    currentSelectedRecord: GPlanningApprovalType,
-    screenIsViewOnly: boolean,
-    relationDataEdited: boolean,
-    queryModel: QueryModel,
-    userData: any,
+    recordEdited: boolean;
+    newRecord: boolean;
+    gridData: GPlanningApprovalType[];
+    currentRecordIndex: number;
+    currentSelectedRecord: GPlanningApprovalType;
+    screenIsViewOnly: boolean;
+    relationDataEdited: boolean;
+    queryModel: QueryModel;
+    userData: any;
     disableBtn: { First: boolean; Prev: boolean; Next: boolean; Last: boolean; New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; Reactive: boolean; };
     hideBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; Reactive: boolean; };
-    visibleItems: GPlanningApprovalType[],
-    isActiveQuery: any,
-    recordList: any,
-    btnDisabled: any,
-    formMode: string,
+    visibleItems: GPlanningApprovalType[];
+    isActiveQuery: any;
+    recordList: any;
+    btnDisabled: any;
+    formMode: string;
     gridSettings: any;
 
     constructor() {

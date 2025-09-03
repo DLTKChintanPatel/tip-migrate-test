@@ -14,23 +14,23 @@ const AP = new WeakMap();
 })
 
 export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionLevelToLotQtyDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    tabInfoList: TabInfo[],
-    recordEdited: boolean,
-    currentRecordIndex: number,
-    inspectionLevelGridResults: any,
-    saveDataDisable: boolean,
-    currentSelectedRecord: GSampleLevelsDTO,
-    inspectionLevelGridData: GSampleLevelsDTO[],
-    accessType: string,
-    isScreenReadOnly: boolean,
-    mapSource: any,
-    currentSelectedRecordOriginalData: GSampleLevelsDTO,
-    firstLoad: boolean,
-    inspectionLevelLotQtyRelGridData: GSampleLettersDTO[],
-    relationDataEdited: boolean,
-    currentLotQtyRelIndex: number,
-    newRecord: boolean,
+    businessUnit: string;
+    tabInfoList: TabInfo[];
+    recordEdited: boolean;
+    currentRecordIndex: number;
+    inspectionLevelGridResults: any;
+    saveDataDisable: boolean;
+    currentSelectedRecord: GSampleLevelsDTO;
+    inspectionLevelGridData: GSampleLevelsDTO[];
+    accessType: string;
+    isScreenReadOnly: boolean;
+    mapSource: any;
+    currentSelectedRecordOriginalData: GSampleLevelsDTO;
+    firstLoad: boolean;
+    inspectionLevelLotQtyRelGridData: GSampleLettersDTO[];
+    relationDataEdited: boolean;
+    currentLotQtyRelIndex: number;
+    newRecord: boolean;
     inspectionLevelGridOriginalData: any;
     
     constructor() {
@@ -44,13 +44,13 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
     getTabSettings() {
         return [
             {
-                title: 'INSPECTION_LEVEL_LIST',
-                url: 'app.riinspectionleveltolotqty.inspectionlevellist',
+                title: 'INSPECTION_LEVEL_LIST';
+                url: 'app.riinspectionleveltolotqty.inspectionlevellist';
                 name: 'inspectionLevelList'
             },
             {
-                title: 'LOT_QUANTITY_RELATION',
-                url: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
+                title: 'LOT_QUANTITY_RELATION';
+                url: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel';
                 name: 'inspectionLevelLotQtyRel'
             }]
     }

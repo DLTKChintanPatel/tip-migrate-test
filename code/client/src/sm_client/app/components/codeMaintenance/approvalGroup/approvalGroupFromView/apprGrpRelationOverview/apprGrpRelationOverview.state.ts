@@ -6,8 +6,8 @@
 /*
 import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.component';
 
-  name: "app.approvalgroup.approvalgroupformview.apprgrprelationoverview",
-  url: "/apprgrprelationoverview",
+  name: "app.approvalgroup.approvalgroupformview.apprgrprelationoverview";
+  url: "/apprgrprelationoverview";
   component: ApprGrpRelationOverviewComponent
 };*/
 

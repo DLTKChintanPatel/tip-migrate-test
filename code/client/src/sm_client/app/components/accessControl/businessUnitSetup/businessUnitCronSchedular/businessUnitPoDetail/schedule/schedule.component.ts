@@ -29,16 +29,16 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 })
 export class ScheduleComponent extends BusinessUnitPoDetailCommonController implements  OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TPODetailOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TPODetailOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

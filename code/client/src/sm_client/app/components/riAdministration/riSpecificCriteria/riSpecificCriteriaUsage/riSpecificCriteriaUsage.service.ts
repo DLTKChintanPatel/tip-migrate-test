@@ -24,71 +24,71 @@ export class RiSpecificCriteriaUsageService {
     getRiSpecificCriteriaUsageGridColumns(lang: Map<string, string>) {
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'critCode',
+                alignment: 'center';
+                dataField: 'critCode';
                 caption: lang['SPECIFIC_CRITERIA_CODE']
             },
             {            
-                alignment: 'center',
-                dataField: 'revision',
+                alignment: 'center';
+                dataField: 'revision';
                 caption: lang['CRITERIA_REVISION']
             },  
             {
-                alignment: 'center',
-                dataField: 'risn',
+                alignment: 'center';
+                dataField: 'risn';
                 caption: lang['RISN']
             }, 
             {
-                alignment: 'center',
-                dataField: 'receiverNum',
+                alignment: 'center';
+                dataField: 'receiverNum';
                 caption: lang['RECEIVER_NUMBER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'inspStatus',
+                alignment: 'center';
+                dataField: 'inspStatus';
                 caption: lang['INSPECTION_STATUS']
             }, 
             {
-                alignment: 'center',
-                dataField: 'dateRec',
+                alignment: 'center';
+                dataField: 'dateRec';
                 dataType !: 'date';
                 caption: lang['DATE_RECEIVED']
             }, 
             {
-                alignment: 'center',
-                dataField: 'dateInsp',
+                alignment: 'center';
+                dataField: 'dateInsp';
                 dataType !: 'date';
                 caption: lang['DATE_INSPECTION_STARTED']
             },
                         {
-                alignment: 'center',
-                dataField: 'dateCompleted',
+                alignment: 'center';
+                dataField: 'dateCompleted';
                 dataType !: 'date';
                 caption: lang['DATE_INSPECTION_COMPLETED']
             },
             {
-                alignment: 'center',
-                dataField: 'whoResp',
+                alignment: 'center';
+                dataField: 'whoResp';
                 caption: lang['INSPECTED_BY']
             }, 
             {
-                alignment: 'center',
-                dataField: 'supplier',
+                alignment: 'center';
+                dataField: 'supplier';
                 caption: lang['SUPPLIER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'siteCode',
+                alignment: 'center';
+                dataField: 'siteCode';
                 caption: lang['SITE_CODE']
             }, 
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang['PART_NUMBER']
             }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['BUSINESS_UNIT']
             }];
         return columns;

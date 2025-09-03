@@ -12,9 +12,9 @@ const AP = new WeakMap();
 })
 
 export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    tabInfoList: TabInfo[],
-    readOnly: boolean,
+    businessUnit: string;
+    tabInfoList: TabInfo[];
+    readOnly: boolean;
     recordEdited: boolean;
 
     businessUnitToMenuItemAcessMap: any;
@@ -28,28 +28,28 @@ export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDo
     getTabSettings() {
         return [
             {
-                title: 'QUERY',
-                url: 'app.suppliermanagement.purchasingdetail.querybuild',
+                title: 'QUERY';
+                url: 'app.suppliermanagement.purchasingdetail.querybuild';
                 name: 'tabQuery'
             },
             {
-                title: 'LIST',
-                url: 'app.suppliermanagement.purchasingdetail.gridview',
+                title: 'LIST';
+                url: 'app.suppliermanagement.purchasingdetail.gridview';
                 name: 'tabGridView'
             },
             {
-                title: 'PO_LINE',
-                url: 'app.suppliermanagement.purchasingdetail.poline',
+                title: 'PO_LINE';
+                url: 'app.suppliermanagement.purchasingdetail.poline';
                 name: 'tabPOLine'
             },
             {
-                title: 'SHIPMENTS',
-                url: 'app.suppliermanagement.purchasingdetail.shipments',
+                title: 'SHIPMENTS';
+                url: 'app.suppliermanagement.purchasingdetail.shipments';
                 name: 'tabShipments'
             },
             {
-                title: 'RECEIPTS',
-                url: 'app.suppliermanagement.purchasingdetail.receipts',
+                title: 'RECEIPTS';
+                url: 'app.suppliermanagement.purchasingdetail.receipts';
                 name: 'tabReceipts'
             }]
     }

@@ -38,7 +38,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        TipAttachmentBarModule,
@@ -49,38 +49,38 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 
-    angularDataService: AngularDataService,
-    userData: any,
+    angularDataService: AngularDataService;
+    userData: any;
     enums: Enums = new Enums();
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any,
-    upperGridContainer: string,
-    lowerGridContainer: string,
-    specificInstruction: any,
-    specificInstructionText: string,
-    instructionData: any,
-    instructionToUpdate: string,
-    attachmentSettings: TipAttachmentSettings,
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any;
+    upperGridContainer: string;
+    lowerGridContainer: string;
+    specificInstruction: any;
+    specificInstructionText: string;
+    instructionData: any;
+    instructionToUpdate: string;
+    attachmentSettings: TipAttachmentSettings;
     stepOrderAttachmentSettings: TipAttachmentSettings;
     @ViewChild("specInstEditorContainer") specInstEditorComponent: DxHtmlEditorComponent;
     @ViewChild("stepOrderEditorContainer") stepOrderEditorComponent: DxHtmlEditorComponent;
-    applyOnce: boolean,
-    upperToLowerMap: any,
-    stepOrderNoteText: string,
-    mtsnToHtmlMap: any,
-    workOrder: string,
-    lowerGridData: WoOpStepResultDTO[],
-    currentStep: WoOpStepResultDTO,
-    currentStepSn: number | null,
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO,
-    upperGridData: any,
-    currentWorkOrder: GWorkOrders,
-    upperGridConfig: any,
-    lowerGridConfig: any,
-    handleUpdatedWorkOrdersInMassUpdate: any,
-    lowerGridHelper: GridHelper,
-    upperGridHelper: GridHelper,
-    upperGridGenericName: string,
+    applyOnce: boolean;
+    upperToLowerMap: any;
+    stepOrderNoteText: string;
+    mtsnToHtmlMap: any;
+    workOrder: string;
+    lowerGridData: WoOpStepResultDTO[];
+    currentStep: WoOpStepResultDTO;
+    currentStepSn: number | null;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
+    upperGridData: any;
+    currentWorkOrder: GWorkOrders;
+    upperGridConfig: any;
+    lowerGridConfig: any;
+    handleUpdatedWorkOrdersInMassUpdate: any;
+    lowerGridHelper: GridHelper;
+    upperGridHelper: GridHelper;
+    upperGridGenericName: string;
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;

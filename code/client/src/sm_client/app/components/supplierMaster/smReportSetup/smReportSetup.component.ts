@@ -55,29 +55,29 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     
 })
 export class SmReportSetupComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smRecord: VendorReportSetupResponseDTOExtended,
-    lookUp: any,
-    smReportSetupData: any,
-    smPwadmin: SrPwadmin,
-    lookupCodes: any,
+    smRecord: VendorReportSetupResponseDTOExtended;
+    lookUp: any;
+    smReportSetupData: any;
+    smPwadmin: SrPwadmin;
+    lookupCodes: any;
     criticalView: TipQaUiElement[] = [];
     targetView: TipQaUiElement[] = [];
     printView: TipQaUiElement[] = [];
     destinationView: TipQaUiElement[] = [];
     ratingAlertView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionTargetView: TipUiSortableOptions,
-    sortableOptionPrintView: TipUiSortableOptions,
-    sortableOptionDestinationView: TipUiSortableOptions,
-    sortableOptionsRatingAlertView: TipUiSortableOptions,
-    setReportViewOnly: boolean,
-    goingToStateWithoutSaving: string,
-    stateName: string,
-    internalUser: boolean,
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionTargetView: TipUiSortableOptions;
+    sortableOptionPrintView: TipUiSortableOptions;
+    sortableOptionDestinationView: TipUiSortableOptions;
+    sortableOptionsRatingAlertView: TipUiSortableOptions;
+    setReportViewOnly: boolean;
+    goingToStateWithoutSaving: string;
+    stateName: string;
+    internalUser: boolean;
     userCanEdit: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);

@@ -6,8 +6,8 @@
 /*
 import {CommodityToCommonCriteria} from './commodityToCommonRelationFormView.component';
 
-  name: "app.ipcommoditytocommonrelation.commoditytocommoncriteria",
-  url: "/commoditytocommoncriteria",
+  name: "app.ipcommoditytocommonrelation.commoditytocommoncriteria";
+  url: "/commoditytocommoncriteria";
   component: CommodityToCommonCriteria
 };*/
 

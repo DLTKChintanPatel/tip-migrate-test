@@ -49,15 +49,15 @@ import { Router } from '@angular/router';
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRService: GageRRService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    dialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    API_BASE_URL: string,
-    processReport: any,
-    customerNumberMRUValues: any[],
+    gageRRService: GageRRService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    dialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    API_BASE_URL: string;
+    processReport: any;
+    customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -256,8 +256,8 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     downloadReport() {
         if (this.validateRequestData()) {
             this.tipDownloadFileComponent.downloadFileFromServer({
-                method: "POST",
-                name: 'gt/getGtRRAnalysisReport',
+                method: "POST";
+                name: 'gt/getGtRRAnalysisReport';
                 fields: this.prepParamsForReport();
             });
         }

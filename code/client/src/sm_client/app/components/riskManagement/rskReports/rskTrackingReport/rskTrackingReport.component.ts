@@ -86,7 +86,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues,
+    record: QueryValues;
     rskTypes: string[] = [];
     rskStatuses: (RskStatus)[] = [];
     siteCodeList: string[] = [];
@@ -538,6 +538,6 @@ type QueryValues = {
 }
 
 type RskStatus = {
-    value: string,
+    value: string;
     text: string;
 }

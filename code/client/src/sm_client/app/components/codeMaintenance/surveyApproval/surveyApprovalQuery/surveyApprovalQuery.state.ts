@@ -6,8 +6,8 @@
 /*
 import {SurveyApprovalQuery} from './surveyApprovalQuery.component';
 
-  name: "app.codemaintenance.surveyapproval.surveyapprovalquery",
-  url: "/surveyapprovalquery",
+  name: "app.codemaintenance.surveyapproval.surveyapprovalquery";
+  url: "/surveyapprovalquery";
   component: SurveyApprovalQuery
 };*/
 

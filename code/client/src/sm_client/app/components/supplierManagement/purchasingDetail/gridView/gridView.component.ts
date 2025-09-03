@@ -30,29 +30,29 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         GridComponent,        FormsModule
     ],})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    gridViewService: GridViewService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    purchasingDetailService: PurchasingDetailService,
-    fromName: string,
+    gridViewService: GridViewService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    purchasingDetailService: PurchasingDetailService;
+    fromName: string;
     selectMode !: 'single' | 'multiple' | 'none';
-    routeCode: string,
-    inspectionRequired: any,
-    gridContainer: string,
-    purchaseGridGenericName: string,
-    massUpdateRecords: any[],
-    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>,
-    routeCodeList: GRouteCodeResponseDTO[],
-    mapSource: any,
-    filter: any,
-    sortOptions: any,
+    routeCode: string;
+    inspectionRequired: any;
+    gridContainer: string;
+    purchaseGridGenericName: string;
+    massUpdateRecords: any[];
+    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>;
+    routeCodeList: GRouteCodeResponseDTO[];
+    mapSource: any;
+    filter: any;
+    sortOptions: any;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
-    planningStatus: string,
+    planningStatus: string;
     massUpdateDisabled: boolean;
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();

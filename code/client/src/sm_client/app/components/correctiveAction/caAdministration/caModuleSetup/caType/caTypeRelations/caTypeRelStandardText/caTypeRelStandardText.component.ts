@@ -35,20 +35,20 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class CaTypeRelStandardText extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeStdLnRelDTO, CaTypeDomain, CaTypeRelStandardTextService> {
 
-    domain: CaTypeDomain,
-    relationService: CaTypeRelStandardTextService,
-    selectedRelationIndex: number,
-    selectedRelation: CaTypeStdLnRelDTO,
-    selectedRelationOriginalData: CaTypeStdLnRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaTypeStdLnRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaTypeStdLnRelDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: CaTypeDomain;
+    relationService: CaTypeRelStandardTextService;
+    selectedRelationIndex: number;
+    selectedRelation: CaTypeStdLnRelDTO;
+    selectedRelationOriginalData: CaTypeStdLnRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaTypeStdLnRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaTypeStdLnRelDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     parentScope: CaTypeRelStandardText;
 
     @ViewChild("caTypeRelStandardTextGrid") dataGrid: GridComponent;

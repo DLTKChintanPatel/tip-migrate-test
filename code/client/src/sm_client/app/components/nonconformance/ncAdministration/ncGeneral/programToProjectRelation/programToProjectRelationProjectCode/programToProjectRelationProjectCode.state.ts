@@ -6,8 +6,8 @@
 /*
 import {ProgramToProjectRelationProjectCode} from './programToProjectRelationProjectCode.component';
 
-  name: "app.programtoprojectrelation.programtoprojectrelationprojectcode",
-  url: "/programtoprojectrelationprojectcode",
+  name: "app.programtoprojectrelation.programtoprojectrelationprojectcode";
+  url: "/programtoprojectrelationprojectcode";
   component: ProgramToProjectRelationProjectCode
 };*/
 

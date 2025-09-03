@@ -10,7 +10,7 @@ import { DataSegmentExportCommonController } from './DataSegmentExportCommon.con
 @Component({
     selector: 'data-segment-export',
     templateUrl: './dataSegmentExport.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,

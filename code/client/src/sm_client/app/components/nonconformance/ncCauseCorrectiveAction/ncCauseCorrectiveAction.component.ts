@@ -69,40 +69,40 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    doProcessToNextStatus: boolean,
-    assignToTemp: string,
-    isCreateApprovalGroup: boolean,
-    canEditWithoutReverse: boolean,
-    canEditThisStatus: boolean,
+    doProcessToNextStatus: boolean;
+    assignToTemp: string;
+    isCreateApprovalGroup: boolean;
+    canEditWithoutReverse: boolean;
+    canEditThisStatus: boolean;
     continueWithoutSaving: boolean;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
-	causeAttachSettings: TipAttachmentSettings,
-	correctiveActionAttachSettings: TipAttachmentSettings,
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+	causeAttachSettings: TipAttachmentSettings;
+	correctiveActionAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
 
-	stateName: string,
+	stateName: string;
 	processClick: boolean = false;
 	loginIdGridContainer: string = 'loginIdContainer';
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": 0, "letterHighest": "A"};
-	screenPerm: boolean,
+	screenPerm: boolean;
 	hasDependency: boolean = true,
-	dataLoading: boolean,
+	dataLoading: boolean;
 	generalView: TipQaUiElement[] = [],
-	ncDomainData: ExtendedNonconformanceDTO,
-	ncLineItemOrig: NcLineItem,
-	isStatusViewOnly: boolean,
-    origIdx: number,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    zoomElement: TipQaUiElement,
+	ncDomainData: ExtendedNonconformanceDTO;
+	ncLineItemOrig: NcLineItem;
+	isStatusViewOnly: boolean;
+    origIdx: number;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, private router: Router) {
@@ -333,8 +333,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 	drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncLineItem.loginid,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncLineItem.loginid;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -582,7 +582,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
                 this.ncLineItem.subtierSupplierList.push(obj);
             }
-            this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            this.ncLineItem.subtierSupplierList.sort((a; b) => (a.name > b.name) ? 1 : -1);
         }
 
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id']);
@@ -596,8 +596,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 			}
 		}
 		let params: NclineCListDTO = {
-			"ncLineCList": ncLineList,
-			"ncsn": this.ncRecord.ncsn,
+			"ncLineCList": ncLineList; "ncsn": this.ncRecord.ncsn,
 			"businessUnit": this.userData.businessUnit,
 			"loginId": this.userData.loginId
 		};
@@ -874,7 +873,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     setScreenViewOnly(canEditThisStatus: boolean): void  {
-        this.setIsStatusViewOnly(true, canEditThisStatus);
+        this.setIsStatusViewOnly(true; canEditThisStatus);
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
@@ -943,7 +942,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
             if (this.currentLetterScope.currentNumber != i) {
                 this.currentLetterScope.currentNumber = i;
-                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo; this.getLetterFromNumber(this.currentLetterScope.currentNumber));
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
             }
             if (this.isRequired("caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
@@ -1141,9 +1140,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            fromModule: "NC_APPROVALS";
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {

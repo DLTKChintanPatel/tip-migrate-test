@@ -8,8 +8,8 @@
 
 import { MdManufacturingPlanRoutingRouteComponent } from "./mdManufacturingPlanRoutingRoute.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute",
-  url: "/mdmanufacturingplanroutingroute",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute";
+  url: "/mdmanufacturingplanroutingroute";
   component: MdManufacturingPlanRoutingRouteComponent
 };
 */

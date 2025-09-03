@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'warning-message',
     templateUrl: './warningMessage.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule]
 })
 export class WarningMessageComponent {

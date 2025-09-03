@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupDmTypeRelComponent } from "./acSecurityGroupDmTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupdmtyperel",
-  url: "/acsecuritygroupdmtyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupdmtyperel";
+  url: "/acsecuritygroupdmtyperel";
   component: AcSecurityGroupDmTypeRelComponent
 };*/
 

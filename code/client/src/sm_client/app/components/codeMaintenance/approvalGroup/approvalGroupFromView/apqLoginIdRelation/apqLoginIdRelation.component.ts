@@ -44,27 +44,27 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ApqLoginIdRelationService> {
 
-    domain: ApprovalGroupDomain,
-    relationService: ApqLoginIdRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: GApprGroupsToLoginRel,
-    selectedRelationOriginalData: GApprGroupsToLoginRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: GApprGroupsToLoginRel[],
-    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    relationDataEdited: boolean,
-    appliesToModule: string,
-    multiSelectFindForm: boolean,
-    gridKey: GApprGroupsToLoginRel,
-    oldRecord: GApprGroupsToLoginRel,
-    loginIdLookUp: FindFormLoginIdDTO,
+    domain: ApprovalGroupDomain;
+    relationService: ApqLoginIdRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: GApprGroupsToLoginRel;
+    selectedRelationOriginalData: GApprGroupsToLoginRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: GApprGroupsToLoginRel[];
+    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    relationDataEdited: boolean;
+    appliesToModule: string;
+    multiSelectFindForm: boolean;
+    gridKey: GApprGroupsToLoginRel;
+    oldRecord: GApprGroupsToLoginRel;
+    loginIdLookUp: FindFormLoginIdDTO;
     newRec: number;
 
     @ViewChild("apqLoginIdRelationGrid") dataGrid: GridComponent;
@@ -343,8 +343,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         if ( !isNullOrEmpty( loginId )) {
             let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
-                "drilldownValue": loginId,
-                "businessUnit":   userData.businessUnit,
+                "drilldownValue": loginId; "businessUnit":   userData.businessUnit,
                 "drilldownType":  this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
             };
             this.infoDrillDown.loadComponent().then(element => {
@@ -467,7 +466,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         for (let k = 0; k < data.invalidLoginIds.length; k++) {
                              warningMessage = warningMessage.concat( "\n" + data.invalidLoginIds[k] );
                         }
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
                             this.multiSelectFindForm = false;

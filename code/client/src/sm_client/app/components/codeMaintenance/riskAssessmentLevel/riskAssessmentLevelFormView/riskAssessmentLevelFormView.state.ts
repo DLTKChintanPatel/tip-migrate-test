@@ -6,8 +6,8 @@
 /*
 import { RiskAssessmentLevelFormView } from './riskAssessmentLevelFormView.component';
 
-  name: "app.mdriskassessmentlevel.mdriskassessmentlevelformview",
-  url: "/mdriskassessmentlevelformview",
+  name: "app.mdriskassessmentlevel.mdriskassessmentlevelformview";
+  url: "/mdriskassessmentlevelformview";
   component: RiskAssessmentLevelFormView
 };*/
 

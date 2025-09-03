@@ -69,67 +69,67 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
     ]
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: ApqTaskPlanComponent,
-    currentSelectedRecordApqType: string,
-    isHeaderTask: boolean,
-    forceLoadApqTaskRelatedMemo: boolean,
-    isModified: boolean,
-    apqRecord: ExtendedApqRecord,
-    apqTaskCodeList: GTaskCode[],
-    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[],
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    isTaskPlanRestrictToClose: boolean,
-    restrictedDiffLoginApprovalCompletion: boolean,
-    taskDescriptionComment: TipQaUiElement,
-    taskResultsComment: TipQaUiElement,
-    selectedApqTaskPlanRowIndex: number,
-    indexNeedsToBeSelectedAfterUpdate: number,
+    thisContext: ApqTaskPlanComponent;
+    currentSelectedRecordApqType: string;
+    isHeaderTask: boolean;
+    forceLoadApqTaskRelatedMemo: boolean;
+    isModified: boolean;
+    apqRecord: ExtendedApqRecord;
+    apqTaskCodeList: GTaskCode[];
+    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[];
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    isTaskPlanRestrictToClose: boolean;
+    restrictedDiffLoginApprovalCompletion: boolean;
+    taskDescriptionComment: TipQaUiElement;
+    taskResultsComment: TipQaUiElement;
+    selectedApqTaskPlanRowIndex: number;
+    indexNeedsToBeSelectedAfterUpdate: number;
     isTaskPlanGridCellUpdating: boolean;
     
-    apqTaskPlanGridContainer: string,
-    apqTaskPlanGridGenericName: string,
-    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>,
-    apqTaskPlanGridHelper: GridHelper,
+    apqTaskPlanGridContainer: string;
+    apqTaskPlanGridGenericName: string;
+    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>;
+    apqTaskPlanGridHelper: GridHelper;
     apqTaskPlanGridData: ApqTaskPlanDTO[];
     @ViewChild('apqTaskPlanGrid') apqTaskPlanGrid: GridComponent;
     @ViewChild('taskDescriptionComponent') taskDescriptionComponent: DxHtmlEditorComponent;
     taskDescriptionAttachSettings: TipAttachmentSettings;
     @ViewChild('taskResultComponent') taskResultComponent: DxHtmlEditorComponent;
-    taskResultsAttachSettings: TipAttachmentSettings,
-    currentSelectedTask: ApqTaskPlanDTO,
+    taskResultsAttachSettings: TipAttachmentSettings;
+    currentSelectedTask: ApqTaskPlanDTO;
     apqTaskTemplateAttachSettings: TipAttachmentSettings;
     
-    apqTaskCodeGridContainer: string,
-    apqTaskCodeGridData: GTaskCode[],
-    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>,
+    apqTaskCodeGridContainer: string;
+    apqTaskCodeGridData: GTaskCode[];
+    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>;
     apqTaskCodeAttachSettings: TipAttachmentSettings;
     @ViewChild('apqTaskCodeGrid') apqTaskCodeGrid: GridComponent;
     apqTaskCodeText: string;
     @ViewChild('apqTaskCodeTextComponent') apqTaskCodeTextComponent: DxHtmlEditorComponent;
 
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
     taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
-    taskPlanTemplateLowerGridContainer: string,
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
+    taskPlanTemplateLowerGridContainer: string;
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
     taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-    apqTaskTemplateText: string,
-    loginIdFindFormClickIndex: any,
-    occurrence: any,
-    effectiveness: any,
-    organization: any,
-    riskAssessmentLevel: any,
-    riskDesc: any,
-    riskMitigations: any,
-    riskModalModified: boolean,
+    apqTaskTemplateText: string;
+    loginIdFindFormClickIndex: any;
+    occurrence: any;
+    effectiveness: any;
+    organization: any;
+    riskAssessmentLevel: any;
+    riskDesc: any;
+    riskMitigations: any;
+    riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
-    rowIndexForTaskCodeFindForm: any,
-    taskPlanGridDataCopy: ApqTaskPlanDTO[],
-    isGridRowForceSelected: boolean,
-    islastSelectedTypeOpen: boolean,
+    rowIndexForTaskCodeFindForm: any;
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];
+    isGridRowForceSelected: boolean;
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -263,13 +263,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getApqTaskPlanGridConfig () {
         const params: TaskPlanUtilParamsType<ApqTaskPlanComponent> = {
-			parentComponent: this,
-			module: "APQ",
-			container: this.apqTaskCodeGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			parentComponent: this;
+			module: "APQ";
+			container: this.apqTaskCodeGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this, this.domain.apqData.apqType),
-			taskPlanGridDataName: "apqTaskPlanGridData",
-			taskPlanGridName: "apqTaskPlanGrid",
+			taskPlanGridDataName: "apqTaskPlanGridData";
+			taskPlanGridName: "apqTaskPlanGrid";
 			gridHelper: this.apqTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -671,7 +671,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-                errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
+                errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%"; row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
@@ -1065,8 +1065,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
-                "apqsn": this.apqRecord.apqsn,
-                "businessUnit": this.userData.businessUnit,
+                "apqsn": this.apqRecord.apqsn; "businessUnit": this.userData.businessUnit,
                 "taskCode": selectedRows[i].taskCode,
                 "taskDesc": selectedRows[i].taskDesc,
                 "whoModified": this.userData.loginId,
@@ -1506,8 +1505,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
             this.currentSelectedRecordApqType = this.domain.getApqType().type;
             let params: ApqTypeRequestDTO = {
-                "type": this.currentSelectedRecordApqType,
-                "businessUnit": this.userData.businessUnit
+                "type": this.currentSelectedRecordApqType; "businessUnit": this.userData.businessUnit
             };
 
             this.apqTaskPlanService.getApqTypeTaskPlanTempRelList(params).subscribe(data => {
@@ -1628,25 +1626,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.apqRecord.apqPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Task Description",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.apqRecord.apqPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Task Description";
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType: this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.apqRecord.apqPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Results/Action Taken",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0;
+                    attachmentGrp: savedRow.attachGrpResult ?? 0;
+                    moduleType: this.taskResultAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.apqRecord.apqPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Results/Action Taken";
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }

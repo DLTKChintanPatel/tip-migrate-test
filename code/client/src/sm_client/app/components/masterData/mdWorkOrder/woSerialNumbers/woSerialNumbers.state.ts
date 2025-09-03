@@ -7,8 +7,8 @@
 'use strict';
 import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
 
-  name: "app.masterdata.mdworkorder.woserialnumbers",
-  url: "/woserialnumbers",
+  name: "app.masterdata.mdworkorder.woserialnumbers";
+  url: "/woserialnumbers";
   component: WOSerialNumbersComponent
 };*/
 

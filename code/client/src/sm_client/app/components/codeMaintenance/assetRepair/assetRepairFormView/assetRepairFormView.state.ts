@@ -6,8 +6,8 @@
 /*
 import {AssetRepairFormView} from './assetRepairFormView.component';
 
-  name: "app.assetrepair.assetrepairformview",
-  url: "/assetrepairformview",
+  name: "app.assetrepair.assetrepairformview";
+  url: "/assetrepairformview";
   component: AssetRepairFormView,
   params: {
     "ncsn":     null,

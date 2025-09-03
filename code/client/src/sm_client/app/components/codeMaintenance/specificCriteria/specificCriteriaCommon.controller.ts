@@ -17,17 +17,17 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
-    domain: SpecificCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    dateTypes: stringarray,
-    specificCriteriaService: SpecificCriteriaService,
-    instructionAttachmentBar: TipAttachmentBarComponent,
-    dmTemplateAttachmentBar: TipAttachmentBarComponent,
-    visibleAttachmentBar: TipAttachmentBarComponent,
-    displayToleranceWarning: boolean,
-    validData: boolean,
+    domain: SpecificCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    dateTypes: stringarray;
+    specificCriteriaService: SpecificCriteriaService;
+    instructionAttachmentBar: TipAttachmentBarComponent;
+    dmTemplateAttachmentBar: TipAttachmentBarComponent;
+    visibleAttachmentBar: TipAttachmentBarComponent;
+    displayToleranceWarning: boolean;
+    validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
-    inspectionLevelDisable: boolean,
+    inspectionLevelDisable: boolean;
     readOnly: boolean;
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
@@ -37,8 +37,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.specificCriteriaService = specificCriteriaService;
         this.dateTypes = ['dateRevised', 'dateApproved', 'dateCompleted', 'critDate', 'dateExpires'];
         this.lookupObj = {
-            partNumber: "PART_NUMBER",
-            operationCode: "OPERATION_CODE",
+            partNumber: "PART_NUMBER";
+            operationCode: "OPERATION_CODE";
             processCode: "PROCESS_CODE"
         };
         this.domain.disableCopyHeader = true;

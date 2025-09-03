@@ -6,8 +6,8 @@
 /*
 import {RskProcessReportTypeBodyAndClosing} from "./rskProcessReportTypeBodyAndClosing.component";
 
-    name: "app.rskprocessreporttype.rskprocessreporttypebodyandclosing",
-    url: "/rskprocessreporttypebodyandclosing",
+    name: "app.rskprocessreporttype.rskprocessreporttypebodyandclosing";
+    url: "/rskprocessreporttypebodyandclosing";
     component: RskProcessReportTypeBodyAndClosing
 };*/
 

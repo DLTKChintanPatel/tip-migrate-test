@@ -38,53 +38,53 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() inspectionData: any;
     @Input() riToolUsageData: any;
     @Input() selectedCriteria: any;
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    tipSharedService: TipSharedService,
-    critAssetUsageEntryService: CritAssetUsageEntryService,
-    name: string,
-    userData: any,
-    vari: any,
-    toolNumEntry: any,
-    selectedCriteriaList: any[],
-    selectedAssetRecordedIndex: number,
-    allAssetsRecordedData: any[],
-    origInspectionCriteriaListData: any[],
-    origAllAssetsRecordedData: any[],
-    assetRecordedGridData: any[],
-    newAssetRecordedData: any[],
-    deletedAssetRecordedData: any[],
-    inspectionCriteriaGridContainer: string,
-    inspectionCriteriaGenericName: string,
-    assetsListingGridContainer: string,
-    assetsListingGenericName: string,
-    assetsRecordedGridContainer: string,
-    assetsRecordedGenericName: string,
-    assetsRecordedHistoryGridContainer: string,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    tipSharedService: TipSharedService;
+    critAssetUsageEntryService: CritAssetUsageEntryService;
+    name: string;
+    userData: any;
+    vari: any;
+    toolNumEntry: any;
+    selectedCriteriaList: any[];
+    selectedAssetRecordedIndex: number;
+    allAssetsRecordedData: any[];
+    origInspectionCriteriaListData: any[];
+    origAllAssetsRecordedData: any[];
+    assetRecordedGridData: any[];
+    newAssetRecordedData: any[];
+    deletedAssetRecordedData: any[];
+    inspectionCriteriaGridContainer: string;
+    inspectionCriteriaGenericName: string;
+    assetsListingGridContainer: string;
+    assetsListingGenericName: string;
+    assetsRecordedGridContainer: string;
+    assetsRecordedGenericName: string;
+    assetsRecordedHistoryGridContainer: string;
     assetsRecordedHistoryGenericName: string;
     @ViewChild('assetUsageEntry', { static: false }) assetUsageEntry: ElementRef;
 
-    inspectionCriteriaListData: any[],
-    requiredAssetListingAllData: RiCritRequiredTools[],
-    requiredAssetListingData: any[],
-    assetsRecordedAuditTrailListGridData: any[],
-    currentSelectedInspectionCriteria: any,
-    focusId: string,
-    gageValidate: string,
-    inspectionBusinessUnit: any,
-    inspectionSnKey: any,
-    inspectionSnValue: any,
+    inspectionCriteriaListData: any[];
+    requiredAssetListingAllData: RiCritRequiredTools[];
+    requiredAssetListingData: any[];
+    assetsRecordedAuditTrailListGridData: any[];
+    currentSelectedInspectionCriteria: any;
+    focusId: string;
+    gageValidate: string;
+    inspectionBusinessUnit: any;
+    inspectionSnKey: any;
+    inspectionSnValue: any;
     module: string;
     @ViewChild('inspectionCriteriaDataGrid') inspectionCriteriaDataGrid: GridComponent;
     @ViewChild('assetsListingDataGrid') assetsListingDataGrid: GridComponent;
     @ViewChild('assetsRecordedDataGrid') assetsRecordedDataGrid: GridComponent;
     @ViewChild('assetsRecordedHistoryDataGrid') assetsRecordedHistoryDataGrid: GridComponent;
-    assetRecordedGridConfiguration: TipGridConfig<any>,
-    assetListingGridConfiguration: TipGridConfig<any>,
-    assetsRecordedGridConfiguration: TipGridConfig<any>,
-    assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>,
-    assetsRecordedHistoryGridHelper: GridHelper,
+    assetRecordedGridConfiguration: TipGridConfig<any>;
+    assetListingGridConfiguration: TipGridConfig<any>;
+    assetsRecordedGridConfiguration: TipGridConfig<any>;
+    assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>;
+    assetsRecordedHistoryGridHelper: GridHelper;
     inspectionCriteriaGridFirstLoad: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -696,7 +696,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }
     }
 
-    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType, multiple) {
+    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType; multiple) {
         if (dataList && dataList.selectedRows.length > 0) {
             this.toolNumEntry.toolNum = dataList.selectedRows[0].toolNum;
         }

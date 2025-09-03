@@ -50,20 +50,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],})
 
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    userCanEdit: boolean,
-    userViewOnly: boolean,
-    turnOffPartRev: boolean,
-    turnOffComplete: boolean,
-    opCodeRequired: boolean,
-    noReview: boolean,
-    faiScopeAttachSettings: TipAttachmentSettings,
-    focusId: string,
-    validData: boolean,
+    userCanEdit: boolean;
+    userViewOnly: boolean;
+    turnOffPartRev: boolean;
+    turnOffComplete: boolean;
+    opCodeRequired: boolean;
+    noReview: boolean;
+    faiScopeAttachSettings: TipAttachmentSettings;
+    focusId: string;
+    validData: boolean;
     savedDataWarningMsgs: string[][] = [];
-    ynSelect: string,
-    goingToStateWithoutSaving: string,
-    zoomElement: TipQaUiElement,
-    linkedNCExist: boolean,
+    ynSelect: string;
+    goingToStateWithoutSaving: string;
+    zoomElement: TipQaUiElement;
+    linkedNCExist: boolean;
     prevAttachGrp: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -1312,14 +1312,14 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         if(this.dmWhereUsedValueChanged && faiScopeAttach) {
             let req: DmWhereUsedRequestDTO = {
                 dmWhereUsedDTOList: [{
-                    prevAttachGrp: this.prevAttachGrp,
-                    attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
-                    moduleType: faiScopeAttach.settings.moduleType,
-                    businessUnit: faiScopeAttach.settings.businessUnit,
-                    paramTypeCode: null,
-                    partAssetNum: this.domain.currentRecord.partNumber,
-                    critTaskSerial: null,
-                    attachBarName: "Scope of First Article Inspection",
+                    prevAttachGrp: this.prevAttachGrp;
+                    attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp;
+                    moduleType: faiScopeAttach.settings.moduleType;
+                    businessUnit: faiScopeAttach.settings.businessUnit;
+                    paramTypeCode: null;
+                    partAssetNum: this.domain.currentRecord.partNumber;
+                    critTaskSerial: null;
+                    attachBarName: "Scope of First Article Inspection";
                     seqSuppNum: this.domain.currentRecord.ipsn? this.domain.currentRecord.ipsn.toString(): null,
                     whereUsedModule: "IP" 
                 }]

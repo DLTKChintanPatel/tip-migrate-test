@@ -6,8 +6,8 @@
 /*
 import { ChLetter } from "./chLetter.component";
 
-  name: "app.chreports.chletter",
-  url: "/chletter",
+  name: "app.chreports.chletter";
+  url: "/chletter";
   component: ChLetter
 };*/
 

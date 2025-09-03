@@ -74,25 +74,25 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]    
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsParetoService: NcReportsParetoService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncReportsParetoService: NcReportsParetoService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	
-    record: NcParetoRequestDTO,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    allOpenStatusSelected: boolean,
-    toggleBtn: string,
-    ncTypes: string[],
+    record: NcParetoRequestDTO;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    allOpenStatusSelected: boolean;
+    toggleBtn: string;
+    ncTypes: string[];
     processCodeFieldLevel: string;
 
     operationParams: { appliesTo: string; };
@@ -287,7 +287,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         }
 
         if (this.record.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU'; this.record.workOrder);
         }
         if (this.record.ncPn) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.record.ncPn);

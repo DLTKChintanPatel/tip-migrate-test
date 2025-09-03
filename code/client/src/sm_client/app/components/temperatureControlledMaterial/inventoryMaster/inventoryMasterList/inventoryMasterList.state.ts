@@ -6,8 +6,8 @@
 /*
 import { InventoryMasterListComponent } from "./inventoryMasterList.component";
 
-    name: 'app.inventorymaster.inventorymasterlist',
-    url: '/inventorymasterlist',
+    name: 'app.inventorymaster.inventorymasterlist';
+    url: '/inventorymasterlist';
     component: InventoryMasterListComponent
 }*/
 

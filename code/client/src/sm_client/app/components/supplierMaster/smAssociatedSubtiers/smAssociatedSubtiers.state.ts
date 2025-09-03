@@ -6,8 +6,8 @@
 /*
 import { SmAssociatedSubtiersComponent } from './smAssociatedSubtiers.component';
 
-  name: "app.suppliermaster.smassociatedsubtiers",
-  url: "/smassociatedsubtiers",
+  name: "app.suppliermaster.smassociatedsubtiers";
+  url: "/smassociatedsubtiers";
   component: SmAssociatedSubtiersComponent
 };*/
 

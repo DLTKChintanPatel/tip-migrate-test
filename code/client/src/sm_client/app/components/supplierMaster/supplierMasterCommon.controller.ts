@@ -39,19 +39,19 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    currentSupplier: SupplierListResultDTOExt,
-    activateBySiteCode: boolean,
-    currentSiteCode: string,
-    customElementData: any,
-    focusId: string,
-    srCategoryList: SrCategoryList[],
+    messageDialogBoxService: MessageDialogBoxService;
+    currentSupplier: SupplierListResultDTOExt;
+    activateBySiteCode: boolean;
+    currentSiteCode: string;
+    customElementData: any;
+    focusId: string;
+    srCategoryList: SrCategoryList[];
     adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    isFromSupplierCategoryUIConfig: boolean,
-    angularDataService: AngularDataService,
+    isFromSupplierCategoryUIConfig: boolean;
+    angularDataService: AngularDataService;
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -199,7 +199,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -403,8 +403,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text; value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -563,7 +562,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB; MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);

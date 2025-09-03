@@ -6,8 +6,8 @@
 /*
 import { NcListComponent } from "../../../nonconformance/ncList/ncList.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfenclist',
-  url:  '/sfenclist',
+  name: 'app.shopfloorexecution.sfenonconformance.sfenclist';
+  url:  '/sfenclist';
   component: NcListComponent
 };*/
 

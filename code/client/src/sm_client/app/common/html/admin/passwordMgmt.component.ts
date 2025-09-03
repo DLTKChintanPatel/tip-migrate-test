@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'password-mgmt',
     templateUrl: './passwordMgmt.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule

@@ -6,8 +6,8 @@
 /*
 import {CaReports} from './caReports.component';
 
-  name: "app.careports",
-  url: "/careports",
+  name: "app.careports";
+  url: "/careports";
   component: CaReports,
   abstract: true
 };

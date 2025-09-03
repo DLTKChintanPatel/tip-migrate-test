@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeQueryService: FactoryCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: FactoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    factoryCodeQueryService: FactoryCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: FactoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
@@ -57,14 +57,14 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            factoryCode: "",
-            factoryDesc: "",
-            appliesToAm: null,
-            appliesToIp: null,
-            appliesToRi: null,
-            appliesToNc: null,
-            appliesToCa: null,
-            appliesToDm: null,
+            factoryCode: "";
+            factoryDesc: "";
+            appliesToAm: null;
+            appliesToIp: null;
+            appliesToRi: null;
+            appliesToNc: null;
+            appliesToCa: null;
+            appliesToDm: null;
             usingChildren: false
         };
         this.domain.active = true;
@@ -77,10 +77,10 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: FactoryCodeListRequestDTO = {
-            factoryCode: this.domain.userData.factoryCode,
-            factoryDesc: this.domain.userData.factoryDesc,
+            factoryCode: this.domain.userData.factoryCode;
+            factoryDesc: this.domain.userData.factoryDesc;
             RStatus:      this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             appliesToAm: this.convertCheckbox(this.domain.userData.appliesToAm),
             appliesToIp: this.convertCheckbox(this.domain.userData.appliesToIp),
             appliesToRi: this.convertCheckbox(this.domain.userData.appliesToRi),

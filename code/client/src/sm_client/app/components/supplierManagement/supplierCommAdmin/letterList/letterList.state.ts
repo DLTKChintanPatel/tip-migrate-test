@@ -6,8 +6,8 @@
 /*
 import {LetterList} from './letterList.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.letterlist",
-    url: "/letterlist",
+    name: "app.suppliermanagement.suppliercommadmin.letterlist";
+    url: "/letterlist";
     component: LetterList
 };*/
 

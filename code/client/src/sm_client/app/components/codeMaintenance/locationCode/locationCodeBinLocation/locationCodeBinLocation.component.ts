@@ -32,22 +32,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeBinLocationService: LocationCodeBinLocationService,
-    angularDataService: AngularDataService,
-    domain: LocationCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    readOnly: boolean,
-    gridListContainer: string,
-    gridListGenericName: string,
-    screenIsViewOnly: boolean,
-    locationCodeBinLocationListData: LocCodeBinRelDTO[],
-    originalBinRelationData: LocCodeBinRelDTO[],
-    binKey: LocCodeBinRelDTO,
-    selectedRelation: LocCodeBinRelDTO,
-    gridListHelper: GridHelper,
-    gridListConfig: TipGridConfig<LocCodeBinRelDTO>,
+    locationCodeBinLocationService: LocationCodeBinLocationService;
+    angularDataService: AngularDataService;
+    domain: LocationCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    readOnly: boolean;
+    gridListContainer: string;
+    gridListGenericName: string;
+    screenIsViewOnly: boolean;
+    locationCodeBinLocationListData: LocCodeBinRelDTO[];
+    originalBinRelationData: LocCodeBinRelDTO[];
+    binKey: LocCodeBinRelDTO;
+    selectedRelation: LocCodeBinRelDTO;
+    gridListHelper: GridHelper;
+    gridListConfig: TipGridConfig<LocCodeBinRelDTO>;
     relationDataEdited: boolean;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -287,7 +287,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

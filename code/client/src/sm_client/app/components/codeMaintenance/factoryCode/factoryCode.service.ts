@@ -9,7 +9,7 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 })
 
 export class FactoryCodeService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     constructor (angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

@@ -6,8 +6,8 @@
 /*
 import {QualitativeIndicatorFormView} from './qualitativeIndicatorFormView.component';
 
-  name: "app.codemaintenance.qualitativeindicator.qualitativeindicatorformview",
-  url: "/qualitativeindicatorformview",
+  name: "app.codemaintenance.qualitativeindicator.qualitativeindicatorformview";
+  url: "/qualitativeindicatorformview";
   component: QualitativeIndicatorFormView
 };*/
 

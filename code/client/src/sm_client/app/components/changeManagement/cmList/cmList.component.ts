@@ -33,27 +33,27 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
     
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig,
-    autoload: boolean,
+    queryArg: QueryBuilderConfig;
+    autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;};
-    cmListGridContainer: string,
-    cmListGenericName: string,
-    cmListGridConfig: TipGridConfig<CmListResultDTO>,
-    cmListGridHelper: GridHelper,
+    cmListGridContainer: string;
+    cmListGenericName: string;
+    cmListGridConfig: TipGridConfig<CmListResultDTO>;
+    cmListGridHelper: GridHelper;
     firstLoad: boolean;
     @ViewChild('cmListGrid') cmListGrid: GridComponent;
-    cmMapSource: DataSource,
-    filter: any,
-    sortOptions: any,
-    lastRowCLickedId: number,
-    clickTimer: any,
+    cmMapSource: DataSource;
+    filter: any;
+    sortOptions: any;
+    lastRowCLickedId: number;
+    clickTimer: any;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
+    pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
     passedQuery: any;
     
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmListService: CmListService,

@@ -62,28 +62,28 @@ type ProcessReportOption = {
     ]
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: any,
+    thisContext: any;
     rskTypeListGridContainer !: GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListConfigGenericName !: GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListGridConfig: TipGridConfig<RskType>;
     @ViewChild('rskTypeGrid') rskTypeGrid: GridComponent;
-    rskTypeListGridHelper: GridHelper,
-    rskTypeListGridData: RskType[],
-    rskTypeSelect: RskType,
-    lastRowCLickedId: number,
-    clickTimer: any,
-    processReport: ProcessReportOption,
-    reportTypeList: string[],
-    reportTypeDisable: boolean,
-    printRelAttachDisable: boolean,
-    taskPlanningDisable: boolean,
-    rskTypeToRskProcessReportList: RskTypeRptTypeRel[],
-    rskProcessReportTypeList: RskProcessReport[],
-    rskProcessReport: RskProcessReport,
-    documentReversalRskStatus: string,
-    documentReversalComment: string,
-    documentReversalAskComments: boolean,
-    nextTaskAfterApprovalGroupFindFormClickOk: string,
+    rskTypeListGridHelper: GridHelper;
+    rskTypeListGridData: RskType[];
+    rskTypeSelect: RskType;
+    lastRowCLickedId: number;
+    clickTimer: any;
+    processReport: ProcessReportOption;
+    reportTypeList: string[];
+    reportTypeDisable: boolean;
+    printRelAttachDisable: boolean;
+    taskPlanningDisable: boolean;
+    rskTypeToRskProcessReportList: RskTypeRptTypeRel[];
+    rskProcessReportTypeList: RskProcessReport[];
+    rskProcessReport: RskProcessReport;
+    documentReversalRskStatus: string;
+    documentReversalComment: string;
+    documentReversalAskComments: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
     reassignFindFormSettings: { 
         fromModule?!: string;
         showCCLoginFld?!: boolean;
@@ -667,8 +667,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "RSK",
-                        parentType: rskType,
+                        fromModule: "RSK";
+                        parentType: rskType;
                         showCCLoginFld: true
                     }
                     this.reassignFindForm.loadComponent().then(element => {

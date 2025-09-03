@@ -6,8 +6,8 @@
 /*
 import {SupplierTypeQuery} from './supplierTypeQuery.component';
 
-  name: "app.codemaintenance.suppliertype.suppliertypequery",
-  url: "/suppliertypequery",
+  name: "app.codemaintenance.suppliertype.suppliertypequery";
+  url: "/suppliertypequery";
   component: SupplierTypeQuery
 };*/
 

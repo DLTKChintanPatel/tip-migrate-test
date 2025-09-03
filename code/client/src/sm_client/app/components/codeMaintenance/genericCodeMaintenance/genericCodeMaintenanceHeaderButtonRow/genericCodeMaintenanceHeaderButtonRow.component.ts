@@ -37,7 +37,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {

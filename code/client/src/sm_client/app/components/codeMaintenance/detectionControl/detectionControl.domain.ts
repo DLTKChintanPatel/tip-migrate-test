@@ -15,28 +15,28 @@ export type DetectionControlDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class DetectionControlDomain extends EventQueueService<DetectionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeDetectionControl, DetectionControlDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmeDetectionControl) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmeDetectionControl,
+    recordEdited: boolean;
+    currentSelectedRecord: FmeDetectionControl;
     originalGridData: (FmeDetectionControl) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -57,13 +57,13 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             detectionControl: null
         };
         this.userData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             detectionControl: null
         };
         this.recordEdited = false;
@@ -171,13 +171,13 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             detectionControl: null
         };
         this.userData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             detectionControl: null
         };
     }

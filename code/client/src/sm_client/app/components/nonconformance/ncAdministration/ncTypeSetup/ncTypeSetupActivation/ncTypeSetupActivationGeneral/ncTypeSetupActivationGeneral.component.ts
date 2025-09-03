@@ -26,13 +26,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]    
   })
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    prcOptions: any[],
-    nmpOptions: any[],
-    findFormField: string,
-    screenIsViewOnly: boolean,
-    revDate: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: NcTypeSetupDomain;
+    prcOptions: any[];
+    nmpOptions: any[];
+    findFormField: string;
+    screenIsViewOnly: boolean;
+    revDate: any;
+    messageDialogBoxService: MessageDialogBoxService;
     warningOkAction: Function;
     @ViewChild("generalActivationWarningMess") warningComponent: ElementRef;
 

@@ -31,10 +31,10 @@ export class WorkCenterFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<WorkCenterFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GWorkCenter> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -70,18 +70,18 @@ export class WorkCenterFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'workCenter',
+                alignment: 'center';
+                dataField: 'workCenter';
                 caption: this.lang.WORK_CENTER
             },
             {
-                alignment: 'center',
-                dataField: 'wcDesc',
+                alignment: 'center';
+                dataField: 'wcDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];

@@ -6,8 +6,8 @@
 /*
 import {TraceElementStatus} from './traceElementStatus.component';
 
-  name: "app.traceelementstatus",
-  url: "/traceelementstatus",
+  name: "app.traceelementstatus";
+  url: "/traceelementstatus";
   component: TraceElementStatus,
   abstract: true
 };*/

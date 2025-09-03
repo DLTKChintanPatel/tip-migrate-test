@@ -47,28 +47,28 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     // MIGRATION: NavigationService replaced with NavigationService (available as this.navigationService)
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     // MIGRATION: Added missing properties from BaseComponentController
-    userData: any,
-    navigationService: NavigationService,
-    tipSharedService: TipSharedService,
-    warningMessage: string,
+    userData: any;
+    navigationService: NavigationService;
+    tipSharedService: TipSharedService;
+    warningMessage: string;
     displayDetail !: boolean;
     nmpOptions: { id: string; name: any; }[];
-    isFromMfgPlan: any,
-    approvalStateUrl: string,
-    operationCodeAuditTrailListGridContainer: string,
-    operationCodeAuditTrailListGenericName: string,
-    newOperationCode: string,
-    newOperationCodeDesc: string,
-    newPlanNumber: any,
-    newPlanRevision: any,
-    newPlanApprovalStatus: string,
-    operationCodeAuditTrailListGridConfig: any,
-    operationCodeAuditTrailListGridData: any,
-    queryState: string,
-    listState: string,
-    codeDetailsState: string,
-    dataCaptureState: string,
-    skillLevelRelationState: string,
+    isFromMfgPlan: any;
+    approvalStateUrl: string;
+    operationCodeAuditTrailListGridContainer: string;
+    operationCodeAuditTrailListGenericName: string;
+    newOperationCode: string;
+    newOperationCodeDesc: string;
+    newPlanNumber: any;
+    newPlanRevision: any;
+    newPlanApprovalStatus: string;
+    operationCodeAuditTrailListGridConfig: any;
+    operationCodeAuditTrailListGridData: any;
+    queryState: string;
+    listState: string;
+    codeDetailsState: string;
+    dataCaptureState: string;
+    skillLevelRelationState: string;
     defectCodeRelationState: string;
     @ViewChild(GridComponent) operationCodeAuditGrid: GridComponent;
     gridHelper: GridHelper;

@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -67,27 +68,27 @@ import { Subscription } from 'rxjs';
     ]
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
-    itemMasterService: ItemMasterService,
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    itemMasterService: ItemMasterService;
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    updateTcBomGridContainer: string,
-    updateTcBomGridGenericName: string,
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>,
-    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>,
-    isDataModified: boolean,
-    disableItemControlFields: boolean,
-    currentHoldRecord: any,
-    itemHoldControlAttachSettings: TipAttachmentSettings,
+    updateTcBomGridContainer: string;
+    updateTcBomGridGenericName: string;
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>;
+    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>;
+    isDataModified: boolean;
+    disableItemControlFields: boolean;
+    currentHoldRecord: any;
+    itemHoldControlAttachSettings: TipAttachmentSettings;
     reasonForHoldCurrentRecord: string;
 
-    dateModified: string,
-    dateHeld: string,
+    dateModified: string;
+    dateHeld: string;
     dateReleased: string;
 
-    stateInfoService: StateInfoService,
+    stateInfoService: StateInfoService;
     isSubscribed: boolean = false;
 
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
@@ -433,7 +434,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             let upperLevelPkList = [];
             let lowerLevelPkList = [];
 
-            for (let i = 0, i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
+            for (let i = 0; i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
                 if (!upperLevelPkList.includes(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk)) {
                     upperLevelPkList.push(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk);
                 }
@@ -480,7 +481,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             superContentReady(e);
             if (this.domain.updateTcBomLowerList && this.domain.updateTcBomLowerList.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -570,7 +571,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F" && record.autoGenSnWorkOrder != 'T') {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
             for (let i = 0; i < specialCharArray.length && !error; i++) {
-                if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
+                if (this.checkSpecialCharsInSerialNumber("startingSerialNumber"; specialCharArray[i], record)) {
                     error = true;
                     this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.domain.dispatchEvent('ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN");
@@ -915,9 +916,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     showAuditTrails(): void {
         let customDataParams: AuditTrailCustomDataParams = {
-            moduleFk: this.uiConfig.acItemMasterUiConfigPk,
-            moduleRev: this.uiConfig.uiConfigRev,
-            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk,
+            moduleFk: this.uiConfig.acItemMasterUiConfigPk;
+            moduleRev: this.uiConfig.uiConfigRev;
+            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk;
             filterConditions: (elementData: ImCustomData, selectedAuditRecord: any) => {
                 return true;
             }

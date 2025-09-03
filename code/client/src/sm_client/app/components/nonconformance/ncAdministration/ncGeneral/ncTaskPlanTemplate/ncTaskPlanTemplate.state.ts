@@ -6,10 +6,10 @@
 /*
 import { NcTaskPlanTemplate } from "./ncTaskPlanTemplate.component";
 
-  name: "app.nctaskplantemplate",
-  url: "/nctaskplantemplate",
+  name: "app.nctaskplantemplate";
+  url: "/nctaskplantemplate";
   component: NcTaskPlanTemplate,
-  abstract: true,
+  abstract: true;
   params:   {
     "accessType": null,
     "module":     null

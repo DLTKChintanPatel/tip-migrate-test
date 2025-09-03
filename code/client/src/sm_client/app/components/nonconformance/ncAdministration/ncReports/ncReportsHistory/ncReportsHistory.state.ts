@@ -6,8 +6,8 @@
 /*
 import {NcReportsHistory} from './ncReportsHistory.component';
 
-  name: "app.ncreports.ncreportshistory",
-  url: "/ncreportshistory",
+  name: "app.ncreports.ncreportshistory";
+  url: "/ncreportshistory";
   component: NcReportsHistory
 };*/
 

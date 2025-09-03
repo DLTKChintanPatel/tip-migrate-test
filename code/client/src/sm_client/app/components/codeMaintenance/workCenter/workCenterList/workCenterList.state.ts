@@ -6,8 +6,8 @@
 /*
 import { WorkCenterList } from './workCenterList.component';
 
-  name: "app.codemaintenance.workcenter.workcenterlist",
-  url: "/workcenterlist",
+  name: "app.codemaintenance.workcenter.workcenterlist";
+  url: "/workcenterlist";
   component: WorkCenterList
 };*/
 

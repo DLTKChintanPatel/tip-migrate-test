@@ -6,8 +6,8 @@
 /*
 import { FmeClosureComponent } from "./fmeClosure.component";
 
-    name: "app.failuremodeeffects.fmeclosure",
-    url: "/fmeclosure",
+    name: "app.failuremodeeffects.fmeclosure";
+    url: "/fmeclosure";
     component: FmeClosureComponent
   };*/
 

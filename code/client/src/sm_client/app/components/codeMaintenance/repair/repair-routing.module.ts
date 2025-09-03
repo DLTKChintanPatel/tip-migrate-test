@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: RepairQuery,
         data: { 
-          title: 'Repair Query',
+          title: 'Repair Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: RepairList,
         data: { 
-          title: 'Repair List',
+          title: 'Repair List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: RepairFormView,
         data: { 
-          title: 'Repair Form',
+          title: 'Repair Form';
           breadcrumb: 'Form'
         }
       }

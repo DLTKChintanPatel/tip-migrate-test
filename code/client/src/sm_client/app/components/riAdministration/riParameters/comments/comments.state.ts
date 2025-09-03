@@ -6,8 +6,8 @@
 /*
 import {Comments} from './comments.component';
 
-  name: "app.riparameters.comments",
-  url: "/comments",
+  name: "app.riparameters.comments";
+  url: "/comments";
   component: Comments
 };*/
 

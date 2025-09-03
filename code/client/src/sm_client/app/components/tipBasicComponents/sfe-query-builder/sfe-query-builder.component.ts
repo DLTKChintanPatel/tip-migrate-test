@@ -41,7 +41,7 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
 @Component({
   selector: 'tip-sfe-query-builder',
   templateUrl: './sfe-query-builder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -61,57 +61,57 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 	@ViewChild('saveQueryModal', { static: false }) saveQueryModal: ElementRef;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    messageDialogBoxService: MessageDialogBoxService,
-    isStatusActive: string,
-    setupWO: QuerySetupDTO,
-    setupTI: QuerySetupDTO,
-    angularDataService: AngularDataService,
-    scope: this,
-    dropdownSettings: IDropdownSettingsExtend,
-    queryType: TipSfeQueryBuilderModuleType,
-    currentQuery: QueryRecord,
-    currentQueryId: number,
-    selectQueryId: number,
-    defaultQueryWO: QueryRecord,
-    savedQueries: QueryRecord[],
-    defaultQueryWOId: number,
-    haveSupervisedDefault: boolean,
-    machineQuery: QueryRecord,
-    machineQueryId: number,
-    defaultQueryTI: QueryRecord,
-    defaultQueryTIId: number,
+    messageDialogBoxService: MessageDialogBoxService;
+    isStatusActive: string;
+    setupWO: QuerySetupDTO;
+    setupTI: QuerySetupDTO;
+    angularDataService: AngularDataService;
+    scope: this;
+    dropdownSettings: IDropdownSettingsExtend;
+    queryType: TipSfeQueryBuilderModuleType;
+    currentQuery: QueryRecord;
+    currentQueryId: number;
+    selectQueryId: number;
+    defaultQueryWO: QueryRecord;
+    savedQueries: QueryRecord[];
+    defaultQueryWOId: number;
+    haveSupervisedDefault: boolean;
+    machineQuery: QueryRecord;
+    machineQueryId: number;
+    defaultQueryTI: QueryRecord;
+    defaultQueryTIId: number;
     columnSrcWO: ColumnSrcType = {};
-    colsrc: ColumnSrcType,
+    colsrc: ColumnSrcType;
     operationsWO: Map<String, QueryFieldType[]> = new Map();
     ops: Map<String, QueryFieldType[]>;
     operationsSrcWO: {[key: string]: QueryFieldType[]} = {};
-    opsrc: any,
+    opsrc: any;
     valueSrcWO: ValueSourceType = {};
-    valsrc: any,
+    valsrc: any;
     columns: QueryFieldType[] = [],
-    savedQueriesWO: QueryRecord[],
+    savedQueriesWO: QueryRecord[];
     columnSrcTI: ColumnSrcType = {};
     operationsTI: Map<String, QueryFieldType[]> = new Map();
     operationsSrcTI: {[key: string]: QueryFieldType[]} = {};
     valueSrcTI: ValueSourceType = {};
-    savedQueriesTI: QueryRecord[],
+    savedQueriesTI: QueryRecord[];
     queryView: TipQaUiElement[] = [],
-    counter: number,
+    counter: number;
     bindCounter: number = 0,
     lookUpUIElementById: Map<string | number, TipQaUiElement>;
-    defaultQueryId: number,
-    initialSetup: boolean,
-    saveQueryReadOnly: boolean,
-    markMachine: boolean,
-    querySaveComplete: boolean,
-    defaultQuery: QueryRecord,
-    showGroupOp: string,
-    showRouteOperations: string,
-    allowedSecurityGroups: SfeQueryBuilderSecurityGroupType[],
-    selectedSecurityGroups: SfeQueryBuilderSecurityGroupType[],
-    isSingleSecGrp: boolean,
-    loginIdOptions: QSavedQueryAcIdRelDTO[],
-    selectedLoginIds: string[],
+    defaultQueryId: number;
+    initialSetup: boolean;
+    saveQueryReadOnly: boolean;
+    markMachine: boolean;
+    querySaveComplete: boolean;
+    defaultQuery: QueryRecord;
+    showGroupOp: string;
+    showRouteOperations: string;
+    allowedSecurityGroups: SfeQueryBuilderSecurityGroupType[];
+    selectedSecurityGroups: SfeQueryBuilderSecurityGroupType[];
+    isSingleSecGrp: boolean;
+    loginIdOptions: QSavedQueryAcIdRelDTO[];
+    selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 
     constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, private router: Router) {
@@ -124,12 +124,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.scope = this;
         this.isStatusActive = 'A';
         this.dropdownSettings = {
-            scrollableHeight: '150px',
-            scrollable: true,
-            showCheckAll: true,
-            showUncheckAll: false,
-            allowSearchFilter: true,
-            idField: 'acIdSecGrpPk',
+            scrollableHeight: '150px';
+            scrollable: true;
+            showCheckAll: true;
+            showUncheckAll: false;
+            allowSearchFilter: true;
+            idField: 'acIdSecGrpPk';
             textField: 'label'
         };
         this.vari = this.angularDataService.returnLanguage();
@@ -220,10 +220,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     getBlankElement(): TipQaUiElement {
         return {
-            displayLabelID: "BLANK",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
+            displayLabelID: "BLANK";
+            isVisible: true;
+            isReadOnly: false;
+            isRequired: false;
             width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2'
         }
     }
@@ -234,25 +234,25 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
         let column: TipQaUiElement = {
                 ...blankElement,
-                elementType: "dropdownOper",
-                displayLabelID: 'BLANK',
-                dropdownselection: "columns",
+                elementType: "dropdownOper";
+                displayLabelID: 'BLANK';
+                dropdownselection: "columns";
                 ngChangeEvent: this.columnChangeEvent.bind(this)
             };
         let operation: TipQaUiElement = {
                 ...blankElement,
-                elementType: "dropdownOper",
-                displayLabelID: 'BLANK',
-                dataSourceName: "opsrc",
-                width: 'col-xs-12 col-sm-6 col-md-4 com-sm-2',
+                elementType: "dropdownOper";
+                displayLabelID: 'BLANK';
+                dataSourceName: "opsrc";
+                width: 'col-xs-12 col-sm-6 col-md-4 com-sm-2';
                 ngChangeEvent: this.operationChangeEvent.bind(this)
             };
         let criteria: TipQaUiElement = {
                 ...blankElement,
-                displayLabelID: 'CRITERIA',
-                showLabel: true,
-                drawRedBorder: false,
-                width: 'col-xs-12 col-sm-6 col-md-5 com-sm-2',
+                displayLabelID: 'CRITERIA';
+                showLabel: true;
+                drawRedBorder: false;
+                width: 'col-xs-12 col-sm-6 col-md-5 com-sm-2';
                 ngClickEvent: this.deleteConditionEvent.bind(this)
             };
 
@@ -393,10 +393,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getQueryFields(fields: QFieldDTO[]): QueryFieldType[] {
          return fields.map(item => {
             return {
-                id: item.id,
+                id: item.id;
                 name: this.getVariMessage(item.displayKey),
-                group: this.lang[item.groupingKey],
-                qOpGroupName: item.qOpGroupName,
+                group: this.lang[item.groupingKey];
+                qOpGroupName: item.qOpGroupName;
                 forceUpper: item.forceUpper
             }
         });
@@ -405,9 +405,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getNewQueryOperation(item: QueryOperationDTO): QueryFieldType {
         return {
             id: parseInt(item.id),
-            name: this.lang[item.displayKey],
-            qOpGroupName: item.qOpGroupName,
-            valAllowed: item.valueAllowed,
+            name: this.lang[item.displayKey];
+            qOpGroupName: item.qOpGroupName;
+            valAllowed: item.valueAllowed;
             valType: item.valueType
        };
    }
@@ -428,7 +428,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 let choices: QueryChoiceDTO[] = [];
                 for (let choice of item2.choices) {
                     let newSelect: QueryChoiceDTO = {
-                        id: choice.id,
+                        id: choice.id;
                         name: ""
                     };
                     if (choice.name && choice.name.length > 0) {
@@ -464,7 +464,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 let choices: QueryChoiceDTO[] = [];
                 for (let choice of item2.choices) {
                     let newSelect: QueryChoiceDTO = {
-                        id: choice.id,
+                        id: choice.id;
                         name: ""
                     };
                     if (choice.name && choice.name.length > 0) {
@@ -538,16 +538,16 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (woList && woList.length > 0) {
             this.savedQueriesWO = woList.map(item => {
                 let newq: QueryRecord = {
-                    id: item.id,
-                    name: item.name,
-                    qDefault: item.qDefault,
-                    qType: "SFE_WO",
-                    conditions: item.conditions,
-                    savePublic: item.savePublic,
-                    securityGroups: item.securityGroups ? item.securityGroups : [],
-                    loginIds: item.loginIds ? item.loginIds : [],
-                    supervisedLoginId: item.supervisedLoginId,
-                    ownerId: item.ownerId,
+                    id: item.id;
+                    name: item.name;
+                    qDefault: item.qDefault;
+                    qType: "SFE_WO";
+                    conditions: item.conditions;
+                    savePublic: item.savePublic;
+                    securityGroups: item.securityGroups ? item.securityGroups : [];
+                    loginIds: item.loginIds ? item.loginIds : [];
+                    supervisedLoginId: item.supervisedLoginId;
+                    ownerId: item.ownerId;
                     additionalProperties: item.additionalProperties
                 },
                 return newq;
@@ -585,16 +585,16 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (tiList && tiList.length > 0) {
             for (let item of tiList) {
                 let newq: QueryRecord = {
-                    id: item.id,
-                    name: item.name,
-                    qDefault: item.qDefault,
-                    conditions: item.conditions,
-                    qType: "SFE_TI",
-                    qMachine: item.qMachine,
-                    savePublic: item.savePublic,
-                    securityGroups: item.securityGroups ? item.securityGroups : [],
-                    loginIds: item.loginIds ? item.loginIds : [],
-                    supervisedLoginId: item.supervisedLoginId,
+                    id: item.id;
+                    name: item.name;
+                    qDefault: item.qDefault;
+                    conditions: item.conditions;
+                    qType: "SFE_TI";
+                    qMachine: item.qMachine;
+                    savePublic: item.savePublic;
+                    securityGroups: item.securityGroups ? item.securityGroups : [];
+                    loginIds: item.loginIds ? item.loginIds : [];
+                    supervisedLoginId: item.supervisedLoginId;
                     ownerId: item.ownerId
 
                 };
@@ -663,12 +663,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.currentQuery = this.getSavedQueryById(this.currentQueryId) ?? {};
         if (this.objectIsEmpty(this.currentQuery)) {
             this.currentQuery = {
-                qDefault: "F",
-                qType: "SFE_WO",
-                savePublic: "F",
-                securityGroups: [],
-                loginIds: [],
-                supervisedLoginId: "F",
+                qDefault: "F";
+                qType: "SFE_WO";
+                savePublic: "F";
+                securityGroups: [];
+                loginIds: [];
+                supervisedLoginId: "F";
                 ownerId: this.userData.loginId
             };
         }
@@ -699,7 +699,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         };
 
         let additionalProperties = {
-            showRouteOperations: this.showRouteOperations,
+            showRouteOperations: this.showRouteOperations;
             showGroupOp: this.showGroupOp
         };
 
@@ -710,7 +710,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
         if (mdef === 'T') {
             let params: SFQuerySaveMachineRequestDTO = {
-                name: this.currentQuery.name,
+                name: this.currentQuery.name;
                 conditions: JSON.stringify(q)
             };
             this.angularDataService.saveSFMachineQuery(params).subscribe(data => {
@@ -728,13 +728,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }
 
             let params: QuerySaveRequestDTO = {
-                id: qId,
-                name: this.currentQuery.name,
-                queryType: this.queryType,
-                qDefault: this.currentQuery.qDefault,
+                id: qId;
+                name: this.currentQuery.name;
+                queryType: this.queryType;
+                qDefault: this.currentQuery.qDefault;
                 conditions: JSON.stringify(q),
-                savePublic: this.currentQuery.savePublic,
-                supervisedLoginId: this.currentQuery.supervisedLoginId,
+                savePublic: this.currentQuery.savePublic;
+                supervisedLoginId: this.currentQuery.supervisedLoginId;
                 securityGroups: this.prepareSecGrpsForDbSave(),
                 loginIds: this.prepareLoginIdsForDbSave(),
                 additionalProperties: JSON.stringify(additionalProperties)
@@ -760,7 +760,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             });
         } else {
             let params: QueryDeleteRequestDTO = {
-                id: this.currentQuery.id,
+                id: this.currentQuery.id;
                 queryType: this.queryType
             };
             this.angularDataService.deleteUserQuery(params).subscribe(data => {
@@ -795,9 +795,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     getBlankQuery() {
         let query: QueryRecord = {
-            id: -1,
-            name: "blank",
-            qDefault: "F",
+            id: -1;
+            name: "blank";
+            qDefault: "F";
             conditions: ""
         };
         this.defaultQuery = query;
@@ -919,42 +919,42 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.bindCounter++;
         let columnField: TipQaUiElement = {
             ...this.getBlankElement(),
-            id: this.counter++,
-            elementType: "dropdownOper",
-            dataSourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "columns",
-            bindValue: "column" + this.bindCounter,
-            displayLabelID: 'COLUMN_ELEMENT',
+            id: this.counter++;
+            elementType: "dropdownOper";
+            dataSourceName: "colsrc";
+            dataSource: this.colsrc;
+            dropdownselection: "columns";
+            bindValue: "column" + this.bindCounter;
+            displayLabelID: 'COLUMN_ELEMENT';
             ngChangeEvent: this.columnChangeEvent.bind(this)
         };
         this.queryView.push(columnField);
 
         let operationField: TipQaUiElement = {
             ...this.getBlankElement(),
-            id: this.counter++,
-            elementType: "dropdownOper",
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            dropdownselection: "",
-            bindValue: "operation" + this.bindCounter,
-            displayLabelID: 'OP_ELEMENT',
-            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            id: this.counter++;
+            elementType: "dropdownOper";
+            dataSourceName: "opsrc";
+            dataSource: this.opsrc;
+            dropdownselection: "";
+            bindValue: "operation" + this.bindCounter;
+            displayLabelID: 'OP_ELEMENT';
+            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2';
             ngChangeEvent: this.operationChangeEvent.bind(this)
         };
         this.queryView.push(operationField);
 
         let criteriaField: TipQaUiElement = {
             ...this.getBlankElement(),
-            id: this.counter++,
-            elementType: "QBinput",
-            showLabel: true,
-            drawRedBorder: false,
-            dataSourceName: "valsrc",
-            dataSource: this.valsrc,
-            bindValue: "criteria" + this.bindCounter,
-            displayLabelID: 'CRITERIA',
-            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            id: this.counter++;
+            elementType: "QBinput";
+            showLabel: true;
+            drawRedBorder: false;
+            dataSourceName: "valsrc";
+            dataSource: this.valsrc;
+            bindValue: "criteria" + this.bindCounter;
+            displayLabelID: 'CRITERIA';
+            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2';
             ngClickEvent: this.deleteConditionEvent.bind(this),
             ngEnterEvent: this.criteriaChangeEvent.bind(this),
             ngTabEvent: this.criteriaChangeEvent.bind(this)
@@ -1001,7 +1001,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
             }
-            this.queryView.splice(index - 2, 3);
+            this.queryView.splice(index - 2; 3);
         }
     }
 
@@ -1026,9 +1026,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 conditions: crit
             };
             let params = {
-                queryType: this.queryType,
-                showGroupOp: this.showGroupOp,
-                rStatus: this.isStatusActive,
+                queryType: this.queryType;
+                showGroupOp: this.showGroupOp;
+                rStatus: this.isStatusActive;
                 conditions: JSON.stringify(q),
                 showRouteOperations: this.showRouteOperations == 'T' ? true !: false;
 
@@ -1043,7 +1043,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             conditions: query.conditions
         };
         let params = {
-            queryType: this.queryType,
+            queryType: this.queryType;
             conditions: JSON.stringify(q)
         };
 
@@ -1069,8 +1069,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         // TODO: Fix hlog usage - $log.info("sreg: " + sreg);
 
         let tempCondition: QueryConditionType = {
-            operationValue: 0,
-            columnValue: 0,
+            operationValue: 0;
+            columnValue: 0;
             criteriaValue: []
         };
         this.queryView.forEach( (element, index) => {
@@ -1138,8 +1138,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                         conditions.push(tempCondition);
                         tempCondition = {
-                            operationValue: '',
-                            columnValue: 0,
+                            operationValue: '';
+                            columnValue: 0;
                             criteriaValue: []
                         };
                     }
@@ -1244,7 +1244,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                             }
                             break;
                         default:;
-                            // covers "text", "listtext", "choice", and "choicemulti"
+                            // covers "text"; "listtext", "choice", and "choicemulti"
                             if (!criteriaValue[0]) {
                                 isValid = false;
                                 break validate;
@@ -1275,7 +1275,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 // do nothing. this catch block is added so that the app doesnt break.
             }
             let warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -1356,8 +1356,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             let index = this.loginIdOptions.findIndex(id => id.loginid == newId.loginId);
             if (index == -1) {
                 this.loginIdOptions.push({
-                    loginid: newId.loginId,
-                    firstName: newId.firstName,
+                    loginid: newId.loginId;
+                    firstName: newId.firstName;
                     lastName: newId.lastName
                 });
             }

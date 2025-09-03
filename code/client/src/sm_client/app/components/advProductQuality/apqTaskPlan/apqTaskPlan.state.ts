@@ -6,8 +6,8 @@
 /*
 import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 
-  name: "app.advproductquality.apqtaskplan",
-  url: "/apqtaskplan",
+  name: "app.advproductquality.apqtaskplan";
+  url: "/apqtaskplan";
   component: ApqTaskPlanComponent
 };*/
 

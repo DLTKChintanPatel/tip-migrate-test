@@ -60,23 +60,23 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]    
   })
 export class NcReportsListing extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsListingService: NcReportsListingService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: NcListingReportRequestDTO,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    ncTypes: string[],
-    hasSetNcStatus: boolean,
+    ncReportsListingService: NcReportsListingService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: NcListingReportRequestDTO;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    ncTypes: string[];
+    hasSetNcStatus: boolean;
     operationParams: { appliesTo: string; };
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
@@ -227,7 +227,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         }
 
         if (this.record.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU'; this.record.workOrder);
         }
         if (this.record.ncPn) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.record.ncPn);

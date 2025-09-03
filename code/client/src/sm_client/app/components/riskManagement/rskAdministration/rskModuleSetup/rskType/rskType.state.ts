@@ -6,8 +6,8 @@
 /*
 import { RskTypeComponent } from "./rskType.component";
 
-  name: "app.rsktype",
-  url: "/rsktype",
+  name: "app.rsktype";
+  url: "/rsktype";
   component: RskTypeComponent,
   abstract: true
 };*/

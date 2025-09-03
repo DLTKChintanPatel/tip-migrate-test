@@ -37,18 +37,18 @@ import { GComplaintCode } from 'src/sm_client/app/common/dataservice/domain/gCom
 export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToComplaintDTO, ChTypeDomain, ChTypeRelComplaintCodeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeToComplaintDTO,
-    selectedRelationOriginalData: ChTypeToComplaintDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    gridData: ChTypeToComplaintDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeToComplaintDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeToComplaintDTO;
+    selectedRelationOriginalData: ChTypeToComplaintDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridData: ChTypeToComplaintDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeToComplaintDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

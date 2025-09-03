@@ -20,27 +20,27 @@ export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY'
   providedIn: 'root'
 })
 export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocumentResultDTO, DocumentViewerDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (DmDocumentResultDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: DmDocumentResultDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: DmDocumentResultDTO;
     originalGridData: (DmDocumentResultDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData;
-    userData: DocumentViewerQueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    dmPwadmin: DmPwadmin,
-    dmTypes: any[],
-    departmentNumbers: GDepartments[],
+    userData: DocumentViewerQueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    dmPwadmin: DmPwadmin;
+    dmTypes: any[];
+    departmentNumbers: GDepartments[];
     parentDmNumber: number = 0;
-    supplierRestrictionObj: SupplierRestrictionObj,
-    businessUnitList: BusinessUnitDTO[],
+    supplierRestrictionObj: SupplierRestrictionObj;
+    businessUnitList: BusinessUnitDTO[];
     departmentNumbersBu: any[];
 
     constructor () {

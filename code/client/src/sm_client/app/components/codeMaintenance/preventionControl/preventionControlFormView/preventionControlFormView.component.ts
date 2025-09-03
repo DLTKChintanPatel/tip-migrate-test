@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class PreventionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
-    preventionControlFormViewService: PreventionControlFormViewService,
-    angularDataService: AngularDataService,
-    domain: PreventionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newPreventionControlRecord: any,
-    record: any,
-    vari: any[],
+    preventionControlFormViewService: PreventionControlFormViewService;
+    angularDataService: AngularDataService;
+    domain: PreventionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newPreventionControlRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

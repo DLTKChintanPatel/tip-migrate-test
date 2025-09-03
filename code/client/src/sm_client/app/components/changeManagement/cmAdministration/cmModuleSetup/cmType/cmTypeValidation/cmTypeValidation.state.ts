@@ -6,8 +6,8 @@
 /*
 import { CmTypeValidationComponent } from "./cmTypeValidation.component";
 
-  name: "app.cmtype.cmtypevalidation",
-  url: "/cmtypevalidation",
+  name: "app.cmtype.cmtypevalidation";
+  url: "/cmtypevalidation";
   component: CmTypeValidationComponent
 };*/
 

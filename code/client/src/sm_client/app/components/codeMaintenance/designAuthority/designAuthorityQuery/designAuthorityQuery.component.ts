@@ -21,11 +21,11 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityQueryService: DesignAuthorityQueryService,
-    angularDataService: AngularDataService,
-    domain: DesignAuthorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    designAuthorityQueryService: DesignAuthorityQueryService;
+    angularDataService: AngularDataService;
+    domain: DesignAuthorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -54,8 +54,8 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            designAuthority: null,
-            description: null,
+            designAuthority: null;
+            description: null;
             usingChildren: false
         };
         this.domain.active = true;

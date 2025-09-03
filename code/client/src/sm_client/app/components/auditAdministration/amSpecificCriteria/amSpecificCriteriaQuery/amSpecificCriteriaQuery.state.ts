@@ -6,8 +6,8 @@
 /*
 import {AmSpecificCriteriaQuery} from './amSpecificCriteriaQuery.component';
 
-  name: "app.amspecificcriteria.amspecificcriteriaquery",
-  url: "/amspecificcriteriaquery",
+  name: "app.amspecificcriteria.amspecificcriteriaquery";
+  url: "/amspecificcriteriaquery";
   component: AmSpecificCriteriaQuery
 };*/
 

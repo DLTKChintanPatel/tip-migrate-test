@@ -9,8 +9,8 @@
 
 import { SpecificInstructionListComponent } from "./specificInstructionList.component";
 
-  name: "app.codemaintenance.specificinstruction.specificinstructionlist",
-  url: "/specificinstructionlist",
+  name: "app.codemaintenance.specificinstruction.specificinstructionlist";
+  url: "/specificinstructionlist";
   component: SpecificInstructionListComponent
 };
 

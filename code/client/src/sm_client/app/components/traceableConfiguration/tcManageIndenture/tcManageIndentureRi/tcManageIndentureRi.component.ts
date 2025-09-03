@@ -15,7 +15,7 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
 @Component({
     selector: 'tc-manage-indenture-ri',
     templateUrl: './tcManageIndentureRi.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -24,10 +24,10 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRiService !: TcManageIndentureRiService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<RiRecord>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<RiRecord>;
+    gridHelper: GridHelper;
     traceableConfigRiList: RiRecord[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

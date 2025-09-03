@@ -23,10 +23,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelService: RiskAssessmentLevelService,
-    dataSerice: AngularDataService,
-    domain: RiskAssessmentLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riskAssessmentLevelService: RiskAssessmentLevelService;
+    dataSerice: AngularDataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

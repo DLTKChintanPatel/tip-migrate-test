@@ -37,36 +37,36 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         DepartmentFindFormComponent
     ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService,
-    operationCodes: any[],
-    opStepListGridData: GRouteOperationSteps[],
-    findFormLoaded: any,
-    gridListContainer: string,
-    opStepListGenericName: string,
-    domain: MdManufacturingPlanDomain,
-    opRecordedEdited: boolean,
-    recordEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    isCommaneOperation: boolean,
-    dataWithCommaneOperation: any,
-    alternateGrpPopulating: boolean,
-    selectedStepIndex: number,
-    selectedStep: any,
+    mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
+    operationCodes: any[];
+    opStepListGridData: GRouteOperationSteps[];
+    findFormLoaded: any;
+    gridListContainer: string;
+    opStepListGenericName: string;
+    domain: MdManufacturingPlanDomain;
+    opRecordedEdited: boolean;
+    recordEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    isCommaneOperation: boolean;
+    dataWithCommaneOperation: any;
+    alternateGrpPopulating: boolean;
+    selectedStepIndex: number;
+    selectedStep: any;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     opStepListGridHelper: GridHelper;
     @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
     @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
     @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
-    messageDialogBoxService: MessageDialogBoxService,
-    gridListConfig: any,
-    selectedStepCopy: any,
-    angularDataService: any,
-    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent,
-    gridKey: GRouteOperationSteps,
-    additionalCondition: boolean,
-    name: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    gridListConfig: any;
+    selectedStepCopy: any;
+    angularDataService: any;
+    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
+    gridKey: GRouteOperationSteps;
+    additionalCondition: boolean;
+    name: string;
     lookUpParams: any = {};
     planAccessType: string;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -438,7 +438,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         this.newRec = this.selectedStepIndex;
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                         this.mdManufactruingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
-                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk, this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk; this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                 });
         }
@@ -1160,7 +1160,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1179,7 +1179,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'

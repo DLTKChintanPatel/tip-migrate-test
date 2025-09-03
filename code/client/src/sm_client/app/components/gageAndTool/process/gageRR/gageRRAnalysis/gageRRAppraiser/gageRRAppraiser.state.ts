@@ -6,8 +6,8 @@
 /*
 import { GageRRAppraiser } from "./gageRRAppraiser.component";
 
-    name: 'app.gagerr.gagerranalysis.gagerrappraiser',
-    url: '/gagerrappraiser',
+    name: 'app.gagerr.gagerranalysis.gagerrappraiser';
+    url: '/gagerrappraiser';
     component: GageRRAppraiser
 }*/
 

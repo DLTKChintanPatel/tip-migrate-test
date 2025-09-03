@@ -26,7 +26,7 @@ import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
 @Component({
   selector: 'tip-condition-format-detail',
   templateUrl: './tip-condition-format-detail.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -40,35 +40,35 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     @Output() cancel = new EventEmitter();
     @Output() save = new EventEmitter<ConditionalFormatItem>();
 
-    conditionFormatEmailGridContainer: string,
-    conditionFormatEmailGridGenericName: string,
-	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>,
-	emailRecipientList: ConditionalFormatEmailRecipientDTO[],
-	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO,
-	cancelDisable: boolean,
-	deleteDisable: boolean,
+    conditionFormatEmailGridContainer: string;
+    conditionFormatEmailGridGenericName: string;
+	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>;
+	emailRecipientList: ConditionalFormatEmailRecipientDTO[];
+	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO;
+	cancelDisable: boolean;
+	deleteDisable: boolean;
     savedConditions: ConditionalFormatItem[] = [];
-	conditionFormatTemplate: string,
-	userData: any,
-	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[],
+	conditionFormatTemplate: string;
+	userData: any;
+	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[];
 	currentCondition: ConditionalFormatItem = {};
-	showMessage: boolean,
-	currChanged: boolean,
-	fillOn: boolean,
-	textOn: boolean,
-	rows: QueryBuilderRowType[],
-	rowCounter: number,
-	counter: number,
-	level: number,
+	showMessage: boolean;
+	currChanged: boolean;
+	fillOn: boolean;
+	textOn: boolean;
+	rows: QueryBuilderRowType[];
+	rowCounter: number;
+	counter: number;
+	level: number;
     conditionView: TipQaUiElement[] = [],
 	relSrc: RelationSrcType = {};
 	colSrc: ConditionFormatColumnSrcType = {};
 	valSrc: ValueSourceType = {};
 	opSrc: OperationSourceType = {};
 	lookUpUIElementById: Map<string | number, TipQaUiElement>;
-	column: TipQaUiElement,
-	operation: TipQaUiElement,
-	criteria: TipQaUiElement,
+	column: TipQaUiElement;
+	operation: TipQaUiElement;
+	criteria: TipQaUiElement;
     ogDefaults: Map<string, string> = new Map<string, string>(); 
     columns: ConditionalFieldItem[] = [],
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
@@ -1050,7 +1050,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     break;
                 }
                 let operation = this.getOpById(operationValue);
-                let criteriaValue = this.captureValue(row.elements[2], operation);
+                let criteriaValue = this.captureValue(row.elements[2]; operation);
                 // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                 if (operation.valueAllowed == "T") {
                     if (!criteriaValue || criteriaValue.length == 0) {
@@ -1139,7 +1139,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         }
 
         if (!isValid) {
-            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // this.assingViewDataSources(this.criticalView; this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.tipSharedService.messageDialogBoxService.show("ENTER_REQUIRED_FIELDS", MESSAGE_DIALOG_BOX.OK);

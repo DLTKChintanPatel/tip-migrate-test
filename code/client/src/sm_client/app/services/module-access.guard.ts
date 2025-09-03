@@ -58,7 +58,7 @@ function hasModuleAccess(moduleName: string, userService: UserService): boolean 
  * Functional CanActivate guard for module access control
  */
 export const ModuleAccessGuard: CanActivateFn = (
-    route: ActivatedRouteSnapshot, 
+    route: ActivatedRouteSnapshot;
   state: RouterStateSnapshot
 ) => {
   const userService = inject(UserService);

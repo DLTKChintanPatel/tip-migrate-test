@@ -31,15 +31,15 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {
 
-    recordEdited: boolean,
-    TEmailOptions: TEmailOptions,
-    queryData: AgentInfoDTO,
-    agentInfoListEmail: AgentInfoDTO,
-    OriginalTEmailOptions: TEmailOptions,
-    agentServerList: string[],
-    adminLoginId: string,
-    agentServer: string,
-    screenIsViewOnly: boolean,
+    recordEdited: boolean;
+    TEmailOptions: TEmailOptions;
+    queryData: AgentInfoDTO;
+    agentInfoListEmail: AgentInfoDTO;
+    OriginalTEmailOptions: TEmailOptions;
+    agentServerList: string[];
+    adminLoginId: string;
+    agentServer: string;
+    screenIsViewOnly: boolean;
     enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

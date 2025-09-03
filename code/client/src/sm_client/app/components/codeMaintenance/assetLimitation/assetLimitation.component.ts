@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class AssetLimitation extends BaseComponentController implements OnInit, OnDestroy{
-    assetLimitationService: AssetLimitationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetLimitationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    assetLimitationService: AssetLimitationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetLimitationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

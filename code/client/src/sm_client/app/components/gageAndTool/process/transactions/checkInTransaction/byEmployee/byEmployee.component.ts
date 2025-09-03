@@ -37,8 +37,8 @@ import { CommonModule } from '@angular/common';
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
-    priorityList: number[],
-    assetStatusList: GtStatus[],
+    priorityList: number[];
+    assetStatusList: GtStatus[];
     assetStatusCodeList: string[];
     assetCriticalityFindFormComponent = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();

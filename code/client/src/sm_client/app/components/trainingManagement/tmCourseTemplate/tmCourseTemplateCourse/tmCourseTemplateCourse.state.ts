@@ -6,8 +6,8 @@
 /*
 import { TmCourseTemplateCourse } from "./tmCourseTemplateCourse.component";
 
-    name: 'app.tmcoursetemplate.tmcoursetemplatecourse',
-    url: '/tmcoursetemplatecourse',
+    name: 'app.tmcoursetemplate.tmcoursetemplatecourse';
+    url: '/tmcoursetemplatecourse';
     component: TmCourseTemplateCourse
 }*/
 

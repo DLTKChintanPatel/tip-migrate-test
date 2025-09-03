@@ -6,8 +6,8 @@
 /*
 import {TitleOccupationDetails} from './titleOccupationDetails.component';
 
-  name: "app.codemaintenance.titleoccupation.titleoccupationdetails",
-  url: "/titleoccupationdetails",
+  name: "app.codemaintenance.titleoccupation.titleoccupationdetails";
+  url: "/titleoccupationdetails";
   component: TitleOccupationDetails
 };*/
 

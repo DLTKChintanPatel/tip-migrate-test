@@ -37,23 +37,23 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     ]    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
-    gridContainer: string,
-    ipSerialGenericName: string,
-    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>,
-    traceBySerialGridContainer: string,
-    gridHelper: GridHelper,
-    partNumber: string,
-    numberOfSn: number,
-    serialPattern: string,
-    startSerialNum: string,
-    endSerialNum: string,
-    traceBySerialGridConfig: TipGridConfig<SerialDTO>,
-    traceBySerialGridData: SerialListType,
-    assigned: string[],
-    invalidSerialRangeMessage: string,
-    selectedRowIndex: number,
-    traceBySerialGridSelectedData: SerialDTO,
-    invalidSerialRange: boolean,
+    gridContainer: string;
+    ipSerialGenericName: string;
+    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>;
+    traceBySerialGridContainer: string;
+    gridHelper: GridHelper;
+    partNumber: string;
+    numberOfSn: number;
+    serialPattern: string;
+    startSerialNum: string;
+    endSerialNum: string;
+    traceBySerialGridConfig: TipGridConfig<SerialDTO>;
+    traceBySerialGridData: SerialListType;
+    assigned: string[];
+    invalidSerialRangeMessage: string;
+    selectedRowIndex: number;
+    traceBySerialGridSelectedData: SerialDTO;
+    invalidSerialRange: boolean;
     disOkRemoveSerialBtn: boolean;
 
     @ViewChild(GridComponent) serialGridComponent: GridComponent;
@@ -311,7 +311,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         if (this.traceBySerialGridSelectedData) {
             for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
+                    this.traceBySerialGridData.splice(i; 1);
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;

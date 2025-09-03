@@ -26,12 +26,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeService: CustomerTypeService,
-    angularDataService: AngularDataService,
-    domain: CustomerTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    customerTypeService: CustomerTypeService;
+    angularDataService: AngularDataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
     constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
             super('customerType', angularDataService, navigationService, customerTypeDomain, tipSharedService);
@@ -144,8 +144,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
                 ...this.domain.currentSelectedRecord,
                 rstatus: rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false,
+            businessUnit: this.userData.businessUnit;
+            isNew: false;
             isReactivating: false
         };
         if (rStatus == "A") {

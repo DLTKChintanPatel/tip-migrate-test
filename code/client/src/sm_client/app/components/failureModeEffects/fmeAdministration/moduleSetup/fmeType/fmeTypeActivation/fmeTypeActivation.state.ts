@@ -6,8 +6,8 @@
 /*
 import { FmeTypeActivationComponent } from "./fmeTypeActivation.component";
 
-    name: 'app.fmetype.fmetypeactivation',
-    url: '/fmetypeactivation',
+    name: 'app.fmetype.fmetypeactivation';
+    url: '/fmetypeactivation';
     component: FmeTypeActivationComponent
 }
 */

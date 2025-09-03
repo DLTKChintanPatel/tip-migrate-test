@@ -15,20 +15,20 @@ export type KeyWordDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GKeyword, KeyWordDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GKeyword) array,
-    recordEdited: boolean,
-    currentSelectedRecord: GKeyword,
+    recordEdited: boolean;
+    currentSelectedRecord: GKeyword;
     originalGridData: (GKeyword) array,
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; keyword: string;};
     userData: { active: boolean; usingChildren: boolean; keyword: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfoarray,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
 
     constructor () {
@@ -49,13 +49,13 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             keyword: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             keyword: ""
         };
         this.recordEdited = false;
@@ -166,12 +166,12 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             keyword: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             keyword: ""
         };

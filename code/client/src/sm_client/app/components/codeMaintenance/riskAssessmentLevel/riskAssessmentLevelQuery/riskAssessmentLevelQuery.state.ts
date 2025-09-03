@@ -6,8 +6,8 @@
 /*
 import { RiskAssessmentLevelQuery } from './riskAssessmentLevelQuery.component';
 
-  name: "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-  url: "/mdriskassessmentlevelquery",
+  name: "app.mdriskassessmentlevel.mdriskassessmentlevelquery";
+  url: "/mdriskassessmentlevelquery";
   component: RiskAssessmentLevelQuery
 };*/
 

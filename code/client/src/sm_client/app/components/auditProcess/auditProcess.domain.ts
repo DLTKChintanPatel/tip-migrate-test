@@ -42,56 +42,56 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, AuditProcessDomainEventType> implements DomainInterface {
-    sequenceNumber: number,
-    revision: number,
-    auditStatus: string,
-    assignedTo: string,
-    auditType: string,
-    dateAuditDue: string,
-    businessUnit: string,
-    isBuIndependent: boolean,
-    fracasIdentifierList: string[],
-    defaultContacts: SupplierContactDTO[],
-    currentAuditRecordIndex: number,
-    lockedSn: number,
-    amPwadmin: AmPwadmin,
-    query: QueryBuilderQueryType,
-    caRequired: boolean,
-    auditCriteriaAndDetails: SavedCriteriaListResponseDTO,
-    recordChanged: boolean,
-    auditResults: AuditListResultDTO[],
-    currentGridResults: AuditListResultDTO[],
-    auditListGridState: string,
-    auditTypeListGridState: string,
-    auditIdentificationTabParams: any,
-    auditResultsTabParams: string,
-    selectedListRow: AuditListResultDTO,
-    amType: AmType,
-    isFromUIConfiguration: boolean,
-    mapSource: DataSource,
-    allAttachmentBarSettings: any[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    supplierRestrictionObj: SupplierRestrictionObj,
-    isAuditReadOnly: boolean,
-    hasEdit: boolean,
-    userHasViewAccessAmType: boolean,
-    lockedByOther: boolean,
-    recordLockStatusMessage: string,
-    amRecord: AmRecordAndDescriptionDTOModified,
-    stateToReturn: string,
-    lastQuery: QueryBuilderQueryType,
-    qfQuery: QueryBuilderQueryType,
-    ignoreUrl: boolean,
+    sequenceNumber: number;
+    revision: number;
+    auditStatus: string;
+    assignedTo: string;
+    auditType: string;
+    dateAuditDue: string;
+    businessUnit: string;
+    isBuIndependent: boolean;
+    fracasIdentifierList: string[];
+    defaultContacts: SupplierContactDTO[];
+    currentAuditRecordIndex: number;
+    lockedSn: number;
+    amPwadmin: AmPwadmin;
+    query: QueryBuilderQueryType;
+    caRequired: boolean;
+    auditCriteriaAndDetails: SavedCriteriaListResponseDTO;
+    recordChanged: boolean;
+    auditResults: AuditListResultDTO[];
+    currentGridResults: AuditListResultDTO[];
+    auditListGridState: string;
+    auditTypeListGridState: string;
+    auditIdentificationTabParams: any;
+    auditResultsTabParams: string;
+    selectedListRow: AuditListResultDTO;
+    amType: AmType;
+    isFromUIConfiguration: boolean;
+    mapSource: DataSource;
+    allAttachmentBarSettings: any[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    supplierRestrictionObj: SupplierRestrictionObj;
+    isAuditReadOnly: boolean;
+    hasEdit: boolean;
+    userHasViewAccessAmType: boolean;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    amRecord: AmRecordAndDescriptionDTOModified;
+    stateToReturn: string;
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    ignoreUrl: boolean;
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     addCol: {[key: string]: QueryBuilderField;};
 	
     auditListForDownload: any;
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
-    popupOkClickedData: popupOkClickType,
+    popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
 
-    previousState: string,
+    previousState: string;
     isPivotGridUpdated: boolean;
 
     constructor() {

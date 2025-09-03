@@ -6,8 +6,8 @@
 /*
 import { FmeActionHistoryComponent } from "./fmeActionHistory.component";
 
-    name: "app.failuremodeeffects.fmeactionhistory",
-    url: "/fmeactionhistory",
+    name: "app.failuremodeeffects.fmeactionhistory";
+    url: "/fmeactionhistory";
     component: FmeActionHistoryComponent
   };*/
 

@@ -15,21 +15,21 @@ export type DmEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (DmDocument) [],
-    recordEdited: boolean,
-    currentSelectedRecord: DmDocument,
+    recordEdited: boolean;
+    currentSelectedRecord: DmDocument;
     originalGridData: (DmDocument) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     toggleBtn: number;
 
     constructor () {

@@ -35,7 +35,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class OutToTransferComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtTypeStockRoomList: AcGtAccess[],
+    gtTypeStockRoomList: AcGtAccess[];
     selectedAssetTypeAndStockRoom: AcGtAccess;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;

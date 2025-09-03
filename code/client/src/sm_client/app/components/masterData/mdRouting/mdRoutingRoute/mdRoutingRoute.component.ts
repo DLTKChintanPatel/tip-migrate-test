@@ -22,22 +22,22 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 @Component({
     selector: 'md-routing-route',
     templateUrl: './mdRoutingRoute.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
-    domain: MdRoutingDomain,
-    mdRoutingRouteService: MdRoutingRouteService,
-    angularDataService: AngularDataService,
-    routeCode: any,
-    historyRecord: any,
-    focusId: string,
+    domain: MdRoutingDomain;
+    mdRoutingRouteService: MdRoutingRouteService;
+    angularDataService: AngularDataService;
+    routeCode: any;
+    historyRecord: any;
+    focusId: string;
     oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
-    isBUOracleERPIntegrated: boolean,
+    isBUOracleERPIntegrated: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router){

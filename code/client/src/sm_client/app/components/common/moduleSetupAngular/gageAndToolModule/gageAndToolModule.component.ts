@@ -69,13 +69,13 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
 })
 export class GageAndToolModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    gageAndToolModuleService: GageAndToolModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    gageAndToolModuleService: GageAndToolModuleService;
     gageAndTool: gtPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

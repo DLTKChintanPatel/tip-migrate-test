@@ -27,12 +27,12 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
 })
 export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    traceableBOMUpperListService: TraceableBOMUpperListService,
-    domain: TraceableBOMDomain,
-    traceableBOMUpperListGridContainer: string,
-    traceableBOMUpperListGenericName: string,
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<SnBomUpper>,
+    traceableBOMUpperListService: TraceableBOMUpperListService;
+    domain: TraceableBOMDomain;
+    traceableBOMUpperListGridContainer: string;
+    traceableBOMUpperListGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<SnBomUpper>;
     traceableBOMUpperRowData: SnBomUpper;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

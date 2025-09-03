@@ -33,18 +33,18 @@ export class DataSegmentFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
     multiSelect: boolean = false;
     firstLoad: boolean = true;
-    findFormData: DataSegmentFindFormType,
-    userData: any,
+    findFormData: DataSegmentFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<CustomElementDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    fromModule: Modules,
-    disableAppliesToOperation: boolean,
-    forEventType: string | null,
-    forEventBusinessUnit: string | null,
-    embeddedHtml: boolean,
+    fromModule: Modules;
+    disableAppliesToOperation: boolean;
+    forEventType: string | null;
+    forEventBusinessUnit: string | null;
+    embeddedHtml: boolean;
     segmentTypeList: { id: string; name: any; }[];
-    fromEmbeded: boolean,
+    fromEmbeded: boolean;
     moduleList: string[];
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {

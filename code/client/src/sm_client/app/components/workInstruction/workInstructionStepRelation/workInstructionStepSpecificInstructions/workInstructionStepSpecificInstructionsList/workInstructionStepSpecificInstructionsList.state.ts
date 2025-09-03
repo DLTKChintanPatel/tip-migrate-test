@@ -6,8 +6,8 @@
 /*
 import { WorkInstructionSpecificInstructionsListComponent } from '../../../workInstructionSpecificInstructions/workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList.component';
 
-    name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist",
-    url: "/workinstructionstepspecificinstructionslist",
+    name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist";
+    url: "/workinstructionstepspecificinstructionslist";
     component: WorkInstructionSpecificInstructionsListComponent,
     params: {
       "accessType": null

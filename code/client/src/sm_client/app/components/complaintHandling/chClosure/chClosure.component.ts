@@ -49,40 +49,40 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chPwAdmin: ChPwadmin,
-    stateName: string,
-    userAcceptedAllWarnings: boolean,
+    chPwAdmin: ChPwadmin;
+    stateName: string;
+    userAcceptedAllWarnings: boolean;
     dataLoading !: boolean;
-    isStatusViewOnly: boolean,
-    navigationService: NavigationService,
-    messageDialogBoxService: MessageDialogBoxService,
-    processClick: boolean,
-    siState: string,
-    loginIdContainer: string,
-    chLineItem: ChClosure,
-    currentNumber: number,
-    letterHighest: string,
-    isFirstLoad: boolean,
-    isTaskPlanEnable: boolean,
-    isFromChUIConfig: boolean,
-    hasClosureTabEditAccess: boolean,
-    chLineItemOrig: ChClosure,
-    sortableOptionsCHDrawer: TipUiSortableOptions,
+    isStatusViewOnly: boolean;
+    navigationService: NavigationService;
+    messageDialogBoxService: MessageDialogBoxService;
+    processClick: boolean;
+    siState: string;
+    loginIdContainer: string;
+    chLineItem: ChClosure;
+    currentNumber: number;
+    letterHighest: string;
+    isFirstLoad: boolean;
+    isTaskPlanEnable: boolean;
+    isFromChUIConfig: boolean;
+    hasClosureTabEditAccess: boolean;
+    chLineItemOrig: ChClosure;
+    sortableOptionsCHDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView !: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
     sortableOptionsStandardView !: TipUiSortableOptions;
     standardView: TipQaUiElement[] = [];
-    clsAttachSettings: TipAttachmentSettings,
-    standardClosureAttachSettings: TipAttachmentSettings,
-    creatingCH: boolean,
-    isChNonTraceable: boolean,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    letterListGridData: ChLetterListResponseDTO[],
-    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>,
-    assignToTemp: string,
-    closureTextElement: TipQaUiElement,
-    letterListGridContainer: string,
+    clsAttachSettings: TipAttachmentSettings;
+    standardClosureAttachSettings: TipAttachmentSettings;
+    creatingCH: boolean;
+    isChNonTraceable: boolean;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    letterListGridData: ChLetterListResponseDTO[];
+    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
+    assignToTemp: string;
+    closureTextElement: TipQaUiElement;
+    letterListGridContainer: string;
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
@@ -364,8 +364,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chLineItem.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chLineItem.whoModified;
             businessUnit: this.chLineItem.businessUnit
         });
     }
@@ -631,7 +631,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         //         if ( this.chTypeObject.mustEnterClosureComment == "P" ) {
         //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
         //             this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
-        //             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //             this.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         //             return false;
         //         } else if ( this.chTypeObject.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
         //             this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
@@ -1010,7 +1010,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView; this.standardView, this.CHDrawerView ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1347,10 +1347,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     commentAttachment.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                        attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType: commentAttachment.settings.moduleType,
-                        businessUnit: commentAttachment.settings.businessUnit,
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                        attachmentGrp: savedLine.attachmentGrp ?? 0;
+                        moduleType: commentAttachment.settings.moduleType;
+                        businessUnit: commentAttachment.settings.businessUnit;
                         seqSuppNum: savedLine.chsn?.toString(),
                         attachBarName: "Closure Comments"
                     });

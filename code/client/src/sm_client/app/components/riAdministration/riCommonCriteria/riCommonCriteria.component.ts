@@ -23,8 +23,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     ]
 })
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	gridCanEdit: boolean,
-	isCritCreated: boolean,
+	gridCanEdit: boolean;
+	isCritCreated: boolean;
 	displayToleranceWarning: boolean;
 	
     constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {

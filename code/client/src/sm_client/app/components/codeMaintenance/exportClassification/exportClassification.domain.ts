@@ -19,27 +19,27 @@ export type ExportClassificationDomainEventTypes =
 })
 
 export class ExportClassificationDomain extends EventQueueService<ExportClassificationDomainEventTypes, any> implements DomainInterface{
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     gridDataResults: (AcExportClassification) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AcExportClassification,
+    recordEdited: boolean;
+    currentSelectedRecord: AcExportClassification;
     originalGridData: (AcExportClassification) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
+    newRecord: boolean;
+    saveDataDisable: boolean;
     queryData: {
-        exportClassification: string,
+        exportClassification: string;
         exportClassificationDesc: string
     };
     userData: {
-        exportClassification: string,
+        exportClassification: string;
         exportClassificationDesc: string
     };
-    businessUnit: string,
-    firstLoad: boolean,
-    dataGrid: GridComponent,
-    active: boolean,
-    exportClassificationGridState: any,
-    viewOnly: boolean,
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
+    active: boolean;
+    exportClassificationGridState: any;
+    viewOnly: boolean;
     includeChild: boolean;
     constructor () {
         super();
@@ -75,11 +75,11 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            exportClassification: "",
+            exportClassification: "";
             exportClassificationDesc: ""
         };
         this.userData = {
-            exportClassification: "",
+            exportClassification: "";
             exportClassificationDesc: ""
         };
         this.recordEdited = false;

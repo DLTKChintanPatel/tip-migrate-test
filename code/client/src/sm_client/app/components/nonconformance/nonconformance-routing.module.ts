@@ -42,7 +42,7 @@ export const routes: Routes = [
         path: 'list/:filter',
         loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent),
         data: { 
-          title: 'NC List - Filtered',
+          title: 'NC List - Filtered';
           breadcrumb: 'List (Filtered)'
         }
       },
@@ -57,7 +57,7 @@ export const routes: Routes = [
           ncData: ncDataResolver
         },
         data: { 
-          title: 'NC Identification',
+          title: 'NC Identification';
           breadcrumb: 'Identification'
         }
       },

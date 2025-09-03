@@ -33,20 +33,20 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeTaskPlanTempRelDTO, ApqTypeDomain, ApqTypeRelTaskPlanTemplateService> {
 
-    domain: ApqTypeDomain,
-    fromModule: string,
-    relationService: ApqTypeRelTaskPlanTemplateService,
-    selectedRelationIndex: number,
-    selectedRelation: ApqTypeTaskPlanTempRelDTO,
-    selectedRelationOriginalData: ApqTypeTaskPlanTempRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: ApqTypeTaskPlanTempRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ApqTypeTaskPlanTempRelDTO>,
-    gridContainer: string,
+    domain: ApqTypeDomain;
+    fromModule: string;
+    relationService: ApqTypeRelTaskPlanTemplateService;
+    selectedRelationIndex: number;
+    selectedRelation: ApqTypeTaskPlanTempRelDTO;
+    selectedRelationOriginalData: ApqTypeTaskPlanTempRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: ApqTypeTaskPlanTempRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ApqTypeTaskPlanTempRelDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("apqTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
     @ViewChild(TaskPlanTemplateFindFormComponent) taskPlanTemplateFindForm: TaskPlanTemplateFindFormComponent;

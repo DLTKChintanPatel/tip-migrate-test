@@ -6,8 +6,8 @@
 /*
 import { NcListComponent } from "./ncList.component";
 
-  name: "app.nonconformance.nclist",
-  url: "/nclist",
+  name: "app.nonconformance.nclist";
+  url: "/nclist";
   component: NcListComponent,
   params: {
     "data": null

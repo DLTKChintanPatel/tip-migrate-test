@@ -10,15 +10,15 @@ export type TestInspectEvents = "";
     providedIn: "root"
 })
 export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> implements DomainInterface {
-    userData: any,
-    currentTestInspection: any,
-    allAttachmentBarSettings: any[],
-    snSetup: SnSetupDTO,
-    operation: GOperation,
-    workOrder: any,
-    isMultiple: boolean,
+    userData: any;
+    currentTestInspection: any;
+    allAttachmentBarSettings: any[];
+    snSetup: SnSetupDTO;
+    operation: GOperation;
+    workOrder: any;
+    isMultiple: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    sfeViewOnly: boolean,
+    sfeViewOnly: boolean;
     stepQty: number;
 
     constructor () {

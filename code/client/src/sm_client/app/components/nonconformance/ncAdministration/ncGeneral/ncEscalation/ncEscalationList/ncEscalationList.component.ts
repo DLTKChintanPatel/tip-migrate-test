@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class NcEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncEscalationListService: NcEscalationListService,
-    domain: NcEscalationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    ncEscalationListService: NcEscalationListService;
+    domain: NcEscalationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<Nonconform> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(ncEscalationListService: NcEscalationListService, angularDataService: AngularDataService,
-        ncEscalationDomain: NcEscalationDomain,
+        ncEscalationDomain: NcEscalationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncEscalationList", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
 

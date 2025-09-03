@@ -29,26 +29,26 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     ]
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: CustomerMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: CustomerMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     customerMasterContactService: CustomerMasterContactService;
 
-    contactList: GCustomerSiteContacts[],
-    selectedContactOrig: GCustomerSiteContacts,
-    selectedContactIndex: number,
-    selectedContact: GCustomerSiteContacts,
-    contactDataEdited: boolean,
-    siteDataList: GCustomerSites[],
-    contactNewRecord: boolean,
-    siteIndex: number,
-    siteData: GCustomerSites,
-    accessType: string,
+    contactList: GCustomerSiteContacts[];
+    selectedContactOrig: GCustomerSiteContacts;
+    selectedContactIndex: number;
+    selectedContact: GCustomerSiteContacts;
+    contactDataEdited: boolean;
+    siteDataList: GCustomerSites[];
+    contactNewRecord: boolean;
+    siteIndex: number;
+    siteData: GCustomerSites;
+    accessType: string;
     currentScreenViewOnly: boolean;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
-    gridListConfig: TipGridConfig<GCustomerSites>,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
+    gridListConfig: TipGridConfig<GCustomerSites>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {

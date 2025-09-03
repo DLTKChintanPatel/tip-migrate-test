@@ -8,8 +8,8 @@
 
 import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 
-  name: "app.masterdata.mdrouting.mdroutingopstep",
-  url: "/mdroutingopstep",
+  name: "app.masterdata.mdrouting.mdroutingopstep";
+  url: "/mdroutingopstep";
   component: MdRoutingOpStepComponent
 };*/
 

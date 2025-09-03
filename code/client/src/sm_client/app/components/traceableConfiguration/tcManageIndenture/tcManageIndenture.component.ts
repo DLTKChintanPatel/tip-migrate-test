@@ -48,7 +48,7 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
 @Component({
     selector: 'tc-manage-indenture',
     templateUrl: './tcManageIndenture.html',
-    standalone: true,
+    standalone: true;
     imports: [
         TipTreeListComponent,
     FormsModule,
@@ -63,25 +63,25 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>,
-    tcManageIndentureGridHelper: TipTreeListHelper,
-    tcIndenturedGridList: TcIndentureGridDTO[],
-    tcIndenturedNodeList: TraceableIndenturedChartView,
+    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>;
+    tcManageIndentureGridHelper: TipTreeListHelper;
+    tcIndenturedGridList: TcIndentureGridDTO[];
+    tcIndenturedNodeList: TraceableIndenturedChartView;
     printEvaluateFields: { ca: boolean; ch: boolean; ip: boolean; nc: boolean; ri: boolean; };
-    showNc: string,
-    chartWidth: string,
-    pageWidth: string,
-    showChartView: string,
+    showNc: string;
+    chartWidth: string;
+    pageWidth: string;
+    showChartView: string;
     nodeMap: Map<string, TraceableIndenturedChartView>;
-    includeBatchData: boolean,
-    includeInstructions: boolean,
-    includeTimeCharges: boolean,
-    printRelatedAttachments: boolean,
-    printRelatedAttachmentsAndLinkedDm: boolean,
-    snSetup: SnSetupDTO,
-    traceableItemsOnly: boolean,
+    includeBatchData: boolean;
+    includeInstructions: boolean;
+    includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
+    snSetup: SnSetupDTO;
+    traceableItemsOnly: boolean;
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
 

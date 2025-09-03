@@ -20,10 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         DxCheckBoxModule,        FormsModule
     ],  })
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService,
-    dataSerice: AngularDataService,
-    domain: RiskAssessmentLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
+    dataSerice: AngularDataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

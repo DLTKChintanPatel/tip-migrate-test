@@ -21,8 +21,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 })
 
 export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    languageOptionClassName: string,
-    generalUiConfig: string,
+    languageOptionClassName: string;
+    generalUiConfig: string;
     autoAssign: string;
 
     constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {

@@ -26,12 +26,12 @@ import { map } from 'rxjs/operators';
 })
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
-    domain: ApprRejectDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    userData: any,
+    domain: ApprRejectDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    userData: any;
     apprRejectService: ApprRejectService;
    
     constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

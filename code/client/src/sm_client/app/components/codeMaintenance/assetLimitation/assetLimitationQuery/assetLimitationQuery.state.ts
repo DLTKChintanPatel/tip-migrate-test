@@ -6,8 +6,8 @@
 /*
 import {AssetLimitationQuery} from './assetLimitationQuery.component';
 
-  name: "app.codemaintenance.assetlimitation.assetlimitationquery",
-  url: "/assetlimitationquery",
+  name: "app.codemaintenance.assetlimitation.assetlimitationquery";
+  url: "/assetlimitationquery";
   component: AssetLimitationQuery
 };*/
 

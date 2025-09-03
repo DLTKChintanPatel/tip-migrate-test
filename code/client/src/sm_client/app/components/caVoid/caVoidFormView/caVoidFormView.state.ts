@@ -6,8 +6,8 @@
 /*
 import {CaVoidFormView} from './caVoidFormView.component';
 
-  name: "app.cavoid.cavoidform",
-  url: "/cavoidform",
+  name: "app.cavoid.cavoidform";
+  url: "/cavoidform";
   component: CaVoidFormView
 };*/
 

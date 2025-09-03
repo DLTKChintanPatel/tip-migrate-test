@@ -46,35 +46,35 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService,
-    domain: PopupCodeSetupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    screenIsViewOnly: boolean,
-    gDllCodesData: GDllCodes[],
-    popupCodeSetupGridData: GDllCodes[],
-    selectedPopupCode: GDllCodes,
-    selectedPopupCodeCopy: GDllCodes,
-    gDllFormsData: GDllForms[],
-    currentSelectedPopupName: GDllForms,
-    listOfPopupForms: GDllForms[],
-    currentSelectedPopupCode: GDllCodeTypesDTO,
-    gDllCodeTypesData: GDllCodeTypesDTO[],
-    listOfPopupCodes: GDllCodeTypesDTO[],
-    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>,
-    newPopupCode: boolean,
-    enableAdd: boolean,
-    enableDelete: boolean,
-    popupCodeSetupDataEdited: boolean,
-    displayActiveRecords: TipBooleanType,
-    parentIndex: number,
-    popupCodeSetupGridContainer: string,
-    selectedPopupCodeIndex: number,
-    currentSelectedPopupNameDesc: string,
-    currentSelectedPopupCodeName: string,
-    treeHelper: TipTreeListHelper,
-    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    angularDataService: AngularDataService;
+    domain: PopupCodeSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    screenIsViewOnly: boolean;
+    gDllCodesData: GDllCodes[];
+    popupCodeSetupGridData: GDllCodes[];
+    selectedPopupCode: GDllCodes;
+    selectedPopupCodeCopy: GDllCodes;
+    gDllFormsData: GDllForms[];
+    currentSelectedPopupName: GDllForms;
+    listOfPopupForms: GDllForms[];
+    currentSelectedPopupCode: GDllCodeTypesDTO;
+    gDllCodeTypesData: GDllCodeTypesDTO[];
+    listOfPopupCodes: GDllCodeTypesDTO[];
+    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>;
+    newPopupCode: boolean;
+    enableAdd: boolean;
+    enableDelete: boolean;
+    popupCodeSetupDataEdited: boolean;
+    displayActiveRecords: TipBooleanType;
+    parentIndex: number;
+    popupCodeSetupGridContainer: string;
+    selectedPopupCodeIndex: number;
+    currentSelectedPopupNameDesc: string;
+    currentSelectedPopupCodeName: string;
+    treeHelper: TipTreeListHelper;
+    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 

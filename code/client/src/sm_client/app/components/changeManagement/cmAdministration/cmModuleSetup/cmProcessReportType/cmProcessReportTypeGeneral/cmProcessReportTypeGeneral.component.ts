@@ -20,11 +20,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]    
 })
 export class CmProcessReportTypeGeneral extends CmProcessReportTypeCommonController implements OnInit, OnDestroy {
-    cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService,
-    domain: CmProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
+    cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService;
+    domain: CmProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
     vari: any[];
 
     constructor(cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService, angularDataService: AngularDataService,

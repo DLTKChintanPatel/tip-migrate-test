@@ -22,14 +22,14 @@ import DataSource from 'devextreme/data/data_source';
     ]    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
-    motdListService: MotdListService,
-    motdListGridContainer: string,
-    motdListGridGenericName: string,
+    motdListService: MotdListService;
+    motdListGridContainer: string;
+    motdListGridGenericName: string;
     motdListGridData: any[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<any>,
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<any>;
     motdGridConfig: TipGridConfig<any>;
 
     constructor(motdListService: MotdListService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
@@ -141,7 +141,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -29,11 +29,11 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
   })
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService !: OperationCodeApprovalsService;
-    domain: OperationCodeDomain,
-    angularDataService: AngularDataService,
+    domain: OperationCodeDomain;
+    angularDataService: AngularDataService;
     screenIsViewOnly: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
     moduleName: String;
 
     constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, private router: Router) {

@@ -6,8 +6,8 @@
 /*
 import {AssetInventoryList} from './assetInventoryList.component';
 
-  name: "app.assetinventory.assetinventorylist",
-  url: "/assetinventorylist",
+  name: "app.assetinventory.assetinventorylist";
+  url: "/assetinventorylist";
   component: AssetInventoryList
 };*/
 

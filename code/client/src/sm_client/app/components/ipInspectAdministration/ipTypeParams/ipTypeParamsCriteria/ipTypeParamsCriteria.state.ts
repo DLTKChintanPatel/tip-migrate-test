@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsCriteria } from './iptypeParamsCriteria.component';
 
-  name: "app.iptypeparams.iptypeparamscriteria",
-  url: "/iptypeparamscriteria",
+  name: "app.iptypeparams.iptypeparamscriteria";
+  url: "/iptypeparamscriteria";
   component: IpTypeParamsCriteria
 };*/
 

@@ -15,8 +15,8 @@ import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 
 export class ProcessToDefectRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    processToDefectRelationService: ProcessToDefectRelationService,
+    messageDialogBoxService: MessageDialogBoxService;
+    processToDefectRelationService: ProcessToDefectRelationService;
     domain: ProcessToDefectRelationDomain;
 
     constructor(name: string, processToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 

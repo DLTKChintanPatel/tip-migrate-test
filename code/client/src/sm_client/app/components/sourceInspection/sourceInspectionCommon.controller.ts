@@ -5,12 +5,12 @@ import { SourceInspectionService } from "./sourceInspection.service";
 
 export class SourceInspectionCommonController extends BaseComponentController {
    
-    receiverNum: any,
-    inspStatus: any,
-    whoResp: any,
-    whoModified: any,
-    lotQty: any,
-    risn: any,
+    receiverNum: any;
+    inspStatus: any;
+    whoResp: any;
+    whoModified: any;
+    lotQty: any;
+    risn: any;
     businessUnit: string;
 
     constructor(name: string,public sourceInspectionService: SourceInspectionService,public domain: SourceInspectionDomain,

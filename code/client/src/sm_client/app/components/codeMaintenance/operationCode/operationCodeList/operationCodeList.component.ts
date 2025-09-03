@@ -39,18 +39,18 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     domain !: OperationCodeDomain;
     messageDialogBoxService !: MessageDialogBoxService;
     navigationService !: NavigationService;
-    operationCodeQueryService: OperationCodeQueryService,
-    qyeryButton: boolean,
-    operationCodeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    operationCodeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    operationCodeListGridCanEdit: boolean,
-    warningMessage: string,
-    filter: any,
-    sortOptions: any,
+    operationCodeQueryService: OperationCodeQueryService;
+    qyeryButton: boolean;
+    operationCodeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    operationCodeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    operationCodeListGridCanEdit: boolean;
+    warningMessage: string;
+    filter: any;
+    sortOptions: any;
     mapSource: DataSource<any, any>;
-    operationCodeListGridConfig: TipGridConfig<any>,
+    operationCodeListGridConfig: TipGridConfig<any>;
     tipSharedService !: TipSharedService;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     gridHelper: GridHelper;
     @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
     

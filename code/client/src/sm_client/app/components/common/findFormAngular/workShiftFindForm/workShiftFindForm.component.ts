@@ -30,10 +30,10 @@ export class WorkShiftFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WorkShiftFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<TmWorkShift> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -64,23 +64,23 @@ export class WorkShiftFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'workShift',
+                alignment: 'center';
+                dataField: 'workShift';
                 caption: this.lang.WORK_SHIFT
             },
             {
-                alignment: 'center',
-                dataField: 'workShiftDesc',
+                alignment: 'center';
+                dataField: 'workShiftDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'rstatus',
+                alignment: 'center';
+                dataField: 'rstatus';
                 caption: this.lang.ACTIVE
             }
     ];
@@ -92,8 +92,8 @@ export class WorkShiftFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : WorkShiftFindFormRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            workShift: this.findFormData.workShift,
+            businessUnit: this.userData.businessUnit;
+            workShift: this.findFormData.workShift;
             workShiftDesc: this.findFormData.workShiftDesc
         };
 

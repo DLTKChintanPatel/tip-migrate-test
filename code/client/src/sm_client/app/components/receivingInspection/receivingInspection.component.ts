@@ -78,30 +78,30 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: any,
-    RIPurchasingDetailsGridContainer: string,
-    keyDataGridContainer: string,
-    inspectionTypeList: any,
-    resolveInventoryPromise: any,
-    invalidInventoryListGridContainer: string,
-    isModifyKeyDataOkClicked: boolean,
-    skipUsingSourceInspection: boolean,
-    skipUsingCertifiedSupPart: boolean,
-    sourceInspectionUsed: string,
-    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>,
-    purchaseDetailsGridDataSource: TipGridDataSource<any>,
-    keyDataGridData: RiTransactDTO[],
-    keyDataModified: boolean,
-    keyDataModifiedRow: any,
-    keyDataSavedRow: any,
-    keyDataGridConfig: TipGridConfig<RiTransactDTO>,
-    thisContext: any,
-    receivingInspectionModifyKeyResultRowData: any[],
-    documentReversalAskComments: boolean,
-    documentReversalCommentModel: string,
-    documentEditClosedCommentModel: string,
-    documentReversalWarning: string,
-    inspectionRequiredModalWarning: string,
+    findFormLoaded: any;
+    RIPurchasingDetailsGridContainer: string;
+    keyDataGridContainer: string;
+    inspectionTypeList: any;
+    resolveInventoryPromise: any;
+    invalidInventoryListGridContainer: string;
+    isModifyKeyDataOkClicked: boolean;
+    skipUsingSourceInspection: boolean;
+    skipUsingCertifiedSupPart: boolean;
+    sourceInspectionUsed: string;
+    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>;
+    purchaseDetailsGridDataSource: TipGridDataSource<any>;
+    keyDataGridData: RiTransactDTO[];
+    keyDataModified: boolean;
+    keyDataModifiedRow: any;
+    keyDataSavedRow: any;
+    keyDataGridConfig: TipGridConfig<RiTransactDTO>;
+    thisContext: any;
+    receivingInspectionModifyKeyResultRowData: any[];
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
+    documentEditClosedCommentModel: string;
+    documentReversalWarning: string;
+    inspectionRequiredModalWarning: string;
     deltekUnitOfMeasure:boolean = false;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
@@ -228,7 +228,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
             console.log("🔵 [Main] LOAD_CRITERIA_BEFORE_INITIATE event received", {
                 timestamp: new Date().toISOString(),
-                isInitiationStarted: this.domain.isInitiationStarted,
+                isInitiationStarted: this.domain.isInitiationStarted;
                 component: "receivingInspection.component"
             });
             
@@ -420,8 +420,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             
             // Call the existing reverseRiRecord API
             let params = {
-                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn;
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit;
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
 
@@ -939,7 +939,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}; saveChecks, rowData[i]));
             }
         }
 
@@ -1030,8 +1030,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     handlePreviewCriteria() {
         console.log("🟡 [Main] handlePreviewCriteria() called", {
             timestamp: new Date().toISOString(),
-            isInitiationStarted: this.domain.isInitiationStarted,
-            willAddInitializeParam: this.domain.isInitiationStarted,
+            isInitiationStarted: this.domain.isInitiationStarted;
+            willAddInitializeParam: this.domain.isInitiationStarted;
             component: "receivingInspection.component.handlePreviewCriteria"
         });
 
@@ -1073,10 +1073,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
                 timestamp: new Date().toISOString(),
-                params: params,
-                hasInitialize: 'initialize' in params,
-                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
-                initializeValue: params.initialize,
+                params: params;
+                hasInitialize: 'initialize' in params;
+                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params;
+                initializeValue: params.initialize;
                 autoChangeStatusValue: params.autoChangeStatusToStarted
             });
             console.log("previewCriteria results: ", data);

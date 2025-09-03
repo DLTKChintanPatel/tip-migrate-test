@@ -14,13 +14,13 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class ApqTypeCommonController extends BaseComponentController {
-    apqTypeService: ApqTypeService,
-    domain: ApqTypeDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    templateList: any[],
-    stateInfoService: StateInfoService,
+    apqTypeService: ApqTypeService;
+    domain: ApqTypeDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    templateList: any[];
+    stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

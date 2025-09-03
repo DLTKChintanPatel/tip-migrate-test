@@ -6,8 +6,8 @@
 /*
 import { ChLetterTypeList } from "./chLetterTypeList.component";
 
-    name: 'app.chlettertype.chlettertypelist',
-    url: '/chlettertypelist',
+    name: 'app.chlettertype.chlettertypelist';
+    url: '/chlettertypelist';
     component: ChLetterTypeList
 }*/
 

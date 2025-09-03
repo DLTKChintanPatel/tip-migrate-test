@@ -60,32 +60,32 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    currentIndex: number,
-    allAttachmentBarSettings: TipAttachmentSettings[],
+    currentIndex: number;
+    allAttachmentBarSettings: TipAttachmentSettings[];
     customElementInstData: {[key: string]: any;};
-    instructionData: SFEInstructionDataResponseDTO,
-    dataSegmentSupOverrideViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dataSegmentSupOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>,
+    instructionData: SFEInstructionDataResponseDTO;
+    dataSegmentSupOverrideViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dataSegmentSupOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>;
     elementIdToCustomInstElemMap: Map<string, SfeTipQaUiElement[]>;
-    operationCode: string,
-    description: string,
-    stepCode: number,
-    subStepCode: number,
-    mfgComplete: number,
-    acceptedQty: number,
-    ncrQty: number,
+    operationCode: string;
+    description: string;
+    stepCode: number;
+    subStepCode: number;
+    mfgComplete: number;
+    acceptedQty: number;
+    ncrQty: number;
     retrievalMethods: {
         Method: string
     }[];
-    customeDatawarningMessage: string,
-    customElementInstSaveData: SfeSnCustomElementDataDTO[],
+    customeDatawarningMessage: string;
+    customElementInstSaveData: SfeSnCustomElementDataDTO[];
     dataSegmentSupOverrideGridHelper: GridHelper;
 
-    fillElements: any,
-    fillElementsCounter: number,
+    fillElements: any;
+    fillElementsCounter: number;
     stepQty: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
@@ -598,7 +598,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     } else if (element.assetInputType == 'assetFamily') {
                                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
-                                    elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                    elem.label = label.replace('%1%'; groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
                                     elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
                                     elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
@@ -1335,8 +1335,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text; this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";

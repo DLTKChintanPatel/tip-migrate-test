@@ -6,8 +6,8 @@
 /*
 import { CmTypeRelApprovalGroupComponent } from './cmTypeRelApprovalGroup.component';
 
-  name: "app.cmtype.cmtyperelations.cmtyperelapprovalgroup",
-  url: "/cmtyperelapprovalgroup",
+  name: "app.cmtype.cmtyperelations.cmtyperelapprovalgroup";
+  url: "/cmtyperelapprovalgroup";
   component: CmTypeRelApprovalGroupComponent
 };*/
 

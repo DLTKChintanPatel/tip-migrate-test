@@ -6,8 +6,8 @@
 /*
 import { CaCauseCorrectiveActionComponent } from "./caCauseCorrectiveAction.component";
 
-  name: "app.correctiveaction.cacausecorrectiveaction",
-  url: "/cacausecorrectiveaction",
+  name: "app.correctiveaction.cacausecorrectiveaction";
+  url: "/cacausecorrectiveaction";
   component: CaCauseCorrectiveActionComponent,
   params: {
     "caTaskPlanSaved":	null,

@@ -6,8 +6,8 @@
 /*
 import {Validation} from './validation.component';
 
-  name: "app.riparameters.validation",
-  url: "/validation",
+  name: "app.riparameters.validation";
+  url: "/validation";
   component: Validation
 };*/
 

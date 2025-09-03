@@ -6,8 +6,8 @@
 /*
 import {RiSkipLotGeneralFormView} from './riSkipLotGeneralFormView.component';
 
-  name: "app.riskiplotgeneral.riskiplotgeneralformview",
-  url: "/riskiplotgeneralformview",
+  name: "app.riskiplotgeneral.riskiplotgeneralformview";
+  url: "/riskiplotgeneralformview";
   component: RiSkipLotGeneralFormView
 };*/
 

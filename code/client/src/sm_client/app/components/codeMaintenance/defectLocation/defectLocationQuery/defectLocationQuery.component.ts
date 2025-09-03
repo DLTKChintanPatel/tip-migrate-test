@@ -25,11 +25,11 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
     ]
 })
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
-    defectLocationQueryService: DefectLocationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DefectLocationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    defectLocationQueryService: DefectLocationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DefectLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 

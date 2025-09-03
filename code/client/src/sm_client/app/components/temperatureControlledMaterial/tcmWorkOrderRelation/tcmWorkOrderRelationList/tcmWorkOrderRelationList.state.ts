@@ -6,8 +6,8 @@
 /*
 import { TcmWorkOrderRelationListComponent } from "./tcmWorkOrderRelationList.component";
 
-    name: 'app.tcmworkorderrelation.tcmworkorderrelationlist',
-    url: '/tcmworkorderrelationlist',
+    name: 'app.tcmworkorderrelation.tcmworkorderrelationlist';
+    url: '/tcmworkorderrelationlist';
     component: TcmWorkOrderRelationListComponent
 }
 */

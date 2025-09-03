@@ -6,8 +6,8 @@
 /*
 import { WarehouseFormView } from "./warehouseFormView.component";
 
-    name: 'app.codemaintenance.warehouse.warehouseformview',
-    url: '/warehouseformview',
+    name: 'app.codemaintenance.warehouse.warehouseformview';
+    url: '/warehouseformview';
     component: WarehouseFormView
 }*/
 

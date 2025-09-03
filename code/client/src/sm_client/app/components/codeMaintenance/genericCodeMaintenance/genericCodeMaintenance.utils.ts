@@ -53,8 +53,8 @@ export class GenericCodeMaintenanceUtils {
         let tabInfoList = [];
         for(let setting of settings) {
             tabInfoList.push({
-                name: setting.name,
-                url: baseUrl + setting.url,
+                name: setting.name;
+                url: baseUrl + setting.url;
                 title: setting.title
             });
         }
@@ -122,7 +122,7 @@ export class GenericCodeMaintenanceUtils {
             e.component.beginUpdate();
             superOnContentReady(e);
             gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: changeSelectedRow
             });
             gridInfo.gridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -157,7 +157,7 @@ export class GenericCodeMaintenanceUtils {
  * @param title is the title of the tab to be displayed.
 */
 export type CustomTabInfoListSettings = {
-    name: string, 
-    url: string, 
+    name: string;
+    url: string;
     title: string
 }[];

@@ -6,8 +6,8 @@
 /*
 import {ProjectToPlanApprovalRelation} from './projectToPlanApprovalRelation.component';
 
-  name: "app.masterdata.projecttoplanapprovalrelation",
-  url: "/projecttoplanapprovalrelation",
+  name: "app.masterdata.projecttoplanapprovalrelation";
+  url: "/projecttoplanapprovalrelation";
   component: ProjectToPlanApprovalRelation,
   abstract: true
 };*/

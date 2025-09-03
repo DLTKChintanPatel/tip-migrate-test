@@ -22,11 +22,11 @@ import { CommonModule } from '@angular/common';
     imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent]
 })
 export class DmDepartmentToApprovalRelationQuery extends BaseComponentController {
-    dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DmDepartmentToApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DmDepartmentToApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService, 

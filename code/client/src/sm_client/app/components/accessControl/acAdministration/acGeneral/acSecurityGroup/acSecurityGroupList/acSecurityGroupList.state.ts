@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouplist",
-  url: "/acsecuritygrouplist",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouplist";
+  url: "/acsecuritygrouplist";
   component: AcSecurityGroupListComponent
 };*/
 

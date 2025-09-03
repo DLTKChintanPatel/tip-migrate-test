@@ -49,22 +49,22 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceElementStatusFormViewService: TraceElementStatusFormViewService,
-    angularDataService: AngularDataService,
-    domain: TraceElementStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    readOnly: boolean,
-    historyListGridContainer: string,
-    historyListGenericName: string,
-    historyList: SnTransCurrAudit[],
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    workCenterMRUValues: string[],
-    fldType: string,
-    operationFindFormParams: any,
-    gridHelper: GridHelper,
+    traceElementStatusFormViewService: TraceElementStatusFormViewService;
+    angularDataService: AngularDataService;
+    domain: TraceElementStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    readOnly: boolean;
+    historyListGridContainer: string;
+    historyListGenericName: string;
+    historyList: SnTransCurrAudit[];
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    fldType: string;
+    operationFindFormParams: any;
+    gridHelper: GridHelper;
     traceElementStatusHistoryListGridConfig: TipGridConfig<SnTransCurrAudit>;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;

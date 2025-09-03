@@ -29,12 +29,12 @@ import {
     ]    
 })
 export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: ApqProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newApqProcessReportTypeRecord: any,
+    apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: ApqProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newApqProcessReportTypeRecord: any;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

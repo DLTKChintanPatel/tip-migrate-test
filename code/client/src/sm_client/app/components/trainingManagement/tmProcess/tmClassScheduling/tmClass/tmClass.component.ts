@@ -56,14 +56,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]    
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    record: TmTrainingClassRecord,
-    courseTemplateData: TmCourseTemplates,
-    skillLevelData: GInspSkillLevel,
-    durationTypeList: string[],
-    reasonModified: string,
-    disableCourseId: boolean,
-    useTemplate: boolean,
-    classPurposeAttachSettings: TipAttachmentSettings,
+    record: TmTrainingClassRecord;
+    courseTemplateData: TmCourseTemplates;
+    skillLevelData: GInspSkillLevel;
+    durationTypeList: string[];
+    reasonModified: string;
+    disableCourseId: boolean;
+    useTemplate: boolean;
+    classPurposeAttachSettings: TipAttachmentSettings;
     instructorCommentsAttachSettings: TipAttachmentSettings;
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     courseTemplateFindForm = new LazyLoadedChildHelper<CourseTemplateFindFormComponent>();

@@ -27,7 +27,7 @@ export const routes: Routes = [
         path: 'query',
         loadComponent: () => import('./caVoidQuery/caVoidQuery.component').then(m => m.CaVoidQuery),
         data: { 
-          title: 'CA Void Query',
+          title: 'CA Void Query';
           breadcrumb: 'Query'
         }
       },
@@ -35,7 +35,7 @@ export const routes: Routes = [
         path: 'list',
         loadComponent: () => import('./caVoidList/caVoidList.component').then(m => m.CaVoidList),
         data: { 
-          title: 'CA Void List',
+          title: 'CA Void List';
           breadcrumb: 'List'
         }
       },
@@ -43,7 +43,7 @@ export const routes: Routes = [
         path: 'form',
         loadComponent: () => import('./caVoidFormView/caVoidFormView.component').then(m => m.CaVoidFormView),
         data: { 
-          title: 'CA Void Form',
+          title: 'CA Void Form';
           breadcrumb: 'Form'
         }
       }

@@ -36,13 +36,13 @@ export class SkillPersonnelFindFormComponent implements OnInit {
     @Input() operationType: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<SkillPersonnelDataDTO> = {};
     @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    isFromSfeDashboard: boolean,
+    isFromSfeDashboard: boolean;
     skillParams: any;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

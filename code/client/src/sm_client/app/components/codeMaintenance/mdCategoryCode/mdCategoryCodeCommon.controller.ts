@@ -10,8 +10,8 @@ import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class MDCategoryCodeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    mdCategoryCodeService: any,
+    messageDialogBoxService: MessageDialogBoxService;
+    mdCategoryCodeService: any;
     domain: MDCategoryCodeDomain;
  
     constructor(name: string, mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService, private router: Router) {

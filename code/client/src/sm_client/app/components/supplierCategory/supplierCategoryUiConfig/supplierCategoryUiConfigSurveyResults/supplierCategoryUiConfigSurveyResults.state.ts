@@ -9,8 +9,8 @@ import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.
 import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/smReportSetup.component";
 import { SmSurveyResultsComponent } from "../../../supplierMaster/smSurveyResults/smSurveyResults.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig.surveyresults",
-    url: "/surveyresults",
+    name: "app.suppliercategory.suppliercategoryuiconfig.surveyresults";
+    url: "/surveyresults";
     component: SmSurveyResultsComponent
   };
 */

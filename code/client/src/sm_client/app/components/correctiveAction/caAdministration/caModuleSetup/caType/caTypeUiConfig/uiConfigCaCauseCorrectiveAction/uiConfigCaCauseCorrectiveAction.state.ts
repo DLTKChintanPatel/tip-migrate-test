@@ -6,8 +6,8 @@
 /*
 import { CaCauseCorrectiveActionComponent } from "../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.component";
 
-  name: "app.catype.catypeuiconfig.cacausecorrectiveaction",
-  url: "/cacausecorrectiveaction",
+  name: "app.catype.catypeuiconfig.cacausecorrectiveaction";
+  url: "/cacausecorrectiveaction";
   component: CaCauseCorrectiveActionComponent
 };*/
 

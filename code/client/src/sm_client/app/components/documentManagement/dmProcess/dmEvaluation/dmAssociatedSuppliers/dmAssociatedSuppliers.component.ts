@@ -29,7 +29,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 @Component({
     selector: 'dm-associated-suppliers',
     templateUrl: './dmAssociatedSuppliers.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
@@ -37,24 +37,24 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {
 
-    domain: DmProcessDomain,
-    relationService: DmAssociatedSuppliersService,
-    selectedRelationIndex: number,
-    selectedRelation: DmSupplierDTO,
-    selectedRelationOriginalData: DmSupplierDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmSupplierDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmSupplierDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: DmProcessDomain;
+    relationService: DmAssociatedSuppliersService;
+    selectedRelationIndex: number;
+    selectedRelation: DmSupplierDTO;
+    selectedRelationOriginalData: DmSupplierDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmSupplierDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmSupplierDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    userData: any,
+    userData: any;
     angularDataService: AngularDataService;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
@@ -230,8 +230,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         let dataToSave = [];
         if (this.gridData.length > 0) {
             let param_A: GDmVendorRel = {
-                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0,
-                "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
+                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0; "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
                 "supplier":         this.gridData[this.selectedRelationIndex].supplier,
                 "siteCode":         this.gridData[this.selectedRelationIndex].siteCode,
                 "businessUnit":     this.userData.businessUnit,

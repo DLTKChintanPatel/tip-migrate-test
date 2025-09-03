@@ -26,8 +26,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
-    validData: boolean,
-    lookupObj: any,
+    validData: boolean;
+    lookupObj: any;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
     constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService) {

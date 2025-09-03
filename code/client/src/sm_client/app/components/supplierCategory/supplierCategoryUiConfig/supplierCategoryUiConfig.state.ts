@@ -6,8 +6,8 @@
 /*
 import { SupplierCategoryUiConfigComponent } from "./supplierCategoryUiConfig.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig",
-    url: "/suppliercategoryuiconfig",
+    name: "app.suppliercategory.suppliercategoryuiconfig";
+    url: "/suppliercategoryuiconfig";
     component: SupplierCategoryUiConfigComponent,
     abstract: true
   };*/

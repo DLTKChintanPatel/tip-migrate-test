@@ -6,8 +6,8 @@
 /*
 import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
 
-    name: "app.ricommoncriteria.ricommoncriteriaquery",
-    url: "/ricommoncriteriaquery",
+    name: "app.ricommoncriteria.ricommoncriteriaquery";
+    url: "/ricommoncriteriaquery";
     component: RiCommonCriteriaQuery,
     params:   {"accessType": null}
 };*/

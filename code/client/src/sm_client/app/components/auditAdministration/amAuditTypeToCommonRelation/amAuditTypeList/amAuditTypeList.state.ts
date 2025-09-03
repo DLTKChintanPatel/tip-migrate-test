@@ -6,8 +6,8 @@
 /*
 import {AmAuditTypeList} from './amAuditTypeList.component';
 
-  name: "app.amaudittypetocommonrelation.amaudittypelist",
-  url: "/amaudittypelist",
+  name: "app.amaudittypetocommonrelation.amaudittypelist";
+  url: "/amaudittypelist";
   component: AmAuditTypeList
 };*/
 

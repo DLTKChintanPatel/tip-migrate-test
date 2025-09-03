@@ -28,11 +28,11 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
     ]
 })
 export class KeyWordQuery extends BaseComponentController {
-    keyWordQueryService: KeyWordQueryService,
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: KeyWordDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    keyWordQueryService: KeyWordQueryService;
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: KeyWordDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(keyWordQueryService: KeyWordQueryService, angularDataService: AngularDataService, 
@@ -48,7 +48,7 @@ export class KeyWordQuery extends BaseComponentController {
 
     queryData() {
         let params: KeywordRequestDTO = {
-            keyword: this.domain.userData.keyword,
+            keyword: this.domain.userData.keyword;
             businessUnit: this.userData.businessUnit
         };
 

@@ -6,8 +6,8 @@
 /*
 import {TmSkillLevelQuery} from './tmSkillLevelQuery.component';
 
-  name: "app.trainingmanagement.tmskilllevel.tmskilllevelquery",
-  url: "/tmskilllevelquery",
+  name: "app.trainingmanagement.tmskilllevel.tmskilllevelquery";
+  url: "/tmskilllevelquery";
   component: TmSkillLevelQuery
 };*/
 

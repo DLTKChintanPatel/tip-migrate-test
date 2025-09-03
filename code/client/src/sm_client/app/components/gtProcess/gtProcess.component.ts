@@ -19,7 +19,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'gt-process',
     templateUrl: './gtProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -30,10 +30,10 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: GtProcessDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: GtProcessDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;

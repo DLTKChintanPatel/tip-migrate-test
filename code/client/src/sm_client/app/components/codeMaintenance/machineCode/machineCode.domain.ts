@@ -15,18 +15,18 @@ export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_M
 })
 
 export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
-    recordEdited: boolean,
-    newRecord: boolean,
-    currentSelectedRecord: SpcMachines,
-    originalGridData: SpcMachines[],
+    recordEdited: boolean;
+    newRecord: boolean;
+    currentSelectedRecord: SpcMachines;
+    originalGridData: SpcMachines[];
     originalGridDataResults: (SpcMachines)[],
-    isScreenReadOnly: boolean,
-    dataGrid: GridComponent,
+    isScreenReadOnly: boolean;
+    dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
-    currentRecordIndex: number,
-    businessUnit: string,
-    mapSource: DataSource,
+    currentRecordIndex: number;
+    businessUnit: string;
+    mapSource: DataSource;
     machineCodeGridState: any;
     constructor () {
         super();

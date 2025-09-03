@@ -8,8 +8,8 @@ import {
   TcManageIndentureTiComponent
 } from "../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.component";
 
-  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti',
-  url:  '/sfetcmanageindentureti',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti';
+  url:  '/sfetcmanageindentureti';
   component: TcManageIndentureTiComponent
 };*/
 

@@ -60,46 +60,46 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
     ]    
 })
 export class TcmTransactionOutComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    hideWorkOrderRefresh: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    hideWorkOrderRefresh: boolean;
     islocateMaterialDisabled: boolean = true;
     showInventoryItemNumber: boolean = false;
-    visibleItems: IMInventoryTransactionExtendedDTO[],
-    tcmSetup: ImSetup,
-    workOrderMRUValues: string[],
-    nextId: number,
-    screenReadOnly: boolean,
-    transactionGridData: IMInventoryTransactionExtendedDTO[],
-    tcmTransactionOutGridContainer: string,
-    tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>,
-    tcmFilteredWorkOrderBomGridContainer: string,
-    tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>,
-    currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO,
-    tcmFilteredWorkOrderBomList: TcmFilteredWorkOrderBomDTO[],
-    availableMaterialGridContainer: string,
-    availableMaterialGridConfig: TipGridConfig<AvailableMaterialRecordDTO>,
-    currentSelectedAvailableMaterialRecord: AvailableMaterialRecordDTO,
-    availableMaterialList: AvailableMaterialRecordDTO[],
-    availableMaterialAvailableQty: number,
-    currentRecord: any,
-    allocationStatusList: string[],
-    inventoryStatusListData: TCMInventoryStatus[],
-    inventoryStatusList: string[],
-    locationCodesList: GLocationCodes[],
-    pnList: string[],
+    visibleItems: IMInventoryTransactionExtendedDTO[];
+    tcmSetup: ImSetup;
+    workOrderMRUValues: string[];
+    nextId: number;
+    screenReadOnly: boolean;
+    transactionGridData: IMInventoryTransactionExtendedDTO[];
+    tcmTransactionOutGridContainer: string;
+    tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>;
+    tcmFilteredWorkOrderBomGridContainer: string;
+    tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>;
+    currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO;
+    tcmFilteredWorkOrderBomList: TcmFilteredWorkOrderBomDTO[];
+    availableMaterialGridContainer: string;
+    availableMaterialGridConfig: TipGridConfig<AvailableMaterialRecordDTO>;
+    currentSelectedAvailableMaterialRecord: AvailableMaterialRecordDTO;
+    availableMaterialList: AvailableMaterialRecordDTO[];
+    availableMaterialAvailableQty: number;
+    currentRecord: any;
+    allocationStatusList: string[];
+    inventoryStatusListData: TCMInventoryStatus[];
+    inventoryStatusList: string[];
+    locationCodesList: GLocationCodes[];
+    pnList: string[];
     currentSelectedRecord: {};
-    currentSelectedListRecord: IMInventoryTransactionExtendedDTO,
-    currentListRecordIndex: number,
+    currentSelectedListRecord: IMInventoryTransactionExtendedDTO;
+    currentListRecordIndex: number;
     disabled: { First: boolean; Prev: boolean; Next: boolean; Last: boolean; Delete: boolean; };
-    openContainerTransaction: boolean,
-    selectedInventoryStatus: TCMInventoryStatus,
+    openContainerTransaction: boolean;
+    selectedInventoryStatus: TCMInventoryStatus;
     recordEdited: boolean;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    locationCodeEdited: boolean,
-    validInventoryListAppend: IMInventoryTransactionRecordDTO[],
-    locationCodeDropDownList: string[],
-    tcmTransactionOutGridGenericName: string,
+    locationCodeEdited: boolean;
+    validInventoryListAppend: IMInventoryTransactionRecordDTO[];
+    locationCodeDropDownList: string[];
+    tcmTransactionOutGridGenericName: string;
     tcmTransactionOutGridHelper: GridHelper;
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(e);

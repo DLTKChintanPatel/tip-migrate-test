@@ -58,7 +58,7 @@ export class MassEntryDataService {
                 "allowEditing": userCanEdit,
                 "caption": lang['LOWER_LEVEL_SERIAL_NUMBER'],
                 "lookup": {
-                    dataSource: null,
+                    dataSource: null;
                     allowClearing: true
                 }
             },
@@ -105,7 +105,7 @@ export class MassEntryDataService {
                 "allowEditing": userCanEdit,
                 "caption": lang['LOWER_LEVEL_LOT_CODE'],
                 "lookup": {
-                    dataSource: null,
+                    dataSource: null;
                     allowClearing: true
                 }
             },
@@ -116,7 +116,7 @@ export class MassEntryDataService {
                 "allowEditing": userCanEdit,
                 "caption": lang['LOWER_LEVEL_DATE_CODE'],
                 "lookup": {
-                    dataSource: null,
+                    dataSource: null;
                     allowClearing: true
                 }
             },
@@ -127,7 +127,7 @@ export class MassEntryDataService {
                 "allowEditing": userCanEdit,
                 "caption": lang['LOWER_LEVEL_HEAT_CODE'],
                 "lookup": {
-                    dataSource: null,
+                    dataSource: null;
                     allowClearing: true
                 }
             },

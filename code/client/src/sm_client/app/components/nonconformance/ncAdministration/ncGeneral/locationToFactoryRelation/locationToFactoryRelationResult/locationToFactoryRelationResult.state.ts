@@ -6,8 +6,8 @@
 /*
 import { LocationToFactoryRelationResultComponent } from './locationToFactoryRelationResult.component';
 
-  name: "app.locationtofactoryrelation.locationtofactoryrelationresult",
-  url: "/locationtofactoryrelationresult",
+  name: "app.locationtofactoryrelation.locationtofactoryrelationresult";
+  url: "/locationtofactoryrelationresult";
   component: LocationToFactoryRelationResultComponent
 };*/
 

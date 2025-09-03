@@ -6,8 +6,8 @@
 /*
 import {StandardClosureFormView} from './standardClosureFormView.component';
 
-  name: "app.codemaintenance.standardclosure.standardclosureformview",
-  url: "/standardclosureformview",
+  name: "app.codemaintenance.standardclosure.standardclosureformview";
+  url: "/standardclosureformview";
   component: StandardClosureFormView
 };*/
 

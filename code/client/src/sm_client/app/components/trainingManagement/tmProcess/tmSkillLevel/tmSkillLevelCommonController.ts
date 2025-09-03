@@ -21,11 +21,11 @@ export interface DeleteOrReactivateEventPayload {
 }
 
 export class TmSkillLevelCommonController extends BaseComponentController {
-    domain: TmSkillLevelDomain,
-    angularDataService: AngularDataService,
-    tmSkillLevelService: TmSkillLevelService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userAcceptedAllWarnings: boolean,
+    domain: TmSkillLevelDomain;
+    angularDataService: AngularDataService;
+    tmSkillLevelService: TmSkillLevelService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userAcceptedAllWarnings: boolean;
     warningMessage: string;
 
     constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, private router: Router) {
@@ -117,7 +117,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting || params.isReactivating || this.domain.retryDeletionAfterValidationFailure) {
                             let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
-    isReactivating: params.isReactivating,
+    isReactivating: params.isReactivating;
                                 isDeleting: params.isDeleting
                             };
                             
@@ -170,7 +170,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
                     // element.drawRedBorder = true;
                     str = this.getVariMessage("ENTER_VALID_VARIABLE");
-                    errorMsg += str.replace("%1%", element) + '\n';
+                    errorMsg += str.replace("%1%"; element) + '\n';
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
                     // }

@@ -15,21 +15,21 @@ export type AllocationStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AllocationStatusDomain extends EventQueueService<AllocationStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TCMAllocationStatus, AllocationStatusDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TCMAllocationStatus) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TCMAllocationStatus,
+    recordEdited: boolean;
+    currentSelectedRecord: TCMAllocationStatus;
     originalGridData: (TCMAllocationStatus) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     isDefaultNewCheckBoxReadOnly: boolean;
 
     constructor () {
@@ -164,11 +164,11 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

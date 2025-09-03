@@ -29,11 +29,11 @@ import {
     ]    
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: RskProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: RskProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

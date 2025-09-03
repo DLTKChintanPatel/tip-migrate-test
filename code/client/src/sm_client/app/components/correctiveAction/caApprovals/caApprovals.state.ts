@@ -6,8 +6,8 @@
 /*
 import { CaApprovalsComponent } from "./caApprovals.component";
 
-  name: "app.correctiveaction.caapprovals",
-  url: "/caapprovals",
+  name: "app.correctiveaction.caapprovals";
+  url: "/caapprovals";
   component: CaApprovalsComponent,
   params: {
     "canAutoProcess": null,

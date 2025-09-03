@@ -6,8 +6,8 @@
 /*
 import {NcProcessReportTypeBodyAndClosing} from "./ncProcessReportTypeBodyAndClosing.component";
 
-    name: "app.ncprocessreporttype.ncprocessreporttypebodyandclosing",
-    url: "/ncprocessreporttypebodyandclosing",
+    name: "app.ncprocessreporttype.ncprocessreporttypebodyandclosing";
+    url: "/ncprocessreporttypebodyandclosing";
     component: NcProcessReportTypeBodyAndClosing
 };*/
 

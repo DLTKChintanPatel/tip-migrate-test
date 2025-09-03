@@ -25,17 +25,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],})
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    programCodeListService: ProgramCodeListService,
-    angularDataService: AngularDataService,
-    domain: ProgramCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    programCodeListService: ProgramCodeListService;
+    angularDataService: AngularDataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
 
-    gridListGenericName: string,
-    gridListContainer: string,
+    gridListGenericName: string;
+    gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programCodeGridHelper: GridHelper,
+    programCodeGridHelper: GridHelper;
     programCodeGridDataSource: TipGridDataSource<any>;
     constructor(programCodeListService : ProgramCodeListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -97,11 +97,11 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            allowUpdating: false,
+            allowUpdating: false;
             mode: 'row'
         };
         gridConfig.paging = {
-            enabled: true,
+            enabled: true;
             pageSize: 8
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -110,7 +110,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
             e.component.beginUpdate();
             superOnContentReady(e);
             this.programCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.programCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

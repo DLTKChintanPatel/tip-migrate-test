@@ -55,79 +55,79 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
-    specificInstructionDetailsService: SpecificInstructionDetailsService,
-    specificInstructionListService: SpecificInstructionListService,
-    inputObj: any,
-    angularDataService: AngularDataService,
-    domain: SpecificInstructionDomain,
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
-    customDataCaptureView: any[],
-    customElementData: any,
-    buildElementsList: any,
-    originalTimeLapseEvents: any[],
-    displaySpecInstHeader: boolean,
-    stateParams: any,
-    navigationService: NavigationService,
-    recordAssetGroupsGridContainer: string,
-    recordAssetGroupsGridConfig: any,
-    expanded: boolean,
-    htmlEditor: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    specificInstructionDetailsService: SpecificInstructionDetailsService;
+    specificInstructionListService: SpecificInstructionListService;
+    inputObj: any;
+    angularDataService: AngularDataService;
+    domain: SpecificInstructionDomain;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    customDataCaptureView: any[];
+    customElementData: any;
+    buildElementsList: any;
+    originalTimeLapseEvents: any[];
+    displaySpecInstHeader: boolean;
+    stateParams: any;
+    navigationService: NavigationService;
+    recordAssetGroupsGridContainer: string;
+    recordAssetGroupsGridConfig: any;
+    expanded: boolean;
+    htmlEditor: any;
+    messageDialogBoxService: MessageDialogBoxService;
     specificInstructionRecord: any = {};
     firstLoad: boolean = true,
-    originalSpecificInstruction: any,
-    dateModified: any,
-    isSpecificInstructionCommentUpdated: boolean,
-    originalRStatus: string,
-    visibleAttachmentSettings: any,
-    specificInstructionAttachmentSettings: any,
-    specificInstructionAuditTrailListGridContainer: string,
-    specificInstructionAuditTrailListGenericName: string,
-    specificInstructionAuditTrailListGridData: any[],
-    specificInstructionAuditTrailListGridCanEdit: boolean,
-    specificInstructionAuditTrailSelectedRecord: any,
-    currentSpecificInstructionAuditTrailGridResults: any[],
-    qyeryButton: boolean,
-    auditTrailFirstLoad: boolean,
-    mapSource: DataSource,
-    specificInstructionAuditTrailListGridConfig: any,
-    currentRecordIndex: number,
-    auditTrailVisibleAttachmentSettings: any,
-    specificInstructionAuditTrailAttachmentSettings: any,
-    customDataCalcGridData: any,
-    auditTrailCustomDataCaptureView: SfeTipQaUiElement[],
-    segmentRecord: any,
-    currentInstOpPk: any,
-    isDataModified: boolean,
-    customRecordRev: any,
-    enableCustomDataCaptureOriginal: boolean,
-    enableCustomDataCapture: boolean,
-    whoModified: string | undefined,
-    urlNavigateToList: string,
-    assetTypePromtLabel: any,
-    assetTypePromtHeader: any,
-    assetTypeLabel: string,
-    assetSegmentRecordToAdd: any,
-    customDataCalcGridContainer: string,
-    customDataCalcGridGenericName: string,
-    customDataCalcGridConfig: any,
+    originalSpecificInstruction: any;
+    dateModified: any;
+    isSpecificInstructionCommentUpdated: boolean;
+    originalRStatus: string;
+    visibleAttachmentSettings: any;
+    specificInstructionAttachmentSettings: any;
+    specificInstructionAuditTrailListGridContainer: string;
+    specificInstructionAuditTrailListGenericName: string;
+    specificInstructionAuditTrailListGridData: any[];
+    specificInstructionAuditTrailListGridCanEdit: boolean;
+    specificInstructionAuditTrailSelectedRecord: any;
+    currentSpecificInstructionAuditTrailGridResults: any[];
+    qyeryButton: boolean;
+    auditTrailFirstLoad: boolean;
+    mapSource: DataSource;
+    specificInstructionAuditTrailListGridConfig: any;
+    currentRecordIndex: number;
+    auditTrailVisibleAttachmentSettings: any;
+    specificInstructionAuditTrailAttachmentSettings: any;
+    customDataCalcGridData: any;
+    auditTrailCustomDataCaptureView: SfeTipQaUiElement[];
+    segmentRecord: any;
+    currentInstOpPk: any;
+    isDataModified: boolean;
+    customRecordRev: any;
+    enableCustomDataCaptureOriginal: boolean;
+    enableCustomDataCapture: boolean;
+    whoModified: string | undefined;
+    urlNavigateToList: string;
+    assetTypePromtLabel: any;
+    assetTypePromtHeader: any;
+    assetTypeLabel: string;
+    assetSegmentRecordToAdd: any;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    customDataCalcGridConfig: any;
     retrievalMethods: { method: string; }[];
-    operationCodeCollections: any,
-    currentInstOperation: any,
-    selectedRecordAssetRowIndex: any,
-    specificInstructionAuditListHelper: GridHelper,
-    opCodeCustomDataCalcGridHelper: GridHelper,
-    customDataCalcGridInstance: any,
-    timeLapseEventListData: any[],
-    operationCodes: any[],
-    renderer: Renderer2,
-    opCodeCustomDataCalcGridLoaded: boolean,
-    tinyMceConfig: any,
-    elementRef: ElementRef,
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
-    tinyMceLoaded: boolean,
-    tinymceFirstLoad: boolean,
-    isAuditTrailGridContentReady: boolean,
+    operationCodeCollections: any;
+    currentInstOperation: any;
+    selectedRecordAssetRowIndex: any;
+    specificInstructionAuditListHelper: GridHelper;
+    opCodeCustomDataCalcGridHelper: GridHelper;
+    customDataCalcGridInstance: any;
+    timeLapseEventListData: any[];
+    operationCodes: any[];
+    renderer: Renderer2;
+    opCodeCustomDataCalcGridLoaded: boolean;
+    tinyMceConfig: any;
+    elementRef: ElementRef;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceLoaded: boolean;
+    tinymceFirstLoad: boolean;
+    isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
@@ -265,7 +265,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -299,7 +299,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         this.opCodeCustomDataCalcGridLoaded = false;
         this.inputObj = {
-            type: "input",
+            type: "input";
             lable: "text field"
         }
         this.initializeCustomVariable();
@@ -849,7 +849,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         let numberPattern = /id="\d+"/g,
                         let ids = data.memoHtml.match(numberPattern) || [];
                         for (let i = 0; i < ids.length; i++) {
-                            let negativeId = ids[i].replace('="', '="-');
+                            let negativeId = ids[i].replace('="'; '="-');
                             data.memoHtml = data.memoHtml.replace(ids[i], negativeId);
                         }
                         self.specificInstructionAuditTrailSelectedRecord.specificInstruction = this.sanitizer.bypassSecurityTrustHtml(data.memoHtml);
@@ -1208,8 +1208,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     }
                 }
                 let params = {
-                    "operationCode": this.specificInstructionRecord.operationCode,
-                    "planNumber": this.specificInstructionRecord.planNumber,
+                    "operationCode": this.specificInstructionRecord.operationCode; "planNumber": this.specificInstructionRecord.planNumber,
                     "planRevision": this.specificInstructionRecord.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -1296,8 +1295,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
             let operationTimeLapseObj = {
-                "gOperationPk": this.specificInstructionRecord.goperationPk,
-                "gUiElementPk": customDataCaptureView.guiElementsPk,
+                "gOperationPk": this.specificInstructionRecord.goperationPk; "gUiElementPk": customDataCaptureView.guiElementsPk,
                 "dataSegmentPk": attributes[i].guiElementsPk,
                 "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
                 "stepOrder": attributes[i].stepOrder,
@@ -2049,7 +2047,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
     //marker
-    getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
+    getOperationTimeLapseData(gOperationPk; gUiElementPk, specInstPk) {
         let params:any = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
@@ -2362,7 +2360,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                 }
-                elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
+                elem.label = label.replace('%1%'; groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                 elem.id = elementToView.id + '-' + i;
                 subElements.push(elem);
             }

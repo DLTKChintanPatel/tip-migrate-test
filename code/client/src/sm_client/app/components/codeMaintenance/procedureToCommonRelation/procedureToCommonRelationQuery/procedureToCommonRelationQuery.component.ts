@@ -31,8 +31,8 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
-    procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService,
-    angularDataService: AngularDataService,
+    procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
+    angularDataService: AngularDataService;
     domain: ProcedureToCommonRelationDomain;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

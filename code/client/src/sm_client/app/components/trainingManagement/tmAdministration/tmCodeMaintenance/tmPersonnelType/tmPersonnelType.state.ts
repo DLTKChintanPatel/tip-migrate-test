@@ -7,8 +7,8 @@
 'use strict';
 import { TmPersonnelType } from './tmPersonnelType.component'
 
-  name: "app.trainingmanagement.tmpersonneltype",
-  url: "/tmpersonneltype",
+  name: "app.trainingmanagement.tmpersonneltype";
+  url: "/tmpersonneltype";
   component: TmPersonnelType,
   abstract: true
 };*/

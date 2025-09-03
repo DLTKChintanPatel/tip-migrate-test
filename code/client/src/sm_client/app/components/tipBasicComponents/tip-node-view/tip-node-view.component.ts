@@ -13,15 +13,15 @@ export interface TipChartNode {
 }
 
 interface OrgChardNode {
-    nodeId: string,
-	parentNodeId: string,
+    nodeId: string;
+	parentNodeId: string;
 	description: string;
 }
 
 export type IconType = "NC" | "RI" | "IP";
 export type NodeClickEvent = string;
 export type IconClickEvent = {
-	nodeText: string,
+	nodeText: string;
 	iconType: IconType 
 }
 
@@ -35,7 +35,7 @@ export class TipNodeViewComponent{
 	@Output() nodeClicked = new EventEmitter<NodeClickEvent>();
 	@Output() iconClicked = new EventEmitter<IconClickEvent>();
 	@ViewChild("chartContainer") chartContainer: ElementRef;
-	chart: any,
+	chart: any;
 	nodeList: OrgChardNode[];
 
 	constructor() { }
@@ -125,7 +125,7 @@ export class TipNodeViewComponent{
 		this.nodeList.push(chartNode);
 		if(node.children && node.children.length > 0) {
 			for (let i = 0; i < node.children.length; i++) {
-				this.addNode(node.children[i], id+"-"+i.toString(), id);
+				this.addNode(node.children[i]; id+"-"+i.toString(), id);
 			}
 		}
 	}

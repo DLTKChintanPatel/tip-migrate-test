@@ -6,8 +6,8 @@
 /*
 import { FmeEscalationComponent } from "./fmeEscalation.component";
 
-    name: 'app.fmetype.fmetypenotifications.fmetypeescalation',
-    url: '/fmetypeescalation',
+    name: 'app.fmetype.fmetypenotifications.fmetypeescalation';
+    url: '/fmetypeescalation';
     component: FmeEscalationComponent
 }*/
 

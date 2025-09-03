@@ -28,15 +28,15 @@ import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataserv
     ],})
 
 export class WarehouseFormView extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseFormViewService: WarehouseFormViewService,
-    angularDataService: AngularDataService,
-    domain: WarehouseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    warehouseFormViewService: WarehouseFormViewService;
+    angularDataService: AngularDataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: { [key: string]: any };
-    isDELTEKMrp: boolean,
-    isOracleMrp: boolean,
+    isDELTEKMrp: boolean;
+    isOracleMrp: boolean;
     currentLocationCodeModel: string;
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;

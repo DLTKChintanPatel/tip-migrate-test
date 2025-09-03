@@ -30,11 +30,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class StockroomQuery extends BaseComponentController {
-    stockroomQueryService: StockroomQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StockroomDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    stockroomQueryService: StockroomQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 
@@ -50,8 +50,8 @@ export class StockroomQuery extends BaseComponentController {
 
     queryData() {
         let params: GtStockRoomRequestDTO = {
-            stockRoom: this.domain.userData.stockRoom,
-            stockRoomDesc: this.domain.userData.stockRoomDesc,
+            stockRoom: this.domain.userData.stockRoom;
+            stockRoomDesc: this.domain.userData.stockRoomDesc;
             businessUnit: this.userData.businessUnit
         };
 

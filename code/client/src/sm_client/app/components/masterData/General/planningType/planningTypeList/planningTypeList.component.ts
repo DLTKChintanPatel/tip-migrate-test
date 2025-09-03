@@ -30,15 +30,15 @@ import * as lodash from 'lodash';
     ],  })
 
 export class PlanningTypeList extends PlanningTypeCommonController implements OnInit, OnDestroy {
-    planningTypeListService: PlanningTypeListService,
-    planningTypeListGridContainer: string,
-    planningTypeListGenericName: string,
-    originalGridData: any[],
-    originalGridDataSource: TipGridDataSource<any>,
-    domain: PlanningTypeDomain,
-    planningTypeListGridConfig: TipGridConfig<any>,
-    planningTypeGridHelper: GridHelper,
-    navigationService: NavigationService,
+    planningTypeListService: PlanningTypeListService;
+    planningTypeListGridContainer: string;
+    planningTypeListGenericName: string;
+    originalGridData: any[];
+    originalGridDataSource: TipGridDataSource<any>;
+    domain: PlanningTypeDomain;
+    planningTypeListGridConfig: TipGridConfig<any>;
+    planningTypeGridHelper: GridHelper;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(planningTypeListService: PlanningTypeListService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

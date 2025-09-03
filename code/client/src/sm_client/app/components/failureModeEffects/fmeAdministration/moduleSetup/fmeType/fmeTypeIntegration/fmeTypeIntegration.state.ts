@@ -6,8 +6,8 @@
 /*
 import { FmeTypeIntegrationComponent } from "./fmeTypeIntegration.component";
 
-    name: 'app.fmetype.fmetypeintegration',
-    url: '/fmetypeintegration',
+    name: 'app.fmetype.fmetypeintegration';
+    url: '/fmetypeintegration';
     component: FmeTypeIntegrationComponent
 }
 */

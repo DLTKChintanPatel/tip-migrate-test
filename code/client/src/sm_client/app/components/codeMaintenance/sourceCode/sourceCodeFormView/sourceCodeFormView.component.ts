@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sourceCodeFormViewService: SourceCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: SourceCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSourceCodeRecord: any,
-    record: any,
-    vari: any[],
+    sourceCodeFormViewService: SourceCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: SourceCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSourceCodeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

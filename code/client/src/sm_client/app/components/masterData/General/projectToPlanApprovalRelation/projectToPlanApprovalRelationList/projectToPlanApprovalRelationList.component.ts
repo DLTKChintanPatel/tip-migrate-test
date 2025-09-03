@@ -20,14 +20,14 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService,
-    domain: ProjectToPlanApprovalRelationDomain,
-    vari: any[],
+    projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
+    domain: ProjectToPlanApprovalRelationDomain;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProject> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService, angularDataService: AngularDataService,
-        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain,
+        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("projectToPlanApprovalRelationList", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 

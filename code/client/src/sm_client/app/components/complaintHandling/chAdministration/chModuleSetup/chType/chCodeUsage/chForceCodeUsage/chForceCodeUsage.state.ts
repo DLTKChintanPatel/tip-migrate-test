@@ -6,8 +6,8 @@
 /*
 import { ChForceCodeUsageComponent } from "./chForceCodeUsage.component";
 
-    name: 'app.chtype.chcodeusage.chforcecodeusage',
-    url: '/chforcecodeusage',
+    name: 'app.chtype.chcodeusage.chforcecodeusage';
+    url: '/chforcecodeusage';
     component: ChForceCodeUsageComponent
 }*/
 

@@ -7,8 +7,8 @@
 'use strict';
 import { WorkOrderComponent } from "./workOrder.component";
 
-  name: "app.masterdata.mdworkorder.workorder",
-  url: "/workorder",
+  name: "app.masterdata.mdworkorder.workorder";
+  url: "/workorder";
   component: WorkOrderComponent
 };*/
 

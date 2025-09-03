@@ -6,8 +6,8 @@
 /*
 import { ChLetterTypeClosing } from "./chLetterTypeClosing.component";
 
-    name: 'app.chlettertype.chlettertypeclosing',
-    url: '/chlettertypeclosing',
+    name: 'app.chlettertype.chlettertypeclosing';
+    url: '/chlettertypeclosing';
     component: ChLetterTypeClosing
 }*/
 

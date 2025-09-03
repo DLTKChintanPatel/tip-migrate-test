@@ -19,22 +19,22 @@ export type CaTaskPlanTemplateDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CaTaskPlanTemplateUpper) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CaTaskPlanTemplateUpper,
+    recordEdited: boolean;
+    currentSelectedRecord: CaTaskPlanTemplateUpper;
     originalGridData: (CaTaskPlanTemplateUpper) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    lowerGridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    lowerGridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     caTaskPlanTemplateRelationList: CaTaskPlanTemplateLowerDTO[];
 
     constructor (private navigationService : NavigationService) {
@@ -163,15 +163,15 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            templateName: '',
+            active: true;
+            usingChildren: false;
+            templateName: '';
             templateDesc: ''
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            templateName: '',
+            active: true;
+            usingChildren: false;
+            templateName: '';
             templateDesc: ''
         };
     }

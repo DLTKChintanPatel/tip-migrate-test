@@ -6,9 +6,9 @@
 /*
 import { InventoryMasterComponent } from "./inventoryMaster.component";
 
-    name: 'app.inventorymaster',
-    url: '/inventorymaster',
-    abstract: true,
+    name: 'app.inventorymaster';
+    url: '/inventorymaster';
+    abstract: true;
     component: InventoryMasterComponent
 }*/
 

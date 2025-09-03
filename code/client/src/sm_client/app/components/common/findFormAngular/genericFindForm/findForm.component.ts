@@ -36,7 +36,7 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
-	findFormService: FindFormService,
+	findFormService: FindFormService;
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 

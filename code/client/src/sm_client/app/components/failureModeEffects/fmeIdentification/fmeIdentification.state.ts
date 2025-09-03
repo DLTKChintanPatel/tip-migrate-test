@@ -6,8 +6,8 @@
 /*
 import { FmeIdentificationComponent } from "./fmeIdentification.component";
 
-    name: 'app.failuremodeeffects.fmeidentification',
-    url: '/fmeidentification',
+    name: 'app.failuremodeeffects.fmeidentification';
+    url: '/fmeidentification';
     component: FmeIdentificationComponent
 }*/
 

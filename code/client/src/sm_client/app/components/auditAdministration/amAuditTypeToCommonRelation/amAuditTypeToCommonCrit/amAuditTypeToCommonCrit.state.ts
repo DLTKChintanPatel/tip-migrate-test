@@ -6,8 +6,8 @@
 /*
 import {AmAuditTypeToCommonCrit} from './amAuditTypeToCommonCrit.component';
 
-  name: "app.amaudittypetocommonrelation.amaudittypetocommoncrit",
-  url: "/amaudittypetocommoncrit",
+  name: "app.amaudittypetocommonrelation.amaudittypetocommoncrit";
+  url: "/amaudittypetocommoncrit";
   component: AmAuditTypeToCommonCrit
 };*/
 

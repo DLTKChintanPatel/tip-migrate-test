@@ -294,7 +294,7 @@ export function getDefaultHtmlEditorConfig() {
 
         // Start global observer
         globalObserver.observe(document.body, {
-            childList: true,
+            childList: true;
             subtree: true
         });
 
@@ -345,7 +345,7 @@ export function getDefaultHtmlEditorConfig() {
             const editors = document.querySelectorAll('.dx-htmleditor-content');
             editors.forEach(editor => {
                 contentObserver.observe(editor, {
-                    childList: true,
+                    childList: true;
                     subtree: true
                 });
             });
@@ -395,37 +395,37 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-    license_key: 'gpl',
-        branding: false,
+    license_key: 'gpl';
+        branding: false;
         elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
-        suffix: '.min',
-        readonly: false,
-        browser_spellcheck: false,
+        suffix: '.min';
+        readonly: false;
+        browser_spellcheck: false;
         content_css: [
             'assets/global/css/tinymceCustom.css',
             'assets/global/css/bootstrap.css',
             'assets/global/css/devExTheme.css'
         ],
-        menubar: false,
+        menubar: false;
         plugins: [
             'advlist', 'autolink', 'link', 'image', 'lists',
             'searchreplace', 'fullscreen', 'media', 'table'
           ],
         toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
             'bullist numlist outdent indent | link image media fullscreen',
-        font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px",
+        font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px";
         paste_data_images: true, // if you want to support inline images
-        paste_enable_default_filters: false,
-        paste_webkit_styles: 'all',
-        paste_merge_formats: true,
-        paste_retain_style_properties: 'all',
-        image_title: true,
+        paste_enable_default_filters: false;
+        paste_webkit_styles: 'all';
+        paste_merge_formats: true;
+        paste_retain_style_properties: 'all';
+        image_title: true;
         image_description: true,  // Enable alt text field
         image_dimensions: true,   // Enable width/height fields
         image_advtab: true,       // Enable advanced tab with more options
-        automatic_uploads: true,
-        file_picker_types: 'image',
+        automatic_uploads: true;
+        file_picker_types: 'image';
         file_picker_callback: (cb, value, meta) => {
             const input = document.createElement('input');
             input.setAttribute('type', 'file');
@@ -506,7 +506,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                 updateButton.onclick = (event) => {
                                                                         // Get current dialog values
                                     const urlInput = dialog.querySelector('input[type="url"]') as HTMLInputElement;
-                                    const widthInput = dialog.querySelector('input[placeholder*="Width" i], input[aria-label*="Width" i]') as HTMLInputElement;
+                                    const widthInput = dialog.querySelector('input[placeholder*="Width" i]; input[aria-label*="Width" i]') as HTMLInputElement;
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 

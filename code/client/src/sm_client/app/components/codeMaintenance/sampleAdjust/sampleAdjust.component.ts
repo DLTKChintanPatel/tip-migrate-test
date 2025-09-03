@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class SampleAdjust extends BaseComponentController implements OnInit, OnDestroy{
-    sampleAdjustService: SampleAdjustService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SampleAdjustDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    sampleAdjustService: SampleAdjustService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SampleAdjustDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

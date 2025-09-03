@@ -6,8 +6,8 @@
 /*
 import { CmTaskPlanComponent } from "./cmTaskPlan.component";
 
-  name: "app.changemanagement.cmtaskplan",
-  url: "/cmtaskplan",
+  name: "app.changemanagement.cmtaskplan";
+  url: "/cmtaskplan";
   component: CmTaskPlanComponent
 };*/
 

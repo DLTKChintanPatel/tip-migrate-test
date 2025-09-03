@@ -30,8 +30,8 @@ export class IpTypeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<void>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    userData: any,
+    findFormData: FindFormDataType;
+    userData: any;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -57,34 +57,34 @@ export class IpTypeFindFormComponent implements OnInit {
     getGridColumns(): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {            
-                alignment: 'center',
-                dataField: 'typeCode',
+                alignment: 'center';
+                dataField: 'typeCode';
                 caption: this.lang.IP_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
+                alignment: 'center';
+                dataField: 'typeDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'typeRev',
+                alignment: 'center';
+                dataField: 'typeRev';
                 caption: this.lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: this.lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'revisionDate',
+                alignment: 'center';
+                dataField: 'revisionDate';
                 dataType !: 'datetime';
                 caption: this.lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'typeAdmin',
+                alignment: 'center';
+                dataField: 'typeAdmin';
                 caption: this.lang.ADMINISTRATOR
             }
     ];

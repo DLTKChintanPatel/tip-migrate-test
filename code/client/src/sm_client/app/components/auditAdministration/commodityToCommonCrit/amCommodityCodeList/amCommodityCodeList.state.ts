@@ -6,8 +6,8 @@
 /*
 import { AmCommodityCodeList } from "./amCommodityCodeList.component";
 
-    name: "app.amcommoditytocommonrelation.amcommoditycodelist",
-    url: "/amcommoditycodelist",
+    name: "app.amcommoditytocommonrelation.amcommoditycodelist";
+    url: "/amcommoditycodelist";
     component: AmCommodityCodeList
 };
 */

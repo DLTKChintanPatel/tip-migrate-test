@@ -24,9 +24,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
 })
 export class CustomerMaster extends CustomerMasterCommonController {
-    customerMasterService: CustomerMasterService,
-    domain: CustomerMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    customerMasterService: CustomerMasterService;
+    domain: CustomerMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

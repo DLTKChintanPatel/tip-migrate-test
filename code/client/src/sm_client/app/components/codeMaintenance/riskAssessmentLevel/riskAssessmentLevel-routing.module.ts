@@ -31,7 +31,7 @@ const routes: Routes = [
         path: 'query',
         component: RiskAssessmentLevelQuery,
         data: { 
-          title: 'Risk Assessment Level Query',
+          title: 'Risk Assessment Level Query';
           breadcrumb: 'Query'
         }
       },
@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'list',
         component: RiskAssessmentLevelList,
         data: { 
-          title: 'Risk Assessment Level List',
+          title: 'Risk Assessment Level List';
           breadcrumb: 'List'
         }
       },
@@ -47,7 +47,7 @@ const routes: Routes = [
         path: 'form',
         component: RiskAssessmentLevelFormView,
         data: { 
-          title: 'Risk Assessment Level Form',
+          title: 'Risk Assessment Level Form';
           breadcrumb: 'Form'
         }
       }

@@ -30,17 +30,17 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    loggedInUsersListService: LoggedInUsersListService,
-    domain: LoggedInUsersDomain,
+    loggedInUsersListService: LoggedInUsersListService;
+    domain: LoggedInUsersDomain;
     vari: any[];
 
-    currentAvg: number,
-    currentPeak: number,
-    weekAvg: number,
-    weekPeak: number,
-    monthAvg: number,
-    monthPeak: number,
-    totalUserCount: number,
+    currentAvg: number;
+    currentPeak: number;
+    weekAvg: number;
+    weekPeak: number;
+    monthAvg: number;
+    monthPeak: number;
+    totalUserCount: number;
     firstLoad !: boolean;
     userCountObjects: UserCountType[];
 
@@ -48,7 +48,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
-        loggedInUsersDomain: LoggedInUsersDomain,
+        loggedInUsersDomain: LoggedInUsersDomain;
         tipSharedService: TipSharedService) {
 
         super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);
@@ -84,15 +84,15 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     populateUserLicenseUsageCountObject() {
         this.userCountObjects = [
             {
-                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE;
                 userCntObj: {}
             },
             {
-                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE;
                 userCntObj: {}
             },
             {
-                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
+                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE;
                 userCntObj: {}
             }
     ];

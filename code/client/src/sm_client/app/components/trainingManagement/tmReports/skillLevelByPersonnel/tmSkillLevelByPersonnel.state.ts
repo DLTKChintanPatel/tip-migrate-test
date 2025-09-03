@@ -6,8 +6,8 @@
 /*
 import {TmSkillLevelByPersonnel} from './tmSkillLevelByPersonnel.component';
 
-  name: "app.trainingmanagement.tmreports.skilllevelbypersonnel",
-  url: "/skilllevelbypersonnel",
+  name: "app.trainingmanagement.tmreports.skilllevelbypersonnel";
+  url: "/skilllevelbypersonnel";
   component: TmSkillLevelByPersonnel
 };*/
 

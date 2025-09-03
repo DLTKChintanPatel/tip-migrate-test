@@ -81,14 +81,14 @@ export type LinkedNcCreationLetterCommonType =  NcLineItem & {
 export type LinkedNcCreationParentRecordType = (GtRepair | ExtendedChRecordType) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
 
 export type LinkedNcRecordCreateDataInfo = {
-    ncRecordParams: NcCreateAndUpdateRequestDTO,
-    parentLines: LinkedNcCreationLineLetterType[],
-    selectedLetters: LinkedNcCreationLineLetterType[],
-    letterFieldName: string,
-    parentRecord: LinkedNcCreationParentRecordType,
-    selectLinesNotSerialNumbers: boolean,
-    selectedFailedCriteria: RICriteriaRecordDTO[],
-    transactionList: RiTransactDTO[],
+    ncRecordParams: NcCreateAndUpdateRequestDTO;
+    parentLines: LinkedNcCreationLineLetterType[];
+    selectedLetters: LinkedNcCreationLineLetterType[];
+    letterFieldName: string;
+    parentRecord: LinkedNcCreationParentRecordType;
+    selectLinesNotSerialNumbers: boolean;
+    selectedFailedCriteria: RICriteriaRecordDTO[];
+    transactionList: RiTransactDTO[];
     inspOrigin: string;
 };
 
@@ -112,7 +112,7 @@ export type SerialMasterRecordType = {
 };
 
 export type LinkedNcEmittedEventsType = {
-    ncRecord: Nonconform,
+    ncRecord: Nonconform;
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
 }
 
@@ -133,50 +133,50 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @Output() cancelCreationUnlock = new EventEmitter();
     @Output() createLinkedNcCallback: EventEmitter<LinkedNcEmittedEventsType> = new EventEmitter<LinkedNcEmittedEventsType>();
 
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     currentStateName: string;
 
     ncTypeGridContainerLinkedNc: string = "ncTypeGridContainerLinkedNc";
     letterDataGridContainer: string = "serialListDataGridContainer";
     warningMessage: string;
 
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
     letterDataGridConfig: TipGridConfig<ChSerialEvaluation | SnTransactionsDTO>;
 
-    parentLines: LinkedNcCreationLineLetterType[],
+    parentLines: LinkedNcCreationLineLetterType[];
     serialList: SerialListType; /// TODO add type as per screen requirement;
-    ncDataField: string,
-    parentModule: string,
-    letterFieldName: string,
-    parentRecord: LinkedNcCreationParentRecordType,
+    ncDataField: string;
+    parentModule: string;
+    letterFieldName: string;
+    parentRecord: LinkedNcCreationParentRecordType;
     propertyMap: Map<string, string>;
-    allowLetterSelect: boolean,
-    defaultLine: LinkedNcCreationLineLetterType,
-    isSerialized: boolean,
-    lotControlled: boolean,
-    selectLinesNotSerialNumbers: boolean,
-    selectedFailedCriteria: RICriteriaRecordDTO[],
-    transactionList: RiTransactDTO[],
-    screenName: string,
-    isFromSfe: boolean,
-    moduleFk: number,
-    moduleRev: number,
-    moduleSn: number,
-    screenNameforCustomData: string,
-    moduleName: string,
+    allowLetterSelect: boolean;
+    defaultLine: LinkedNcCreationLineLetterType;
+    isSerialized: boolean;
+    lotControlled: boolean;
+    selectLinesNotSerialNumbers: boolean;
+    selectedFailedCriteria: RICriteriaRecordDTO[];
+    transactionList: RiTransactDTO[];
+    screenName: string;
+    isFromSfe: boolean;
+    moduleFk: number;
+    moduleRev: number;
+    moduleSn: number;
+    screenNameforCustomData: string;
+    moduleName: string;
     inspOrigin: string;
 
-    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[],
-    ncLineList: Ncline[],
-    attachmentGrp: number,
-    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[],
-    customDataDivArray: number[],
-    customElements: CustomElementDTO[],
-    ncTypeListGridData: NcTypeExtDTO[],
-    lettersForCreateNCListData: SerialListType,
+    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
+    ncLineList: Ncline[];
+    attachmentGrp: number;
+    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[];
+    customDataDivArray: number[];
+    customElements: CustomElementDTO[];
+    ncTypeListGridData: NcTypeExtDTO[];
+    lettersForCreateNCListData: SerialListType;
     ncTypeCode: string;
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;
@@ -273,8 +273,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 let gridInstance = this.letterDataGrid.getGridInstance();
                 if (!gridInstance.columnOption(this.letterFieldName)) {
                     let newColumn : TipGridColumn = {
-                        "alignment": 'center',
-                        "dataField": this.letterFieldName,
+                        "alignment": 'center'; "dataField": this.letterFieldName,
                         "caption": this.lang.LETTER
                     };
                     let columns : TipGridColumn[] = gridInstance.option("columns") as TipGridColumn[];
@@ -420,8 +419,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
             if (this.moduleName == "CH" && this.parentRecord.chsn) {
                 let params : ChCustomDataGetRequestDTO = {
-                    "elementId": this.customDataDivArray,
-                    "chsn": this.parentRecord.chsn,
+                    "elementId": this.customDataDivArray; "chsn": this.parentRecord.chsn,
                     "screenName": this.screenNameforCustomData,
                     "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
@@ -486,7 +484,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             for (let index = 0; index < this.customElementsData.length; index++) {
                 this.attachmentGrp = 0;
                 if (this.customElementsData[index].attachmentGrp > 0) {
-                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsData[index], this.moduleName).then(()=>{
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsData[index]; this.moduleName).then(()=>{
                         this.customElementsData[index].attachmentGrp = this.attachmentGrp;
                     });
                     processPromiseList.push(promise);
@@ -701,8 +699,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             if (this.selectedLetters) {
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord : SerialMasterRecordType = {
-                        "businessUnit": this.userData.businessUnit,
-                        "quantity": this.selectedLetters[j].qtySn ? this.selectedLetters[j].qtySn : 1,
+                        "businessUnit": this.userData.businessUnit; "quantity": this.selectedLetters[j].qtySn ? this.selectedLetters[j].qtySn : 1,
                         "serialNumber": this.selectedLetters[j].sn,
                         "dateCode": this.selectedLetters[j].dateCode,
                         "heatCode": this.selectedLetters[j].heatCode,
@@ -719,8 +716,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else {
             for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord : SerialMasterRecordType = {
-                    "businessUnit": this.userData.businessUnit,
-                    "quantity": this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                    "businessUnit": this.userData.businessUnit; "quantity": this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
                     "serialNumber": this.serialList[j].sn,
                     "dateCode": this.serialList[j].dateCode,
                     "heatCode": this.serialList[j].heatCode,
@@ -742,7 +738,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         for (let j = 0; j < this.parentLines.length; j++) {
             if (this.selectLinesNotSerialNumbers ||
                 (this.selectedLetters[0] && this.parentLines[j][this.letterFieldName] == this.selectedLetters[0][this.letterFieldName])) {
-                this.ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                this.ncLineList.push(this.getNcLineItem(ncRecord.ncsn; j, this.userData.businessUnit,
                     this.parentLines[j].processCode, this.parentLines[j].defectLocation, this.parentLines[j].defectCode,
                     this.parentLines[j].ncDesc, this.parentLines[j].ncInvestigation));
             }

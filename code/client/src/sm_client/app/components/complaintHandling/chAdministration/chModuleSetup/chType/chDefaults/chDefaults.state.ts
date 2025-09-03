@@ -6,8 +6,8 @@
 /*
 import { ChDefaultsComponent } from "./chDefaults.component";
 
-    name: 'app.chtype.chdefaults',
-    url: '/chdefaults',
+    name: 'app.chtype.chdefaults';
+    url: '/chdefaults';
     component: ChDefaultsComponent
 }*/
 

@@ -29,24 +29,24 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     ]    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService,
-    secGrpToCmTypeRelationGridData: SecGrpToCmTypeRelDTO[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    cmTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    continueModel: any[],
-    newRec: number,
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService;
+    secGrpToCmTypeRelationGridData: SecGrpToCmTypeRelDTO[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    cmTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    continueModel: any[];
+    newRec: number;
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToCmTypeGridComponent') secGrpToCmTypeGridComponent: GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -367,7 +367,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                     params.secGrpToCmTypeRelList.push(secGrpToCmTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CM_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CM_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToCmTypePk == 0) {
                         this.setParamOnError();
                     }

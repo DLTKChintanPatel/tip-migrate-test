@@ -11,9 +11,9 @@ export type MdManufacturingPlanRoutingDomainEventType = 'SET_SCREEN_VIEW_ONLY' |
     providedIn: 'root'
 })
 export class MdManufacturingPlanRoutingDomain extends EventQueueService<MdManufacturingPlanRoutingDomainEventType, any> implements RecordLock{
-    lockedSn: number,
-    recordLockStatusMessage: string,
-    lockedByOther: boolean,
+    lockedSn: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.RO;
     usingChildren: boolean;

@@ -20,8 +20,8 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Sampling extends RiParametersCommonController implements OnInit, OnDestroy {
-    samplingService: SamplingService,
-    angularDataService: AngularDataService,
+    samplingService: SamplingService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
 
     constructor(riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,

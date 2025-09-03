@@ -51,7 +51,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'gt-process-query',
 	templateUrl: './gtProcessToolCriteria.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -68,53 +68,53 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CritAssetUsageEntryComponent
     ],  })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
-    gtProcessToolCriteriaService: GtProcessToolCriteriaService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: GtProcessDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    gtProcessToolCriteriaService: GtProcessToolCriteriaService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: GtProcessDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    gtToolCriteriaGridContainer: string,
-    gtToolCriteriaGenericName: string,
-    gtToolCriteriaGridData: any[],
-    transparentImage: string,
-    inspectionImage: any,
-    futureRowIndex: number,
-    gtToolUsageGridContainer: string,
-    gtCriteriaGridContainer: string,
-    gtToolListingGridContainer: string,
-    reqToolListingData: any[],
+    gtToolCriteriaGridContainer: string;
+    gtToolCriteriaGenericName: string;
+    gtToolCriteriaGridData: any[];
+    transparentImage: string;
+    inspectionImage: any;
+    futureRowIndex: number;
+    gtToolUsageGridContainer: string;
+    gtCriteriaGridContainer: string;
+    gtToolListingGridContainer: string;
+    reqToolListingData: any[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    criteriaToolUsageData: GtResultToolUsage[],
-    gtCritToolData: GtResultToolUsage[],
-    validationData: any,
-    validatingSkillLevel: boolean,
-    validatingSkillLevelValue: any,
-    validatingSkillLevelValueSn: any,
-    findFormLoaded: any,
+    criteriaToolUsageData: GtResultToolUsage[];
+    gtCritToolData: GtResultToolUsage[];
+    validationData: any;
+    validatingSkillLevel: boolean;
+    validatingSkillLevelValue: any;
+    validatingSkillLevelValueSn: any;
+    findFormLoaded: any;
     selectedCriteria: any = {};
-    screenViewOnly: boolean,
-    loggedInUserSkillLevels: string[],
-    resultRemarksAttachSettings: TipAttachmentSettings,
-    gtToolCriteriaGridConfig: TipGridConfig<any>,
-    gtToolCriteriagridCanEdit: boolean,
+    screenViewOnly: boolean;
+    loggedInUserSkillLevels: string[];
+    resultRemarksAttachSettings: TipAttachmentSettings;
+    gtToolCriteriaGridConfig: TipGridConfig<any>;
+    gtToolCriteriagridCanEdit: boolean;
     gridInstance : dxDataGrid<any, any>;
-    selectedRowIndex: number,
-    findingList: GFindingCodes[],
-    actionList: GActionCodes[],
-    showInspectionText: boolean,
-    instructionAttachSettings: TipAttachmentSettings,
-    instructionEditAttachSettings: TipAttachmentSettings,
-    zoom: number,
-    validatingSKillLevelValueSn: any,
-    validatedCriteria: any,
-    selectedGtToolCriteria: any,
+    selectedRowIndex: number;
+    findingList: GFindingCodes[];
+    actionList: GActionCodes[];
+    showInspectionText: boolean;
+    instructionAttachSettings: TipAttachmentSettings;
+    instructionEditAttachSettings: TipAttachmentSettings;
+    zoom: number;
+    validatingSKillLevelValueSn: any;
+    validatedCriteria: any;
+    selectedGtToolCriteria: any;
     insertCriteriaObj: any = {};
-    updateBlankCriteria: boolean,
-    instructionsEditMemo: any,
-    imageSrc: any,
+    updateBlankCriteria: boolean;
+    instructionsEditMemo: any;
+    imageSrc: any;
     sanitizer: DomSanitizer;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
@@ -1131,8 +1131,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     saveCritRows ( ) {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
-                "assetNumber": this.domain.gtSelectRow.toolNum,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "assetNumber": this.domain.gtSelectRow.toolNum; "businessUnit": this.domain.gtSelectRow.businessUnit,
                 "isInit": false,
                 "toolCriteria": []
             };
@@ -1255,14 +1254,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         } 
 
         let memoRequest: MemoRequestDTO = {
-            moduleType: "GT",
-            message: overrideComments,
+            moduleType: "GT";
+            message: overrideComments;
             businessUnit: this.domain.gtSelectRow.businessUnit
 
         }
 
         let requestDTO: SaveGSkillLevelOverrideRequestDTO = {
-            skillLevelOverride: skillLevelOverride,
+            skillLevelOverride: skillLevelOverride;
             memoRequest: memoRequest
         }
 
@@ -1792,13 +1791,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType: this.resultRemarksAttachmentBar.settings.moduleType,
-                    businessUnit: this.resultRemarksAttachmentBar.settings.businessUnit,
-                    attachBarName: "Result",
-                    critTaskSerial: savedRow.critCode,
-                    partAssetNum: this.domain.gtSelectRow.toolNum,
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0;
+                    attachmentGrp: savedRow.resultAttachmentGrp;
+                    moduleType: this.resultRemarksAttachmentBar.settings.moduleType;
+                    businessUnit: this.resultRemarksAttachmentBar.settings.businessUnit;
+                    attachBarName: "Result";
+                    critTaskSerial: savedRow.critCode;
+                    partAssetNum: this.domain.gtSelectRow.toolNum;
                     seqSuppNum: this.domain.gtSelectRow.gtsn
                 });
             }

@@ -6,8 +6,8 @@
 /*
 import {ViewConsumableTransactionsFormView} from './viewConsumableTransactionsFormView.component';
 
-  name: "app.viewconsumabletransactions.viewconsumabletransactionsformview",
-  url: "/viewconsumabletransactionsformview",
+  name: "app.viewconsumabletransactions.viewconsumabletransactionsformview";
+  url: "/viewconsumabletransactionsformview";
   component: ViewConsumableTransactionsFormView
 };*/
 

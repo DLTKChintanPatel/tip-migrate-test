@@ -7,8 +7,8 @@
 'use strict';
 import { DeviceApproval } from "./deviceApproval.component";
 
-  name: "app.traceableconfiguration.deviceapproval",
-  url: "/deviceapproval",
+  name: "app.traceableconfiguration.deviceapproval";
+  url: "/deviceapproval";
   component: DeviceApproval 
 
 };*/

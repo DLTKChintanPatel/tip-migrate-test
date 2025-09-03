@@ -57,39 +57,39 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     ipCommonCriteriaDetailService !: IpCommonCriteriaDetailService;
     ipCommonCriteriaDomain !: IpCommonCriteriaDomain;
-    gdtPrimaryList: string[],
-    searchOnAssetType: string,
-    reqToolsDuplicateWarning: string,
-    requiredToolsEdit: boolean,
-    customEditField: customEditFieldType,
-    toolNumberBtnDisable: toolNumberBtnDisableType,
-    isToleranceTypeCustom: boolean,
-    requiredToolsGridConfig: TipGridConfig<any>,
-    dataLoading: boolean,
-    accountabilityValues: selectType[],
-    critRecord: any,
-    isToolNumberDisable: boolean,
-    isScreenReadOnly: boolean,
-    assetRecordType: string,
-    reToolsEditRowIndex: number,
-    measurementReqDisable: boolean,
-    toleranceControlDisable: boolean,
-    skillLevelElementArrayList: selectType[],
-    skillLevelList: GInspSkillLevel[],
-    classCodeElementArrayList: selectType[],
-    classCodeList: GClassCode[],
-    defectLocationList: GDefectLocation[],
-    defectLocationElementArrayList: selectType[],
-    methodList: GSamplePlans[],
-    methodElementArrayList: selectType[],
-    levelList: GSampleLevels[],
-    levelElementArrayList: selectType[],
+    gdtPrimaryList: string[];
+    searchOnAssetType: string;
+    reqToolsDuplicateWarning: string;
+    requiredToolsEdit: boolean;
+    customEditField: customEditFieldType;
+    toolNumberBtnDisable: toolNumberBtnDisableType;
+    isToleranceTypeCustom: boolean;
+    requiredToolsGridConfig: TipGridConfig<any>;
+    dataLoading: boolean;
+    accountabilityValues: selectType[];
+    critRecord: any;
+    isToolNumberDisable: boolean;
+    isScreenReadOnly: boolean;
+    assetRecordType: string;
+    reToolsEditRowIndex: number;
+    measurementReqDisable: boolean;
+    toleranceControlDisable: boolean;
+    skillLevelElementArrayList: selectType[];
+    skillLevelList: GInspSkillLevel[];
+    classCodeElementArrayList: selectType[];
+    classCodeList: GClassCode[];
+    defectLocationList: GDefectLocation[];
+    defectLocationElementArrayList: selectType[];
+    methodList: GSamplePlans[];
+    methodElementArrayList: selectType[];
+    levelList: GSampleLevels[];
+    levelElementArrayList: selectType[];
     aqlDisable !: boolean;
     inspectionLevelDisable !: boolean;
     percentQtyDisable !: boolean;
-    instructionMemoText: string,
-    aqlArrayList: aqlType[],
-    isDataModified: boolean,
+    instructionMemoText: string;
+    aqlArrayList: aqlType[];
+    isDataModified: boolean;
     specMinDisable !: boolean;
     specMaxDisable !: boolean;
     bilateralToleranceDisable !: boolean;
@@ -100,38 +100,38 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     classificationCodeDesc !: string;
     skillLevelDesc !: string;
     inspectionLevelDesc !: string;
-    okExecute: string,
+    okExecute: string;
     customDataCalcGridData !: any[];
-    customDataCalcGridContainer: string,
-    customDataCalcGridGenericName: string,
-    editCustomDataRow: boolean,
-    customDataCalcGridConfig: any,
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    editCustomDataRow: boolean;
+    customDataCalcGridConfig: any;
     currentCustomGrid !: any;
-    retrievalMethods: retrievalMethodsType[],
-    customDataCaptureView: any,
-    newCustomRowData: any,
-    expanded: boolean,
-    ipCommonCriteriaHistoryList: IpCommCritHist[],
-    ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    auditTrailAttachmentSettings: TipAttachmentSettings,
-    currentCommCritHistRecord: IpCommCritHist,
-    ipCritInst: string,
-    htmlEditor: dxHtmlEditor,
+    retrievalMethods: retrievalMethodsType[];
+    customDataCaptureView: any;
+    newCustomRowData: any;
+    expanded: boolean;
+    ipCommonCriteriaHistoryList: IpCommCritHist[];
+    ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    auditTrailAttachmentSettings: TipAttachmentSettings;
+    currentCommCritHistRecord: IpCommCritHist;
+    ipCritInst: string;
+    htmlEditor: dxHtmlEditor;
     searchOnAssetNumber !: boolean;
     searchOnAssetFamily !: boolean;
-    drawRedBorder: boolean,
-    isRequired: boolean,
+    drawRedBorder: boolean;
+    isRequired: boolean;
     qtyTypeList: string[];
 
-    ipCommonCriteriaHistoryListGridContainer: string,
-    ipCommonCriteriaHistoryListGenericName: string,
-    requiredToolsGridContainer: string,
-    requiredToolsGenericName: string,
-    ipCommonCritHistGridHelper: GridHelper,
-    requiredToolsGridHelper: GridHelper,
+    ipCommonCriteriaHistoryListGridContainer: string;
+    ipCommonCriteriaHistoryListGenericName: string;
+    requiredToolsGridContainer: string;
+    requiredToolsGenericName: string;
+    ipCommonCritHistGridHelper: GridHelper;
+    requiredToolsGridHelper: GridHelper;
     customDataCalcGridHelper: GridHelper;
     @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
     @ViewChild('requiredToolsDataGrid') requiredToolsDataGrid: GridComponent;
@@ -863,8 +863,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -881,7 +880,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-    getFieldValue ( fieldName?: string, value?: string, indexField?: string, listOfObjects?: any[] ) {
+    getFieldValue ( fieldName?: string; value?: string, indexField?: string, listOfObjects?: any[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {

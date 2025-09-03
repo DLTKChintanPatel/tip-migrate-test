@@ -22,10 +22,10 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @ViewChild('textAreaElement', { static: false }) textAreaElement: ElementRef;
 
     previousParentWidth : number = 0;
-    inputMaxWidth: number,
-    inputMinWidth: number,
-    testSubject: any,
-    input: any,
+    inputMaxWidth: number;
+    inputMinWidth: number;
+    testSubject: any;
+    input: any;
     observer: ResizeObserver;
 
     constructor() {

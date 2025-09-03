@@ -16,23 +16,23 @@ export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFactoryCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaHumanFactorCategory, CaHumanFactoryCategoryDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CaHumanFactorCategory) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CaHumanFactorCategory,
+    recordEdited: boolean;
+    currentSelectedRecord: CaHumanFactorCategory;
     originalGridData: (CaHumanFactorCategory) [],
-    newRecord: boolean,
-    queryData: CaHumanFactoryCategoryQuery,
-    userData: CaHumanFactoryCategoryQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
+    newRecord: boolean;
+    queryData: CaHumanFactoryCategoryQuery;
+    userData: CaHumanFactoryCategoryQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
     saveDataDisable: boolean;
 
     constructor () {
@@ -54,13 +54,13 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     clear () {
         this.queryData = {
-            active: true,
-            humanFactorCategory: "",
+            active: true;
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.userData = {
-            active: true,
-            humanFactorCategory: "",
+            active: true;
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.recordEdited = false;
@@ -166,13 +166,13 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            humanFactorCategory: "",
+            active: true;
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.userData = {
-            active: true,
-            humanFactorCategory: "",
+            active: true;
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
     }
@@ -180,8 +180,8 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 }
 
 type CaHumanFactoryCategoryQuery = {
-    humanFactorCategory: string,
-    humanFactorCategoryDesc: string,
+    humanFactorCategory: string;
+    humanFactorCategoryDesc: string;
     active: boolean;
     usingChildren?: boolean;
 }

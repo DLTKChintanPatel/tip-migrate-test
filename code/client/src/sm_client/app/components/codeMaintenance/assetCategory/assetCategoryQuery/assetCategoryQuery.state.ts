@@ -6,8 +6,8 @@
 /*
 import {AssetCategoryQuery} from './assetCategoryQuery.component';
 
-  name: "app.codemaintenance.assetcategory.assetcategoryquery",
-  url: "/assetcategoryquery",
+  name: "app.codemaintenance.assetcategory.assetcategoryquery";
+  url: "/assetcategoryquery";
   component: AssetCategoryQuery
 };*/
 

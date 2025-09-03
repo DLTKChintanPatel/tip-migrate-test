@@ -18,33 +18,33 @@ export type AmPassFailCodeDomainEventTypes =  DomainEventTypes;
 })
 
 export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmPfCodes, AmPassFailCodeDomainEventTypes> {
-    active: boolean,
+    active: boolean;
     queryData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         [key: string]: any;
     };
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: any,
-    currentRecordIndex: number,
-    currentRowIndex: any,
-    dataGrid: GridComponent,
-    viewOnly: boolean,
-    gridSettings: any,
-    currentAmPfRecord: any,
-    recordChanged: boolean,
-    notCurBU: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: any;
+    currentRecordIndex: number;
+    currentRowIndex: any;
+    dataGrid: GridComponent;
+    viewOnly: boolean;
+    gridSettings: any;
+    currentAmPfRecord: any;
+    recordChanged: boolean;
+    notCurBU: boolean;
     currentGridResults: (AmPfCodes) [],
-    currentSelectedRecord: AmPfCodes,
+    currentSelectedRecord: AmPfCodes;
     originalGridData: (AmPfCodes) [],
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     statusOptions: { id: string; name: string; }[];
 
     constructor() {
@@ -79,11 +79,11 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
     clear () {
         AP.set(this, {});
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             active: true
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             active: true
         };
         this.recordEdited = false;
@@ -195,11 +195,11 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             active: true
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             active: true
         };
     }

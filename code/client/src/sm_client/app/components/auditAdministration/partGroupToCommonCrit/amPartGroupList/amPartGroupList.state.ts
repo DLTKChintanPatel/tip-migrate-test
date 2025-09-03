@@ -6,8 +6,8 @@
 /*
 import {AmPartGroupList} from './amPartGroupList.component';
 
-  name: "app.ampartgrouptocommonrelation.ampartgrouplist",
-  url: "/ampartgrouplist",
+  name: "app.ampartgrouptocommonrelation.ampartgrouplist";
+  url: "/ampartgrouplist";
   component: AmPartGroupList
 };*/
 

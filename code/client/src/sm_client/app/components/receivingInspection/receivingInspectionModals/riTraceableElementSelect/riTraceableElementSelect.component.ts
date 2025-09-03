@@ -30,20 +30,20 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     parentScope: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riTraceableElementSelectGridContainer: string,
-    riTraceableElementSelectGridGenericName: string,
-    uniqueTraceableElementList: ExtendedRiTransctDTO[],
-    riTraceableSelectGridData: RiTransactDTO[],
-    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>,
-    currentSelectedTraceableElement: RiTransactDTO,
+    riTraceableElementSelectGridContainer: string;
+    riTraceableElementSelectGridGenericName: string;
+    uniqueTraceableElementList: ExtendedRiTransctDTO[];
+    riTraceableSelectGridData: RiTransactDTO[];
+    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>;
+    currentSelectedTraceableElement: RiTransactDTO;
     originalTransactList: RiTransactDTO[];
     @ViewChild('riTraceableElementSelectId') riTraceableElementSelectId: ElementRef;
-    riTraceableElementSelectGridHelper: GridHelper,
-    lotCode: string,
-    dateCode: string,
+    riTraceableElementSelectGridHelper: GridHelper;
+    lotCode: string;
+    dateCode: string;
     lotQty: number;
     riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
     @ViewChild(RISerialNumber) set riSerialNumberInit(element: RISerialNumber) {
@@ -166,7 +166,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            // TODO: Fix hlog usage - $log.debug('onContentReady', e);
+            // TODO: Fix hlog usage - $log.debug('onContentReady'; e);
             e.component.selectRowsByIndexes([0]);
             this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             this.selectionChanged(this.currentSelectedTraceableElement);

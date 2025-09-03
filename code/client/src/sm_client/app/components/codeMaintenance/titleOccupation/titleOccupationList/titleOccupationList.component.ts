@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class TitleOccupationList extends TitleOccupationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    titleOccupationListService: TitleOccupationListService,
-    titleOccupationListGridContainer: string,
-    titleOccupationListGenericName: string,
-    currentTitleOccupationGridResults: any[],
-    domain: TitleOccupationDomain,
-    titleOccupationListGridConfig: TipGridConfig<any>,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    titleOccupationRowData: any,
-    vari: any[],
-    titleOccupationGridHelper: GridHelper,
+    titleOccupationListService: TitleOccupationListService;
+    titleOccupationListGridContainer: string;
+    titleOccupationListGenericName: string;
+    currentTitleOccupationGridResults: any[];
+    domain: TitleOccupationDomain;
+    titleOccupationListGridConfig: TipGridConfig<any>;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    titleOccupationRowData: any;
+    vari: any[];
+    titleOccupationGridHelper: GridHelper;
     titleOccupationGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -123,7 +123,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
             e.component.beginUpdate();
             superOnContentReady(e);
             this.titleOccupationGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.titleOccupationGridDataSource.applyFilterAndSortingChanges(e.component, {

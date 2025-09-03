@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SurveyApprovalList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    surveyApprovalListService: SurveyApprovalListService,
-    domain: SurveyApprovalDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    surveyApprovalListService: SurveyApprovalListService;
+    domain: SurveyApprovalDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GAppClass> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(surveyApprovalListService: SurveyApprovalListService, angularDataService: AngularDataService,
-        surveyApprovalDomain: SurveyApprovalDomain,
+        surveyApprovalDomain: SurveyApprovalDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("surveyApprovalList", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 

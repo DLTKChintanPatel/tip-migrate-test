@@ -20,38 +20,38 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
 	selector: 'tc-mass-datae-ntry',
     templateUrl: './tcMassDataEntry.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule
     ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
-    tcLowerLevelGridContainer: string,
-    tcLowerLevelConfigGenericName: string,
-    snUpperLevelFilter: any,
-    oldSnUpperLevelFilter: any,
-    tcLowerLevelListCanEdit: boolean,
-    tcModifiedLowerLevelList: any[],
-    snLowerLevelEntry: any,
-    tcdomain: TraceableConfigurationDomain,
-    otherFilter: any,
+    tcLowerLevelGridContainer: string;
+    tcLowerLevelConfigGenericName: string;
+    snUpperLevelFilter: any;
+    oldSnUpperLevelFilter: any;
+    tcLowerLevelListCanEdit: boolean;
+    tcModifiedLowerLevelList: any[];
+    snLowerLevelEntry: any;
+    tcdomain: TraceableConfigurationDomain;
+    otherFilter: any;
     tiOnly: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tiMissing: boolean,
-    partNumFilter: string,
-    massEntrytGridDataSource: TipGridDataSource<any>,
-    massEntryGridHelper: GridHelper,
-    userCanEditLower: boolean,
-    mapSource: any,
-    upperLevelFilterElements: any,
-    lowerLevelEntryElements: any,
+    tiMissing: boolean;
+    partNumFilter: string;
+    massEntrytGridDataSource: TipGridDataSource<any>;
+    massEntryGridHelper: GridHelper;
+    userCanEditLower: boolean;
+    mapSource: any;
+    upperLevelFilterElements: any;
+    lowerLevelEntryElements: any;
     isScreenViewOnly: boolean;
   
     lowerRowData: any;
 
-    tcLowerLevelGridConfig: TipGridConfig<any>,
-    upperLevelAttachSettings: any,
+    tcLowerLevelGridConfig: TipGridConfig<any>;
+    upperLevelAttachSettings: any;
     lowerLevelAttachSettings: any;
   
     constructor(public tcMassDataEntryService: MassEntryDataService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, private router: Router) {
@@ -503,7 +503,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
             this.massEntrytGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.massEntrytGridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -766,7 +766,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if (row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn) {
-                    this.tcModifiedLowerLevelList.splice(i, 1, row);
+                    this.tcModifiedLowerLevelList.splice(i; 1, row);
                     return;
                 }
             }

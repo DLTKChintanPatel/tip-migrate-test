@@ -66,32 +66,32 @@ type ProcessReportOption = {
     ]    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    nextTaskAfterApprovalGroupFindFormClickOk: string,
-    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[],
-    apqProcessReportTypeList: ApqProcessReport[],
-    apqTypeSelect: ApqType,
-    processReport: ProcessReportOption,
-    reportTypeList: string[],
-    reportTypeDisable: boolean,
-    printRelAttachDisable: boolean,
-    taskPlanningDisable: boolean,
-    apqProcessReport: ApqProcessReport,
-    requireGroupForProcess: boolean,
-    documentReversalApqStatus: string,
-    documentReversalComment: string,
-    documentReversalAskComments: boolean,
-    reassignmentSupplier: string,
-    reassignmentSiteCode: string,
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[];
+    apqProcessReportTypeList: ApqProcessReport[];
+    apqTypeSelect: ApqType;
+    processReport: ProcessReportOption;
+    reportTypeList: string[];
+    reportTypeDisable: boolean;
+    printRelAttachDisable: boolean;
+    taskPlanningDisable: boolean;
+    apqProcessReport: ApqProcessReport;
+    requireGroupForProcess: boolean;
+    documentReversalApqStatus: string;
+    documentReversalComment: string;
+    documentReversalAskComments: boolean;
+    reassignmentSupplier: string;
+    reassignmentSiteCode: string;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     apqTaskPlanGridData: ApqTaskPlan[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild('apqTypeGrid') apqTypeGrid: GridComponent;
-    apqTypeListGridContainer: string,
-    apqTypeListConfigGenericName: string,
-    apqTypeListGridConfig: TipGridConfig<ApqType>,
-    apqTypeListGridData: ApqType[],
+    apqTypeListGridContainer: string;
+    apqTypeListConfigGenericName: string;
+    apqTypeListGridConfig: TipGridConfig<ApqType>;
+    apqTypeListGridData: ApqType[];
     apqTypeListGridHelper: GridHelper;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;
@@ -167,7 +167,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     drilldownAssignedTo() {
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getApqRecord().apqWhoResp,
                     businessUnit: this.userData.businessUnit
                 });
@@ -180,7 +180,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         }
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getApqRecord().whoModified,
                     businessUnit: this.userData.businessUnit
                 });
@@ -619,8 +619,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
-                        approvalOnly: false,
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP";
+                        approvalOnly: false;
                         supplierRestObj
                     }
                     this.reassignFindForm
@@ -806,8 +806,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.reassignmentSiteCode = apqRecord.siteCode; 
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "APQ",
-                        parentType: apqType,
+                        fromModule: "APQ";
+                        parentType: apqType;
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
 

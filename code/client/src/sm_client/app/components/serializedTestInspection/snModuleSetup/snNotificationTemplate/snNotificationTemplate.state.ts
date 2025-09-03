@@ -7,8 +7,8 @@
 'use strict';
 import { SnNotificationTemplate } from "./snNotificationTemplate.component";
 
-  name: "app.snnotificationtemplate",
-  url: "/snnotificationtemplate",
+  name: "app.snnotificationtemplate";
+  url: "/snnotificationtemplate";
   component: SnNotificationTemplate
 };*/
 

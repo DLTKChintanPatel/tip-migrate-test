@@ -31,8 +31,8 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         location?: boolean;
         partNumber?: boolean;
     } = {};
-    domain: CaReportsDomain,
-    record: QueryValues,
+    domain: CaReportsDomain;
+    record: QueryValues;
     partNumberMRUValues: string[];
 
     locationFindFormComponent: LocationFindFormComponent;

@@ -7,8 +7,8 @@ import { NavigationService } from "../../../../services/navigation.service";
 /*
 import { ByPartNumber } from "./byPartNumber.component";
 
-    name: 'app.suppliermanagement.viewmonthlyresults.bypartnumber',
-    url: '/bypartnumber',
+    name: 'app.suppliermanagement.viewmonthlyresults.bypartnumber';
+    url: '/bypartnumber';
     component: ByPartNumber
 }*/
 

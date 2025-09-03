@@ -34,15 +34,15 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
-	caRecordRec: ExtendedCaRecord,
-	caActionHistoryGridContainer: string,
-	caActionHistoryGenericName: string,
-	caActionHistoryData: CaAging[],
-	caActionHistoryGridConfig: TipGridConfig<CaAging>,
-	selectedActionHistory: CaAging,
-	latestActionHistoryRecord: CaAging,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
+	caRecordRec: ExtendedCaRecord;
+	caActionHistoryGridContainer: string;
+	caActionHistoryGenericName: string;
+	caActionHistoryData: CaAging[];
+	caActionHistoryGridConfig: TipGridConfig<CaAging>;
+	selectedActionHistory: CaAging;
+	latestActionHistoryRecord: CaAging;
 	canEditActionHistory: boolean = false;
 	screenIsViewOnly: boolean = true;
 

@@ -76,28 +76,28 @@ export interface CaTypeRelations extends BaseDTO {
 }
 
 export type LinkedCaRecordCreateParams = {
-	loginId: string,
-	isCaCreating: boolean,
-	isCaUpdating: boolean,
-	isCaDeleting: boolean,
-	userAcceptedAllWarnings: boolean,
-	businessUnit: string,
-	correct: ExtendedCaRecord,
-	followupText: string,
-	effectivenessText: string,
-	dateExtendedComments: string,
-	modLinkNum: string,
-	screenName: string,
-	moduleSn: number,
-	fromModule: string,
+	loginId: string;
+	isCaCreating: boolean;
+	isCaUpdating: boolean;
+	isCaDeleting: boolean;
+	userAcceptedAllWarnings: boolean;
+	businessUnit: string;
+	correct: ExtendedCaRecord;
+	followupText: string;
+	effectivenessText: string;
+	dateExtendedComments: string;
+	modLinkNum: string;
+	screenName: string;
+	moduleSn: number;
+	fromModule: string;
 	customElementsData: NcCustomData[];
 }
 
 export type LinkedCaRecordCreateDataInfo = {
-	caRecordParams: LinkedCaRecordCreateParams,
-	parentLines: LinkedCaCreationLineLetterType[],
-	selectedLetters: LinkedCaCreationLineLetterType[],
-	letterFieldName: string,
+	caRecordParams: LinkedCaRecordCreateParams;
+	parentLines: LinkedCaCreationLineLetterType[];
+	selectedLetters: LinkedCaCreationLineLetterType[];
+	letterFieldName: string;
 	parentRecord: LinkedCaCreationParentRecordType;
 };
 
@@ -124,23 +124,23 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
-	userData: UserData,
+	userData: UserData;
 	caTypeDiscrepancyLoaded: boolean = false;
-	discrepancyAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
-	params: LinkedCaCreationParams,
-	lettersForCreateCAListData: LinkedCaCreationLineLetterType[],
-	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>,
-	selectedLetters: LinkedCaCreationLineLetterType[],
-	caTypeListGridData: CaType[],
-	customElements: CustomElementDTO[],
-	customDataDivArray: number[],
-	customElementsData: NcCustomData[],
-	attachmentGrp: number,
-	discrepSourceMtsn: number,
-	descriptionText: string,
-	discrepSourceModule: string,
-	caTypeListGridConfig: TipGridConfig<CaType>,
+	discrepancyAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
+	params: LinkedCaCreationParams;
+	lettersForCreateCAListData: LinkedCaCreationLineLetterType[];
+	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>;
+	selectedLetters: LinkedCaCreationLineLetterType[];
+	caTypeListGridData: CaType[];
+	customElements: CustomElementDTO[];
+	customDataDivArray: number[];
+	customElementsData: NcCustomData[];
+	attachmentGrp: number;
+	discrepSourceMtsn: number;
+	descriptionText: string;
+	discrepSourceModule: string;
+	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
 	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, private router: Router) {
@@ -193,7 +193,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 					showModal(this.letterSelectForCa.nativeElement);
 					setTimeout(() => {
 						this.letterDataGrid.getGridInstance().refresh();
-					}, 100);
+					}; 100);
 				} else {
 					this.selectedLetters = this.lettersForCreateCAListData.slice();
 					this.initCA();
@@ -310,8 +310,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		if (this.params.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
 			if (this.params.moduleName == "NC" && this.params.parentRecord.ncsn) {
 				let params: NcCustomDataGetRequestDTO = {
-					"elementId": this.customDataDivArray,
-					"ncsn": this.params.parentRecord.ncsn,
+					"elementId": this.customDataDivArray; "ncsn": this.params.parentRecord.ncsn,
 					"screenName": this.params.screenName,
 					"businessUnit": this.params.parentRecord ? this.params.parentRecord.businessUnit : ""
 				};
@@ -356,7 +355,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			for (let index = 0; index < this.customElementsData.length; index++) {
 				this.attachmentGrp = 0;
 				if (this.customElementsData[index].attachmentGrp > 0) {
-					let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsData[index], this.params.moduleName).then(()=>{
+					let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsData[index]; this.params.moduleName).then(()=>{
 						this.customElementsData[index].attachmentGrp = this.attachmentGrp;
 					});
 					processPromiseList.push(promise);
@@ -459,7 +458,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 						let loadExistingDiscrepancyData = !this.shouldLoadDefaultDiscrepancyData(this.params.parentLines[index]);
 						if (loadExistingDiscrepancyData) {
 							this.attachmentGrp = 0;
-							let promise = this.setAttachmentDataFromOtherModule(this.params.parentLines[index], this.parentModule).then(()=>{
+							let promise = this.setAttachmentDataFromOtherModule(this.params.parentLines[index]; this.parentModule).then(()=>{
 								this.params.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
 							});
 							processPromises.push(promise);

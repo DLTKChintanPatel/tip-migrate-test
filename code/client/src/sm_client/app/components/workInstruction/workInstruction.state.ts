@@ -7,10 +7,10 @@
 'use strict';
 import { WorkInstructionController } from "./workInstruction.component";
 
-  name: "app.workinstruction",
-  url: "/workinstruction",
+  name: "app.workinstruction";
+  url: "/workinstruction";
   component: WorkInstructionController,
-  abstract: true,
+  abstract: true;
   params: {
     accessType: null
   }

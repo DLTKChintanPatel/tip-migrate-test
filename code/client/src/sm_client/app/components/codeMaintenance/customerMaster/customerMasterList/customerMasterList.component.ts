@@ -25,17 +25,17 @@ import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/gri
     ]
 })
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerMasterListService: CustomerMasterListService,
-    domain: CustomerMasterDomain,
+    customerMasterListService: CustomerMasterListService;
+    domain: CustomerMasterDomain;
     gridInfo: CodeMaintenanceGridInfo<GCustomer> = {};
 
-    gridContainer: string,
-    gridGenericName: string,
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GCustomer>,
+    gridContainer: string;
+    gridGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GCustomer>;
     gridDataSource: TipGridDataSource<GCustomer>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    clickTimer: any,
+    clickTimer: any;
     lastRowCLickedId: number;
 
     constructor(customerMasterListService: CustomerMasterListService,
@@ -102,7 +102,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

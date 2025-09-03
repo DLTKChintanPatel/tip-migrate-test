@@ -22,12 +22,12 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
     ],})
 
 export class ViewMonthlyResults extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{
-    viewMonthlyResultsService: ViewMonthlyResultsService,
-    angularDataService: AngularDataService,
-    domain: ViewMonthlyResultsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    viewMonthlyResultsService: ViewMonthlyResultsService;
+    angularDataService: AngularDataService;
+    domain: ViewMonthlyResultsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     userCanEdit: boolean;
 
     constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

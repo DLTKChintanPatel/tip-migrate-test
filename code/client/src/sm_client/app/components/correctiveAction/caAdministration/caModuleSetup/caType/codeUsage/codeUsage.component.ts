@@ -41,22 +41,22 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ]    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
-	caTypeCodeUsageService: CaTypeCodeUsageService,
-	caTypeService: CaTypeService,
-	domain: CaTypeDomain,
-	angularDataService: AngularDataService,
-	navigationService: NavigationService,
-	standardTextGridContainer: string,
-	standardTextGenericName: string,
-	standardTextGridData: GStandardText[],
-	standardTextRowData: GStandardText,
-	standardTextGridConfig: TipGridConfig<any>,
-	userData: UserData,
-	fieldShowingStandardText: string,
-	currentRowIndex: number,
-	vari: any[],
-	standardTextModalValue: string | undefined,
-	standardTextAttachSettings: TipAttachmentSettings,
+	caTypeCodeUsageService: CaTypeCodeUsageService;
+	caTypeService: CaTypeService;
+	domain: CaTypeDomain;
+	angularDataService: AngularDataService;
+	navigationService: NavigationService;
+	standardTextGridContainer: string;
+	standardTextGenericName: string;
+	standardTextGridData: GStandardText[];
+	standardTextRowData: GStandardText;
+	standardTextGridConfig: TipGridConfig<any>;
+	userData: UserData;
+	fieldShowingStandardText: string;
+	currentRowIndex: number;
+	vari: any[];
+	standardTextModalValue: string | undefined;
+	standardTextAttachSettings: TipAttachmentSettings;
 	disStdTextElement: any;
 
 	@ViewChild("standardTextAttachment") standardTextAttachmentBar: TipAttachmentBarComponent;

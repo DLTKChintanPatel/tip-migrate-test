@@ -6,8 +6,8 @@
 /*
 import { IpMainIdentComponent } from "./ipMainIdent.component";
 
-    name: 'app.ipmain.ipmainident',
-    url: '/ipmainident',
+    name: 'app.ipmain.ipmainident';
+    url: '/ipmainident';
     component: IpMainIdentComponent
 }
 

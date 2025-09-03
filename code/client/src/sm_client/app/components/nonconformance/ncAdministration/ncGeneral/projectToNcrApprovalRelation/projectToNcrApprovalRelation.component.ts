@@ -22,11 +22,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ProjectToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProjectToNcrApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

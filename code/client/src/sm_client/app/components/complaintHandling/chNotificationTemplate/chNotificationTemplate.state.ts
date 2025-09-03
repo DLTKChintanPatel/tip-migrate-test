@@ -7,8 +7,8 @@
 'use strict';
 import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 
-  name: "app.chnotificationtemplate",
-  url: "/chnotificationtemplate",
+  name: "app.chnotificationtemplate";
+  url: "/chnotificationtemplate";
   component: ChNotificationTemplate
 };*/
 

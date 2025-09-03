@@ -23,15 +23,15 @@ import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/c
     ]    
   })
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    discrepancyDescFindFormActive: boolean,
-    dispositionDescFindFormActive: boolean,
-    oldDiscrepancyDesc: string,
-    oldDispositionDesc: string,
-    isChangeValid: boolean,
-    preventDispUseIfReworkArray: string[],
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    discrepancyDescFindFormActive: boolean;
+    dispositionDescFindFormActive: boolean;
+    oldDiscrepancyDesc: string;
+    oldDispositionDesc: string;
+    isChangeValid: boolean;
+    preventDispUseIfReworkArray: string[];
     dispositionFindFormActive: boolean;
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindFormComponent: StandardDispositionFindFormComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;

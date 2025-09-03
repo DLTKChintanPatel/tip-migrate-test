@@ -56,25 +56,25 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService,
-    angularDataService: AngularDataService,
-    domain: CaTaskPlanTemplateDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    relationDataEdited: boolean,
-    caTaskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLowerDTO>,
-    caTaskPlanTemplateLowerGridHelper: GridHelper,
-    selectedRelation: CaTaskPlanTemplateLowerDTO,
-    selectedRelationCopy: CaTaskPlanTemplateLowerDTO,
-    currentCaTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[],
-    updatedCaTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[],
-    caTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[],
-    relationNewRecord: boolean,
+    caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;
+    angularDataService: AngularDataService;
+    domain: CaTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    relationDataEdited: boolean;
+    caTaskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLowerDTO>;
+    caTaskPlanTemplateLowerGridHelper: GridHelper;
+    selectedRelation: CaTaskPlanTemplateLowerDTO;
+    selectedRelationCopy: CaTaskPlanTemplateLowerDTO;
+    currentCaTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[];
+    updatedCaTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[];
+    caTaskPlanTemplateRelationGridData: CaTaskPlanTemplateLowerDTO[];
+    relationNewRecord: boolean;
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    caTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    caTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    caTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    caTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     disabledDeleteRelationBtn: boolean = false;
@@ -88,12 +88,12 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("caCodeAttachment") caCodeAttachment: TipAttachmentBarComponent;
     @ViewChild("caTaskCodeHtmlEditor") caCodeHtmlEditorComponent: DxHtmlEditorComponent;
-    caCodeAttachmentSettings: TipAttachmentSettings,
-    memoText: string,
-    record: CaTaskPlanTemplateUpper,
-    readOnly: boolean,
-    gridDataSource: TipGridDataSource<CaTaskPlanTemplateLowerDTO>,
-    multiSelectFormViewFindForm: boolean,
+    caCodeAttachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    record: CaTaskPlanTemplateUpper;
+    readOnly: boolean;
+    gridDataSource: TipGridDataSource<CaTaskPlanTemplateLowerDTO>;
+    multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
     constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -199,14 +199,14 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     getAttachmentSettings() {
         this.caCodeAttachmentSettings = {
             isViewOnly: this.readOnly || this.domain.isRecordEdited(),
-            moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            moduleType: "G";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-            viewingDoc: false,
+            viewingDoc: false;
             whereUsedModule: "CA"
         };
         this.setupAttachBars(this.caCodeAttachmentSettings);
@@ -434,9 +434,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     prepareSaveRequestParams(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = {
-            taskPlanTemplateLowerData: [],
-            templateUlsn: this.domain.currentSelectedRecord.templateUlsn,
-            businessUnit: this.userData.businessUnit,
+            taskPlanTemplateLowerData: [];
+            templateUlsn: this.domain.currentSelectedRecord.templateUlsn;
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         }
         let invalid = false;
@@ -475,7 +475,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            invalid: invalid,
+            invalid: invalid;
             params: params
         }
     }
@@ -779,30 +779,30 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.caCodeAttachment.settings.moduleType,
-                    businessUnit: this.caCodeAttachment.settings.businessUnit,
-                    paramTypeCode: null,
-                    partAssetNum: null,
-                    critTaskSerial: savedRow.correctCode,
-                    attachBarName: "Corrective Action/Preventive Action",
-                    seqSuppNum: null,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.caCodeAttachment.settings.moduleType;
+                    businessUnit: this.caCodeAttachment.settings.businessUnit;
+                    paramTypeCode: null;
+                    partAssetNum: null;
+                    critTaskSerial: savedRow.correctCode;
+                    attachBarName: "Corrective Action/Preventive Action";
+                    seqSuppNum: null;
                     whereUsedModule: "CA"
                 });
             } else if(prevRow && prevRow.attachGrpTaskPlan > 0 && prevRow.attachGrpTaskPlan == savedRow.attachGrpTaskPlan
                 && prevRow.correctCode != savedRow.correctCode) {
                     let req: DmWhereUsedRequestDTO = {
                         dmWhereUsedDTOList: [{
-                            prevAttachGrp: prevRow.attachGrpTaskPlan,
-                            attachmentGrp: savedRow.attachGrpTaskPlan,
-                            moduleType: this.caCodeAttachment.settings.moduleType,
-                            businessUnit: this.caCodeAttachment.settings.businessUnit,
-                            paramTypeCode: null,
-                            partAssetNum: null,
-                            critTaskSerial: savedRow.correctCode,
-                            attachBarName: "Corrective Action/Preventive Action",
-                            seqSuppNum: null   ,
+                            prevAttachGrp: prevRow.attachGrpTaskPlan;
+                            attachmentGrp: savedRow.attachGrpTaskPlan;
+                            moduleType: this.caCodeAttachment.settings.moduleType;
+                            businessUnit: this.caCodeAttachment.settings.businessUnit;
+                            paramTypeCode: null;
+                            partAssetNum: null;
+                            critTaskSerial: savedRow.correctCode;
+                            attachBarName: "Corrective Action/Preventive Action";
+                            seqSuppNum: null   ;
                             whereUsedModule: "CA" 
                         }]
                     }

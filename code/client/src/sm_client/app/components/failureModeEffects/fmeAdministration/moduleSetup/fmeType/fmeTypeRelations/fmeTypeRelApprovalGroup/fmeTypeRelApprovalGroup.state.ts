@@ -6,8 +6,8 @@
 /*
 import { FmeTypeRelApprovalGroupComponent } from './fmeTypeRelApprovalGroup.component';
 
-  name: "app.fmetype.fmetyperelations.fmetyperelapprovalgroup",
-  url: "/fmetyperelapprovalgroup",
+  name: "app.fmetype.fmetyperelations.fmetyperelapprovalgroup";
+  url: "/fmetyperelapprovalgroup";
   component: FmeTypeRelApprovalGroupComponent
 };*/
 

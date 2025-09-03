@@ -44,7 +44,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerNumberMRUValues: string[],
+    customerNumberMRUValues: string[];
     infoDrillDownCustomerType: INFO_DRILLDOWN_TYPE;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;

@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 
-    name: "app.ipglobalparams.ipglobalparamscomments",
-    url: "/ipglobalparamscomments",
+    name: "app.ipglobalparams.ipglobalparamscomments";
+    url: "/ipglobalparamscomments";
     component: IpGlobalParamsComments
   };*/
 

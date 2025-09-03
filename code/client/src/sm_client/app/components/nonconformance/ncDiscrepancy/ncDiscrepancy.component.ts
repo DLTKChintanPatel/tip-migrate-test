@@ -130,8 +130,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-	llBomListGridHelper: GridHelper,
-	popUp75PnGridHelper: GridHelper,
+	llBomListGridHelper: GridHelper;
+	popUp75PnGridHelper: GridHelper;
 	ncTraceableHistoryGridHelper: GridHelper;
     @ViewChild("standardDispoAttach") standardDispoAttach: TipAttachmentBarComponent;
     @ViewChild("causeAttachment") causeAttachment: TipAttachmentBarComponent;
@@ -172,26 +172,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     stateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-	screenPermNew: boolean,
-	screenPermSpr: boolean,
-	screenPermWpd: boolean,
-	screenPermWca: boolean,
-	screenPermWd: boolean,
-	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    stateParams: any;
+	screenPermNew: boolean;
+	screenPermSpr: boolean;
+	screenPermWpd: boolean;
+	screenPermWca: boolean;
+	screenPermWd: boolean;
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
 	traceGridContainer: string = 'traceGridContainer';
 	assignGridContainer: string = 'assignGridContainer';
 	loginIdContainer: string = 'loginIdContainer';
-	popUp75SerialNumContainer: string,
-	popUp75SerialNumList: NcSerialMaster[],
-	popUp75SerialNumGridConfig: TipGridConfig<NcSerialMaster>,
-	popUp75PnContainer: string,
-	popUp75PnGenericName: string,
-	ncTraceableHistoryGridContainer: string,
-	ncTraceableHistoryGenericName: string,
+	popUp75SerialNumContainer: string;
+	popUp75SerialNumList: NcSerialMaster[];
+	popUp75SerialNumGridConfig: TipGridConfig<NcSerialMaster>;
+	popUp75PnContainer: string;
+	popUp75PnGenericName: string;
+	ncTraceableHistoryGridContainer: string;
+	ncTraceableHistoryGenericName: string;
 	serialAssignGridData: NcSerialDiscrepancy[] = [];
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": -1, "letterHighest": ""};
 	selectLlBom: () => void,
@@ -200,7 +200,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	taskPlanHide: boolean = false,
 	processClick: boolean = false,
 	creatingNC: boolean = false,
-	currentNumber: number,
+	currentNumber: number;
 	caChanged: Set<number> = new Set(),
 	textLoadedSet: Set<number> = new Set(),
 	investTextLoadedSet: Set<number> = new Set(),
@@ -211,12 +211,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	traceGridData: NcSerialDiscrepancy[] = [],
 	assignGridData: NcSerialDiscrepancy[] = [],
 	divIdIndex: number = 1,
-	discrepancyAttachSettings: TipAttachmentSettings,
-	standardDispoAttachSettings: TipAttachmentSettings,
-	investigationAttachSettings: TipAttachmentSettings,
-	causeAttachmentSettings: TipAttachmentSettings,
-	caAttachmentSettings: TipAttachmentSettings,
-	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
+	discrepancyAttachSettings: TipAttachmentSettings;
+	standardDispoAttachSettings: TipAttachmentSettings;
+	investigationAttachSettings: TipAttachmentSettings;
+	causeAttachmentSettings: TipAttachmentSettings;
+	caAttachmentSettings: TipAttachmentSettings;
+	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
 	isQtyReadOnly: boolean = false,
@@ -226,97 +226,97 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 		"dataSource": this,
 		"bindValue": "standardDispoModalValue"
 	};
-	serialAssignGridConfig: TipGridConfig<NcSerialDiscrepancy>,
+	serialAssignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
 	acceptedWarning: boolean = false;
-	dataLoading: boolean,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsSubAssyView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsChildView: TipUiSortableOptions,
-	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[],
-	isStatusViewOnly: boolean,
+	dataLoading: boolean;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsSubAssyView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsChildView: TipUiSortableOptions;
+	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
+	isStatusViewOnly: boolean;
 	generalView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 	subAssyView: TipQaUiElement[] = [];
     childView: TipQaUiElement[] = [];
-    inactiveDefectCode: GDefectCodes,
-    ncLineItemOrig: NcLineItem,
-    userCanEdit: boolean,
-    isNcNonTraceable: boolean,
-    currentLineIndex: number,
-    llBomListGridConfig: TipGridConfig<SnBomLower>,
-    llBomListGridData: SnBomLower[],
-    onProcess: boolean,
-    origIdx: number,
-    showOverWriteTaskPlan: boolean,
-    checkForTaskPlan: boolean,
-    llBomModalOkEnabled: boolean,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    assignToTemp: string,
-    autoAssignSerial: boolean,
-    causeCommentsModel: string,
-    caCommentsModel: string,
-    traceGridConfig: TipGridConfig<NcSerialDiscrepancy>,
-    assignGridConfig: TipGridConfig<NcSerialDiscrepancy>,
-    isPopup75ModalReadOnly: boolean,
-    serialsMovedToAssignedList: NcSerialDiscrepancy[],
-    serialsMovedToUnAssignedList: NcSerialDiscrepancy[],
-    origAssignGridData: NcSerialDiscrepancy[],
-    origTraceGridData: NcSerialDiscrepancy[],
-    qtyError: boolean,
+    inactiveDefectCode: GDefectCodes;
+    ncLineItemOrig: NcLineItem;
+    userCanEdit: boolean;
+    isNcNonTraceable: boolean;
+    currentLineIndex: number;
+    llBomListGridConfig: TipGridConfig<SnBomLower>;
+    llBomListGridData: SnBomLower[];
+    onProcess: boolean;
+    origIdx: number;
+    showOverWriteTaskPlan: boolean;
+    checkForTaskPlan: boolean;
+    llBomModalOkEnabled: boolean;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    assignToTemp: string;
+    autoAssignSerial: boolean;
+    causeCommentsModel: string;
+    caCommentsModel: string;
+    traceGridConfig: TipGridConfig<NcSerialDiscrepancy>;
+    assignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
+    isPopup75ModalReadOnly: boolean;
+    serialsMovedToAssignedList: NcSerialDiscrepancy[];
+    serialsMovedToUnAssignedList: NcSerialDiscrepancy[];
+    origAssignGridData: NcSerialDiscrepancy[];
+    origTraceGridData: NcSerialDiscrepancy[];
+    qtyError: boolean;
     saveCancelQtyDisable: boolean = true;
-    moveData: NcSerialDiscrepancy[],
-    ncSerialDispList: NcSerialDisp[],
-    moveDataTransSn: number[],
-    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[],
-    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[],
-    originalSerialAssignGridData: NcSerialDiscrepancy[],
-    standardDispoGridData: StandardDispDTO[],
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>,
-    zoomElement: TipQaUiElement,
-    standardDispoModalValue: string,
-	standardDispAttachTemplate: number,
-    continueWithoutSaving: boolean,
-    isFromPopup75: boolean,
-    popup75ObjHeader: NcTracePopupHeader,
-    popup75Obj: Popup75InfoObjDTO,
-    popUp75PnList: NcTracePopupDetailInfoDTO[],
-    popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>,
-    gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[],
-    oldRecord: NcTracePopupDetailInfoDTO,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    newRec: number,
-    selectedRelationIndex: number,
-    selectedRelation: NcTracePopupDetailInfoDTO,
-    selectedRelationCopy: NcTracePopupDetailInfoDTO,
-    gridKey: NcTracePopupDetailInfoDTO,
-    ncTraceableHistoryFilterPart: boolean,
-    ncTraceableHistoryFilterDisp: boolean,
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateLowerGridContainer: string,
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
-    screenPerm: boolean,
-    taskTemplateModalOpened: boolean,
-    forceProcessChildNc: boolean,
-    ncTraceableHistoryData: NcTraceableHistObj[],
-    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>,
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
-    ncTaskTemplateCodeText: string,
-    ncTaskPlanGridData: NcTaskPlanExtended[],
-    thisContext: NcDiscrepancyComponent,
-    isCreateApprovalGroup: boolean,
-    splittedWarningMsgs: string[],
-    prevCauseAttachGrp: number,
-    prevCaAttachGrp: number,
-    ncLineItemCauseCodesList: GCauseCodesExtended[],
+    moveData: NcSerialDiscrepancy[];
+    ncSerialDispList: NcSerialDisp[];
+    moveDataTransSn: number[];
+    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[];
+    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[];
+    originalSerialAssignGridData: NcSerialDiscrepancy[];
+    standardDispoGridData: StandardDispDTO[];
+    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
+    zoomElement: TipQaUiElement;
+    standardDispoModalValue: string;
+	standardDispAttachTemplate: number;
+    continueWithoutSaving: boolean;
+    isFromPopup75: boolean;
+    popup75ObjHeader: NcTracePopupHeader;
+    popup75Obj: Popup75InfoObjDTO;
+    popUp75PnList: NcTracePopupDetailInfoDTO[];
+    popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>;
+    gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[];
+    oldRecord: NcTracePopupDetailInfoDTO;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    newRec: number;
+    selectedRelationIndex: number;
+    selectedRelation: NcTracePopupDetailInfoDTO;
+    selectedRelationCopy: NcTracePopupDetailInfoDTO;
+    gridKey: NcTracePopupDetailInfoDTO;
+    ncTraceableHistoryFilterPart: boolean;
+    ncTraceableHistoryFilterDisp: boolean;
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateLowerGridContainer: string;
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
+    screenPerm: boolean;
+    taskTemplateModalOpened: boolean;
+    forceProcessChildNc: boolean;
+    ncTraceableHistoryData: NcTraceableHistObj[];
+    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
+    ncTaskTemplateCodeText: string;
+    ncTaskPlanGridData: NcTaskPlanExtended[];
+    thisContext: NcDiscrepancyComponent;
+    isCreateApprovalGroup: boolean;
+    splittedWarningMsgs: string[];
+    prevCauseAttachGrp: number;
+    prevCaAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, private router: Router) {
@@ -499,7 +499,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.oldCaValues.clear();
         if (this.ncData && this.ncData.nclines) {
             for (let i = 0; i < this.ncData.nclines.length; i++) {
-                this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                this.oldCaValues.set(i; this.ncData.nclines[i].canumber);
                 this.ncData.nclines[i].isTextRevised = 'F';
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
@@ -724,8 +724,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 	drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncLineItem.loginid,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncLineItem.loginid;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -1387,7 +1387,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     defectLocationData.push(lodash.cloneDeep(obj));
                 }
                 this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
-                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                this.ncLineItem.ncDefectLocations.sort((a; b) => (a.name > b.name) ? 1 : -1);
                 obj.name = obj.id = "";
                 this.ncLineItem.ncDefectLocations.unshift(obj);
             }
@@ -1452,7 +1452,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1796,7 +1796,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.origIdx = this.currentLetterScope.currentNumber;
         let promise1 = this.preloadAllMemos();
         let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve; reject) => {
             Promise.all([promise1, promise2]).then(() => {
                 this.validateNclinesRequired(0, onProcess).then(() => {
                     resolve("");
@@ -2062,7 +2062,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 //The commented out EPSILON line was part of the original code as well.
                 // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
                 if ( parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6)) ) {
-                    this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH"; this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject("qty not valid");
                 } else {
                     resolve("");
@@ -2126,7 +2126,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     for (let i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
-                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt,blank&gt;", 'g'), "<blank>");
+                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt; blank&gt;", 'g'), "<blank>");
                         }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
@@ -2196,7 +2196,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.caChanged.clear();
                                         this.oldCaValues.clear();
                                         for (let i = 0; i < this.ncData.nclines.length; i++) {
-                                            this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                                            this.oldCaValues.set(i; this.ncData.nclines[i].canumber);
                                         }
                                         this.dataLoading = true;
                                         this.textLoadedSet.clear();
@@ -2457,9 +2457,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            fromModule: "NC_APPROVALS";
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {
@@ -2845,7 +2845,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     updateViews(): void {
-        this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        this.ncLineItemOrig = jQuery.extend(true; {}, this.ncLineItem);
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
@@ -2862,7 +2862,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     updateMemosTextForLetter(): void {
         for (let i = 0; i < this.ncData.nclines.length; i++) {
             if (this.ncData.nclines[i].isTextRevised == 'T') {
-                this.domain.setMemoText(this.ncData.nclines[i].nclineMtsn, this.ncData.nclines[i].ncDesc);
+                this.domain.setMemoText(this.ncData.nclines[i].nclineMtsn; this.ncData.nclines[i].ncDesc);
             }
             if (this.ncData.nclines[i].isInvestTextRevised == 'T') {
                 this.domain.setMemoText(this.ncData.nclines[i].investigationMtsn, this.ncData.nclines[i].ncInvestigation);
@@ -3012,7 +3012,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus: boolean): void {
-        this.setIsStatusViewOnly(true, canEditThisStatus);
+        this.setIsStatusViewOnly(true; canEditThisStatus);
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
@@ -3398,7 +3398,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (!listNullOrEmpty(this.ncSerialDispList) && !listNullOrEmpty(this.moveData)) {
             for (let k = 0; k < this.ncSerialDispList.length; k++) {
                 if (this.moveDataTransSn.includes(this.ncSerialDispList[k].ncTransactSn)) {
-                    this.tipSharedService.messageDialogBoxService.show("TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER"; this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
@@ -3578,7 +3578,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated; then don't update programetically. Let user update it.
                 this.ncLineItem.defectQty = quantity;
             }
         }
@@ -4371,7 +4371,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     validateQtyForSaving(): boolean {
         for (let i = 0; i < this.serialAssignGridData.length; i++) {
             if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO; this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
                 this.saveCancelQtyDisable = true;
                 return false;
@@ -5492,8 +5492,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         for (let i = 0; i < selectedRows.length; i++) {
             let taskObject: NcTaskPlanExtended = {
-                "index": 0,
-                "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
+                "index": 0; "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
                 "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
                 "attachGrpResult": 0,
                 "businessUnit": this.userData.businessUnit,
@@ -5568,7 +5567,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
-                        //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                        //Database handles taskComplete and inspectComplete as strings; but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                         taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
 
                         taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
@@ -5771,31 +5770,31 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: discrepancyAttachment.settings.moduleType,
-                    businessUnit: discrepancyAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    moduleType: discrepancyAttachment.settings.moduleType;
+                    businessUnit: discrepancyAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
+                    critTaskSerial: null;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Nonconformance Description"
                 };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                    attachmentGrp: savedLine.attachmentGrp ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: investigationAttachment.settings.moduleType,
-                    businessUnit: investigationAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    moduleType: investigationAttachment.settings.moduleType;
+                    businessUnit: investigationAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
+                    critTaskSerial: null;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Discrepancy Investigation"
                 };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
-                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0;
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
@@ -5807,9 +5806,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList = [];
         for (let savedRow of ncTaskPlanGridData) {
             this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType: this.ncTaskTemplateCodeAttach.settings.moduleType,
+                prevAttachGrp: 0;
+                attachmentGrp: savedRow.attachGrpTaskPlan;
+                moduleType: this.ncTaskTemplateCodeAttach.settings.moduleType;
                 businessUnit: this.ncTaskTemplateCodeAttach.settings.businessUnit
             });
         }

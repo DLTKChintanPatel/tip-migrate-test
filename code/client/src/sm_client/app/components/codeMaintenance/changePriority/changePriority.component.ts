@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChangePriority extends BaseComponentController implements OnInit, OnDestroy{
-    changePriorityService: ChangePriorityService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ChangePriorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    changePriorityService: ChangePriorityService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ChangePriorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

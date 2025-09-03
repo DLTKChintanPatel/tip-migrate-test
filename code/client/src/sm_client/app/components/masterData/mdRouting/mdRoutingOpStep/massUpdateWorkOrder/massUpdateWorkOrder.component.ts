@@ -22,7 +22,7 @@ let parentScope = {};
 @Component({
     selector: 'sfe-routing-mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -31,28 +31,28 @@ let parentScope = {};
         TipAttachmentBarComponent
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
-    angularDataService: AngularDataService,
-    userData: any,
-    vari: any,
-    messageDialogBoxService: any,
-    tipSharedService: TipSharedService,
-    upperGridContainer: string,
-    lowerGridContainer: string,
-    specificInstruction: any,
-    routeCode: any,
-    showWarningMessageFirst: boolean,
-    currentStep: any,
-    currentWorkOrder: any,
-    instructionData: SFEInstructionDataResponseDTO ,
-    enums: Enums,
-    specificInstructionText: string ,
-    attachmentSettings: any,
-    stepOrderAttachmentSettings: any,
-    upperGridData: any[],
-    applyOnce: boolean,
-    upperGridConfig: TipGridConfig<any>,
-    lowerGridData: any[],
-    lowerGridConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService;
+    userData: any;
+    vari: any;
+    messageDialogBoxService: any;
+    tipSharedService: TipSharedService;
+    upperGridContainer: string;
+    lowerGridContainer: string;
+    specificInstruction: any;
+    routeCode: any;
+    showWarningMessageFirst: boolean;
+    currentStep: any;
+    currentWorkOrder: any;
+    instructionData: SFEInstructionDataResponseDTO ;
+    enums: Enums;
+    specificInstructionText: string ;
+    attachmentSettings: any;
+    stepOrderAttachmentSettings: any;
+    upperGridData: any[];
+    applyOnce: boolean;
+    upperGridConfig: TipGridConfig<any>;
+    lowerGridData: any[];
+    lowerGridConfig: TipGridConfig<any>;
     upperToLowerMap: {};
     mtsnToHtmlMap: {};
     currentStepSn: any;
@@ -60,7 +60,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     @ViewChild('lowerGridComponent') lowerGridComponent: GridComponent;
     @ViewChild('specificInstructionMassUpdateWorkOrderContainer') specificInstructionMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
     @ViewChild('notesMassUpdateWorkOrderContainer') notesMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
-    stepOrderNoteText: string,
+    stepOrderNoteText: string;
     newRouteCodeRev: any;
 
     constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){

@@ -30,8 +30,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         TipAttachmentBarComponent
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
-    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
@@ -83,7 +83,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     getToolFamilyList() {
         let params: GtToolFamilyRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             rstatus: "A"
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {

@@ -6,8 +6,8 @@
 /*
 import { FaiQueryComponent } from "./faiQuery.component";
 
-    name: 'app.fai.faiquery',
-    url: '/faiquery',
+    name: 'app.fai.faiquery';
+    url: '/faiquery';
     component: FaiQueryComponent
 }*/
 

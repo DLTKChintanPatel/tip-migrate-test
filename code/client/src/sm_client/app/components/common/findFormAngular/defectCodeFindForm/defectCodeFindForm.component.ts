@@ -32,14 +32,14 @@ export class DefectCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DefectCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    appliesToNcDisabled: boolean,
-    appliesToChDisabled: boolean,
-    appliesToIpDisabled: boolean,
-    appliesToSnDisabled: boolean,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    appliesToNcDisabled: boolean;
+    appliesToChDisabled: boolean;
+    appliesToIpDisabled: boolean;
+    appliesToSnDisabled: boolean;
     gridInfo: FindFormGridInfo<GDefectCodes> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

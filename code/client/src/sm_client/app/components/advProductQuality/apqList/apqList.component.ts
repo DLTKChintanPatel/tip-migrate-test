@@ -31,21 +31,21 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
     
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
-    passedQuery: any,
-    apqListGridContainer: string,
-    apqListGenericName: string,
-    firstLoad: boolean,
-    apqListGridData: ApqListResultDTO[],
-    apqMapSource: DataSource,
-    filter: any,
-    sortOptions: any,
-    autoload: boolean,
+    passedQuery: any;
+    apqListGridContainer: string;
+    apqListGenericName: string;
+    firstLoad: boolean;
+    apqListGridData: ApqListResultDTO[];
+    apqMapSource: DataSource;
+    filter: any;
+    sortOptions: any;
+    autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;}
-    queryArg: QueryBuilderConfig,
-    apqListGridConfig: TipGridConfig<ApqListResultDTO>,
-    apqListGridHelper: GridHelper,
-    lastRowCLickedId: number,
-    clickTimer: any,
+    queryArg: QueryBuilderConfig;
+    apqListGridConfig: TipGridConfig<ApqListResultDTO>;
+    apqListGridHelper: GridHelper;
+    lastRowCLickedId: number;
+    clickTimer: any;
     pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
@@ -344,8 +344,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
             let column: TipGridColumn = {
-                "name": name,
-                "alignment": 'center',
+                "name": name; "alignment": 'center',
                 "dataField": field,
                 "caption": display
             };
@@ -370,7 +369,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
+                dataGrid.columnOption(index; 'dataField', field);
             }
         }
         dataGrid.endUpdate();

@@ -30,16 +30,16 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
-   ipGlobalParamsHistoryService: IpGlobalParamsHistoryService,
-   domain: IpGlobalParamsDomain,
-   ipGlobalParamsHistoryGridContainer: string,
-   ipGlobalParamsHistoryGenericName: string,
-   ipGlobalParamsHistory: IpSetup[],
-   firstLoad: boolean,
-   ipGlobalParamsHistGridHelper: GridHelper,
-   ipGlobalParamsHistGridConfig: TipGridConfig<IpSetup>,
-   sortOptions: any[],
-   filter: any,
+   ipGlobalParamsHistoryService: IpGlobalParamsHistoryService;
+   domain: IpGlobalParamsDomain;
+   ipGlobalParamsHistoryGridContainer: string;
+   ipGlobalParamsHistoryGenericName: string;
+   ipGlobalParamsHistory: IpSetup[];
+   firstLoad: boolean;
+   ipGlobalParamsHistGridHelper: GridHelper;
+   ipGlobalParamsHistGridConfig: TipGridConfig<IpSetup>;
+   sortOptions: any[];
+   filter: any;
    mapSource: DataSource;
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;

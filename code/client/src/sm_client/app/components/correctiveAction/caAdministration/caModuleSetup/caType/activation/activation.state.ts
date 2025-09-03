@@ -6,8 +6,8 @@
 /*
 import { CaTypeActivation } from "./activation.component";
 
-  name: "app.catype.activation",
-  url: "/activation",
+  name: "app.catype.activation";
+  url: "/activation";
   component: CaTypeActivation
 };*/
 

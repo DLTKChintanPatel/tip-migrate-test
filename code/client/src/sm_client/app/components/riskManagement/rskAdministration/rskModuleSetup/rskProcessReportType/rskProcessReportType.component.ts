@@ -25,14 +25,14 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ]    
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
-    rskProcessReportTypeService: RskProcessReportTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RskProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    rskProcessReportTypeService: RskProcessReportTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    booleanFields: string[],
+    booleanFields: string[];
 
     constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,

@@ -12,7 +12,7 @@ import * as lodash from 'lodash';
 @Component({
     selector: 'configuration-interface',
     templateUrl: './configurationInterface.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,

@@ -14,20 +14,20 @@ export type StandardDispositionDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class StandardDispositionDomain extends EventQueueService<StandardDispositionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardDisp, StandardDispositionDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GStandardDisp) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GStandardDisp,
+    recordEdited: boolean;
+    currentSelectedRecord: GStandardDisp;
     originalGridData: (GStandardDisp) [],
-    newRecord: boolean,
-    queryData: StandardDispositionQueryData,
-    userData: StandardDispositionQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: StandardDispositionQueryData;
+    userData: StandardDispositionQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

@@ -25,10 +25,10 @@ import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
         FormsModule,
         GridComponent],    })
 export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    serialNumAssignmentsListGridConfig: TipGridConfig<SerialNumberAssignmentsQueryResultObj>,
-    gridDataSource: TipGridDataSource<SerialNumberAssignmentsQueryResultObj>,
+    serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    serialNumAssignmentsListGridConfig: TipGridConfig<SerialNumberAssignmentsQueryResultObj>;
+    gridDataSource: TipGridDataSource<SerialNumberAssignmentsQueryResultObj>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -112,7 +112,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
 
             if (this.domain.serialNumAssignmentsGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -33,11 +33,11 @@ import { CommonModule } from '@angular/common';
     
   })
 export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProjectToNcrApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();

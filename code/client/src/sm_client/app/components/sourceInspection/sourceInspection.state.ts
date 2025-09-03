@@ -6,8 +6,8 @@
 /*
 import { SourceInspectionComponent } from "./sourceInspection.component";
 
-  name: "app.sourceinspection",
-  url: "/sourceinspection",
+  name: "app.sourceinspection";
+  url: "/sourceinspection";
   component: SourceInspectionComponent,
   abstract: true
 };*/

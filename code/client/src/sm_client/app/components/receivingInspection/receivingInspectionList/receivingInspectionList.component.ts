@@ -57,44 +57,44 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
-    receivingInspectionGridHelper: GridHelper,
-    savedQuery: QueryBuilderQueryType,
-    qfQuery: QueryBuilderQueryType,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    receivingInspectionGridHelper: GridHelper;
+    savedQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    navigationService: NavigationService,
-    passedQuery: any,
-    receivingInspectionGridContainer: string,
-    receivingInspectionGenericName: string,
-    riAssigneeGridContainer: string,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    autoLoad: boolean,
-    receivingInspectionGridConfig: TipGridConfig<any>,
-    mapSource: DataSource,
-    assigneeChanged: boolean,
-    shouldPreventStateChange: boolean,
+    queryArg: QueryBuilderConfig;
+    navigationService: NavigationService;
+    passedQuery: any;
+    receivingInspectionGridContainer: string;
+    receivingInspectionGenericName: string;
+    riAssigneeGridContainer: string;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    autoLoad: boolean;
+    receivingInspectionGridConfig: TipGridConfig<any>;
+    mapSource: DataSource;
+    assigneeChanged: boolean;
+    shouldPreventStateChange: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
-    pivotDataSource: PivotGridDataSource,
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
     filter: any = null,
     sortOptions: any = null,
-    assignee: string,
-    riAssigneeListData: any[],
-    riListGridCustomStore: CustomStore,
+    assignee: string;
+    riAssigneeListData: any[];
+    riListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
   
     @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    selectedAssigneeRows: any[],
-    isFieldsReadOnly: boolean,
-    riAssigneeGridConfig: any,
-    fromModuleScreen: string,
-    parentType: ReceivingInspectionList,
+    selectedAssigneeRows: any[];
+    isFieldsReadOnly: boolean;
+    riAssigneeGridConfig: any;
+    fromModuleScreen: string;
+    parentType: ReceivingInspectionList;
     thisContext: ReceivingInspectionList = this,
     doubleClicked: boolean;
 
@@ -437,7 +437,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 let orig = this.domain.receivingInspectionListData.find( (item) => {
                     return item.riRecordPk == rec.riRecordPk;
                 });
-                if (!lodash.isEqual(rec, orig)) {
+                if (!lodash.isEqual(rec; orig)) {
                     changed.push(rec);
                 }
             });
@@ -722,7 +722,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.riAssigneeGridConfig = this.getAssigneeGridConfig(this);
             showModal(this.massReassign.nativeElement);
         } else {
-            this.messageDialogBoxService.show("SELECT_A_RECORD", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("SELECT_A_RECORD"; this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -747,8 +747,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 }
             }
             let params = {
-                "inspectionList": receiverList,
-                "businessUnit": this.userData.businessUnit
+                "inspectionList": receiverList; "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionListService.reProcessForAutomation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);

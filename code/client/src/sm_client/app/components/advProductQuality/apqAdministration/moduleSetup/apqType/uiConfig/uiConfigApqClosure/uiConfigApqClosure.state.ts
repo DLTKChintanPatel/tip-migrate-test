@@ -6,8 +6,8 @@
 /*
 import { ApqClosureComponent } from 'src/sm_client/app/components/advProductQuality/apqClosure/apqClosure.component';
 
-  name: "app.apqtype.apqtypeuiconfig.apqclosure",
-  url: "/apqclosure",
+  name: "app.apqtype.apqtypeuiconfig.apqclosure";
+  url: "/apqclosure";
   component: ApqClosureComponent
 };*/
 

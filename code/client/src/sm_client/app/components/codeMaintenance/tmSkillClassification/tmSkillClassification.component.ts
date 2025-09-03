@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
-    tmSkillClassificationService: TmSkillClassificationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmSkillClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmSkillClassificationService: TmSkillClassificationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmSkillClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

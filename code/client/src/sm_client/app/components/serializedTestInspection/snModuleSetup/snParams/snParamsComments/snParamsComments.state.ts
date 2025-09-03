@@ -6,8 +6,8 @@
 /*
 import { SnParamsComments } from "./snParamsComments.component";
 
-  name: "app.snparams.snparamscomments",
-  url: "/snparamscomments",
+  name: "app.snparams.snparamscomments";
+  url: "/snparamscomments";
   component: SnParamsComments
 };*/
 

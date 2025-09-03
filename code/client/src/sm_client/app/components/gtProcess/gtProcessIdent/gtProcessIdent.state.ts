@@ -6,8 +6,8 @@
 /*
 import {GtProcessIdent} from './gtProcessIdent.component';
 
-  name: "app.gtprocess.gtprocessident",
-  url: "/gtprocessident",
+  name: "app.gtprocess.gtprocessident";
+  url: "/gtprocessident";
   component: GtProcessIdent
 };*/
 

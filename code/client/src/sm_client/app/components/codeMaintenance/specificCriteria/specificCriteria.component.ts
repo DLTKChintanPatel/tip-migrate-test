@@ -53,10 +53,10 @@ let inputElem = null;
     ]
 })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: SpecificCriteriaDomain,
-    specificCriteriaService: SpecificCriteriaService,
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: SpecificCriteriaDomain;
+    specificCriteriaService: SpecificCriteriaService;
     navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
@@ -78,24 +78,24 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     @ViewChild('specCritWizDataGrid') specCritWizDataGrid: GridComponent;
     @ViewChild('newSpecCritWizDataGrid') newSpecCritWizDataGrid: GridComponent;
     @ViewChild('prevSpecCritWizDataGrid') prevSpecCritWizDataGrid: GridComponent;
-    findFormTarget: string,
-    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    specCritWizList: IpCriteriaarray,
-    specCritWizListGridConfig: TipGridConfig<IpCriteria>,
-    specCritWizDataGridHelper: GridHelper,
-    newSpecCritWizDataGridHelper: GridHelper,
-    prevSpecCritWizDataGridHelper: GridHelper,
-    newSpecCritGridConfig: TipGridConfig<IpCriteria>,
-    prevSpecCritGridConfig: TipGridConfig<IpCriteria>,
-    selectedCritCopyFromList: IpCriteriaarray,
-    prevSpecCritList: IpCriteriaarray,
-    showError: boolean,
-    uploadedCritRecord: IpCriteria,
+    findFormTarget: string;
+    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specCritWizList: IpCriteriaarray;
+    specCritWizListGridConfig: TipGridConfig<IpCriteria>;
+    specCritWizDataGridHelper: GridHelper;
+    newSpecCritWizDataGridHelper: GridHelper;
+    prevSpecCritWizDataGridHelper: GridHelper;
+    newSpecCritGridConfig: TipGridConfig<IpCriteria>;
+    prevSpecCritGridConfig: TipGridConfig<IpCriteria>;
+    selectedCritCopyFromList: IpCriteriaarray;
+    prevSpecCritList: IpCriteriaarray;
+    showError: boolean;
+    uploadedCritRecord: IpCriteria;
     tabUrlMap: Map<string, string> = new Map();
 
     constructor(specificCriteriaService: SpecificCriteriaService,
@@ -478,7 +478,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
         } else {

@@ -26,15 +26,15 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     ]
 })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService,
-    dataSerice: AngularDataService,
-    domain: SubscriptionIdentifierDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    subscriptionIdentifierMRUValues: any,
-    record: GSubscriptionIdent,
-    newRecord: GSubscriptionIdent,
-    readOnly: boolean,
+    subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
+    dataSerice: AngularDataService;
+    domain: SubscriptionIdentifierDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    subscriptionIdentifierMRUValues: any;
+    record: GSubscriptionIdent;
+    newRecord: GSubscriptionIdent;
+    readOnly: boolean;
     tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
@@ -90,11 +90,11 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         let newSubscriptionIdentifierRecord: GSubscriptionIdent = {
-            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null,
-            tipDefault: "F",
-            subscriptionIdent: null,
-            subscriptionDesc: null,
-            revisedBy: null,
+            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null;
+            tipDefault: "F";
+            subscriptionIdent: null;
+            subscriptionDesc: null;
+            revisedBy: null;
             dateRevised: null
         };
         this.changeRecordTo(newSubscriptionIdentifierRecord);

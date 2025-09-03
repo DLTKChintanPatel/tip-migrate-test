@@ -24,9 +24,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StandardDisposition extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StandardDispositionDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StandardDispositionDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

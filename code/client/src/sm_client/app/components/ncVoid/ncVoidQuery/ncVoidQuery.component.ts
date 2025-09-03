@@ -46,11 +46,11 @@ import { CommonModule } from '@angular/common';
     
   })
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    ncVoidQueryService: NcVoidQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncVoidQueryService: NcVoidQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

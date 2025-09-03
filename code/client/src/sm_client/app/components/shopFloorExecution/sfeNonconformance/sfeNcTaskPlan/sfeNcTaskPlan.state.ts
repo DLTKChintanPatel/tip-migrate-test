@@ -6,8 +6,8 @@
 /*
 import { NcTaskPlanComponent } from "../../../nonconformance/ncTaskPlan/ncTaskPlan.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfenctaskplan',
-  url:  '/sfenctaskplan',
+  name: 'app.shopfloorexecution.sfenonconformance.sfenctaskplan';
+  url:  '/sfenctaskplan';
   component: NcTaskPlanComponent,
   params: {
     "currentLetter":    null,

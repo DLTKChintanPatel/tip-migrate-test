@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitSetupDetailsComponent } from "./businessUnitSetupDetails.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitsetupdetails',
-    url: '/businessunitsetupdetails',
+    name: 'app.accesscontrol.businessunitsetup.businessunitsetupdetails';
+    url: '/businessunitsetupdetails';
     component: BusinessUnitSetupDetailsComponent
 }*/
 

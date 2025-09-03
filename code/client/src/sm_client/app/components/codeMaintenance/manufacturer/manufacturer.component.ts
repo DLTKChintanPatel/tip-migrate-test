@@ -25,12 +25,12 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 })
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerService: ManufacturerService,
-    angularDataService: AngularDataService,
-    domain: ManufacturerDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    manufacturerService: ManufacturerService;
+    angularDataService: AngularDataService;
+    domain: ManufacturerDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -151,7 +151,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                 ...this.domain.currentSelectedRecord;
                 RStatus: reactivate ? 'A' : 'I'
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: false
         };
 

@@ -43,14 +43,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableInventoryFormViewService: ConsumableInventoryFormViewService,
-    angularDataService: AngularDataService,
-    domain: ConsumableInventoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newConsumableInventoryRecord: any,
-    record: any,
-    vari: any[],
+    consumableInventoryFormViewService: ConsumableInventoryFormViewService;
+    angularDataService: AngularDataService;
+    domain: ConsumableInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newConsumableInventoryRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -58,11 +58,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
 
-    stockRoomLocationList: any[],
+    stockRoomLocationList: any[];
     memoLoading: boolean;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean,
+    commentChanged: boolean;
     consumableAttachmentSettings: TipAttachmentSettings;
     constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -149,13 +149,13 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     setAttachmentSettings() {
         this.consumableAttachmentSettings = {
             isViewOnly: !this.canEdit(),
-            moduleType: "GT",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: this.userData.businessUnit,
-            attachmentGrp: this.record ? this.record.attachmentGrp : 0,
+            moduleType: "GT";
+            canInsertAttachment: true;
+            maxAttachmentSize: 0;
+            allowProprietary: false;
+            canShowProprietary: false;
+            businessUnit: this.userData.businessUnit;
+            attachmentGrp: this.record ? this.record.attachmentGrp : 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.consumableAttachmentSettings);
@@ -183,9 +183,9 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType: "GT",
-                rStatus: "A",
-                mtsn: this.record.commentsMtsn,
+                moduleType: "GT";
+                rStatus: "A";
+                mtsn: this.record.commentsMtsn;
                 businessUnit: this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
@@ -268,8 +268,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             this.record.stockRoom = this.userData.gtData.stockRoom;
             let params : GtInventorySaveUpdateRequestDTO = {
                 consumableInventory: lodash.cloneDeep(this.record),
-                comments: this.commentsText,
-                commentsUpdated: this.commentChanged,
+                comments: this.commentsText;
+                commentsUpdated: this.commentChanged;
                 businessUnit: this.userData.businessUnit
             };
             params.consumableInventory.lastActivity = dateToFrmtDate(this.record.lastActivity);

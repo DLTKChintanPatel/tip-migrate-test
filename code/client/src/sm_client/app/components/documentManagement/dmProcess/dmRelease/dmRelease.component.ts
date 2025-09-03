@@ -35,7 +35,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 @Component({
     selector: 'dm-release',
     templateUrl: './dmRelease.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -49,25 +49,25 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
     ]
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string,
-	saveDataDisable: boolean,
-	todayDate: Date | string,
-	processClick: boolean,
-	currentDate: Date | string,
-	notificationEdited: boolean,
-	isStatusViewOnly: boolean,
-	notificationSelectedIndex: number,
-	selectedRelationIndex: number,
-	notificationSelectedData: DmNotifications,
-	commentAttachSettings: TipAttachmentSettings,
-	dmReleaseGridConfig: TipGridConfig<DmNotifications>,
-	dmReleaseGridContainer: string,
-	dmReleaseGridData: DmNotifications[],
+	stateName: string;
+	saveDataDisable: boolean;
+	todayDate: Date | string;
+	processClick: boolean;
+	currentDate: Date | string;
+	notificationEdited: boolean;
+	isStatusViewOnly: boolean;
+	notificationSelectedIndex: number;
+	selectedRelationIndex: number;
+	notificationSelectedData: DmNotifications;
+	commentAttachSettings: TipAttachmentSettings;
+	dmReleaseGridConfig: TipGridConfig<DmNotifications>;
+	dmReleaseGridContainer: string;
+	dmReleaseGridData: DmNotifications[];
 	gridKey: DmNotifications;
 	@ViewChild('dmReleaseGrid') dataGrid: GridComponent;
 	@ViewChild("dmReleaseAttachment") dmReleaseAttachmentComponent: TipAttachmentBarComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    userData: any,
+    userData: any;
     releaseScreenReadOnly: boolean;
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
@@ -412,7 +412,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             let index: number = this.dmReleaseGridData.indexOf(data);
             this.gridKey = this.dmReleaseGridData[index];
 			this.domain.reassignFindFormSettings = {
-				fromModule: "DM_RELEASE",
+				fromModule: "DM_RELEASE";
                 context: this
 			}
 			this.domain.reassignFindForm.loadComponent().then(element => {
@@ -431,8 +431,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     drilldownAssignedTo(fieldValue: string): void {
 		if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
 			this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: fieldValue,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: fieldValue;
 				businessUnit: this.userData.businessUnit
 			});
 		}

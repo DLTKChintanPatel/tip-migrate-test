@@ -29,11 +29,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amEscalationQueryService: AmEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    amEscalationQueryService: AmEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
@@ -69,11 +69,11 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
             return;
         }
         let params: AmEscalationListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            auditType: this.domain.userData.auditTypeQuery,
-            amsn: this.domain.userData.sequenceQuery,
-            fromDate: this.domain.userData.fromQuery,
-            toDate: this.domain.userData.toQuery,
+            businessUnit: this.userData.businessUnit;
+            auditType: this.domain.userData.auditTypeQuery;
+            amsn: this.domain.userData.sequenceQuery;
+            fromDate: this.domain.userData.fromQuery;
+            toDate: this.domain.userData.toQuery;
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap
         };
 

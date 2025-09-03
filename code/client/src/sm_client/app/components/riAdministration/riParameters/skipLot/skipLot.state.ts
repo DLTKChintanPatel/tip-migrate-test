@@ -6,8 +6,8 @@
 /*
 import {SkipLot} from './skipLot.component';
 
-  name: "app.riparameters.skiplot",
-  url: "/skiplot",
+  name: "app.riparameters.skiplot";
+  url: "/skiplot";
   component: SkipLot
 };*/
 

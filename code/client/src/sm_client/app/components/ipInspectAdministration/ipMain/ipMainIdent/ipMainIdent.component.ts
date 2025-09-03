@@ -70,23 +70,23 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 
-    inspectionIdentProcessCodeGridContainer: string,
-    criticalView: TipQaUiElement[],
-    adminDrawerView: any,
-    idSwitch: string,
-    myType: IpType,
-    disableProcessCodeDelete: boolean,
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
+    inspectionIdentProcessCodeGridContainer: string;
+    criticalView: TipQaUiElement[];
+    adminDrawerView: any;
+    idSwitch: string;
+    myType: IpType;
+    disableProcessCodeDelete: boolean;
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
     lookUpCreateElementById:  Map<string|number, TipQaUiElement>;
-    selectedProcessCodeIndex: number,
-    ynSelect: string,
-    ipInspectYesNoMessage: string,
-    workOrderModified: boolean,
-    validData: boolean,
-    element: any,
-    auditTrailWarningMessage: string,
-    processCodeEditing: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
+    selectedProcessCodeIndex: number;
+    ynSelect: string;
+    ipInspectYesNoMessage: string;
+    workOrderModified: boolean;
+    validData: boolean;
+    element: any;
+    auditTrailWarningMessage: string;
+    processCodeEditing: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     lookUpParams: any = {};
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -291,7 +291,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openZoomMemoForm = (e, element: ZoomElementDataType) => {
+    openZoomMemoForm = (e; element: ZoomElementDataType) => {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
@@ -383,9 +383,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         if(self.myType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: self.domain.inspectDetails.ipRec.location,
-                    appliesToIp: 'T',
-                    businessUnit: self.userData.businessUnit,
+                    locateCode: self.domain.inspectDetails.ipRec.location;
+                    appliesToIp: 'T';
+                    businessUnit: self.userData.businessUnit;
                     queryLbu: false
                 }
                 self.ipMainIdentService.getLocationFactoryRelList(params).subscribe(data => {
@@ -828,7 +828,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
         if (add > 0) {
             let warningMessage = this.getVariMessage("DUPLICATE_PROCESS_CODE"); // to do
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let element = {
                 "ipsn": 0,

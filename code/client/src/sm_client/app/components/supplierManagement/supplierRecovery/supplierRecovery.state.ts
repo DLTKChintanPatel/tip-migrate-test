@@ -8,8 +8,8 @@
 
 import { SupplierRecoveryComponent } from "./supplierRecovery.component";
 
-  name: "app.suppliermanagement.supplierrecovery",
-  url: "/supplierrecovery",
+  name: "app.suppliermanagement.supplierrecovery";
+  url: "/supplierrecovery";
   component: SupplierRecoveryComponent
 };
 */

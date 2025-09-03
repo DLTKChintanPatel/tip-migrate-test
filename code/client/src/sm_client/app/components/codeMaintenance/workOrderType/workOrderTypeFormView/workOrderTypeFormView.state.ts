@@ -6,8 +6,8 @@
 /*
 import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
 
-    name: "app.codemaintenance.workordertype.workordertypeformview",
-    url: "/workordertypeformview",
+    name: "app.codemaintenance.workordertype.workordertypeformview";
+    url: "/workordertypeformview";
     component: WorkOrderTypeFormView
 };*/
 

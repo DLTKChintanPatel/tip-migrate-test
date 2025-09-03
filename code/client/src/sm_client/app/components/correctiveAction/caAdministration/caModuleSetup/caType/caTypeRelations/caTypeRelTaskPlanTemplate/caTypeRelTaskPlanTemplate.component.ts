@@ -38,20 +38,20 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeTaskPlanTempRelDTO, CaTypeDomain, CaTypeRelTaskPlanTemplateService> {
 
-    domain: CaTypeDomain,
-    relationService: CaTypeRelTaskPlanTemplateService,
-    selectedRelationIndex: number,
-    selectedRelation: CaTypeTaskPlanTempRelDTO,
-    selectedRelationOriginalData: CaTypeTaskPlanTempRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaTypeTaskPlanTempRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaTypeTaskPlanTempRelDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: CaTypeDomain;
+    relationService: CaTypeRelTaskPlanTemplateService;
+    selectedRelationIndex: number;
+    selectedRelation: CaTypeTaskPlanTempRelDTO;
+    selectedRelationOriginalData: CaTypeTaskPlanTempRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaTypeTaskPlanTempRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaTypeTaskPlanTempRelDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     parentScope: CaTypeRelTaskPlanTemplate;
 
     @ViewChild("caTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
