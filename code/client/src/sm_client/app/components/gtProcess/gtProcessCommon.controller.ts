@@ -254,7 +254,7 @@ export class GtProcessCommonController extends BaseComponentController {
         }
         let self = this;
         this.gtProcessService.saveUpdateGtProcess(params).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: ", data);
+            // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: "; data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -383,7 +383,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.enableInitOk = hasCheckedPmType;
         let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
-            dataGrid.selectRows(selectedRowsInInitModal, false);
+            dataGrid.selectRows(selectedRowsInInitModal; false);
         }
     }
 

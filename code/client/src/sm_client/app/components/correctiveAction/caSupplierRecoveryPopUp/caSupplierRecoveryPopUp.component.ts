@@ -466,8 +466,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     loadSummaryRemarks(): void {
         if (this.caSupplierRecoveryPopupData && this.caSupplierRecoveryPopupData.summaryMtsn > 0) {
             let params = {
-                "moduleType": "CA",
-                "rStatus": "A",
+                "moduleType": "CA"; "rStatus": "A",
                 "mtsn": this.caSupplierRecoveryPopupData.summaryMtsn,
                 "businessUnit": this.caLineItem.businessUnit
             };

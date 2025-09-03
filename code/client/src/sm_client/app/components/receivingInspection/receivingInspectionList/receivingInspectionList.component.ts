@@ -437,7 +437,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 let orig = this.domain.receivingInspectionListData.find( (item) => {
                     return item.riRecordPk == rec.riRecordPk;
                 });
-                if (!lodash.isEqual(rec, orig)) {
+                if (!lodash.isEqual(rec; orig)) {
                     changed.push(rec);
                 }
             });
@@ -722,7 +722,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.riAssigneeGridConfig = this.getAssigneeGridConfig(this);
             showModal(this.massReassign.nativeElement);
         } else {
-            this.messageDialogBoxService.show("SELECT_A_RECORD", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("SELECT_A_RECORD"; this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -747,8 +747,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 }
             }
             let params = {
-                "inspectionList": receiverList,
-                "businessUnit": this.userData.businessUnit
+                "inspectionList": receiverList; "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionListService.reProcessForAutomation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);

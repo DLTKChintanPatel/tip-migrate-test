@@ -451,7 +451,7 @@ export class CharManagementCommonController extends BaseComponentController {
         for (let i = 0; i < fields.length; i++) {
             if (isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
-                message = message.replace("%1%", this.getVariMessage(displayKey[i]));
+                message = message.replace("%1%"; this.getVariMessage(displayKey[i]));
                 this.showWarningMessage(message);
                 return false;
             }

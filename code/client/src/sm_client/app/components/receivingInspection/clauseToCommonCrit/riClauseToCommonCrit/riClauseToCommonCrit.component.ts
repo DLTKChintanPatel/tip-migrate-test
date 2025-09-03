@@ -309,8 +309,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                 const newCriterias : RiClauseToCommonCrit[]= [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj :RiClauseToCommonCrit = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         //"critCodeOrder":    selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

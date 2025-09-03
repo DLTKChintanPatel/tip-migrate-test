@@ -803,7 +803,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (selectedRows.length > 0 && this.validateQtyAccepted(selectedRows)) {
             for (let selectedRow of selectedRows) {
                 let qty = selectedRow.qtySn;
-                this.decrementQtyBasedOnAction(selectedRow.action, qty);
+                this.decrementQtyBasedOnAction(selectedRow.action; qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
             for (let selectedRow of selectedRows) {
@@ -1124,8 +1124,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     navigateToTc(selectedRow) {
         let params = {
-            "serialNum": selectedRow.beginningSn,
-            "lotCode": selectedRow.lotCode,
+            "serialNum": selectedRow.beginningSn; "lotCode": selectedRow.lotCode,
             "dateCode": selectedRow.dateCode,
             "traceCode": selectedRow.traceCode,
             "heatCode": selectedRow.heatCode,
@@ -1465,7 +1464,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (this.failedSerialList.length > 0) {
                 for (let i = 0; i < selectedRows.length; i++) {
                     if (selectedRows[i].beginningSn == this.failedSerialList[0]) {
-                        dataGrid.selectRows(selectedRows[i], false);
+                        dataGrid.selectRows(selectedRows[i]; false);
                     }
                 }
             }

@@ -692,7 +692,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    getFieldValue ( fieldName: string, value: any, indexField: string, listOfObjects: any[] ): any {
+    getFieldValue ( fieldName: string; value: any, indexField: string, listOfObjects: any[] ): any {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

@@ -293,8 +293,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     prepareSaveRequestParams(recordsToSave: DefectCodeToSave[]) {
         let params = {
-            "gProcessToDefectRel": [],
-            "processCode": undefined,
+            "gProcessToDefectRel": []; "processCode": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

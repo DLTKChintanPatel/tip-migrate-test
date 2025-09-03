@@ -241,8 +241,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "ssoUser": true
                         };
                         this.angularDataService.changeOtherPassword(modifyPassword).subscribe(result => {
-                            let message = result.message,
-                            console.log(message);
+                            let message = result.message;
+            console.log(message);
                             // Users are getting into a loop of Password change successful or failed every login
                             window.localStorage.removeItem('moduleName');
                             if (message == "SUCCESS") {
@@ -771,8 +771,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             this.processToNextNcStatus();
                         } else {
                             let params = {
-                                "ncsn":          localStorage.getItem('moduleSn'),
-                                "goToApprovals": true
+                                "ncsn":          localStorage.getItem('moduleSn'); "goToApprovals": true
                             };
 							this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params, skipLocationChange: false });
 							hideModal('#approvalSuccessfulModal');
@@ -985,7 +984,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             }
                         }
                         let count = 0;
-                        console.log('size approvedList: ', approvedList);
+                        console.log('size approvedList: '; approvedList);
                         for (let j = 0; j < approvedList.length; j++) {
                             if ( approvedList[j] == null ) {
                                 count = count + 1;
@@ -1089,8 +1088,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 this.processToNextChStatus();
             } else {
                 let params = {
-                    "chsn":          localStorage.getItem('moduleSn'),
-                    "goToApprovals": true
+                    "chsn":          localStorage.getItem('moduleSn'); "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
                 this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')], { queryParams: params, skipLocationChange: false });
@@ -1147,7 +1145,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "confirmpassword": this.confirmpassword
         };
         this.angularDataService.changePassword(params).subscribe(result =>{
-            let message = result.message,
+            let message = result.message;
             console.log(message);
             if (message == "SUCCESS") {
                 this.frcPasswordChange = false;
@@ -1175,7 +1173,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             revisions.push( data[i].revision );
         }
         revisions.sort();
-        console.log('size revisions: ', revisions);
+        console.log('size revisions: '; revisions);
         let result = revisions[revisions.length - 1];
         this.curruntRevision = result;
     }

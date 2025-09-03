@@ -842,7 +842,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -911,7 +911,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	setEmptyDataSourceIfNullAndDefaultValues ( followUpView: TipQaUiElement[], reinspectionResultView: TipQaUiElement[], effectivityView: TipQaUiElement[], d6PermanentCorrectiveView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[] ) {
+	setEmptyDataSourceIfNullAndDefaultValues ( followUpView: TipQaUiElement[]; reinspectionResultView: TipQaUiElement[], effectivityView: TipQaUiElement[], d6PermanentCorrectiveView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[] ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( followUpView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( reinspectionResultView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( effectivityView );

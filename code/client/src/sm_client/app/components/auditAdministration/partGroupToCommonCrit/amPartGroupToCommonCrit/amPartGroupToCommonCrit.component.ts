@@ -344,8 +344,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,
@@ -397,8 +396,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         if (selectedCriterias && selectedCriterias.length > 0) {
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
-                    "critCode": selectedCriterias[i].critCode,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk; "critCode": selectedCriterias[i].critCode,
                     "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,

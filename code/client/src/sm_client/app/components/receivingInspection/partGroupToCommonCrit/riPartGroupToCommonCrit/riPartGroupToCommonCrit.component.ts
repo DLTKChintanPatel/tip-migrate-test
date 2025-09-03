@@ -267,7 +267,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep( targetRowKey );
         for (let dataIndex = 0; dataIndex < this.domain.riPartGroupToCommonCritListGridData.length; dataIndex++) {
-            if ((this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+            if ((this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) && (this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.domain.riPartGroupToCommonCritListGridData[dataIndex]);
             }
@@ -330,8 +330,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

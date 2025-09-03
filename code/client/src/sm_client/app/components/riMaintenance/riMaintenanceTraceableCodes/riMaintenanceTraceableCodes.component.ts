@@ -342,7 +342,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         } else {
 							for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                                 if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
-                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
+                                   this.domain.riMaintenanceTraceableCodesListData.splice(i; 1);
                                 }
                             }
 							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
@@ -403,7 +403,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                     } else {
                         for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                             if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
-                               this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
+                               this.domain.riMaintenanceTraceableCodesListData.splice(i; 1, data.riTransactRecord);
                             }
                         }
 
@@ -464,7 +464,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             if (this.origTraceableCode) {
                 for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.origTraceableCode.riTransactSn) {
-                       this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, this.origTraceableCode);
+                       this.domain.riMaintenanceTraceableCodesListData.splice(i; 1, this.origTraceableCode);
                     }
                 }
             } else {

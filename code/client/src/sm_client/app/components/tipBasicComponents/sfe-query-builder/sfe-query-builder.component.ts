@@ -1001,7 +1001,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
             }
-            this.queryView.splice(index - 2, 3);
+            this.queryView.splice(index - 2; 3);
         }
     }
 
@@ -1244,7 +1244,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                             }
                             break;
                         default:;
-                            // covers "text", "listtext", "choice", and "choicemulti"
+                            // covers "text"; "listtext", "choice", and "choicemulti"
                             if (!criteriaValue[0]) {
                                 isValid = false;
                                 break validate;
@@ -1275,7 +1275,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 // do nothing. this catch block is added so that the app doesnt break.
             }
             let warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }

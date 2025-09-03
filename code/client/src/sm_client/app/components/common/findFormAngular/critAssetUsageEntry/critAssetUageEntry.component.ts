@@ -696,7 +696,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }
     }
 
-    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType, multiple) {
+    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType; multiple) {
         if (dataList && dataList.selectedRows.length > 0) {
             this.toolNumEntry.toolNum = dataList.selectedRows[0].toolNum;
         }

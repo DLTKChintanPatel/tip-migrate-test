@@ -1131,8 +1131,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     saveCritRows ( ) {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
-                "assetNumber": this.domain.gtSelectRow.toolNum,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "assetNumber": this.domain.gtSelectRow.toolNum; "businessUnit": this.domain.gtSelectRow.businessUnit,
                 "isInit": false,
                 "toolCriteria": []
             };

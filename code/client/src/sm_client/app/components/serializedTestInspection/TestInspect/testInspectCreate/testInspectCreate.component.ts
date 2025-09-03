@@ -773,7 +773,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
-                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                        stringOfFailedFields += "; " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
                 }
@@ -1541,7 +1541,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     sortSerialNum(snOpList: WorkOrderSnOperationsDTO[]): WorkOrderSnOperationsDTO[] {
-        snOpList.sort( (a, b) => {
+        snOpList.sort( (a; b) => {
             if (a.serialNum < b.serialNum) {
                 return -1;
             }
@@ -1735,7 +1735,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
-                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                        stringOfFailedFields += "; " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
                 }
@@ -1836,7 +1836,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                 }
                 if (found) {
-                    e.cellElement.setAttribute('title', tooltip);
+                    e.cellElement.setAttribute('title'; tooltip);
                 }
             }
         });
@@ -2136,7 +2136,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0, (i < this.shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
             if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -2336,7 +2336,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             // console.log($('#inputAssignedSerial').val());
             for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                    this.manageAssignedUnassignedSerialsInput(this.serialNumbers, this.assignedSerialNumbers, selectedOpts[i]);
+                    this.manageAssignedUnassignedSerialsInput(this.serialNumbers; this.assignedSerialNumbers, selectedOpts[i]);
                     $('#inputAssignedSerial').val("");
                 }
             }

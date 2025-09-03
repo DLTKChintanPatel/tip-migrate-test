@@ -1008,7 +1008,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }

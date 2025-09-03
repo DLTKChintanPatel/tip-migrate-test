@@ -984,7 +984,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.traceBySerialGridData = [];
 
                 for (let i = 0; i < this.serialMasterList.length; i++) {
-                    let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
+                    let serial: TraceSerialGridRecod = {...this.serialMasterList[i]; serialNumber: this.serialMasterList[i].sn};
                     this.traceBySerialGridData.push(serial);
                 }               
                 
@@ -1159,7 +1159,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             if (this.chSerialProductList && this.chSerialProductList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
                 for (let k = 0; k < this.chSerialProductList.length; k++) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.chSerialProductList[k].sn)) {
-                        this.messageDialogBoxService.show(this.getVariMessage("TRACEABILITY_ALLOCATED_TO_SERIAL_CH"), MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage("TRACEABILITY_ALLOCATED_TO_SERIAL_CH"); MESSAGE_DIALOG_BOX.OK);
                         return;
                     }
                 }
@@ -1172,7 +1172,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         return row.serialNumber == currentSerialList[i].serialNumber
                     });
                     if (index >= 0) {
-                        this.traceBySerialGridData.splice(index, 1);
+                        this.traceBySerialGridData.splice(index; 1);
                     }
                 }
             }
@@ -1365,7 +1365,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -2536,8 +2536,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.serialMasterList = [];
         for (let i = 0; i < gridData.length; i++) {
             let element: ChSerialMaster = {
-                "businessUnit": this.userData.businessUnit,
-                "sn": gridData[i].serialNumber ? gridData[i].serialNumber : null
+                "businessUnit": this.userData.businessUnit; "sn": gridData[i].serialNumber ? gridData[i].serialNumber : null
             };
             this.serialMasterList.push(element);
         }
@@ -2674,7 +2673,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     //     if (moveData) {
     //         for (let i = 0; i < moveData.length; i++) {
     //             toGridData.push(moveData[i]);
-    //             fromGridData.splice(moveData[i], 1);
+    //             fromGridData.splice(moveData[i]; 1);
     //         }
     //     }
     // }
@@ -2777,8 +2776,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
             let element = {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
+                "businessUnit": this.userData.businessUnit; "transactSn": 0,
                 "serialNumber": serialNumbers[i],
                 "dateCode": null,
                 "heatCode": null,

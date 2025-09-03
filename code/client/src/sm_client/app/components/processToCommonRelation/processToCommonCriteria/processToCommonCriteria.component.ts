@@ -332,7 +332,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return false;
     }
 
-    checkDuplicatedCritCodeExist( critCode: string, warehouse: string): boolean {
+    checkDuplicatedCritCodeExist( critCode: string; warehouse: string): boolean {
         let recordExist: boolean = false;
         for (let i = 0; i < this.ipProcessToCommonCritGridData.length; i++) {
             if(this.ipProcessToCommonCritGridData[i].criteriaCode === critCode && this.ipProcessToCommonCritGridData[i].warehouse === warehouse) {
@@ -361,8 +361,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
         for (let i = 0; i < selectedCriterias.length; i++) {
             let processToCrit : IpProcessToCommonCriteriaRequestDTO = {
-                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
-                "criteriaCode": selectedCriterias[i].critCode,
+                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(); "criteriaCode": selectedCriterias[i].critCode,
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId
             };

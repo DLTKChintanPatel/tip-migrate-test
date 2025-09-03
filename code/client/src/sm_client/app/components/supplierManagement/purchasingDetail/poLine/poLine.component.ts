@@ -544,7 +544,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             if (clauseInfo.clauseCode !== val) {
                 continue;
             }
-            dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
+            dataGrid.cellValue(0; "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
             dataGrid.cellValue(0, "origBusinessUnit", clauseInfo.businessUnit);
             let userData = self.angularDataService.getUser().getUserData();

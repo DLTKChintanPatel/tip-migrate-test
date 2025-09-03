@@ -386,7 +386,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
                     str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", element) + '\n';
+                    errorMsg += str.replace("%1%"; element) + '\n';
                 } else if (errors[i].validationType == 'L') {
                     savedDataWarningMsgs.push( errors[i].fieldName );
                 }
@@ -443,7 +443,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         for (let i = 0; i < this.ipMasterRelationSamplingList.length; i++) {
             if (!this.ipMasterRelationSamplingList[i].planCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_PLAN_CODE;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage); MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else if (!this.ipMasterRelationSamplingList[i].currLevel) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING;
@@ -463,7 +463,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             for (let j = 0; j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0; j++) {
                 if ( this.orignalGridData[j].planCode == this.ipMasterRelationSamplingList[i].planCode) {
                     this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
-                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage); MESSAGE_DIALOG_BOX.OK);
                     return true;
                 }
             }

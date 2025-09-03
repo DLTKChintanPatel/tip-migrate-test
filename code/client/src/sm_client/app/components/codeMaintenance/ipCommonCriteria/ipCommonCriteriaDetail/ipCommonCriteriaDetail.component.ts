@@ -863,8 +863,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -881,7 +880,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-    getFieldValue ( fieldName?: string, value?: string, indexField?: string, listOfObjects?: any[] ) {
+    getFieldValue ( fieldName?: string; value?: string, indexField?: string, listOfObjects?: any[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {

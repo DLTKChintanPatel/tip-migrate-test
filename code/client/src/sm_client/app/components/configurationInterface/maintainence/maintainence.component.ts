@@ -87,7 +87,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             promises.push(promise);
                         }
                         Promise.all(promises).then(data => {
-                            this.saveAgentGridMaintenanceData(false, false);
+                            this.saveAgentGridMaintenanceData(false; false);
                         });
                     }
                 });
@@ -173,8 +173,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     if (this.agentGrids.length == agentClasses.length) {
                         for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {},
-                                columnJson.alignment = 'center';
+                                let columnJson: any = {}; columnJson.alignment = 'center';
                                 if (column.columnName == 'VNumber') {
                                     column.columnName = 'vnumber';
                                 }
@@ -893,8 +892,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         let gridComponentList = this.gridComponents.toArray();
         for (let i = 0; i < this.agentGrids.length; i++) {
             this.gridAgentMaintenanceHelper[this.agentGrids[i].grid] = new GridHelper(
-                this.angularDataService,
-                this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
+                this.angularDataService; this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
                 this.basicGridContainerName + this.agentGrids[i].grid,
                 gridComponentList[i].getGridInstance();
             );
@@ -921,7 +919,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
             let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
-                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
+                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%'; validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -1092,8 +1090,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 break;
         }
         let params: SaveAgentGridMaintenanceDataRequestDTO = {
-            "savedOrUpdatedObj": saveRequest,
-            "agentType": this.userData.agentType,
+            "savedOrUpdatedObj": saveRequest; "agentType": this.userData.agentType,
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
 
@@ -1206,7 +1203,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     getUpdatedRowsValidationResult(row: any) {
-        let validRStatus = [ 'A', 'E', 'C' ];
+        let validRStatus = [ 'A'; 'E', 'C' ];
         let validTranStat = [ 'R', 'E', 'C' ];
         if (row.length <= 0) {
             return null;
@@ -1215,8 +1212,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
-                        "type": 'RStatus',
-                        "value": row[j].rStatus,
+                        "type": 'RStatus'; "value": row[j].rStatus,
                         "validData": validRStatus
                     };
                 }
@@ -1304,8 +1300,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         allStageTableNames.forEach(element => {
             if (data[element] != null) {
                 stgTablesForCurrentAgent.push({
-                    "tableName": element,
-                    "tableData": data[element]
+                    "tableName": element; "tableData": data[element]
                 });
             }
         });
@@ -1330,8 +1325,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 "load": (loadOptions) => {
                     if (this.objectIsEmpty(this.userData)) {
                         return Promise.resolve({
-                            "data": [],
-                            "totalCount": 0
+                            "data": []; "totalCount": 0
                         });
                     }
                     if (this.domain.recordEdited) {
@@ -1666,7 +1660,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     prepareFilterOptionsList(gridFilters: any, filterOptionsList: any, agentGrid: string, dataGrid: dxDataGrid) {
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
-                for (let i = 0, i < gridFilters[1].length; i = i + 2) {
+                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
                     gridFilters[1][i][1] = "<>";
                 }
             } else {
@@ -1733,7 +1727,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    applyFilters(dataSource: any, filterOptions: any) {
+    applyFilters(dataSource: any; filterOptions: any) {
         filterOptions.forEach(option => {
             if (dataSource.length > 0) {
                 switch (option.filterType) {

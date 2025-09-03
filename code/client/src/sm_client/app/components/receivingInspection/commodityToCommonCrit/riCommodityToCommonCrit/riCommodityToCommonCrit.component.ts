@@ -474,8 +474,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                 const maxCritCodeOrder = this.getMaxCritCodeOrder();
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj : RiCommodityToCommonDTO = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": maxCritCodeOrder + 1 + i,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

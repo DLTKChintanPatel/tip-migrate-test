@@ -187,8 +187,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let inventoryList: TcmLabelDTO[] = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
             let params: TcmLabelDTO = {
-                "inventoryItemNumber": this.selectedInventoryData[inventoryItem].inventoryItemNumber,
-                "description": this.selectedInventoryData[inventoryItem].partDesc ?? '',
+                "inventoryItemNumber": this.selectedInventoryData[inventoryItem].inventoryItemNumber; "description": this.selectedInventoryData[inventoryItem].partDesc ?? '',
                 "supplier": this.selectedInventoryData[inventoryItem].supplier ?? '',
                 "supplierName": this.selectedInventoryData[inventoryItem].supplierName ?? '',
                 "siteCode": this.selectedInventoryData[inventoryItem].siteCode ?? '',
@@ -974,7 +973,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
                     for (let index1 = 0; index1 < containerListSize; index1++) {
                         if (containerList[index1] == this.domain.currentSelectedIM.container) {
-                            duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : lodash.min([ duplicateIndex, index1 ]);
+                            duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex; index1 ]) : lodash.min([ duplicateIndex, index1 ]);
                         }
                         for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
@@ -1029,8 +1028,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
                 let nextRecord:any = {
-                    "recordNumber": noOfRecord,
-                    "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
+                    "recordNumber": noOfRecord; "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
                     "container": container
                 };
                 this.domain.copyRecordGenerateList.push(nextRecord);

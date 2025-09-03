@@ -349,7 +349,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     showWarningMessage(message: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(this.getVariMessage(message); MESSAGE_DIALOG_BOX.OK);
     }
 
     fieldReadOnly(): boolean {

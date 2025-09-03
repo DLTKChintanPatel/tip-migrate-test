@@ -415,7 +415,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 }
                 if (repeatCount <= 1) {
                     if(lodash.isEmpty(keyData.jobCode)) {
-                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%", "Job Code");
+                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%"; "Job Code");
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                             let index = dataGrid.getRowIndexByKey(keyData);
                             dataGrid.focus(dataGrid.getCellElement(index, 'jobCode'));

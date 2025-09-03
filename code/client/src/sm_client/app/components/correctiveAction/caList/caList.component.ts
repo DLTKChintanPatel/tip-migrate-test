@@ -610,8 +610,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 let recListForLockingRecord = [];
                 for (let i = 0; i < selectRows.length; i++) {
                     let rec = {
-                        "caNumber": selectRows[i].canumber,
-                        "casn": selectRows[i].casn,
+                        "caNumber": selectRows[i].canumber; "casn": selectRows[i].casn,
                         "caStatus": selectRows[i].caStatus,
                         "businessUnit": selectRows[i].businessUnit,
                         "caWhoResp": selectRows[i].caWhoResp

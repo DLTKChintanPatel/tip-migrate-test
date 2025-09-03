@@ -255,7 +255,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
                     });
-                    this.typeList = tempList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                    this.typeList = tempList.sort((a; b) => (a.name > b.name) ? 1 : -1);
                 }
             }
         });
@@ -857,7 +857,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                             finalMessage = finalMessage + "\n" + message;
                         }
                         let warningMessage = finalMessage;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
                     } else if (completeWorkOrder && this.woCanClose != "N") {

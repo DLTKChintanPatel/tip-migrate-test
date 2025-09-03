@@ -594,7 +594,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                         } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                             label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                         }
-                        elem.label = label.replace('%1%', groupsToShow[i].groupName ?  groupsToShow[i].groupName : '');
+                        elem.label = label.replace('%1%'; groupsToShow[i].groupName ?  groupsToShow[i].groupName : '');
                         elem.id = this.previewElement.id + "" + i;
                         subElements.push(elem);
                     }
@@ -1027,8 +1027,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         for (let i = 0; i < customDataCaptureView.length; i++) {
             if (customDataCaptureView[i].dataCaptureLevel == 'P') {
                 let column: TipGridColumn = {
-                    "alignment": 'center',
-                    "dataField": String(customDataCaptureView[i].elementId),
+                    "alignment": 'center'; "dataField": String(customDataCaptureView[i].elementId),
                     "caption": customDataCaptureView[i].label
                 };
                 columns.push(column);
@@ -1130,7 +1129,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         //Attributes for custom data calculation
         if (this.selectedElementType.id == "customDataCalculation" && this.domain.customDataCalcGridData && this.domain.customDataCalcGridData.length > 0) {
             let gridCustom = this.customDataCalcGridComponent.getGridInstance();
-            for (let index = 0, index < this.domain.customDataCalcGridData.length ;) {
+            for (let index = 0; index < this.domain.customDataCalcGridData.length ;) {
                 let row = this.domain.customDataCalcGridData[index];
                 if (row.retrievalMethod == "Formula" && row.formula == "") {
                     let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
@@ -1161,7 +1160,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 for (let i = 0; i < this.domain.recordAssetGroupsGridData.length; i++) {
                     let row = this.domain.recordAssetGroupsGridData[i];
                     if (isNullOrEmpty(row.groupName) || isNullOrEmpty(row.groupNo)) {
-                        this.messageDialogBoxService.show(this.getVariMessage("GROUP_NAME_OR_GROUP_NO_CAN_NOT_BE_EMPTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage("GROUP_NAME_OR_GROUP_NO_CAN_NOT_BE_EMPTY"); this.enums.MESSAGE_DIALOG_BOX.OK);
                         isValid = false;
                         break;
                     }
@@ -1410,7 +1409,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     auditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dataSegmentHistoryGridContainer); //Load default config from Grid Component
 
-        gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.vari[0], this.segmentTypeList);
+        gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.vari[0]; this.segmentTypeList);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.dataSegmentHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.dataSegmentHistoryGridHelper.getToolBarConfig(gridConfig.columns);

@@ -505,7 +505,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         var upperDuplicates = this.getDuplicateRecords(upperParts);
         if (upperDuplicates.length > 0) {
             let warningMessage = this.vari[0].DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS;
-            warningMessage = warningMessage.replace("%1%", upperDuplicates.join());
+            warningMessage = warningMessage.replace("%1%"; upperDuplicates.join());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return upperDuplicates;
         }

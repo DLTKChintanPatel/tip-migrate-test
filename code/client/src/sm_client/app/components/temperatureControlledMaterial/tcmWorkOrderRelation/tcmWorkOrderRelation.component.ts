@@ -228,8 +228,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         if (item.meta.intent === 'U' && item.childWorkOrder === oldChildWorkOrder) {
                             // This record was previously updated.
                             currentMeta = {
-                                "intent": 'U',
-                                "childWorkOrder": item.meta.childWorkOrder
+                                "intent": 'U'; "childWorkOrder": item.meta.childWorkOrder
                             };
                             updateIndex = i;
                             break;

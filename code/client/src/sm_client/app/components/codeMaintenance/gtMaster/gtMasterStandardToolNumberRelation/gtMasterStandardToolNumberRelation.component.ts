@@ -341,7 +341,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             if (data[i].stdToolNum || data[i].toolNum) {
                 if (data[i].stdToolNum == params.toolNum) {
                     this.warningMessage = this.vari[0].SAME_STANDARD_TOOL_NUM_WARN;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     continue;
                 }
 
@@ -550,7 +550,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                     if (exists) {
                         this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_EXIST;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.LocationGridkey.stdToolNum = selectedRows[0].toolNum;
                         this.LocationGridkey.toolNumDesc = selectedRows[0].toolNumDesc;

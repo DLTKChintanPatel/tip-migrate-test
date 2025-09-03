@@ -225,7 +225,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         const changedCriterias: AmAuditToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
-            if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
+            if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) 
                 && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence)));
             {
                 this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
@@ -276,8 +276,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj: AmAuditToCrit = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": (selectedCriterias[i] as AmCommCrit).critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,
@@ -330,8 +329,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         if (selectedCriterias && selectedCriterias.length > 0) {
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj: AmAuditToCrit = {
-                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk,
-                    "critCode": selectedCriterias[i].critCode,
+                    "amAuditToCritPk": selectedCriterias[i].amCommToCritPk; "critCode": selectedCriterias[i].critCode,
                     "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": selectedCriterias[i].critCodeOrder,
                     "origBusinessUnit": selectedCriterias[i].origBusinessUnit,

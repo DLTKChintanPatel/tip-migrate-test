@@ -900,12 +900,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
         let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
-        for(let conditionIndex = 0, conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
+        for (let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
             if(conditions[conditionIndex]["conditions"]){
                 return this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
             }
             else if(conditions[conditionIndex]["columnValue"] && supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
-                for(let valueIndex = 0, valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                for (let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
                     conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase();
                 }
             }
@@ -1711,7 +1711,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
                 let operation: QueryOperationType = this.getOpById(operationValue);
                 if (operation && operation.valueAllowed == "T") {
-                    let criteriaValue = this.captureValue(row.elements[2], operation);
+                    let criteriaValue = this.captureValue(row.elements[2]; operation);
                     // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                     isValid = this.validateCriteriaValueBasedOnValidationType(operation.valueType, criteriaValue, operation.name);
                     if (!isValid) {
@@ -1808,7 +1808,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 return "RI";
                 break;
             default:;
-                return ["AM", "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.queryBuilderConfig.queryType);
+                return ["AM"; "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.queryBuilderConfig.queryType);
                 break;
         }
     }

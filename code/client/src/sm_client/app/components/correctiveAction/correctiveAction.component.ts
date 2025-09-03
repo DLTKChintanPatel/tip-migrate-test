@@ -1281,8 +1281,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     insertNewCaSubscriptionTemplate() {
         let dataGrid = this.caSubscriptionGrid?.getGridInstance();
         let caSubscription: any = {
-            "casn": this.domain.headerInfo.caSubscriptionCasn,
-            "subscriptionIdent": '',
+            "casn": this.domain.headerInfo.caSubscriptionCasn; "subscriptionIdent": '',
             "loginId": '',
             "firstName": '',
             "lastName": '',
@@ -1342,7 +1341,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     } else {
                         for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
                             if (this.caSubscriptionGridData[i].loginId == row.loginId) {
-                                this.caSubscriptionGridData.splice(i, 1);
+                                this.caSubscriptionGridData.splice(i; 1);
                                 return;
                             }
                         }
@@ -1420,7 +1419,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 hideModal('#warningMessCa');
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
-                        this.caSubscriptionGrid?.getGridInstance().editCell(i, 'loginId');
+                        this.caSubscriptionGrid?.getGridInstance().editCell(i; 'loginId');
                         break;
                     }
                 }
@@ -1482,7 +1481,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         });
     }
 
-    onLoginCellValueChanged(options: ColumnEditCellTemplateData, e: ValueChangedEvent) {
+    onLoginCellValueChanged(options: ColumnEditCellTemplateData; e: ValueChangedEvent) {
         options.setValue(e.value ? e.value.toLowerCase() : '');
         this.caSubscriptionModified = true;
         this.caSubscriptionModifiedRow = lodash.cloneDeep(this.caSubscriptionGridData[this.currentCaSubIndex]);
@@ -1554,7 +1553,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     getVendorContactAndSend() {
         if (isNullOrEmptyString(this.domain.allSelectedListRows[0].caSupplier)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"); this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
@@ -1650,7 +1649,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
         if(validationMessage.length > 0)
         {
-            this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(validationMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.dispatchEvent("CA_RECORD_PROCESS");

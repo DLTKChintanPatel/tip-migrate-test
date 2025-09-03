@@ -516,8 +516,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -536,7 +535,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
-            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
+            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode"; this.critRecord.classification, "classification", this.classCodeList)) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);

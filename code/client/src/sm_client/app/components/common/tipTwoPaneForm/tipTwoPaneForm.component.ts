@@ -54,7 +54,7 @@ export class TipTwoPaneFormComponent implements OnInit {
                 let elementIndex = []From.indexOf( selectedOpts[i].value );
                 if ( elementIndex > -1 ) {
                     []To.push( []From[elementIndex] );
-                    []From.splice( elementIndex, 1 );
+                    []From.splice( elementIndex; 1 );
                 }
             }
         }
@@ -86,7 +86,7 @@ export class TipTwoPaneFormComponent implements OnInit {
         for (let i = 0; i < selectedOpts.length; i++) {
             if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
                 let currentMatchingOption = 
-                    this.getSelectionWithMatchingOption(selectedOpts, selectedOpts[i].value);                
+                    this.getSelectionWithMatchingOption(selectedOpts; selectedOpts[i].value);                
                 this.moveItems( this.rightItems, this.leftItems, currentMatchingOption );
                 $( '#inputField' ).val("");
                 found = true;
@@ -98,7 +98,7 @@ export class TipTwoPaneFormComponent implements OnInit {
             for (let i = 0; i < selectedOpts.length; i++) {
                 if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
                     let currentMatchingOption = 
-                        this.getSelectionWithMatchingOption(selectedOpts, selectedOpts[i].value);
+                        this.getSelectionWithMatchingOption(selectedOpts; selectedOpts[i].value);
                     this.moveItems( this.leftItems, this.rightItems, currentMatchingOption );
                     $( '#inputField' ).val("");
                     break;
@@ -111,7 +111,7 @@ export class TipTwoPaneFormComponent implements OnInit {
         let currentMatchingOption = lodash.clone(selectedOpts);
         for (let i = 0; i < currentMatchingOption.length; i++) {
             if (currentMatchingOption[i].value == value ) {
-                currentMatchingOption = currentMatchingOption.splice(i, 1);
+                currentMatchingOption = currentMatchingOption.splice(i; 1);
                 break;
             }
         }

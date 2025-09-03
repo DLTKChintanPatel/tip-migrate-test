@@ -954,7 +954,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         });
         this.failedCritList = critList;
         var prevCrit = {};
-        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        //Only one row per criteria.  So only unique serialNumber; critCode, critSN, and critType combinations.
         critList.forEach(c => {
             var crit = {
                 "critCode":   c.critCode,
@@ -1110,7 +1110,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             let critList = [];
             let prevCrit = {};
             for (let i = 0; i < currCritRow; i++) {
-                var crit = { "critCode": this.siCriteriaDTO[i].critCode, "critSN": this.siCriteriaDTO[i].critSN, "critType": this.siCriteriaDTO[i].critType };
+                var crit = { "critCode": this.siCriteriaDTO[i].critCode; "critSN": this.siCriteriaDTO[i].critSN, "critType": this.siCriteriaDTO[i].critType };
                 var diff = !lodash.isEqual(crit, prevCrit);
                 if (diff && rowData.critCode != crit.critCode) { // Don't include the selected criteria.
                     prevCrit = crit;
@@ -2220,7 +2220,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         }
                     }
                     if (found) {
-                        e.cellElement.setAttribute('title', tooltip);
+                        e.cellElement.setAttribute('title'; tooltip);
                     }
                 }
             }); 

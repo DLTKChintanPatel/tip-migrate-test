@@ -705,7 +705,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];
-                    multiResults.push({ "approver": row.apprGrp, "businessUnit": row.businessUnit });
+                    multiResults.push({ "approver": row.apprGrp; "businessUnit": row.businessUnit });
                 }
                 this.newWhoResp = assigneeRowData.apprGrp;
             } else {

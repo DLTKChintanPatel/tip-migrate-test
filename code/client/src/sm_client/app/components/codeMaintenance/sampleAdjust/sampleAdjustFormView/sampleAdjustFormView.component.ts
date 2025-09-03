@@ -91,7 +91,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
                 let plan = plans[i].planCode;
                 if (plan !== '%' && plan !== 'F' && plans[i].tipDefault !== 'T') {
                     let name = plan + " -- " + plans[i].planName;
-                    result.push({ "id": plan, "name": name });
+                    result.push({ "id": plan; "name": name });
                 }
             }
         }
@@ -134,7 +134,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
             let filtList = this.domain.sampleLevels.filter( filterFunc );
             if (filtList && filtList.length > 0) {
                 for (let i = 0; i < filtList.length; i++) {
-                    this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
+                    this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel; "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
             this.domain.levelChoices.sort((a, b) => (a.name > b.name) ? 1 : -1);

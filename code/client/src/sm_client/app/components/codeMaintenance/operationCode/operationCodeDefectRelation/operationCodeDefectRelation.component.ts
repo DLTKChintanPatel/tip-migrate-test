@@ -249,8 +249,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 //save grid data
                 for (let i = 0; i < selectedRows.length; i++) {
                     let opCodeToDefectRel = {
-                        "defectCode": selectedRows[i].defectCode,
-                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "defectCode": selectedRows[i].defectCode; "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                         "businessUnit": this.userData.businessUnit,
                         "GOperationToSnDefectPk": 0,
                         "origBusinessUnit": selectedRows[i].businessUnit

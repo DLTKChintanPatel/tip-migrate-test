@@ -808,7 +808,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
-                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+                resultElementArrayList.sort((a; b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -822,7 +822,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCodearray ) {
+    getFieldValue ( fieldName: string; value: string, indexField: string, listOfObjects: GClassCodearray ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {

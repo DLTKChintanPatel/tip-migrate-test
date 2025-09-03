@@ -456,8 +456,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.incrementOrd();
 		let params = {
 
-			"casn": this.caRecord.casn,
-			"caType": this.caType.type,
+			"casn": this.caRecord.casn; "caType": this.caType.type,
 			"enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true !: false;
 			"locateCode": this.caRecord.caLocation,
 			"businessUnit": this.userData.businessUnit,

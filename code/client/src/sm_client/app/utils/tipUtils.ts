@@ -106,7 +106,7 @@ function letterOfLetterLine(letterLine: string): string {
 
 // Get the line of a letter/line
 function lineOfLetterLine(letterLine: string): string {
-    return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
+    return letterLine.substring(letterOfLetterLine(letterLine).length; letterLine.length);
 }
 
 export function getListDelimiters(): string {

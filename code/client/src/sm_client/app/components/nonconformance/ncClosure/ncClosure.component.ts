@@ -414,7 +414,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], standardView: TipQaUiElement[],
+    setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[]; standardView: TipQaUiElement[],
 			NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standardView);
@@ -690,7 +690,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 
             if (this.checkPopupId(this.ncType.typeClsPopup)
-                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)
+                && !this.isPopupComplete(this.ncType.frcCmpltClsPop; this.ncData.nclinesCls, null, this.ncType.typeClsPopup)
             ) {
                 return false;
             }
@@ -746,7 +746,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (!this.compareDecimalEqual(physicalQty, this.ncRecord.ncQtyNc)) {
+        if (!this.compareDecimalEqual(physicalQty; this.ncRecord.ncQtyNc)) {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
@@ -770,7 +770,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         })
     }
 
-    saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
+    saveData(cleanup: boolean = false; shouldCheckAutoDisplay?: boolean): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
@@ -899,8 +899,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     processToNextStatus(): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
+            "ncsn": this.ncRecord.ncsn; "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
@@ -1039,7 +1038,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (this.domain.isNcUpdating) {
                 this.saveData().then(() => {
                     this.ncLineItem = this.getNCLineCls(index);
-                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter; this.ncLineItem.lineNumber);
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                     this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                     this.getAllocatedBasedOnLetter();
@@ -1166,7 +1165,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     setScreenViewOnly(isStatusCanBeEdited?): void {
         this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView; this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isScreenViewOnly = true;
     }
@@ -1615,7 +1614,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.standardClosureModalValue = '';
         this.ncClosureService.getStandardClosureData().subscribe(data => {
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.router.navigate(['error']; { queryParams: { "data": data.message } });
                 } else {
                     this.standardClosureGridData = data.standardClosure;
                 }

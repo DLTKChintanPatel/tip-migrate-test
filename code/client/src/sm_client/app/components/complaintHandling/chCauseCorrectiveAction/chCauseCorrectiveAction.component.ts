@@ -893,7 +893,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView; this.CHDrawerView ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -965,7 +965,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         for (let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++) {
             if ( this.currentNumber != i ) {
                 this.currentNumber = i;
-                this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.currentNumber ) );
+                this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions; this.getLetterFromNumber( this.currentNumber ) );
             }
 
             if ( this.isRequired( "causeCode", this.chLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {

@@ -309,8 +309,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     getAttachmentSettings() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly": this.readOnly,
-            "moduleType": "AM",
+            "isViewOnly": this.readOnly; "moduleType": "AM",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,

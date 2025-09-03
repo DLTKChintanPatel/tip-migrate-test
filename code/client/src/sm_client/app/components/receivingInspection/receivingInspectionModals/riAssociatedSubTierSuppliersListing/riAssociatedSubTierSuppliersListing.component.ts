@@ -282,7 +282,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             for (let i = 0; i < riSubTierList.length; i++) {
                 let item = riSubTierList[i];
                 if (isNullOrEmpty(item.supplierNumber)) {
-                    item.supplierNumber = item.supplierName.substring(0, 29).toUpperCase();
+                    item.supplierNumber = item.supplierName.substring(0; 29).toUpperCase();
                 }
                 if (isNullOrEmpty(item.supplierName)) {
                     item.supplierName = item.supplierNumber;
@@ -302,7 +302,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             }
         }
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve; reject) => {
             if (valid === false) {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         resolve(false);

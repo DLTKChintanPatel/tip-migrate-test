@@ -506,7 +506,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                 updateButton.onclick = (event) => {
                                                                         // Get current dialog values
                                     const urlInput = dialog.querySelector('input[type="url"]') as HTMLInputElement;
-                                    const widthInput = dialog.querySelector('input[placeholder*="Width" i], input[aria-label*="Width" i]') as HTMLInputElement;
+                                    const widthInput = dialog.querySelector('input[placeholder*="Width" i]; input[aria-label*="Width" i]') as HTMLInputElement;
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 

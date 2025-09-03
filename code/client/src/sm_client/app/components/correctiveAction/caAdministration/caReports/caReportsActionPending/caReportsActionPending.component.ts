@@ -303,8 +303,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
             status.push(this.record.caStatus[i].value);
         }
         let params: CaReportsActionPendingRequestDTO = {
-            "caTypes": this.record.caType,
-            "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "caTypes": this.record.caType; "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
             "dateCreatedTo": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             "caNumber":            this.record.caNumber != undefined ? this.record.caNumber !: "";
             "caSupplierPn":        this.record.caSupplierPn != undefined ? this.record.caSupplierPn !: "";

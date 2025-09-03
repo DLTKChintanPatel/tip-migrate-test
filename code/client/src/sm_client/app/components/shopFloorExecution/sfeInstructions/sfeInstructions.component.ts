@@ -598,7 +598,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     } else if (element.assetInputType == 'assetFamily') {
                                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
-                                    elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                    elem.label = label.replace('%1%'; groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
                                     elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
                                     elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
@@ -1335,8 +1335,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text; this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";

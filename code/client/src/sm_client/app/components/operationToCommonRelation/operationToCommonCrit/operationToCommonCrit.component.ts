@@ -262,8 +262,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             const maxCritCodeOrder = this.getMaxCritCodeOrder();
             for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "criteriaCode": selectedCriterias[i].critCode,
-                    "critDesc": selectedCriterias[i].critDesc,
+                    "criteriaCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                     "critCodeOrder": maxCritCodeOrder + 1 + i,
                     "originatingBusinessUnit": selectedCriterias[i].businessUnit,
                     "businessUnit": this.userData.businessUnit,

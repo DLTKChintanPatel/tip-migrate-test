@@ -405,8 +405,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loadCommentMemoText(): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType": "NC",
-            "rStatus": "A",
+            "moduleType": "NC"; "rStatus": "A",
             "mtsn": this.ncRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };
@@ -485,7 +484,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 if (processButtonPressed) {
                     this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }

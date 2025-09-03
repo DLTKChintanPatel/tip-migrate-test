@@ -358,7 +358,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 }
                 if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "" && this.personnelIdAllowedInCurrentBu) {
                     if (personnelPresentWithReasonForAbsence) {
-                        this.showMessageBox('REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS', MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox('REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS'; MESSAGE_DIALOG_BOX.OK);
                         return;
                     }
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);

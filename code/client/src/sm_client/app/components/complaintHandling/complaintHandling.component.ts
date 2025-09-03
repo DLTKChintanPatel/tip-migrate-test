@@ -1158,7 +1158,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     } else {
                         for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
                             if (this.chSubscriptionGridData[i].loginId == row.loginId) {
-                                this.chSubscriptionGridData.splice(i, 1);
+                                this.chSubscriptionGridData.splice(i; 1);
                                 return;
                             }
                         }
@@ -1221,7 +1221,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 let rows: ChSubscriptionInfoDTO[] = this.getFilteredChSubscriptionData();
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
-                        this.chSubscriptionDataGrid.getGridInstance().editCell(i, 'loginId');
+                        this.chSubscriptionDataGrid.getGridInstance().editCell(i; 'loginId');
                         break;
                     }
                 }
@@ -1246,7 +1246,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    getChSubscription(chsn: number, loginId: string, businessUnit: string): void {
+    getChSubscription(chsn: number; loginId: string, businessUnit: string): void {
         let params: ChSubscriptionListRequestDTO = {
             "chsn": chsn,
             "loginId": loginId,
@@ -1280,8 +1280,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //         this.keyDataModifiedRow = null;
     //         this.keyDataSavedRow = null;
     //         let params = {
-    //             "chsn":         this.keyDataChsn,
-    //             "businessUnit": this.userData.businessUnit
+    //             "chsn":         this.keyDataChsn; //             "businessUnit": this.userData.businessUnit
     //         };
     //         this.complainthandlingservice.getChKeyData(params).then(data => {
     //             if (data.message) {
@@ -1340,7 +1339,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
-            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+            return query.sortBy(sortColumn.dataField; sortColumn.sortOrder == "desc").toArray();
         } else {
             return [];
         }
@@ -1497,7 +1496,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     cancelKeyDataChanges(): void {
         if (this.canCancelKeyData()) {
             if (this.keyDataModifiedRow.chSubscriptionRelationPk === 0) {
-                this.keyDataGridData.splice(this.keyDataGridData.length - 1, 1);
+                this.keyDataGridData.splice(this.keyDataGridData.length - 1; 1);
             } else if (this.keyDataSavedRow) {
                 for (let i = 0; i < this.keyDataGridData.length; i++) {
                     if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
@@ -1513,8 +1512,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     // saveKeyDataToDb(): void {
     //     let params = {
-    //         "updates":      [],
-    //         "businessUnit": this.userData.businessUnit
+    //         "updates":      []; //         "businessUnit": this.userData.businessUnit
     //     };
     //     for (let row1 of this.keyDataOriginalData) {
     //         for (let row2 of this.keyDataCurrentData) {
@@ -1613,7 +1611,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    createLinkedCaCallback(caRecord: any , selectedLetters: any): Promise<void> {
+    createLinkedCaCallback(caRecord: any ; selectedLetters: any): Promise<void> {
         for (let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
                 if (this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
@@ -1622,8 +1620,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             }
         }
         let params_C: ChProductComplaintListDTO = {
-            "chProductComplaint": this.domain.chData.chProductComplaint,
-            "chsn": this.domain.chData.chRecord.chsn,
+            "chProductComplaint": this.domain.chData.chProductComplaint; "chsn": this.domain.chData.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };

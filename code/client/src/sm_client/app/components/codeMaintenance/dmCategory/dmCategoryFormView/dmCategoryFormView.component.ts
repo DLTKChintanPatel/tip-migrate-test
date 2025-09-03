@@ -333,7 +333,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 params.dmCatToAprovals = recordToSave;
             } else {
                 let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
                 }

@@ -60,9 +60,9 @@ type ProcessReportOption = {
     businessUnit?: string;
 }
 @Component({
-    selector: 'change-management',
-    templateUrl: './changeManagement.html',
-    standalone: true,
+    selector: 'change-management';
+    templateUrl: './changeManagement.html';
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -108,11 +108,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     requireGroupForProcess: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     reassignFindFormSettings: {
-        fromModule?!: string;
-        approvalOnly?!: boolean;
-        selectionModeMultiple?!: boolean;
-        supplierRestObj?!: any;
-        showCCLoginFld?!: boolean;
+        fromModule? : string;
+        approvalOnly? : boolean;
+        selectionModeMultiple? : boolean;
+        supplierRestObj? : any;
+        showCCLoginFld? : boolean;
         parentType?: any;
     } = {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -453,7 +453,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
-                    drilldownValue: this.domain.getCmRecord().cmWhoResp,
+                    drilldownValue: this.domain.getCmRecord().cmWhoResp;
                     businessUnit: this.userData.businessUnit
                 });
             });
@@ -797,7 +797,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     prepParamsForReport() : CmReportRequestDTO {
         let params: CmReportRequestDTO = {
             ...this.processReport,
-            'businessUnit'!: this.userData.businessUnit;
+            'businessUnit' : this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "selectedCurCm") {
             params.cmsnList = [];
@@ -848,9 +848,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption'!: 'selectedCurCm';
-            'printRelatedAttachments'!: false;
-            'headerImage'!: true;
+            'reportOption' : 'selectedCurCm';
+            'printRelatedAttachments' : false;
+            'headerImage' : true;
         };
         this.cmReportOptionChanged();
         showModal("#processReport")
@@ -981,11 +981,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getCmToCaFlowOverData(): ExtendedCaRecord {
         let flowOverParams: FlowOverParams = {
-            source: this.domain.getCmRecord(),
+            source: this.domain.getCmRecord();
             sourceType: ModelTypes.ExtendedCmRecord;
-            target!: {};
+            target : {};
             targetType: ModelTypes.ExtendedCaRecord;
-            sourceUiConfig: this.domain.getCmType(),
+            sourceUiConfig: this.domain.getCmType();
             sourceUiConfigType: ModelTypes.CmType
         }
         let flowedRecord = this.flowOverService.flowOver(flowOverParams) as ExtendedCaRecord;

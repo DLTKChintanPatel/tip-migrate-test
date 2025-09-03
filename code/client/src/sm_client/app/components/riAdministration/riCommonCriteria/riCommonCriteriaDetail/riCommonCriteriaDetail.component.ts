@@ -724,8 +724,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
                 resultElementArrayList.sort((a: GeneratedElementType, b: GeneratedElementType) => (a.label > b.label) ? 1 : -1);
@@ -742,7 +741,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    getFieldValue( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
+    getFieldValue( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

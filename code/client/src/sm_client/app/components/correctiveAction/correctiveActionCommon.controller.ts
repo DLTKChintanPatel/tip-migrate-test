@@ -320,7 +320,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             this.isCustomElementUpdated = false;
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
-                                let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
+                                let newElement = this.prepareElementToDisplay(data.elements[i]; isFieldsReadOnly);
                             if (newElement.carryForwardData) {
                                 this.popupView = this.popupView ? this.popupView : [];
                                 this.popupView.push(newElement);
@@ -486,7 +486,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     clearCustomDataElementValues(elementIdList?: any) {
         for (let i = 0; i < elementIdList.length; i++) {
             if(this.lookUpUIElementById) {
-                this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
+                this.lookUpUIElementById.forEach((value: TipQaUiElement; key: TipQaUiElementId) => {
                     if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':;
@@ -533,7 +533,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     continue;
                 }
                 if(this.lookUpUIElementById) {
-                    this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
+                    this.lookUpUIElementById.forEach((value: TipQaUiElement; key: TipQaUiElementId) => {
                         if (dataFromDb[i].elementId == value.elementId) {
                             switch (value.elementType) {
                                 case 'input':;
@@ -614,7 +614,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //     }
     //     this.customElementDataByLetter = {};
     //     for (let i = 0; i < caLines.length; i++) {
-    //         let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+    //         let promise = this.loadCustomElementDataForLine( i; elementIdList, caLines, caLines[i].caLetter );
     //         promiseList.push( promise );
     //     }
 
@@ -949,7 +949,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
         this.customElementDataByLetter =  new Map();
         for (let i = 0; i < caLines.length; i++) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+            let promise = this.loadCustomElementDataForLine( i; elementIdList, caLines, caLines[i].caLetter );
             promiseList.push( promise );
         }
 
@@ -1382,7 +1382,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return {};
     }
 
-    getNextCaLine( lines: CaLineAny[], currentLetter: string ) {
+    getNextCaLine( lines: CaLineAny[]; currentLetter: string ) {
         if ( lines && lines.length > 0 ) {
             let newCALineIndex = 99999;
             let newLine = {};
@@ -1412,7 +1412,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return {};
     }
 
-    getCALine ( lines?: CaLineAny[], currentLetter?: string ) {
+    getCALine ( lines?: CaLineAny[]; currentLetter?: string ) {
         if ( currentLetter != '' ) {
             if ( lines && lines.length > 0 ) {
                 for (let i = 0; i < lines.length; i++) {
@@ -1441,8 +1441,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
             let findFormParams = {
                 "appliesTo": "CA"
-            },
-            element.showFindForm(findFormParams, false, false, false, true);
+            }; element.showFindForm(findFormParams, false, false, false, true);
         });
     }
 
@@ -1453,7 +1452,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // let newElementToAdd =  lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';

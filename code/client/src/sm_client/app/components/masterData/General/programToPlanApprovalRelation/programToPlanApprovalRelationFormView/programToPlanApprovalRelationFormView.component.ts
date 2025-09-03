@@ -286,7 +286,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                     params.gdProgramToLoginList.push(loginIdRelation);
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PROGRAM_TO_APPROVAL_RELATION);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                     if (!this.relationNewRecord) {
                         this.multiSelectFormViewFindForm = false;
                     }

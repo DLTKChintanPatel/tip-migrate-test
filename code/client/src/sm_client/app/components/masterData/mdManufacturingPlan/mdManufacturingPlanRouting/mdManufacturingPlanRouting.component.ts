@@ -789,7 +789,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 }
             }
             if ( hasDup ) {
-                this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER"; this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.initiateCopyRoute(routeSteps);
                     } else {

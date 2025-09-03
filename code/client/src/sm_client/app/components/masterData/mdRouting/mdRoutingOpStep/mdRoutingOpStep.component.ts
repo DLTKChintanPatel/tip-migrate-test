@@ -444,7 +444,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.fillOpCodeDesc();
                         this.openMassUpdate();
-                        this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+                        this.resetRecordSubscription(routingPrevSn; this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
                     }
                 });
         }
@@ -1180,7 +1180,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     fillOpCodeDesc() {
         if (this.opStepListGridData) {
             for (let i = 0; i < this.opStepListGridData.length ; i++) {
-                this.fillRowOpCodeDesc(this.opStepListGridData[i], true);
+                this.fillRowOpCodeDesc(this.opStepListGridData[i]; true);
             }
         }
     }
@@ -1290,7 +1290,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1309,7 +1309,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'

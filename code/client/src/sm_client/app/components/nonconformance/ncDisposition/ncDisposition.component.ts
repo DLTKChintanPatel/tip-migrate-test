@@ -414,7 +414,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.defectCode = lodash.cloneDeep(this.defectCodes[0]);
         });
 
-        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+        this.subscribeToEventQueueService(this.domain; "SET_SCREEN_VIEW_ONLY", () => {
             this.setScreenViewOnly(true);
         });
 		
@@ -611,7 +611,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.setEditorConfigForNcDesc();
                     this.setEditorConfigForActionNeededMemo();
                     this.setEditorConfigForActionTakenMemo();
-                }, 0);
+                }; 0);
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
@@ -1453,7 +1453,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     subtierSupplierData.push(obj);
                 }
                 this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
-                this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                this.ncLineItem.subtierSupplierList.sort((a; b) => (a.name > b.name) ? 1 : -1);
             }
 
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id']);
@@ -1482,7 +1482,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1543,7 +1543,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
             }
         } else {
-            setTimeout(() => this.enableDisableFields(), 0);
+            setTimeout(() => this.enableDisableFields(); 0);
         }
 
         if (this.ncRecord) {
@@ -1716,7 +1716,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.origIdx = this.currentLetterScope.currentNumber;
         let promise1 = this.preloadAllMemos();
         let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclinesD);
-        return Promise.all([ promise1, promise2 ]).then(() => {
+        return Promise.all([ promise1; promise2 ]).then(() => {
             return this.validateNclinesRequired(0, onProcess).then(() => {});
         }, () => {
             return Promise.reject("nclines not valid");
@@ -1901,7 +1901,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
 
-            if (!this.compareDecimalEqual(nclinesDQtyTotal, this.ncData.nclines[i].lineQty)) {
+            if (!this.compareDecimalEqual(nclinesDQtyTotal; this.ncData.nclines[i].lineQty)) {
                 this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + ' ' + this.ncData.nclines[i].ncLetter;
                 this.displayErrorMessage(this.warningMessage);
                 return false;
@@ -2384,7 +2384,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
-                        //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                        //Database handles taskComplete and inspectComplete as strings; but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                         taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
                         taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
                     }
@@ -2961,7 +2961,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
     }
 
-    setActiveRecord(index: number, autoDisplayPopup: boolean = false): void {
+    setActiveRecord(index: number; autoDisplayPopup: boolean = false): void {
         this.userClickedOkayForNcInvestWarning = [];
         if (!isNullOrEmpty(this.ncData.nclinesD) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length) {
             // No need to hit the server if we can't edit the data
@@ -3378,7 +3378,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.getAllAttachments();
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView; this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
             this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
             this.updateUiElementDataSource();
         });
@@ -3507,7 +3507,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus: boolean): void {
-        this.setIsStatusViewOnly(true, canEditThisStatus);
+        this.setIsStatusViewOnly(true; canEditThisStatus);
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
@@ -4147,7 +4147,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
-                    // TODO: Fix hlog usage - $log.error('isActionCompleteEditable - invalid case: ', taskCode);
+                    // TODO: Fix hlog usage - $log.error('isActionCompleteEditable - invalid case: '; taskCode);
                     return false;
             }
         } else {
@@ -4168,8 +4168,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     getDispositionCodes(useDisToTypRel: string): Promise<DispositionCodeResponseDTO[]> {
         const ncRequestDTO: SimpleCodeRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "loginid":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit; "loginid":      this.userData.loginId,
             "useRelation":  useDisToTypRel,
             "typeCode":     this.ncData.ncType
         };
@@ -4461,7 +4460,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
             || (this.originalNcDescriptionMemo !== this.ncDescription)) {
             if (this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0].ncLine.length == 1) {
-                this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0], cleanup);
+                this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]; cleanup);
             } else {
                 this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0], cleanup);
             }
@@ -4639,8 +4638,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (ncSerialMasterListBasedOnLetterForTrace) {
             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                 let element = {
-                    "ncsn":         ncSerialMasterListBasedOnLetterForTrace[i].ncsn,
-                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "ncsn":         ncSerialMasterListBasedOnLetterForTrace[i].ncsn; "ncLetter":     this.ncLineItem.ncLetter,
                     "serialNumber": ncSerialMasterListBasedOnLetterForTrace[i].sn,
                     "lotCode":      ncSerialMasterListBasedOnLetterForTrace[i].lotCode,
                     "dateCode":     ncSerialMasterListBasedOnLetterForTrace[i].dateCode,
@@ -4793,7 +4791,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             //Sometime lineqty gets changed by the save response of previous request. Hence make another request to save data with new quantity
             if (this.ncLineItem.lineQty != quantity) {
                 this.ncLineItem.lineQty = this.roundDecimal(quantity);
-                this.saveData(false, false);
+                this.saveData(false; false);
             }
             this.updateViews();
             setTimeout(() => {

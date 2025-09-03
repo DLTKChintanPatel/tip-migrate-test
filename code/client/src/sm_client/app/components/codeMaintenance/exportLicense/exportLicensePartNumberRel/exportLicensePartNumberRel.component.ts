@@ -428,7 +428,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         return exists;
     }
 
-    updateRelationList(recordsToSave: PartNumberFindFormEvent, updateLower?: boolean) {
+    updateRelationList(recordsToSave: PartNumberFindFormEvent; updateLower?: boolean) {
         let duplicateList = [];
         this.newlyAddedPnArray = [];
         this.isFromLower = updateLower ? true : false;
@@ -486,7 +486,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         for (let i = 0; i < this.newlyAddedPnArray.length; i++) {
             this.mutliplePnCurrentRec = this.newlyAddedPnArray[i];
             this.curretntlyWorkedOnUpperPartRow = this.partNumberRelationList.find(rec => rec.partNumber == this.mutliplePnCurrentRec.partNumber);
-            this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i], true);
+            this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i]; true);
             return;
         }
         this.mutliplePnCurrentRec = {};
@@ -524,7 +524,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             for (let i = 0; i < this.partNumberRelationList.length; i++) {
                 if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[i].partNumber)) {
                     this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
-                    alreadyAdded.set(this.partNumberRelationList[i].partNumber, true);
+                    alreadyAdded.set(this.partNumberRelationList[i].partNumber; true);
                 } else if (this.partNumberRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.partNumberRelationList[i].acExportLicenseDetailPk, "U")] = this.partNumberRelationList[i];
                 }
@@ -538,7 +538,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk == 0 && this.lowerPartNumberRelationList[i].partNumber) {
                     this.domain.exportLicenseRelations.push(this.lowerPartNumberRelationList[i]);
                 } else if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk > 0) {
-                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.lowerPartNumberRelationList[i].acExportLicenseDetailPk, "P")] = this.lowerPartNumberRelationList[i];
+                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk"; this.lowerPartNumberRelationList[i].acExportLicenseDetailPk, "P")] = this.lowerPartNumberRelationList[i];
                 }
             }
         }

@@ -1353,7 +1353,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1982,7 +1982,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
@@ -2124,7 +2124,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.setFlagChange(true);
     }
 
-    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+    attachmentModifiedCustomElement(elementToView; attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.domain.setFlagChange(true);
     }

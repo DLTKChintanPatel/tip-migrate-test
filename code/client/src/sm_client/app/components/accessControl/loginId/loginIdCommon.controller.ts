@@ -905,8 +905,8 @@ export class LoginIdCommonController extends BaseComponentController {
             } else {
                 this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
-                    let message = result.message,
-                    console.log(message);
+                    let message = result.message;
+            console.log(message);
                     if (message == "SUCCESS") {
                         hideModal("#modifyPassword");
                         showModal("#successUpdate");

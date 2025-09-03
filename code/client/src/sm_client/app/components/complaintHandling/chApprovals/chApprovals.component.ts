@@ -423,8 +423,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     loadCommentMemoText (): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType": "CH",
-            "rStatus": "A",
+            "moduleType": "CH"; "rStatus": "A",
             "mtsn": this.chRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };

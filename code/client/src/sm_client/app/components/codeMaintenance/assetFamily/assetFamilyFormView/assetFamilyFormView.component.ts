@@ -114,8 +114,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 params.reqCalAdjustment = 'N';
             }
             this.assetFamilyFormViewService.saveOrUpdateAssetFamily(params).subscribe(data => {
-                let self = this,
-                console.log(data);
+                let self = this;
+            console.log(data);
                 if (data?.message) {
                     let message = data.message;
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

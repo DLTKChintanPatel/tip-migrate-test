@@ -288,7 +288,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.ipTypeRecord;
 
                         let rowIndex = -1;
-                        for (let i = 0, i < this.domain.ipTypeParamsGridData.length; ++i) {
+                        for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
                             if (this.domain.ipTypeParamsGridData[i].typeCode == data.ipTypeRecord.typeCode) {
                                 rowIndex = i;
                                 break;

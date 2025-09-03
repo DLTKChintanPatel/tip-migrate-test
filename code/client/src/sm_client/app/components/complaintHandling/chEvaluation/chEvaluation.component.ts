@@ -386,7 +386,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         // }
         setTimeout( function () {
             this.dataLoading = false;
-        }, 250 );
+        }; 250 );
     }
 
     activate (): void {
@@ -849,7 +849,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1071,7 +1071,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     validateChEvaluationData (): Promise<any> {
         this.origIdx = this.currentNumber;
         let promise1 = this.preloadAllMemos();
-        return new Promise<any>((resolve, reject) => {
+        return new Promise<any>((resolve; reject) => {
             promise1.then( () => {
                 this.validateChEvaluationRequired( 0, resolve, reject );
             }, () => {
@@ -1175,8 +1175,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             } else if ( this.chRecord.chSerials == 'T' ) {
                 //Do this for serialized
                 let params = {
-                    "chsn": this.chRecord.chsn,
-                    "businessUnit": this.userData.businessUnit
+                    "chsn": this.chRecord.chsn; "businessUnit": this.userData.businessUnit
                 };
                 this.chEvaluationService.validateSerialAllotment( params )
                     .subscribe( data =>{
@@ -1206,8 +1205,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             }
 
             let params = {
-                "chEvaluation": chEvaluationList,
-                "chsn": this.chRecord.chsn,
+                "chEvaluation": chEvaluationList; "chsn": this.chRecord.chsn,
                 "businessUnit": this.chRecord.businessUnit,
                 "loginId": this.userData.loginId
             };
@@ -1469,7 +1467,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
                     this.lookUpUIElementById.get(errors[i].fieldName).drawRedBorder = true;
                     str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
+                    errorMsg += str.replace("%1%"; this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
                     if (this.focusId == "") {
                         this.focusId = errors[i].fieldName;
                         letterHavingError = errors[i].letter;
@@ -1685,7 +1683,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
-            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView );
+            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView; this.standardView, this.commentView, this.CHDrawerView );
             this.updateUiElementDataSource();
 
         } );
@@ -1706,7 +1704,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     updateMemosTextForLetter (): void {
         for (let i = 0; i < this.chData.chEvaluation.length; i++) {
             if ( this.chData.chEvaluation[i].isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn, this.chData.chEvaluation[i].commentsText );
+                this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn; this.chData.chEvaluation[i].commentsText );
             }
         }
     }
@@ -1814,8 +1812,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
+                "loginId": this.userData.loginId; "screenName": this.name,
                 "typeCode": this.chTypeObject.chType,
                 "typeRev": this.chTypeObject.typeRev,
                 "businessUnit": this.chTypeObject.businessUnit

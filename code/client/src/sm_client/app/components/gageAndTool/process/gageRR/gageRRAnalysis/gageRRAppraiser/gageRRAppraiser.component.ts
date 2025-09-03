@@ -114,7 +114,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         trial.xbar = +(total / cnt).toFixed(6);
     }
 
-    computeColVals(detail, cname) {
+    computeColVals(detail; cname) {
         let max = null;
         let min = null;
         let cnt = 0;
@@ -171,7 +171,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     testChanged(arr) {
-        // TODO: Fix hlog usage - $log.info("testChanged:", arr);
+        // TODO: Fix hlog usage - $log.info("testChanged:"; arr);
         // recompute visible
         let detail = this.domain.details[arr[0]];
         let trial = detail.trial[arr[1]];

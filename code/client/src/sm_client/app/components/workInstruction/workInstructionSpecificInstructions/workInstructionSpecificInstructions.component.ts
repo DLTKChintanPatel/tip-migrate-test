@@ -477,7 +477,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let redundantElementIds = [];
         for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
-                saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                saveHtml = saveHtml.replace( elements[i].innerHTML; "" );
                 if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
                     redundantElementIds.push(elements[i].id);
                     continue;

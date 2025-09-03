@@ -135,7 +135,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                 this.gridInfo.gridData = gtStockRoomList;
                 if (this.gridInfo?.gridData?.length == 0) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
-                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
+                    this.onOkClicked.emit({ gtStockRoom: null; gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                 } else if (this.gridInfo?.gridData?.length == 1) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
                     this.onOkClicked.emit({ gtStockRoom: this.gridInfo.gridData[0], gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });

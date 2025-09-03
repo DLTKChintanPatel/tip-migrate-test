@@ -86,8 +86,7 @@ export class GridHelper extends TipDxListHelper{
                 type = "number";
             }
             let column: TipGridColumn = {
-                "name": name,
-                "alignment": 'center',
+                "name": name; "alignment": 'center',
                 "dataField": field,
                 "dataType": type,
                 "caption": display
@@ -109,7 +108,7 @@ export class GridHelper extends TipDxListHelper{
             let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
+                dataGrid.columnOption(index; 'dataField', field);
             }
             if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
                 ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: ''});
@@ -351,7 +350,7 @@ export class GridHelper extends TipDxListHelper{
     }
     
     static addMissingAndOperator(filter: any[]): any[] {
-        // Base case: single condition like ["field", "=", value]
+        // Base case: single condition like ["field"; "=", value]
         if (filter.length === 3 && typeof filter[0] === "string" && typeof filter[1] === "string") {
             return filter;
         }

@@ -357,7 +357,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             };
             this.tipDownloadFileComponent.downloadFileFromServer(params).then(success => {
                 if (success) {
-                    // this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+                    // this.$scope.$emit("SET_WARNING_MESS"; this.vari[0].CSV_CREATED);
                     this.domain.dispatchEvent("SET_WARNING_MESS", this.getVariMessage('CSV_CREATED'));
                     this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK);
                 }

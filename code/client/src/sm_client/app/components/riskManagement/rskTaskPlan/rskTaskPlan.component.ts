@@ -924,7 +924,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
                 if (dateExtended < dateActionDue) {
                     this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.rskTaskPlanGridData[i].taskSequence;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     setTimeout(() => {
                         this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[i]);
                     })

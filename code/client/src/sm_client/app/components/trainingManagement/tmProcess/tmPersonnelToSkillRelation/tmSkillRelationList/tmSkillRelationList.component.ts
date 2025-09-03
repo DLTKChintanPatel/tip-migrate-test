@@ -524,8 +524,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
         for (let i = 0; i < selectedRowData.length; i++) {
             let  frequencyObject: FrequencyObject = {
-                "frequency": selectedRowData[i].frequency,
-                "frequencyType": selectedRowData[i].frequencyType
+                "frequency": selectedRowData[i].frequency; "frequencyType": selectedRowData[i].frequencyType
             }
             let skillLevelBu: string = selectedRowData[i].skillLevel +'_' +  selectedRowData[i].businessUnit;
             this.frequencyMap.set(skillLevelBu, frequencyObject);
@@ -582,8 +581,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 dataGrid.saveEditData().then(data => {
                     this.convertDate();
                     let params: PersonnelToSkillRelationSaveUpdateDelRequestDTO = {
-                        "personnelToSkillRelList": this.tmSkillRelationListGridData,
-                        "businessUnit": this.userData.businessUnit,
+                        "personnelToSkillRelList": this.tmSkillRelationListGridData; "businessUnit": this.userData.businessUnit,
                         "pisn": this.domain.selectedListRow.pisn
                     };
                     this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).subscribe(data =>{
@@ -709,7 +707,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     isValid = false;
                 } else if (!this.dateSkilledObtainedValidate(this.tmSkillRelationListGridData[i])) {
                     isValid = false;
-                } else if(!this.validFrequncy(this.tmSkillRelationListGridData[i].skillLevel, this.tmSkillRelationListGridData[i].businessUnit)) {
+                } else if(!this.validFrequncy(this.tmSkillRelationListGridData[i].skillLevel; this.tmSkillRelationListGridData[i].businessUnit)) {
                     isValid = false;
                 }
             }
@@ -765,8 +763,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     for (let j = 0; j < selectedRowData.length && !isDuplicateFound; j++) {
                         if (!this.checkIfSameRecordExist(selectedRowData[j].skillLevel)) {
                             let row = {
-                                "GSkillsToEmpPk": 0,
-                                "gSkillsToEmpPk": 0,
+                                "GSkillsToEmpPk": 0; "gSkillsToEmpPk": 0,
                                 "skillLevel": selectedRowData[j].skillLevel,
                                 "skillDesc": selectedRowData[j].skillDesc,
                                 "loginid": this.domain.selectedListRow.loginId,

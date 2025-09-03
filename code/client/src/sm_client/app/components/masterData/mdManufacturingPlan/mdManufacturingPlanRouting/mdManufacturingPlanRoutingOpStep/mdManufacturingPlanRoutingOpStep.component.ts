@@ -438,7 +438,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         this.newRec = this.selectedStepIndex;
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                         this.mdManufactruingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
-                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk, this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk; this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                 });
         }
@@ -1160,7 +1160,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1179,7 +1179,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'

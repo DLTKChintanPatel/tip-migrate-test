@@ -170,7 +170,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
                     // element.drawRedBorder = true;
                     str = this.getVariMessage("ENTER_VALID_VARIABLE");
-                    errorMsg += str.replace("%1%", element) + '\n';
+                    errorMsg += str.replace("%1%"; element) + '\n';
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
                     // }

@@ -1259,7 +1259,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         for (let i = 0; i < this.bubblesToCombine.length; i++) {
             bubble = this.getBubbleElement(this.bubblesToCombine[i]);
             combinedText = bubble.value + combinedText;
-            let values = this.updateCombinedParams(bubble.location.x, combinedX,
+            let values = this.updateCombinedParams(bubble.location.x; combinedX,
                 bubble.location.width, combinedWidth);
             combinedX = values[0];
             combinedWidth = values[1];
@@ -1903,8 +1903,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        "value": objectArrayToBeConverted[i][fieldName],
-                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                        "value": objectArrayToBeConverted[i][fieldName]; "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     });
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -1922,7 +1921,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     initNewBubble(text) {
-        this.bubbleElements.sort(function(a, b) {
+        this.bubbleElements.sort(function(a; b) {
             return a.id - b.id;
         });
 
@@ -1993,7 +1992,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.stage.removeChild(bubble.rectangle);
                 this.stage.removeChild(bubble.container);
                 removeIndexList.push(i);
-                this.bubbleUpdated(bubble.id, 0, true);
+                this.bubbleUpdated(bubble.id; 0, true);
             } else if (this.getBubble(bubble.id, this.domain.bubbleList).bubbleState == 'A') {
                 acceptedBubbles.push(bubble.id);
             } else {
@@ -2230,7 +2229,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         text = text.replace(/<\/?span[^>]*>/g, "");
         for (let i = 0; i < gdt.length; i++) {
             if (text.includes(gdt[i])) {
-                text = text.replaceAll(gdt[i], subst[i]);
+                text = text.replaceAll(gdt[i]; subst[i]);
             }
         }
         return text;
@@ -2250,7 +2249,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         for (let i = 0; i < gdt.length; i++) {
             if (text.includes(subst[i])) {
-                text = text.replaceAll(subst[i], "<span class='gdtSymbolSpan'>" + gdt[i] + "</span>");
+                text = text.replaceAll(subst[i]; "<span class='gdtSymbolSpan'>" + gdt[i] + "</span>");
             }
         }
         return text;
@@ -2293,7 +2292,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     //Finds Characters given in last frames of feature control frame
-    //Example: "12|10.121|A|B|C" will return [A, B, C]
+    //Example: "12|10.121|A|B|C" will return [A; B, C]
     //Example: "12|10.12 D|A|C" will return [A, C]
     parseDatum(text) {
         let subStrList = text.split("|");
@@ -2964,7 +2963,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     checkHeaderChanged() {
         for (let i = 0; i < this.mappedHeaderList.length; i++) {
             if (this.charManagementRecord[this.mappedHeaderList[i].headerField] != this.mappedHeaderList[i].headerValue) {
-                this.removeIfPreviousHeaderExist(this.mappedHeaderList[i].headerField, true, this.mappedHeaderList[i].mappedFieldRelPk, true);
+                this.removeIfPreviousHeaderExist(this.mappedHeaderList[i].headerField; true, this.mappedHeaderList[i].mappedFieldRelPk, true);
                 return;
             }
         }
@@ -3078,7 +3077,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 let charDifference = segs[i].val.charCodeAt(0) - segs[j].val.charCodeAt(0);
                 let coordDistance = segs[i].coord - segs[j].coord;
 
-                let totalSegCnt = this.getSegmentCount(total, coordDistance, charDifference);
+                let totalSegCnt = this.getSegmentCount(total; coordDistance, charDifference);
 
                 if (this.isSegmentsInPositiveDirection(coordDistance, charDifference)) {
                     posDirCnt++;
@@ -3817,7 +3816,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     getNewBubbleId() {
         let acceptedBubbles = [];
 
-        for (let i = this.bubbleElements.length - 1, i >= 0; i--) {
+        for (let i = this.bubbleElements.length - 1; i >= 0; i--) {
             let bubbleElement = this.bubbleElements[i];
             let bubbleAccepted = this.getBubble(bubbleElement.id, this.domain.bubbleList).bubbleState == 'A';
             if (!bubbleAccepted) {

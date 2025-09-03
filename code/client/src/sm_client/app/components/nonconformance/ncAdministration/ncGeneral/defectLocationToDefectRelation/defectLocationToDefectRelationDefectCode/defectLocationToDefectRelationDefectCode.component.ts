@@ -281,8 +281,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     prepareSaveRequestParams(recordsToSave: DefectCodeToSave[]) {
         let params = {
-            "gDefectLocationDefectRel": [],
-            "defectLocation": undefined,
+            "gDefectLocationDefectRel": []; "defectLocation": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

@@ -287,7 +287,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

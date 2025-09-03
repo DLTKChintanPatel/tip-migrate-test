@@ -997,7 +997,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 let dateActionDue = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateActionDue));
                 if (dateExtended < dateActionDue) {
                     this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.fmeTaskPlanGridData[i].taskSequence;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     setTimeout( ()=> {
                         this.focusCellByTaskPlan("dateExtended", this.fmeTaskPlanGridData[i]);
                     })

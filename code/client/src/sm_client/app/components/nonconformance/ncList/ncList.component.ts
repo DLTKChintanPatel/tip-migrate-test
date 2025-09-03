@@ -830,8 +830,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 let recListForLockingRecord = [];
                 for (let i = 0; i < selectRows.length; i++) {
                     let rec = {
-                        "ncNumber": selectRows[i].ncNumber,
-                        "ncsn": selectRows[i].ncsn,
+                        "ncNumber": selectRows[i].ncNumber; "ncsn": selectRows[i].ncsn,
                         "ncStatus": selectRows[i].ncStatus,
                         "businessUnit": selectRows[i].businessUnit,
                         "ncWhoResp": selectRows[i].ncWhoResp

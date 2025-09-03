@@ -320,8 +320,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         for (let i = 0; i < data.length; i++) {
            
             let opToCrit = {
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "critCode": data[i].critCode,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum; "critCode": data[i].critCode,
                 "warehouse": data[i].warehouse,
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId

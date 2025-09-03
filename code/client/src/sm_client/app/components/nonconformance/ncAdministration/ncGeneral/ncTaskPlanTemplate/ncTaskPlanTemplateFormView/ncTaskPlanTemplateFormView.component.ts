@@ -481,7 +481,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         if (warningMessage != null) {
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
             if (this.relationNewRecord) {
                 this.setParamOnError();
             } else {

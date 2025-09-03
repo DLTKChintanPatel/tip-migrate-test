@@ -128,8 +128,7 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
 
     for (let i = 0; i < labels1.length; i++) {
         let obj: TipQaUiElement = {
-            "elementType":          "tippopuplabel",
-            "label":                " ",
+            "elementType":          "tippopuplabel"; "label":                " ",
             "isVisible":            true,
             "cssClassLabel":        "col-sm-12",
             "cssClassParent":       cssClassParent,

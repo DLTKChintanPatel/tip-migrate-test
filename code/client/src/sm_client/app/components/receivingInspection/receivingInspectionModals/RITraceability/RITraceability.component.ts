@@ -292,7 +292,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO; this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
@@ -371,7 +371,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
         }
         if (!this.ipTraceGridConfig) {
-            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0], true);
+            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0]; true);
         }
     }
 

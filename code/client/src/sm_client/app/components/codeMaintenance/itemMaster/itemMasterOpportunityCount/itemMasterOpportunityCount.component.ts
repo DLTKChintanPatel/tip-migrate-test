@@ -389,8 +389,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
         if (!error) {
             let params: CreateOrUpdateOpportunityCountRequestDTO = {
-                "gPnToOperationList": this.opportunityCountList,
-                "businessUnit": this.itemMasterRecord.businessUnit,
+                "gPnToOperationList": this.opportunityCountList; "businessUnit": this.itemMasterRecord.businessUnit,
                 "partNumber": this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {

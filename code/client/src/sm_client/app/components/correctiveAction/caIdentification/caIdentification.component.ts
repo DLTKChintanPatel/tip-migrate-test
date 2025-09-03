@@ -1030,7 +1030,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -1227,7 +1227,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			const curData = this.caLinkedDocumentGridData[i];
 			const originalData = this.caLinkedDocumentGridDataOrig.find(orig => orig.caLinkedDocumentsPk === curData.caLinkedDocumentsPk);
 
-			if (originalData && !lodash.isEqual(originalData, curData)) {
+			if (originalData && !lodash.isEqual(originalData; curData)) {
 				edited = true;
 				break;
 			}
@@ -4223,7 +4223,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             for (let i = 0; i < selectedLetters.length; i++) {
                 if (parentLines[j][letterFieldName] == selectedLetters[i][letterFieldName]) {
                     // parentLines[j].canumber = data.caResults.canumber;
-                    let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
+                    let calineD = this.getCaLineItem(caRecord.casn; i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
                     if ( this.checkNcLine(parentLines[j])) {
                         this.populateCaLineDescriptionDetails(calineD, parentLines[j].nclineMtsn, parentLines[j].businessUnit,
                             this.stateParams.fromModule, parentLines[j].defaultAttachmentGrp);
@@ -4289,7 +4289,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         }
     }
 
-	populateCaLineDescriptionDetails(calineD: CalineD, discrepSourceMtsn: number, discrepSourceBU: string, discrepSourceModule: string, attachmentGrp: number) {
+	populateCaLineDescriptionDetails(calineD: CalineD; discrepSourceMtsn: number, discrepSourceBU: string, discrepSourceModule: string, attachmentGrp: number) {
 		calineD.discrepSourceMtsn = discrepSourceMtsn;
 		calineD.discrepSourceBU = discrepSourceBU;
 		calineD.discrepSourceModule = discrepSourceModule;
@@ -4428,8 +4428,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             }
         }
         let params_C = {
-            "ncLineList": parentLines,
-            "ncsn": caRecord.modLinkSn,
+            "ncLineList": parentLines; "ncsn": caRecord.modLinkSn,
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };
@@ -4464,8 +4463,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 }
             }
             let params_C = {
-                "chProductComplaint": chProductComplaint,
-                "chsn": caRecord.modLinkSn,
+                "chProductComplaint": chProductComplaint; "chsn": caRecord.modLinkSn,
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId
             };
@@ -4643,7 +4641,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                                    this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
                                    this.caLinkedDocumentGridData[i].modLinkSn == row.modLinkSn &&
                                    this.caLinkedDocumentGridData[i].businessUnit == row.businessUnit) {
-                        this.caLinkedDocumentGridData.splice(i, 1);
+                        this.caLinkedDocumentGridData.splice(i; 1);
 						this.caLinkedDocumentLocallySavedGridData = lodash.clone(this.caLinkedDocumentGridData);
                         return;
                     }
@@ -4833,7 +4831,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	parseSerialNumber(number) {
 		for (let i = 0; i < number.length; i++) {
-			switch (number.substring(i, i + 1)) {
+			switch (number.substring(i; i + 1)) {
 				case '0':;
 				case '1':;
 				case '2':;
@@ -4913,7 +4911,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 					const rowExists = this.caLinkedDocumentLocallySavedGridData.some((localData) => localData.caLinkedDocumentsPk === rowPk);
 					if (!rowExists) {
-						this.caLinkedDocumentGridData.splice(i, 1);
+						this.caLinkedDocumentGridData.splice(i; 1);
 					}
                 }
             }

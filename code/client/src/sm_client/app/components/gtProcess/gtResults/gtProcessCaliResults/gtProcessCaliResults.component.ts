@@ -1188,8 +1188,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             for (let i = 0; i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
-                        "letter": this.getLetterFromNumber(i),
-                        "defectCode": "",
+                        "letter": this.getLetterFromNumber(i); "defectCode": "",
                         "ncDesc": this.gtCalResultList[i].memoText
                     });
                 }
@@ -1269,7 +1268,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
-                    this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
+                    this.warningMessage = this.warningMessage.replace("%1%"; response.selectedRows[i].toolNum);
                     showModal("#gtCalibResultsWarningModal");
                     break;
                 } else if (gtRecord.calStandard != 'T') {
@@ -1396,7 +1395,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.screenDataModified();
     }
 
-    cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup ( eventType?: CleanUpEvents; transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {

@@ -378,7 +378,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
                 this.relationNewRecord = true;
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                         
             }
         }
@@ -399,7 +399,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
 
             if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
             }
 
             if (!exist) {

@@ -684,7 +684,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			if (!isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData?.caTypes?.caTypeExt?.reqTaskActionDueDate == "T"
 				&& isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
 				let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
-				message = message.replace("%1%", this.caTaskPlanGridData[i].correctCode);
+				message = message.replace("%1%"; this.caTaskPlanGridData[i].correctCode);
 				this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				this.validFail = true;
 				return;
@@ -738,7 +738,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
          return true;
     }
 
-	reasonDateExtendedModalClosed ({ reason, okClicked }: ReasonDateExtendedModalClosedEvent) {
+	reasonDateExtendedModalClosed ({ reason; okClicked }: ReasonDateExtendedModalClosedEvent) {
         if (okClicked) {
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;

@@ -2739,7 +2739,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if ( row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn ) {
-                    this.tcModifiedLowerLevelList.splice( i, 1, row );
+                    this.tcModifiedLowerLevelList.splice( i; 1, row );
                     return;
                 }
             }
@@ -5052,7 +5052,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.prepareElementToDisplay(data.elements[i]; false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -5211,7 +5211,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                this.lookUpUIElementById.forEach((value, key) => {
+                this.lookUpUIElementById.forEach((value; key) => {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -5437,7 +5437,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.prepareElementToDisplay(newElementToAdd; true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -5801,7 +5801,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     lowerLevel.customElementDataMap[key].numberValue = lowerLevel[key];
                     break;
                 case 'date':
-                    lowerLevel.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key], true);
+                    lowerLevel.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key]; true);
                     break;
                 default:
                     break;

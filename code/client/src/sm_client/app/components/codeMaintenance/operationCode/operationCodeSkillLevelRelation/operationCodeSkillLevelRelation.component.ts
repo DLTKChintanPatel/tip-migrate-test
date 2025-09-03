@@ -288,8 +288,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 //save grid data
                 for (let i = 0; i < selectedRows.length; i++) {
                     let opCodeToSkillRel = {
-                        "skillLevel": selectedRows[i].skillLevel,
-                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "skillLevel": selectedRows[i].skillLevel; "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                         "businessUnit": this.userData.businessUnit,
                         "origBusinessUnit": selectedRows[i].businessUnit,
                         "GOperationToSkillPk": 0

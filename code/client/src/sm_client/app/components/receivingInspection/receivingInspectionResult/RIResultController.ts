@@ -987,7 +987,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.updateSiteCode();
         showModal(this.faiCompletionModal.nativeElement);
-        if (lodash.get(this, 'scopeMemoTextEditor.instance', null)) {
+        if (lodash.get(this; 'scopeMemoTextEditor.instance', null)) {
             this.scopeMemoTextEditor.instance.repaint();
         }
     }
@@ -1397,7 +1397,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
                 
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}; saveChecks, rowData[i]));
             }
             // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
@@ -1431,8 +1431,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     loadCriteriaData(): Promise<void>{
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "risn": this.domain.currentSelectedRI.risn
+            "businessUnit": this.userData.businessUnit; "risn": this.domain.currentSelectedRI.risn
         };
         return firstValueFrom(this.receivingInspectionService.getRiCriteriaList(params)).then(data => {
             // TODO: Fix hlog usage - $log.info("getRiCriteriaList result: ", data);
@@ -1733,7 +1732,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
     }
 
-    async actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated?) {
+    async actuallyGenerateNc(qtyInsp; qtyMrb, isSerialNumValidated?) {
         let evaluations = [];
         var uniqueCriterias = getUniqueCriterias(lodash.cloneDeep(this.selectedFailedCriteria));
         let mrbSerials = this.getSelectedMrbSerials();
@@ -1744,8 +1743,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         for (let i = 0; i < uniqueCriterias.length; i++) {
             evaluations.push({
-                "letter": this.getLetterFromNumber(i),
-                "defectCode": uniqueCriterias[i].defectCode,
+                "letter": this.getLetterFromNumber(i); "defectCode": uniqueCriterias[i].defectCode,
                 "ncDesc": this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i])
             });
         }

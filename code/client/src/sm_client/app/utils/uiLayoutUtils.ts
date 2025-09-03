@@ -12,7 +12,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
@@ -30,7 +30,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         if (temp[i].savedReadOnly !== null && temp[i].savedReadOnly !== undefined) {
                             temp[i].isReadOnly = temp[i].savedReadOnly;
@@ -46,7 +46,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeSetup = true;
                     }
@@ -117,7 +117,7 @@ class UiLayoutUtils {
     /** getViewElementWithoutDataSources removes object references from a view [] element. */
     getViewElementWithoutDataSources(element: TipQaUiElement): TipQaUiElement {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
+        //rjw 5/25/2018 : need to disable lint; it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
         const { dataSource, gridContainer, gridConfig, genericName, results, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, 
             addClickEvent, deleteClickEvent, startStampClickEvent, stopStampClickEvent, zoomMemoEvent, drilldownClickEvent, startSessionEvent, ngEnterEvent, 
@@ -148,7 +148,7 @@ class UiLayoutUtils {
         let defaultLayoutTemp = defaultLayout.map(element => element.id);
         let missingElementInSavedLayout = new Array();
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
-            //Before adding into missing [], need to check if element is present in other sections
+            //Before adding into missing []; need to check if element is present in other sections
             if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]);
@@ -168,7 +168,7 @@ class UiLayoutUtils {
                 //It means element is moved to other section
                 for (let j = 0; j < mergedLayout.length; j++) {
                     if (defaultLayoutTemp[i] == mergedLayout[j].id) {
-                        mergedLayout.splice(j, 1);
+                        mergedLayout.splice(j; 1);
                         break;
                     }
                 }
@@ -192,7 +192,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         lookUpMap.set(temp[i].id, temp[i]);
                         if (temp[i].elementType == 'checkboxgroup') {
@@ -268,7 +268,7 @@ class UiLayoutUtils {
         let tempLayoutArray = combinedArrayOfAllSection;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
+                for (let i = 0; temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeChangeEvent = typeCodeValueChangeEvent;
                     }

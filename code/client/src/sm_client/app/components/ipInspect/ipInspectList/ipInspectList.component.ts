@@ -257,7 +257,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;		
 		this.domain.initGridStateInfo();
-        this.loadIPListGrid($event.params, $event.querySource);
+        this.loadIPListGrid($event.params; $event.querySource);
     }
 
     clearIpQuery(): void {

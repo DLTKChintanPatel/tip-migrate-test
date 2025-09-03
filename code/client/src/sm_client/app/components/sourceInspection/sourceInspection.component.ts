@@ -542,7 +542,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         } else {
             if (this.defaultContacts.length == 0) {
                 this.infoMessage = this.getVariMessage('REASSIGN_NO_INTERNAL_CONTACT_WARN');  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
-                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.infoMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 showModal("#reassignModel");
             }

@@ -317,7 +317,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i], true);
@@ -822,7 +822,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     updateViews() : void {
         this.loadCustomElementsData();
         setTimeout(() => {
-            let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+            let combinedArrayOfAllSection = [ this.generalView; this.adminDrawerView ];
             combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -910,7 +910,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, validationOnly? :boolean, moduleName?: AttachmentModuleName, isfromOtherModule?:boolean ) {
+    assignCustomDataToElement ( dataFromDb; validationOnly? :boolean, moduleName?: AttachmentModuleName, isfromOtherModule?:boolean ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for (let i = 0; i < dataFromDb.length; i++) {
@@ -930,7 +930,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
                                         if (isfromOtherModule) {
-                                            this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
+                                            this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn; moduleName).then( data => {
                                                 this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
                                                 customElementData[ dataFromDb[i].elementId ] = data.text;
                                             });

@@ -757,7 +757,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -1481,8 +1481,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	loadMemoTextForLetter () {
         let causeMemoReqDto = {
-            "moduleType": "CA",
-            "rStatus": "A",
+            "moduleType": "CA"; "rStatus": "A",
             "mtsn": this.caLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
@@ -1770,7 +1769,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
             if ( this.lookUpUIElementById.get("causeDescription").isRequired && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
                 let message = this.vari[0].ENTER_VALID_VARIABLE;
-                message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.get("causeDescription").displayLabelID] );
+                message = message.replace( "%1%"; this.vari[0][this.lookUpUIElementById.get("causeDescription").displayLabelID] );
                 this.addWarningMessageToList(message);
             }
             if ( this.lookUpUIElementById.get("correctiveActionDescription").isRequired && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
@@ -1867,7 +1866,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	displayErrorMessage ( message: string ): void {
         this.warningMessage = message;
-		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
 	showNextWarningMessage () {

@@ -377,7 +377,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         };
         gridConfig.height = 400;
         
-        // gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
+        // gridConfig.stateStoring = initGridStateStoring( self.Scope; self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
         // gridConfig['onToolbarPreparing'] = (e) => {
         //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         // }

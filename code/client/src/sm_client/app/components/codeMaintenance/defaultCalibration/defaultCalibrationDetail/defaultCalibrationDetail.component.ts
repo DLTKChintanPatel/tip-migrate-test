@@ -394,7 +394,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
+    getFieldValue ( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {

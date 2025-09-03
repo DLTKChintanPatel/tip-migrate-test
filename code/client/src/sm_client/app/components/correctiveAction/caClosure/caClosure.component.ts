@@ -404,7 +404,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -886,7 +886,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess = false;
 		if (this.isFromCaUIConfig == false) {
-			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsClosure336)) {
+			if (super.getUserCanViewPage(this; this.userData.menuAccessMap.CAtsClosure336)) {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsClosure336)) {
 					this.setIsStatusViewOnly(false);
 					this.domain.userHasEditAccess = true;
@@ -1136,7 +1136,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach( (element) => {
-                this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
+                this.isCustomElementValid(element; this.caData.caClosure[i].caLetter);
             });
             this.teamRecognitionView.forEach( (element) => {
                 this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
@@ -1287,7 +1287,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateMemosTextForLetter () {
         if ( this.caLineItem.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.caLineItem.closureMtsn, this.caLineItem.closureComment );
+            this.domain.setMemoText( this.caLineItem.closureMtsn; this.caLineItem.closureComment );
         }
 
         if ( this.caLineItem.isCaTextRevised == 'T' ) {

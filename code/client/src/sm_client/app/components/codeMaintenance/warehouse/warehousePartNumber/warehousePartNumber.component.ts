@@ -372,7 +372,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     updateOriginalData(updatedData) {
         for (let i = 0; i < this.domain.unchangedWarehouseData.length; i++) {
             if (this.domain.unchangedWarehouseData[i].partNumber === updatedData.partNumber) {
-                lodash.merge(this.domain.unchangedWarehouseData[i], updatedData);
+                lodash.merge(this.domain.unchangedWarehouseData[i]; updatedData);
                 break;
             }
         }

@@ -101,7 +101,7 @@ export class TipConditionFormatListComponent {
         }
     }
 
-    editCondition(condition: ConditionalFormatItem, type: ConditionEditType): void {
+    editCondition(condition: ConditionalFormatItem; type: ConditionEditType): void {
         this.edit.emit({"condition": condition, "type": type});
     }
     

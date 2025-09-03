@@ -344,8 +344,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
             let column: TipGridColumn = {
-                "name": name,
-                "alignment": 'center',
+                "name": name; "alignment": 'center',
                 "dataField": field,
                 "caption": display
             };
@@ -370,7 +369,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
+                dataGrid.columnOption(index; 'dataField', field);
             }
         }
         dataGrid.endUpdate();

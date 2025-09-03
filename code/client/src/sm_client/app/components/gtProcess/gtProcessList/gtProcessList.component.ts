@@ -220,7 +220,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
         let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.vari[0] );
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari, dataGrid, this.domain.gtProcessListGridData, columns, []);
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari; dataGrid, this.domain.gtProcessListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -294,8 +294,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
         if (!this.domain.pmTypes) {
             this.domain.pmTypes = [
-                'New Article',
-                'Weekly',
+                'New Article'; 'Weekly',
                 'Monthly',
                 'Quarterly',
                 'Semi-Annual',

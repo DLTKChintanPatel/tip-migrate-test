@@ -353,7 +353,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
                     params.secGrpToRskTypeRelList.push(secGrpToRskTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_RSK_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_RSK_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToRskTypePk == 0) {
                         this.setParamOnError();
                     }

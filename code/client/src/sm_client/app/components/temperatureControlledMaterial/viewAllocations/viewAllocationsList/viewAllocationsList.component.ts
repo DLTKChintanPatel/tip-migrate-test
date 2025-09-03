@@ -182,8 +182,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         if (parentWorkOrderList != null) {
             let screenName = "viewAllocation";
             let params : WOMaterialInfoRequestDTO = {
-                "parentWorkOrderList": parentWorkOrderList,
-                "screenName": screenName,
+                "parentWorkOrderList": parentWorkOrderList; "screenName": screenName,
                 "rStatus": "A"
             };
             return params;

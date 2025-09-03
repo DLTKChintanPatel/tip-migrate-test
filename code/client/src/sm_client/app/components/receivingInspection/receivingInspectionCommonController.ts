@@ -231,7 +231,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.domain.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                   this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB; this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
@@ -393,7 +393,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
+                            this.prepareElementToDisplay(data.elements[i]; isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
                             this.customDataDivArray.push(data.elements[i].id);
                         }
@@ -497,7 +497,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
+    assignCustomDataToElement ( dataFromDb; moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for ( let key of this.domain.lookUpUIElementById.keys() ) {
@@ -811,7 +811,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (this.notificationService) {
             if (record && record.risn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
-                this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
+                this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit; this);
             }
             this.manageSubscription("RI" + record.risn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
@@ -1196,7 +1196,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         if (commaSeperatedKeys.includes(",")) {
             let str_[] = commaSeperatedKeys.split(',');
             for (let i = 0; i < str_[].length; i++) {
-                str_[][i] = str_[][i].replace(" ", "");
+                str_[][i] = str_[][i].replace(" "; "");
                 str_[][i] = this.vari[0][str_[][i]] ? this.vari[0][str_[][i]] : str_[][i];
             }
             let strValue = str_[].join();
@@ -1863,7 +1863,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         this.doFocus();
     }
 
-    hasRelLocationCodeWithFactoryCode(factoryCode: string, location: string){
+    hasRelLocationCodeWithFactoryCode(factoryCode: string; location: string){
         return new Promise((resolve, reject) => {
             let self = this;
             if(self.domain.riSetup?.useLocationFactoryRel=='T'){

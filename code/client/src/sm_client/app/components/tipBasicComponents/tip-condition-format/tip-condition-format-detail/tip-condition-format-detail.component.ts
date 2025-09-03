@@ -1050,7 +1050,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     break;
                 }
                 let operation = this.getOpById(operationValue);
-                let criteriaValue = this.captureValue(row.elements[2], operation);
+                let criteriaValue = this.captureValue(row.elements[2]; operation);
                 // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                 if (operation.valueAllowed == "T") {
                     if (!criteriaValue || criteriaValue.length == 0) {
@@ -1139,7 +1139,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         }
 
         if (!isValid) {
-            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // this.assingViewDataSources(this.criticalView; this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.tipSharedService.messageDialogBoxService.show("ENTER_REQUIRED_FIELDS", MESSAGE_DIALOG_BOX.OK);

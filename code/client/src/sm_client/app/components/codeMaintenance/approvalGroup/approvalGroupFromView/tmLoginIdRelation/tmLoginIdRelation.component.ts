@@ -341,8 +341,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
         if ( !isNullOrEmpty( loginId )) {
             let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
-                "drilldownValue": loginId,
-                "businessUnit":   userData.businessUnit,
+                "drilldownValue": loginId; "businessUnit":   userData.businessUnit,
                 "drilldownType":  this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
             };
             this.infoDrillDown.loadComponent().then(element => {
@@ -464,7 +463,7 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
                         for (let k = 0; k < data.invalidLoginIds.length; k++) {
                              warningMessage = warningMessage.concat( "\n" + data.invalidLoginIds[k] );
                         }
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
                         }

@@ -907,7 +907,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -965,7 +965,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -2866,7 +2866,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i], true);
@@ -2909,7 +2909,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly = false): TipQaUiElement {
+    prepareElementToDisplay(element: CustomElementDTO; isFieldReadOnly = false): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T";
@@ -3039,8 +3039,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     let params: MemoRequestDTO = {
-                                        "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit,
-                                        "moduleType": "G",
+                                        "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit; "moduleType": "G",
                                         "rStatus": 'A',
                                         "mtsn": dataFromDb[i].textMtsn
                                     };

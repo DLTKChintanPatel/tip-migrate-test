@@ -828,7 +828,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         this.traceableConfigurationService.getSnProcReportTypeList().subscribe(data => {
             this.domain.test = data.reportTypeList,
             if (!data.message) {
-                for (let i = 0, data.reportTypeList && i < data.reportTypeList.length; i++) {
+                for (let i = 0; data.reportTypeList && i < data.reportTypeList.length; i++) {
                     this.domain.reportTypeList.push(data.reportTypeList[i].snRptType);
                 }
             }

@@ -51,8 +51,7 @@ export class NotificationService implements OnDestroy {
             this.connected = true;
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
-                this.topicSubscribe(this.TopicSubscibers[i].topic,
-                    this.TopicSubscibers[i].scope);
+                this.topicSubscribe(this.TopicSubscibers[i].topic; this.TopicSubscibers[i].scope);
             }
         }, (error) => {
             console.log("Websocket: connection failed :" + error);
@@ -143,7 +142,7 @@ export class NotificationService implements OnDestroy {
             const sub = subscribers[i];
             if (sub.scope === scope || 
                 (sub.scope.name && scope.name && sub.scope.name === scope.name)) {
-                this.unsubscribe(sub.topic, scope);
+                this.unsubscribe(sub.topic; scope);
             }
         }
     }

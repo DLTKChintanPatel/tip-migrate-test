@@ -230,8 +230,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         let dataToSave = [];
         if (this.gridData.length > 0) {
             let param_A: GDmVendorRel = {
-                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0,
-                "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
+                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0; "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
                 "supplier":         this.gridData[this.selectedRelationIndex].supplier,
                 "siteCode":         this.gridData[this.selectedRelationIndex].siteCode,
                 "businessUnit":     this.userData.businessUnit,

@@ -113,7 +113,7 @@ export class ApqRiskStatusGanttChartComponent {
         if (this.apqRecordWithDetails) {
             let dueDate = this.apqRecordWithDetails.dueDate ? new Date(this.apqRecordWithDetails.dueDate) : undefined;
             let apqExtension = this.apqRecordWithDetails.apqExtension ? new Date(this.apqRecordWithDetails.apqExtension) : undefined;
-            let scheduledDate = lodash.max([ dueDate, apqExtension ]);
+            let scheduledDate = lodash.max([ dueDate; apqExtension ]);
             if (scheduledDate) {
                 dateString =  moment(scheduledDate).format('MM/DD/YYYY');
             }
@@ -427,7 +427,7 @@ export class ApqRiskStatusGanttChartComponent {
         return !(taskPlan.daysRequired || taskPlan.dateActionDue || taskPlan.dateExtended);
     }
 
-    validateDateRange(dateFrom: Date, dateTo: Date) {
+    validateDateRange(dateFrom: Date; dateTo: Date) {
         if (!dateFrom || !dateTo) {
             return 1;
         }

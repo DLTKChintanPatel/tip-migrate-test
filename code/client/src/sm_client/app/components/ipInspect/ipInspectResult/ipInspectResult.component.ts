@@ -486,7 +486,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     async checkToDisableIpCompletionButtons() {
-        let partNumber = lodash.get(this.inspectionData, 'ipRec.partNumber');
+        let partNumber = lodash.get(this.inspectionData; 'ipRec.partNumber');
         let businessUnit = lodash.get(this.inspectionData, 'ipRec.businessUnit');
         let holdItemMasterData = await this.getItemMasterHoldData(partNumber, businessUnit);
         this.disableIpCompletionButtons = !isNullOrUndefined(holdItemMasterData)
@@ -1359,7 +1359,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         }
                     }
                     if (specificCriteriaList[i].minimumNumberToolsRequired && toolUsedCount < specificCriteriaList[i].minimumNumberToolsRequired) {
-                        //criteria.SerialNumber, in case we need to include the SN
+                        //criteria.SerialNumber; in case we need to include the SN
                         this.critListMessage += this.vari[0].CRITERIA_CODE + ": " + specificCriteriaList[i].critCode + ", " +
                             this.vari[0].DESCRIPTION + ": " + specificCriteriaList[i].critDesc + "\n";
                     }
@@ -1484,7 +1484,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if ( criteriaCodes.length > 0 ) {
-                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage;
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace( "%1%"; criteriaCodes ) + "\n\n" + this.warningMessage;
                 ok = false;
             }
         }
@@ -1500,7 +1500,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if ( criteriaCodes.length > 0 ) {
-                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage;
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace( "%1%"; criteriaCodes ) + "\n\n" + this.warningMessage;
                 ok = false;
             }
         }
@@ -1557,8 +1557,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     checkOpenUnlinkedNc() {
 
         let params = {
-            "workOrder": this.inspectionData.ipRec.workOrder,
-            "ncPartNumber": this.inspectionData.ipRec.partNumber,
+            "workOrder": this.inspectionData.ipRec.workOrder; "ncPartNumber": this.inspectionData.ipRec.partNumber,
             "stepOrder": this.inspectionData.ipRec.stepOrder,
             "businessUnit": this.userData.businessUnit
         };
@@ -1578,7 +1577,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 openNcnumberumberList.push(openNcList[i].ncnumber);
                             }
                             if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
-                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%", openNcnumberumberList );
+                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%"; openNcnumberumberList );
                                 this.modalContinue = () => {
                                     this.modalContinue = () => null;
                                     this.modalNo = () => null;
@@ -1636,7 +1635,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         for (let i = 0 ; i < data.ncList.length ; i++) {
                             if (data.ncList[i].ncStatus != "CLS") {
                                 ncsnList.push( data.ncList[i].ncsn );
-                                //TODO message indicates serial numbers, but we don't have them in this result set
+                                //TODO message indicates serial numbers; but we don't have them in this result set
                             }
                         }
                         for (let i = 0 ; i < data.serialMasterList.length ; i++) {
@@ -2550,7 +2549,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } );
         //this.failedCritList = critList;
         let prevCrit = {};
-        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        //Only one row per criteria.  So only unique serialNumber; critCode, critSN, and critType combinations.
         failedCriteriaTemp.forEach( (c: ExtendedInspectionCriteriaDTO) => {
             let crit = {
                 "critCode": c.critCode,
@@ -3072,7 +3071,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    async createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
+    async createNC ( uniqueCriteriaList; instructionsList?, isSerialNumValidated? ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
@@ -3404,8 +3403,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     clickOnNonTraceableConfiguration () {
         let params = {
-            "workOrder": this.domain.inspectDetails.ipRec.workOrder,
-            "partNumber": this.domain.inspectDetails.ipRec.partNumber,
+            "workOrder": this.domain.inspectDetails.ipRec.workOrder; "partNumber": this.domain.inspectDetails.ipRec.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         return this.ipInspectResultService.getConfigurationForNonTraceableIP( params ).subscribe( data =>{
@@ -3881,7 +3879,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if ( this.failedSerialList.length > 0 ) {
                 for (let i = 0; i < selectedRows.length ; i++) {
                     if ( selectedRows[i].serialNum == this.failedSerialList[0] ) {
-                        dataGrid.selectRows( selectedRows[i], false );
+                        dataGrid.selectRows( selectedRows[i]; false );
                     }
                 }
             }
@@ -4055,7 +4053,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         for (let i = 0; i < this.specificCriteriaDTOList.length; i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
             if (!isObjectNullOrEmpty(sn) && !mp.has(sn)) {
-                mp.set(sn, 1);
+                mp.set(sn; 1);
                 critSn.push(sn);
             }
         }

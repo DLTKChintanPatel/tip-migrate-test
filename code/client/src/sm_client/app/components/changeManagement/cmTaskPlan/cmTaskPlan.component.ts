@@ -470,7 +470,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-				errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
+				errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%"; row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
@@ -850,8 +850,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: CmTaskPlanDTO = {
-                "cmsn": this.cmRecord.cmsn,
-                "businessUnit": this.userData.businessUnit,
+                "cmsn": this.cmRecord.cmsn; "businessUnit": this.userData.businessUnit,
                 "taskCode": selectedRows[i].taskCode,
                 "taskDesc": selectedRows[i].taskDesc,
                 "whoModified": this.userData.loginId,

@@ -671,7 +671,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-                errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
+                errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%"; row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
@@ -1065,8 +1065,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
-                "apqsn": this.apqRecord.apqsn,
-                "businessUnit": this.userData.businessUnit,
+                "apqsn": this.apqRecord.apqsn; "businessUnit": this.userData.businessUnit,
                 "taskCode": selectedRows[i].taskCode,
                 "taskDesc": selectedRows[i].taskDesc,
                 "whoModified": this.userData.loginId,
@@ -1506,8 +1505,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
             this.currentSelectedRecordApqType = this.domain.getApqType().type;
             let params: ApqTypeRequestDTO = {
-                "type": this.currentSelectedRecordApqType,
-                "businessUnit": this.userData.businessUnit
+                "type": this.currentSelectedRecordApqType; "businessUnit": this.userData.businessUnit
             };
 
             this.apqTaskPlanService.getApqTypeTaskPlanTempRelList(params).subscribe(data => {

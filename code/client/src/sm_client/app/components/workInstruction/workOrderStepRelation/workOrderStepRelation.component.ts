@@ -1868,7 +1868,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (!holdStepValidationPassed) {
                 this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
-                this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                this.warningMessage = this.warningMessage.replace("%1%"; lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
                 this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#selectCopyStepsGridForWo"));
             } else if ( hasDup ) {
@@ -2189,7 +2189,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 , index >= 0; index--) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -2208,7 +2208,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    opStepListValid(data, applyingStepList) {
+    opStepListValid(data; applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
@@ -2482,7 +2482,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
+                    arrayFrom.splice(elementIndex; 1);
                 }
             }
         }
@@ -2512,7 +2512,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let selectedOpts = $('#assignedSerial option');
 
         if (this.isCopyStepOperation ) {
-            if (this.validateAssignSerialLength(selectedOpts.length, this.stepQuantity)) {
+            if (this.validateAssignSerialLength(selectedOpts.length; this.stepQuantity)) {
                 this.isCopyStepOperation = false;
                 this.assignSerialPkList = this.getAssignPkListFromSerialNumber(selectedOpts);
                 this.initiateCopyStep(this.stepsToCopy);

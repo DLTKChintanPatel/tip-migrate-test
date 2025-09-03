@@ -330,7 +330,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         formulaStrings.calculation += formula;
 
         for (let i = 1; i < = labels.length; i++) {
-            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", ncIfConditionLabel[i - 1]);
+            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%"; ncIfConditionLabel[i - 1]);
             ncElseConditionFormulaString = ncElseConditionFormulaString.replaceAll("%" + i + "%", ncElseConditionLabel[i - 1]);
             formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
             formulaStrings.calculation = formulaStrings.calculation.replaceAll("%" + i + "%", values[i - 1] ? values[i - 1] : "0.00");
@@ -348,7 +348,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         formulaStrings.calculation += formula;
 
         for (let i = 1; i < = labels.length; i++) {
-            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", labels[i - 1]);
+            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%"; labels[i - 1]);
             formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
             formulaStrings.calculation = formulaStrings.calculation.replaceAll("%" + i + "%", values[i - 1] ? values[i - 1] : "0.00");
         }

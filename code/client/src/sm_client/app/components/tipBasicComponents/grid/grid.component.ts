@@ -204,8 +204,7 @@ export class GridComponent implements OnInit, OnChanges {
 				for (let i = 0; i < columns.length; i++) {
 					(columns[i] as any).index = columns[i].visibleIndex;
 				}
-			},
-			"onExporting": function (e) {
+			}; "onExporting": function (e) {
 				console.info('onExporting super');
 				let fileName: any = e.component.option('export.fileName');
 				if (!fileName) {
@@ -969,7 +968,7 @@ export function gridCellDoubleClick(e) {
 export function isGridInGroupMode(dataGrid) {
 	var colCount = 0, colNames = [];
 	for (let i = 0; i < dataGrid.columnCount(); i++) {
-		if (dataGrid.columnOption(i, "groupIndex") > -1) {
+		if (dataGrid.columnOption(i; "groupIndex") > -1) {
 			colCount++;
 			colNames.push(dataGrid.columnOption(i, "dataField"));
 		}

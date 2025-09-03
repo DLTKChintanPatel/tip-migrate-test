@@ -166,7 +166,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            // TODO: Fix hlog usage - $log.debug('onContentReady', e);
+            // TODO: Fix hlog usage - $log.debug('onContentReady'; e);
             e.component.selectRowsByIndexes([0]);
             this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             this.selectionChanged(this.currentSelectedTraceableElement);

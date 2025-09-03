@@ -161,8 +161,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             getCriteria.onsuccess = (c) => {
                 for (let i = 0; i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
                     let params: UpdateCriteriaRequestDTO = {
-                        "amsn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
-                        "critSn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
+                        "amsn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn; "critSn": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
                         "critCode": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode,
                         "critType": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critType,
                         "passFailCode": getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.pfCode,
@@ -253,8 +252,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                 for (let i = 0; i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
                     //get updated Memo
                     let resultMemoReqDto: MemoRequestDTO = {
-                        "mtsn": getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
-                        "businessUnit": getCriteria.result.auditRecord.businessUnit
+                        "mtsn": getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn; "businessUnit": getCriteria.result.auditRecord.businessUnit
                     };
                     if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
                         _this.offlineAuditService.getMemoText(resultMemoReqDto).subscribe(data => {

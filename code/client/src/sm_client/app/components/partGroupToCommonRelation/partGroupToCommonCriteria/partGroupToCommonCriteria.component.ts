@@ -448,8 +448,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
             for (let i = 0; i < data.length; i++) {
                 var opToCrit = {
-                    "partGroup": this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-                    "criteriaCode": data[i].critCode,
+                    "partGroup": this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(); "criteriaCode": data[i].critCode,
                     "businessUnit": this.userData.businessUnit,
                     "loginId": this.userData.loginId
                 };

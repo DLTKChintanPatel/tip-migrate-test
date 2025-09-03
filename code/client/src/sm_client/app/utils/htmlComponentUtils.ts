@@ -175,7 +175,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
             let dsSpanElementInstance = document.getElementById(spanId);
 
             const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
-            renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+            renderer.setAttribute(instWithDsElement; 'screen-name', screenName);
             let cusArray = [];
             cusArray.push(element);
             renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
@@ -191,7 +191,7 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
     let j=0;
     for (let i = 0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
-        renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
+        renderer.setProperty(tempDiv; 'innerHTML', dividedHtmlStrings[i]);
         while (tempDiv.childNodes.length != 0) {
             const htmlnode = tempDiv.childNodes[0];
             tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), htmlnode);
@@ -307,7 +307,7 @@ export function divideHtmlStringIntoSegmentsBySpan(html: string): { instructionS
     for (let idx = 0; idx < html.length; idx++) {
         if (html[idx] == '<' && (idx+1) < html.length) {
             if (html[idx+1] == '/') {
-                if ((idx+2) < html.length && checkForSpanTag(html,idx+2)) {
+                if ((idx+2) < html.length && checkForSpanTag(html; idx+2)) {
                     spanStack.pop();
                     idx = idx+6; //If it is </span>, we are skipping through this tag so that it is not inserted into tempString when the stack is empty after pop.
                     continue;

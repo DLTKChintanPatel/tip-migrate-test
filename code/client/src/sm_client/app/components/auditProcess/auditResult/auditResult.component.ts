@@ -2247,7 +2247,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged'; e);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -2383,8 +2383,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         //No need to call if there are no custom elements in screen
         if (this.domain.amRecord && this.domain.amRecord.amsn && this.customDataDivArrayforCA && this.customDataDivArrayforCA.length > 0) {
             let params: AmCustomDataGetRequestDTO = {
-                "elementId": this.customDataDivArrayforCA,
-                "amsn": this.domain.amRecord.amsn,
+                "elementId": this.customDataDivArrayforCA; "amsn": this.domain.amRecord.amsn,
                 "screenName": "auditIdentification",
                 "businessUnit": this.domain.amRecord.businessUnit
             };
@@ -2410,7 +2409,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             for (let index = 0; index < this.customElementsDataforCA.length; index++) {
                 this.attachmentGrp = 0;
                 if (this.customElementsDataforCA[index].attachmentGrp > 0) {
-                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforCA[index], "AM").then(()=>{
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforCA[index]; "AM").then(()=>{
                         this.customElementsDataforCA[index].attachmentGrp = this.attachmentGrp;
                     });
                     processPromiseList.push(promise);
@@ -2544,8 +2543,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         }
 
                         let params: CreateLinkedCAFromAMRequestDTO = {
-                            "caRecordDataInfo": caRecordDataInfo,
-                            "calineList": await this.generateCalineDList(),
+                            "caRecordDataInfo": caRecordDataInfo; "calineList": await this.generateCalineDList(),
                             "amResultList": amResultList,
                             "customElementsData": null
                         };
@@ -2644,8 +2642,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             }
             let caLineObject = {
-                "casn": 0,
-                "caLetter": this.getLetterFromNumber(i),
+                "casn": 0; "caLetter": this.getLetterFromNumber(i),
                 "discrepMtsn": 0,
                 "revisedBy": null,
                 "revisedDate": null,

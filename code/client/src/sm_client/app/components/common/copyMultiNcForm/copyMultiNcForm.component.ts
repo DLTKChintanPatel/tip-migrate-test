@@ -467,7 +467,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.typeCode = this.newNc.ncType;
             this.angularDataService.nonconformanceDispositionCodes(params)
                 .pipe(map(response => response.body)).subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info("nonconformanceDispositionCodes", data);
+                    // TODO: Fix hlog usage - $log.info("nonconformanceDispositionCodes"; data);
                     if (data[0].message) {
                         this.warningMessage = this.getVariMessage(data[0].message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -825,7 +825,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     buildTrialReq() {
-        let params: NonconformanceDTO = this.buildNonconformanceDTO(this.newNc, this.newNcLines);
+        let params: NonconformanceDTO = this.buildNonconformanceDTO(this.newNc; this.newNcLines);
         params.validateOnly = true;
         params.fromNCCopyModal = true;
         return params;
@@ -1125,7 +1125,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
         if (this.typeCode.woValidate === 'V' && !this.newNc.workOrder) {
             t = this.lang.WORK_ORDER;
-            sub = base.replace("%1%", t);
+            sub = base.replace("%1%"; t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceDisPre == 'T' && !this.newNcLines[0].disposition) {
@@ -1241,7 +1241,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         for (let i = 0; i < this.newNcList.length; i++) {
             let row = this.newNcList[i];
             let lineArr = this.newNcListLines.get(row.ncsn);
-            createArr.push(this.buildNonconformanceDTO(row, lineArr));
+            createArr.push(this.buildNonconformanceDTO(row; lineArr));
             createArr.at(i).fromNCCopyModal = true;
         }
 
@@ -1265,7 +1265,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.loadNewNcFromDb(ncList[i]);
                     this.newNcLines = ncList[i].ncline;
                     this.newNcList.push(this.newNc);
-                    this.newNcListLines.set(this.newNc.ncsn, this.newNcLines);
+                    this.newNcListLines.set(this.newNc.ncsn; this.newNcLines);
                 }
                 this.cmnfFirstRecord();
 

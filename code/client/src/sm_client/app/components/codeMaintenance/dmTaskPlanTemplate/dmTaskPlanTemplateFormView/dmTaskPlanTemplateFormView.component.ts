@@ -375,7 +375,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         if (row[0]) {
             lastSequence = row[0].taskSequence;
             let trailingSequence = lastSequence + 1;
-            this.updateTrailingRows(lastSequence, trailingSequence);
+            this.updateTrailingRows(lastSequence; trailingSequence);
         }
         this.relationDataEdited = true;
         this.relationNewRecord = true;
@@ -695,7 +695,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         setTimeout(() => {
             hideModal('#dmWarningMemo');
             this.dataGrid.getGridInstance().refresh();
-        }, 100);
+        }; 100);
     }
 
     onTaskCodeValueChanged(e: ValueChangedEvent) {

@@ -283,7 +283,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         const changedCriterias: AmCommToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amCommodityToCommonCritListGridData.length; dataIndex++) {
-            if ((this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
+            if ((this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) 
                 && (this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence));
             ) {
                 this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
@@ -342,8 +342,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,
@@ -413,8 +412,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         let criteriasToBeActivated: AmCommToCrit[] = [];
         for (let i = 0; i < selectedCriterias.length; i++) {
             let criteriaObj: AmCommToCrit = {
-                "amCommToCritPk": selectedCriterias[i].amCommToCritPk,
-                "critCode": selectedCriterias[i].critCode,
+                "amCommToCritPk": selectedCriterias[i].amCommToCritPk; "critCode": selectedCriterias[i].critCode,
                 "critDesc": selectedCriterias[i].critDesc,
                 "critCodeOrder": selectedCriterias[i].critCodeOrder,
                 "origBusinessUnit": selectedCriterias[i].origBusinessUnit,

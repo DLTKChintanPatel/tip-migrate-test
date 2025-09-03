@@ -246,8 +246,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].countryCode) {
                 let row: AcExportLicenseDetailDTO = {
-                    "acExportLicenseDetailPk": 0,
-                    "detailElsn": 0,
+                    "acExportLicenseDetailPk": 0; "detailElsn": 0,
                     "elsn": this.domain.currentSelectedRecord.elsn,
                     "revision": 0,
                     "recordType": "C",
@@ -293,7 +292,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             for (let i = 0; i < this.countryCodeRelationList.length; i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
-                    alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);
+                    alreadyAdded.set(this.countryCodeRelationList[i].countryCode; true);
                 } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
                     this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk, "C")] = this.countryCodeRelationList[i];
                 }

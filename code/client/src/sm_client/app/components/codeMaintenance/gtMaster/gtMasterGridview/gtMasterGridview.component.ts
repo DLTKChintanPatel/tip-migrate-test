@@ -247,7 +247,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     updateGridRow() {
         let dataGrid = this.gtMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
+        dataGrid.selectRows([this.domain.currentSelectedRecord]; false).then(() => {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
         });
     }

@@ -347,7 +347,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         return rootBuList.length > 0 ? rootBuList[0] : null;
     }
 
-    existsInList(data: BusinessUnitDTO, dataList: BusinessUnitDTO[]) {
+    existsInList(data: BusinessUnitDTO; dataList: BusinessUnitDTO[]) {
         let listItem = dataList.filter(bu => bu.businessUnit === data.parentId);
         return listItem.length > 0;
     }

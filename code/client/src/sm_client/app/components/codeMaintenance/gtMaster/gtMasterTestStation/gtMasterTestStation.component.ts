@@ -334,8 +334,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 }
                 if (!exists) {
                     let gtTstStationRequest: GtTstStationRequestDTO = {
-                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "toolNumDesc": data[i].toolNumDesc,
+                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0; "toolNumDesc": data[i].toolNumDesc,
                         "stockRoom": data[i].stockRoom,
                         "locationCode": data[i].locationCode,
                         "subToolNum": data[i].subToolNum,

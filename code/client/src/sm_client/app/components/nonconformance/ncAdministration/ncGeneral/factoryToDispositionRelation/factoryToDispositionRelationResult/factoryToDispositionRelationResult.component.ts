@@ -370,8 +370,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                 }
                 if (!exists) {
                     let FactoryDispRel: FactoryDisposionCommentRelDTO = {
-                        "ncStdDspToFctPk": 0,
-                        "factoryCode": this.domain.currentSelectedRecord.factoryCode,
+                        "ncStdDspToFctPk": 0; "factoryCode": this.domain.currentSelectedRecord.factoryCode,
                         "uniquesn": data[i].uniquesn,
                         "shortDesc": data[i].shortDesc,
                         "whoModified": this.userData.loginId,

@@ -288,7 +288,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
     saveRecipientChanges() {
         let recipientList = [];
-        for (let i = 0, i < this.gridData.length; ++i) {
+        for (let i = 0; i < this.gridData.length; ++i) {
             recipientList.push(this.gridData[i].loginId);
         }
         let agentOptionsJson = {

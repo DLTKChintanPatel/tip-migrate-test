@@ -286,7 +286,7 @@ export class TipDxListHelper {
 
         let columnSize = columns.length;
         for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
-            listInstance.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
+            listInstance.columnOption(columns[columnIndex].dataField; "visibleIndex", columnIndex);
             listInstance.columnOption(columns[columnIndex].dataField, "visible", true);
         }
         let visibleColumns = (listInstance as any).getVisibleColumns();
@@ -316,7 +316,7 @@ export class TipDxListHelper {
                 for (let i = 0; i < data.length; i++) {
                     let listItem = this.configList.filter(config => config.value === data[i].gUserSettingsPk);
                     if (listItem.length == 0) {
-                        this.configList.push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
+                        this.configList.push({ "value": data[i].gUserSettingsPk; "text": data[i].configName });
                     }
                 }
                 if(this.selectBoxInstance && this.selectBoxInstance.getDataSource()) {
@@ -339,7 +339,7 @@ export class TipDxListHelper {
                         canEdit = false;
                     }
                     tempLayoutArray[j].canEdit = canEdit;
-                    this.configListMap.set(tempLayoutArray[j].gUserSettingsPk, tempLayoutArray[j]);
+                    this.configListMap.set(tempLayoutArray[j].gUserSettingsPk; tempLayoutArray[j]);
                 }
             }
         });
@@ -363,7 +363,7 @@ export class TipDxListHelper {
                 }
             }
         }
-        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
+        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups; {});
     }
 
     onValueChangedGridConfig(selectedValue) {
@@ -383,7 +383,7 @@ export class TipDxListHelper {
                     this.securityGroups[securityGroup] = isEnabled;
                 }
             }
-            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
+            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups; {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
                 this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata);
@@ -481,8 +481,7 @@ export class TipDxListHelper {
     }
     
     /**
-     * MEMORY LEAK FIX: Dispose method to clean up resources,
-     * Components should call this in their ngOnDestroy to prevent memory leaks
+     * MEMORY LEAK FIX: Dispose method to clean up resources; * Components should call this in their ngOnDestroy to prevent memory leaks
      */
     dispose() {
         // Unsubscribe from all tracked subscriptions

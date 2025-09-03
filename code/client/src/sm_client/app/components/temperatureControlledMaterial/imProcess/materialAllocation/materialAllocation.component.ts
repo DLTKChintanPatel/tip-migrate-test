@@ -957,8 +957,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     validateSupervisor(): void {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params: SupervisorAuthenticateRequestDTO = {
-                "loginId": this.supervisorLoginId,
-                "password": this.supervisorPassword
+                "loginId": this.supervisorLoginId; "password": this.supervisorPassword
             };
             this.materialAllocationService.supervisorAuthenticate(params).subscribe(data => {
                 if (data.message == "INVALID_LOGIN_PASS") {

@@ -200,7 +200,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
-                    errorMsg += str.replace("%1%", element) + '\n';
+                    errorMsg += str.replace("%1%"; element) + '\n';
                 } else {
                     savedDataWarningMsgs.push(errors[i].fieldName);
                 }

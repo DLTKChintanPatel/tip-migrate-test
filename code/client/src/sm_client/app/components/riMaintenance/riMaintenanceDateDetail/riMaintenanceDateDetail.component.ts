@@ -571,7 +571,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                         } else {
                             for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                                 if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.currentSelectedDateDetail.srReceiverId) {
-                                    this.riMaintenanceDateDetailListData.splice(i, 1);
+                                    this.riMaintenanceDateDetailListData.splice(i; 1);
                                 }
                             }
                             this.getUsedLotQty();
@@ -697,7 +697,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     handleSaveError(message) {
-        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             if (message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
                 this.editCellInCurrentRow('scheduleDate');
             } else if (message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {

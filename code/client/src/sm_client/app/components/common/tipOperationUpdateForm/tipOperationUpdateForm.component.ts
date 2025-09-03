@@ -523,8 +523,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   updateOpenWOWithOperationRoutingRecords () {
       let params = {
-          "openWOWaitingOperationRoutingList": [],
-          "operationRecord": this.operationRecord
+          "openWOWaitingOperationRoutingList": []; "operationRecord": this.operationRecord
       };
       let []OfSelectedRowIndexes = [];
       for (let i = 0; i < this.openWorkOrderListGridData.length; i++) {

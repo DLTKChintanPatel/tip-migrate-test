@@ -331,7 +331,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
                 this.domain.setRecordEdited(true);
             } else {
                 this.warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage; MESSAGE_DIALOG_BOX.OK);
             }
         }
     }

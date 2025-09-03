@@ -367,7 +367,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                     params.secGrpToCmTypeRelList.push(secGrpToCmTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CM_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CM_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToCmTypePk == 0) {
                         this.setParamOnError();
                     }

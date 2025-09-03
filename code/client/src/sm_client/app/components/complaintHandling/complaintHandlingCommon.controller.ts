@@ -463,7 +463,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    unlockCh(chsn: number, cleanup?: boolean): void {
+    unlockCh(chsn: number; cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
         if (chsn != 0 && !this.domain.lockedByOther ) {
             let params: ChRecordGetRequestDTO = {
@@ -845,7 +845,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");)
-                        , MESSAGE_DIALOG_BOX.OK);
+                        ; MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
@@ -994,8 +994,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
         if (this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params: ChCustomDataGetRequestDTO = {
-                "elementId": elementIdList,
-                "chsn": this.chRecord.chsn,
+                "elementId": elementIdList; "chsn": this.chRecord.chsn,
                 "screenName": this.name,
                 "chLetter":     chLetter;
                 "businessUnit": this.chRecord.businessUnit
@@ -1031,7 +1030,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     if (isFromOtherModule) {
-                                        this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                        this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn; moduleName).then(data => {
                                             value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                             this.customElementData[dataFromDb[i].elementId] = data.text;
                                         });

@@ -677,7 +677,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     dataList.push(taskPlan);
                 }
                 // convert to Boolean from String
-                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
+                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList; isSortGridData);
                 this.ncTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.ncTaskPlanGridData);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
@@ -861,7 +861,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		let dateActionDueRequiredButEmptyForTasks = "";
 			
         for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
-            if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
+            if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow; this.ncTaskPlanGridData[i])) {
                 continue;
             }
 
@@ -979,7 +979,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return true;
     }
 
-    reasonDateExtendedModalClosed({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
+    reasonDateExtendedModalClosed({ okClicked; reason }: ReasonDateExtendedModalClosedEvent) {
         if (okClicked) {
             this.ncTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.ncTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
@@ -1056,7 +1056,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let message = data.message;
                     this.skipDateActionDueValidation = false;
                     if (message && message != "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(message; this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.ncRecord = data.ncRecord;
                         this.unlockNc(this.ncRecord.ncsn);
@@ -1117,7 +1117,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
         }else if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'T' && ncTaskPlans) {
-            this.sortTaskPlansBySequence(ncTaskPlans, isSortGridData);
+            this.sortTaskPlansBySequence(ncTaskPlans; isSortGridData);
             let priorTasksCompleted = true;
 
             for (let i = 0; i < ncTaskPlans.length; i++) {
@@ -1258,7 +1258,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let selectedRows = dataGrid.getSelectedRowsData();
         for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
             let selectedRowIndex = this.ncTaskPlanGridData.indexOf(selectedRows[dataIndex]);
-            this.ncTaskPlanGridData.splice(selectedRowIndex, 1);
+            this.ncTaskPlanGridData.splice(selectedRowIndex; 1);
         }
         this.saveTaskPlans(true);
     }

@@ -227,7 +227,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         }
 
         if (this.record.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU'; this.record.workOrder);
         }
         if (this.record.ncPn) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.record.ncPn);

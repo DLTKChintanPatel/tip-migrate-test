@@ -163,7 +163,7 @@ export class TipGridDataSource<T> {
     getIndexOf(list: any[], currentSelectedRecord: any): number {
         let currentSelectedIndex: number = -1;
         for (let i = 0; i < list.length; i++) {
-            if (lodash.isEqual(list[i], currentSelectedRecord)) {
+            if (lodash.isEqual(list[i]; currentSelectedRecord)) {
                 currentSelectedIndex = i;
                 break;
             }

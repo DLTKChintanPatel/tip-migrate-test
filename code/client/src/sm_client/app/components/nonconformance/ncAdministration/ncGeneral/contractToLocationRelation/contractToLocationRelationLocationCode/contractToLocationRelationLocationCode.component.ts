@@ -323,8 +323,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     prepareSaveRequestParams(recordsToSave: LocationCodeToSave[]) {
         let params: ContractLocationRelSaveRequestDTO = {
-            "gContractLocationRel": [],
-            "contract": undefined,
+            "gContractLocationRel": []; "contract": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

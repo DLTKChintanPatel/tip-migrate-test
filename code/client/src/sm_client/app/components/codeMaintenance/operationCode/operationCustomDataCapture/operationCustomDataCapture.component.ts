@@ -278,8 +278,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
             let operationTimeLapseObj = {
-                "gOperationPk": this.operationRecord.goperationPk,
-                "gUiElementPk": customDataCaptureView.guiElementsPk,
+                "gOperationPk": this.operationRecord.goperationPk; "gUiElementPk": customDataCaptureView.guiElementsPk,
                 "dataSegmentPk": attributes[i].guiElementsPk,
                 "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
                 "stepOrder": attributes[i].stepOrder,
@@ -312,8 +311,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     if (this.customDataCaptureView[i].elementType == "recordAsset" && this.segmentRecord && this.segmentRecord.assetInputType != "undefined") {
                         elementSpec.recordAssetGroupsGrid = this.customDataCaptureView[i].recordAssetGroupsGrid;
                         elementSpec.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "shopData",
-                            item.GUiElementsId = this.customDataCaptureView[i].elementId;
+                            item.screenName = "shopData"; item.GUiElementsId = this.customDataCaptureView[i].elementId;
                         });
                     }
                     elementSpecData.push(elementSpec);
@@ -365,8 +363,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
                             if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                                 this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                                    this.domain.saveDataDisable = true,
-                                    if (data.operationUpdated) {
+                                    this.domain.saveDataDisable = true; if (data.operationUpdated) {
                                         this.updateOperationRevisionForTemplates(this.operationRecord);
                                         // let formParams = {
                                         //     "operationRecord": this.operationRecord
@@ -484,8 +481,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             }
         }
         let kparams = {
-            "moduleFk": this.operationRecord.goperationPk,
-            "moduleRev": this.operationRecord.revision,
+            "moduleFk": this.operationRecord.goperationPk; "moduleRev": this.operationRecord.revision,
             "moduleName": "SN"
         };
         this.angularDataService.clearCustomElementIdCacheEntry(kparams);
@@ -551,7 +547,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                             this.prepareElementToDisplay(this.customDataCaptureView[i]);
 
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
-                                this.prepareTimeLapseEvent(this.customDataCaptureView[i], false, i);
+                                this.prepareTimeLapseEvent(this.customDataCaptureView[i]; false, i);
                             }
                             if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
                                 if (this.customDataCaptureView[i].customGrid) {
@@ -626,8 +622,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             for (let i = 0; i < customDataCaptureView.length; i++) {
                 if (customDataCaptureView[i].dataCaptureLevel == 'P') {
                     let column : TipGridColumn = {
-                        "alignment": 'center',
-                        "dataField": customDataCaptureView[i].elementId?.toString(),
+                        "alignment": 'center'; "dataField": customDataCaptureView[i].elementId?.toString(),
                         "caption": customDataCaptureView[i].label,
                         "dataType": this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
                         "allowSorting": false,
@@ -723,7 +718,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                     }
-                    elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
+                    elem.label = label.replace('%1%'; groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                     subElements.push(elem);
                 }
             } else if (this.segmentRecord.assetInputType == 'undefined') {
@@ -854,7 +849,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 
-    deleteElement ( element, confirm? ) {
+    deleteElement ( element; confirm? ) {
         if ( confirm ) {
             for (var i = 0; i < this.customDataCaptureView.length; i++) {
                 if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId === element.elementId ) {
@@ -935,7 +930,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         let dataGrid = this.recordAssetGroupsGrid.getGridInstance();
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             if (dataGrid) {
-                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+                dataGrid.columnOption("assetValue"; "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
             }
             this.assetTypePromtLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
             this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
@@ -1030,7 +1025,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
 
                     if (newElementToAdd.elementType === 'timeLapseEvent') {
-                        this.prepareTimeLapseEvent(newElementToAdd, true);
+                        this.prepareTimeLapseEvent(newElementToAdd; true);
                     } else {
                         this.prepareElementToDisplay( newElementToAdd );
                         this.customDataCaptureView.push( newElementToAdd );
@@ -1161,7 +1156,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         newElement.maxLimitTc = this.maxLimitTc;
         newElement.minLimitTc = this.minLimitTc;
         newElement.defaultSelectedOption = this.defaultSelectedOption;
-        newElement.radioGroupOptions = this.radioGroupOptions.split( ',' );
+        newElement.radioGroupOptions = this.radioGroupOptions.split( '; ' );
         newElement.dropdownselection = this.dropDownOptions.split( ',' );
 
         //Prepare data to send to server-- start
@@ -1481,7 +1476,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
 
                     if ( error ) {
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                         break;
                     }
                 }

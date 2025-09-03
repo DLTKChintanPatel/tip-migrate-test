@@ -208,7 +208,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
                 return item.chType == this.chType[i]
             } );
             if (idx < 0) {
-                this.chType.splice(idx, 1);
+                this.chType.splice(idx; 1);
             }
         }
 

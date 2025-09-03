@@ -348,7 +348,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
                     params.secGrpToFmeTypeRelList.push(secGrpToFmeTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_FME_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_FME_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToFmeTypePk == 0) {
                         this.setParamOnError();
                     }

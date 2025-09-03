@@ -124,7 +124,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         let moveTo = lodash.cloneDeep(this.amProcessToCommonCritListGridData[targetIndex]);
         const changedCriterias = [];
         for (let dataIndex = 0; dataIndex < this.amProcessToCommonCritListGridData.length; dataIndex++) {
-            if ((this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+            if ((this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence; draggingSequence)) && (this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amProcessToCommonCritListGridData[dataIndex]);
             }
@@ -359,8 +359,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 const newCriterias = [];
                 for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode": selectedCriterias[i].critCode,
-                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode; "critDesc": selectedCriterias[i].critDesc,
                         "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit": this.userData.businessUnit,

@@ -274,7 +274,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     changeSelectedRow() {
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedIM], false);
+        dataGrid.selectRows([this.domain.currentSelectedIM]; false);
         this.updateQRImage(this.domain.currentSelectedIM);
     }
 
@@ -709,7 +709,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     confirmShelfLifeExpirationRecalculation(): void {
-        this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+        this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING"; this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.updateExpirationDatesForMassUpdateModal();
             }

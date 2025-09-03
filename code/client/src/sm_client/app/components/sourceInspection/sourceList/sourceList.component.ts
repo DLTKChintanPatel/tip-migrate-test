@@ -296,8 +296,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 type = "number";
             }
             let column = {
-                "name": name,
-                "alignment": 'center',
+                "name": name; "alignment": 'center',
                 "dataField": field,
                 "dataType": type,
                 "caption": display
@@ -316,7 +315,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
+                dataGrid.columnOption(index; 'dataField', field);
             }
         }
         dataGrid.endUpdate();

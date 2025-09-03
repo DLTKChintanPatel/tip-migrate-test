@@ -499,7 +499,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.oldCaValues.clear();
         if (this.ncData && this.ncData.nclines) {
             for (let i = 0; i < this.ncData.nclines.length; i++) {
-                this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                this.oldCaValues.set(i; this.ncData.nclines[i].canumber);
                 this.ncData.nclines[i].isTextRevised = 'F';
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
@@ -1387,7 +1387,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     defectLocationData.push(lodash.cloneDeep(obj));
                 }
                 this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
-                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                this.ncLineItem.ncDefectLocations.sort((a; b) => (a.name > b.name) ? 1 : -1);
                 obj.name = obj.id = "";
                 this.ncLineItem.ncDefectLocations.unshift(obj);
             }
@@ -1452,7 +1452,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -1796,7 +1796,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.origIdx = this.currentLetterScope.currentNumber;
         let promise1 = this.preloadAllMemos();
         let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve; reject) => {
             Promise.all([promise1, promise2]).then(() => {
                 this.validateNclinesRequired(0, onProcess).then(() => {
                     resolve("");
@@ -2062,7 +2062,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 //The commented out EPSILON line was part of the original code as well.
                 // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
                 if ( parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6)) ) {
-                    this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH"; this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject("qty not valid");
                 } else {
                     resolve("");
@@ -2126,7 +2126,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     for (let i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
-                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt,blank&gt;", 'g'), "<blank>");
+                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt; blank&gt;", 'g'), "<blank>");
                         }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
@@ -2196,7 +2196,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.caChanged.clear();
                                         this.oldCaValues.clear();
                                         for (let i = 0; i < this.ncData.nclines.length; i++) {
-                                            this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                                            this.oldCaValues.set(i; this.ncData.nclines[i].canumber);
                                         }
                                         this.dataLoading = true;
                                         this.textLoadedSet.clear();
@@ -2845,7 +2845,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     updateViews(): void {
-        this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        this.ncLineItemOrig = jQuery.extend(true; {}, this.ncLineItem);
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
@@ -2862,7 +2862,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     updateMemosTextForLetter(): void {
         for (let i = 0; i < this.ncData.nclines.length; i++) {
             if (this.ncData.nclines[i].isTextRevised == 'T') {
-                this.domain.setMemoText(this.ncData.nclines[i].nclineMtsn, this.ncData.nclines[i].ncDesc);
+                this.domain.setMemoText(this.ncData.nclines[i].nclineMtsn; this.ncData.nclines[i].ncDesc);
             }
             if (this.ncData.nclines[i].isInvestTextRevised == 'T') {
                 this.domain.setMemoText(this.ncData.nclines[i].investigationMtsn, this.ncData.nclines[i].ncInvestigation);
@@ -3012,7 +3012,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus: boolean): void {
-        this.setIsStatusViewOnly(true, canEditThisStatus);
+        this.setIsStatusViewOnly(true; canEditThisStatus);
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
@@ -3398,7 +3398,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (!listNullOrEmpty(this.ncSerialDispList) && !listNullOrEmpty(this.moveData)) {
             for (let k = 0; k < this.ncSerialDispList.length; k++) {
                 if (this.moveDataTransSn.includes(this.ncSerialDispList[k].ncTransactSn)) {
-                    this.tipSharedService.messageDialogBoxService.show("TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER"; this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
@@ -3578,7 +3578,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated; then don't update programetically. Let user update it.
                 this.ncLineItem.defectQty = quantity;
             }
         }
@@ -4371,7 +4371,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     validateQtyForSaving(): boolean {
         for (let i = 0; i < this.serialAssignGridData.length; i++) {
             if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO; this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
                 this.saveCancelQtyDisable = true;
                 return false;
@@ -5492,8 +5492,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         for (let i = 0; i < selectedRows.length; i++) {
             let taskObject: NcTaskPlanExtended = {
-                "index": 0,
-                "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
+                "index": 0; "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
                 "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
                 "attachGrpResult": 0,
                 "businessUnit": this.userData.businessUnit,
@@ -5568,7 +5567,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
-                        //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                        //Database handles taskComplete and inspectComplete as strings; but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                         taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
 
                         taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);

@@ -487,7 +487,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             if (this.defaultContacts.length == 0) {
                 this.infoMessage = this.vari[0].NO_INTERNAL_CONTACTS;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.YESNO).then(
                     (res) => {
                         if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.setDefaultTraceBySerial();

@@ -355,7 +355,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
                     params.secGrpToApqTypeRelList.push(secGrpToApqTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_APQ_TYPE_REL_EXIST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_APQ_TYPE_REL_EXIST"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToApqTypePk == 0) {
                         this.setParamOnError();
                     }

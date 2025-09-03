@@ -582,7 +582,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
                 this.ncLineItem.subtierSupplierList.push(obj);
             }
-            this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            this.ncLineItem.subtierSupplierList.sort((a; b) => (a.name > b.name) ? 1 : -1);
         }
 
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id']);
@@ -596,8 +596,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 			}
 		}
 		let params: NclineCListDTO = {
-			"ncLineCList": ncLineList,
-			"ncsn": this.ncRecord.ncsn,
+			"ncLineCList": ncLineList; "ncsn": this.ncRecord.ncsn,
 			"businessUnit": this.userData.businessUnit,
 			"loginId": this.userData.loginId
 		};
@@ -874,7 +873,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     setScreenViewOnly(canEditThisStatus: boolean): void  {
-        this.setIsStatusViewOnly(true, canEditThisStatus);
+        this.setIsStatusViewOnly(true; canEditThisStatus);
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
@@ -943,7 +942,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
             if (this.currentLetterScope.currentNumber != i) {
                 this.currentLetterScope.currentNumber = i;
-                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo; this.getLetterFromNumber(this.currentLetterScope.currentNumber));
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
             }
             if (this.isRequired("caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED)) {

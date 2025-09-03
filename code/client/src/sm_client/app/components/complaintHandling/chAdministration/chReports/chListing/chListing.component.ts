@@ -208,7 +208,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
                 return item.chType == this.chType[i]
             } );
             if (idx < 0) {
-                this.chType.splice(idx, 1);
+                this.chType.splice(idx; 1);
             }
         }
 

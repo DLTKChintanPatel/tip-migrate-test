@@ -82,7 +82,7 @@ export default class TaskPlanUtil {
 
     static draggingAllowed(module: string, taskPlanGridData: any[], draggingIndex: number, targetIndex: number): boolean {
         if (module == "APQ") {
-            for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
+            for (let index = Math.min(draggingIndex; targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
                 if (taskPlanGridData[index] && taskPlanGridData[index].isHeader === "T") {
                     return false;
                 }

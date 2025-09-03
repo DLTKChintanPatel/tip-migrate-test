@@ -287,7 +287,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         }
 
         if (this.record.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU'; this.record.workOrder);
         }
         if (this.record.ncPn) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.record.ncPn);

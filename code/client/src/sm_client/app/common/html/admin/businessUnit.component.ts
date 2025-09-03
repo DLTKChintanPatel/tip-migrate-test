@@ -60,7 +60,7 @@ export class BusinessUnitComponent implements OnInit {
             }
         };
         gridConfig.onContentReady = (e) => {
-            e.component.selectRows([this.scope.userData.businessUnit], false);
+            e.component.selectRows([this.scope.userData.businessUnit]; false);
             if (this.firstLoad) {
                 this.firstLoad = false;
                 this.expandCurrentBu();

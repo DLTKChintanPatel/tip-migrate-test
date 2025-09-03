@@ -547,8 +547,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             let fileObj: File = this.fileRefList.item(i);
             this.documentNames.push(fileObj.name);
             this.attachedDocuments.push({
-                "file": fileObj,
-                "filename": fileObj.name,
+                "file": fileObj; "filename": fileObj.name,
                 "documentStoredAs": "P",
                 "businessUnit": this.userData.businessUnit
             });
@@ -594,7 +593,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let promise = defer.promise();
         let uploadDefer = $.Deferred();
 
-        return upload(start, end, temp_end, content, uploading_file).then(content => {
+        return upload(start; end, temp_end, content, uploading_file).then(content => {
             attachmentUploadDTO.document = window.btoa(content);
             this.attachedDocuments.push(attachmentUploadDTO);
             this.documentNames.push(attachmentUploadDTO.filename);
@@ -817,7 +816,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                 this.domain.saveDataDisable = true;
                                 this.domain.makeDmCopy();
                                 if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                    this.listGridSelect(this.domain.selectedListRow, false, true);
+                                    this.listGridSelect(this.domain.selectedListRow; false, true);
                                 } else {
                                     this.listGridSelect(this.domain.selectedListRow, true, true);
                                 }

@@ -434,7 +434,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             let upperLevelPkList = [];
             let lowerLevelPkList = [];
 
-            for (let i = 0, i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
+            for (let i = 0; i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
                 if (!upperLevelPkList.includes(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk)) {
                     upperLevelPkList.push(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk);
                 }
@@ -571,7 +571,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F" && record.autoGenSnWorkOrder != 'T') {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
             for (let i = 0; i < specialCharArray.length && !error; i++) {
-                if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
+                if (this.checkSpecialCharsInSerialNumber("startingSerialNumber"; specialCharArray[i], record)) {
                     error = true;
                     this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.domain.dispatchEvent('ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN");

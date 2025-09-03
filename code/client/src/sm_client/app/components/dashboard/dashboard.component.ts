@@ -2190,7 +2190,7 @@ export class DashboardComponent
         localStorage.removeItem("refreshData");
     }
 
-    getCellTemplateForDrillDownLinkedColumn(self, uniqueColumnNavigateInfo) {
+    getCellTemplateForDrillDownLinkedColumn(self; uniqueColumnNavigateInfo) {
         return (container, options) => {
             container.append(options.data[uniqueColumnNavigateInfo.displayKey]);
             $("<i/>")

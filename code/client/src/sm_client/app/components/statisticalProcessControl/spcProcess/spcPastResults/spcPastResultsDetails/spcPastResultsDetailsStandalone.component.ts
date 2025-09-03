@@ -364,12 +364,12 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             }
             extraData.xbarViolation = xbarViolation;
             extraData.rangeViolation = rangeViolation;
-            this.xbarData.push({ "x": i, "y": subgroup.xbar, "extraData": extraData });
+            this.xbarData.push({ "x": i; "y": subgroup.xbar, "extraData": extraData });
             this.rangeData.push({ "x": i, "y": subgroup.range, "extraData": extraData });
         }
         this.runData = [];
         for (let i = 0; i < this.pointData.length; i++) {
-            this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
+            this.runData.push({ "x": i; "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
         let subgroupCount = this.setup.defaultSubgroups;
         if (!subgroupCount) {
@@ -445,7 +445,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             let histogramBinSize = (centerMax - centerMin) / centerBinCount;
             this.histogramXMin = centerMin - (histogramBinSize / 2);
             this.histogramXMax = centerMax + (histogramBinSize / 2);
-            this.histogramBins.push({ "x": this.histogramXMin, "y": 0 });
+            this.histogramBins.push({ "x": this.histogramXMin; "y": 0 });
             for (let i = 0; i < centerBinCount; i++) {
                 this.histogramBins.push({ "x": centerMin + (histogramBinSize * (i + 0.5)), "y": 0 });
             }
@@ -471,13 +471,13 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 }
             }
             // let sigma = (centerMax - centerMin) / 6;
-            // let sigma2 = Math.pow(sigma, 2);
+            // let sigma2 = Math.pow(sigma; 2);
             let sigma = 1 / 3;
             let sigma2 = Math.pow(sigma, 2);
             let center = (centerMax + centerMin) / 2;
             let maxNormal = 1 / Math.sqrt(2 * Math.PI * sigma2);
             for (let i = 0; i < centerBinCount + 2; i++) {
-                this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
+                this.histogramBins[i].normalY = Math.pow(Math.E; -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
             if (this.pointData.length > subgroupCount) {
                 this.runRange = [ this.pointData.length - subgroupCount, this.pointData.length - 1 ];

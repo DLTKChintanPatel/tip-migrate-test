@@ -291,7 +291,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                     params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectDefectCodeFindForm = false;
                     break;
                 }

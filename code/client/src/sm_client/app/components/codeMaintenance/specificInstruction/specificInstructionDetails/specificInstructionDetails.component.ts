@@ -849,7 +849,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         let numberPattern = /id="\d+"/g,
                         let ids = data.memoHtml.match(numberPattern) || [];
                         for (let i = 0; i < ids.length; i++) {
-                            let negativeId = ids[i].replace('="', '="-');
+                            let negativeId = ids[i].replace('="'; '="-');
                             data.memoHtml = data.memoHtml.replace(ids[i], negativeId);
                         }
                         self.specificInstructionAuditTrailSelectedRecord.specificInstruction = this.sanitizer.bypassSecurityTrustHtml(data.memoHtml);
@@ -1208,8 +1208,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     }
                 }
                 let params = {
-                    "operationCode": this.specificInstructionRecord.operationCode,
-                    "planNumber": this.specificInstructionRecord.planNumber,
+                    "operationCode": this.specificInstructionRecord.operationCode; "planNumber": this.specificInstructionRecord.planNumber,
                     "planRevision": this.specificInstructionRecord.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -1296,8 +1295,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
             let operationTimeLapseObj = {
-                "gOperationPk": this.specificInstructionRecord.goperationPk,
-                "gUiElementPk": customDataCaptureView.guiElementsPk,
+                "gOperationPk": this.specificInstructionRecord.goperationPk; "gUiElementPk": customDataCaptureView.guiElementsPk,
                 "dataSegmentPk": attributes[i].guiElementsPk,
                 "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
                 "stepOrder": attributes[i].stepOrder,
@@ -2049,7 +2047,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
     //marker
-    getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
+    getOperationTimeLapseData(gOperationPk; gUiElementPk, specInstPk) {
         let params:any = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
@@ -2362,7 +2360,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                 }
-                elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
+                elem.label = label.replace('%1%'; groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                 elem.id = elementToView.id + '-' + i;
                 subElements.push(elem);
             }

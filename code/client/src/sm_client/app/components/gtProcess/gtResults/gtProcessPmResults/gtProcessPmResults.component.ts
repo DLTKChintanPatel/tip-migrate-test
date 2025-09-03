@@ -951,8 +951,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     getResultsText(calResult: any): Promise<void> {
         let params: MemoRequestDTO = {
-            "moduleType": 'GT',
-            "businessUnit": calResult.businessUnit,
+            "moduleType": 'GT'; "businessUnit": calResult.businessUnit,
             "rStatus": 'A',
             "mtsn": calResult.calResultMtsn
         };
@@ -1013,8 +1012,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             for (let i = 0; i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
-                        "letter": this.getLetterFromNumber(i),
-                        "defectCode": "",
+                        "letter": this.getLetterFromNumber(i); "defectCode": "",
                         "ncDesc": this.gtCalResultList[i].memoText
                     });
                 }
@@ -1092,7 +1090,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
-                    this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
+                    this.warningMessage = this.warningMessage.replace("%1%"; response.selectedRows[i].toolNum);
                     showModal("#gtPrevMaintResultsWarningModal");
                     break;
                 }
@@ -1215,7 +1213,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady'; e );
             superOnContentReady( e );
         };
         return gridConfig;

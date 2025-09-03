@@ -838,7 +838,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
-                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+                resultElementArrayList.sort((a; b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -852,7 +852,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
+    getFieldValue ( fieldName: string; value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {

@@ -428,7 +428,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
     generateTree(assetNumberListGridData) {
         this.toolNumbersToIdMap = {};
-        assetNumberListGridData.forEach((row, i) => {
+        assetNumberListGridData.forEach((row; i) => {
             row["keyId"] = i + 1;
             this.toolNumbersToIdMap[row.toolNum] = row.keyId;
         });

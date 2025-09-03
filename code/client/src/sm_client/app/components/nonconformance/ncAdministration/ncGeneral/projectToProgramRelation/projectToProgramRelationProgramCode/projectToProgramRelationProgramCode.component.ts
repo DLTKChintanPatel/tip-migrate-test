@@ -323,8 +323,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     prepareSaveRequestParams(recordsToSave: ProgramCodeToSave[]) {
         let params: ProjectProgramRelSaveRequestDTO = {
-            "gProjectProgramRel": [],
-            "project": undefined,
+            "gProjectProgramRel": []; "project": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

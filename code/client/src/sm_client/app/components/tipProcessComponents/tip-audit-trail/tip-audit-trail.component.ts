@@ -117,7 +117,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if(lodash.size(this.auditGridComponents) > 0 && this.allAuditTrailsLoaded) {
       this.allAuditTrailsLoaded = false;
       for (let i = 0; i < this.allAuditTrails.length; i++) {
-        this.auditTrailGridHelpers[i] = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainers[i],
+        this.auditTrailGridHelpers[i] = new GridHelper(this.tipSharedService.angularDataService; this.auditTrailGridContainers[i],
           this.auditTrailGridContainers[i], this.auditGridComponents.get(i).getGridInstance());
         this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i,  this.allAuditTrails[i].tableName);
       }
@@ -279,7 +279,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if (this.allAuditTrails && this.auditGridComponents) {
       setTimeout(() => {
         this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
-      }, 100);
+      }; 100);
     }
   }
 
@@ -314,7 +314,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       if (this.allAuditTrails[i].tableName == tableName) {
         for (let memoAttach of this.auditTrailMemoAttach[i]) {
-          this.loadMemoText(data, memoAttach, businessUnit);
+          this.loadMemoText(data; memoAttach, businessUnit);
           this.setupAttachment(data, memoAttach, businessUnit);
         }
       }
@@ -331,7 +331,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       if (this.allAuditTrails[i].tableName == table) {
-        this.loadDataSegmentAndAssignToElements(i, this.tableToScreenName[table], selectedAuditRecord);
+        this.loadDataSegmentAndAssignToElements(i; this.tableToScreenName[table], selectedAuditRecord);
         break;
       }
     }

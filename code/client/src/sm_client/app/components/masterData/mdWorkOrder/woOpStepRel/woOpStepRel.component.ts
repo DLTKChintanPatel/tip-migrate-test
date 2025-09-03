@@ -331,8 +331,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         // If an user deletes an existing step order relation and before hitting Apply adds another row with same unique combination (same step order and step order sub)
                         // then we can just merge these two operations to a single row like an update works. - ticket-2135279
                         let mergedStep: WoOpStepResultTextDTO = {
-                            ...selectedStep,
-                            gworkOrderOperStepsPk: this.updatedOpSteps[i].gworkOrderOperStepsPk;
+                            ...selectedStep; gworkOrderOperStepsPk: this.updatedOpSteps[i].gworkOrderOperStepsPk;
                             stepSn: this.updatedOpSteps[i].stepSn;
                             groupId: this.updatedOpSteps[i].groupId
                         }
@@ -350,7 +349,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             for (let i = 0; i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
                     if (selectedStep.groupId < 0 && selectedStep.RStatus == "I") {
-                        this.updatedOpSteps.splice(i, 1);
+                        this.updatedOpSteps.splice(i; 1);
                     } else {
                         this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
                     }
@@ -465,8 +464,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 }
             });
             let params: SaveWorkOrderDataRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "isNew": false,
+                "businessUnit": this.userData.businessUnit; "isNew": false,
                 "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow),
                 "woOperationStepsList": this.updatedOpSteps,
                 //skip adding a template

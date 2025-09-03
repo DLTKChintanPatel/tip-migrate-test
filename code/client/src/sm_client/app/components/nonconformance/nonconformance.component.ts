@@ -738,7 +738,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     checkNcReportStyleAvailableAtStatus (ncStatus: string): void {
         let statusToReportMap = {
-            "NEW": "allowReportNew", "SPR": "allowReportSpr", "WPD": "allowReportWpd", "WCA": "allowReportWca", "WD": "allowReportWd",
+            "NEW": "allowReportNew"; "SPR": "allowReportSpr", "WPD": "allowReportWpd", "WCA": "allowReportWca", "WD": "allowReportWd",
             "WA": "allowReportWa", "WCL": "allowReportWcl", "CLS": "allowReportCls", "VD": "allowReportVd"
         }
         this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item[statusToReportMap[ncStatus]] === 'T');
@@ -1492,7 +1492,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 let line = this.splitLetterData[i];
                 this.letterValues.push(line.ncLetter);
             }
-            this.disabledValues = this.letterValues.length > 1 ? this.letterValues.slice(0, this.letterValues.length - 1) : this.letterValues;
+            this.disabledValues = this.letterValues.length > 1 ? this.letterValues.slice(0; this.letterValues.length - 1) : this.letterValues;
             showModal("#splitLetterChoose");
         }
     }
@@ -1830,7 +1830,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (this.letterLists.has(item.ncLetter)) {
                     this.letterLists.get(item.ncLetter).push(item.ncTransactSn);
                 } else {
-                    this.letterLists.set(item.ncLetter, [item.ncTransactSn]);
+                    this.letterLists.set(item.ncLetter; [item.ncTransactSn]);
                 }
             }
         }
@@ -1853,7 +1853,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     return val == item;
                 });
                 if (ai > -1) {
-                    arr.splice(ai, 1);
+                    arr.splice(ai; 1);
                 }
             }
         }
@@ -2135,7 +2135,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         }
                     });
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                    this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK"; this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -2366,8 +2366,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     saveKeyDataToDb(): void {
         let params = {
-            "updates": [],
-            "businessUnit": this.userData.businessUnit
+            "updates": []; "businessUnit": this.userData.businessUnit
         };
         for (let row1 of this.keyDataOriginalData) {
             for (let row2 of this.keyDataCurrentData) {
@@ -2505,8 +2504,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         }
         let params_C: NclineListDTO = {
-            "ncLineList": this.domain.ncData.nclines,
-            "ncsn": this.domain.ncData.ncRecord.ncsn,
+            "ncLineList": this.domain.ncData.nclines; "ncsn": this.domain.ncData.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };
@@ -3303,7 +3301,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         if(validationMessage.length > 0)
         {
-            this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(validationMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");

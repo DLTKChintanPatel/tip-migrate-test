@@ -225,7 +225,7 @@ export class TipHelpModalService {
                 counter += (dataOfFile.match(/<ol/g) || []).length;
                 counter += (dataOfFile.match(/<blockquote/g) || []).length;
 
-                for (let i = dataOfFile.length - 1, i > 0; --i) {   //This algorithm will take out all the extra "lines" from dataOfFile.
+                for (let i = dataOfFile.length - 1; i > 0; --i) {   //This algorithm will take out all the extra "lines" from dataOfFile.
                     if (counter > NUMBER_OF_LINES) {                    //This, intern will make the modal content only print out the number of lines that is specified.
                         if (dataOfFile.length > 2) {    //The html tags that have one char (and '<').
                             if (dataOfFile.substring(i - 1, i + 1) == "<p") {

@@ -65,7 +65,7 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
             } else {
                 this.gtLocations.push({ "location": "", "locationDesc": "" });
                 for (let i = 0; i < data.gtLocationList.length; i++) {
-                    this.gtLocations.push({ "location": data.gtLocationList[i].location, "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
+                    this.gtLocations.push({ "location": data.gtLocationList[i].location; "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
                 }
             }
         });

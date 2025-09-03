@@ -766,7 +766,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if (row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn) {
-                    this.tcModifiedLowerLevelList.splice(i, 1, row);
+                    this.tcModifiedLowerLevelList.splice(i; 1, row);
                     return;
                 }
             }

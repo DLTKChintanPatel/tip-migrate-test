@@ -107,8 +107,7 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
                 this.convertDataForServer(selectedGridRows[i]);
             }
             let params: RiMasterMassUpdateRequestDTO = {
-                "massUpdateParams": this.massUpdateParams,
-                "riMasterRecordList": selectedGridRows
+                "massUpdateParams": this.massUpdateParams; "riMasterRecordList": selectedGridRows
             };
             params.massUpdateParams.useAsSkipLot = booleanToTf(params.massUpdateParams.useAsSkipLot);
             params.massUpdateParams.allowSkipLotTmpl = booleanToTf(params.massUpdateParams.allowSkipLotTmpl);
@@ -133,7 +132,7 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
             this.toggleSelection();
         } else {
             if (!this.massUpdateParams.skipFrequency) {
-                this.messageDialogBoxService.show(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("skipLotsFld");
                 });
             } else if (!this.massUpdateParams.skipChngReason) {

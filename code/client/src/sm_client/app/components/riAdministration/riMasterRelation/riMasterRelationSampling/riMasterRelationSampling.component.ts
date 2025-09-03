@@ -462,7 +462,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             let currentRecord = recordsToSave[i];
             if (isNullOrEmpty(currentRecord.planCode)) {
                 let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_PLAN_CODE);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             } else if (isNullOrEmpty(currentRecord.currLevel)) {
@@ -474,7 +474,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             for (let j = 0; j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
                 if (this.domain.riMasterRelationSamplingList[j].planCode == currentRecord.planCode) {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PLAN_CODE_EXIST);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage; MESSAGE_DIALOG_BOX.OK);
                     error = true;
                 }
             }

@@ -77,8 +77,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             return firstValueFrom(this.exportLicenseService.getExportLicenseData(params)).then(resp => {
-                        let data = resp as ExportLicenseGetResponseDTO,
-                        // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
+                        let data = resp as ExportLicenseGetResponseDTO; // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

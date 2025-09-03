@@ -1246,7 +1246,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
-					//Field is already in side drawer, then don't do anything
+					//Field is already in side drawer; then don't do anything
 					alreadyHidden = true;
 					this.lookUpUIElementById.get(element).isVisible = true;
 				}
@@ -1445,8 +1445,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	loadDescMemoTextForLetter(caLineItem): Promise<void> {
 		return new Promise((resolve) => {
 			let descriptionMemoReqDto = {
-				"moduleType": "CA",
-				"rStatus": "A",
+				"moduleType": "CA"; "rStatus": "A",
 				"mtsn": caLineItem?.discrepMtsn,
 				"businessUnit": this.userData.businessUnit
 			};
@@ -1496,7 +1495,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
 				let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caDiscrepancyData.calineD);
 				// Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
-                Promise.all( [ checkPopupCompletePromise, promise1, promise2 ] ).then( () => {
+                Promise.all( [ checkPopupCompletePromise; promise1, promise2 ] ).then( () => {
                     if ( this.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
@@ -1565,7 +1564,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach(element =>  {
-                this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
+                this.addWarningMessageToList(this.isCustomElementValidReturn(element; this.caDiscrepancyData.calineD[i].caLetter));
             });
             this.responseActionView.forEach(element =>  {
                 this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
@@ -1597,7 +1596,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
             if ( !stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!this.acceptedDescFailLetterList || !(this.acceptedDescFailLetterList.indexOf(this.caDiscrepancyData.calineD[i].caLetter) > -1))) {
                 this.warningYesNoMessage = this.vari[0].CA_DESC_EMPTY_YES_NO;
-                this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%", this.caDiscrepancyData.calineD[i].caLetter);
+                this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%"; this.caDiscrepancyData.calineD[i].caLetter);
                 this.descValidFailedLetter = this.caDiscrepancyData.calineD[i].caLetter;
             }
             if (this.warningYesNoMessage) {
@@ -1728,7 +1727,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 		}
 	}
-	saveData(cleanup?: boolean, riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
+	saveData(cleanup?: boolean; riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
 		let resolveFunc;
 		let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
 		if (!this.caRecord) {
@@ -2210,8 +2209,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.caData.caTypes.containment === 'T' && this.caData.caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
 			if (this.caData.caTypes.defaultContainDays) {
 				let params = {
-					"businessUnit": this.userData.businessUnit,
-					"indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
+					"businessUnit": this.userData.businessUnit; "indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
 					"offset": this.caData.caTypes.defaultContainDays
 				};
 				return firstValueFrom(this.caDiscrepancyService.getNextDateInRange(params)).then(data => {

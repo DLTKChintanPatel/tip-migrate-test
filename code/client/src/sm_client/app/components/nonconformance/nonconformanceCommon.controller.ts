@@ -540,7 +540,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
     
-    unlockNc(ncsn: number, cleanup?: boolean, hideLoadPanel?: boolean) {
+    unlockNc(ncsn: number; cleanup?: boolean, hideLoadPanel?: boolean) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
             let params = {
@@ -817,7 +817,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
-        for (let i = 0, i < dataToSave.length; ++i) {
+        for (let i = 0; i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
         let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
@@ -971,7 +971,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
+                            let newElement = this.prepareElementToDisplay(data.elements[i]; isFieldsReadOnly);
                             if (newElement.carryForwardData) {
                                 this.popupView = this.popupView ? this.popupView : [];
                                 this.popupView.push(newElement);
@@ -1184,7 +1184,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb: NcCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
+    assignCustomDataToElement(dataFromDb: NcCustomData[]; validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (!listNullOrEmpty(dataFromDb)) {
             for (let i = 0; i < dataFromDb.length; i++) {
@@ -1206,7 +1206,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                     } else {
                                         this.customElementMemoUpdating = true;
                                         if (isfromOtherModule) {
-                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn; moduleName).then(data => {
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.customElementMemoUpdating = false;
@@ -1316,7 +1316,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         this.customElementDataByLetter = new Map();
         for (let i = 0; i < ncLines.length; i++) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
+            let promise = this.loadCustomElementDataForLine( i; elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push(promise);
         }
 
@@ -1504,7 +1504,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"); this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
@@ -1598,7 +1598,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     checkCommonEligibilityToUpdateConfig(): boolean {
-        return lodash.get(this, 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
+        return lodash.get(this; 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
         && lodash.get(this, 'userData.businessUnitObj.materialTransaction') != 'T'
         && lodash.get(this, 'domain.ncData.seralized', null) == true
         && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';

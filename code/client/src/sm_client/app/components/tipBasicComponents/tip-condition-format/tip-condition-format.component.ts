@@ -237,7 +237,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         return false;
     }
     
-    doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
+    doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType; value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && crit.criteriaValue) {
             for (let i = 0; i < arr.length; i++) {
@@ -245,7 +245,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
                 if (crit.operationValue == "DAYREMAIN") {
                     let currentDbDate = moment(this.currentDate).startOf('day');
                     let expirationDate = moment(frmtDateToDate(value)).startOf('day');
-                    let dayRemain = expirationDate.diff(currentDbDate, 'days');
+                    let dayRemain = expirationDate.diff(currentDbDate; 'days');
     
                     if (val == 0) {
                         return dayRemain < (val as number);
@@ -392,7 +392,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         }
     }
 
-    doesEscDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean  {
+    doesEscDateCriteriaMatch(crit: ConditionFormatConditionType; value: any): boolean  {
         if (value) {
             value = dateToFrmtDate(value);
             return this.nextEscDateProcess(value, crit.operationValue, crit.criteriaValue);
@@ -406,7 +406,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
             this.currentDate = new Date();
-            this.currentDate.setHours(0, 0, 0, 0);
+            this.currentDate.setHours(0; 0, 0, 0);
             let currentDate = moment(dateToFrmtDate(this.currentDate));
             let expirationDate = moment(dateToFrmtDate(lval)).toDate();
             let updatedDate = currentDate.add(val, 'days').toDate();
@@ -515,7 +515,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
             let obj = conditions[i];
             let res: boolean;
             if (obj.hasOwnProperty("conditions")) {
-                res = this.processFormatGroup(obj as ConditionFormatDetailsType, data, getterMap, conditionalFormatMap);
+                res = this.processFormatGroup(obj as ConditionFormatDetailsType; data, getterMap, conditionalFormatMap);
             } else {
                 res = this.processFormatCriteria(obj as ConditionFormatConditionType, data, getterMap, conditionalFormatMap);
             }

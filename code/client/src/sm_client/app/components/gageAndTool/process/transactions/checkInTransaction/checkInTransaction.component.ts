@@ -470,7 +470,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if(this.domain.gtSetup.calDueReq == 'P' && hasInvalidData) {
                 let warningMessage = this.getVariMessage('DATE_NEXT_CALIBRATION_DUE_MISSING_PREVENT_WARNING');
                 
-                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.messageDialogBoxService.show(warningMessage.replace('%1%'; message), MESSAGE_DIALOG_BOX.OK).then(res => {
                     resolve(false);
                 });
             } else if(this.domain.gtSetup.calDueReq == 'M' && hasInvalidData) {
@@ -504,7 +504,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if(this.domain.gtSetup.certificateReq == 'P' && hasInvalidData) {
                 let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING');
                 
-                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                this.messageDialogBoxService.show(warningMessage.replace('%1%'; message), MESSAGE_DIALOG_BOX.OK).then(res => {
                     resolve(false);
                 });
             } else if(this.domain.gtSetup.certificateReq == 'M' && hasInvalidData) {

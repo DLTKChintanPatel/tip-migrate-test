@@ -450,7 +450,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         }
 
         if(!isNullOrEmptyString(warningMessage)) {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return error;
     }

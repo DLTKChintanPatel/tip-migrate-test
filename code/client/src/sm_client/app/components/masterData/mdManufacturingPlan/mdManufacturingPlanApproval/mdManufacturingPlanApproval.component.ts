@@ -245,7 +245,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         } else {
                             this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         }
-                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a; b) => {
                             if (a.planRevision === b.planRevision) {
                                 if (a.planItem == b.planItem) {
                                     return 1;
@@ -386,7 +386,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let message = this.getVariMessage(responseMessage);
         let opCodesString = opCodesList[0];
         for (let i = 1; i < opCodesList.length; i++) {
-            opCodesString = opCodesString.concat(', ', opCodesList[i]);
+            opCodesString = opCodesString.concat('; ', opCodesList[i]);
         }
         message = message.replace('%1%', opCodesString);
         return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);

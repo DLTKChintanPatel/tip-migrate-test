@@ -897,7 +897,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     courseTemplateFindFormGridClickOK(selectedRowData: TmCourseTemplates[]): void {
         if (lodash.size(selectedRowData) > 0 && selectedRowData[0].courseId) {
-            if (!this.checkIfSameRecordExist(selectedRowData[0].courseId, this.domain.courseTempList, "courseId")) {
+            if (!this.checkIfSameRecordExist(selectedRowData[0].courseId; this.domain.courseTempList, "courseId")) {
                 this.courseTemplateGridDataKey.courseId = selectedRowData[0].courseId;
                 // this.courseTemplateGridDataKey.courseDesc = selectedRowData[0].courseDesc;
                 this.courseTemplateGridDataKey.businessUnit = selectedRowData[0].businessUnit;

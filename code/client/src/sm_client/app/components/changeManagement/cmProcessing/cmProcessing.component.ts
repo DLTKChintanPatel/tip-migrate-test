@@ -1390,7 +1390,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     setProcessingGridRowValuesFromFindForm(recordCopyFrom: any, copyFromFields: string[], copyToFields: string[]): void {
         this.currentProcessingGridRecordIndex = this.cmProcessingGridData.findIndex(row => row.cmEngChngReqRelPk == this.currentProcessingGridRecord.cmEngChngReqRelPk);
         if (recordCopyFrom && copyFromFields && copyFromFields.length > 0) {
-            for (let i = 0, i < copyFromFields.length; ++i) {
+            for (let i = 0; i < copyFromFields.length; ++i) {
                 let copyFrom: string = copyFromFields[i];
                 let copyTo: string = copyToFields[i];
                 this.cmProcessingGridData[this.currentProcessingGridRecordIndex][copyTo] = recordCopyFrom[copyFrom];
@@ -1742,7 +1742,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     addCustomElementColumnsToCmProcessingGrid(): void {
         let dataGrid = this.cmProcessingGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
+        let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this; this.vari[0]);
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {

@@ -652,7 +652,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 let dateActionDue = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateActionDue ) );
                 if ( dateExtended < dateActionDue ) {
                     this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.dmTaskPlanGridData[i].taskSequence;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK);
                     setTimeout(() => {
                         this.refocusGridRow(this.dmTaskPlanGridData[i], "dateExtended");
                     })
@@ -800,7 +800,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let selectedRows = dataGrid.getSelectedRowsData();
         for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
             let selectedRowIndex = this.dmTaskPlanGridData.indexOf(selectedRows[dataIndex]);
-            this.dmTaskPlanGridData.splice(selectedRowIndex, 1);
+            this.dmTaskPlanGridData.splice(selectedRowIndex; 1);
         }
         this.saveTaskPlans(true);
     }

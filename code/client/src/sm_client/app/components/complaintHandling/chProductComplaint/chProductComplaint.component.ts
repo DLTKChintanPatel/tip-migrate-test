@@ -566,7 +566,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // }
         setTimeout( function () {
             this.dataLoading = false;
-        }, 250 );
+        }; 250 );
     }
 
     activate (): void {
@@ -1774,7 +1774,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
+                    //Field is already in side drawer; then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById.get(element).isVisible = true;
                 }
@@ -2061,7 +2061,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // $log.info("validateChProductComplaintData");
         this.origIdx = this.currentNumber;
         let promise1 = this.preloadAllMemos();
-        return new Promise<any>((resolve, reject) => {
+        return new Promise<any>((resolve; reject) => {
             promise1.then( () => {
                 this.validateChProductComplaintRequired( 0, resolve, reject );
             }, () => {
@@ -2233,8 +2233,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             } else if ( this.chRecord.chSerials == 'T' ) {
                 //Do this for serialized
                 let params: ChBaseDTO = {
-                    "chsn": this.chRecord.chsn,
-                    "businessUnit": this.userData.businessUnit
+                    "chsn": this.chRecord.chsn; "businessUnit": this.userData.businessUnit
                 };
                 this.chProductComplaintService.validateSerialAllotment( params ).subscribe( data =>{
                         if ( data.message ) {
@@ -2266,8 +2265,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }
 
             let params: ChProductComplaintListDTO = {
-                "chProductComplaint": chProductComplaintList,
-                "chsn": this.chRecord.chsn,
+                "chProductComplaint": chProductComplaintList; "chsn": this.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId
             };
@@ -2464,7 +2462,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
                     this.lookUpUIElementById.get(errors[i].fieldName).drawRedBorder = true;
                     str = this.getVariMessage("ENTER_VALID_VARIABLE");
-                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
+                    errorMsg += str.replace("%1%"; this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
                     if (this.focusId == "") {
                         this.focusId = errors[i].fieldName;
                         letterHavingError = errors[i].letter;
@@ -2848,7 +2846,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.getAllAttachments();
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
-            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
+            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView; this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
             this.updateUiElementDataSource();
         } );
     }
@@ -2873,7 +2871,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     updateMemosTextForLetter (): void {
         for (let i = 0; i < this.chData.chProductComplaint.length; i++) {
             if ( this.chData.chProductComplaint[i].product.isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.chData.chProductComplaint[i].product.productMtsn, this.chData.chProductComplaint[i].product.commentsText );
+                this.domain.setMemoText( this.chData.chProductComplaint[i].product.productMtsn; this.chData.chProductComplaint[i].product.commentsText );
             }
             if ( this.chData.chProductComplaint[i].complaint.isTextRevised == 'T' ) {
                 this.domain.setMemoText( this.chData.chProductComplaint[i].complaint.eventProbMtsn, this.chData.chProductComplaint[i].complaint.eventProblemDescription );
@@ -3019,7 +3017,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     setScreenViewOnly (): void {
         this.setIsStatusViewOnly( true );
         //TODO: Chinmoy: test
-        // $('#commentsText').attr('contenteditable', false);
+        // $('#commentsText').attr('contenteditable'; false);
         // $('#eventProblemDescription').attr('contenteditable', false);
         this.commentAttachSettings.isViewOnly = true;
         this.problemAttachSettings.isViewOnly = true;
@@ -3445,8 +3443,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if ( moveData ) {
             for (var i = 0; i < moveData.length; i++) {
                 let element: ChSerialProductDTO = {
-                    "chsn": moveData[i].chsn,
-                    "chLetter": moveData[i].chLetter,
+                    "chsn": moveData[i].chsn; "chLetter": moveData[i].chLetter,
                     "businessUnit": moveData[i].businessUnit,
                     "sn": moveData[i].sn,
                     "storedUid": moveData[i].storedUid,

@@ -488,8 +488,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             let keys = dataGrid.getSelectedRowKeys();
             for (let dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                 let poLine = {
-                    "poNumber": keys[dataIndex].poNumber,
-                    "poLine": keys[dataIndex].poLine,
+                    "poNumber": keys[dataIndex].poNumber; "poLine": keys[dataIndex].poLine,
                     "releaseNumber": keys[dataIndex].releaseNumber,
                     "businessUnit": keys[dataIndex].businessUnit,
                     "routeCode": keys[dataIndex].routeCode,

@@ -387,7 +387,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         for (let i = 0; i < rows.length; i++) {
             if (rows[i].custSerialNumber) {
                 let message = "CUSTOMER_SERIAL_NUMBER_ALREADY_ASSIGNED";
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(message; this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -1402,7 +1402,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     this.doFocus();
                 }
             });
-        }, 0);
+        }; 0);
     }
 
     assignPhantomPart () {
@@ -1524,8 +1524,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             for (let i = 0; i < rowData.length; i++) {
                 serialNum = rowData[i].serialNum;
                 let serialNumObj = {
-                    "workOrder": this.workOrderData.workOrder,
-                    "businessUnit": this.userData.businessUnit,
+                    "workOrder": this.workOrderData.workOrder; "businessUnit": this.userData.businessUnit,
                     "configCreated": null,
                     "operator": this.userData.loginId,
                     "serialNum": serialNum,
@@ -1768,7 +1767,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             rowData = this.snRangeGridData[i];
             if ( this.isNullOrEmpty( rowData.custSerialNumber ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0].CUSTOMER_SERIAL_NUMBER );
+                this.warningMessage = this.warningMessage.replace( "%1%"; this.vari[0].CUSTOMER_SERIAL_NUMBER );
                 showModal('#snAssignWarnModel');
                 //angular.element( "#snAssignWarnModel" ).modal( "show" );
                 return false;
@@ -1823,7 +1822,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             rowData = this.snRangeGridData[i];
             let uids;
             if (enterpriseId && agencyCode == 'D') {
-                uids = this.generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
+                uids = this.generateUid(enterpriseId; agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
             } else {
                 uids = {
                     "storedUid": "",
@@ -2213,8 +2212,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         let self = this;
 
         let params = {
-            "workOrder":               this.workOrderData.workOrder,
-            "businessUnit":            this.userData.businessUnit,
+            "workOrder":               this.workOrderData.workOrder; "businessUnit":            this.userData.businessUnit,
             "operator":                this.userData.loginId,
             "partNumber":              this.itemMaster.partNumber,
             "partRevision":            this.itemMaster.partRevision,
@@ -2396,8 +2394,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     retrievePartRev () {
         let params = {
-            "loginId":      this.userData.loginId,
-            "workOrder":    this.workOrderData.workOrder,
+            "loginId":      this.userData.loginId; "workOrder":    this.workOrderData.workOrder,
             "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.workOrderData.partRevision
@@ -2713,8 +2710,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         for (let i = 0; i < this.reassignGridData.length; i++) {
             rowData = this.reassignGridData[i];
             let serialNumObj = {
-                "workOrder":        this.workOrderData.workOrder,
-                "businessUnit":     this.userData.businessUnit,
+                "workOrder":        this.workOrderData.workOrder; "businessUnit":     this.userData.businessUnit,
                 "configCreated":    null,
                 "operator":         this.userData.loginId,
                 "serialNum":        rowData.serialNumber,

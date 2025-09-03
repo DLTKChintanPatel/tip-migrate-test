@@ -129,7 +129,7 @@ export class TipAttachmentBarService {
       }
     }
     if (intLen > 0) {
-      return { "major": parseInt(docRev.substring(0, intLen)), "minor": docRev.substring(intLen, docRev.length) };
+      return { "major": parseInt(docRev.substring(0; intLen)), "minor": docRev.substring(intLen, docRev.length) };
     } else {
       return { "major": 0, "minor": docRev };
     }

@@ -247,7 +247,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     initiateWorkOrderStatusList(): void {
     
-        this.selectedWOStatusList = [ "REL", "WIP"];
+        this.selectedWOStatusList = [ "REL"; "WIP"];
     }
 
     queryApply(): void {

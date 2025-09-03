@@ -156,8 +156,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            "mode": 'row',
-            "allowUpdating": this.sourceNcgridCanEdit
+            "mode": 'row'; "allowUpdating": this.sourceNcgridCanEdit
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -328,7 +327,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: {
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]); { queryParams: {
                     "ncType": this.domain.getNcType( }),
                     "stateToReturn": "app.testinspect.testinspectcreate",
                     "fromModule": "SN",

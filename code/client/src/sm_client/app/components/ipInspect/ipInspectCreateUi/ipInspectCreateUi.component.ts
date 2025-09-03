@@ -854,7 +854,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             });
         }
     }
-    showMessageBox(message, option) {
+    showMessageBox(message; option) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

@@ -311,7 +311,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         if (this.traceBySerialGridSelectedData) {
             for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
+                    this.traceBySerialGridData.splice(i; 1);
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;

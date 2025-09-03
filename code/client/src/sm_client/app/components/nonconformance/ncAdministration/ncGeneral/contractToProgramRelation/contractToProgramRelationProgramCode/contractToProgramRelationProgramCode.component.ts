@@ -310,8 +310,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     prepareSaveRequestParams(recordsToSave: ProgramCodeToSave[]) {
         let params: ContractProgramRelSaveRequestDTO = {
-            "gContractProgramRel": [],
-            "contract": undefined,
+            "gContractProgramRel": []; "contract": undefined,
             "oldRecordKey": undefined,
             "businessUnit": undefined,
             "queryLbu": false

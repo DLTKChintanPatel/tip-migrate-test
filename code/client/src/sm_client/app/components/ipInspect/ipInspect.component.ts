@@ -721,7 +721,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             woInfo = this.domain.woInfo;
             step = this.domain.step;
             if (!isPriorStepOrdersIncompleteChecked) {
-                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord; this.domain.externalDomain.originalOperationGridData);
                 if ( failedOpCodeList ) {
                     this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                     this.failedOpCodeList =  failedOpCodeList;
@@ -764,8 +764,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
             this.newRec.ipTypes = [];
             for (let i = 0 ; i < this.domain.ipTypes.length; i++) {
-                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
+                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode; "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -927,8 +926,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
             for (let i = 0 ; i < this.domain.ipTypes.length; i++) {
-                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
+                this.newRec.ipTypes.push( { "id": this.domain.ipTypes[i].typeCode; "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -1604,7 +1602,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (this.traceBySerialGridSelectedData) {
             for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
+                    this.traceBySerialGridData.splice(i; 1);
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;
@@ -1658,8 +1656,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto.serialList = [];
             for (let i = 0 ; i < this.traceBySerialGridData.length ; i++) {
                 let obj = {
-                    "serialNum": this.traceBySerialGridData[i].serialNum,
-                    "quantity": 1
+                    "serialNum": this.traceBySerialGridData[i].serialNum; "quantity": 1
                 };
                 this.domain.ipDto.serialList.push( obj );
             }

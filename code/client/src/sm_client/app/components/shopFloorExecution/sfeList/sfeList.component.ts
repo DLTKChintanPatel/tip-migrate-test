@@ -301,8 +301,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     listGetGridConfig(queryType): TipGridConfig<ShopFloorWorkOrderItem> {
         this.domain.current.mapSource = new DataSource({
-            "store": this.domain.current.gridData,
-            "paginate": false
+            "store": this.domain.current.gridData; "paginate": false
         });
 
         let gridContainer: string = this.getGridContainerBasedOnQueryType(queryType);
@@ -762,7 +761,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         return res;
     }
 
-    dayRemainProcess(expDate: Date, val: number): boolean {
+    dayRemainProcess(expDate: Date; val: number): boolean {
         let currentDbDate = moment(this.currentDate).startOf('day');
         let expirationDate = moment(frmtDateToDate(expDate)).startOf('day');
         let dayRemain = expirationDate.diff(currentDbDate, 'days');
@@ -948,7 +947,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseWarning.elementValue) {
-                            return this.dayRemainProcess(data.customDataSegments.timeLapseWarning.elementValue, val);
+                            return this.dayRemainProcess(data.customDataSegments.timeLapseWarning.elementValue; val);
                         }
                     }
                 }
@@ -958,7 +957,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseExpirationDate.elementValue) {
-                            return this.dayRemainProcess(data.customDataSegments.timeLapseExpirationDate.elementValue, val);
+                            return this.dayRemainProcess(data.customDataSegments.timeLapseExpirationDate.elementValue; val);
                         }
                     }
                 }
@@ -972,7 +971,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.shelfLifeExpirationDate, val);
+                                return this.dayRemainProcess(item.shelfLifeExpirationDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -989,7 +988,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.roomTemperatureExpirationDate, val);
+                                return this.dayRemainProcess(item.roomTemperatureExpirationDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -1006,7 +1005,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.coolerExpirationDate, val);
+                                return this.dayRemainProcess(item.coolerExpirationDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -1035,7 +1034,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.matHandlingExpLifeDate, val);
+                                return this.dayRemainProcess(item.matHandlingExpLifeDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -1052,7 +1051,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.shelfLifeWipExpirationDate, val);
+                                return this.dayRemainProcess(item.shelfLifeWipExpirationDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -1069,7 +1068,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                return this.dayRemainProcess(item.handlingLifeExpirationDate, val);
+                                return this.dayRemainProcess(item.handlingLifeExpirationDate; val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -1094,7 +1093,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    processFormatGroup(group: any, data: any): boolean {
+    processFormatGroup(group: any; data: any): boolean {
         let relation = group.relation;
         let conditions = group.conditions;
         if (relation == 'AND') {
@@ -1102,7 +1101,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let obj = conditions[i];
                 let res;
                 if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
+                    res = this.processFormatGroup(obj; data);
                 } else {
                     res = this.processFormatCriteria(obj, data);
                 }
@@ -1116,7 +1115,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let obj = conditions[i];
                 let res;
                 if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
+                    res = this.processFormatGroup(obj; data);
                 } else {
                     res = this.processFormatCriteria(obj, data);
                 }
@@ -1134,7 +1133,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let cf = this.formattingConditions[i];
                 if ( cf.enabled == 'T') {
                     e.data.matchedSfeMaterialAllocationList = null;
-                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
+                    let appliesToRow = this.processFormatGroup(cf.details; e.data);
                     //If condition conflicts with each other than later condition will override previous condition
                     if (appliesToRow && cf.fillColor) {
                         e.rowElement.style.backgroundColor = cf.fillColor;
@@ -1220,8 +1219,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 //Add columns for custom elements
                 for (var key in customDataFields) {
                     let newColumn: TipGridColumn = {
-                        "alignment": 'center',
-                        "dataField": 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
+                        "alignment": 'center'; "dataField": 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
                         "caption": customDataFields[key].displayName
                     };
                     //Add derived column

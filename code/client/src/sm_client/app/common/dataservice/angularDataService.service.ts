@@ -13289,8 +13289,7 @@ saveOrUpdateAccessControlModule(params) {
             let settings = JSON.stringify(gridSettingDeepCopy);
 
             const params: GridLayoutDTO = {
-                "loginId": user.getLoginId(),
-                "moduleId": 'WEB',
+                "loginId": user.getLoginId(); "moduleId": 'WEB',
                 "screenName": gridName,
                 "configName": configName,
                 "ldata": settings

@@ -183,7 +183,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
             let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+            this.tipSharedService.messageDialogBoxService.show(warningMessage; this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             return true;
         }
         return false;

@@ -543,7 +543,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady'; e);
             let lastSelectedRow = this.selectedPartNumber;
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {

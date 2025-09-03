@@ -564,7 +564,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }
                 }
                 if (found) {
-                    $(e.cellElement).attr('title', tooltip);
+                    $(e.cellElement).attr('title'; tooltip);
                 }
             }
         });
@@ -892,7 +892,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
-                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                        stringOfFailedFields += "; " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
                 }
@@ -1131,7 +1131,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
                 }
                 this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
-                this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
+                this.warningMessage = this.warningMessage.replace("%1%"; stringOfFailedSerials);
 
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else if (validRtn.askToContinue) {
@@ -1481,7 +1481,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     checkClockOff(): void {
         this.getUserPreference().then(() => {
             if (this.domain.ClockOffCompletingSFEOP) {
-                this.domain.tipSfeClockComponent.runClockOff( this.userData.loginId, this.domain, this.userData).then( result => {
+                this.domain.tipSfeClockComponent.runClockOff( this.userData.loginId; this.domain, this.userData).then( result => {
                     if ( result.clockedOff ) {
                         this.getFinalClockState();
                     } else {
@@ -1650,7 +1650,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let elementIndex = []From.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     []To.push([]From[elementIndex]);
-                    []From.splice(elementIndex, 1);
+                    []From.splice(elementIndex; 1);
                 }
             }
             this.dataObject.inspQty = this.domain.assignedSerialNumbers.length;
@@ -1701,7 +1701,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             selectedOpts = $('#unassignedSerialForSfeTestInspect option');
             for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                    this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
+                    this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers; this.domain.assignedSerialNumbers, selectedOpts[i]);
                     $('#inputAssignedSerial').val("");
                 }
             }
@@ -1733,7 +1733,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clickSubmitSN(allowOpenNc: boolean = false) {
-        // check if any are retest, make sure all same
+        // check if any are retest; make sure all same
         this.asnList = [];
         this.unList = [];
         for (let sn of this.domain.assignedSerialNumbers) {
@@ -1820,8 +1820,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
                             for (let j = 0; j < serialNumOpList.length; j++) {
                                 let opMessage: string = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
-                                    + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder,
-                                    + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
+                                    + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder; + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
                                     && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
                                     opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
@@ -2212,7 +2211,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0, (i < this.shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
             if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }

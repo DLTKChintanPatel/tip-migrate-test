@@ -939,7 +939,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}; saveChecks, rowData[i]));
             }
         }
 

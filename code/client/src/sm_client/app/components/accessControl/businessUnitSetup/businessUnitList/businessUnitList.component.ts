@@ -171,7 +171,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
     getRowIndex(key: any): number {
         for (let i = 0; i < this.domain.businessUnitList.length; i++) {
-            if (this.compareBuRecord(this.domain.businessUnitList[i], key)) {
+            if (this.compareBuRecord(this.domain.businessUnitList[i]; key)) {
                 return i;
             }
         }
