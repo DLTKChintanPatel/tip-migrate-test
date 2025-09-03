@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 
 @Component({
-	selector: 'ri-skip-lot-general',
-    templateUrl: './riSkipLotGeneral.html'
-  })
+    selector: 'ri-skip-lot-general',
+    templateUrl: './riSkipLotGeneral.html',
+    standalone: false
+})
 export class RiSkipLotGeneral extends BaseComponentController implements OnInit, OnDestroy{
     riSkipLotGeneralService: RiSkipLotGeneralService;
     angularDataService: AngularDataService;

@@ -12,8 +12,9 @@ import { FindFormDispositionCodeRequestDTO } from "../../../../common/dataservic
 import { GDispCodes } from "../../../../common/dataservice/domain/gDispCodes.model";
 
 @Component({
-  selector: 'tip-disposition-code-find-form',
-  templateUrl: './dispositionCodeFindForm.html'
+    selector: 'tip-disposition-code-find-form',
+    templateUrl: './dispositionCodeFindForm.html',
+    standalone: false
 })
 
 export class DispositionCodeFindFormComponent implements OnInit {

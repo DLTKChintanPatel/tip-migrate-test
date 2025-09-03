@@ -8,8 +8,9 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 
 @Component({
-  selector: 'nc-work-flow-hold-status-prompt',
-  templateUrl: './nc-work-flow-hold-status-prompt.component.html'
+    selector: 'nc-work-flow-hold-status-prompt',
+    templateUrl: './nc-work-flow-hold-status-prompt.component.html',
+    standalone: false
 })
 export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController {
 	@Input() lang: Map<string, string>;

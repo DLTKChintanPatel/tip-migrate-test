@@ -8,7 +8,8 @@ import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconfo
 import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
 @Component({
     templateUrl: './nc-subscription.component.html',
-    selector: "tip-nc-subscription"
+    selector: "tip-nc-subscription",
+    standalone: false
 })
 export class NcSubscriptionComponent {
     enums = new Enums();

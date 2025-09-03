@@ -13,9 +13,10 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
-	selector: 'sn-params',
-    templateUrl: './snParams.html'
-  })
+    selector: 'sn-params',
+    templateUrl: './snParams.html',
+    standalone: false
+})
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

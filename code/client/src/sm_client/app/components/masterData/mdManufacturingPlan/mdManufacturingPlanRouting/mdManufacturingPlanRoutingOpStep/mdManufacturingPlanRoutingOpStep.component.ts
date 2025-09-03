@@ -23,8 +23,9 @@ import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
-	selector: 'md-manufacturing-plan-routing-op-step',
-    templateUrl: './mdManufacturingPlanRoutingOpStep.html'
+    selector: 'md-manufacturing-plan-routing-op-step',
+    templateUrl: './mdManufacturingPlanRoutingOpStep.html',
+    standalone: false
 })
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;

@@ -19,7 +19,8 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 
 @Component({
     selector: 'logged-in-users-list',
-    templateUrl: './loggedInUsersList.html'
+    templateUrl: './loggedInUsersList.html',
+    standalone: false
 })
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {

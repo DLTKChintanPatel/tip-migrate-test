@@ -13,7 +13,8 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 
 @Component({
     selector: 'global-product-parameters',
-    templateUrl: './globalProductParameters.html'
+    templateUrl: './globalProductParameters.html',
+    standalone: false
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     globalProductParametersService: GlobalProductParametersService;

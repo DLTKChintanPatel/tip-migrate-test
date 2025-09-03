@@ -15,8 +15,9 @@ import lodash from "lodash"
 
 
 @Component({
-	selector: 'criteria-classification-form-view',
-	templateUrl: './criteriaClassificationFormView.html'
+    selector: 'criteria-classification-form-view',
+    templateUrl: './criteriaClassificationFormView.html',
+    standalone: false
 })
 
 export class CriteriaClassificationFormView extends CriteriaClassificationCommonController implements OnInit, OnDestroy {

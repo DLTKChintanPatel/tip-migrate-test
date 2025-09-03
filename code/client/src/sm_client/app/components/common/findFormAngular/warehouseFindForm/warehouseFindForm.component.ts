@@ -12,8 +12,9 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 
 @Component({
-  selector: 'tip-warehouse-find-form',
-  templateUrl: './warehouseFindForm.html'
+    selector: 'tip-warehouse-find-form',
+    templateUrl: './warehouseFindForm.html',
+    standalone: false
 })
 
 export class WarehouseFindFormComponent implements OnInit {

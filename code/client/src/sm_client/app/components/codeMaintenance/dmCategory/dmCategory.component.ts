@@ -11,9 +11,10 @@ import { DmCategoryDomain } from "./dmCategory.domain";
 import { DmCategoryService } from "./dmCategory.service";
 
 @Component({
-	selector: 'dm-category',
-    templateUrl: './dmCategory.html'
-  })
+    selector: 'dm-category',
+    templateUrl: './dmCategory.html',
+    standalone: false
+})
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

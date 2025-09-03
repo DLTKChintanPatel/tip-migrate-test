@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
 
 @Component({
-	selector: 'standard-closure-list',
-	templateUrl: './standardClosureList.html'
-  })
+    selector: 'standard-closure-list',
+    templateUrl: './standardClosureList.html',
+    standalone: false
+})
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;

@@ -26,7 +26,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
-    selector: 'ri-maintenance-list'
+    selector: 'ri-maintenance-list',
+    standalone: false
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

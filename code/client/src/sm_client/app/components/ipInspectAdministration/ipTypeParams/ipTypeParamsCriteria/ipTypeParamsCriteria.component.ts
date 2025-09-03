@@ -8,9 +8,10 @@ import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
-	selector: 'ip-type-params-criteria',
-	templateUrl: './ipTypeParamsCriteria.html'
-  })
+    selector: 'ip-type-params-criteria',
+    templateUrl: './ipTypeParamsCriteria.html',
+    standalone: false
+})
 export class IpTypeParamsCriteria extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
     specGrpOrdOptions: number[];

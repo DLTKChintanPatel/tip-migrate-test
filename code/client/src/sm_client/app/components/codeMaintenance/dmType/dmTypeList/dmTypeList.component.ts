@@ -15,9 +15,10 @@ import { DmTypeService } from '../dmType.service';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
-	selector: 'dm-type-list',
-    templateUrl: './dmTypeList.html'
-  })
+    selector: 'dm-type-list',
+    templateUrl: './dmTypeList.html',
+    standalone: false
+})
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
 	dmTypeListGridContainer: string;

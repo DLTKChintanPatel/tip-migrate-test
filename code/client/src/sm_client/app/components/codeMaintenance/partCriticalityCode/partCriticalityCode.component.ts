@@ -14,6 +14,7 @@ import lodash from 'lodash';
 @Component({
     selector: 'part-criticality-code',
     templateUrl: './partCriticalityCode.html',
+    standalone: false
 })
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

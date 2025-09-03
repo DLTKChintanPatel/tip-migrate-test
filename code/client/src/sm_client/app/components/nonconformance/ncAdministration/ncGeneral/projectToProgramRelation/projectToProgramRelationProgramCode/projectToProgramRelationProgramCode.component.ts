@@ -29,7 +29,8 @@ interface ProgramCodeToSave extends GProgramCode {
 
 @Component({
     selector: 'project-to-program-relation-program-code',
-    templateUrl: './projectToProgramRelationProgramCode.html'
+    templateUrl: './projectToProgramRelationProgramCode.html',
+    standalone: false
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;

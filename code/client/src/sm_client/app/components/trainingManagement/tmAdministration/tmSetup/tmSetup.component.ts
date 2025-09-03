@@ -13,6 +13,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'tm-setup',
     templateUrl: './tmsetup.html',
+    standalone: false
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{

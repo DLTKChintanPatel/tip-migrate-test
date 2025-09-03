@@ -15,9 +15,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 
 @Component({
-	selector: 'apq-void',
-    templateUrl: './apqVoid.html'
-  })
+    selector: 'apq-void',
+    templateUrl: './apqVoid.html',
+    standalone: false
+})
 
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;

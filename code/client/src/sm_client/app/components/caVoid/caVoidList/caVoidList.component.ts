@@ -16,9 +16,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
-	selector: 'ca-void-list',
-	templateUrl: './caVoidList.html'
-  })
+    selector: 'ca-void-list',
+    templateUrl: './caVoidList.html',
+    standalone: false
+})
 export class CaVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidListService: CaVoidListService;
     domain: CaVoidDomain;

@@ -21,9 +21,10 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 
 @Component({
-	selector: 'nc-type-setup',
-    templateUrl: './ncTypeSetup.html'
-  })
+    selector: 'nc-type-setup',
+    templateUrl: './ncTypeSetup.html',
+    standalone: false
+})
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     ncTypeSetupDomain: NcTypeSetupDomain;
     uiRouter: UIRouter;

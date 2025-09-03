@@ -24,8 +24,9 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 
 
 @Component({
-	selector: 'code-usage',
-	templateUrl: './codeusage.html'
+    selector: 'code-usage',
+    templateUrl: './codeusage.html',
+    standalone: false
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService;

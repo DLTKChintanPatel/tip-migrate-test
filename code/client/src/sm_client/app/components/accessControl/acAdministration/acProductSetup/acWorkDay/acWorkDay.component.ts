@@ -19,9 +19,10 @@ import $log from 'hlog';
 import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
 
 @Component({
-	selector: 'ac-work-day',
-    templateUrl: './acWorkDay.html'
-  })
+    selector: 'ac-work-day',
+    templateUrl: './acWorkDay.html',
+    standalone: false
+})
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
     angularDataService: AngularDataService;

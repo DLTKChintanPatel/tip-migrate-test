@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 
 @Component({
-  selector: 'tip-failure-mode-find-form',
-  templateUrl: './failureModeFindForm.html'
+    selector: 'tip-failure-mode-find-form',
+    templateUrl: './failureModeFindForm.html',
+    standalone: false
 })
 
 export class FailureModeFindFormComponent implements OnInit {

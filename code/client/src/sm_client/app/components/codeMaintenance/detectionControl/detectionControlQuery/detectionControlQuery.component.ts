@@ -13,9 +13,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
-	selector: 'detection-control-query',
-	templateUrl: './detectionControlQuery.html'
-  })
+    selector: 'detection-control-query',
+    templateUrl: './detectionControlQuery.html',
+    standalone: false
+})
 export class DetectionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlQueryService: DetectionControlQueryService;
     angularDataService: AngularDataService;

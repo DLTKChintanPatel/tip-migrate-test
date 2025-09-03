@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
 
 @Component({
-	selector: 'asset-classification-list',
-	templateUrl: './assetClassificationList.html'
-  })
+    selector: 'asset-classification-list',
+    templateUrl: './assetClassificationList.html',
+    standalone: false
+})
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetClassificationListService: AssetClassificationListService;
     domain: AssetClassificationDomain;

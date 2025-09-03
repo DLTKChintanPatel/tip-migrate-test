@@ -16,9 +16,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'event-location-list',
-	templateUrl: './eventLocationList.html'
-  })
+    selector: 'event-location-list',
+    templateUrl: './eventLocationList.html',
+    standalone: false
+})
 export class EventLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventLocationListService: EventLocationListService;
     domain: EventLocationDomain;

@@ -18,8 +18,9 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
 
 @Component({
-  selector: 'tip-complaint-find-form',
-  templateUrl: './complaintFindForm.html'
+    selector: 'tip-complaint-find-form',
+    templateUrl: './complaintFindForm.html',
+    standalone: false
 })
 
 export class ComplaintFindFormComponent implements OnInit {

@@ -22,8 +22,9 @@ import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gt
 import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
 
 @Component({
-	selector: 'asset-inventory-list',
-	templateUrl: './assetInventoryList.html'
+    selector: 'asset-inventory-list',
+    templateUrl: './assetInventoryList.html',
+    standalone: false
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

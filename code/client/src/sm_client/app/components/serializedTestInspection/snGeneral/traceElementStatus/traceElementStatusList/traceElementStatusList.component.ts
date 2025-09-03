@@ -14,9 +14,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { TraceElementQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElementQueryResponseObj.model';
 
 @Component({
-	selector: 'trace-element-status-list',
-	templateUrl: './traceElementStatusList.html'
-  })
+    selector: 'trace-element-status-list',
+    templateUrl: './traceElementStatusList.html',
+    standalone: false
+})
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;

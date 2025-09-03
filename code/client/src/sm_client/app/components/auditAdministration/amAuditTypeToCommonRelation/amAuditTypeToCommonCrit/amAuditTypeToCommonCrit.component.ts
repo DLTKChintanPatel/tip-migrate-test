@@ -24,7 +24,8 @@ import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'am-audit-type-to-common-crit',
-    templateUrl: './amAuditTypeToCommonCrit.html'
+    templateUrl: './amAuditTypeToCommonCrit.html',
+    standalone: false
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;

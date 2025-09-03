@@ -16,9 +16,10 @@ import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
 import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
 
 @Component({
-	selector: 'tm-job-to-skill-query',
-	templateUrl: './tmJobToSkillQuery.html'
-  })
+    selector: 'tm-job-to-skill-query',
+    templateUrl: './tmJobToSkillQuery.html',
+    standalone: false
+})
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillQueryService: TmJobToSkillQueryService;
     vari: any[];

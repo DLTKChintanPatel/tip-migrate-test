@@ -25,7 +25,8 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 
 @Component({
     templateUrl: './smCurrentRating.html',
-    selector: 'sm-current-rating'
+    selector: 'sm-current-rating',
+    standalone: false
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];

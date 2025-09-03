@@ -13,9 +13,10 @@ import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 
 @Component({
-	selector: 'repair-order',
-    templateUrl: './repairOrder.html'
-  })
+    selector: 'repair-order',
+    templateUrl: './repairOrder.html',
+    standalone: false
+})
 export class RepairOrder extends RepairOrderCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

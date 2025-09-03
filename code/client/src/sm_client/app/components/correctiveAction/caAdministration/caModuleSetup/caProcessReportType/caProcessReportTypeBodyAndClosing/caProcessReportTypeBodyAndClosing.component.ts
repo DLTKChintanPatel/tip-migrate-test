@@ -17,7 +17,8 @@ import {
 
 @Component({
     selector: 'ca-process-report-type-body-and-closing',
-    templateUrl: './caProcessReportTypeBodyAndClosing.html'
+    templateUrl: './caProcessReportTypeBodyAndClosing.html',
+    standalone: false
 })
 export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService;

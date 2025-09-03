@@ -16,9 +16,10 @@ import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { DmTypeService } from "../dmType.service";
 
 @Component({
-	selector: 'dm-type-activation',
-    templateUrl: './dmTypeActivation.html'
-  })
+    selector: 'dm-type-activation',
+    templateUrl: './dmTypeActivation.html',
+    standalone: false
+})
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];

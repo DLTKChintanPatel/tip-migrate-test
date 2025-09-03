@@ -12,8 +12,9 @@ import { ClauseCodeListRequestDTO } from '../../../../common/dataservice/dto/cla
 import { map } from 'rxjs/operators';
 
 @Component({
-  selector: 'tip-clause-id-find-form',
-  templateUrl: './clauseCodeFindForm.html'
+    selector: 'tip-clause-id-find-form',
+    templateUrl: './clauseCodeFindForm.html',
+    standalone: false
 })
 
 export class ClauseIdFindFormComponent implements OnInit {

@@ -17,6 +17,7 @@ import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/
 @Component({
     selector: 'part-criticality-code-form-view',
     templateUrl: './partCriticalityCodeFormView.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

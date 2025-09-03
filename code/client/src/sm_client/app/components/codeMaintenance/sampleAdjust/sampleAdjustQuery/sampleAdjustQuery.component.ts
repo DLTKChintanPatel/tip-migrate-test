@@ -14,9 +14,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
-	selector: 'sample-adjust-query',
-	templateUrl: './sampleAdjustQuery.html'
-  })
+    selector: 'sample-adjust-query',
+    templateUrl: './sampleAdjustQuery.html',
+    standalone: false
+})
 export class SampleAdjustQuery extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustQueryService: SampleAdjustQueryService;
     angularDataService: AngularDataService;

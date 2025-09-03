@@ -23,7 +23,8 @@ import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils'
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
-    templateUrl: './amProcessToCommonCrit.html'
+    templateUrl: './amProcessToCommonCrit.html',
+    standalone: false
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amProcessToCommonCritService: AmProcessToCommonCritService;

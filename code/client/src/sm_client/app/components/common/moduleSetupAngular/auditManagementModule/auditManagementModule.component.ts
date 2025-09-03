@@ -45,7 +45,8 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
 
 @Component({
     selector: 'audit-management-Module',
-    templateUrl: './auditManagementModule.html'
+    templateUrl: './auditManagementModule.html',
+    standalone: false
 })
 export class AuditManagementModuleComponent {
     @Input() lang: any;

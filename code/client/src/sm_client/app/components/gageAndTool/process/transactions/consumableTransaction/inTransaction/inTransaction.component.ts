@@ -19,8 +19,9 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
-	selector: 'in-transaction',
-	templateUrl: './inTransaction.html'
+    selector: 'in-transaction',
+    templateUrl: './inTransaction.html',
+    standalone: false
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

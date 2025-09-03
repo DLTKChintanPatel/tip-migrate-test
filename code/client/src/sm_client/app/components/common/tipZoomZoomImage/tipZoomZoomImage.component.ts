@@ -6,8 +6,9 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
-  selector: 'tip-zoom-zoom-image',
-  templateUrl: './tipZoomZoomImage.html'
+    selector: 'tip-zoom-zoom-image',
+    templateUrl: './tipZoomZoomImage.html',
+    standalone: false
 })
 export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

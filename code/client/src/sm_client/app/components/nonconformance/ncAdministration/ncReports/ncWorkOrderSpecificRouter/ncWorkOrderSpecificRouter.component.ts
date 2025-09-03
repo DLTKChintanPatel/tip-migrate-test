@@ -17,9 +17,10 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector: 'nc-work-order-specific-router',
-    templateUrl: './ncWorkOrderSpecificRouter.html'
-  })
+    selector: 'nc-work-order-specific-router',
+    templateUrl: './ncWorkOrderSpecificRouter.html',
+    standalone: false
+})
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
     angularDataService: AngularDataService;

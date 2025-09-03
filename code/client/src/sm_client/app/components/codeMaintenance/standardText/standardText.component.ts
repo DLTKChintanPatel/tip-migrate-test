@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextUpdateRequestDTO.model';
 
 @Component({
-	selector: 'standard-text',
-    templateUrl: './standardText.html'
-  })
+    selector: 'standard-text',
+    templateUrl: './standardText.html',
+    standalone: false
+})
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
     standardTextService: StandardTextService;
     angularDataService: AngularDataService;

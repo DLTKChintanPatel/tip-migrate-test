@@ -14,9 +14,10 @@ import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-classification-query',
-	templateUrl: './federalSupplyClassificationQuery.html'
-  })
+    selector: 'federal-supply-classification-query',
+    templateUrl: './federalSupplyClassificationQuery.html',
+    standalone: false
+})
 export class FederalSupplyClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
     angularDataService: AngularDataService;

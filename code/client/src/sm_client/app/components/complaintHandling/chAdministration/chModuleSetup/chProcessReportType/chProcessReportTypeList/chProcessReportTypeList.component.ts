@@ -20,9 +20,10 @@ import lodash from "lodash";
 import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservice/dto/chProcessReportListRequestDTO.model";
 
 @Component({
-	selector: 'ch-process-report-type-list',
-	templateUrl: './chProcessReportTypeList.html'
-  })
+    selector: 'ch-process-report-type-list',
+    templateUrl: './chProcessReportTypeList.html',
+    standalone: false
+})
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeListService: ChProcessReportTypeListService;
     domain: ChProcessReportTypeDomain;

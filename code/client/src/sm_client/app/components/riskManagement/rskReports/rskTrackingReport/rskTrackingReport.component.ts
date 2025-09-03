@@ -63,6 +63,7 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 @Component({
     selector: 'rsk-tracking-report',
     templateUrl: './rskTrackingReport.html',
+    standalone: false
 })
 
 export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy{

@@ -34,9 +34,10 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 
 let inputElem = null;
 @Component({
-	selector: 'specific-criteria',
-    templateUrl: './riSpecificCriteria.html'
-  })
+    selector: 'specific-criteria',
+    templateUrl: './riSpecificCriteria.html',
+    standalone: false
+})
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];

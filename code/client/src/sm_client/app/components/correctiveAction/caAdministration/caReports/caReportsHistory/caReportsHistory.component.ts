@@ -30,9 +30,10 @@ import { CaHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 
 @Component({
-	selector: 'ca-reports-history',
-    templateUrl: './caReportsHistory.html'
-  })
+    selector: 'ca-reports-history',
+    templateUrl: './caReportsHistory.html',
+    standalone: false
+})
 export class CaReportsHistory extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
         contract?: boolean;

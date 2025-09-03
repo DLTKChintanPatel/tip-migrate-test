@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
 
 
 @Component({
-	selector: 'program-to-project-relation',
-    templateUrl: './programToProjectRelation.html'
-  })
+    selector: 'program-to-project-relation',
+    templateUrl: './programToProjectRelation.html',
+    standalone: false
+})
 export class ProgramToProjectRelation extends BaseComponentController implements OnInit, OnDestroy{
     programToProjectRelationService: ProgramToProjectRelationService;
     angularDataService: AngularDataService;

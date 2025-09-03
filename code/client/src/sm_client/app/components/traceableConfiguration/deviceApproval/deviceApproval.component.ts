@@ -12,8 +12,9 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
-	selector: 'device-approval',
-    templateUrl: './deviceApproval.html'
+    selector: 'device-approval',
+    templateUrl: './deviceApproval.html',
+    standalone: false
 })
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
     selectedUpperLevel: any;

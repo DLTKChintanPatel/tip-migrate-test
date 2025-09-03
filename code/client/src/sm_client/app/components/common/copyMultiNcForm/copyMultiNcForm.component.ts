@@ -71,7 +71,8 @@ import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservic
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
-    templateUrl: './copyMultiNcForm.html'
+    templateUrl: './copyMultiNcForm.html',
+    standalone: false
 })
 export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

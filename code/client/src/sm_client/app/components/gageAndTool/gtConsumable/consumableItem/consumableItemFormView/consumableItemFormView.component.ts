@@ -23,7 +23,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'consumable-item-form-view',
-    templateUrl: './consumableItemFormView.html'
+    templateUrl: './consumableItemFormView.html',
+    standalone: false
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemFormViewService: ConsumableItemFormViewService;

@@ -15,9 +15,10 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'supplier-status-query',
-	templateUrl: './supplierStatusQuery.html'
-  })
+    selector: 'supplier-status-query',
+    templateUrl: './supplierStatusQuery.html',
+    standalone: false
+})
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;
     angularDataService: AngularDataService;

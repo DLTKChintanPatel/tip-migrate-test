@@ -17,9 +17,10 @@ import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/co
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
 @Component({
-	selector: 'defect-location-to-defect-relation-query',
-	templateUrl: './defectLocationToDefectRelationQuery.html'
-  })
+    selector: 'defect-location-to-defect-relation-query',
+    templateUrl: './defectLocationToDefectRelationQuery.html',
+    standalone: false
+})
 export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService;
     angularDataService: AngularDataService;

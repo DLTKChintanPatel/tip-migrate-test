@@ -25,8 +25,9 @@ import { FindFormNCRequestDTO } from '../../../../common/dataservice/dto/findFor
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
-  selector: 'tip-nonconformance-find-form',
-  templateUrl: './nonconformanceFindform.html'
+    selector: 'tip-nonconformance-find-form',
+    templateUrl: './nonconformanceFindform.html',
+    standalone: false
 })
 
 export class NonconformanceFindFormComponent implements OnInit {

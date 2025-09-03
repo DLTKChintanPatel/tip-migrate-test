@@ -14,9 +14,10 @@ import {ChangePriorityUpdateRequestDTO} from "../../../common/dataservice/dto/ch
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'change-priority',
-    templateUrl: './changePriority.html'
-  })
+    selector: 'change-priority',
+    templateUrl: './changePriority.html',
+    standalone: false
+})
 export class ChangePriority extends BaseComponentController implements OnInit, OnDestroy{
     changePriorityService: ChangePriorityService;
     angularDataService: AngularDataService;

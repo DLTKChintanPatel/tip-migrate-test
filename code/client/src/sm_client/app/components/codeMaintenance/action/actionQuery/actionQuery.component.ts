@@ -15,9 +15,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-	selector: 'action-query',
-	templateUrl: './actionQuery.html'
-  })
+    selector: 'action-query',
+    templateUrl: './actionQuery.html',
+    standalone: false
+})
 export class ActionQuery extends BaseComponentController implements OnInit, OnDestroy {
     actionQueryService: ActionQueryService;
     angularDataService: AngularDataService;

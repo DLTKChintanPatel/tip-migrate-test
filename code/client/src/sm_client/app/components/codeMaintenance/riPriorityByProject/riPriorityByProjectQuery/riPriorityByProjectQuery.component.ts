@@ -18,9 +18,10 @@ import { ProjectFindFormComponent } from '../../../common/findFormAngular/projec
 
 
 @Component({
-	selector: 'ri-priority-by-project-query',
-	templateUrl: './riPriorityByProjectQuery.html'
-  })
+    selector: 'ri-priority-by-project-query',
+    templateUrl: './riPriorityByProjectQuery.html',
+    standalone: false
+})
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
     angularDataService: AngularDataService;

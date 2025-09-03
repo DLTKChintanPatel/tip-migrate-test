@@ -9,8 +9,9 @@ import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 
 @Component({
-  selector: 'tip-popup-ui-elements',
-  templateUrl: './tip-popup-ui-elements.html'
+    selector: 'tip-popup-ui-elements',
+    templateUrl: './tip-popup-ui-elements.html',
+    standalone: false
 })
 
 export class TipPopupUiElements implements AfterViewInit {
@@ -43,7 +44,7 @@ export class TipPopupUiElements implements AfterViewInit {
         return typeof value === 'string' || value instanceof String;
     }
 
-    getDropDownList(): TipQaDropDownSelectOptions[]{
+    getDropDownList(): TipQaDropDownSelectOptions[] | any{
         return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
     }
 

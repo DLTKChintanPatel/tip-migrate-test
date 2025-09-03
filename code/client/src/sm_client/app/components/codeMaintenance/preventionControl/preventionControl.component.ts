@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import $log from 'hlog';
 
 @Component({
-	selector: 'prevention-control',
-    templateUrl: './preventionControl.html'
-  })
+    selector: 'prevention-control',
+    templateUrl: './preventionControl.html',
+    standalone: false
+})
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
     preventionControlService: PreventionControlService;
     angularDataService: AngularDataService;

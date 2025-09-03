@@ -20,6 +20,7 @@ import { AcSecurityGroupAmTypeRelService } from './acSecurityGroupAmTypeRel.serv
 @Component({
     selector: 'ac-security-group-am-type-rel',
     templateUrl: './acSecurityGroupAmTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

@@ -12,9 +12,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
-	selector: 'clause-to-common-crit',
-    templateUrl: './clauseToCommonCrit.html'
-  })
+    selector: 'clause-to-common-crit',
+    templateUrl: './clauseToCommonCrit.html',
+    standalone: false
+})
 export class ClauseToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     clauseToCommonCritService: ClauseToCommonCritService;
     angularDataService: AngularDataService;

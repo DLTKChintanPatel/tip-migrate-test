@@ -20,9 +20,10 @@ import { ContractToProgramRelationCommonController } from '../contractToProgramR
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
 
 @Component({
-	selector: 'contract-to-program-relation-list',
-	templateUrl: './contractToProgramRelationList.html'
-  })
+    selector: 'contract-to-program-relation-list',
+    templateUrl: './contractToProgramRelationList.html',
+    standalone: false
+})
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToProgramRelationListService: ContractToProgramRelationListService;
     domain: ContractToProgramRelationDomain;

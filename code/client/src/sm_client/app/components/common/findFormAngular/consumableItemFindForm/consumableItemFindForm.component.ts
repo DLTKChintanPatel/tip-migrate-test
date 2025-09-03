@@ -11,8 +11,9 @@ import { GtConsumablesListRequestDTO } from "../../../../common/dataservice/dto/
 import { GtConsumables } from "../../../../common/dataservice/domain/gtConsumables.model";
 
 @Component({
-  selector: 'tip-consumable-item-find-form',
-  templateUrl: './consumableItemFindForm.html'
+    selector: 'tip-consumable-item-find-form',
+    templateUrl: './consumableItemFindForm.html',
+    standalone: false
 })
 
 export class ConsumableItemFindFormComponent implements OnInit {

@@ -14,8 +14,9 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
-  selector: 'tip-contract-find-form',
-  templateUrl: './contractFindForm.html'
+    selector: 'tip-contract-find-form',
+    templateUrl: './contractFindForm.html',
+    standalone: false
 })
 
 export class ContractFindFormComponent implements AfterViewInit {

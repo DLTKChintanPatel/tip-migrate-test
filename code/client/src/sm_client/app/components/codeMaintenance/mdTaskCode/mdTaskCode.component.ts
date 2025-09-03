@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 
 @Component({
-	selector: 'md-task-code',
-    templateUrl: './mdTaskCode.html'
-  })
+    selector: 'md-task-code',
+    templateUrl: './mdTaskCode.html',
+    standalone: false
+})
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
     mdTaskCodeService: MdTaskCodeService;
     angularDataService: AngularDataService;

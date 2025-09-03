@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import {RskPotAreaOfImpact} from "../../../../common/dataservice/domain/rskPotAreaOfImpact.model";
 
 @Component({
-	selector: 'potential-areas-of-impact-list',
-	templateUrl: './potentialAreasOfImpactList.html'
-  })
+    selector: 'potential-areas-of-impact-list',
+    templateUrl: './potentialAreasOfImpactList.html',
+    standalone: false
+})
 export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     potentialAreasOfImpactListService: PotentialAreasOfImpactListService;
     domain: PotentialAreasOfImpactDomain;

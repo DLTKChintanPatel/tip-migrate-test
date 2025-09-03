@@ -19,9 +19,10 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
-	selector: 'apq-type',
-    templateUrl: './apqType.html'
-  })
+    selector: 'apq-type',
+    templateUrl: './apqType.html',
+    standalone: false
+})
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;
     apqTypeDomain: ApqTypeDomain;

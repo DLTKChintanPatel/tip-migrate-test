@@ -10,6 +10,7 @@ import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomation
 @Component({
     selector: 'business-unit-automation-interface',
     templateUrl: './businessUnitAutomationInterface.html',
+    standalone: false
 })
 export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

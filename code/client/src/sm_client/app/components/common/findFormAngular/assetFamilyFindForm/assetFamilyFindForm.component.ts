@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
 
 @Component({
-  selector: 'tip-asset-family-find-form',
-  templateUrl: './assetFamilyFindForm.html'
+    selector: 'tip-asset-family-find-form',
+    templateUrl: './assetFamilyFindForm.html',
+    standalone: false
 })
 
 export class AssetFamilyFindFormComponent implements OnInit {

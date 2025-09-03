@@ -16,7 +16,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 
 @Component({
     selector: 'tm-training-type-form-view',
-    templateUrl: './tmTrainingTypeFormView.html'
+    templateUrl: './tmTrainingTypeFormView.html',
+    standalone: false
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;

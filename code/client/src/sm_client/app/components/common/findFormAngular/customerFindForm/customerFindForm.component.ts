@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/FindFormCustomerResponseDTO.model';
 
 @Component({
-  selector: 'tip-customer-find-form',
-  templateUrl: './customerFindForm.html'
+    selector: 'tip-customer-find-form',
+    templateUrl: './customerFindForm.html',
+    standalone: false
 })
 
 export class CustomerFindFormComponent implements OnInit {

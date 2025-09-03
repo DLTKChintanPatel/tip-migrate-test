@@ -31,7 +31,8 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils"
 
 @Component({
     selector: 'item-master-control',
-    templateUrl: './itemMasterControl.html'
+    templateUrl: './itemMasterControl.html',
+    standalone: false
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;

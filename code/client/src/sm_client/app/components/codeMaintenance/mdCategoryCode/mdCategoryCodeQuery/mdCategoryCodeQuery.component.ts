@@ -11,9 +11,10 @@ import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-	selector: 'mdcategory-code-query',
-	templateUrl: './mdCategoryCodeQuery.html'
-  })
+    selector: 'mdcategory-code-query',
+    templateUrl: './mdCategoryCodeQuery.html',
+    standalone: false
+})
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
     angularDataService: AngularDataService;

@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
     selector: 'manufacturer-site-form-view',
-    templateUrl: './manufacturerSiteFormView.html'
+    templateUrl: './manufacturerSiteFormView.html',
+    standalone: false
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteFormViewService: ManufacturerSiteFormViewService;

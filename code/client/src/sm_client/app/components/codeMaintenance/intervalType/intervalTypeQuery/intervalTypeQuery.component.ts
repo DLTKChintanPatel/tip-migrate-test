@@ -15,9 +15,10 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import $log from 'hlog'
 
 @Component({
-	selector: 'interval-type-query',
-	templateUrl: './intervalTypeQuery.html'
-  })
+    selector: 'interval-type-query',
+    templateUrl: './intervalTypeQuery.html',
+    standalone: false
+})
 export class IntervalTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeQueryService: IntervalTypeQueryService;
     angularDataService: AngularDataService;

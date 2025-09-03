@@ -18,6 +18,7 @@ import { AcSecurityGroupFmeTypeRelService } from './acSecurityGroupFmETypeRel.se
 @Component({
     selector: 'ac-security-group-fme-type-rel',
     templateUrl: './acSecurityGroupFmETypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService;

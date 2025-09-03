@@ -24,7 +24,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'rsk-action-history',
-    templateUrl: './rskActionHistory.html'
+    templateUrl: './rskActionHistory.html',
+    standalone: false
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

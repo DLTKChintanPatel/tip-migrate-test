@@ -1,7 +1,8 @@
 import { Directive, ElementRef, HostListener, Renderer2 } from '@angular/core';
 
 @Directive({
-  selector: '[trimCommaSeparatedString]'
+    selector: '[trimCommaSeparatedString]',
+    standalone: false
 })
 export class TrimCommaSeparatedDirective {
 

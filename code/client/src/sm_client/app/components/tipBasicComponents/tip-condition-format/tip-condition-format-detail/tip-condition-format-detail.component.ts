@@ -22,8 +22,9 @@ import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
-  selector: 'tip-condition-format-detail',
-  templateUrl: './tip-condition-format-detail.html'
+    selector: 'tip-condition-format-detail',
+    templateUrl: './tip-condition-format-detail.html',
+    standalone: false
 })
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";

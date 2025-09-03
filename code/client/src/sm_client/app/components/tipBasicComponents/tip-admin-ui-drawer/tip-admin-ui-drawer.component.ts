@@ -5,9 +5,10 @@ import { TipUiSortableOptions } from '../tip-ui-sortable/tip-ui-sortable.compone
 export type HandleClickedEvent = { "showPanel": boolean }
 
 @Component({
-  selector: 'tip-admin-ui-drawer',
-  templateUrl: './tip-admin-ui-drawer.component.html',
-  styleUrls: ['./tip-admin-ui-drawer.component.scss']
+    selector: 'tip-admin-ui-drawer',
+    templateUrl: './tip-admin-ui-drawer.component.html',
+    styleUrls: ['./tip-admin-ui-drawer.component.scss'],
+    standalone: false
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];

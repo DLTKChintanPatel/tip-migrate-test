@@ -10,9 +10,10 @@ import { AssetCategoryService } from './assetCategory.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-category',
-    templateUrl: './assetCategory.html'
-  })
+    selector: 'asset-category',
+    templateUrl: './assetCategory.html',
+    standalone: false
+})
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

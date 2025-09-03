@@ -12,9 +12,10 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
-	selector: 'view-dpm-results',
-    templateUrl: './viewDpmResults.html'
-  })
+    selector: 'view-dpm-results',
+    templateUrl: './viewDpmResults.html',
+    standalone: false
+})
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;
     angularDataService: AngularDataService;

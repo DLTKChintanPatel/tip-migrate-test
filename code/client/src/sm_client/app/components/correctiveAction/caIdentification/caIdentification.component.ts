@@ -90,8 +90,9 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 }
 
 @Component({
-	selector: 'ca-identification',
-	templateUrl: './caIdentification.html',
+    selector: 'ca-identification',
+    templateUrl: './caIdentification.html',
+    standalone: false
 })
 export class CaIdentificationComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

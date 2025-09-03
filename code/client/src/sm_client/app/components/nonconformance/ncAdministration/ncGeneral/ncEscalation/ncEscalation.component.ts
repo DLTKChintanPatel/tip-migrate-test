@@ -10,9 +10,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'nc-escalation',
-    templateUrl: './ncEscalation.html'
-  })
+    selector: 'nc-escalation',
+    templateUrl: './ncEscalation.html',
+    standalone: false
+})
 export class NcEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

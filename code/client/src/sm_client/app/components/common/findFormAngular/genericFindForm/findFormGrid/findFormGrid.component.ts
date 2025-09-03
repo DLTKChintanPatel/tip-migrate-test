@@ -6,8 +6,9 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { FindFormService } from '../findForm.service';
 
 @Component({
-	selector: 'find-form-grid',
-	templateUrl: './findFormGrid.html'
+    selector: 'find-form-grid',
+    templateUrl: './findFormGrid.html',
+    standalone: false
 })
 export class FindFormGridComponent implements AfterViewInit {
     @Input() lang: any;

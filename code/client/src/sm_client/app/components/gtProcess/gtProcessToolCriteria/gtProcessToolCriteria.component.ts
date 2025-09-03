@@ -47,9 +47,10 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 
 @Component({
-	selector: 'gt-process-query',
-	templateUrl: './gtProcessToolCriteria.html'
-  })
+    selector: 'gt-process-query',
+    templateUrl: './gtProcessToolCriteria.html',
+    standalone: false
+})
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
     angularDataService: AngularDataService;

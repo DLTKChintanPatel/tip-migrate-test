@@ -24,9 +24,10 @@ import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCr
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 @Component({
-	selector: 'ri-maintenance',
-	templateUrl: './riMaintenance.html'
-  })
+    selector: 'ri-maintenance',
+    templateUrl: './riMaintenance.html',
+    standalone: false
+})
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
     riMaintenanceService: ReceivingMaintenanceService;

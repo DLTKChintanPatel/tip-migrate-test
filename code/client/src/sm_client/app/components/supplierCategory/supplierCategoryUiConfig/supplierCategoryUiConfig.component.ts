@@ -6,9 +6,10 @@ import { SupplierCategoryService } from "../supplierCategory.service";
 import { SupplierCategoryCommonController } from "../supplierCategoryCommon.controller";
 
 @Component({
-	selector: 'supplier-category-ui-config',
-    templateUrl: './supplierCategoryUiConfig.html'
-  })
+    selector: 'supplier-category-ui-config',
+    templateUrl: './supplierCategoryUiConfig.html',
+    standalone: false
+})
 export class SupplierCategoryUiConfigComponent extends SupplierCategoryCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(supplierCategoryService: SupplierCategoryService, supplierCategoryDomain: SupplierCategoryDomain, 

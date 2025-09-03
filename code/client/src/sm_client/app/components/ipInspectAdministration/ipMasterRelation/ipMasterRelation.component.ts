@@ -18,9 +18,10 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
-	selector: 'ip-master-relation',
-    templateUrl: './ipMasterRelation.html'
-  })
+    selector: 'ip-master-relation',
+    templateUrl: './ipMasterRelation.html',
+    standalone: false
+})
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
     ipMasterRelationService: IpMasterRelationService;
     angularDataService: AngularDataService;

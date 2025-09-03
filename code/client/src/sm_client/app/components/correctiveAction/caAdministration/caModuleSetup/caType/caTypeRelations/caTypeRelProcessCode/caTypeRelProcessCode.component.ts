@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'ca-type-rel-process-code',
-    templateUrl: './catypeRelProcessCode.html'
+    templateUrl: './catypeRelProcessCode.html',
+    standalone: false
 })
 export class CaTypeRelProcessCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeProcessCdRelDTO, CaTypeDomain, CaTypeRelProcessCodeService> {

@@ -25,8 +25,9 @@ import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrde
 
 
 @Component({
-  selector: 'tip-sfe-clock',
-  templateUrl: './tipSfeClock.html'
+    selector: 'tip-sfe-clock',
+    templateUrl: './tipSfeClock.html',
+    standalone: false
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;  // vari 

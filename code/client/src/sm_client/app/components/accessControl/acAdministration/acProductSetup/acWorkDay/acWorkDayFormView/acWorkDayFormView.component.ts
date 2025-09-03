@@ -17,7 +17,8 @@ import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/work
 
 @Component({
     selector: 'ac-work-day-form-view',
-    templateUrl: './acWorkDayFormView.html'
+    templateUrl: './acWorkDayFormView.html',
+    standalone: false
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayFormViewService: AcWorkDayFormViewService;

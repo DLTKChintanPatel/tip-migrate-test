@@ -23,9 +23,10 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-	selector: 'operation-code-defect-relation',
-    templateUrl: './operationCodeDefectRelation.html'
-  })
+    selector: 'operation-code-defect-relation',
+    templateUrl: './operationCodeDefectRelation.html',
+    standalone: false
+})
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeDefectRelationService: OperationCodeDefectRelationService;
     domain: OperationCodeDomain;

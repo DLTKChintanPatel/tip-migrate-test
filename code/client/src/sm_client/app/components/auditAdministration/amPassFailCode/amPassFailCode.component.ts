@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import $log from 'hlog';
 
 @Component({
-	selector: 'am-pass-fail-code',
-    templateUrl: './amPassFailCode.html'
-  })
+    selector: 'am-pass-fail-code',
+    templateUrl: './amPassFailCode.html',
+    standalone: false
+})
 export class AmPassFailCode extends BaseComponentController implements OnInit, OnDestroy{
     amPassFailCodeService: AmPassFailCodeService;
     angularDataService: AngularDataService;

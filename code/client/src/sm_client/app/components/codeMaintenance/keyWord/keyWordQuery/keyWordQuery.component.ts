@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {KeywordRequestDTO} from "../../../../common/dataservice/dto/keywordRequestDTO.model";
 
 @Component({
-	selector: 'key-word-query',
-	templateUrl: './keyWordQuery.html'
-  })
+    selector: 'key-word-query',
+    templateUrl: './keyWordQuery.html',
+    standalone: false
+})
 export class KeyWordQuery extends BaseComponentController implements OnInit, OnDestroy {
     keyWordQueryService: KeyWordQueryService;
     angularDataService: AngularDataService;

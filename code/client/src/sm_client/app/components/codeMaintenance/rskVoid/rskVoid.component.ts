@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'rsk-void',
-    templateUrl: './rskVoid.html'
-  })
+    selector: 'rsk-void',
+    templateUrl: './rskVoid.html',
+    standalone: false
+})
 export class RskVoid extends BaseComponentController implements OnInit, OnDestroy{
     rskVoidService: RskVoidService;
     angularDataService: AngularDataService;

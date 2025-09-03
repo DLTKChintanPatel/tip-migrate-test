@@ -20,6 +20,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 @Component({
     selector: 'md-routing-route',
     templateUrl: './mdRoutingRoute.html',
+    standalone: false
 })
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;

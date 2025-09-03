@@ -34,7 +34,8 @@ import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransa
 
 @Component({
     selector: 'ri-initiation-modal',
-    templateUrl: './RIInitiation.html'
+    templateUrl: './RIInitiation.html',
+    standalone: false
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;

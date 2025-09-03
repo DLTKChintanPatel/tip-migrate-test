@@ -17,7 +17,8 @@ import { AmEscalationDTO } from 'src/sm_client/app/common/dataservice/dto/amEsca
 
 @Component({
     selector: 'am-escalation-form-view',
-    templateUrl: './amEscalationFormView.html'
+    templateUrl: './amEscalationFormView.html',
+    standalone: false
 })
 export class AmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationFormViewService: AmEscalationFormViewService;

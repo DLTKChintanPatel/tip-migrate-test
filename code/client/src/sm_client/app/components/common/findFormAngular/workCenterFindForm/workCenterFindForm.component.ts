@@ -11,8 +11,9 @@ import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCe
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
-  selector: 'tip-work-center-find-form',
-  templateUrl: './workCenterFindForm.html'
+    selector: 'tip-work-center-find-form',
+    templateUrl: './workCenterFindForm.html',
+    standalone: false
 })
 
 export class WorkCenterFindFormComponent implements OnInit {

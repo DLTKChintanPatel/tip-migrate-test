@@ -25,9 +25,10 @@ import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
 
 
 @Component({
-	selector: 'ip-common-criteria-query',
-    templateUrl: './ipCommonCriteriaQuery.html'
-  })
+    selector: 'ip-common-criteria-query',
+    templateUrl: './ipCommonCriteriaQuery.html',
+    standalone: false
+})
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     skillLevelMRUValues: string[];

@@ -10,9 +10,10 @@ import { PartGroupToCommonCritDomain } from './amPartGroupToCommonRelation.domai
 import { PartGroupToCommonCritService } from './amPartGroupToCommonRelation.service';
 
 @Component({
-	selector: 'part-group-to-common-crit',
-    templateUrl: './amPartGroupToCommonRelation.html'
-  })
+    selector: 'part-group-to-common-crit',
+    templateUrl: './amPartGroupToCommonRelation.html',
+    standalone: false
+})
 export class PartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     partGroupToCommonCritService: PartGroupToCommonCritService;
     angularDataService: AngularDataService;

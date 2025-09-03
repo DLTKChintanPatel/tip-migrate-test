@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'tm-survey-follow-up-freq-query',
-	templateUrl: './tmSurveyFollowUpFreqQuery.html'
-  })
+    selector: 'tm-survey-follow-up-freq-query',
+    templateUrl: './tmSurveyFollowUpFreqQuery.html',
+    standalone: false
+})
 export class TmSurveyFollowUpFreqQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService;
     angularDataService: AngularDataService;

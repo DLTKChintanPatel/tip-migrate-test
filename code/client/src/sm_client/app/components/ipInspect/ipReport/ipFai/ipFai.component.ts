@@ -14,8 +14,9 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { IpFaiService } from './ipFai.service';
 
 @Component({
-  selector: 'ip-fai',
-  templateUrl: './ipFai.html'
+    selector: 'ip-fai',
+    templateUrl: './ipFai.html',
+    standalone: false
 })
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

@@ -13,9 +13,10 @@ import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'change-disposition-list',
-	templateUrl: './changeDispositionList.html'
-  })
+    selector: 'change-disposition-list',
+    templateUrl: './changeDispositionList.html',
+    standalone: false
+})
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeDispositionListService: ChangeDispositionListService;
     domain: ChangeDispositionDomain;

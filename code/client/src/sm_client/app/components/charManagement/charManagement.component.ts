@@ -22,9 +22,10 @@ import { isNullOrEmptyString } from '../../utils/objectUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'char-management',
-    templateUrl: './charManagement.html'
-  })
+    selector: 'char-management',
+    templateUrl: './charManagement.html',
+    standalone: false
+})
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
     charManagementService: CharManagementService;

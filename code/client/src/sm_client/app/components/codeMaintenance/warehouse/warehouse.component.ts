@@ -14,6 +14,7 @@ import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types"
 @Component({
     selector: 'warehouse',
     templateUrl: './warehouse.html',
+    standalone: false
 })
 
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{

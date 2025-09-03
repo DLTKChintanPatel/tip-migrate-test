@@ -19,6 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 @Component({
     selector: 'manufacturer-list',
     templateUrl: './manufacturerList.html',
+    standalone: false
 })
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {

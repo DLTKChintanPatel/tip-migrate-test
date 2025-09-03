@@ -11,6 +11,7 @@ import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInte
 @Component({
     selector: 'business-unit-outbound-interface',
     templateUrl: './businessUnitOutboundInterface.html',
+    standalone: false
 })
 export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

@@ -16,8 +16,9 @@ import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riF
 import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
-    selector: 'ri-master-relation-first-receipt', 
-    templateUrl: './riMasterRelationFirstReceipt.html'
+    selector: 'ri-master-relation-first-receipt',
+    templateUrl: './riMasterRelationFirstReceipt.html',
+    standalone: false
 })
 export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

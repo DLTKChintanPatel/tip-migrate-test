@@ -6,9 +6,10 @@ import { CmTypeService } from "../cmType.svc";
 import { CmTypeCommonController } from "../cmTypeCommon.controller";
 
 @Component({
-	selector: 'apq-type-ui-config',
-    templateUrl: './uiConfig.html'
-  })
+    selector: 'apq-type-ui-config',
+    templateUrl: './uiConfig.html',
+    standalone: false
+})
 export class CmTypeUiConfig extends CmTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(cmTypeService: CmTypeService, cmTypeDomain: CmTypeDomain, 

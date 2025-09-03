@@ -13,7 +13,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
     selector: 'change-disposition-form-view',
-    templateUrl: './changeDispositionFormView.html'
+    templateUrl: './changeDispositionFormView.html',
+    standalone: false
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

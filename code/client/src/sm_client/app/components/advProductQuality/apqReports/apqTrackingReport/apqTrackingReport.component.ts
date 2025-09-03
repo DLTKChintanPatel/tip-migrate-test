@@ -64,6 +64,7 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 @Component({
     selector: 'apq-tracking-report',
     templateUrl: './apqTrackingReport.html',
+    standalone: false
 })
 
 export class ApqTrackingReport extends ApqReportsCommonController implements OnInit, OnDestroy{

@@ -11,9 +11,10 @@ import  ApqTypeCommonController from '../../apqTypeCommonController';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 
 @Component({
-	selector: 'apq-escalation',
-	templateUrl: './apqEscalation.html'
-  })
+    selector: 'apq-escalation',
+    templateUrl: './apqEscalation.html',
+    standalone: false
+})
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;
     apqTypeService: ApqTypeService;

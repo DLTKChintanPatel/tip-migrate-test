@@ -20,7 +20,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'apq-type-rel-process-report',
-    templateUrl: './apqTypeRelProcessReport.html'
+    templateUrl: './apqTypeRelProcessReport.html',
+    standalone: false
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {

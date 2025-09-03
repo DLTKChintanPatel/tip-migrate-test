@@ -22,7 +22,8 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 
 @Component({
     selector: 'source-identification',
-	templateUrl: './sourceIdentification.html'
+    templateUrl: './sourceIdentification.html',
+    standalone: false
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     fromState: string;

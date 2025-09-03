@@ -29,7 +29,8 @@ export type TcEventHistoryDTO = {
 
 @Component({
     selector: 'tc-manage-indenture-event-history',
-    templateUrl: './tcManageIndentureEventHistory.html'
+    templateUrl: './tcManageIndentureEventHistory.html',
+    standalone: false
 })
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -23,8 +23,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-  selector: 'crit-asset-usage-entry',
-  templateUrl: './critAssetUsageEntry.component.html',
+    selector: 'crit-asset-usage-entry',
+    templateUrl: './critAssetUsageEntry.component.html',
+    standalone: false
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: any;

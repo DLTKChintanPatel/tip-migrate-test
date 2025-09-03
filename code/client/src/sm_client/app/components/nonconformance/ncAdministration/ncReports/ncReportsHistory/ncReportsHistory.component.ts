@@ -36,9 +36,10 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'nc-reports-history',
-    templateUrl: './ncReportsHistory.html'
-  })
+    selector: 'nc-reports-history',
+    templateUrl: './ncReportsHistory.html',
+    standalone: false
+})
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsHistoryService: NcReportsHistoryService;
     angularDataService: AngularDataService;

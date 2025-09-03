@@ -49,7 +49,8 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'audit-process',
-    templateUrl: './auditProcess.html'
+    templateUrl: './auditProcess.html',
+    standalone: false
 })
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;

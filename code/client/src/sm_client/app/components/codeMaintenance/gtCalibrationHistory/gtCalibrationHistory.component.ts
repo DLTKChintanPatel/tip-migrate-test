@@ -22,9 +22,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'gt-calibration-history',
-    templateUrl: './gtCalibrationHistory.html'
-  })
+    selector: 'gt-calibration-history',
+    templateUrl: './gtCalibrationHistory.html',
+    standalone: false
+})
 export class GtCalibrationHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {
         locationCode?: boolean;

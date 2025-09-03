@@ -19,9 +19,10 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 
 
 @Component({
-	selector: 'project-to-ncr-approval-relation-query',
-	templateUrl: './projectToNcrApprovalRelationQuery.html'
-  })
+    selector: 'project-to-ncr-approval-relation-query',
+    templateUrl: './projectToNcrApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService;
     angularDataService: AngularDataService;

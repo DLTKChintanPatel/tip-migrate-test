@@ -34,7 +34,8 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dat
 
 @Component({
     selector: 'fai-inspect',
-	templateUrl: './faiInspect.html'
+    templateUrl: './faiInspect.html',
+    standalone: false
 })
 
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {

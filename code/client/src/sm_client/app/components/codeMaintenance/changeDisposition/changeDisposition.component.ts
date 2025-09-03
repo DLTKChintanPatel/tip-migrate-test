@@ -11,9 +11,10 @@ import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'change-disposition',
-    templateUrl: './changeDisposition.html'
-  })
+    selector: 'change-disposition',
+    templateUrl: './changeDisposition.html',
+    standalone: false
+})
 export class ChangeDisposition extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

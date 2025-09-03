@@ -17,9 +17,10 @@ import {SnLogEventSummaryDTO} from "../../../common/dataservice/domain/snLogEven
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
-	selector: 'log-events-list',
-	templateUrl: './logEventsList.html'
-  })
+    selector: 'log-events-list',
+    templateUrl: './logEventsList.html',
+    standalone: false
+})
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
 

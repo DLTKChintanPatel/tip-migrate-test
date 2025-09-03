@@ -28,9 +28,10 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-	selector: 'operation-code-skill-level-relation',
-    templateUrl: './operationCodeSkillLevelRelation.html'
-  })
+    selector: 'operation-code-skill-level-relation',
+    templateUrl: './operationCodeSkillLevelRelation.html',
+    standalone: false
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService; 

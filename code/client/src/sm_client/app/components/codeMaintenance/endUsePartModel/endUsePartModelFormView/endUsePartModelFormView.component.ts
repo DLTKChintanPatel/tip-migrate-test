@@ -18,8 +18,9 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 
 @Component({
-	selector: 'end-use-part-model-form-view',
-	templateUrl: './endUsePartModelFormView.html'
+    selector: 'end-use-part-model-form-view',
+    templateUrl: './endUsePartModelFormView.html',
+    standalone: false
 })
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelFormViewService: EndUsePartModelFormViewService;

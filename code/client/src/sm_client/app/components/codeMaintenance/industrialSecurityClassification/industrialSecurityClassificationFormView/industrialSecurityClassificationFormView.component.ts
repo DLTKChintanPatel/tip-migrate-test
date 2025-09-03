@@ -13,7 +13,8 @@ import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/datase
 
 @Component({
     selector: 'industrial-security-classification-form-view',
-    templateUrl: './industrialSecurityClassificationFormView.html'
+    templateUrl: './industrialSecurityClassificationFormView.html',
+    standalone: false
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

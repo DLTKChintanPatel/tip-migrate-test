@@ -9,8 +9,9 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 @Component({
-  selector: 'tip-two-pane-form',
-  templateUrl: './tipTwoPaneForm.html'
+    selector: 'tip-two-pane-form',
+    templateUrl: './tipTwoPaneForm.html',
+    standalone: false
 })
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;

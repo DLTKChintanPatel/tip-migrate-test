@@ -18,9 +18,10 @@ import {
 import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
-	selector: 'fme-process-report-type-introduction',
-	templateUrl: './fmeProcessReportTypeIntroduction.html'
-  })
+    selector: 'fme-process-report-type-introduction',
+    templateUrl: './fmeProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'ca-type-rel-factory-code',
-    templateUrl: './catypeRelFactoryCode.html'
+    templateUrl: './catypeRelFactoryCode.html',
+    standalone: false
 })
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeFactoryCdRelDTO, CaTypeDomain, CaTypeRelFactoryCodeService> {

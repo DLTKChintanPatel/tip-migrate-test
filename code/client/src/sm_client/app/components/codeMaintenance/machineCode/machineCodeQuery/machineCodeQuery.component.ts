@@ -17,6 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 @Component({
     selector: 'machine-code-query',
     templateUrl: './machineCodeQuery.html',
+    standalone: false
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{

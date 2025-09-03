@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'dm-void-document',
-    templateUrl: './dmVoidDocument.html'
-  })
+    selector: 'dm-void-document',
+    templateUrl: './dmVoidDocument.html',
+    standalone: false
+})
 export class DmVoidDocument extends BaseComponentController implements OnInit, OnDestroy{
     dmVoidDocumentService: DmVoidDocumentService;
     angularDataService: AngularDataService;

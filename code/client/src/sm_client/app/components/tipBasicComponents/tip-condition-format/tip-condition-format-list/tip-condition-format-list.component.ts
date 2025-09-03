@@ -10,8 +10,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
-  selector: 'tip-condition-format-list',
-  templateUrl: './tip-condition-format-list.html'
+    selector: 'tip-condition-format-list',
+    templateUrl: './tip-condition-format-list.html',
+    standalone: false
 })
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;

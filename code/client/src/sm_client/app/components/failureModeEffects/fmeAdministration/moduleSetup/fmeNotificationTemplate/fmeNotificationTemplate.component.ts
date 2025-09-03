@@ -5,7 +5,8 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 
 @Component({
     selector: 'fme-notification-template',
-    templateUrl: './fmeNotificationTemplate.html'
+    templateUrl: './fmeNotificationTemplate.html',
+    standalone: false
 })
 export class FmeNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

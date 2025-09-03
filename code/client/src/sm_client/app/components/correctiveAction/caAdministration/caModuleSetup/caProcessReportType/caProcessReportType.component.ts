@@ -14,9 +14,10 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Component({
-	selector: 'ca-process-report-type',
-    templateUrl: './caProcessReportType.html'
-  })
+    selector: 'ca-process-report-type',
+    templateUrl: './caProcessReportType.html',
+    standalone: false
+})
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService;
     angularDataService: AngularDataService;

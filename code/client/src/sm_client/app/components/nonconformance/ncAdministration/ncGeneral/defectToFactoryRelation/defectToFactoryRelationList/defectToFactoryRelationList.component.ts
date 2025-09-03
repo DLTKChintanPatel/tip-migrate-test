@@ -18,9 +18,10 @@ import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelat
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'defect-to-factory-relation-list',
-	templateUrl: './defectToFactoryRelationList.html'
-  })
+    selector: 'defect-to-factory-relation-list',
+    templateUrl: './defectToFactoryRelationList.html',
+    standalone: false
+})
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectToFactoryRelationListService: DefectToFactoryRelationListService;
     domain: DefectToFactoryRelationDomain;

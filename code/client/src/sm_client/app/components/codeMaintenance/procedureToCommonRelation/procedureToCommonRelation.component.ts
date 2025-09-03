@@ -11,9 +11,10 @@ import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { ProcedureToCommonRelationCommonController } from './procedureToCommonRelationCommon.controller';
 
 @Component({
-	selector: 'procedure-to-common-relation',
-    templateUrl: './procedureToCommonRelation.html'
-  })
+    selector: 'procedure-to-common-relation',
+    templateUrl: './procedureToCommonRelation.html',
+    standalone: false
+})
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     angularDataService: AngularDataService;

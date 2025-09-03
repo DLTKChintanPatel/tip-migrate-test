@@ -14,8 +14,9 @@ import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 @Component({
-	selector: 'tm-personnel-class',
-    templateUrl: './tmPersonnelClass.html'
+    selector: 'tm-personnel-class',
+    templateUrl: './tmPersonnelClass.html',
+    standalone: false
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;

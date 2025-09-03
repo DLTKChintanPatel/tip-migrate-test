@@ -13,9 +13,10 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 's
 import { DefectLocationToDefectRelationCommonController } from './defectLocationToDefectRelationCommon.controller';
 
 @Component({
-	selector: 'defect-location-to-defect-relation',
-    templateUrl: './defectLocationToDefectRelation.html'
-  })
+    selector: 'defect-location-to-defect-relation',
+    templateUrl: './defectLocationToDefectRelation.html',
+    standalone: false
+})
 export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
     angularDataService: AngularDataService;

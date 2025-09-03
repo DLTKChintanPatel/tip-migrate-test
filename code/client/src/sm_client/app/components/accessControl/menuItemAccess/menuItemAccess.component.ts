@@ -11,9 +11,10 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
 @Component({
-	selector: 'menu-item-access',
-    templateUrl: './menuItemAccess.html'
-  })
+    selector: 'menu-item-access',
+    templateUrl: './menuItemAccess.html',
+    standalone: false
+})
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     uiRouter: UIRouter;
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 

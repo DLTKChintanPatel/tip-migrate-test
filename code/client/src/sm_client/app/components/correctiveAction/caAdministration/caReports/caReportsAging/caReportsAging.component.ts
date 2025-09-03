@@ -31,9 +31,10 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 
 @Component({
-	selector: 'ca-reports-aging',
-    templateUrl: './caReportsAging.html'
-  })
+    selector: 'ca-reports-aging',
+    templateUrl: './caReportsAging.html',
+    standalone: false
+})
 export class CaReportsAging extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

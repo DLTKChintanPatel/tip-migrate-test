@@ -27,8 +27,9 @@ export type TipGridDxTemplates = {
 }
 
 @Component({
-	selector: 'tip-grid',
-	templateUrl: './grid.html'
+    selector: 'tip-grid',
+    templateUrl: './grid.html',
+    standalone: false
 })
 export class GridComponent implements OnInit, OnChanges {
 	@Input() results: DxDataGridComponent["dataSource"];

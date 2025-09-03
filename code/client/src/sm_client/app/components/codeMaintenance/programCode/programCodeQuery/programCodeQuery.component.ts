@@ -15,6 +15,7 @@ import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils
 @Component({
     selector: 'program-code-query',
     templateUrl: './programCodeQuery.html',
+    standalone: false
 })
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{

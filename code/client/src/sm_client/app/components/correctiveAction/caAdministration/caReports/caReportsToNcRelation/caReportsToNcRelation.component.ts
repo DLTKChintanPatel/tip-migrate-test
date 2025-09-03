@@ -15,9 +15,10 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToNCRelationRequestDTO.model';
 
 @Component({
-	selector: 'ca-reports-to-nc-relation',
-    templateUrl: './caReportsToNcRelation.html'
-  })
+    selector: 'ca-reports-to-nc-relation',
+    templateUrl: './caReportsToNcRelation.html',
+    standalone: false
+})
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     domain: CaReportsDomain;
     partNumberMRUValues: string[];

@@ -50,7 +50,8 @@ import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'ip-main-ident',
-    templateUrl: './ipMainIdent.html'
+    templateUrl: './ipMainIdent.html',
+    standalone: false
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 

@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
 
 @Component({
-	selector: 'gt-escalation-list',
-	templateUrl: './gtEscalationList.html'
-  })
+    selector: 'gt-escalation-list',
+    templateUrl: './gtEscalationList.html',
+    standalone: false
+})
 export class GtEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     gtEscalationListService: GtEscalationListService;
     domain: GtEscalationDomain;

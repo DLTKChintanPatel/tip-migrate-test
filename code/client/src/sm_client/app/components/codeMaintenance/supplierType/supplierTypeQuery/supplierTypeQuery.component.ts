@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.model";
 
 @Component({
-	selector: 'supplier-type-query',
-	templateUrl: './supplierTypeQuery.html'
-  })
+    selector: 'supplier-type-query',
+    templateUrl: './supplierTypeQuery.html',
+    standalone: false
+})
 export class SupplierTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeQueryService: SupplierTypeQueryService;
     angularDataService: AngularDataService;

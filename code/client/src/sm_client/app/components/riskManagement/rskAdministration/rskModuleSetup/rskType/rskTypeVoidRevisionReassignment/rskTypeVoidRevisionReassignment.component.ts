@@ -8,7 +8,8 @@ import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionRea
 
 @Component({
     selector: 'rsk-type-void-revision-reassignment',
-	templateUrl: './rskTypeVoidRevisionReassignment.html'
+    templateUrl: './rskTypeVoidRevisionReassignment.html',
+    standalone: false
 })
 export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     

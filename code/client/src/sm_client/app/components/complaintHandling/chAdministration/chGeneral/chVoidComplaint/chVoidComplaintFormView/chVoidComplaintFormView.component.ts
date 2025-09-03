@@ -19,7 +19,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'ch-void-complaint-form-view',
-    templateUrl: './chVoidComplaintFormView.html'
+    templateUrl: './chVoidComplaintFormView.html',
+    standalone: false
 })
 export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;

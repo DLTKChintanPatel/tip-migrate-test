@@ -25,7 +25,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './criteriaStatusFormView.html'
+    templateUrl: './criteriaStatusFormView.html',
+    standalone: false
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusFormViewService: CriteriaStatusFormViewService;

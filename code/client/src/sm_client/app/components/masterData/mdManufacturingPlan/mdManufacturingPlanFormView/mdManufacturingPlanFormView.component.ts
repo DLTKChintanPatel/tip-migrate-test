@@ -29,9 +29,10 @@ import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommo
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
-	selector: 'md-manufacturing-plan-form-view',
-    templateUrl: './mdManufacturingPlanFormView.html'
-  })
+    selector: 'md-manufacturing-plan-form-view',
+    templateUrl: './mdManufacturingPlanFormView.html',
+    standalone: false
+})
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;

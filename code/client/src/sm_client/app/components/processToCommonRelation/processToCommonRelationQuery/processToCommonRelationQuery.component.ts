@@ -15,9 +15,10 @@ import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../common/enums-an
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'process-to-common-relation-query',
-	templateUrl: './processToCommonRelationQuery.html'
-  })
+    selector: 'process-to-common-relation-query',
+    templateUrl: './processToCommonRelationQuery.html',
+    standalone: false
+})
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;

@@ -23,9 +23,10 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import lodash from 'lodash';
 
 @Component({
-	selector: 'project-list',
-	templateUrl: './projectList.html'
-  })
+    selector: 'project-list',
+    templateUrl: './projectList.html',
+    standalone: false
+})
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;
     projectListGridContainer: string;

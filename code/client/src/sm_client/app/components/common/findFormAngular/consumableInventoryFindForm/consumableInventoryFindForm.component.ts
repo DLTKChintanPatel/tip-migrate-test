@@ -11,8 +11,9 @@ import { GtInventoryListRequestDTO } from "../../../../common/dataservice/dto/gt
 import { GtInventory } from "../../../../common/dataservice/domain/gtInventory.model";
 
 @Component({
-  selector: 'tip-consumable-inventory-find-form',
-  templateUrl: './consumableInventoryFindForm.html'
+    selector: 'tip-consumable-inventory-find-form',
+    templateUrl: './consumableInventoryFindForm.html',
+    standalone: false
 })
 
 export class ConsumableInventoryFindFormComponent implements OnInit {

@@ -20,8 +20,9 @@ import { RiWarningRecipientService } from './riWarningRecipient.service';
 
 @Component({
     selector: 'ri-warning-recipient',
-    templateUrl: './riwarningrecipient.html'
-  })
+    templateUrl: './riwarningrecipient.html',
+    standalone: false
+})
 export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiWarningDomain;
     riWarningRecipientService: RiWarningRecipientService;

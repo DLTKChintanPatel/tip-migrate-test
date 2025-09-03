@@ -54,7 +54,8 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 
 @Component({
     selector: 'traceable-result',
-    templateUrl: './traceableResult.html'
+    templateUrl: './traceableResult.html',
+    standalone: false
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     uidEnabled: boolean;

@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'apq-escalation',
-    templateUrl: './apqEscalation.html'
-  })
+    selector: 'apq-escalation',
+    templateUrl: './apqEscalation.html',
+    standalone: false
+})
 export class ApqEscalation extends BaseComponentController implements OnInit, OnDestroy{
     apqEscalationService: ApqEscalationService;
     angularDataService: AngularDataService;

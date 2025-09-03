@@ -13,7 +13,8 @@ import {IPInspectRecord} from "../../../../common/dataservice/dto/iPInspectRecor
 
 @Component({
     selector: 'tc-manage-indenture-ip',
-    templateUrl: './tcManageIndentureIp.html'
+    templateUrl: './tcManageIndentureIp.html',
+    standalone: false
 })
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

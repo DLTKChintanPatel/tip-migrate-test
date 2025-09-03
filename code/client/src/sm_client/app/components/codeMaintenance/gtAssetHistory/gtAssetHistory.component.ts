@@ -27,9 +27,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'gt-asset-history',
-    templateUrl: './gtAssetHistory.html'
-  })
+    selector: 'gt-asset-history',
+    templateUrl: './gtAssetHistory.html',
+    standalone: false
+})
 export class GtAssetHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {
         supplier?: boolean;

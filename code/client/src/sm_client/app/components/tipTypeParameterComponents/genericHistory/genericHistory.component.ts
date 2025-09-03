@@ -18,9 +18,10 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-	selector: 'generic-history',
-	templateUrl: './genericHistory.html'
-  })
+    selector: 'generic-history',
+    templateUrl: './genericHistory.html',
+    standalone: false
+})
 export class GenericHistory implements AfterViewInit {
     commentAttachmentSetting: TipAttachmentSettings;
     commentString: string;

@@ -11,8 +11,9 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
 
 @Component({
-  selector: 'tip-skill-personnel-find-form',
-  templateUrl: './skillPersonnelFindForm.html'
+    selector: 'tip-skill-personnel-find-form',
+    templateUrl: './skillPersonnelFindForm.html',
+    standalone: false
 })
 
 export class SkillPersonnelFindFormComponent implements OnInit {

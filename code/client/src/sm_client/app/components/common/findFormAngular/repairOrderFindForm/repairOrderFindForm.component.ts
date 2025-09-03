@@ -12,8 +12,9 @@ import { FindFormRepairOrderRequestDTO } from "../../../../common/dataservice/dt
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 
 @Component({
-  selector: 'tip-repair-order-find-form',
-  templateUrl: './repairOrderFindForm.html'
+    selector: 'tip-repair-order-find-form',
+    templateUrl: './repairOrderFindForm.html',
+    standalone: false
 })
 
 export class RepairOrderFindFormComponent implements OnInit {

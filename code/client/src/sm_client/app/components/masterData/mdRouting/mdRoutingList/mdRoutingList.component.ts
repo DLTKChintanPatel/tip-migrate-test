@@ -25,6 +25,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 @Component({
     selector: 'md-routing-list',
     templateUrl: './mdRoutingList.html',
+    standalone: false
 })
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;

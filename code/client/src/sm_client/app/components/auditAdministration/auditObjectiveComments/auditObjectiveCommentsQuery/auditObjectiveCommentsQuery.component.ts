@@ -17,7 +17,8 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'audit-objective-comments-query',
-    templateUrl: './auditObjectiveCommentsQuery.html'
+    templateUrl: './auditObjectiveCommentsQuery.html',
+    standalone: false
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
     auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;

@@ -17,7 +17,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'data-segment-list',
-    templateUrl: './dataSegmentList.html'
+    templateUrl: './dataSegmentList.html',
+    standalone: false
 })
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];

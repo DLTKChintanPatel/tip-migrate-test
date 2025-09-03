@@ -42,8 +42,9 @@ import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 
 @Component({
-	selector: 'ca-task-plan',
-	templateUrl: './caTaskPlan.html',
+    selector: 'ca-task-plan',
+    templateUrl: './caTaskPlan.html',
+    standalone: false
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

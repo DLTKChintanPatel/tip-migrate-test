@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 @Component({
     selector: 'record-lock',
     templateUrl: './recordLock.html',
+    standalone: false
 })
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {

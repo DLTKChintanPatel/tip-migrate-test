@@ -16,9 +16,10 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
 
 @Component({
-	selector: 'rsk-escalation-list',
-	templateUrl: './rskEscalationList.html'
-  })
+    selector: 'rsk-escalation-list',
+    templateUrl: './rskEscalationList.html',
+    standalone: false
+})
 export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskEscalationListService: RskEscalationListService;
     domain: RskEscalationDomain;

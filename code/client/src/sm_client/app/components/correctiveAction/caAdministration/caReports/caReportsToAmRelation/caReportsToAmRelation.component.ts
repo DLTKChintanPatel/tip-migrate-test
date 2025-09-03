@@ -15,9 +15,10 @@ import { CaReportsCommonController } from '../caReportsCommon.controller';
 import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
 
 @Component({
-	selector: 'ca-reports-to-am-relation',
-    templateUrl: './caReportsToAmRelation.html'
-  })
+    selector: 'ca-reports-to-am-relation',
+    templateUrl: './caReportsToAmRelation.html',
+    standalone: false
+})
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

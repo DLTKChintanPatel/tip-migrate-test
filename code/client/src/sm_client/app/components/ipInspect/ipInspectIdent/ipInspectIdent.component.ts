@@ -42,7 +42,8 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
-    templateUrl: './ipInspectIdent.html'
+    templateUrl: './ipInspectIdent.html',
+    standalone: false
 })
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];

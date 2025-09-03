@@ -14,9 +14,10 @@ import { EnvironmentUpdateRequestDTO } from '../../../common/dataservice/dto/env
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'environment',
-    templateUrl: './environment.html'
-  })
+    selector: 'environment',
+    templateUrl: './environment.html',
+    standalone: false
+})
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
     environmentService: EnvironmentService;
     angularDataService: AngularDataService;

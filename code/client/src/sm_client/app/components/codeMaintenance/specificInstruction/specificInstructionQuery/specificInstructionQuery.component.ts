@@ -24,8 +24,9 @@ import { SpecificInstructionListService } from '../specificInstructionList/speci
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
-	selector: 'specific-instruction-query',
-    templateUrl: './specificInstructionQuery.html'
+    selector: 'specific-instruction-query',
+    templateUrl: './specificInstructionQuery.html',
+    standalone: false
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionQueryService: SpecificInstructionQueryService;

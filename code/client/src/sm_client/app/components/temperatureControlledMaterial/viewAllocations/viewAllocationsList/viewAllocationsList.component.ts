@@ -37,9 +37,10 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
-	selector: 'view-allocations-list',
-	templateUrl: './viewAllocationsList.html'
-  })
+    selector: 'view-allocations-list',
+    templateUrl: './viewAllocationsList.html',
+    standalone: false
+})
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
     viewAllocationsListService: ViewAllocationsListService;
     domain: ViewAllocationsDomain;

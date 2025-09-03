@@ -20,9 +20,10 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
-	selector: 'work-instruction-specific-instructions',
-    templateUrl: './workInstructionSpecificInstructions.html'
-  })
+    selector: 'work-instruction-specific-instructions',
+    templateUrl: './workInstructionSpecificInstructions.html',
+    standalone: false
+})
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
     displaySpecInstDetail: boolean;

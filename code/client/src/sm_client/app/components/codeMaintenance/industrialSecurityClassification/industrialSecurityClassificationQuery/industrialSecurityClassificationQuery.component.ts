@@ -12,9 +12,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'industrial-security-classification-query',
-	templateUrl: './industrialSecurityClassificationQuery.html'
-  })
+    selector: 'industrial-security-classification-query',
+    templateUrl: './industrialSecurityClassificationQuery.html',
+    standalone: false
+})
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

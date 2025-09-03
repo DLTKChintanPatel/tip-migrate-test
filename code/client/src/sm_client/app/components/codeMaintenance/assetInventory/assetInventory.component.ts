@@ -11,8 +11,9 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 
 @Component({
-	selector: 'asset-inventory',
-    templateUrl: './assetInventory.html'
+    selector: 'asset-inventory',
+    templateUrl: './assetInventory.html',
+    standalone: false
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{

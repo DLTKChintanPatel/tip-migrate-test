@@ -13,7 +13,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'temperature-controlled-inventory-module',
-    templateUrl: './temperatureControlledInventoryModule.html'
+    templateUrl: './temperatureControlledInventoryModule.html',
+    standalone: false
 })
 export class TemperatureControlledInventoryModuleComponent {
     @Input() lang: any;

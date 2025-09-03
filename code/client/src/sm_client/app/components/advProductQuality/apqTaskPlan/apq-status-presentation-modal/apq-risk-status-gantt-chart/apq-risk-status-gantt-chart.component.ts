@@ -24,7 +24,8 @@ export interface ApqGanttTask extends TipGanttTask {
 
 @Component({
     templateUrl: './apq-risk-status-gantt-chart.component.html',
-    selector: 'apq-risk-status-gantt-chart'
+    selector: 'apq-risk-status-gantt-chart',
+    standalone: false
 })
 export class ApqRiskStatusGanttChartComponent {
     ganttContainer: string;

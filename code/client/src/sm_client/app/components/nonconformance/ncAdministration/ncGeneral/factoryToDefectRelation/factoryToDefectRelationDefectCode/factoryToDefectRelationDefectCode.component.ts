@@ -23,7 +23,8 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 
 @Component({
     selector: 'factory-to-defect-relation-defect-code',
-    templateUrl: './factoryToDefectRelationDefectCode.html'
+    templateUrl: './factoryToDefectRelationDefectCode.html',
+    standalone: false
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;

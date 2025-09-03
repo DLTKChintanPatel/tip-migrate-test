@@ -23,9 +23,10 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 
 @Component({
-	selector: 'specific-criteria-query',
-	templateUrl: './riSpecificCriteriaQuery.html'
-  })
+    selector: 'specific-criteria-query',
+    templateUrl: './riSpecificCriteriaQuery.html',
+    standalone: false
+})
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

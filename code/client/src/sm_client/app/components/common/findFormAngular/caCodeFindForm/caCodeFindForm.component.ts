@@ -12,8 +12,9 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 
 @Component({
-  selector: 'tip-ca-code-find-form',
-  templateUrl: './caCodefindForm.html'
+    selector: 'tip-ca-code-find-form',
+    templateUrl: './caCodefindForm.html',
+    standalone: false
 })
 
 export class CaCodeFindFormComponent implements OnInit {

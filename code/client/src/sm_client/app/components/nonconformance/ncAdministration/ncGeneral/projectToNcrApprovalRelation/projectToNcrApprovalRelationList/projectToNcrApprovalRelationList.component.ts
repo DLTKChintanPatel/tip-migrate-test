@@ -14,9 +14,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
 
 @Component({
-	selector: 'project-to-ncr-approval-relation-list',
-	templateUrl: './projectToNcrApprovalRelationList.html'
-  })
+    selector: 'project-to-ncr-approval-relation-list',
+    templateUrl: './projectToNcrApprovalRelationList.html',
+    standalone: false
+})
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService;
     domain: ProjectToNcrApprovalRelationDomain;

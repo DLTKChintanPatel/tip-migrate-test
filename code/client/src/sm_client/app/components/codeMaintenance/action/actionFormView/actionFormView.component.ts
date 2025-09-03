@@ -14,7 +14,8 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 
 @Component({
     selector: 'action-form-view',
-    templateUrl: './actionFormView.html'
+    templateUrl: './actionFormView.html',
+    standalone: false
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;

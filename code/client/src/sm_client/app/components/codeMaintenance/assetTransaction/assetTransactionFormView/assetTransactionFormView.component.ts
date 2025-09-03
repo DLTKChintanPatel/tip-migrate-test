@@ -21,8 +21,9 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 @Component({
-	selector: 'asset-transaction-form-view',
-    templateUrl: './assetTransactionFormView.html'
+    selector: 'asset-transaction-form-view',
+    templateUrl: './assetTransactionFormView.html',
+    standalone: false
 })
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: StateParams;

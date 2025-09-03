@@ -12,9 +12,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-code-query',
-	templateUrl: './federalSupplyCodeQuery.html'
-  })
+    selector: 'federal-supply-code-query',
+    templateUrl: './federalSupplyCodeQuery.html',
+    standalone: false
+})
 export class FederalSupplyCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

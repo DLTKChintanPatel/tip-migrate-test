@@ -19,9 +19,10 @@ import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'inventory-status-list',
-	templateUrl: './inventoryStatusList.html'
-  })
+    selector: 'inventory-status-list',
+    templateUrl: './inventoryStatusList.html',
+    standalone: false
+})
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;
     domain: InventoryStatusDomain;

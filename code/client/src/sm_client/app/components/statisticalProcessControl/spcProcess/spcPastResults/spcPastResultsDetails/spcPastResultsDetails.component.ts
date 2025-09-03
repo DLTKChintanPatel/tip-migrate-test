@@ -20,6 +20,7 @@ let standaloneController:any = null;
 @Component({
     selector: 'spc-past-results-details',
     templateUrl: './spcPastResultsDetails.html',
+    standalone: false
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
     spcPastResultsDetailsService: SpcPastResultsDetailsService;

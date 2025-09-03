@@ -77,7 +77,8 @@ interface CmProcessingRecord extends ExtendedCmRecord {
 
 @Component({
     selector: 'cm-processing',
-    templateUrl: './cmProcessing.html'
+    templateUrl: './cmProcessing.html',
+    standalone: false
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmProcessingRecord;

@@ -10,9 +10,10 @@ import { TcSessionVariablesService } from "./tcSessionVariables.service";
 
 
 @Component({
-	selector: 'tc-session-variables',
-    templateUrl: './tcSessionVariables.html'
-  })
+    selector: 'tc-session-variables',
+    templateUrl: './tcSessionVariables.html',
+    standalone: false
+})
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 
     localStorage: Storage;

@@ -12,9 +12,10 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-comments',
-    templateUrl: './snParamsComments.html'
-  })
+    selector: 'sn-params-comments',
+    templateUrl: './snParamsComments.html',
+    standalone: false
+})
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     snParamsAttachmentSettings: TipAttachmentSettings;
     snComments: string;

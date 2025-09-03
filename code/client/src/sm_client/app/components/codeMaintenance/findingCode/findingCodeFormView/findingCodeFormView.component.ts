@@ -12,9 +12,10 @@ import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import $log from 'hlog';
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 @Component({
-	selector: 'finding-code-form-view',
-	templateUrl: './findingCodeFormView.html'
-  })
+    selector: 'finding-code-form-view',
+    templateUrl: './findingCodeFormView.html',
+    standalone: false
+})
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;
     angularDataService: AngularDataService;

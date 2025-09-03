@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
 
 @Component({
-	selector: 'ri-priority-by-project-list',
-	templateUrl: './riPriorityByProjectList.html'
-  })
+    selector: 'ri-priority-by-project-list',
+    templateUrl: './riPriorityByProjectList.html',
+    standalone: false
+})
 export class RiPriorityByProjectList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByProjectListService: RiPriorityByProjectListService;
     domain: RiPriorityByProjectDomain;

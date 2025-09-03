@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { AmEscalationDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationDTO.model';
 
 @Component({
-	selector: 'am-escalation-list',
-	templateUrl: './amEscalationList.html'
-  })
+    selector: 'am-escalation-list',
+    templateUrl: './amEscalationList.html',
+    standalone: false
+})
 export class AmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amEscalationListService: AmEscalationListService;
     domain: AmEscalationDomain;

@@ -11,8 +11,9 @@ import { GManufacturingPlan } from "../../../../common/dataservice/domain/gManuf
 import { ManufacturingPlanListRequestDTO } from "../../../../common/dataservice/dto/manufacturingPlanListRequestDTO.model";
 
 @Component({
-  selector: 'tip-mfg-plan-find-form',
-  templateUrl: './mfgPlanFindForm.html'
+    selector: 'tip-mfg-plan-find-form',
+    templateUrl: './mfgPlanFindForm.html',
+    standalone: false
 })
 
 export class MfgPlanFindFormComponent implements OnInit {

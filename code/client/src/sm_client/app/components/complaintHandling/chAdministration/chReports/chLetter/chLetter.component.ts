@@ -15,8 +15,9 @@ import { ChLetterReportRequestDTO } from "src/sm_client/app/common/dataservice/d
 
 
 @Component({
-	selector: 'ch-letter',
-	templateUrl: './chLetter.html'
+    selector: 'ch-letter',
+    templateUrl: './chLetter.html',
+    standalone: false
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 

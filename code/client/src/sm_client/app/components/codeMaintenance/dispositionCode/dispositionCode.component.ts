@@ -10,9 +10,10 @@ import { DispositionCodeService } from './dispositionCode.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'disposition-code',
-    templateUrl: './dispositionCode.html'
-  })
+    selector: 'disposition-code',
+    templateUrl: './dispositionCode.html',
+    standalone: false
+})
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

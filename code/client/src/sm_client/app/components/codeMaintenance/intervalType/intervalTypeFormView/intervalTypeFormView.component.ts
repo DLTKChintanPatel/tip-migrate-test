@@ -14,7 +14,8 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'interval-type-form-view',
-    templateUrl: './intervalTypeFormView.html'
+    templateUrl: './intervalTypeFormView.html',
+    standalone: false
 })
 export class IntervalTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeFormViewService: IntervalTypeFormViewService;

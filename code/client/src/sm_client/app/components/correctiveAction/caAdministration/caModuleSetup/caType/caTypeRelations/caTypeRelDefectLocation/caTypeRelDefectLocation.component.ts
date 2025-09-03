@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'ca-type-rel-defect-location',
-    templateUrl: './catypeRelDefectLocation.html'
+    templateUrl: './catypeRelDefectLocation.html',
+    standalone: false
 })
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeDefectLocRelDTO, CaTypeDomain, CaTypeRelDefectLocationService> {

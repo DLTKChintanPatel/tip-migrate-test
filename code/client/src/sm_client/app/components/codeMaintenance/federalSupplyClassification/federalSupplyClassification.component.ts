@@ -13,9 +13,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-classification',
-    templateUrl: './federalSupplyClassification.html'
-  })
+    selector: 'federal-supply-classification',
+    templateUrl: './federalSupplyClassification.html',
+    standalone: false
+})
 export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
     federalSupplyClassificationService: FederalSupplyClassificationService;
     angularDataService: AngularDataService;

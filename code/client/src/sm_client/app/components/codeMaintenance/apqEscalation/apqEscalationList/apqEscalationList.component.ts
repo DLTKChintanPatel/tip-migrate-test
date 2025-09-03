@@ -17,9 +17,10 @@ import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
-	selector: 'apq-escalation-list',
-	templateUrl: './apqEscalationList.html'
-  })
+    selector: 'apq-escalation-list',
+    templateUrl: './apqEscalationList.html',
+    standalone: false
+})
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;
     domain: ApqEscalationDomain;

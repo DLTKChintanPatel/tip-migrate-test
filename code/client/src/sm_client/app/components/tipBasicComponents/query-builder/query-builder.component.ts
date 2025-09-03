@@ -65,8 +65,9 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 
 @Component({
-  selector: 'tip-query-builder',
-  templateUrl: './query-builder.html'
+    selector: 'tip-query-builder',
+    templateUrl: './query-builder.html',
+    standalone: false
 })
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {

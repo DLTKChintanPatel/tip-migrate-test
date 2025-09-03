@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FindFormGWorkOrderOperationStepsDTO } from '../../../../common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
 @Component({
-  selector: 'tip-work-order-operation-steps-find-form',
-  templateUrl: './workOrderOperationStepsFindForm.html'
+    selector: 'tip-work-order-operation-steps-find-form',
+    templateUrl: './workOrderOperationStepsFindForm.html',
+    standalone: false
 })
 export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	@Input() lang: any;

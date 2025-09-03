@@ -14,9 +14,10 @@ import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto
 import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
 
 @Component({
-	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html'
-  })
+    selector: 'criteria-status-query',
+    templateUrl: './criteriaStatusQuery.html',
+    standalone: false
+})
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
     angularDataService: AngularDataService;

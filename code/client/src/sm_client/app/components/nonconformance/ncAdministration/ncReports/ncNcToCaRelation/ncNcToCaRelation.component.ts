@@ -17,9 +17,10 @@ import { NcToCaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector: 'nc-nc-to-ca-relation',
-    templateUrl: './ncNcToCaRelation.html'
-  })
+    selector: 'nc-nc-to-ca-relation',
+    templateUrl: './ncNcToCaRelation.html',
+    standalone: false
+})
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;
     angularDataService: AngularDataService;

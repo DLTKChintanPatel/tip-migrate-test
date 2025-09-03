@@ -16,9 +16,10 @@ import {CmChangePriority} from "../../../../common/dataservice/domain/cmChangePr
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'change-priority-list',
-	templateUrl: './changePriorityList.html'
-  })
+    selector: 'change-priority-list',
+    templateUrl: './changePriorityList.html',
+    standalone: false
+})
 export class ChangePriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changePriorityListService: ChangePriorityListService;
     domain: ChangePriorityDomain;

@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { SpcMachineListRequestDTO } from "../../../../common/dataservice/dto/spcMachineListRequestDTO.model";
 
 @Component({
-  selector: 'tip-machine-code-find-form',
-  templateUrl: './machineCodeFindForm.html'
+    selector: 'tip-machine-code-find-form',
+    templateUrl: './machineCodeFindForm.html',
+    standalone: false
 })
 
 export class MachineCodeFindFormComponent implements OnInit {

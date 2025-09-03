@@ -15,7 +15,8 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'view-dpm-results-form-view',
-    templateUrl: './viewDpmResultsFormView.html'
+    templateUrl: './viewDpmResultsFormView.html',
+    standalone: false
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;

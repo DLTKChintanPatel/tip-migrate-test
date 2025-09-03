@@ -3,9 +3,10 @@ import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 
 @Component({
-  selector: 'tip-attachment-bar-content',
-  templateUrl: './tip-attachment-bar-content.component.html',
-  styleUrls: ['./tip-attachment-bar-content.component.scss']
+    selector: 'tip-attachment-bar-content',
+    templateUrl: './tip-attachment-bar-content.component.html',
+    styleUrls: ['./tip-attachment-bar-content.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarContentComponent implements OnInit {
   @Input() attachments: ExtendedTipAttachment[];

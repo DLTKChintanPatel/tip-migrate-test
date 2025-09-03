@@ -19,8 +19,9 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 
 @Component({
-	selector: 'appr-reject-list',
-	templateUrl: './apprRejectList.html'
+    selector: 'appr-reject-list',
+    templateUrl: './apprRejectList.html',
+    standalone: false
 })
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 

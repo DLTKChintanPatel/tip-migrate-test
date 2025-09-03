@@ -20,7 +20,8 @@ import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice
 
 @Component({
     selector: 'audit-objective-comments-form-view',
-    templateUrl: './auditObjectiveCommentsFormView.html'
+    templateUrl: './auditObjectiveCommentsFormView.html',
+    standalone: false
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;

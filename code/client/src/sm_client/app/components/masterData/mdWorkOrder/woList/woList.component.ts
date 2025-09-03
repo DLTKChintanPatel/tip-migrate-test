@@ -25,7 +25,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'work-order-list',
-    templateUrl: './woList.html'
+    templateUrl: './woList.html',
+    standalone: false
 })
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    

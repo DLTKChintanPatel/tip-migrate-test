@@ -16,9 +16,10 @@ import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 
 @Component({
-	selector: 'commodity-to-common-crit-list',
-	templateUrl: './riCommodityCodeList.html'
-  })
+    selector: 'commodity-to-common-crit-list',
+    templateUrl: './riCommodityCodeList.html',
+    standalone: false
+})
 export class RiCommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riCommodityCodeListService: RiCommodityCodeListService;
     domain: CommodityToCommonCritDomain;

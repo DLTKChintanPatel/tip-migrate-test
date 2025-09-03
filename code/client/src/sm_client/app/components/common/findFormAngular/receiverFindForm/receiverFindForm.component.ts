@@ -20,8 +20,9 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverRequestDTO , PaginatedGridQueryType {}
 
 @Component({
-  selector: 'tip-receiver-find-form',
-  templateUrl: './receiverFindForm.html'
+    selector: 'tip-receiver-find-form',
+    templateUrl: './receiverFindForm.html',
+    standalone: false
 })
 
 export class ReceiverFindFormComponent implements AfterViewInit {

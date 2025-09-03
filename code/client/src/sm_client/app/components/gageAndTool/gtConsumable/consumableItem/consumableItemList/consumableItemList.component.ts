@@ -16,9 +16,10 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { GtConsumables } from '../../../../../common/dataservice/domain/gtConsumables.model';
 
 @Component({
-	selector: 'consumable-item-list',
-	templateUrl: './consumableItemList.html'
-  })
+    selector: 'consumable-item-list',
+    templateUrl: './consumableItemList.html',
+    standalone: false
+})
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemListService: ConsumableItemListService;
     domain: ConsumableItemDomain;

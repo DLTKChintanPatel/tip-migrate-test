@@ -23,8 +23,9 @@ import { FindFormCorrectiveActionRequestDTO } from '../../../../common/dataservi
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 
 @Component({
-  selector: 'tip-corrective-action-find-form',
-  templateUrl: './correctiveActionFindForm.html'
+    selector: 'tip-corrective-action-find-form',
+    templateUrl: './correctiveActionFindForm.html',
+    standalone: false
 })
 
 export class CorrectiveActionFindFormComponent implements OnInit {

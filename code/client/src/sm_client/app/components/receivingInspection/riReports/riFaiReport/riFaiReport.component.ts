@@ -26,9 +26,10 @@ import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
 
 @Component({
-	selector: 'ri-fai-report',
-    templateUrl: './riFaiReport.html'
-  })
+    selector: 'ri-fai-report',
+    templateUrl: './riFaiReport.html',
+    standalone: false
+})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;
     angularDataService: AngularDataService;

@@ -1,8 +1,9 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'tip-auto-growable-text-box',
-  templateUrl: './auto-growable-text-box.html'
+    selector: 'tip-auto-growable-text-box',
+    templateUrl: './auto-growable-text-box.html',
+    standalone: false
 })
 export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @Input() elementId: string | number;

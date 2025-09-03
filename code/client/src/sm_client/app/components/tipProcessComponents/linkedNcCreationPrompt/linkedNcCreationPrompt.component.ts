@@ -119,8 +119,9 @@ export type LinkedNcEmittedEventsType = {
 export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTransactDTO[];
 
 @Component({
-  selector: 'tip-linked-nc-creation-prompt',
-  templateUrl: './linkedNcCreationPrompt.html'
+    selector: 'tip-linked-nc-creation-prompt',
+    templateUrl: './linkedNcCreationPrompt.html',
+    standalone: false
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {

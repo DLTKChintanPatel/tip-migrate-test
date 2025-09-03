@@ -15,9 +15,10 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
 import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetStatusRequestDTO.model";
 
 @Component({
-	selector: 'asset-status-query',
-	templateUrl: './assetStatusQuery.html'
-  })
+    selector: 'asset-status-query',
+    templateUrl: './assetStatusQuery.html',
+    standalone: false
+})
 export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusQueryService: AssetStatusQueryService;
     angularDataService: AngularDataService;

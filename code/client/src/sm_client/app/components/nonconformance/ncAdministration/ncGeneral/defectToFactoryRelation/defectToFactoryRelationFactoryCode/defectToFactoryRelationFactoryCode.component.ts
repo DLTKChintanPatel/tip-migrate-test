@@ -23,7 +23,8 @@ import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/datas
 
 @Component({
     selector: 'defect-to-factory-relation-factory-code',
-    templateUrl: './defectToFactoryRelationFactoryCode.html'
+    templateUrl: './defectToFactoryRelationFactoryCode.html',
+    standalone: false
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService;

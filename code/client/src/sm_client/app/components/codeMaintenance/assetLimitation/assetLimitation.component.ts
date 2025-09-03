@@ -13,9 +13,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-limitation',
-    templateUrl: './assetLimitation.html'
-  })
+    selector: 'asset-limitation',
+    templateUrl: './assetLimitation.html',
+    standalone: false
+})
 export class AssetLimitation extends BaseComponentController implements OnInit, OnDestroy{
     assetLimitationService: AssetLimitationService;
     angularDataService: AngularDataService;

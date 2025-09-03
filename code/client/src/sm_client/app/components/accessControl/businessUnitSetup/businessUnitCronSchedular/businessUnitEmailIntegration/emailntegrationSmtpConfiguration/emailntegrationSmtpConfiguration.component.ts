@@ -20,6 +20,7 @@ import $log from 'hlog';
 @Component({
     selector: 'email-integration-smtp-configuration',
     templateUrl: './emailntegrationSmtpConfiguration.html',
+    standalone: false
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {

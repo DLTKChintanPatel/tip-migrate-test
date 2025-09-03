@@ -17,8 +17,9 @@ import { RiFaiService } from '../riFai.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-	selector: 'ri-fai-query',
-	templateUrl: './riFaiQuery.html'
+    selector: 'ri-fai-query',
+    templateUrl: './riFaiQuery.html',
+    standalone: false
 })
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
     

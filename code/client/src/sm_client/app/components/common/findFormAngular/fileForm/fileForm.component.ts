@@ -5,8 +5,9 @@ import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComp
 
 @Component({
     selector: 'tip-file-form',
-    templateUrl: './fileForm.html'
-  })
+    templateUrl: './fileForm.html',
+    standalone: false
+})
 export class FileFormComponent implements AfterViewInit{
     @Input() lang: any;
     @Input() fileParams: FileFormParamsType;

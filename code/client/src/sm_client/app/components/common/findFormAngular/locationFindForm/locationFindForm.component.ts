@@ -12,8 +12,9 @@ import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.com
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 
 @Component({
-  selector: 'tip-location-find-form',
-  templateUrl: './locationFindForm.html'
+    selector: 'tip-location-find-form',
+    templateUrl: './locationFindForm.html',
+    standalone: false
 })
 
 export class LocationFindFormComponent implements OnInit {

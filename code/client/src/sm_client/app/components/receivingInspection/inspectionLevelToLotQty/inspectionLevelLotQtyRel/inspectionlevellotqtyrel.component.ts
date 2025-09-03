@@ -19,6 +19,7 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 @Component({
     selector: 'inspectionlevellotqtyrel',
     templateUrl: './inspectionlevellotqtyrel.html',
+    standalone: false
 })
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{

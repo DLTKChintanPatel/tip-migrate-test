@@ -17,9 +17,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/g
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
 
 @Component({
-	selector: 'commodity-to-common-crit-query',
-	templateUrl: './riCommodityQuery.html'
-  })
+    selector: 'commodity-to-common-crit-query',
+    templateUrl: './riCommodityQuery.html',
+    standalone: false
+})
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;
     angularDataService: AngularDataService;

@@ -17,6 +17,7 @@ import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubg
 @Component({
     selector: 'spc-past-results-list',
     templateUrl: './spcPastResultsList.html',
+    standalone: false
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsListService: SpcPastResultsListService;

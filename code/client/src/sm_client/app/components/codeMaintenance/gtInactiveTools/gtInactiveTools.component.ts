@@ -17,9 +17,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'gt-inactive-tools',
-    templateUrl: './gtInactiveTools.html'
-  })
+    selector: 'gt-inactive-tools',
+    templateUrl: './gtInactiveTools.html',
+    standalone: false
+})
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     record: QueryValues = {};

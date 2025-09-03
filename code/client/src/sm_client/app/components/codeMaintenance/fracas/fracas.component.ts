@@ -15,6 +15,7 @@ import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracas
 @Component({
     selector: 'fracas',
     templateUrl: './fracas.html',
+    standalone: false
 })
 
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {

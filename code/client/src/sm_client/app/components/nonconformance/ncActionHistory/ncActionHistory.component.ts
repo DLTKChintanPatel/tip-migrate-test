@@ -18,6 +18,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 @Component({
     selector: 'nc-action-history',
     templateUrl: './ncActionHistory.html',
+    standalone: false
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

@@ -12,9 +12,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'standard-closure-query',
-	templateUrl: './standardClosureQuery.html'
-  })
+    selector: 'standard-closure-query',
+    templateUrl: './standardClosureQuery.html',
+    standalone: false
+})
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

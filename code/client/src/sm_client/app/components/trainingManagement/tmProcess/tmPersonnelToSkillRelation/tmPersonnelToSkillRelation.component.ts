@@ -10,7 +10,8 @@ import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-
 
 @Component({
     selector: 'tm-personnel-to-skill-relation',
-    templateUrl: './tmPersonnelToSkillRelation.html'
+    templateUrl: './tmPersonnelToSkillRelation.html',
+    standalone: false
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

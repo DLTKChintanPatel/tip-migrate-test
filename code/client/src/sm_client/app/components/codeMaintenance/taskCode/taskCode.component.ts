@@ -13,9 +13,10 @@ import  { TaskCodeDomain } from './taskCode.domain'
 import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskCodeUpdateRequestDTO.model';
 
 @Component({
-	selector: 'task-code',
-    templateUrl: './taskCode.html'
-  })
+    selector: 'task-code',
+    templateUrl: './taskCode.html',
+    standalone: false
+})
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;

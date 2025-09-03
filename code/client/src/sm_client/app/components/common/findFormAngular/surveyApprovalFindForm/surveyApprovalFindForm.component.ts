@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/gAppClass.model';
 
 @Component({
-  selector: 'tip-survey-approval-find-form',
-  templateUrl: './surveyApprovalFindForm.html'
+    selector: 'tip-survey-approval-find-form',
+    templateUrl: './surveyApprovalFindForm.html',
+    standalone: false
 })
 
 export class SurveyApprovalFindFormComponent implements OnInit {

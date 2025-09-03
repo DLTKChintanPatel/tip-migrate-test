@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'ri-priority-by-project',
-    templateUrl: './riPriorityByProject.html'
-  })
+    selector: 'ri-priority-by-project',
+    templateUrl: './riPriorityByProject.html',
+    standalone: false
+})
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByProjectService: RiPriorityByProjectService;
     angularDataService: AngularDataService;

@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FindFormChangeManagementListRequestDTO } from '../../../../common/dataservice/dto/findFormChangeManagementRequestDTO.model';
 
 @Component({
-  selector: 'tip-change-management-find-form',
-  templateUrl: './changeManagementFindForm.html'
+    selector: 'tip-change-management-find-form',
+    templateUrl: './changeManagementFindForm.html',
+    standalone: false
 })
 
 export class ChangeManagementFindFormComponent implements OnInit {

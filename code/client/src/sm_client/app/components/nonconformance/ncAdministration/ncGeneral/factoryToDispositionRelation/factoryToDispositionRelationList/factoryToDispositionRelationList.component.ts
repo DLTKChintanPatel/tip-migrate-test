@@ -13,8 +13,9 @@ import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 
 @Component({
-	selector: 'factory-to-disposition-relation-list',
-	templateUrl: './factoryToDispositionRelationList.html'
+    selector: 'factory-to-disposition-relation-list',
+    templateUrl: './factoryToDispositionRelationList.html',
+    standalone: false
 })
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { SrQICCodes } from 'src/sm_client/app/common/dataservice/domain/SrQICCodes.model';
 
 @Component({
-	selector: 'qualitative-indicator-list',
-	templateUrl: './qualitativeIndicatorList.html'
-  })
+    selector: 'qualitative-indicator-list',
+    templateUrl: './qualitativeIndicatorList.html',
+    standalone: false
+})
 export class QualitativeIndicatorList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     qualitativeIndicatorListService: QualitativeIndicatorListService;
     domain: QualitativeIndicatorDomain;

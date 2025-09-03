@@ -20,7 +20,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-contact',
-    templateUrl: './customerMasterContact.html'
+    templateUrl: './customerMasterContact.html',
+    standalone: false
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;

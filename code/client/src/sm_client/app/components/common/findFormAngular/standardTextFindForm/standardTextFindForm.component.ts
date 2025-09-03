@@ -18,8 +18,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 
 @Component({
-  selector: 'tip-standard-text-find-form',
-  templateUrl: './standardTextFindForm.html'
+    selector: 'tip-standard-text-find-form',
+    templateUrl: './standardTextFindForm.html',
+    standalone: false
 })
 
 export class StandardTextFindFormComponent implements OnInit {

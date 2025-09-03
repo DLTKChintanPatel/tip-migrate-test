@@ -10,9 +10,10 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'nc-type-validation',
-	templateUrl: './ncTypeSetupValidation.html'
-  })
+    selector: 'nc-type-validation',
+    templateUrl: './ncTypeSetupValidation.html',
+    standalone: false
+})
 export class NcTypeSetupValidation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

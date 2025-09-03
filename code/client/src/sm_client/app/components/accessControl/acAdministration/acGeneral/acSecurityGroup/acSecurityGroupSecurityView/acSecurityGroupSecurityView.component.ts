@@ -14,6 +14,7 @@ import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.mo
 @Component({
     selector: 'ac-security-group-security-view',
     templateUrl: './acSecurityGroupSecurityView.html',
+    standalone: false
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
      angularDataService : AngularDataService;

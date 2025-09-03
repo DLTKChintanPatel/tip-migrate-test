@@ -34,6 +34,7 @@ import { TraceableElementDTO } from '../../common/dataservice/dto/traceableEleme
 @Component({
     selector: 'serial-assign',
     templateUrl: './serialAssign.html',
+    standalone: false
 })
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

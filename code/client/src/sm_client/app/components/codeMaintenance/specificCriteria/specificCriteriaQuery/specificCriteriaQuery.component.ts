@@ -24,9 +24,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 
 @Component({
-	selector: 'specific-criteria-query',
-	templateUrl: './specificCriteriaQuery.html'
-  })
+    selector: 'specific-criteria-query',
+    templateUrl: './specificCriteriaQuery.html',
+    standalone: false
+})
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

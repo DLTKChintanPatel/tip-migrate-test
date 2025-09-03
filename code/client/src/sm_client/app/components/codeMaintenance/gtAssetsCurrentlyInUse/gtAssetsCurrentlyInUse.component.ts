@@ -25,9 +25,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'gt-assets-currently-in-use',
-    templateUrl: './gtAssetsCurrentlyInUse.html'
-  })
+    selector: 'gt-assets-currently-in-use',
+    templateUrl: './gtAssetsCurrentlyInUse.html',
+    standalone: false
+})
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

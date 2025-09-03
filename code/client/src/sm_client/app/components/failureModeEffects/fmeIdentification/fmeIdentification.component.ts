@@ -49,7 +49,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'fme-identification',
-    templateUrl: './fmeIdentification.html'
+    templateUrl: './fmeIdentification.html',
+    standalone: false
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {

@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GtToolClass } from '../../../../common/dataservice/domain/gtToolClass.model'; 
 
 @Component({
-  selector: 'tip-asset-classification-find-form',
-  templateUrl: './assetClassificationFindForm.html'
+    selector: 'tip-asset-classification-find-form',
+    templateUrl: './assetClassificationFindForm.html',
+    standalone: false
 })
 
 export class AssetClassificationFindFormComponent implements OnInit {

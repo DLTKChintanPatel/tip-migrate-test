@@ -15,13 +15,14 @@ import {
   @Directive({
     selector: 'input[type=checkbox][tipTrueFalseValue]',
     providers: [
-      {
-        provide: NG_VALUE_ACCESSOR,
-        useExisting: forwardRef(() => TipTrueFalseValueDirective),
-        multi: true
-      }
-    ]
-  })
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => TipTrueFalseValueDirective),
+            multi: true
+        }
+    ],
+    standalone: false
+})
   export class TipTrueFalseValueDirective implements ControlValueAccessor {
     private propagateChange = (_: any) => {};
     @Input() trueValue = true;

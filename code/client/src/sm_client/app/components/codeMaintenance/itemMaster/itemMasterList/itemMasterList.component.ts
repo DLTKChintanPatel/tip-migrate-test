@@ -57,7 +57,8 @@ import { LoadResultObject } from "devextreme/common/data";
 
 @Component({
     selector: 'item-master-list',
-    templateUrl: './itemMasterList.html'
+    templateUrl: './itemMasterList.html',
+    standalone: false
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;

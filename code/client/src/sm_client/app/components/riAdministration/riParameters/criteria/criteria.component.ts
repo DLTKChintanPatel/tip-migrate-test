@@ -15,7 +15,8 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-criteria',
-    templateUrl: './criteria.html'
+    templateUrl: './criteria.html',
+    standalone: false
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
     criteriaService: CriteriaService;

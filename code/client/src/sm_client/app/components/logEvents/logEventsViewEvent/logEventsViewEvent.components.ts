@@ -55,8 +55,9 @@ interface LooseObject {
 }
 
 @Component({
-    selector : 'log-events-view-event',
-    templateUrl: './logEventsViewEvent.html'
+    selector: 'log-events-view-event',
+    templateUrl: './logEventsViewEvent.html',
+    standalone: false
 })
 
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

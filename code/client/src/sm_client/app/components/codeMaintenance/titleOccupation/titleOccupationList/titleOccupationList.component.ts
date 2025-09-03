@@ -17,9 +17,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-	selector: 'title-occupation-list',
-	templateUrl: './titleOccupationList.html'
-  })
+    selector: 'title-occupation-list',
+    templateUrl: './titleOccupationList.html',
+    standalone: false
+})
 export class TitleOccupationList extends TitleOccupationCommonController implements OnInit, OnDestroy, AfterViewInit {
     titleOccupationListService: TitleOccupationListService;
     titleOccupationListGridContainer: string;

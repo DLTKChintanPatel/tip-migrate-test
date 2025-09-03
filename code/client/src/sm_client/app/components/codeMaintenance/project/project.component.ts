@@ -13,9 +13,10 @@ import { ProjectCommonController } from './projectCommon.controller';
 import $log from 'hlog';
 
 @Component({
-	selector: 'project',
-    templateUrl: './project.html'
-  })
+    selector: 'project',
+    templateUrl: './project.html',
+    standalone: false
+})
   export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;
     angularDataService: AngularDataService;

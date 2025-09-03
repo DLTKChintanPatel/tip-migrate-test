@@ -16,9 +16,10 @@ import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironme
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'environment-list',
-	templateUrl: './environmentList.html'
-  })
+    selector: 'environment-list',
+    templateUrl: './environmentList.html',
+    standalone: false
+})
 export class EnvironmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     environmentListService: EnvironmentListService;
     domain: EnvironmentDomain;

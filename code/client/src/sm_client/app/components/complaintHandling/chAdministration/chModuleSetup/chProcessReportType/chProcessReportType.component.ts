@@ -13,9 +13,10 @@ import {ChProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataser
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'ch-process-report-type',
-    templateUrl: './chProcessReportType.html'
-  })
+    selector: 'ch-process-report-type',
+    templateUrl: './chProcessReportType.html',
+    standalone: false
+})
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
     chProcessReportTypeService: ChProcessReportTypeService;
     angularDataService: AngularDataService;

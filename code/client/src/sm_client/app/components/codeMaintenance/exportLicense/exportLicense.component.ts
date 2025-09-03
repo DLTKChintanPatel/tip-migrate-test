@@ -13,9 +13,10 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 
 @Component({
-	selector: 'export-license',
-    templateUrl: './exportLicense.html'
-  })
+    selector: 'export-license',
+    templateUrl: './exportLicense.html',
+    standalone: false
+})
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;
     messageDialogBoxService: MessageDialogBoxService;

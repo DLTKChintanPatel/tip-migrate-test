@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRequestDTO.model";
 
 @Component({
-	selector: 'survey-approval',
-    templateUrl: './surveyApproval.html'
-  })
+    selector: 'survey-approval',
+    templateUrl: './surveyApproval.html',
+    standalone: false
+})
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
     surveyApprovalService: SurveyApprovalService;
     angularDataService: AngularDataService;

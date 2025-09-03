@@ -24,7 +24,8 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 
 @Component({
     selector: 'fme-type-rel-ca-type',
-    templateUrl: './fmeTypeRelCaType.html'
+    templateUrl: './fmeTypeRelCaType.html',
+    standalone: false
 })
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {

@@ -19,9 +19,10 @@ import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
-	selector: 'tm-skill-level-query',
-	templateUrl: './tmSkillLevelQuery.html'
-  })
+    selector: 'tm-skill-level-query',
+    templateUrl: './tmSkillLevelQuery.html',
+    standalone: false
+})
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
     tmSkillLevelQueryService: TmSkillLevelQueryService;
     angularDataService: AngularDataService;

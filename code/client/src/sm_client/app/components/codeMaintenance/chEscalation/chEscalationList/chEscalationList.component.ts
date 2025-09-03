@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/ChIdentification.model';
 
 @Component({
-	selector: 'ch-escalation-list',
-	templateUrl: './chEscalationList.html'
-  })
+    selector: 'ch-escalation-list',
+    templateUrl: './chEscalationList.html',
+    standalone: false
+})
 export class ChEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chEscalationListService: ChEscalationListService;
     domain: ChEscalationDomain;

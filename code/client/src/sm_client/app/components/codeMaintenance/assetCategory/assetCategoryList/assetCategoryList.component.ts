@@ -13,9 +13,10 @@ import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-category-list',
-	templateUrl: './assetCategoryList.html'
-  })
+    selector: 'asset-category-list',
+    templateUrl: './assetCategoryList.html',
+    standalone: false
+})
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCategoryListService: AssetCategoryListService;
     domain: AssetCategoryDomain;

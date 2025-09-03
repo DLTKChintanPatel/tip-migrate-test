@@ -13,9 +13,10 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/causeCodeListRequestDTO.model';
 @Component({
-	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html'
-  })
+    selector: 'cause-code-query',
+    templateUrl: './causeCodeQuery.html',
+    standalone: false
+})
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;
     angularDataService: AngularDataService;

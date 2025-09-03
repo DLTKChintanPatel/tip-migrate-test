@@ -11,9 +11,10 @@ import $log from 'hlog';
 
 
 @Component({
-	selector: 'ri-common-criteria',
-	templateUrl: './riCommonCriteria.html'
-  })
+    selector: 'ri-common-criteria',
+    templateUrl: './riCommonCriteria.html',
+    standalone: false
+})
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	gridCanEdit: boolean;
 	isCritCreated: boolean;

@@ -34,9 +34,10 @@ type DmDocumentDownloadRequestDTO = {
     businessUnit: string
 }
 @Component({
-	selector: 'document-viewer-list',
-	templateUrl: './documentViewerList.html'
-  })
+    selector: 'document-viewer-list',
+    templateUrl: './documentViewerList.html',
+    standalone: false
+})
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;

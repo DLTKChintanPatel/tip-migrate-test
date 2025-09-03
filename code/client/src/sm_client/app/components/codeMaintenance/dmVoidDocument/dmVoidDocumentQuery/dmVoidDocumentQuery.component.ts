@@ -22,9 +22,10 @@ import { DmCategoryFindFormComponent } from '../../../common/findFormAngular/dmC
 import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
 
 @Component({
-	selector: 'dm-void-document-query',
-	templateUrl: './dmVoidDocumentQuery.html'
-  })
+    selector: 'dm-void-document-query',
+    templateUrl: './dmVoidDocumentQuery.html',
+    standalone: false
+})
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;
     angularDataService: AngularDataService;

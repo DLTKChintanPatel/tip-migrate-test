@@ -71,9 +71,10 @@ import { IpReportRequestDTO } from '../../common/dataservice/dto/ipReportRequest
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
 @Component({
-	selector: 'ip-inspect',
-	templateUrl: './ipInspect.html'
-  })
+    selector: 'ip-inspect',
+    templateUrl: './ipInspect.html',
+    standalone: false
+})
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

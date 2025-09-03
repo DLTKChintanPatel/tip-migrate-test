@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  selector: 'find-form-button-row',
-  templateUrl: './findFormButtonRow.html'
+    selector: 'find-form-button-row',
+    templateUrl: './findFormButtonRow.html',
+    standalone: false
 })
 export class FindFormButtonRowComponent {
     @Input() lang: any;

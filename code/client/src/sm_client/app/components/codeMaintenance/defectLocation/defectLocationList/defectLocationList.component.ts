@@ -18,9 +18,10 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-	selector: 'defect-location-list',
-	templateUrl: './defectLocationList.html'
-  })
+    selector: 'defect-location-list',
+    templateUrl: './defectLocationList.html',
+    standalone: false
+})
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationListService: DefectLocationListService;
     gridListContainer: string;

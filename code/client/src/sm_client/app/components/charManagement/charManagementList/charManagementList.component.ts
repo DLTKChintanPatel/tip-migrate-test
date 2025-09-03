@@ -22,9 +22,10 @@ import lodash from 'lodash';
 import { CharManagementService } from '../charManagement.service';
 
 @Component({
-	selector: 'char-management-list',
-	templateUrl: './charManagementList.html'
-  })
+    selector: 'char-management-list',
+    templateUrl: './charManagementList.html',
+    standalone: false
+})
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;
     domain: CharManagementDomain;

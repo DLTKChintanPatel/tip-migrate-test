@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubscriptionIdent.model';
 
 @Component({
-  selector: 'tip-subscription-identifier-find-form',
-  templateUrl: './subscriptionIdentifierFindForm.html'
+    selector: 'tip-subscription-identifier-find-form',
+    templateUrl: './subscriptionIdentifierFindForm.html',
+    standalone: false
 })
 export class SubscriptionIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -25,7 +25,8 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
 
 @Component({
     selector: 'ch-type-rel-process-report-type',
-    templateUrl: './ChTypeRelProcessReportType.html'
+    templateUrl: './ChTypeRelProcessReportType.html',
+    standalone: false
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeRptTypeRel, ChTypeDomain, ChTypeRelProcessReportTypeService> {

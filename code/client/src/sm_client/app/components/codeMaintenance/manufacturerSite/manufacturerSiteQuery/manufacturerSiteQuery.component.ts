@@ -14,9 +14,10 @@ import {ManufacturerSiteListRequestDTO} from "../../../../common/dataservice/dto
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'manufacturer-site-query',
-	templateUrl: './manufacturerSiteQuery.html'
-  })
+    selector: 'manufacturer-site-query',
+    templateUrl: './manufacturerSiteQuery.html',
+    standalone: false
+})
 export class ManufacturerSiteQuery extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteQueryService: ManufacturerSiteQueryService;
     angularDataService: AngularDataService;

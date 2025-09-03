@@ -14,8 +14,9 @@ import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldo
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
-  selector: 'tip-item-master-control-find-form',
-  templateUrl: './itemMasterControlForm.html',
+    selector: 'tip-item-master-control-find-form',
+    templateUrl: './itemMasterControlForm.html',
+    standalone: false
 })
 
 export class ItemMasterControlFindFormComponent implements OnInit {

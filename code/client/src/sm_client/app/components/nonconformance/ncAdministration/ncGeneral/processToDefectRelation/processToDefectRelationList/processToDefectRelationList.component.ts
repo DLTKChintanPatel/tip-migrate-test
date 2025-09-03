@@ -18,9 +18,10 @@ import { ProcessToDefectRelationService } from '../processToDefectRelation.servi
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'process-to-defect-relation-list',
-	templateUrl: './processToDefectRelationList.html'
-  })
+    selector: 'process-to-defect-relation-list',
+    templateUrl: './processToDefectRelationList.html',
+    standalone: false
+})
 export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     processToDefectRelationListService: ProcessToDefectRelationListService;
     domain: ProcessToDefectRelationDomain;

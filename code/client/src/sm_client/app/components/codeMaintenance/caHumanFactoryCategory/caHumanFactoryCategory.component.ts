@@ -15,9 +15,10 @@ import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'ca-human-factory-category',
-    templateUrl: './caHumanFactoryCategory.html'
-  })
+    selector: 'ca-human-factory-category',
+    templateUrl: './caHumanFactoryCategory.html',
+    standalone: false
+})
 export class CaHumanFactoryCategory extends BaseComponentController implements OnInit, OnDestroy{
     caHumanFactoryCategoryService: CaHumanFactoryCategoryService;
     angularDataService: AngularDataService;

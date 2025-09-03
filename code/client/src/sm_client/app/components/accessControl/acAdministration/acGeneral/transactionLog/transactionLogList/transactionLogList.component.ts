@@ -16,9 +16,10 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
-	selector: 'transaction-log-list',
-	templateUrl: './transactionLogList.html'
-  })
+    selector: 'transaction-log-list',
+    templateUrl: './transactionLogList.html',
+    standalone: false
+})
 export class TransactionLogList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     transactionLogListService: TransactionLogListService;
     domain: TransactionLogDomain;

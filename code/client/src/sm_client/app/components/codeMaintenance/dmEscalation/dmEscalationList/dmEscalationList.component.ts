@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/DmDocument.model';
 
 @Component({
-	selector: 'dm-escalation-list',
-	templateUrl: './dmEscalationList.html'
-  })
+    selector: 'dm-escalation-list',
+    templateUrl: './dmEscalationList.html',
+    standalone: false
+})
 export class DmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmEscalationListService: DmEscalationListService;
     domain: DmEscalationDomain;

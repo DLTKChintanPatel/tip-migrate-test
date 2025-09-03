@@ -17,9 +17,10 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
 
 @Component({
-	selector: 'part-group-to-common-query',
-	templateUrl: './partGroupToCommonQuery.html'
-  })
+    selector: 'part-group-to-common-query',
+    templateUrl: './partGroupToCommonQuery.html',
+    standalone: false
+})
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;
     angularDataService : AngularDataService;

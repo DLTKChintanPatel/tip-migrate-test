@@ -14,9 +14,10 @@ import { CaTemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
-	selector: 'ca-task-plan-template-query',
-	templateUrl: './caTaskPlanTemplateQuery.html'
-  })
+    selector: 'ca-task-plan-template-query',
+    templateUrl: './caTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

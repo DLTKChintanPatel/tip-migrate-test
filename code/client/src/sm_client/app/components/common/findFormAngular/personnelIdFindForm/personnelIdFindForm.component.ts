@@ -12,8 +12,9 @@ import lodash from 'lodash';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
-  selector: 'tip-personnel-id-find-form',
-  templateUrl: './personnelIdFindForm.html'
+    selector: 'tip-personnel-id-find-form',
+    templateUrl: './personnelIdFindForm.html',
+    standalone: false
 })
 
 export class PersonnelIdFindFormComponent implements OnInit {

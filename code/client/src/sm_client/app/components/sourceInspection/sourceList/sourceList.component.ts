@@ -27,7 +27,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     selector: 'source-list',
-	templateUrl: './sourceList.html'
+    templateUrl: './sourceList.html',
+    standalone: false
 })
 export class SourceListComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     sourceListGridContainer: string;

@@ -12,9 +12,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
-	selector: 'action',
-    templateUrl: './action.html'
-  })
+    selector: 'action',
+    templateUrl: './action.html',
+    standalone: false
+})
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
     actionService: ActionService;
     angularDataService: AngularDataService;

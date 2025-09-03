@@ -25,7 +25,8 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'tm-job-to-skill-form-view',
-    templateUrl: './tmJobToSkillRelation.html'
+    templateUrl: './tmJobToSkillRelation.html',
+    standalone: false
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillRelationService: TmJobToSkillRelationService;

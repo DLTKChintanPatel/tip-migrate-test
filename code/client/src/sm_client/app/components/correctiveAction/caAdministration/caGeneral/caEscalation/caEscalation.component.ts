@@ -10,9 +10,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'ca-escalation',
-    templateUrl: './caEscalation.html'
-  })
+    selector: 'ca-escalation',
+    templateUrl: './caEscalation.html',
+    standalone: false
+})
 export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: CaEscalationDomain;

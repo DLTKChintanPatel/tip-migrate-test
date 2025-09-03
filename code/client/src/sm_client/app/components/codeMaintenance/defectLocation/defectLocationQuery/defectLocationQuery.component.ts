@@ -14,9 +14,10 @@ import { DefectLocationListRequestDTO } from '../../../../common/dataservice/dto
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
-	selector: 'defect-location-query',
-	templateUrl: './defectLocationQuery.html'
-  })
+    selector: 'defect-location-query',
+    templateUrl: './defectLocationQuery.html',
+    standalone: false
+})
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;
     angularDataService: AngularDataService;

@@ -18,9 +18,10 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocumentReassignmentUpdateRequestDTO.model';
 
 @Component({
-	selector: 'mass-doc-reassignment-list',
-	templateUrl: './massDocReassignmentList.html'
-  })
+    selector: 'mass-doc-reassignment-list',
+    templateUrl: './massDocReassignmentList.html',
+    standalone: false
+})
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     massDocReassignmentListService: MassDocReassignmentListService;
     domain: MassDocReassignmentDomain;

@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/GBinLocationCodes.model';
 
 @Component({
-	selector: 'location-code-list',
-	templateUrl: './locationCodeList.html'
-  })
+    selector: 'location-code-list',
+    templateUrl: './locationCodeList.html',
+    standalone: false
+})
 export class LocationCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     locationCodeListService: LocationCodeListService;
     domain: LocationCodeDomain;

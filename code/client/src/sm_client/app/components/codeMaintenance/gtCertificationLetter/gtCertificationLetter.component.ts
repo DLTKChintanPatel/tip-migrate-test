@@ -14,9 +14,10 @@ import { GtCertificationLetterDTO } from 'src/sm_client/app/common/dataservice/d
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
-	selector: 'gt-certification-letter',
-    templateUrl: './gtCertificationLetter.html'
-  })
+    selector: 'gt-certification-letter',
+    templateUrl: './gtCertificationLetter.html',
+    standalone: false
+})
 export class GtCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
 

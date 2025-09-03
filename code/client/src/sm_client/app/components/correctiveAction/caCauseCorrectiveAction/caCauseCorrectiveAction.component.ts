@@ -44,8 +44,9 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 @Component({
-	selector: 'ca-cause-corrective-action',
-	templateUrl: './caCauseCorrectiveAction.html',
+    selector: 'ca-cause-corrective-action',
+    templateUrl: './caCauseCorrectiveAction.html',
+    standalone: false
 })
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

@@ -15,7 +15,8 @@ import { PotentialAreasOfImpactSaveUpdateRequestDTO } from "../../../../common/d
 
 @Component({
     selector: 'potential-areas-of-impact-form-view',
-    templateUrl: './potentialAreasOfImpactFormView.html'
+    templateUrl: './potentialAreasOfImpactFormView.html',
+    standalone: false
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;

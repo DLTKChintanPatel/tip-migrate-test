@@ -14,9 +14,10 @@ import {FmeProcessReportUpdateSaveRequestDTO} from "../../../../../common/datase
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'fme-process-report-type',
-    templateUrl: './fmeProcessReportType.html'
-  })
+    selector: 'fme-process-report-type',
+    templateUrl: './fmeProcessReportType.html',
+    standalone: false
+})
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
     fmeProcessReportTypeService: FmeProcessReportTypeService;
     angularDataService: AngularDataService;

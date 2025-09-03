@@ -11,8 +11,9 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
-  selector: 'tip-part-group-find-form',
-  templateUrl: './partGroupFindForm.html'
+    selector: 'tip-part-group-find-form',
+    templateUrl: './partGroupFindForm.html',
+    standalone: false
 })
 
 export class PartGroupFindFormComponent implements OnInit {

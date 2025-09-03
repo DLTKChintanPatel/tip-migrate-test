@@ -26,8 +26,9 @@ import { firstValueFrom, map } from 'rxjs';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 
 @Component({
-  selector: 'tip-dm-document-find-form',
-  templateUrl: './dmDocumentFindForm.html'
+    selector: 'tip-dm-document-find-form',
+    templateUrl: './dmDocumentFindForm.html',
+    standalone: false
 })
 
 export class DmDocumentFindFormComponent implements OnInit {

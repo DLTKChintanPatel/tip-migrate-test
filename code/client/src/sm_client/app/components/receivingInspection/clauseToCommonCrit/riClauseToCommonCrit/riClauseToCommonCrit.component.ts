@@ -28,7 +28,8 @@ import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClause
 
 @Component({
     selector: 'clause-to-common-crit-form-view',
-    templateUrl: './riClauseToCommonCrit.html'
+    templateUrl: './riClauseToCommonCrit.html',
+    standalone: false
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
     riClauseToCommonCritService: RiClauseToCommonCritService;

@@ -26,8 +26,9 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
 };  
 
 @Component({
-  selector: 'first-pass-yield',
-  templateUrl: './firstPassYield.html'
+    selector: 'first-pass-yield',
+    templateUrl: './firstPassYield.html',
+    standalone: false
 })
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

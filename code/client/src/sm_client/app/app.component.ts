@@ -43,6 +43,7 @@ import { NotificationService } from './common/notification/notification.service'
 @Component({
     selector: 'app',
     templateUrl: './app.html',
+    standalone: false
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 

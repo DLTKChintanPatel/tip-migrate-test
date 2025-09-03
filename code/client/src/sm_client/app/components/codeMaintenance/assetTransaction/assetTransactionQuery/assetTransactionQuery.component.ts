@@ -28,8 +28,9 @@ import { ProgramFindFormComponent } from '../../../common/findFormAngular/progra
 import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 @Component({
-	selector: 'asset-transaction-query',
-    templateUrl: './assetTransactionQuery.html'
+    selector: 'asset-transaction-query',
+    templateUrl: './assetTransactionQuery.html',
+    standalone: false
 })
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: StateParams;

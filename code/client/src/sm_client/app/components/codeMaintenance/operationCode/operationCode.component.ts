@@ -26,9 +26,10 @@ import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservic
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { OperationCodeCommonController } from './operationCodeCommon.controller';
 @Component({
-	selector: 'operation-code',
-    templateUrl: './operationCode.html'
-  })
+    selector: 'operation-code',
+    templateUrl: './operationCode.html',
+    standalone: false
+})
 export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;

@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
 @Component({
-	selector: 'country-code-list',
-	templateUrl: './countryCodeList.html'
-  })
+    selector: 'country-code-list',
+    templateUrl: './countryCodeList.html',
+    standalone: false
+})
 export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     countryCodeListService: CountryCodeListService;
     domain: CountryCodeDomain;

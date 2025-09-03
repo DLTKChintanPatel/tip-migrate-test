@@ -17,7 +17,8 @@ import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSampl
 
 @Component({
     selector: 'sample-method-form-view',
-    templateUrl: './sampleMethodFormView.html'
+    templateUrl: './sampleMethodFormView.html',
+    standalone: false
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleMethodFormViewService: SampleMethodFormViewService;

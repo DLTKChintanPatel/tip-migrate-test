@@ -15,9 +15,10 @@ import { AngularDataService } from "../../../../../common/dataservice/angularDat
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 
 @Component({
-	selector: 'project-to-plan-approval-relation-list',
-	templateUrl: './projectToPlanApprovalRelationList.html'
-  })
+    selector: 'project-to-plan-approval-relation-list',
+    templateUrl: './projectToPlanApprovalRelationList.html',
+    standalone: false
+})
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
     domain: ProjectToPlanApprovalRelationDomain;

@@ -21,7 +21,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'work-instruction-list',
-    templateUrl: './workInstructionList.html'
+    templateUrl: './workInstructionList.html',
+    standalone: false
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 

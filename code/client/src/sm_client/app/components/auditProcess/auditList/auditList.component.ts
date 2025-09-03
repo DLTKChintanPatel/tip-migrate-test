@@ -29,7 +29,8 @@ import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     selector: 'audit-list',
-    templateUrl: './auditList.html'
+    templateUrl: './auditList.html',
+    standalone: false
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

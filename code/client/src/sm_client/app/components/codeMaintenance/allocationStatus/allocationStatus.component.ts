@@ -15,9 +15,10 @@ import { TCMAllocationStatusDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
 
 @Component({
-	selector: 'allocation-status',
-    templateUrl: './allocationStatus.html'
-  })
+    selector: 'allocation-status',
+    templateUrl: './allocationStatus.html',
+    standalone: false
+})
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
     allocationStatusService: AllocationStatusService;
     angularDataService: AngularDataService;

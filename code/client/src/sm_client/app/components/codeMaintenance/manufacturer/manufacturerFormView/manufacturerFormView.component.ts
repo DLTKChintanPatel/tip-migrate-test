@@ -18,6 +18,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
 @Component({
     selector: 'manufacturer-form-view',
     templateUrl: './manufacturerFormView.html',
+    standalone: false
 })
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {

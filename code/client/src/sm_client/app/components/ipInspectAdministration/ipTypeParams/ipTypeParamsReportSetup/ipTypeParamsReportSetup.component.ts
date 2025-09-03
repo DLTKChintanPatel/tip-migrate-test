@@ -11,9 +11,10 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
-	selector: 'ip-type-params-report-stup',
-	templateUrl: './ipTypeParamsReportSetup.html'
-  })
+    selector: 'ip-type-params-report-stup',
+    templateUrl: './ipTypeParamsReportSetup.html',
+    standalone: false
+})
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;
     reportHeaderCommentsText: string;

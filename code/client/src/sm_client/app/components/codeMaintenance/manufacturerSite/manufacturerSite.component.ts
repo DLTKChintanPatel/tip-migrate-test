@@ -14,9 +14,10 @@ import {ManufacturerSiteUpdateRequestDTO} from "../../../common/dataservice/dto/
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'manufacturer-site',
-    templateUrl: './manufacturerSite.html'
-  })
+    selector: 'manufacturer-site',
+    templateUrl: './manufacturerSite.html',
+    standalone: false
+})
 export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
     manufacturerSiteService: ManufacturerSiteService;
     angularDataService: AngularDataService;

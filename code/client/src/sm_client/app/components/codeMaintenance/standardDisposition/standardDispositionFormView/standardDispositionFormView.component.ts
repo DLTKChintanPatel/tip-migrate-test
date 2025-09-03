@@ -20,7 +20,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'standard-disposition-form-view',
-    templateUrl: './standardDispositionFormView.html'
+    templateUrl: './standardDispositionFormView.html',
+    standalone: false
 })
 export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

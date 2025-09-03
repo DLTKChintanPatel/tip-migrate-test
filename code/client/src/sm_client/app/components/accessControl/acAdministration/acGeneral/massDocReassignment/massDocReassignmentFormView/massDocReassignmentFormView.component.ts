@@ -14,7 +14,8 @@ import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 
 @Component({
     selector: 'mass-doc-reassignment-form-view',
-    templateUrl: './massDocReassignmentFormView.html'
+    templateUrl: './massDocReassignmentFormView.html',
+    standalone: false
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentFormViewService: MassDocReassignmentFormViewService;

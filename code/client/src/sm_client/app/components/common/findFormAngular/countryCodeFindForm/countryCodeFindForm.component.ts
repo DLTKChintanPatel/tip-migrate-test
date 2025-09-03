@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode.model';
 
 @Component({
-  selector: 'tip-country-code-find-form',
-  templateUrl: './countryCodeFindForm.html'
+    selector: 'tip-country-code-find-form',
+    templateUrl: './countryCodeFindForm.html',
+    standalone: false
 })
 
 export class CountryCodeFindFormComponent implements OnInit {

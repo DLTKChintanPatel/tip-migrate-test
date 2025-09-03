@@ -17,9 +17,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
 
 @Component({
-	selector: 'view-consumable-transactions-list',
-	templateUrl: './viewConsumableTransactionsList.html'
-  })
+    selector: 'view-consumable-transactions-list',
+    templateUrl: './viewConsumableTransactionsList.html',
+    standalone: false
+})
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
     domain: ViewConsumableTransactionsDomain;

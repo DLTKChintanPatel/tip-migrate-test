@@ -16,9 +16,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-classification-list',
-	templateUrl: './federalSupplyClassificationList.html'
-  })
+    selector: 'federal-supply-classification-list',
+    templateUrl: './federalSupplyClassificationList.html',
+    standalone: false
+})
 export class FederalSupplyClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyClassificationListService: FederalSupplyClassificationListService;
     domain: FederalSupplyClassificationDomain;

@@ -16,9 +16,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 
 @Component({
-	selector: 'process-to-common-relation-list',
-	templateUrl: './processToCommonRelationList.html'
-  })
+    selector: 'process-to-common-relation-list',
+    templateUrl: './processToCommonRelationList.html',
+    standalone: false
+})
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: ProcessToCommonRelationListService;
     domain: ProcessToCommonRelationDomain;

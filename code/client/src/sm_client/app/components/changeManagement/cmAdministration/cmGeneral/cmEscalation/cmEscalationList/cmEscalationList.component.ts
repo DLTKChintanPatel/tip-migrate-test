@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 
 @Component({
-	selector: 'cm-escalation-list',
-	templateUrl: './cmEscalationList.html'
-  })
+    selector: 'cm-escalation-list',
+    templateUrl: './cmEscalationList.html',
+    standalone: false
+})
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmEscalationListService: CmEscalationListService;
     domain: CmEscalationDomain;

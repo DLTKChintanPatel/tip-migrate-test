@@ -11,8 +11,9 @@ import { GetProcessCodesRequestDTO } from "../../../../common/dataservice/dto/ge
 import { GProcessCode } from "../../../../common/dataservice/domain/gProcessCode.model";
 
 @Component({
-  selector: 'tip-process-find-form',
-  templateUrl: './processFindForm.html'
+    selector: 'tip-process-find-form',
+    templateUrl: './processFindForm.html',
+    standalone: false
 })
 
 export class ProcessFindFormComponent implements OnInit {

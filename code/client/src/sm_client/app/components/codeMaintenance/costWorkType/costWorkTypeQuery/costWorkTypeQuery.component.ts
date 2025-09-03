@@ -14,9 +14,10 @@ import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'cost-work-type-query',
-	templateUrl: './costWorkTypeQuery.html'
-  })
+    selector: 'cost-work-type-query',
+    templateUrl: './costWorkTypeQuery.html',
+    standalone: false
+})
 export class CostWorkTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeQueryService: CostWorkTypeQueryService;
     angularDataService: AngularDataService;

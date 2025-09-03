@@ -17,9 +17,10 @@ import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
-	selector: 'md-task-code-list',
-	templateUrl: './mdTaskCodeList.html'
-  })
+    selector: 'md-task-code-list',
+    templateUrl: './mdTaskCodeList.html',
+    standalone: false
+})
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;
     domain: MdTaskCodeDomain;

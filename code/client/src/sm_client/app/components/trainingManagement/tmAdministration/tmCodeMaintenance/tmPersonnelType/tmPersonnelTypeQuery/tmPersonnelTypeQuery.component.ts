@@ -12,8 +12,9 @@ import {UIRouter} from '@uirouter/angular';
 
 
 @Component({
-	selector: 'tm-personnel-type-query',
-	templateUrl: './tmPersonnelTypeQuery.html'
+    selector: 'tm-personnel-type-query',
+    templateUrl: './tmPersonnelTypeQuery.html',
+    standalone: false
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    

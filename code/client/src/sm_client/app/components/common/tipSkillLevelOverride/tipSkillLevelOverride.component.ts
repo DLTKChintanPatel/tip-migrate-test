@@ -16,8 +16,9 @@ import { Enums } from '../enums-angular';
 const USER = new WeakMap();
 
 @Component({
-  selector: 'tip-skill-level-override',
-  templateUrl: './tipSkillLevelOverride.html'
+    selector: 'tip-skill-level-override',
+    templateUrl: './tipSkillLevelOverride.html',
+    standalone: false
 })
 export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -20,9 +20,10 @@ import {SnLogEventWithSegmentsDTO} from "../../../common/dataservice/dto/snLogEv
 import {Column} from "devextreme/ui/data_grid";
 
 @Component({
-	selector: 'log-events-log-event',
-	templateUrl: './logEventsLogEvent.html'
-  })
+    selector: 'log-events-log-event',
+    templateUrl: './logEventsLogEvent.html',
+    standalone: false
+})
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService : LogEventsLogEventService;

@@ -21,8 +21,9 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
-	selector: 'end-use-part-model-login-id-relation',
-	templateUrl: './endUsePartModelLoginIdRelation.html'
+    selector: 'end-use-part-model-login-id-relation',
+    templateUrl: './endUsePartModelLoginIdRelation.html',
+    standalone: false
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;

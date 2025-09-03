@@ -14,9 +14,10 @@ import {SourceCodeListRequestDTO} from "../../../../common/dataservice/dto/sourc
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'source-code-query',
-	templateUrl: './sourceCodeQuery.html'
-  })
+    selector: 'source-code-query',
+    templateUrl: './sourceCodeQuery.html',
+    standalone: false
+})
 export class SourceCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeQueryService: SourceCodeQueryService;
     angularDataService: AngularDataService;

@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'interval-type',
-    templateUrl: './intervalType.html'
-  })
+    selector: 'interval-type',
+    templateUrl: './intervalType.html',
+    standalone: false
+})
 export class IntervalType extends BaseComponentController implements OnInit, OnDestroy{
     intervalTypeService: IntervalTypeService;
     angularDataService: AngularDataService;

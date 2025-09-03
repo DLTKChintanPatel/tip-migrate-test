@@ -24,9 +24,10 @@ import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 
 @Component({
-	selector: 'gt-process-list',
-	templateUrl: './gtProcessIdent.html'
-  })
+    selector: 'gt-process-list',
+    templateUrl: './gtProcessIdent.html',
+    standalone: false
+})
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     gtProcessIdentService: GtProcessIdentService;

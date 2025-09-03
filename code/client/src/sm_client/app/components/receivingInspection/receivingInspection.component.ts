@@ -55,7 +55,8 @@ import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-ba
 
 @Component({
     selector: 'receiving-inspection',
-    templateUrl: './receivinginspection.html'
+    templateUrl: './receivinginspection.html',
+    standalone: false
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded:any;

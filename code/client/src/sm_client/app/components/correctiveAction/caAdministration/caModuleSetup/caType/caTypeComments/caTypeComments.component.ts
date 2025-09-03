@@ -13,8 +13,9 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 
 @Component({
-	selector: 'ca-type-comments',
-	templateUrl: './catypecomments.html'
+    selector: 'ca-type-comments',
+    templateUrl: './catypecomments.html',
+    standalone: false
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCommentsService: CaTypeCommentsService;

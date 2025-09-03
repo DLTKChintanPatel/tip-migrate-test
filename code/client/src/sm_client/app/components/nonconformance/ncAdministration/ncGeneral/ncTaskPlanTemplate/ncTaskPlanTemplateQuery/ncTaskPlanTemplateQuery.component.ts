@@ -14,9 +14,10 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
 
 @Component({
-	selector: 'nc-task-plan-template-query',
-	templateUrl: './ncTaskPlanTemplateQuery.html'
-  })
+    selector: 'nc-task-plan-template-query',
+    templateUrl: './ncTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

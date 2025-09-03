@@ -15,9 +15,10 @@ import {ApqProcessReportUpdateSaveRequestDTO} from "../../../../../common/datase
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'apq-process-report-type',
-    templateUrl: './apqProcessReportType.html'
-  })
+    selector: 'apq-process-report-type',
+    templateUrl: './apqProcessReportType.html',
+    standalone: false
+})
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
     apqProcessReportTypeService: ApqProcessReportTypeService;
     angularDataService: AngularDataService;

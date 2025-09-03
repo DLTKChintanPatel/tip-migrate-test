@@ -13,9 +13,10 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { ProcessToDefectRelationCommonController } from './processToDefectRelationCommon.controller';
 
 @Component({
-	selector: 'process-to-defect-relation',
-    templateUrl: './processToDefectRelation.html'
-  })
+    selector: 'process-to-defect-relation',
+    templateUrl: './processToDefectRelation.html',
+    standalone: false
+})
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{
     processToDefectRelationService: ProcessToDefectRelationService;
     angularDataService: AngularDataService;

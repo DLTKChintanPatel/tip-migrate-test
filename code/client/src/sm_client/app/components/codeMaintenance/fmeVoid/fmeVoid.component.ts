@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'fme-void',
-    templateUrl: './fmeVoid.html'
-  })
+    selector: 'fme-void',
+    templateUrl: './fmeVoid.html',
+    standalone: false
+})
 export class FmeVoid extends BaseComponentController implements OnInit, OnDestroy{
     fmeVoidService: FmeVoidService;
     angularDataService: AngularDataService;

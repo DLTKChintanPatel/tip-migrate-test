@@ -15,9 +15,10 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/ap
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 
 @Component({
-	selector: 'factory-to-defect-relation-query',
-	templateUrl: './factoryToDefectRelationQuery.html'
-  })
+    selector: 'factory-to-defect-relation-query',
+    templateUrl: './factoryToDefectRelationQuery.html',
+    standalone: false
+})
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;
     angularDataService: AngularDataService;

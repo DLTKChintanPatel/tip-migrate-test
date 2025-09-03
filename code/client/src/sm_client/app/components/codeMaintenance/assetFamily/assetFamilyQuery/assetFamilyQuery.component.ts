@@ -15,9 +15,10 @@ import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
 
 @Component({
-	selector: 'asset-family-query',
-	templateUrl: './assetFamilyQuery.html'
-  })
+    selector: 'asset-family-query',
+    templateUrl: './assetFamilyQuery.html',
+    standalone: false
+})
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
     angularDataService: AngularDataService;

@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-	selector: 'disposition-code-query',
-	templateUrl: './dispositionCodeQuery.html'
-  })
+    selector: 'disposition-code-query',
+    templateUrl: './dispositionCodeQuery.html',
+    standalone: false
+})
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

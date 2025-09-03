@@ -18,6 +18,7 @@ const AGENT_OPTION_KEY = 'TRIRoutingsOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: false
 })
 export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController implements  OnInit, OnDestroy {
     

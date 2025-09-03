@@ -28,7 +28,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'tm-personnel-master-list',
-    templateUrl: './tmPersonnelMasterList.html'
+    templateUrl: './tmPersonnelMasterList.html',
+    standalone: false
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;

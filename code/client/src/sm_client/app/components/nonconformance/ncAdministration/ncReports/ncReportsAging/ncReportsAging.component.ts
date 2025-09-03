@@ -36,9 +36,10 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 import { NcReportsAgingService } from './ncReportsAging.service';
 
 @Component({
-	selector: 'nc-reports-aging',
-    templateUrl: './ncReportsAging.html'
-  })
+    selector: 'nc-reports-aging',
+    templateUrl: './ncReportsAging.html',
+    standalone: false
+})
 export class NcReportsAging extends NcReportsCommonController implements OnInit, OnDestroy {
     ncReportsAgingService: NcReportsAgingService;
     angularDataService: AngularDataService;

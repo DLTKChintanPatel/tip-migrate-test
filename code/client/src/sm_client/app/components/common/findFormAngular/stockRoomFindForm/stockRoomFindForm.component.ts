@@ -11,8 +11,9 @@ import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldo
 import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomResponseDTO.model';
 
 @Component({
-  selector: 'tip-stock-room-find-form',
-  templateUrl: './stockRoomFindForm.html'
+    selector: 'tip-stock-room-find-form',
+    templateUrl: './stockRoomFindForm.html',
+    standalone: false
 })
 
 export class StockRoomFindFormComponent implements OnInit {

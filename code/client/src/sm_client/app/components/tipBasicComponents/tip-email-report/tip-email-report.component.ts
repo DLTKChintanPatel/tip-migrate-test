@@ -31,8 +31,9 @@ export type EmailDataType = {
 }
 
 @Component({
-  selector: 'tip-email-report',
-  templateUrl: './tip-email-report.component.html'
+    selector: 'tip-email-report',
+    templateUrl: './tip-email-report.component.html',
+    standalone: false
 })
 export class TipEmailReportComponent implements OnInit {
 

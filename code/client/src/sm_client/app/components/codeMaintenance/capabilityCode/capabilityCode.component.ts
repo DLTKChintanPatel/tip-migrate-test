@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { CodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model';
 
 @Component({
-	selector: 'capability-code',
-    templateUrl: './capabilityCode.html'
-  })
+    selector: 'capability-code',
+    templateUrl: './capabilityCode.html',
+    standalone: false
+})
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
     capabilityCodeService: CapabilityCodeService;
     angularDataService: AngularDataService;

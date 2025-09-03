@@ -18,9 +18,10 @@ import {
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 @Component({
-	selector: 'nc-process-report-type-introduction',
-	templateUrl: './ncProcessReportTypeIntroduction.html'
-  })
+    selector: 'nc-process-report-type-introduction',
+    templateUrl: './ncProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

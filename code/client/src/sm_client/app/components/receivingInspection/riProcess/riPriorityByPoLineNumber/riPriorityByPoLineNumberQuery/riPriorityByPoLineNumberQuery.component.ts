@@ -15,9 +15,10 @@ import { RiPriorityListRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 
 @Component({
-	selector: 'ri-priority-by-po-line-number-query',
-	templateUrl: './riPriorityByPoLineNumberQuery.html'
-  })
+    selector: 'ri-priority-by-po-line-number-query',
+    templateUrl: './riPriorityByPoLineNumberQuery.html',
+    standalone: false
+})
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
     angularDataService: AngularDataService;

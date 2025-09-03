@@ -14,9 +14,10 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 
 @Component({
-	selector: 'nc-type-setup-code-usage-force',
-	templateUrl: './ncTypeSetupCodeUsageForce.html'
-  })
+    selector: 'nc-type-setup-code-usage-force',
+    templateUrl: './ncTypeSetupCodeUsageForce.html',
+    standalone: false
+})
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

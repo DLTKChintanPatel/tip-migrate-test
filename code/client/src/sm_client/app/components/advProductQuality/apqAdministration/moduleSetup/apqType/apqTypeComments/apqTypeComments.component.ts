@@ -14,9 +14,10 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
-	selector: 'apq-type-comments',
-	templateUrl: './apqTypeComments.html'
-  })
+    selector: 'apq-type-comments',
+    templateUrl: './apqTypeComments.html',
+    standalone: false
+})
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeCommentsService: ApqTypeCommentsService;
     apqTypeService: ApqTypeService;

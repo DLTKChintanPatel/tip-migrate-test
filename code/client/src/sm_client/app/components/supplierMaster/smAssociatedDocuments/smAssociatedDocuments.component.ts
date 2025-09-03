@@ -36,7 +36,8 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
 
 @Component({
     selector: 'sm-associated-documents',
-    templateUrl: './smAssociatedDocuments.html'
+    templateUrl: './smAssociatedDocuments.html',
+    standalone: false
 })
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

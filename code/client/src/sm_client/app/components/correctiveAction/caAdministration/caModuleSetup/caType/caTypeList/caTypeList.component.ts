@@ -22,9 +22,10 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-	selector: 'ca-type-list',
-	templateUrl: './caTypeList.html'
-  })
+    selector: 'ca-type-list',
+    templateUrl: './caTypeList.html',
+    standalone: false
+})
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caTypeListService: CaTypeListService;
     caTypeService: CaTypeService;

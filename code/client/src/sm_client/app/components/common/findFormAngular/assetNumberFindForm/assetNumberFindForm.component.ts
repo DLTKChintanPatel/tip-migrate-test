@@ -30,8 +30,9 @@ import dxTreeList, { Row } from 'devextreme/ui/tree_list';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-  selector: 'tip-asset-number-find-form',
-  templateUrl: './assetNumberFindForm.html'
+    selector: 'tip-asset-number-find-form',
+    templateUrl: './assetNumberFindForm.html',
+    standalone: false
 })
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {

@@ -19,7 +19,8 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 
 @Component({
     selector: 'export-license-country-code-rel',
-    templateUrl: './exportLicenseCountryCodeRel.html'
+    templateUrl: './exportLicenseCountryCodeRel.html',
+    standalone: false
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

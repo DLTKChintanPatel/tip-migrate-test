@@ -15,9 +15,10 @@ import {SourceCodeUpdateRequestDTO} from "../../../common/dataservice/dto/source
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'source-code',
-    templateUrl: './sourceCode.html'
-  })
+    selector: 'source-code',
+    templateUrl: './sourceCode.html',
+    standalone: false
+})
 export class SourceCode extends BaseComponentController implements OnInit, OnDestroy{
     sourceCodeService: SourceCodeService;
     angularDataService: AngularDataService;

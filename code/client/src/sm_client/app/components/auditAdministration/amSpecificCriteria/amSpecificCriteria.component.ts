@@ -22,9 +22,10 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector: 'am-specific-criteria',
-    templateUrl: './amSpecificCriteria.html'
-  })
+    selector: 'am-specific-criteria',
+    templateUrl: './amSpecificCriteria.html',
+    standalone: false
+})
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

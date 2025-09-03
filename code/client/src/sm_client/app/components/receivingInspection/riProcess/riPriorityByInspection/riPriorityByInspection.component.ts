@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMai
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
-	selector: 'ri-priority-by-inspection',
-    templateUrl: './riPriorityByInspection.html'
-  })
+    selector: 'ri-priority-by-inspection',
+    templateUrl: './riPriorityByInspection.html',
+    standalone: false
+})
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByInspectionService: RiPriorityByInspectionService;
     angularDataService: AngularDataService;

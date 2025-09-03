@@ -16,9 +16,10 @@ import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 
 @Component({
-	selector: 'commodity-code',
-    templateUrl: './commodityCode.html'
-  })
+    selector: 'commodity-code',
+    templateUrl: './commodityCode.html',
+    standalone: false
+})
 export class CommodityCode extends BaseComponentController implements OnInit, OnDestroy{
     commodityCodeService: CommodityCodeService;
     angularDataService: AngularDataService;

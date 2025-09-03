@@ -11,7 +11,8 @@ import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angu
 
 @Component({
     templateUrl: './apq-status-presentation-modal.component.html',
-    selector: 'apq-status-presentation-modal'
+    selector: 'apq-status-presentation-modal',
+    standalone: false
 })
 export class ApqStatusPresentationModalComponent {
     @Input() lang: any;

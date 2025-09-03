@@ -23,9 +23,10 @@ import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
-	selector: 'ca-void-query',
-	templateUrl: './caVoidQuery.html'
-  })
+    selector: 'ca-void-query',
+    templateUrl: './caVoidQuery.html',
+    standalone: false
+})
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
     angularDataService: AngularDataService;

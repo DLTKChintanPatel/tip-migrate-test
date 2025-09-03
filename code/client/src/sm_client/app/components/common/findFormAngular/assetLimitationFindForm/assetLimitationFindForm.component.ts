@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/AssetLimitationResponseDTO.model';
 
 @Component({
-  selector: 'tip-asset-limitation-find-form',
-  templateUrl: './assetLimitationFindForm.html'
+    selector: 'tip-asset-limitation-find-form',
+    templateUrl: './assetLimitationFindForm.html',
+    standalone: false
 })
 
 export class AssetLimitationFindFormComponent implements OnInit {

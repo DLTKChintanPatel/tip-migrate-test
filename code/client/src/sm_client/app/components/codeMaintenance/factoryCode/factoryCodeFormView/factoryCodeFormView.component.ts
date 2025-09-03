@@ -17,6 +17,7 @@ import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode
 @Component({
     selector: 'factory-code-form-view',
     templateUrl: './factoryCodeFormView.html',
+    standalone: false
 })
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {

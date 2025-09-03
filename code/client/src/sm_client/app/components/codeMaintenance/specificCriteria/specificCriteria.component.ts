@@ -31,9 +31,10 @@ import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 let inputElem = null;
 @Component({
-	selector: 'specific-criteria',
-    templateUrl: './specificCriteria.html'
-  })
+    selector: 'specific-criteria',
+    templateUrl: './specificCriteria.html',
+    standalone: false
+})
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];

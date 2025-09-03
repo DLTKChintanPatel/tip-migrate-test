@@ -19,8 +19,9 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 
 @Component({
-  selector: 'tip-inventory-item-number-find-form',
-  templateUrl: './inventoryItemNumberFindForm.html'
+    selector: 'tip-inventory-item-number-find-form',
+    templateUrl: './inventoryItemNumberFindForm.html',
+    standalone: false
 })
 
 export class InventoryItemNumberFindFormComponent implements OnInit {

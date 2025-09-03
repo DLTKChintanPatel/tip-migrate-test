@@ -13,7 +13,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 @Component({
     selector: 'tc-manage-indenture-routing',
-    templateUrl: './tcManageIndentureRouting.html'
+    templateUrl: './tcManageIndentureRouting.html',
+    standalone: false
 })
 
 export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

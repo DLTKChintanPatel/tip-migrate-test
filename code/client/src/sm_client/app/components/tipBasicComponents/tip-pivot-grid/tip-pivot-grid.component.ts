@@ -6,9 +6,10 @@ import { TipPivotGridHelper } from './tip-pivot-grid-helper';
 import { TipPivotGridConfig } from './tip-pivot-grid.types';
 
 @Component({
-  selector: 'tip-pivot-grid',
-  templateUrl: './tip-pivot-grid.component.html',
-  styleUrls: ['./tip-pivot-grid.component.scss']
+    selector: 'tip-pivot-grid',
+    templateUrl: './tip-pivot-grid.component.html',
+    styleUrls: ['./tip-pivot-grid.component.scss'],
+    standalone: false
 })
 export class TipPivotGridComponent implements OnInit, AfterViewInit {
 

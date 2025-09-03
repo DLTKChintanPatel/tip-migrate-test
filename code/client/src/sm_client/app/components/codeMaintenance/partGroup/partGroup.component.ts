@@ -15,9 +15,10 @@ import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/
 import lodash from 'lodash';
 
 @Component({
-	selector: 'part-group',
-    templateUrl: './partGroup.html'
-  })
+    selector: 'part-group',
+    templateUrl: './partGroup.html',
+    standalone: false
+})
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
     angularDataService: AngularDataService;

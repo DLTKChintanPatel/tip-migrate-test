@@ -20,9 +20,10 @@ import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqType
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Component({
-	selector: 'apq-void-form-view',
-	templateUrl: './apqVoidForm.html'
-  })
+    selector: 'apq-void-form-view',
+    templateUrl: './apqVoidForm.html',
+    standalone: false
+})
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;

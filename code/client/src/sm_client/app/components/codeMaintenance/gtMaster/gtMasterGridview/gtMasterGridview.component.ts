@@ -40,7 +40,8 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 
 @Component({
     selector: 'gt-master-grid-view',
-    templateUrl: './gtMasterGridView.html'
+    templateUrl: './gtMasterGridView.html',
+    standalone: false
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: string;

@@ -18,9 +18,10 @@ import {
 import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
-	selector: 'apq-process-report-type-introduction',
-	templateUrl: './apqProcessReportTypeIntroduction.html'
-  })
+    selector: 'apq-process-report-type-introduction',
+    templateUrl: './apqProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriticalityResponseDTO.model';
 
 @Component({
-	selector: 'asset-criticality-code-list',
-	templateUrl: './assetCriticalityCodeList.html'
-  })
+    selector: 'asset-criticality-code-list',
+    templateUrl: './assetCriticalityCodeList.html',
+    standalone: false
+})
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCriticalityCodeListService: AssetCriticalityCodeListService;
     domain: AssetCriticalityCodeDomain;

@@ -23,7 +23,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     templateUrl: './dmActionHistory.html',
-    selector: 'dm-action-history'
+    selector: 'dm-action-history',
+    standalone: false
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

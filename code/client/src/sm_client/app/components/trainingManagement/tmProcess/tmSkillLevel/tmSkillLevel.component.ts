@@ -21,9 +21,10 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
-	selector: 'tm-skill-level',
-    templateUrl: './tmSkillLevel.html'
-  })
+    selector: 'tm-skill-level',
+    templateUrl: './tmSkillLevel.html',
+    standalone: false
+})
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
     tmSkillLevelService: TmSkillLevelService;
     angularDataService: AngularDataService;

@@ -12,9 +12,10 @@ import { StandardDispositionFindFormComponent } from 'src/sm_client/app/componen
 import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
 
 @Component({
-	selector: 'nc-type-setup-code-usage-general',
-	templateUrl: './ncTypeSetupCodeUsageGeneral.html'
-  })
+    selector: 'nc-type-setup-code-usage-general',
+    templateUrl: './ncTypeSetupCodeUsageGeneral.html',
+    standalone: false
+})
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

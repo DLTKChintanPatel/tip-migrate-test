@@ -39,6 +39,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
+    standalone: false
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

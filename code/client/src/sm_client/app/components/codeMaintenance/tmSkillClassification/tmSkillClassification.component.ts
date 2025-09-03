@@ -14,9 +14,10 @@ import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'tm-skill-classification',
-    templateUrl: './tmSkillClassification.html'
-  })
+    selector: 'tm-skill-classification',
+    templateUrl: './tmSkillClassification.html',
+    standalone: false
+})
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
     tmSkillClassificationService: TmSkillClassificationService;
     angularDataService: AngularDataService;

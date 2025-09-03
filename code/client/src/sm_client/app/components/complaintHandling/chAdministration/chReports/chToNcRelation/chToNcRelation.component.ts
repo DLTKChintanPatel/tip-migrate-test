@@ -12,8 +12,9 @@ import { ChReportsService } from "../chReports.service";
 import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chToRelationReportRequestDTO.model";
 
 @Component({
-	selector: 'ch-to-nc-relation',
-	templateUrl: './chToNcRelation.html'
+    selector: 'ch-to-nc-relation',
+    templateUrl: './chToNcRelation.html',
+    standalone: false
 })
 export class ChToNcRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 

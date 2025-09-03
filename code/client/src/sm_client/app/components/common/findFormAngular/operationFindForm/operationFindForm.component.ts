@@ -16,8 +16,9 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 
 
 @Component({
-  selector: 'tip-operation-find-form',
-  templateUrl: './operationFindForm.html'
+    selector: 'tip-operation-find-form',
+    templateUrl: './operationFindForm.html',
+    standalone: false
 })
 
 export class OperationFindFormComponent implements OnInit {

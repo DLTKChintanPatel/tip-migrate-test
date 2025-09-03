@@ -17,9 +17,10 @@ import { FmeVoidDTO } from 'src/sm_client/app/common/dataservice/dto/FfmeVoidDTO
 
 
 @Component({
-	selector: 'fme-void-list',
-	templateUrl: './fmeVoidList.html'
-  })
+    selector: 'fme-void-list',
+    templateUrl: './fmeVoidList.html',
+    standalone: false
+})
 export class FmeVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeVoidListService: FmeVoidListService;
     domain: FmeVoidDomain;

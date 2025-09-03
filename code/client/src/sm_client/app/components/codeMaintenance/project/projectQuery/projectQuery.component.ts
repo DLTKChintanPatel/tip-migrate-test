@@ -15,9 +15,10 @@ import $log from 'hlog';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
-	selector: 'project-query',
-	templateUrl: './projectQuery.html'
-  })
+    selector: 'project-query',
+    templateUrl: './projectQuery.html',
+    standalone: false
+})
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;
     angularDataService: AngularDataService;

@@ -11,8 +11,9 @@ import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocat
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
-  selector: 'tip-stock-room-loc-find-form',
-  templateUrl: './stockRoomLocFindForm.html'
+    selector: 'tip-stock-room-loc-find-form',
+    templateUrl: './stockRoomLocFindForm.html',
+    standalone: false
 })
 
 export class StockRoomLocFindFormComponent implements OnInit {

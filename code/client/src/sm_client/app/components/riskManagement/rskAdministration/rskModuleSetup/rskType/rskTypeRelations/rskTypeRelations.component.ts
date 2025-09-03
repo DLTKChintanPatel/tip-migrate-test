@@ -8,7 +8,8 @@ import { RskTypeRelationsService } from "./rskTypeRelations.svc";
 
 @Component({
     selector: 'rsk-type-relations',
-    templateUrl: './rskTypeRelations.html'
+    templateUrl: './rskTypeRelations.html',
+    standalone: false
 })
 export class RskTypeRelationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     constructor(public rskTypeRelationsService: RskTypeRelationsService, RskTypeDomain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {

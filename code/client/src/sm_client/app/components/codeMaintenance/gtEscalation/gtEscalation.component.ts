@@ -10,9 +10,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'gt-escalation',
-    templateUrl: './gtEscalation.html'
-  })
+    selector: 'gt-escalation',
+    templateUrl: './gtEscalation.html',
+    standalone: false
+})
 export class GtEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

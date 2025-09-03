@@ -11,7 +11,8 @@ import { LoggedInUsersCommonController } from "./loggedInUsersCommon.controller"
 
 @Component({
     selector: 'logged-in-users',
-    templateUrl: './loggedInUsers.html'
+    templateUrl: './loggedInUsers.html',
+    standalone: false
 })
 
 export class LoggedInUsersComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {

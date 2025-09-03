@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRequestDTO.model";
 
 @Component({
-	selector: 'qualitative-indicator',
-    templateUrl: './qualitativeIndicator.html'
-  })
+    selector: 'qualitative-indicator',
+    templateUrl: './qualitativeIndicator.html',
+    standalone: false
+})
 export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
     qualitativeIndicatorService: QualitativeIndicatorService;
     angularDataService: AngularDataService;

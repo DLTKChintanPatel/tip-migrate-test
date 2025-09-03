@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 
 @Component({
-  selector: 'tip-personnel-type-find-form',
-  templateUrl: './personnelTypeFindForm.html'
+    selector: 'tip-personnel-type-find-form',
+    templateUrl: './personnelTypeFindForm.html',
+    standalone: false
 }) 
 export class PersonnelTypeFindFormComponent implements OnInit {
 	@Input() lang: any;

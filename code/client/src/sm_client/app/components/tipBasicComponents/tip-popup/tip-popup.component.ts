@@ -34,7 +34,8 @@ import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
     selector: 'tip-popup',
-    templateUrl: './tip-popup.html'
+    templateUrl: './tip-popup.html',
+    standalone: false
 })
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -14,9 +14,10 @@ import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservi
 import lodash from 'lodash';
 
 @Component({
-	selector: 'export-license-query',
-	templateUrl: './exportLicenseQuery.html'
-  })
+    selector: 'export-license-query',
+    templateUrl: './exportLicenseQuery.html',
+    standalone: false
+})
 export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

@@ -13,8 +13,9 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 
 @Component({
-	selector:    'factory-to-disposition-relation-query',
-	templateUrl: './factoryToDispositionRelationQuery.html'
+    selector: 'factory-to-disposition-relation-query',
+    templateUrl: './factoryToDispositionRelationQuery.html',
+    standalone: false
 })
 
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {

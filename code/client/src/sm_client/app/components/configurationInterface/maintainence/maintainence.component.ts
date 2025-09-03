@@ -25,7 +25,8 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
     selector: 'maintainence',
-    templateUrl: './maintainence.html'
+    templateUrl: './maintainence.html',
+    standalone: false
 })
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     

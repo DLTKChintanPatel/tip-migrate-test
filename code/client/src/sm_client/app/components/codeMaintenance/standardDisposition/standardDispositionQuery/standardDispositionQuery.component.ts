@@ -12,9 +12,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'standard-disposition-query',
-	templateUrl: './standardDispositionQuery.html'
-  })
+    selector: 'standard-disposition-query',
+    templateUrl: './standardDispositionQuery.html',
+    standalone: false
+})
 export class StandardDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

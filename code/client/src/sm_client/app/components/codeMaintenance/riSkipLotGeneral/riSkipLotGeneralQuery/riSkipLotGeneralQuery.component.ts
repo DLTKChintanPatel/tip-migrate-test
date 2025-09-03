@@ -16,9 +16,10 @@ import { PartGroupFindFormComponent } from '../../../common/findFormAngular/part
 
 
 @Component({
-	selector: 'ri-skip-lot-general-query',
-	templateUrl: './riSkipLotGeneralQuery.html'
-  })
+    selector: 'ri-skip-lot-general-query',
+    templateUrl: './riSkipLotGeneralQuery.html',
+    standalone: false
+})
 export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
     angularDataService: AngularDataService;

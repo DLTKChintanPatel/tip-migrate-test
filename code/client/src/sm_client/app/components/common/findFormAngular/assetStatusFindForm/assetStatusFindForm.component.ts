@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetStatusResponseDTO.model';
 
 @Component({
-  selector: 'tip-asset-status-find-form',
-  templateUrl: './assetStatusFindForm.html'
+    selector: 'tip-asset-status-find-form',
+    templateUrl: './assetStatusFindForm.html',
+    standalone: false
 })
 
 export class AssetStatusFindFormComponent implements OnInit {

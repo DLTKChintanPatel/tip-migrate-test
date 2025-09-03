@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes.model';
 
 @Component({
-	selector: 'action-list',
-	templateUrl: './actionList.html'
-  })
+    selector: 'action-list',
+    templateUrl: './actionList.html',
+    standalone: false
+})
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;
     domain: ActionDomain;

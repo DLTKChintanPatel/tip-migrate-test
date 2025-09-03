@@ -19,9 +19,10 @@ import { NCToCHRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector: 'nc-nc-to-ch-relation',
-    templateUrl: './ncNcToChRelation.html'
-  })
+    selector: 'nc-nc-to-ch-relation',
+    templateUrl: './ncNcToChRelation.html',
+    standalone: false
+})
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToChRelationService: NcNcToChRelationService;
     angularDataService: AngularDataService;

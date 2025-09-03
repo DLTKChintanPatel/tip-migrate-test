@@ -14,8 +14,9 @@ import { Properties } from "devextreme/ui/html_editor";
 import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
 
 @Component({
-  selector: 'tip-nc-task-code-find-form',
-  templateUrl: './ncTaskCodeFindForm.html'
+    selector: 'tip-nc-task-code-find-form',
+    templateUrl: './ncTaskCodeFindForm.html',
+    standalone: false
 })
 export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -18,9 +18,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enu
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-	selector: 'defect-code-list',
-	templateUrl: './defectCodeList.html'
-  })
+    selector: 'defect-code-list',
+    templateUrl: './defectCodeList.html',
+    standalone: false
+})
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;
     gridListContainer: string;

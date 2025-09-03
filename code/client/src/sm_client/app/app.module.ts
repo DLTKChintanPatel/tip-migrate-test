@@ -1,6 +1,6 @@
 import {BrowserModule} from '@angular/platform-browser';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule, inject, provideAppInitializer } from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 // import {UpgradeModule} from '@angular/upgrade/static';
@@ -69,12 +69,10 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
             useHash: true
         })], providers: [
         httpInterceptorProviders,
-        {
-            provide: APP_INITIALIZER,
-            useFactory: initializeApp,
-            deps: [RestService, AngularDataService, UserService],
-            multi: true,
-        },
+        provideAppInitializer(() => {
+        const initializerFn = (initializeApp)(inject(RestService), inject(AngularDataService), inject(UserService));
+        return initializerFn();
+      }),
         provideHttpClient(withInterceptorsFromDi()),
     ] })
 

@@ -18,8 +18,9 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
-	selector: 'tm-personnel-to-skill-relation-list',
-	templateUrl: './tmPersonnelToSkillRelationList.html'
+    selector: 'tm-personnel-to-skill-relation-list',
+    templateUrl: './tmPersonnelToSkillRelationList.html',
+    standalone: false
 })
 
 export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

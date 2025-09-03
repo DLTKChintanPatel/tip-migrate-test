@@ -6,9 +6,10 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from "../../../baseComponent.controller";
 import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRelation.domain";
 @Component({
-	selector: 'program-to-plan-approval-relation',
-    templateUrl: './programToPlanApprovalRelation.html'
-  })
+    selector: 'program-to-plan-approval-relation',
+    templateUrl: './programToPlanApprovalRelation.html',
+    standalone: false
+})
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;

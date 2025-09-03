@@ -17,9 +17,10 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusUpdateDeleteRequestDTO.model';
 
 @Component({
-	selector: 'trace-element-status',
-    templateUrl: './traceElementStatus.html'
-  })
+    selector: 'trace-element-status',
+    templateUrl: './traceElementStatus.html',
+    standalone: false
+})
 export class TraceElementStatus extends BaseComponentController implements OnInit, OnDestroy{
     traceElementStatusService: TraceElementStatusService;
     angularDataService: AngularDataService;

@@ -96,6 +96,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
 @Component({
     selector: 'nc-discrepancy',
     templateUrl: './ncDiscrepancy.html',
+    standalone: false
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

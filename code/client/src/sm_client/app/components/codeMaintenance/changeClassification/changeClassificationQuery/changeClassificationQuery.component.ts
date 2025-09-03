@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {ChangeClassificationListRequestDTO} from "../../../../common/dataservice/dto/changeClassificationListRequestDTO.model";
 
 @Component({
-	selector: 'change-classification-query',
-	templateUrl: './changeClassificationQuery.html'
-  })
+    selector: 'change-classification-query',
+    templateUrl: './changeClassificationQuery.html',
+    standalone: false
+})
 export class ChangeClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationQueryService: ChangeClassificationQueryService;
     angularDataService: AngularDataService;

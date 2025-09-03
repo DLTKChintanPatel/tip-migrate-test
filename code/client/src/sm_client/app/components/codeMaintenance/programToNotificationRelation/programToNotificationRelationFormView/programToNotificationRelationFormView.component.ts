@@ -25,8 +25,9 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 
 @Component({
-	selector:    'program-to-notification-relation-form-view',
-	templateUrl: './programToNotificationRelationFormView.html'
+    selector: 'program-to-notification-relation-form-view',
+    templateUrl: './programToNotificationRelationFormView.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

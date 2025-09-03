@@ -12,9 +12,10 @@ import { DmProcessDomain } from "../dmProcess/dmProcess.domain";
 import lodash from "lodash";
 
 @Component({
-	selector: 'session-variables',
-    templateUrl: './sessionVariables.html'
-  })
+    selector: 'session-variables',
+    templateUrl: './sessionVariables.html',
+    standalone: false
+})
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 

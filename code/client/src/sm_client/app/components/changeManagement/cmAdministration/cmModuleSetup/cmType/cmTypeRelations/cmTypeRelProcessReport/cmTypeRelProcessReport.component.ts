@@ -23,7 +23,8 @@ import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataser
 
 @Component({
     selector: 'cm-type-rel-process-report',
-    templateUrl: './cmTypeRelProcessReport.html'
+    templateUrl: './cmTypeRelProcessReport.html',
+    standalone: false
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeRptTypeRel, CmTypeDomain, CmTypeRelProcessReportService> {

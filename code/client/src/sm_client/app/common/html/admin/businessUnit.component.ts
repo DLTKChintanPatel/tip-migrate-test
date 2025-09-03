@@ -8,7 +8,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'business-unit',
-    templateUrl: './businessUnit.html'
+    templateUrl: './businessUnit.html',
+    standalone: false
 })
 
 export class BusinessUnitComponent implements OnInit {

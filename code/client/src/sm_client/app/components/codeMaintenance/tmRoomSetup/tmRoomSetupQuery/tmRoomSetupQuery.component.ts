@@ -15,9 +15,10 @@ import $log from 'hlog';
 
 
 @Component({
-	selector: 'tm-room-setup-query',
-	templateUrl: './tmRoomSetupQuery.html'
-  })
+    selector: 'tm-room-setup-query',
+    templateUrl: './tmRoomSetupQuery.html',
+    standalone: false
+})
 export class TmRoomSetupQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupQueryService: TmRoomSetupQueryService;
     angularDataService: AngularDataService;

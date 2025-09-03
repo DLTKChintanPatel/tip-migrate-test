@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
 
 @Component({
-	selector: 'potential-areas-of-impact-query',
-	templateUrl: './potentialAreasOfImpactQuery.html'
-  })
+    selector: 'potential-areas-of-impact-query',
+    templateUrl: './potentialAreasOfImpactQuery.html',
+    standalone: false
+})
 export class PotentialAreasOfImpactQuery extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
     angularDataService: AngularDataService;

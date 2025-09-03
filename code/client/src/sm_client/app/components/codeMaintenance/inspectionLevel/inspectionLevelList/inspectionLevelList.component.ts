@@ -17,9 +17,10 @@ import { InspectionLevelListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { GSampleLevelsDTO } from 'src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model';
 
 @Component({
-	selector: 'inspection-level-list',
-	templateUrl: './inspectionLevelList.html'
-  })
+    selector: 'inspection-level-list',
+    templateUrl: './inspectionLevelList.html',
+    standalone: false
+})
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inspectionLevelListService: InspectionLevelListService;
     domain: InspectionLevelDomain;

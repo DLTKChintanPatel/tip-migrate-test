@@ -20,8 +20,9 @@ import { CategoryCodeFindFormComponent } from '../../../../../../common/findForm
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
-	selector: 'ca-type-rel-category-code',
-	templateUrl: './catypeRelCategoryCode.html'
+    selector: 'ca-type-rel-category-code',
+    templateUrl: './catypeRelCategoryCode.html',
+    standalone: false
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {

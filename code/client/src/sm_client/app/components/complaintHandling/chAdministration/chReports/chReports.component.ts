@@ -10,8 +10,9 @@ import { ChReportsCommonController } from "./chReportsCommon.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Component({
-	selector: 'ch-reports',
-	templateUrl: './chReports.html'
+    selector: 'ch-reports',
+    templateUrl: './chReports.html',
+    standalone: false
 })
 export class ChReports extends ChReportsCommonController implements OnInit, OnDestroy {
 

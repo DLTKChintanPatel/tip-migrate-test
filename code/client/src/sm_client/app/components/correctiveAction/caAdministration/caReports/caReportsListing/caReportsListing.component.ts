@@ -29,9 +29,10 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { CaListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caListingReportRequestDTO.model';
 
 @Component({
-	selector: 'ca-reports-listing',
-    templateUrl: './caReportsListing.html'
-  })
+    selector: 'ca-reports-listing',
+    templateUrl: './caReportsListing.html',
+    standalone: false
+})
 export class CaReportsListing extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
         contract?: boolean;

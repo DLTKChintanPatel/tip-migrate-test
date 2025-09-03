@@ -8,9 +8,10 @@ import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
 @Component({
-	selector: 'nc-type-setup-ui-config',
-    templateUrl: './ncTypeSetupUiConfig.html'
-  })
+    selector: 'nc-type-setup-ui-config',
+    templateUrl: './ncTypeSetupUiConfig.html',
+    standalone: false
+})
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 

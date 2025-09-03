@@ -26,7 +26,8 @@ import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
     selector: 'ip-master-relation-sampling',
-    templateUrl: './ipMasterRelationSampling.html'
+    templateUrl: './ipMasterRelationSampling.html',
+    standalone: false
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
     ipMasterRelationSamplingService: IpMasterRelationSamplingService;

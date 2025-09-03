@@ -17,9 +17,10 @@ import { NcGeneralContractDataDTO } from '../../../../../../common/dataservice/d
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 @Component({
-	selector: 'contract-to-location-relation-list',
-	templateUrl: './contractToLocationRelationList.html'
-  })
+    selector: 'contract-to-location-relation-list',
+    templateUrl: './contractToLocationRelationList.html',
+    standalone: false
+})
 export class ContractToLocationRelationList extends ContractToLocationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToLocationRelationListService: ContractToLocationRelationListService;
     domain: ContractToLocationRelationDomain;

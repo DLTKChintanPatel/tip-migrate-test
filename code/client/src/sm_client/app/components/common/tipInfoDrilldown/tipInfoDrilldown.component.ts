@@ -11,8 +11,9 @@ import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDri
 import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
 
 @Component({
-  selector: 'tip-info-drill-down',
-  templateUrl: './tipInfoDrilldown.html'
+    selector: 'tip-info-drill-down',
+    templateUrl: './tipInfoDrilldown.html',
+    standalone: false
 })
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	

@@ -36,8 +36,9 @@ import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecutio
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
-	selector: 'specific-instruction-details',
-    templateUrl: './specificInstructionDetails.html'
+    selector: 'specific-instruction-details',
+    templateUrl: './specificInstructionDetails.html',
+    standalone: false
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;

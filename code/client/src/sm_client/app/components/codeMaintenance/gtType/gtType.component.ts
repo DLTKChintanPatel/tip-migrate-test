@@ -19,9 +19,10 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
-	selector: 'gt-type',
-    templateUrl: './gtType.html'
-  })
+    selector: 'gt-type',
+    templateUrl: './gtType.html',
+    standalone: false
+})
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

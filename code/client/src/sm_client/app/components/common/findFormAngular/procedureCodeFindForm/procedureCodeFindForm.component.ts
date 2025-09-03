@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 
 @Component({
-  selector: 'tip-procedure-code-find-form',
-  templateUrl: './procedureCodeFindForm.html'
+    selector: 'tip-procedure-code-find-form',
+    templateUrl: './procedureCodeFindForm.html',
+    standalone: false
 })
 
 export class ProcedureCodeFindFormComponent implements OnInit {

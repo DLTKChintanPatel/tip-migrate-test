@@ -21,8 +21,9 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
-	selector: 'ca-type-rel-approval-group',
-	templateUrl: './catypeRelApprovalGroup.html'
+    selector: 'ca-type-rel-approval-group',
+    templateUrl: './catypeRelApprovalGroup.html',
+    standalone: false
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {

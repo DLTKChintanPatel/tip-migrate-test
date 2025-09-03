@@ -15,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 @Component({
     selector: 'machine-code-form-view',
     templateUrl: './machineCodeFormView.html',
+    standalone: false
 })
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{

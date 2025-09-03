@@ -25,7 +25,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'consumable-inventory-form-view',
-    templateUrl: './consumableInventoryFormView.html'
+    templateUrl: './consumableInventoryFormView.html',
+    standalone: false
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryFormViewService: ConsumableInventoryFormViewService;

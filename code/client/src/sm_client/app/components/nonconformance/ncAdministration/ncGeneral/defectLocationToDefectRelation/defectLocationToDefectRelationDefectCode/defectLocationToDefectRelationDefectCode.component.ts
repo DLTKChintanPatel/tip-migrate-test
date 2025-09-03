@@ -28,7 +28,8 @@ interface DefectCodeToSave extends GDefectCodes {
 
 @Component({
     selector: 'defect-location-to-defect-relation-defect-code',
-    templateUrl: './defectLocationToDefectRelationDefectCode.html'
+    templateUrl: './defectLocationToDefectRelationDefectCode.html',
+    standalone: false
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;

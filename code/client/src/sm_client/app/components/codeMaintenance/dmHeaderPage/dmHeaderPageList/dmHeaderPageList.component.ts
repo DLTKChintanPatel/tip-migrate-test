@@ -18,8 +18,9 @@ import { DmProcessReportRequestDTO } from '../../../../common/dataservice/dto/dm
 import lodash from 'lodash';
 
 @Component({
-	selector: 'dm-header-page-list',
-	templateUrl: './dmHeaderPageList.html'
+    selector: 'dm-header-page-list',
+    templateUrl: './dmHeaderPageList.html',
+    standalone: false
 })
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

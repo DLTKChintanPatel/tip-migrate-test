@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailureMode.model';
 
 @Component({
-	selector: 'failure-mode-list',
-	templateUrl: './failureModeList.html'
-  })
+    selector: 'failure-mode-list',
+    templateUrl: './failureModeList.html',
+    standalone: false
+})
 export class FailureModeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     failureModeListService: FailureModeListService;
     domain: FailureModeDomain;

@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums
 import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityDeleteRequestDTO.model';
 
 @Component({
-	selector: 'ri-priority-by-po-line-number',
-    templateUrl: './riPriorityByPoLineNumber.html'
-  })
+    selector: 'ri-priority-by-po-line-number',
+    templateUrl: './riPriorityByPoLineNumber.html',
+    standalone: false
+})
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
     angularDataService: AngularDataService;

@@ -14,6 +14,7 @@ import {ProductSubgroupUpdateRequestDTO} from "../../../common/dataservice/dto/p
 @Component({
     selector: 'product-subgroup',
     templateUrl: './productSubgroup.html',
+    standalone: false
 })
 
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{

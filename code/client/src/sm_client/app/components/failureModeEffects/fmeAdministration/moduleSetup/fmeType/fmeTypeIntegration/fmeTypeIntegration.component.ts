@@ -7,7 +7,8 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-integration',
-    templateUrl: './fmeTypeIntegration.html' 
+    templateUrl: './fmeTypeIntegration.html',
+    standalone: false
 })
 export class FmeTypeIntegrationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];

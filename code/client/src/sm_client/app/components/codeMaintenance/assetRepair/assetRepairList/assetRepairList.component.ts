@@ -15,8 +15,9 @@ import { AssetRepairResponseDTO } from '../../../../common/dataservice/dto/asset
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
 
 @Component({
-	selector: 'asset-repair-list',
-	templateUrl: './assetRepairList.html'
+    selector: 'asset-repair-list',
+    templateUrl: './assetRepairList.html',
+    standalone: false
 })
 
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

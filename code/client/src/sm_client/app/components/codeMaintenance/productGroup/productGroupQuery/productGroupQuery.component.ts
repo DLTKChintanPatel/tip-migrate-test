@@ -12,8 +12,9 @@ import {UIRouter} from '@uirouter/angular';
 
 
 @Component({
-	selector: 'product-group-query',
-	templateUrl: './productGroupQuery.html'
+    selector: 'product-group-query',
+    templateUrl: './productGroupQuery.html',
+    standalone: false
 })
 
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {

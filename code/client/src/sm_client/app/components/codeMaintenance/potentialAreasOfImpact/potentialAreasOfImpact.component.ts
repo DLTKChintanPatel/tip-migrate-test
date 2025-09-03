@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "../../../common/dataservice/dto/potentialAreasOfImpactSaveUpdateRequestDTO.model";
 
 @Component({
-	selector: 'potential-areas-of-impact',
-    templateUrl: './potentialAreasOfImpact.html'
-  })
+    selector: 'potential-areas-of-impact',
+    templateUrl: './potentialAreasOfImpact.html',
+    standalone: false
+})
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
     potentialAreasOfImpactService: PotentialAreasOfImpactService;
     angularDataService: AngularDataService;

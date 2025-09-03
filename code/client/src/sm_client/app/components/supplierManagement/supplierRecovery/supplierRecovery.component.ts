@@ -28,8 +28,9 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryRequestDTO.model';
 
 @Component({
-	selector: 'supplier-recovery',
-    templateUrl: './supplierRecovery.html'
+    selector: 'supplier-recovery',
+    templateUrl: './supplierRecovery.html',
+    standalone: false
 })
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;

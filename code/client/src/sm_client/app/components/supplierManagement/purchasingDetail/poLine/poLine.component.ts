@@ -33,6 +33,7 @@ import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/rout
 @Component({
     selector: 'po-line',
     templateUrl: './poLine.html',
+    standalone: false
 })
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;

@@ -23,8 +23,9 @@ var childScope:any = {};
 var parentScope:any = {};
 @Component({
     selector: 'tip-uid-form',
-    templateUrl: './tipUidForm.html'
-  })
+    templateUrl: './tipUidForm.html',
+    standalone: false
+})
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;

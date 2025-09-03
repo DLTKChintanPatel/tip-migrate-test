@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMai
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
-	selector: 'view-consumable-transactions',
-    templateUrl: './viewConsumableTransactions.html'
-  })
+    selector: 'view-consumable-transactions',
+    templateUrl: './viewConsumableTransactions.html',
+    standalone: false
+})
 export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
     viewConsumableTransactionsService: ViewConsumableTransactionsService;
     angularDataService: AngularDataService;

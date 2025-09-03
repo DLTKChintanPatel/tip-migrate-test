@@ -17,9 +17,10 @@ import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTyp
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
-	selector: 'gt-type-list',
-    templateUrl: './gtTypeList.html'
-  })
+    selector: 'gt-type-list',
+    templateUrl: './gtTypeList.html',
+    standalone: false
+})
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
 	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

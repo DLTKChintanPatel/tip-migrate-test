@@ -19,9 +19,10 @@ import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseReque
 import lodash from "lodash";
 
 @Component({
-	selector: 'apq-process-report-type-list',
-	templateUrl: './apqProcessReportTypeList.html'
-  })
+    selector: 'apq-process-report-type-list',
+    templateUrl: './apqProcessReportTypeList.html',
+    standalone: false
+})
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeListService: ApqProcessReportTypeListService;
     domain: ApqProcessReportTypeDomain;

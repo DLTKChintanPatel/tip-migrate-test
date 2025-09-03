@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelUpdateRequestDTO.model';
 
 @Component({
-	selector: 'inspection-level',
-    templateUrl: './inspectionLevel.html'
-  })
+    selector: 'inspection-level',
+    templateUrl: './inspectionLevel.html',
+    standalone: false
+})
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
     inspectionLevelService: InspectionLevelService;
     angularDataService: AngularDataService;

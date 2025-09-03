@@ -17,7 +17,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'am-pass-fail-code-form-view',
-    templateUrl: './amPassFailCodeFormView.html'
+    templateUrl: './amPassFailCodeFormView.html',
+    standalone: false
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeFormViewService: AmPassFailCodeFormViewService;

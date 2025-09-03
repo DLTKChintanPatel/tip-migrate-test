@@ -6,8 +6,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'fme-type-ui-config',
-    templateUrl: './fmeTypeUiConfig.html'
+    selector: 'fme-type-ui-config',
+    templateUrl: './fmeTypeUiConfig.html',
+    standalone: false
 })
 
 export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements OnInit, OnDestroy {

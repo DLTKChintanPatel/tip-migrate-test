@@ -25,8 +25,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 @Component({
-	selector: 'ri-fai-inspect',
-	templateUrl: './riFaiInspect.html'
+    selector: 'ri-fai-inspect',
+    templateUrl: './riFaiInspect.html',
+    standalone: false
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;

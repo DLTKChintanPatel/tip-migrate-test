@@ -14,9 +14,10 @@ import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-limitation-query',
-	templateUrl: './assetLimitationQuery.html'
-  })
+    selector: 'asset-limitation-query',
+    templateUrl: './assetLimitationQuery.html',
+    standalone: false
+})
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;
     angularDataService: AngularDataService;

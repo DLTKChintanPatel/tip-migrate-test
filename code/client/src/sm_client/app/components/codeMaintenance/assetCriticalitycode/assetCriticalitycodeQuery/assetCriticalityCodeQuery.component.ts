@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-	selector: 'asset-criticality-code-query',
-	templateUrl: './assetCriticalityCodeQuery.html'
-  })
+    selector: 'asset-criticality-code-query',
+    templateUrl: './assetCriticalityCodeQuery.html',
+    standalone: false
+})
 export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

@@ -21,7 +21,8 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
 
 @Component({
     selector: 'ri-traceable-element-select-modal',
-    templateUrl: './riTraceableElementSelect.html'
+    templateUrl: './riTraceableElementSelect.html',
+    standalone: false
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

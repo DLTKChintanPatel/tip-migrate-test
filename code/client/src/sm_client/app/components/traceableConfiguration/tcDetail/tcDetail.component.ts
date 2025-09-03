@@ -58,8 +58,9 @@ import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataser
 import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
 
 @Component({
-	selector: 'tc-detail',
-    templateUrl: './tcDetail.html'
+    selector: 'tc-detail',
+    templateUrl: './tcDetail.html',
+    standalone: false
 })
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
     stateParams: any;

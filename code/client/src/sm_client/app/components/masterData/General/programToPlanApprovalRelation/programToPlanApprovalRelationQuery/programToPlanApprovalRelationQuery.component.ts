@@ -15,9 +15,10 @@ import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'program-to-plan-approval-relation-query',
-	templateUrl: './programToPlanApprovalRelationQuery.html'
-  })
+    selector: 'program-to-plan-approval-relation-query',
+    templateUrl: './programToPlanApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
     vari: any[];

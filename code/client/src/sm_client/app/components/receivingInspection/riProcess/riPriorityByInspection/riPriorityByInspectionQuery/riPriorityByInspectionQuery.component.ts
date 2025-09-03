@@ -20,9 +20,10 @@ import { PoNumberFindFormComponent } from '../../../../common/findFormAngular/po
 import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 
 @Component({
-	selector: 'ri-priority-by-inspection-query',
-	templateUrl: './riPriorityByInspectionQuery.html'
-  })
+    selector: 'ri-priority-by-inspection-query',
+    templateUrl: './riPriorityByInspectionQuery.html',
+    standalone: false
+})
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;

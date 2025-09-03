@@ -18,7 +18,8 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
-    templateUrl: './ipInspectCreateUi.html'
+    templateUrl: './ipInspectCreateUi.html',
+    standalone: false
 })
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
     ipIdentService: ipInspectCreateUiService;

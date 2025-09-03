@@ -13,9 +13,10 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 import lodash from 'lodash';
 
 @Component({
-	selector: 'tm-personnel-type',
-    templateUrl: './tmPersonnelType.html'
-  })
+    selector: 'tm-personnel-type',
+    templateUrl: './tmPersonnelType.html',
+    standalone: false
+})
   
   export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {
    

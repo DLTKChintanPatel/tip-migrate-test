@@ -13,8 +13,9 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
-  selector: 'tip-data-segment-find-form',
-  templateUrl: './dataSegmentFindForm.html'
+    selector: 'tip-data-segment-find-form',
+    templateUrl: './dataSegmentFindForm.html',
+    standalone: false
 })
 export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;

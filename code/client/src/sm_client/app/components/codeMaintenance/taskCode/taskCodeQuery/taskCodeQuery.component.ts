@@ -11,8 +11,9 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from '@uirouter/angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
-	selector: 'task-code-query',
-	templateUrl: './taskCodeQuery.html'
+    selector: 'task-code-query',
+    templateUrl: './taskCodeQuery.html',
+    standalone: false
 })
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {

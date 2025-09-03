@@ -10,9 +10,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 @Component({
-	selector: 'title-occupation-query',
-	templateUrl: './titleOccupationQuery.html',
-  })
+    selector: 'title-occupation-query',
+    templateUrl: './titleOccupationQuery.html',
+    standalone: false
+})
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
     angularDataService: AngularDataService;

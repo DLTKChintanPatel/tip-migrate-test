@@ -15,9 +15,10 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { ViewAllocationsCommonController } from './viewAllocationsCommon.controller';
 
 @Component({
-	selector: 'view-allocations',
-    templateUrl: './viewAllocations.html'
-  })
+    selector: 'view-allocations',
+    templateUrl: './viewAllocations.html',
+    standalone: false
+})
 export class ViewAllocations extends ViewAllocationsCommonController implements OnInit, OnDestroy{
     viewAllocationsService: ViewAllocationsService;
     domain: ViewAllocationsDomain;

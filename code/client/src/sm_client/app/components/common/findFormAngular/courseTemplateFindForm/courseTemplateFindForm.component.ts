@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { TmCourseTemplates } from '../../../../common/dataservice/domain/tmCourseTemplates.model';
 
 @Component({
-  selector: 'tip-course-template-find-form',
-  templateUrl: './courseTemplateFindForm.html'
+    selector: 'tip-course-template-find-form',
+    templateUrl: './courseTemplateFindForm.html',
+    standalone: false
 })
 
 export class CourseTemplateFindFormComponent implements OnInit {

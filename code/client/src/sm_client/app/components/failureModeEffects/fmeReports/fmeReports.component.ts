@@ -12,9 +12,10 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { FmeReportsCommonController } from './fmeReportsCommon.controller';
 
 @Component({
-	selector: 'fme-reports',
-    templateUrl: './fmeReports.html'
-  })
+    selector: 'fme-reports',
+    templateUrl: './fmeReports.html',
+    standalone: false
+})
 export class FmeReports extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
     

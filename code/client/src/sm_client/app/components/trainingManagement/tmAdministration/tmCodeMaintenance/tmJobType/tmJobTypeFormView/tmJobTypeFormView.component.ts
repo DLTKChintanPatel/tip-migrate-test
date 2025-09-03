@@ -14,9 +14,10 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 
 
 @Component({
-	selector: 'tm-job-type-form-view',
-	templateUrl: './tmJobTypeFormView.html'
-  })
+    selector: 'tm-job-type-form-view',
+    templateUrl: './tmJobTypeFormView.html',
+    standalone: false
+})
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeFormViewService: TmJobTypeFormViewService;

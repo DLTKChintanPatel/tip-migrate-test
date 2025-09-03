@@ -7,7 +7,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
     selector: 'ca-notification-template',
-	templateUrl: './caNotificationTemplate.html'
+    templateUrl: './caNotificationTemplate.html',
+    standalone: false
 })
 export class CaNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

@@ -14,8 +14,9 @@ import { Properties } from "devextreme/ui/html_editor";
 import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 
 @Component({
-  selector: 'tip-ca-std-texts-find-form',
-  templateUrl: './caStdTextsFindForm.html'
+    selector: 'tip-ca-std-texts-find-form',
+    templateUrl: './caStdTextsFindForm.html',
+    standalone: false
 })
 
 export class CaStdTextsFindFormComponent implements OnInit{

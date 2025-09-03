@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
 
 @Component({
-  selector: 'tip-dm-category-find-form',
-  templateUrl: './dmCategoryFindForm.html'
+    selector: 'tip-dm-category-find-form',
+    templateUrl: './dmCategoryFindForm.html',
+    standalone: false
 })
 
 export class DmCategoryFindFormComponent implements OnInit {

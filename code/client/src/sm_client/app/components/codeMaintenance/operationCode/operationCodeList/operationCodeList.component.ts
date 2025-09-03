@@ -23,9 +23,10 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
-	selector: 'operation-code-list',
-    templateUrl: './operationCodeList.html'
-  })
+    selector: 'operation-code-list',
+    templateUrl: './operationCodeList.html',
+    standalone: false
+})
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
     angularDataService : AngularDataService;

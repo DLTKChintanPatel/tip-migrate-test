@@ -12,9 +12,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
-	selector: 'dm-escalation',
-    templateUrl: './dmEscalation.html'
-  })
+    selector: 'dm-escalation',
+    templateUrl: './dmEscalation.html',
+    standalone: false
+})
 export class DmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     dmEscalationService: DmEscalationService;
     angularDataService: AngularDataService;

@@ -20,8 +20,9 @@ import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/
 import { isNullOrEmpty } from "../../../../../utils/objectUtils";
 
 @Component({
-	selector: 'ch-pareto',
-	templateUrl: './chPareto.html'
+    selector: 'ch-pareto',
+    templateUrl: './chPareto.html',
+    standalone: false
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 

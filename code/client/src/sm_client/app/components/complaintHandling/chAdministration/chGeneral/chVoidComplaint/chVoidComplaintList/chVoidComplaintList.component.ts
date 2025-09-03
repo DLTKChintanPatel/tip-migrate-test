@@ -16,9 +16,10 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chVoidComplaintResponseDTO.model';
 
 @Component({
-	selector: 'ch-void-complaint-list',
-	templateUrl: './chVoidComplaintList.html'
-  })
+    selector: 'ch-void-complaint-list',
+    templateUrl: './chVoidComplaintList.html',
+    standalone: false
+})
 export class ChVoidComplaintList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chVoidComplaintListService: ChVoidComplaintListService;
     domain: ChVoidComplaintDomain;

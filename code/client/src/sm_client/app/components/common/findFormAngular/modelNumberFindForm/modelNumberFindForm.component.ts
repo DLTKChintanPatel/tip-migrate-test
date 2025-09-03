@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 
 @Component({
-  selector: 'tip-model-number-find-form',
-  templateUrl: './modelNumberFindForm.html'
+    selector: 'tip-model-number-find-form',
+    templateUrl: './modelNumberFindForm.html',
+    standalone: false
 })
 
 export class ModelNumberFindFormComponent implements OnInit {

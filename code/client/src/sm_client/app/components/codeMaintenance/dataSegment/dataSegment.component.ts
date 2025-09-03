@@ -15,7 +15,8 @@ import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/
 
 @Component({
     selector: 'data-segment',
-    templateUrl: './dataSegment.html'
+    templateUrl: './dataSegment.html',
+    standalone: false
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;

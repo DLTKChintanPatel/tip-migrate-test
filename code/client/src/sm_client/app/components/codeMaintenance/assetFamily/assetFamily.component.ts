@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { GtToolFamilyRequestDTO } from '../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
 
 @Component({
-	selector: 'asset-family',
-    templateUrl: './assetFamily.html'
-  })
+    selector: 'asset-family',
+    templateUrl: './assetFamily.html',
+    standalone: false
+})
 export class AssetFamily extends BaseComponentController implements OnInit, OnDestroy{
     assetFamilyService: AssetFamilyService;
     angularDataService: AngularDataService;

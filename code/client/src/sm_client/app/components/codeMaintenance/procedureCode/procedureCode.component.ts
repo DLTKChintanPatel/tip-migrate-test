@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'procedure-code',
-    templateUrl: './procedureCode.html'
-  })
+    selector: 'procedure-code',
+    templateUrl: './procedureCode.html',
+    standalone: false
+})
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
     procedureCodeService: ProcedureCodeService;
     angularDataService: AngularDataService;

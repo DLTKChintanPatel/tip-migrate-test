@@ -9,8 +9,9 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 
 @Component({
-  selector: 'tip-job-code-find-form',
-  templateUrl: './jobCodeFindForm.html'
+    selector: 'tip-job-code-find-form',
+    templateUrl: './jobCodeFindForm.html',
+    standalone: false
 })
 
 export class JobCodeFindFormComponent implements OnInit {

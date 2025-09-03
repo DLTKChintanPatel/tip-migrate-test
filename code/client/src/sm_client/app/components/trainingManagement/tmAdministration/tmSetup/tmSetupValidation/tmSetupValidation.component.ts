@@ -10,6 +10,7 @@ import lodash from 'lodash';
 @Component({
     selector: 'tm-setup-validation',
     templateUrl: './tmSetupValidation.html',
+    standalone: false
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupValidationService: TmSetupValidationService;

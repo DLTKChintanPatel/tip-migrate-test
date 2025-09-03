@@ -11,8 +11,9 @@ import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/d
 import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 
 @Component({
-  selector: 'tip-product-group-find-form',
-  templateUrl: './productGroupFindForm.html'
+    selector: 'tip-product-group-find-form',
+    templateUrl: './productGroupFindForm.html',
+    standalone: false
 })
 
 export class ProductGroupFindFormComponent implements OnInit {

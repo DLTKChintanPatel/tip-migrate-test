@@ -24,7 +24,8 @@ import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto
 
 @Component({
     selector: 'approval-group-supplier-access',
-	templateUrl: './approvalGroupSupplierAccess.html'
+    templateUrl: './approvalGroupSupplierAccess.html',
+    standalone: false
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

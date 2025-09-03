@@ -22,7 +22,8 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
 
 @Component({
     selector: 'nc-type-setup-disp-code-relation',
-    templateUrl: './ncTypeSetupDispCodeRelation.html'
+    templateUrl: './ncTypeSetupDispCodeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {

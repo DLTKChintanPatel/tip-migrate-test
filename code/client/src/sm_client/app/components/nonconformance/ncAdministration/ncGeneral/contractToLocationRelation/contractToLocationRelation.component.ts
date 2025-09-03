@@ -12,9 +12,10 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 import lodash from 'lodash';
 
 @Component({
-	selector: 'contract-to-location-relation',
-    templateUrl: './contractToLocationRelation.html'
-  })
+    selector: 'contract-to-location-relation',
+    templateUrl: './contractToLocationRelation.html',
+    standalone: false
+})
 export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
     contractToLocationRelationService: ContractToLocationRelationService;
     angularDataService: AngularDataService;

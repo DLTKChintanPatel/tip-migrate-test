@@ -15,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 @Component({
     selector: 'receipts',
     templateUrl: './receipts.html',
+    standalone: false
 })
 
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

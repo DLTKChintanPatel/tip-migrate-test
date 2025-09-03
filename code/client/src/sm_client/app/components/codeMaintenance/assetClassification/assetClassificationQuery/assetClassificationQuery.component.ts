@@ -12,9 +12,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-classification-query',
-	templateUrl: './assetClassificationQuery.html'
-  })
+    selector: 'asset-classification-query',
+    templateUrl: './assetClassificationQuery.html',
+    standalone: false
+})
 export class AssetClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

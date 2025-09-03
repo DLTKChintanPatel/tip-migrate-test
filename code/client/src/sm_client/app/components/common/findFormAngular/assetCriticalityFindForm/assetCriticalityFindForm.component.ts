@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GtToolCriticalityResponseDTO } from '../../../../common/dataservice/dto/gtToolCriticalityResponseDTO.model';
 
 @Component({
-  selector: 'tip-asset-criticality-find-form',
-  templateUrl: './assetCriticalityFindForm.html'
+    selector: 'tip-asset-criticality-find-form',
+    templateUrl: './assetCriticalityFindForm.html',
+    standalone: false
 })
 
 export class AssetCriticalityFindFormComponent implements OnInit {

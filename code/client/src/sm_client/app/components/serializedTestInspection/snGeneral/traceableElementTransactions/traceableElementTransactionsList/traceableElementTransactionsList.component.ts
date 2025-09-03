@@ -14,9 +14,10 @@ import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloor
 import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
 
 @Component({
-	selector: 'traceable-element-transactions-list',
-	templateUrl: './traceableElementTransactionsList.html'
-  })
+    selector: 'traceable-element-transactions-list',
+    templateUrl: './traceableElementTransactionsList.html',
+    standalone: false
+})
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;

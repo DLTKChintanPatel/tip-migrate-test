@@ -21,6 +21,7 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
 @Component({
     selector: 'ac-security-group-cm-type-rel',
     templateUrl: './acSecurityGroupCmTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService;

@@ -21,7 +21,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'cm-void-form-view',
-    templateUrl: './cmVoidFormView.html'
+    templateUrl: './cmVoidFormView.html',
+    standalone: false
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidFormViewService: CmVoidFormViewService;

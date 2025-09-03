@@ -18,7 +18,8 @@ import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCount
 
 @Component({
     selector: 'country-code-form-view',
-    templateUrl: './countryCodeFormView.html'
+    templateUrl: './countryCodeFormView.html',
+    standalone: false
 })
 export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;

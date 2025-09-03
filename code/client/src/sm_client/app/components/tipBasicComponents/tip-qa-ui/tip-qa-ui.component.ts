@@ -11,8 +11,9 @@ import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-  selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html'
+    selector: 'tip-qa-ui',
+    templateUrl: './tip-qa-ui.html',
+    standalone: false
 })
 
 export class TipQaUiComponent implements AfterViewInit {
@@ -70,7 +71,7 @@ export class TipQaUiComponent implements AfterViewInit {
         return typeof value === 'string' || value instanceof String;
     }
 
-    getDropDownList(): TipQaDropDownSelectOptions[]{
+    getDropDownList(): TipQaDropDownSelectOptions[] | any{
         return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
     }
 

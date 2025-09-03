@@ -14,8 +14,9 @@ import { Properties } from "devextreme/ui/html_editor";
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 
 @Component({
-  selector: 'tip-dm-task-code-find-form',
-  templateUrl: './dmTaskCodeFindForm.html'
+    selector: 'tip-dm-task-code-find-form',
+    templateUrl: './dmTaskCodeFindForm.html',
+    standalone: false
 })
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

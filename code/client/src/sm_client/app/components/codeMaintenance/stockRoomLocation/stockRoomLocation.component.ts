@@ -15,9 +15,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
 
 @Component({
-	selector: 'stock-room-location',
-    templateUrl: './stockRoomLocation.html'
-  })
+    selector: 'stock-room-location',
+    templateUrl: './stockRoomLocation.html',
+    standalone: false
+})
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
     stockRoomLocationService: StockRoomLocationService;
     angularDataService: AngularDataService;

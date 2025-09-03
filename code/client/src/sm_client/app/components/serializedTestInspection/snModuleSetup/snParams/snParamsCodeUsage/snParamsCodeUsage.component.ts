@@ -8,9 +8,10 @@ import { SnParamsCodeUsageService } from './snParamsCodeUsage.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-code-usage',
-    templateUrl: './snParamsCodeUsage.html'
-  })
+    selector: 'sn-params-code-usage',
+    templateUrl: './snParamsCodeUsage.html',
+    standalone: false
+})
 export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

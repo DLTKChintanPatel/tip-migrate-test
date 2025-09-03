@@ -16,6 +16,7 @@ import { FactoryCodeUpdateRequestDTO } from '../../../common/dataservice/dto/fac
 @Component({
     selector: 'factory-code',
     templateUrl: './factoryCode.html',
+    standalone: false
 })
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {

@@ -33,9 +33,10 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Component({
-	selector: 'traceable-element-transactions-query',
-	templateUrl: './traceableElementTransactionsQuery.html'
-  })
+    selector: 'traceable-element-transactions-query',
+    templateUrl: './traceableElementTransactionsQuery.html',
+    standalone: false
+})
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
     angularDataService: AngularDataService;

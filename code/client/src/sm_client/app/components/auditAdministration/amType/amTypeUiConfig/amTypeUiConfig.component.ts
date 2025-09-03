@@ -6,8 +6,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'am-type-ui-config',
-    templateUrl: './amTypeUiConfig.html'
+    selector: 'am-type-ui-config',
+    templateUrl: './amTypeUiConfig.html',
+    standalone: false
 })
 
 export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {

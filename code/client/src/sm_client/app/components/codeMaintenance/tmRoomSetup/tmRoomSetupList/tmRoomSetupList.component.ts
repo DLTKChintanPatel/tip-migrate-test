@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/TmRoomSetup.model';
 
 @Component({
-	selector: 'tm-room-setup-list',
-	templateUrl: './tmRoomSetupList.html'
-  })
+    selector: 'tm-room-setup-list',
+    templateUrl: './tmRoomSetupList.html',
+    standalone: false
+})
 export class TmRoomSetupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmRoomSetupListService: TmRoomSetupListService;
     domain: TmRoomSetupDomain;

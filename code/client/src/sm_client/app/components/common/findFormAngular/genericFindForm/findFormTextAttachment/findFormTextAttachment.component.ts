@@ -5,8 +5,9 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { Properties } from "devextreme/ui/html_editor";
 
 @Component({
-	selector: 'find-form-text-attachment',
-	templateUrl: './findFormTextAttachment.html'
+    selector: 'find-form-text-attachment',
+    templateUrl: './findFormTextAttachment.html',
+    standalone: false
 })
 export class FindFormTextAttachmentComponent implements AfterViewInit{
     @Input() lang: Map<string, string>;

@@ -33,7 +33,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'export-license-form-view',
-    templateUrl: './exportLicenseFormView.html'
+    templateUrl: './exportLicenseFormView.html',
+    standalone: false
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

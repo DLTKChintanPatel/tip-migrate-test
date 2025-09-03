@@ -44,7 +44,8 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
-    templateUrl: './riSpecificCriteriaFormView.html'
+    templateUrl: './riSpecificCriteriaFormView.html',
+    standalone: false
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -15,9 +15,10 @@ import lodash from 'lodash';
 import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 
 @Component({
-	selector: 'am-audit-type-query',
-	templateUrl: './amAuditTypeQuery.html'
-  })
+    selector: 'am-audit-type-query',
+    templateUrl: './amAuditTypeQuery.html',
+    standalone: false
+})
 export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeQueryService: AmAuditTypeQueryService;
     angularDataService: AngularDataService;

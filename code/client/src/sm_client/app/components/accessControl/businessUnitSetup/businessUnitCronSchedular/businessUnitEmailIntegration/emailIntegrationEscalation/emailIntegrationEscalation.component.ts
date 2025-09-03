@@ -11,6 +11,7 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
 @Component({
     selector: 'email-integration-escalation',
     templateUrl: './emailIntegrationEscalation.html',
+    standalone: false
 })
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements
 OnInit, OnDestroy {

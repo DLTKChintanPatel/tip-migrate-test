@@ -13,7 +13,8 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiParametersService } from '../riParameters.service';
 @Component({
     selector: 'ri-parameters-skip-lot',
-    templateUrl: './skipLot.html'
+    templateUrl: './skipLot.html',
+    standalone: false
 })
 export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
     skipLotService: SkipLotService;

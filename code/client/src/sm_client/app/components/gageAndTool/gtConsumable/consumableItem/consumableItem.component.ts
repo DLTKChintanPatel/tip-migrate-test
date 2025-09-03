@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums
 import { GtConsumablesSaveUpdateRequestDTO } from '../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
 
 @Component({
-	selector: 'consumable-item',
-    templateUrl: './consumableItem.html'
-  })
+    selector: 'consumable-item',
+    templateUrl: './consumableItem.html',
+    standalone: false
+})
 export class ConsumableItem extends BaseComponentController implements OnInit, OnDestroy{
     consumableItemService: ConsumableItemService;
     angularDataService: AngularDataService;

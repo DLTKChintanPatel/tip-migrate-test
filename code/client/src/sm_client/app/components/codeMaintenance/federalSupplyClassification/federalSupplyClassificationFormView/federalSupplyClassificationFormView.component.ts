@@ -14,7 +14,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
     selector: 'federal-supply-classification-form-view',
-    templateUrl: './federalSupplyClassificationFormView.html'
+    templateUrl: './federalSupplyClassificationFormView.html',
+    standalone: false
 })
 export class FederalSupplyClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService;

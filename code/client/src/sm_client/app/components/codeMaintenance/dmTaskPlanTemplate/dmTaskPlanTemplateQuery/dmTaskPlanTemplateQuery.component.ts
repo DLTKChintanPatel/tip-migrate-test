@@ -14,9 +14,10 @@ import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/ap
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 
 @Component({
-	selector: 'dm-task-plan-template-query',
-	templateUrl: './dmTaskPlanTemplateQuery.html'
-  })
+    selector: 'dm-task-plan-template-query',
+    templateUrl: './dmTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

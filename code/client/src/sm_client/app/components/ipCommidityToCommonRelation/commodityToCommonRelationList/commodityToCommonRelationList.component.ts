@@ -17,9 +17,10 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 
 @Component({
-	selector: 'commodity-to-common-relation-list',
-	templateUrl: './commodityToCommonRelationList.html'
-  })
+    selector: 'commodity-to-common-relation-list',
+    templateUrl: './commodityToCommonRelationList.html',
+    standalone: false
+})
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
     commodityToCommonListService: CommodityToCommonListService;
     domain: IpCommodityToCommonRelationDomain;

@@ -11,8 +11,9 @@ import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
 @Component({
-  selector: 'tip-cause-code-find-form',
-  templateUrl: './causeCodeFindForm.html'
+    selector: 'tip-cause-code-find-form',
+    templateUrl: './causeCodeFindForm.html',
+    standalone: false
 })
 
 export class CauseCodeFindFormComponent implements OnInit {

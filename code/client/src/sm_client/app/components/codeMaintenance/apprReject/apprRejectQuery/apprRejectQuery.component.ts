@@ -12,8 +12,9 @@ import {UIRouter} from '@uirouter/angular';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
-	selector: 'appr-reject-query',
-	templateUrl: './apprRejectQuery.html'
+    selector: 'appr-reject-query',
+    templateUrl: './apprRejectQuery.html',
+    standalone: false
 })
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {

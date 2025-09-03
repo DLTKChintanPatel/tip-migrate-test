@@ -21,8 +21,9 @@ import lodash from 'lodash';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
-	selector: 'ri-fai',
-	templateUrl: './riFai.html'
+    selector: 'ri-fai',
+    templateUrl: './riFai.html',
+    standalone: false
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: any;

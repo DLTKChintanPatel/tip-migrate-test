@@ -23,8 +23,9 @@ import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModel
 import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
-  selector: 'tip-reassignee-find-form',
-  templateUrl: './reassigneeFindForm.html'
+    selector: 'tip-reassignee-find-form',
+    templateUrl: './reassigneeFindForm.html',
+    standalone: false
 })
 
 export class ReassigneeFindFormComponent implements OnInit {

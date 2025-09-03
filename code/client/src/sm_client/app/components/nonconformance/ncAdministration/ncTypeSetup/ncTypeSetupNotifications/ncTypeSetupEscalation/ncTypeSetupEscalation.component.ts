@@ -11,9 +11,10 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 
 @Component({
-	selector: 'nc-type-setup-notifications-escalation',
-	templateUrl: './ncTypeSetupEscalation.html'
-  })
+    selector: 'nc-type-setup-notifications-escalation',
+    templateUrl: './ncTypeSetupEscalation.html',
+    standalone: false
+})
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

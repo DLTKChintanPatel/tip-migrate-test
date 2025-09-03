@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import $log from 'hlog';
 
 @Component({
-	selector: 'audit-objective-comments',
-    templateUrl: './auditObjectiveComments.html'
-  })
+    selector: 'audit-objective-comments',
+    templateUrl: './auditObjectiveComments.html',
+    standalone: false
+})
 export class AuditObjectiveComments extends BaseComponentController implements OnInit, OnDestroy{
     auditObjectiveCommentsService: AuditObjectiveCommentsService;
     angularDataService: AngularDataService;

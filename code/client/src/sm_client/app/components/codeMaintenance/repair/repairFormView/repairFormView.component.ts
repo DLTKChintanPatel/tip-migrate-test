@@ -14,7 +14,8 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'repair-form-view',
-    templateUrl: './repairFormView.html'
+    templateUrl: './repairFormView.html',
+    standalone: false
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
     repairFormViewService: RepairFormViewService;

@@ -12,9 +12,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
-	selector: 'ri-maintain-loc-by-inspection',
-    templateUrl: './riMaintainLocByInspection.html'
-  })
+    selector: 'ri-maintain-loc-by-inspection',
+    templateUrl: './riMaintainLocByInspection.html',
+    standalone: false
+})
 export class RiMaintainLocByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riMaintainLocByInspectionService: RiMaintainLocByInspectionService;
     angularDataService: AngularDataService;

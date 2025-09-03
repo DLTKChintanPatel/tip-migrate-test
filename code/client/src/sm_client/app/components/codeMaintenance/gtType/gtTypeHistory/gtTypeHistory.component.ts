@@ -17,9 +17,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 
 @Component({
-	selector: 'gt-type-history',
-    templateUrl: './gtTypeHistory.html'
-  })
+    selector: 'gt-type-history',
+    templateUrl: './gtTypeHistory.html',
+    standalone: false
+})
 export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	gtTypeHistoryListGridContainer: string;
 	gtTypeHistoryListGenericName: string;

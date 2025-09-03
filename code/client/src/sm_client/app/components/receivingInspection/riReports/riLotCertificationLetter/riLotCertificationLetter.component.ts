@@ -15,9 +15,10 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
 
 
 @Component({
-	selector: 'ri-lot-certification-letter',
-    templateUrl: './riLotCertificationLetter.html'
-  })
+    selector: 'ri-lot-certification-letter',
+    templateUrl: './riLotCertificationLetter.html',
+    standalone: false
+})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
     angularDataService: AngularDataService;

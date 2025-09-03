@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 
 @Component({
-  selector: 'tip-approval-ids',
-  templateUrl: './approvalIds.html'
+    selector: 'tip-approval-ids',
+    templateUrl: './approvalIds.html',
+    standalone: false
 })
 
 export class ApprovalIdsComponent implements OnInit {

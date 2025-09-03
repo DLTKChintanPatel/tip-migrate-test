@@ -15,7 +15,8 @@ import { CodeUpdateRequestDTO } from "../../../../common/dataservice/dto/codeUpd
 
 @Component({
     selector: 'capability-code-form-view',
-    templateUrl: './capabilityCodeFormView.html'
+    templateUrl: './capabilityCodeFormView.html',
+    standalone: false
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeFormViewService: CapabilityCodeFormViewService;

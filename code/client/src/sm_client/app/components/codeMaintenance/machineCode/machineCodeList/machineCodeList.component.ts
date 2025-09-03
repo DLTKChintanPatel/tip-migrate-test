@@ -18,6 +18,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 @Component({
     selector: 'machine-code-list',
     templateUrl: './machineCodeList.html',
+    standalone: false
 })
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

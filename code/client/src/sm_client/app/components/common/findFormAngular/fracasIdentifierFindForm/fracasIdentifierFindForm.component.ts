@@ -11,8 +11,9 @@ import { FracasIdentifierListRequestDTO } from "../../../../common/dataservice/d
 import {GFracasIdentifier} from "../../../../common/dataservice/domain/gFracasIdentifier.model";
 
 @Component({
-  selector: 'tip-fracas-identifier-find-form',
-  templateUrl: './fracasIdentifierFindForm.html'
+    selector: 'tip-fracas-identifier-find-form',
+    templateUrl: './fracasIdentifierFindForm.html',
+    standalone: false
 })
 
 export class FracasIdentifierFindFormComponent implements OnInit {

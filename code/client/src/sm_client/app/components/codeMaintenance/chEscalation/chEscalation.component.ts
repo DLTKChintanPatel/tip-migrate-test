@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'ch-escalation',
-    templateUrl: './chEscalation.html'
-  })
+    selector: 'ch-escalation',
+    templateUrl: './chEscalation.html',
+    standalone: false
+})
 export class ChEscalation extends BaseComponentController implements OnInit, OnDestroy{
     chEscalationService: ChEscalationService;
     angularDataService: AngularDataService;

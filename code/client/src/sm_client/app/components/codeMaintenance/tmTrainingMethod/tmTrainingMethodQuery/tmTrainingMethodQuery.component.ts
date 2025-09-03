@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'tm-training-method-query',
-	templateUrl: './tmTrainingMethodQuery.html'
-  })
+    selector: 'tm-training-method-query',
+    templateUrl: './tmTrainingMethodQuery.html',
+    standalone: false
+})
 export class TmTrainingMethodQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
     angularDataService: AngularDataService;

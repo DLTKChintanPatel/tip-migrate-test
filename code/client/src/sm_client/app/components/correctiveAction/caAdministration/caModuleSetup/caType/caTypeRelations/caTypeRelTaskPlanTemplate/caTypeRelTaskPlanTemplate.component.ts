@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
-    templateUrl: './catypeRelTaskPlanTemplate.html'
+    templateUrl: './catypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

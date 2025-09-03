@@ -16,6 +16,7 @@ import { ItemMasterUiConfigDomain } from './itemMasterUiConfig.domain';
 @Component({
     selector: 'item-master-ui-config',
     templateUrl: './itemMasterUiConfig.html',
+    standalone: false
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupDomain: AcSecurityGroupDomain;

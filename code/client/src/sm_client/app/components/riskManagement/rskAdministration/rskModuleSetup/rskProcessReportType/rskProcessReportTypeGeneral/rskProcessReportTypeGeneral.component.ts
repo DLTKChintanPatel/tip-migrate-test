@@ -11,7 +11,8 @@ import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommo
 
 @Component({
     selector: 'rsk-process-report-type-general',
-    templateUrl: './rskProcessReportTypeGeneral.html'
+    templateUrl: './rskProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonController implements OnInit, OnDestroy {
     rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService;

@@ -10,9 +10,10 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { DmTypeService } from '../dmType.service';
 
 @Component({
-	selector: 'dm-type-escalation',
-    templateUrl: './dmTypeEscalation.html'
-  })
+    selector: 'dm-type-escalation',
+    templateUrl: './dmTypeEscalation.html',
+    standalone: false
+})
 export class DmTypeEscalation extends DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

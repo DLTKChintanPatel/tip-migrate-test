@@ -15,8 +15,9 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 
 
 @Component({
-	selector: 'tm-personnel-type-form-view',
-	templateUrl: './tmPersonnelTypeFormView.html'
+    selector: 'tm-personnel-type-form-view',
+    templateUrl: './tmPersonnelTypeFormView.html',
+    standalone: false
 })
 
 export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {

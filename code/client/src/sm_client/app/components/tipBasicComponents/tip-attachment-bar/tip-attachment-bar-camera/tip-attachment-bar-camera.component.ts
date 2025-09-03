@@ -21,9 +21,10 @@ type TipCameraBarState = {
 }
 
 @Component({
-  selector: 'tip-attachment-bar-camera',
-  templateUrl: './tip-attachment-bar-camera.component.html',
-  styleUrls: ['./tip-attachment-bar-camera.component.scss']
+    selector: 'tip-attachment-bar-camera',
+    templateUrl: './tip-attachment-bar-camera.component.html',
+    styleUrls: ['./tip-attachment-bar-camera.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 

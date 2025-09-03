@@ -16,9 +16,10 @@ import {ChManufacturerSite} from "../../../../common/dataservice/domain/chManufa
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'manufacturer-site-list',
-	templateUrl: './manufacturerSiteList.html'
-  })
+    selector: 'manufacturer-site-list',
+    templateUrl: './manufacturerSiteList.html',
+    standalone: false
+})
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;
     domain: ManufacturerSiteDomain;

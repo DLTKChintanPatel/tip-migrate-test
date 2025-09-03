@@ -15,8 +15,9 @@ import { CriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservic
 import { CriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageDTO.model';
 
 @Component({
-	selector: 'specific-criteria-usage',
-	templateUrl: './specificCriteriaUsage.html'
+    selector: 'specific-criteria-usage',
+    templateUrl: './specificCriteriaUsage.html',
+    standalone: false
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     specificCriteriaUsageService: SpecificCriteriaUsageService;

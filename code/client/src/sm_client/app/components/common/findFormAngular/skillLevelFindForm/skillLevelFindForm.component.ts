@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 
 @Component({
-  selector: 'tip-skill-level-find-form',
-  templateUrl: './skillLevelFindForm.html'
+    selector: 'tip-skill-level-find-form',
+    templateUrl: './skillLevelFindForm.html',
+    standalone: false
 })
 
 export class SkillLevelFindFormComponent implements OnInit {

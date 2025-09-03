@@ -21,9 +21,10 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 
 @Component({
-	selector: 'operation-code-approvals',
-    templateUrl: './operationCodeApprovals.html'
-  })
+    selector: 'operation-code-approvals',
+    templateUrl: './operationCodeApprovals.html',
+    standalone: false
+})
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;
     domain: OperationCodeDomain;

@@ -26,9 +26,10 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
 
 @Component({
-	selector: 'trace-element-status-query',
-	templateUrl: './traceElementStatusQuery.html'
-  })
+    selector: 'trace-element-status-query',
+    templateUrl: './traceElementStatusQuery.html',
+    standalone: false
+})
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
     angularDataService: AngularDataService;

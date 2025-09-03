@@ -23,9 +23,10 @@ import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supp
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
-	selector: 'ri-maintain-loc-by-inspection-queryData',
-	templateUrl: './riMaintainLocByInspectionQuery.html'
-  })
+    selector: 'ri-maintain-loc-by-inspection-queryData',
+    templateUrl: './riMaintainLocByInspectionQuery.html',
+    standalone: false
+})
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
     angularDataService: AngularDataService;

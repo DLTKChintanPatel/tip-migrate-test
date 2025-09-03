@@ -10,9 +10,10 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { GtTypeService } from '../gtType.service';
 
 @Component({
-	selector: 'gt-type-escalation',
-    templateUrl: './gtTypeEscalation.html'
-  })
+    selector: 'gt-type-escalation',
+    templateUrl: './gtTypeEscalation.html',
+    standalone: false
+})
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

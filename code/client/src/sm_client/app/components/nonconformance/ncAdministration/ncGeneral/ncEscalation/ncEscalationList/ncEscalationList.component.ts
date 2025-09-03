@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
-	selector: 'nc-escalation-list',
-	templateUrl: './ncEscalationList.html'
-  })
+    selector: 'nc-escalation-list',
+    templateUrl: './ncEscalationList.html',
+    standalone: false
+})
 export class NcEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncEscalationListService: NcEscalationListService;
     domain: NcEscalationDomain;

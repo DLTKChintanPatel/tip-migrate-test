@@ -26,8 +26,9 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 
 @Component({
-	selector: 'factory-to-disposition-relation-result',
-	templateUrl: './factoryToDispositionRelationResult.html'
+    selector: 'factory-to-disposition-relation-result',
+    templateUrl: './factoryToDispositionRelationResult.html',
+    standalone: false
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;

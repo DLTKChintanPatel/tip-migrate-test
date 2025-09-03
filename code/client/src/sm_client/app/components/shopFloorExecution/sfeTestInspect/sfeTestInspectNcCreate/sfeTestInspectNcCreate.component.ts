@@ -24,7 +24,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-nc-create',
-    templateUrl: './sfeTestInspectNcCreate.html'
+    templateUrl: './sfeTestInspectNcCreate.html',
+    standalone: false
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	siRecordData: any;

@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model';
 
 @Component({
-  selector: 'tip-dm-number-find-form',
-  templateUrl: './dmNumberFindForm.html'
+    selector: 'tip-dm-number-find-form',
+    templateUrl: './dmNumberFindForm.html',
+    standalone: false
 })
 
 export class DmNumberFindFormComponent implements OnInit {

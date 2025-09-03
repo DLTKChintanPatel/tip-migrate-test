@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
 
 @Component({
-  selector: 'tip-training-type-find-form',
-  templateUrl: './trainingTypeFindForm.html'
+    selector: 'tip-training-type-find-form',
+    templateUrl: './trainingTypeFindForm.html',
+    standalone: false
 })
 
 export class TrainingTypeFindFormComponent implements OnInit {

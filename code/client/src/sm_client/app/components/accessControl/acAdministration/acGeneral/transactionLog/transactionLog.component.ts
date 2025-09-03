@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 
 @Component({
-	selector: 'transaction-log',
-    templateUrl: './transactionLog.html'
-  })
+    selector: 'transaction-log',
+    templateUrl: './transactionLog.html',
+    standalone: false
+})
 export class TransactionLog extends BaseComponentController implements OnInit, OnDestroy{
     transactionLogService: TransactionLogService;
     angularDataService: AngularDataService;

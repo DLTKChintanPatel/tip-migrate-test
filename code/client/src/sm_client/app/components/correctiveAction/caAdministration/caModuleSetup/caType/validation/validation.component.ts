@@ -11,9 +11,10 @@ import { CaTypeValidationService } from './validation.service';
 
 
 @Component({
-	selector: 'validation',
-	templateUrl: './validation.html'
-  })
+    selector: 'validation',
+    templateUrl: './validation.html',
+    standalone: false
+})
 export class CaTypeValidation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeValidationService: CaTypeValidationService;
     caTypeService: CaTypeService;

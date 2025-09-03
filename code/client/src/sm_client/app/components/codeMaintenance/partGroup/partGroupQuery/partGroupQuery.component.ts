@@ -15,9 +15,10 @@ import $log from 'hlog';
 import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupListRequestDTO.model';
 
 @Component({
-	selector: 'part-group-query',
-	templateUrl: './partGroupQuery.html'
-  })
+    selector: 'part-group-query',
+    templateUrl: './partGroupQuery.html',
+    standalone: false
+})
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;
     angularDataService: AngularDataService;

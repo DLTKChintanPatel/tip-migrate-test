@@ -49,9 +49,10 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { AttachmentModuleName } from '../../baseComponent.controller';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 @Component({
-	selector: 'ri-maintenance-identification',
-	templateUrl: './riMaintenanceIdentification.html'
-  })
+    selector: 'ri-maintenance-identification',
+    templateUrl: './riMaintenanceIdentification.html',
+    standalone: false
+})
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;

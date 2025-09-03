@@ -60,9 +60,10 @@ type AqlType = {
     aql?: string,
 }
 @Component({
-	selector: 'ri-common-criteria-detail',
-	templateUrl: './riCommonCriteriaDetail.html'
-  })
+    selector: 'ri-common-criteria-detail',
+    templateUrl: './riCommonCriteriaDetail.html',
+    standalone: false
+})
 export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
 	gdtPrimaryList: string[];
 	searchOnAssetType: string;

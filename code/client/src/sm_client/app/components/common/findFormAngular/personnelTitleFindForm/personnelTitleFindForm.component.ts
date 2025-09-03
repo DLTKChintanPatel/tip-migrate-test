@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 
 @Component({
-  selector: 'tip-personnel-title-find-form',
-  templateUrl: './personnelTitleFindForm.html'
+    selector: 'tip-personnel-title-find-form',
+    templateUrl: './personnelTitleFindForm.html',
+    standalone: false
 })
 
 export class PersonnelTitleFindFormComponent implements OnInit {

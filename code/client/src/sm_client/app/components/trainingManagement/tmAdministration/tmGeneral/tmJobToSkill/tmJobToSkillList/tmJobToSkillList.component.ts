@@ -15,9 +15,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 
 @Component({
-	selector: 'tm-job-to-skill-list',
-	templateUrl: './tmJobToSkillList.html'
-  })
+    selector: 'tm-job-to-skill-list',
+    templateUrl: './tmJobToSkillList.html',
+    standalone: false
+})
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;
     domain: TmJobToSkillDomain;

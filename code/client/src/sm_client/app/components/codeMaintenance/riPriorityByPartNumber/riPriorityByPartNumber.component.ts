@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'ri-priority-by-part-number',
-    templateUrl: './riPriorityByPartNumber.html'
-  })
+    selector: 'ri-priority-by-part-number',
+    templateUrl: './riPriorityByPartNumber.html',
+    standalone: false
+})
 export class RiPriorityByPartNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPartNumberService: RiPriorityByPartNumberService;
     angularDataService: AngularDataService;

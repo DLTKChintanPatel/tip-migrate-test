@@ -19,7 +19,8 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 
 @Component({
     selector: 'fai-query',
-	templateUrl: './faiQuery.html'
+    templateUrl: './faiQuery.html',
+    standalone: false
 })
 
 export class FaiQueryComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {    

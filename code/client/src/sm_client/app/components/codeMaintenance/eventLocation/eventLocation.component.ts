@@ -15,9 +15,10 @@ import {EventLocationUpdateRequestDTO} from "../../../common/dataservice/dto/eve
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
-	selector: 'event-location',
-    templateUrl: './eventLocation.html'
-  })
+    selector: 'event-location',
+    templateUrl: './eventLocation.html',
+    standalone: false
+})
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
     eventLocationService: EventLocationService;
     angularDataService: AngularDataService;

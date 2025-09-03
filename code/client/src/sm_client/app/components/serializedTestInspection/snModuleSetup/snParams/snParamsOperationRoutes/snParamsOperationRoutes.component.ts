@@ -11,9 +11,10 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
 
 
 @Component({
-	selector: 'sn-params-operation-routes',
-    templateUrl: './snParamsOperationRoutes.html'
-  })
+    selector: 'sn-params-operation-routes',
+    templateUrl: './snParamsOperationRoutes.html',
+    standalone: false
+})
 export class SnParamsOperationRoutes extends SnParamsCommonController implements OnInit, OnDestroy  {
     nmpOptions: { id: string; name: string; }[];
     opCodeFfFrom: string;

@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'environment-query',
-	templateUrl: './environmentQuery.html'
-  })
+    selector: 'environment-query',
+    templateUrl: './environmentQuery.html',
+    standalone: false
+})
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;
     angularDataService: AngularDataService;

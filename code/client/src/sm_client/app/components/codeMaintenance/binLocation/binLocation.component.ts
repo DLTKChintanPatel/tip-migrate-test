@@ -12,9 +12,10 @@ import  { BinLocationDomain } from './binLocation.domain'
 import lodash from "lodash"
 
 @Component({
-	selector: 'bin-location',
-    templateUrl: './binLocation.html'
-  })
+    selector: 'bin-location',
+    templateUrl: './binLocation.html',
+    standalone: false
+})
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     

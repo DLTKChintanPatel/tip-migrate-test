@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 @Component({
-	selector: 'country-code',
-    templateUrl: './countryCode.html'
-  })
+    selector: 'country-code',
+    templateUrl: './countryCode.html',
+    standalone: false
+})
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     angularDataService: AngularDataService;

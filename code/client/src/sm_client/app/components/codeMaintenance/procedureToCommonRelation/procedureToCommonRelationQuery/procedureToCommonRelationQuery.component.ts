@@ -16,9 +16,10 @@ import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.s
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector: 'procedure-to-common-relation-query',
-	templateUrl: './procedureToCommonRelationQuery.html'
-  })
+    selector: 'procedure-to-common-relation-query',
+    templateUrl: './procedureToCommonRelationQuery.html',
+    standalone: false
+})
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
     angularDataService: AngularDataService;

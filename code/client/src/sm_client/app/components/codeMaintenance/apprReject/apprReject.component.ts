@@ -13,9 +13,10 @@ import lodash from "lodash"
 import { map } from 'rxjs/operators';
 
 @Component({
-	selector: 'appr-reject',
-    templateUrl: './apprReject.html'
-  })
+    selector: 'appr-reject',
+    templateUrl: './apprReject.html',
+    standalone: false
+})
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
     domain: ApprRejectDomain;

@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'asset-status',
-    templateUrl: './assetStatus.html'
-  })
+    selector: 'asset-status',
+    templateUrl: './assetStatus.html',
+    standalone: false
+})
 export class AssetStatus extends BaseComponentController implements OnInit, OnDestroy{
     assetStatusService: AssetStatusService;
     angularDataService: AngularDataService;

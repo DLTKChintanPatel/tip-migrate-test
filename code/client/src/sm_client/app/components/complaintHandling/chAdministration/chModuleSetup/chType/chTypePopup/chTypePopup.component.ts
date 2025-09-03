@@ -13,9 +13,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
-	selector: 'ch-type-popup',
-	templateUrl: './chTypePopup.html'
-  })
+    selector: 'ch-type-popup',
+    templateUrl: './chTypePopup.html',
+    standalone: false
+})
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
     domain: ChTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;

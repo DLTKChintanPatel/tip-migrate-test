@@ -12,8 +12,9 @@ import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { RiFaiListService } from './riFaiList.service';
 
 @Component({
-	selector: 'ri-fai-list',
-	templateUrl: './riFaiList.html'
+    selector: 'ri-fai-list',
+    templateUrl: './riFaiList.html',
+    standalone: false
 })
 export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;

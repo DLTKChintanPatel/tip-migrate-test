@@ -16,9 +16,10 @@ import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginI
 import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
  
 @Component({
-	selector: 'stock-room-location-query',
-	templateUrl: './stockRoomLocationQuery.html'
-  })
+    selector: 'stock-room-location-query',
+    templateUrl: './stockRoomLocationQuery.html',
+    standalone: false
+})
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;
     angularDataService: AngularDataService;

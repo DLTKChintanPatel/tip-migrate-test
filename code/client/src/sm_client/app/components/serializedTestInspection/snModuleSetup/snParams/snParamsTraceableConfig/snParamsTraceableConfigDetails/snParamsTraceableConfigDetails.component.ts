@@ -13,9 +13,10 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-traceable-config-details',
-    templateUrl: './snParamsTraceableConfigDetails.html'
-  })
+    selector: 'sn-params-traceable-config-details',
+    templateUrl: './snParamsTraceableConfigDetails.html',
+    standalone: false
+})
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
 	nmpOptions: BasicDropdownElement[];
     trnOptions: BasicDropdownElement[];

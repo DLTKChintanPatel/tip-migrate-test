@@ -12,9 +12,10 @@ import {FindingCodeService} from './findingCode.service';
 import { FindingCodeCommonController } from './findingCodeCommon.controller';
 
 @Component({
-	selector: 'finding-code',
-    templateUrl: './findingCode.html'
-  })
+    selector: 'finding-code',
+    templateUrl: './findingCode.html',
+    standalone: false
+})
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;
     angularDataService: AngularDataService;

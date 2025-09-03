@@ -14,9 +14,10 @@ import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
-	selector: 'ri-common-criteria-list',
-	templateUrl: './riCommonCriteriaList.html'
-  })
+    selector: 'ri-common-criteria-list',
+    templateUrl: './riCommonCriteriaList.html',
+    standalone: false
+})
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;
 	riCommonCriteriaListGenericName: string;

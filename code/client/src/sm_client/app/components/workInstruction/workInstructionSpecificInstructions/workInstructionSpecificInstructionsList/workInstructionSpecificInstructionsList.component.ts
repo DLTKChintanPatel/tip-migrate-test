@@ -14,8 +14,9 @@ import { map } from 'rxjs/operators';
 import lodash from 'lodash';
 
 @Component({
-	selector: 'work-instruction-specific-instructions-list',
-    templateUrl: './workInstructionSpecificInstructionsList.html'
+    selector: 'work-instruction-specific-instructions-list',
+    templateUrl: './workInstructionSpecificInstructionsList.html',
+    standalone: false
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 

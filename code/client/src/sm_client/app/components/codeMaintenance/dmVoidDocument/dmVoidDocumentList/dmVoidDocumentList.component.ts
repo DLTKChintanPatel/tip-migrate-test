@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
-	selector: 'dm-void-document-list',
-	templateUrl: './dmVoidDocumentList.html'
-  })
+    selector: 'dm-void-document-list',
+    templateUrl: './dmVoidDocumentList.html',
+    standalone: false
+})
 export class DmVoidDocumentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmVoidDocumentListService: DmVoidDocumentListService;
     domain: DmVoidDocumentDomain;

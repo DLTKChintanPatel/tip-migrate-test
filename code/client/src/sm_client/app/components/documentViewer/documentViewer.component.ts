@@ -13,9 +13,10 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 import lodash from 'lodash';
 
 @Component({
-	selector: 'document-viewer',
-    templateUrl: './documentViewer.html'
-  })
+    selector: 'document-viewer',
+    templateUrl: './documentViewer.html',
+    standalone: false
+})
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
     angularDataService: AngularDataService;

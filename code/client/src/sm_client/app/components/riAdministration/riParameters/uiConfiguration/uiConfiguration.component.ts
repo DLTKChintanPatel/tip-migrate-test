@@ -8,9 +8,10 @@ import { RiParametersDomain } from '../riParameters.domain';
 import { RiParametersService } from '../riParameters.service';
 
 @Component({
-	selector: 'ri-params-ui-config',
-    templateUrl: './uiConfiguration.html'
-  })
+    selector: 'ri-params-ui-config',
+    templateUrl: './uiConfiguration.html',
+    standalone: false
+})
 export class UiConfiguration extends RiParametersCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
 

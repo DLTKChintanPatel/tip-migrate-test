@@ -14,8 +14,9 @@ import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCode
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 @Component({
-  selector: 'tip-route-code-find-form',
-  templateUrl: './routeCodeFindForm.html'
+    selector: 'tip-route-code-find-form',
+    templateUrl: './routeCodeFindForm.html',
+    standalone: false
 })
 
 export class RouteCodeFindFormComponent implements OnInit {

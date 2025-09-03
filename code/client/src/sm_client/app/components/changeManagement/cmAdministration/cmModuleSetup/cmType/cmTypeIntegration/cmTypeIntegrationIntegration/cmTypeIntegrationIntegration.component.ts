@@ -9,7 +9,8 @@ import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegrat
 
 @Component({
     selector: 'cm-type-integration-integration',
-	templateUrl: './cmTypeIntegrationIntegration.html'
+    templateUrl: './cmTypeIntegrationIntegration.html',
+    standalone: false
 })
 export class CmTypeIntegrationIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

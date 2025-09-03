@@ -9,9 +9,10 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
 
 
 @Component({
-	selector: 'sn-params-ui-config',
-    templateUrl: './uiConfiguration.html'
-  })
+    selector: 'sn-params-ui-config',
+    templateUrl: './uiConfiguration.html',
+    standalone: false
+})
 export class UiConfiguration extends SnParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
 

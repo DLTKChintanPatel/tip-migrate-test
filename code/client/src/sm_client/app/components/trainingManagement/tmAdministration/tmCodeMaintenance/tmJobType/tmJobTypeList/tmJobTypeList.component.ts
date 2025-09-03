@@ -23,9 +23,10 @@ import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDa
 import lodash from 'lodash';
 
 @Component({
-	selector: 'tm-job-type-list',
-	templateUrl: './tmJobTypeList.html'
-  })
+    selector: 'tm-job-type-list',
+    templateUrl: './tmJobTypeList.html',
+    standalone: false
+})
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeListService: TmJobTypeListService;
     tmJobTypeListGridContainer: string;

@@ -7,7 +7,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
     selector: 'am-notification-template',
-	templateUrl: './amNotificationTemplate.html'
+    templateUrl: './amNotificationTemplate.html',
+    standalone: false
 })
 export class AmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

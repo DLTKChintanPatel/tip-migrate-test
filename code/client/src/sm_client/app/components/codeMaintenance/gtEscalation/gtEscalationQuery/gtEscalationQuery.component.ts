@@ -15,9 +15,10 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
 
 @Component({
-	selector: 'gt-escalation-query',
-	templateUrl: './gtEscalationQuery.html'
-  })
+    selector: 'gt-escalation-query',
+    templateUrl: './gtEscalationQuery.html',
+    standalone: false
+})
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

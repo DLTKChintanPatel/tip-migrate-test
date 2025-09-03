@@ -16,9 +16,10 @@ import { StockRoomLocFindFormComponent } from '../../../../common/findFormAngula
 import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto/gtInventoryListRequestDTO.model';
 
 @Component({
-	selector: 'consumable-inventory-query',
-	templateUrl: './consumableInventoryQuery.html'
-  })
+    selector: 'consumable-inventory-query',
+    templateUrl: './consumableInventoryQuery.html',
+    standalone: false
+})
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
     angularDataService: AngularDataService;

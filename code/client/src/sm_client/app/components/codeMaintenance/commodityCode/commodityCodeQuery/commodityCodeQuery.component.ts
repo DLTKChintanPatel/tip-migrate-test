@@ -17,9 +17,10 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 
 
 @Component({
-	selector: 'commodity-code-query',
-	templateUrl: './commodityCodeQuery.html'
-  })
+    selector: 'commodity-code-query',
+    templateUrl: './commodityCodeQuery.html',
+    standalone: false
+})
 export class CommodityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeQueryService: CommodityCodeQueryService;
     angularDataService: AngularDataService;

@@ -8,7 +8,8 @@ import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.serv
 
 @Component({
     selector: 'ip-global-params-validation',
-    templateUrl: './ipGlobalParamsValidation.html'
+    templateUrl: './ipGlobalParamsValidation.html',
+    standalone: false
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 

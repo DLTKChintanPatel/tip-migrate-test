@@ -11,7 +11,8 @@ import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.
 
 @Component({
     selector: 'ca-process-report-type-general',
-    templateUrl: './caProcessReportTypeGeneral.html'
+    templateUrl: './caProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;

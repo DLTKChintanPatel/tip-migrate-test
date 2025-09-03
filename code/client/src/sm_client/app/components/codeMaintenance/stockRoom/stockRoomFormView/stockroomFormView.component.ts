@@ -17,7 +17,8 @@ import { GtStockRoomRequestDTO } from '../../../../common/dataservice/dto/gtStoc
 
 @Component({
     selector: 'stockroom-form-view',
-    templateUrl: './stockroomFormView.html'
+    templateUrl: './stockroomFormView.html',
+    standalone: false
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockroomFormViewService: StockroomFormViewService;

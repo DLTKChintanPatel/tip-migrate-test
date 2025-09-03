@@ -21,9 +21,10 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
-	selector: 'ip-type-parmas-list',
-	templateUrl: './ipTypeParamsList.html'
-  })
+    selector: 'ip-type-parmas-list',
+    templateUrl: './ipTypeParamsList.html',
+    standalone: false
+})
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipTypeParamsService: IpTypeParamsService;
     ipTypeParamsListGridContainer: string;

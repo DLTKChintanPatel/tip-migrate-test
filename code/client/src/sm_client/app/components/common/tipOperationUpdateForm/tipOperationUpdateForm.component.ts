@@ -13,8 +13,9 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 import {Enums} from '../enums-angular';
 
 @Component({
-  selector: 'tip-operation-update-form',
-  templateUrl: './tipOperationUpdateForm.html'
+    selector: 'tip-operation-update-form',
+    templateUrl: './tipOperationUpdateForm.html',
+    standalone: false
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 

@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 
 @Component({
-	selector: 'dm-department-to-approval-relation-list',
-	templateUrl: './dmDepartmentToApprovalRelationList.html'
-  })
+    selector: 'dm-department-to-approval-relation-list',
+    templateUrl: './dmDepartmentToApprovalRelationList.html',
+    standalone: false
+})
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;

@@ -14,8 +14,9 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 @Component({
-	selector: 'tc-mass-datae-ntry',
-    templateUrl: './tcMassDataEntry.html'
+    selector: 'tc-mass-datae-ntry',
+    templateUrl: './tcMassDataEntry.html',
+    standalone: false
 })
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    

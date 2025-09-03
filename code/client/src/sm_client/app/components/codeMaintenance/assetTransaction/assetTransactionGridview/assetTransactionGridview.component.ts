@@ -28,8 +28,9 @@ import { firstValueFrom } from 'rxjs';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
-	selector: 'asset-transaction-grid-view',
-    templateUrl: './assetTransactionGridview.html'
+    selector: 'asset-transaction-grid-view',
+    templateUrl: './assetTransactionGridview.html',
+    standalone: false
 })
 export class AssetTransactionGridviewComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     fromState: StateParams;

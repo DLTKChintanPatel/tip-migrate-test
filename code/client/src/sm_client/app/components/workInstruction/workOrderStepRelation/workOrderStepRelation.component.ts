@@ -39,7 +39,8 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 @Component({
     selector: 'work-order-step-relation',
-    templateUrl: './workOrderStepRelation.html'
+    templateUrl: './workOrderStepRelation.html',
+    standalone: false
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 

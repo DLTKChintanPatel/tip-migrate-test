@@ -14,9 +14,10 @@ import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/gen
 import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
-	selector: 'process-to-common-relation-query',
-	templateUrl: './amProcessToCommonRelationQuery.html'
-  })
+    selector: 'process-to-common-relation-query',
+    templateUrl: './amProcessToCommonRelationQuery.html',
+    standalone: false
+})
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;

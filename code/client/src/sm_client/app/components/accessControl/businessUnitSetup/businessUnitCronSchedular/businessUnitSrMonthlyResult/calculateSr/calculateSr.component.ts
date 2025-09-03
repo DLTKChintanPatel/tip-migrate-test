@@ -23,8 +23,8 @@ import { CalculateSrService } from "./calculateSr.service";
 
 @Component({
     selector: 'calculate-sr',
-    templateUrl: "./calculateSr.html"
-
+    templateUrl: "./calculateSr.html",
+    standalone: false
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
    

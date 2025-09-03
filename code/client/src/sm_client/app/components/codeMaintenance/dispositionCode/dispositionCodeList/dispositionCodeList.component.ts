@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 
 @Component({
-	selector: 'disposition-code-list',
-	templateUrl: './dispositionCodeList.html'
-  })
+    selector: 'disposition-code-list',
+    templateUrl: './dispositionCodeList.html',
+    standalone: false
+})
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;

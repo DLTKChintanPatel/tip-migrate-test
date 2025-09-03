@@ -13,9 +13,10 @@ import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriter
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
 
 @Component({
-	selector: 'am-specific-criteria-list',
-	templateUrl: './amSpecificCriteriaList.html'
-  })
+    selector: 'am-specific-criteria-list',
+    templateUrl: './amSpecificCriteriaList.html',
+    standalone: false
+})
 export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     amSpecificCriteriaListService: AmSpecificCriteriaListService;
     domain: AmSpecificCriteriaDomain;

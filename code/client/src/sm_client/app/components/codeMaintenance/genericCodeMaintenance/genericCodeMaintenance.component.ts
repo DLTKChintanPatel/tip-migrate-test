@@ -6,8 +6,9 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenanceCommon.controller';
 
 @Component({
-	selector: 'tip-code-maintenance',
-	templateUrl: './genericCodeMaintenance.html'
+    selector: 'tip-code-maintenance',
+    templateUrl: './genericCodeMaintenance.html',
+    standalone: false
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() titleLabel: string;

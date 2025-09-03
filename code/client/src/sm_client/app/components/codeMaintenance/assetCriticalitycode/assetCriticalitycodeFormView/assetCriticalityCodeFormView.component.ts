@@ -13,7 +13,8 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
     selector: 'asset-criticality-code-form-view',
-    templateUrl: './assetCriticalityCodeFormView.html'
+    templateUrl: './assetCriticalityCodeFormView.html',
+    standalone: false
 })
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

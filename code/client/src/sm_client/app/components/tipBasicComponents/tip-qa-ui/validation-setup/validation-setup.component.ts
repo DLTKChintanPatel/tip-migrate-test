@@ -2,8 +2,9 @@ import { Component, Input } from '@angular/core';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
-  selector: 'validation-setup',
-  templateUrl: './validation-setup.html'
+    selector: 'validation-setup',
+    templateUrl: './validation-setup.html',
+    standalone: false
 })
 
 

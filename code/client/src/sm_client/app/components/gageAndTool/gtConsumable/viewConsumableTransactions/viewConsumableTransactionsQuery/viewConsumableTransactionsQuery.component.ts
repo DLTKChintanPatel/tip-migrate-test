@@ -16,9 +16,10 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../
 import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 
 @Component({
-	selector: 'view-consumable-transactions-query',
-	templateUrl: './viewConsumableTransactionsQuery.html'
-  })
+    selector: 'view-consumable-transactions-query',
+    templateUrl: './viewConsumableTransactionsQuery.html',
+    standalone: false
+})
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
     angularDataService: AngularDataService;

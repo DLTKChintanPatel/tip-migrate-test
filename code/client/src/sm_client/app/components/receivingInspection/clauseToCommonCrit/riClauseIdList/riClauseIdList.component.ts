@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/ge
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
 
 @Component({
-	selector: 'ri-clause-id-list',
-	templateUrl: './riClauseIdList.html'
-  })
+    selector: 'ri-clause-id-list',
+    templateUrl: './riClauseIdList.html',
+    standalone: false
+})
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseIdListService: RiClauseIdListService;
     domain: ClauseToCommonCritDomain;

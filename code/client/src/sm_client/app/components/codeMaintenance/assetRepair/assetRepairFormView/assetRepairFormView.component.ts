@@ -29,7 +29,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'asset-repair-form-view',
-    templateUrl: './assetRepairFormView.html'
+    templateUrl: './assetRepairFormView.html',
+    standalone: false
 })
 
 export class AssetRepairFormView extends BaseComponentController implements OnInit, OnDestroy {

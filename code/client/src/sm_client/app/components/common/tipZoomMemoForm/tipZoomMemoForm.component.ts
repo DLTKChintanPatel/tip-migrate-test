@@ -11,8 +11,9 @@ import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../u
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
-  selector: 'tip-zoom-memo-form',
-  templateUrl: './tipZoomMemoForm.html'
+    selector: 'tip-zoom-memo-form',
+    templateUrl: './tipZoomMemoForm.html',
+    standalone: false
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

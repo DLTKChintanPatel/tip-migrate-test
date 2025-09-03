@@ -11,8 +11,9 @@ import { map } from 'rxjs/operators';
 import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes.model';
 
 @Component({
-  selector: 'tip-defect-code-find-form',
-  templateUrl: './defectCodeFindForm.html'
+    selector: 'tip-defect-code-find-form',
+    templateUrl: './defectCodeFindForm.html',
+    standalone: false
 })
 
 export class DefectCodeFindFormComponent implements OnInit {

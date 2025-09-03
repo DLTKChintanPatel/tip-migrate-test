@@ -12,8 +12,9 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
 //possible moudleTypes (CA, IP, NC, RI, SFE)
 
 @Component({
-  selector: 'tip-defect-location-find-form',
-  templateUrl: './defectLocationFindForm.html'
+    selector: 'tip-defect-location-find-form',
+    templateUrl: './defectLocationFindForm.html',
+    standalone: false
 })
 
 export class DefectLocationFindFormComponent implements OnInit {

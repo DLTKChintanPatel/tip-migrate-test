@@ -9,9 +9,10 @@ import { CaTypeService } from '../caType.service';
 import CaTypeCommonController from '../caTypeCommonController';
 
 @Component({
-	selector: 'ca-type-ui-config',
-    templateUrl: './caTypeUiConfig.html'
-  })
+    selector: 'ca-type-ui-config',
+    templateUrl: './caTypeUiConfig.html',
+    standalone: false
+})
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 

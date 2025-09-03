@@ -34,9 +34,10 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
-	selector: 'md-manufacturing-plan-routing',
-    templateUrl: './mdManufacturingPlanRouting.html'
-  })
+    selector: 'md-manufacturing-plan-routing',
+    templateUrl: './mdManufacturingPlanRouting.html',
+    standalone: false
+})
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
     continueModelGen: any[];

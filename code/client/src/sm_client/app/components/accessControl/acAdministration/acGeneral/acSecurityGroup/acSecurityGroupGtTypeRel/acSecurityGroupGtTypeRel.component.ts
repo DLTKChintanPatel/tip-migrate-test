@@ -27,6 +27,7 @@ import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'ac-security-group-gt-type-rel',
     templateUrl: './acSecurityGroupGtTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: AcSecurityGroupDomain;

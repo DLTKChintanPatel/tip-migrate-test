@@ -27,8 +27,9 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 
 @Component({
-	selector: 'md-manufacturing-plan-approval',
-    templateUrl: './mdManufacturingPlanApproval.html'
+    selector: 'md-manufacturing-plan-approval',
+    templateUrl: './mdManufacturingPlanApproval.html',
+    standalone: false
 })
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;

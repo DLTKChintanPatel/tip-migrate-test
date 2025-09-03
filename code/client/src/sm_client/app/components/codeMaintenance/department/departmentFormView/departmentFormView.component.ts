@@ -13,6 +13,7 @@ import lodash from "lodash";
 @Component({
     selector: 'department-form-view',
     templateUrl: './departmentFormView.html',
+    standalone: false
 })
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
     departmentFormViewService: DepartmentFormViewService;

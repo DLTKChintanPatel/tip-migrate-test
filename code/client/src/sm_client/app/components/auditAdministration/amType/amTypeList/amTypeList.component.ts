@@ -17,8 +17,9 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
-	selector: 'am-type-list',
-	templateUrl: './amTypeList.html'
+    selector: 'am-type-list',
+    templateUrl: './amTypeList.html',
+    standalone: false
 })
 
 export class AmTypeListComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

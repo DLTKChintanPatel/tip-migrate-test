@@ -14,9 +14,10 @@ import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/da
 import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.controller';
 
 @Component({
-	selector: 'am-common-criteria',
-    templateUrl: './amCommonCriteria.html'
-  })
+    selector: 'am-common-criteria',
+    templateUrl: './amCommonCriteria.html',
+    standalone: false
+})
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
     angularDataService: AngularDataService;

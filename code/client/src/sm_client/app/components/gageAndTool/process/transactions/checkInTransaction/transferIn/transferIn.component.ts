@@ -18,6 +18,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 @Component({
     selector: 'check-in-transaction-transfer-in',
     templateUrl: './transferIn.html',
+    standalone: false
 })
 export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

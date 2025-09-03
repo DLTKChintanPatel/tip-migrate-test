@@ -17,9 +17,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import {CmChangeClassification} from "../../../../common/dataservice/domain/cmChangeClassification.model";
 
 @Component({
-	selector: 'change-classification-list',
-	templateUrl: './changeClassificationList.html'
-  })
+    selector: 'change-classification-list',
+    templateUrl: './changeClassificationList.html',
+    standalone: false
+})
 export class ChangeClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeClassificationListService: ChangeClassificationListService;
     domain: ChangeClassificationDomain;

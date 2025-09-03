@@ -13,9 +13,10 @@ import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "linkFile" | "linkDm" | "linkDmTemplate" | "";
 
 @Component({
-  selector: 'tip-attachment-bar-maintenance',
-  templateUrl: './tip-attachment-bar-maintenance.component.html',
-  styleUrls: ['./tip-attachment-bar-maintenance.component.scss']
+    selector: 'tip-attachment-bar-maintenance',
+    templateUrl: './tip-attachment-bar-maintenance.component.html',
+    styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];

@@ -19,9 +19,10 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
 
 @Component({
-	selector: 'apq-escalation-query',
-	templateUrl: './apqEscalationQuery.html'
-  })
+    selector: 'apq-escalation-query',
+    templateUrl: './apqEscalationQuery.html',
+    standalone: false
+})
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;

@@ -12,9 +12,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-traceable-config-report',
-    templateUrl: './snParamsTraceableConfigReport.html'
-  })
+    selector: 'sn-params-traceable-config-report',
+    templateUrl: './snParamsTraceableConfigReport.html',
+    standalone: false
+})
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	snTraceTemplateContainer: string;
 	snTraceTemplateGridGenericName: string;

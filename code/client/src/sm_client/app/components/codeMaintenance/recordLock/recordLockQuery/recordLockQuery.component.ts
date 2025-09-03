@@ -18,6 +18,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUt
 @Component({
     selector: 'record-lock-query',
     templateUrl: './recordLockQuery.html',
+    standalone: false
 })
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {

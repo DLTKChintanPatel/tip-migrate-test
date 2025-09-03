@@ -14,7 +14,8 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'procedure-code-form-view',
-    templateUrl: './procedureCodeFormView.html'
+    templateUrl: './procedureCodeFormView.html',
+    standalone: false
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeFormViewService: ProcedureCodeFormViewService;

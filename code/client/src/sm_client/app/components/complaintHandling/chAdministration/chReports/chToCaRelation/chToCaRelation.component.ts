@@ -11,8 +11,9 @@ import { ChReportsService } from "../chReports.service";
 import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chToRelationReportRequestDTO.model";
 
 @Component({
-	selector: 'ch-to-ca-relation',
-	templateUrl: './chToCaRelation.html'
+    selector: 'ch-to-ca-relation',
+    templateUrl: './chToCaRelation.html',
+    standalone: false
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 

@@ -15,8 +15,9 @@ import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepa
 import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
 
 @Component({
-	selector: 'repair-order-work-orders',
-	templateUrl: './repairOrderWorkOrders.html'
+    selector: 'repair-order-work-orders',
+    templateUrl: './repairOrderWorkOrders.html',
+    standalone: false
 })
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
     repairOrderWorkOrdersService: RepairOrderWorkOrdersService;

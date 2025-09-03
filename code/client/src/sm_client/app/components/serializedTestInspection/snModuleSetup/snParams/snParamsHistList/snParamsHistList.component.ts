@@ -16,9 +16,10 @@ import { SnParamsService } from '../snParams.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-hist-list',
-    templateUrl: './snParamsHistList.html'
-  })
+    selector: 'sn-params-hist-list',
+    templateUrl: './snParamsHistList.html',
+    standalone: false
+})
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
 	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

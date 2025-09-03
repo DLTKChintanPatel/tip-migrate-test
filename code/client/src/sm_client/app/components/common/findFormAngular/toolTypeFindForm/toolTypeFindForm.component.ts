@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 
 @Component({
-  selector: 'tip-tool-type-find-form',
-  templateUrl: './toolTypeFindForm.html'
+    selector: 'tip-tool-type-find-form',
+    templateUrl: './toolTypeFindForm.html',
+    standalone: false
 })
 
 export class ToolTypeFindFormComponent implements OnInit {

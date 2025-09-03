@@ -9,9 +9,10 @@ import { GtTypeService } from '../gtType.service';
 
 
 @Component({
-	selector: 'gt-type-integration',
-    templateUrl: './gtTypeIntegration.html'
-  })
+    selector: 'gt-type-integration',
+    templateUrl: './gtTypeIntegration.html',
+    standalone: false
+})
 export class GtTypeIntegration extends GtTypeCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

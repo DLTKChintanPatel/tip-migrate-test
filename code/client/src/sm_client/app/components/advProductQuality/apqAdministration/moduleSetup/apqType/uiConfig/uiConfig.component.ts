@@ -9,9 +9,10 @@ import { ApqTypeDomain } from '../apqType.domain';
 import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
-	selector: 'apq-type-ui-config',
-    templateUrl: './uiConfig.html'
-  })
+    selector: 'apq-type-ui-config',
+    templateUrl: './uiConfig.html',
+    standalone: false
+})
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 

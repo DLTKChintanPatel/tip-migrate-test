@@ -14,9 +14,10 @@ import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'tm-survey-follow-up-freq',
-    templateUrl: './tmSurveyFollowUpFreq.html'
-  })
+    selector: 'tm-survey-follow-up-freq',
+    templateUrl: './tmSurveyFollowUpFreq.html',
+    standalone: false
+})
 export class TmSurveyFollowUpFreq extends BaseComponentController implements OnInit, OnDestroy{
     tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService;
     angularDataService: AngularDataService;

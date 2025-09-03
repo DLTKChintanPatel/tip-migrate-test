@@ -23,7 +23,8 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'login-id-program-code-access',
-    templateUrl: './loginIdProgramCodeAccess.html'
+    templateUrl: './loginIdProgramCodeAccess.html',
+    standalone: false
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

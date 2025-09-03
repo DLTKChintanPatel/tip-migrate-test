@@ -14,9 +14,10 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 
 @Component({
-	selector: 'ri-clause-query',
-	templateUrl: './riClauseQuery.html'
-  })
+    selector: 'ri-clause-query',
+    templateUrl: './riClauseQuery.html',
+    standalone: false
+})
 export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
     riClauseQueryService: RiClauseQueryService;
     angularDataService: AngularDataService;

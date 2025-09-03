@@ -14,9 +14,10 @@ import {RskProcessReportUpdateSaveRequestDTO} from "../../../../../common/datase
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'rsk-process-report-type',
-    templateUrl: './rskProcessReportType.html'
-  })
+    selector: 'rsk-process-report-type',
+    templateUrl: './rskProcessReportType.html',
+    standalone: false
+})
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
     rskProcessReportTypeService: RskProcessReportTypeService;
     angularDataService: AngularDataService;

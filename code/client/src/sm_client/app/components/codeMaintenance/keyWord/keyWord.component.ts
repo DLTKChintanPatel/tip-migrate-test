@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import {KeywordRequestDTO} from "../../../common/dataservice/dto/keywordRequestDTO.model";
 
 @Component({
-	selector: 'key-word',
-    templateUrl: './keyWord.html'
-  })
+    selector: 'key-word',
+    templateUrl: './keyWord.html',
+    standalone: false
+})
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
     keyWordService: KeyWordService;
     angularDataService: AngularDataService;

@@ -11,8 +11,9 @@ import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 
 @Component({
-  selector: 'tip-commodity-find-form',
-  templateUrl: './commodityFindForm.html'
+    selector: 'tip-commodity-find-form',
+    templateUrl: './commodityFindForm.html',
+    standalone: false
 })
 
 export class CommodityFindFormComponent implements OnInit {

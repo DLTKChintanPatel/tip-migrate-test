@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domain/fmePreventionControl.model';
 
 @Component({
-  selector: 'tip-prevention-control-find-form',
-  templateUrl: './preventionControlFindForm.html'
+    selector: 'tip-prevention-control-find-form',
+    templateUrl: './preventionControlFindForm.html',
+    standalone: false
 })
 export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;

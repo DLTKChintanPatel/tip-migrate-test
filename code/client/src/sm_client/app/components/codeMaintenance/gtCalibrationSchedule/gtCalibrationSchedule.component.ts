@@ -27,9 +27,10 @@ import { GtCalibrationScheduleDTO } from 'src/sm_client/app/common/dataservice/d
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
-	selector: 'gt-calibration-schedule',
-    templateUrl: './gtCalibrationSchedule.html'
-  })
+    selector: 'gt-calibration-schedule',
+    templateUrl: './gtCalibrationSchedule.html',
+    standalone: false
+})
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     siteCodeList: string[];

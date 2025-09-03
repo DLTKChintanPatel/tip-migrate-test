@@ -6,7 +6,8 @@ import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCe
 
 @Component({
     selector: 'location-to-work-center-relation',
-    templateUrl: './locationToWorkCenterRelation.html'
+    templateUrl: './locationToWorkCenterRelation.html',
+    standalone: false
 })
 export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterRelationCommonController  implements OnInit, OnDestroy {
     

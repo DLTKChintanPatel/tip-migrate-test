@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
 
 @Component({
-  selector: 'tip-detection-control-find-form',
-  templateUrl: './detectionControlFindForm.html'
+    selector: 'tip-detection-control-find-form',
+    templateUrl: './detectionControlFindForm.html',
+    standalone: false
 })
 
 export class DetectionControlFindFormComponent implements OnInit {

@@ -14,7 +14,8 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-report-setup',
-    templateUrl: './reportSetup.html'
+    templateUrl: './reportSetup.html',
+    standalone: false
 })
 export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     reportSetupService: ReportSetupService;

@@ -14,9 +14,10 @@ import { DefectLocationCommonController } from './defectLocationCommon.controlle
 import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
 
 @Component({
-	selector: 'defect-location',
-    templateUrl: './defectLocation.html'
-  })
+    selector: 'defect-location',
+    templateUrl: './defectLocation.html',
+    standalone: false
+})
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
     angularDataService: AngularDataService;

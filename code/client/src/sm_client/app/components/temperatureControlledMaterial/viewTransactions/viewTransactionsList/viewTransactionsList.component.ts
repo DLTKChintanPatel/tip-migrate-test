@@ -31,7 +31,8 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'view-transactions-list',
-    templateUrl: './viewTransactionsList.html' 
+    templateUrl: './viewTransactionsList.html',
+    standalone: false
 })
 
 export class ViewTransactionsListComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy, AfterViewInit {

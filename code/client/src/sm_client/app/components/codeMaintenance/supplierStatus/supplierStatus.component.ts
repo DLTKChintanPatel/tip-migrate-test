@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import {SupplierStatusCodeUpdateRequestDTO} from "../../../common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
 
 @Component({
-	selector: 'supplier-status',
-    templateUrl: './supplierStatus.html'
-  })
+    selector: 'supplier-status',
+    templateUrl: './supplierStatus.html',
+    standalone: false
+})
 export class SupplierStatus extends BaseComponentController implements OnInit, OnDestroy{
     supplierStatusService: SupplierStatusService;
     angularDataService: AngularDataService;

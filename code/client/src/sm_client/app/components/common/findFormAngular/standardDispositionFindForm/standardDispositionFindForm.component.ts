@@ -15,8 +15,9 @@ import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStan
 import { map } from 'rxjs/operators';
 
 @Component({
-  selector: 'tip-standard-disposition-find-form',
-  templateUrl: './standardDispositionFindForm.html'
+    selector: 'tip-standard-disposition-find-form',
+    templateUrl: './standardDispositionFindForm.html',
+    standalone: false
 })
 
 export class StandardDispositionFindFormComponent implements OnInit {

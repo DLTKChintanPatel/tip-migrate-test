@@ -12,8 +12,9 @@ import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
 
 @Component({
-  selector: 'tip-asset-category-find-form',
-  templateUrl: './assetCategoryFindForm.html'
+    selector: 'tip-asset-category-find-form',
+    templateUrl: './assetCategoryFindForm.html',
+    standalone: false
 })
 
 export class AssetCategoryFindFormComponent implements OnInit {

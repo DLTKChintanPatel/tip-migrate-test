@@ -6,7 +6,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
     selector: 'ch-notification-template',
-	templateUrl: './chNotificationTemplate.html'
+    templateUrl: './chNotificationTemplate.html',
+    standalone: false
 })
 export class ChNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

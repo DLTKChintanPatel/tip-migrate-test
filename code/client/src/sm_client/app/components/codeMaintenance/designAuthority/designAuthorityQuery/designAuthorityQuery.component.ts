@@ -12,7 +12,8 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
 
 @Component({
     selector: 'design-authority-query',
-    templateUrl: './designAuthorityQuery.html'
+    templateUrl: './designAuthorityQuery.html',
+    standalone: false
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityQueryService: DesignAuthorityQueryService;

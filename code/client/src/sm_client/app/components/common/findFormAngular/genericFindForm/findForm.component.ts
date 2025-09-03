@@ -7,8 +7,9 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
-  selector: 'find-form',
-  templateUrl: './findForm.html'
+    selector: 'find-form',
+    templateUrl: './findForm.html',
+    standalone: false
 })
 export class FindFormComponent implements AfterViewInit, OnDestroy {
 	

@@ -16,9 +16,10 @@ import { DmTypeService } from '../dmType.service';
 
 
 @Component({
-	selector: 'dm-type-history',
-    templateUrl: './dmTypeHistory.html'
-  })
+    selector: 'dm-type-history',
+    templateUrl: './dmTypeHistory.html',
+    standalone: false
+})
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	dmTypeHistoryListGridContainer: string;
 	dmTypeHistoryListGenericName: string;

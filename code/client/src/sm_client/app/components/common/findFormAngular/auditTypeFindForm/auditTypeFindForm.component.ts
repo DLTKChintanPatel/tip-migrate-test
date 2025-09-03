@@ -11,8 +11,9 @@ import { AmTypeFindFormRequestDTO } from '../../../../common/dataservice/dto/amT
 import { AmType } from '../../../../common/dataservice/domain/amType.model';
 
 @Component({
-  selector: 'tip-audit-type-find-form',
-  templateUrl: './auditTypeFindForm.html'
+    selector: 'tip-audit-type-find-form',
+    templateUrl: './auditTypeFindForm.html',
+    standalone: false
 })
 
 export class AuditTypeFindFormComponent implements OnInit {

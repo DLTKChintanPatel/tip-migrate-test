@@ -15,9 +15,10 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
-	selector: 'md-category-code-form-view',
-	templateUrl: './mdCategoryCodeFormView.html'
-  })
+    selector: 'md-category-code-form-view',
+    templateUrl: './mdCategoryCodeFormView.html',
+    standalone: false
+})
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
     angularDataService: AngularDataService;

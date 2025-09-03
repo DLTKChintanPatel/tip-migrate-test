@@ -27,7 +27,7 @@ export class AcSecurityGroupSprTypeRelService {
             {
 				"id":	'acSecurityGroupSprTypeRelGrid2',
                 "alignment":    'center',
-                "dataField":    'sprTypeDesc' ? 'sprTypeDesc' : '',
+                "dataField":    'sprTypeDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -95,14 +95,14 @@ export class AcSecurityGroupSprTypeRelService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : '',
+                "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : '',
+                "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly',

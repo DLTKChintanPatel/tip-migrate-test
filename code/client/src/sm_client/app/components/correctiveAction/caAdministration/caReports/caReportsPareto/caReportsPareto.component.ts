@@ -32,9 +32,10 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_cli
 import { CaParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caParetoRequestDTO.model';
 
 @Component({
-	selector: 'ca-reports-pareto',
-    templateUrl: './caReportsPareto.html'
-  })
+    selector: 'ca-reports-pareto',
+    templateUrl: './caReportsPareto.html',
+    standalone: false
+})
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
         contract?: boolean;

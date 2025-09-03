@@ -13,9 +13,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { SfeWorkOrderPriorityService } from './sfeWorkOrderPriority.service';
 
 @Component({
-	selector: 'sfe-work-order-priority',
-    templateUrl: './sfeWorkOrderPriority.html'
-  })
+    selector: 'sfe-work-order-priority',
+    templateUrl: './sfeWorkOrderPriority.html',
+    standalone: false
+})
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
     sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
     angularDataService: AngularDataService;

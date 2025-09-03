@@ -14,9 +14,10 @@ import {CmProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataser
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
-	selector: 'cm-process-report-type',
-    templateUrl: './cmProcessReportType.html'
-  })
+    selector: 'cm-process-report-type',
+    templateUrl: './cmProcessReportType.html',
+    standalone: false
+})
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
     angularDataService: AngularDataService;

@@ -21,7 +21,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'specific-calibration',
-    templateUrl: './specificCalibration.html'
+    templateUrl: './specificCalibration.html',
+    standalone: false
 })
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {

@@ -14,6 +14,7 @@ import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/wor
 @Component({
     selector: 'work-order-type',
     templateUrl: './workOrderType.html',
+    standalone: false
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

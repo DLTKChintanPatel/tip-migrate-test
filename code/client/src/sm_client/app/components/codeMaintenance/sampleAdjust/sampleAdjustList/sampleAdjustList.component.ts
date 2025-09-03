@@ -17,9 +17,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
 
 @Component({
-	selector: 'sample-adjust-list',
-	templateUrl: './sampleAdjustList.html'
-  })
+    selector: 'sample-adjust-list',
+    templateUrl: './sampleAdjustList.html',
+    standalone: false
+})
 export class SampleAdjustList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleAdjustListService: SampleAdjustListService;
     domain: SampleAdjustDomain;

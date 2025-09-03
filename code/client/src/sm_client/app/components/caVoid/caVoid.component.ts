@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenan
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 
 @Component({
-	selector: 'ca-void',
-    templateUrl: './caVoid.html'
-  })
+    selector: 'ca-void',
+    templateUrl: './caVoid.html',
+    standalone: false
+})
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
     caVoidService: CaVoidService;
     angularDataService: AngularDataService;

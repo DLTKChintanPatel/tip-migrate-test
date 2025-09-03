@@ -15,9 +15,10 @@ import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 
 @Component({
-	selector: 'clause-to-common-crit-query',
-	templateUrl: './clauseToCommonCritQuery.html'
-  })
+    selector: 'clause-to-common-crit-query',
+    templateUrl: './clauseToCommonCritQuery.html',
+    standalone: false
+})
 export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;

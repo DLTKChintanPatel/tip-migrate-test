@@ -16,9 +16,10 @@ import { CmType } from './../../../../../../common/dataservice/domain/cmType.mod
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
-	selector: 'cm-escalation-query',
-	templateUrl: './cmEscalationQuery.html'
-  })
+    selector: 'cm-escalation-query',
+    templateUrl: './cmEscalationQuery.html',
+    standalone: false
+})
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

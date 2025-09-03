@@ -16,9 +16,10 @@ import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/ge
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
-	selector: 'ch-person-or-approval-group-list',
-	templateUrl: './chPersonOrApprovalGroupList.html'
-  })
+    selector: 'ch-person-or-approval-group-list',
+    templateUrl: './chPersonOrApprovalGroupList.html',
+    standalone: false
+})
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
     domain: ChPersonOrApprovalGroupDomain;

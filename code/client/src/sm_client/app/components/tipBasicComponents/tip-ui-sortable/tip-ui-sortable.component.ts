@@ -53,9 +53,10 @@ export type TipUiSortableOptions = {
  * Note that, all the items must have class tip-ui-sortable-item, otherwise the item will not be draggable and sorting might not behave properly
  */
 @Component({
-  selector: 'tip-ui-sortable',
-  templateUrl: './tip-ui-sortable.component.html',
-  styleUrls: ['./tip-ui-sortable.component.scss']
+    selector: 'tip-ui-sortable',
+    templateUrl: './tip-ui-sortable.component.html',
+    styleUrls: ['./tip-ui-sortable.component.scss'],
+    standalone: false
 })
 export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges {
   /**

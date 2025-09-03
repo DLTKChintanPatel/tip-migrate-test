@@ -23,9 +23,10 @@ import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'apq-void-list',
-	templateUrl: './apqVoidList.html'
-  })
+    selector: 'apq-void-list',
+    templateUrl: './apqVoidList.html',
+    standalone: false
+})
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;

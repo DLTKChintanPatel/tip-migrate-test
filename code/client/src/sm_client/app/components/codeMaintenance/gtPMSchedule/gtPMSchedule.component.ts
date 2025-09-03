@@ -25,9 +25,10 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
-	selector: 'gt-pm-schedule',
-    templateUrl: './gtPMSchedule.html'
-  })
+    selector: 'gt-pm-schedule',
+    templateUrl: './gtPMSchedule.html',
+    standalone: false
+})
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
     workCenterMRUValues: string[];

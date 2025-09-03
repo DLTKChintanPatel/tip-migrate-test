@@ -12,8 +12,9 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 
 @Component({
-	selector: 'tm-personnel-class-form-view',
-	templateUrl: './tmPersonnelClassFormView.html'
+    selector: 'tm-personnel-class-form-view',
+    templateUrl: './tmPersonnelClassFormView.html',
+    standalone: false
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;

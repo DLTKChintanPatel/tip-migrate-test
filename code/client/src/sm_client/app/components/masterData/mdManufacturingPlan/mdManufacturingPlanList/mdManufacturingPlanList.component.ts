@@ -21,8 +21,9 @@ import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataservice/dto/MfgPlanforDashboardRequestDTO.model';
 @Component({
-	selector: 'md-manufacturing-plan-list',
-    templateUrl: './mdManufacturingPlanList.html'
+    selector: 'md-manufacturing-plan-list',
+    templateUrl: './mdManufacturingPlanList.html',
+    standalone: false
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;

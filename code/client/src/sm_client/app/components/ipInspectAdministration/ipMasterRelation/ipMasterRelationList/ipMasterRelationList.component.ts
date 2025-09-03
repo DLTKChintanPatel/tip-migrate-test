@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/ge
 import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.controller';
 
 @Component({
-	selector: 'ip-master-relation-list',
-	templateUrl: './ipMasterRelationList.html'
-  })
+    selector: 'ip-master-relation-list',
+    templateUrl: './ipMasterRelationList.html',
+    standalone: false
+})
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipMasterRelationListService: IpMasterRelationListService;
     domain: IpMasterRelationDomain;

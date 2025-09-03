@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { DesignAuthorityListRequestDTO } from "../../../../common/dataservice/dto/designAuthorityListRequestDTO.model";
 
 @Component({
-  selector: 'tip-design-authority-find-form',
-  templateUrl: './designAuthorityFindForm.html'
+    selector: 'tip-design-authority-find-form',
+    templateUrl: './designAuthorityFindForm.html',
+    standalone: false
 })
 
 export class DesignAuthorityFindFormComponent implements OnInit {

@@ -14,9 +14,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { SampleMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodUpdateRequestDTO.model';
 
 @Component({
-	selector: 'sample-method',
-    templateUrl: './sampleMethod.html'
-  })
+    selector: 'sample-method',
+    templateUrl: './sampleMethod.html',
+    standalone: false
+})
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
     sampleMethodService: SampleMethodService;
     angularDataService: AngularDataService;

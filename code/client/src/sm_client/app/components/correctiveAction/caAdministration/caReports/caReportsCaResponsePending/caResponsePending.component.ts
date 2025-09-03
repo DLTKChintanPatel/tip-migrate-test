@@ -32,9 +32,10 @@ import { CaResponsePendingService } from './caResponsePending.service';
 
 
 @Component({
-	selector: 'ca-response-pending',
-    templateUrl: './caResponsePending.html'
-  })
+    selector: 'ca-response-pending',
+    templateUrl: './caResponsePending.html',
+    standalone: false
+})
 export class CaResponsePending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

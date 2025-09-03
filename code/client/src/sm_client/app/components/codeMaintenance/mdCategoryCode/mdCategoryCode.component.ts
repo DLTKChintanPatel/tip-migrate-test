@@ -11,9 +11,10 @@ import {MDCategoryCodeService} from './mdCategoryCode.service';
 import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controller';
 
 @Component({
-	selector: 'md-category-code',
-    templateUrl: './mdCategoryCode.html'
-  })
+    selector: 'md-category-code',
+    templateUrl: './mdCategoryCode.html',
+    standalone: false
+})
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;
     angularDataService: AngularDataService;

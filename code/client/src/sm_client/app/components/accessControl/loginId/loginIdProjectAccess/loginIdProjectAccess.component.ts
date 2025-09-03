@@ -21,7 +21,8 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'login-id-project-access',
-    templateUrl: './loginIdProjectAccess.html'
+    templateUrl: './loginIdProjectAccess.html',
+    standalone: false
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

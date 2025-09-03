@@ -13,8 +13,9 @@ import {UIRouter} from '@uirouter/angular';
 
 
 @Component({
-	selector: 'criteria-classification-query',
-	templateUrl: './criteriaClassificationQuery.html'
+    selector: 'criteria-classification-query',
+    templateUrl: './criteriaClassificationQuery.html',
+    standalone: false
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    

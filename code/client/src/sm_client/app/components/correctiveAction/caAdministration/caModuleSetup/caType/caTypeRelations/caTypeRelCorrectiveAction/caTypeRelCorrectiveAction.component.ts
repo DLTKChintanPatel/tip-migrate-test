@@ -20,8 +20,9 @@ import { CaCodeFindFormComponent } from '../../../../../../common/findFormAngula
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
-	selector: 'ca-type-rel-corrective-action',
-	templateUrl: './catypeRelCorrectiveAction.html'
+    selector: 'ca-type-rel-corrective-action',
+    templateUrl: './catypeRelCorrectiveAction.html',
+    standalone: false
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCorrectCdRelDTO, CaTypeDomain, CaTypeRelCorrectiveActionService> {

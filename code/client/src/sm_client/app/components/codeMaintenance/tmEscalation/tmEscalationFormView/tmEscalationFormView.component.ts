@@ -17,7 +17,8 @@ import {  dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils
 
 @Component({
     selector: 'tm-escalation-form-view',
-    templateUrl: './tmEscalationFormView.html'
+    templateUrl: './tmEscalationFormView.html',
+    standalone: false
 })
 export class TmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationFormViewService: TmEscalationFormViewService;

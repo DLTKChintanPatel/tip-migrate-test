@@ -10,9 +10,10 @@ import { SnParamsDeviceApprService } from './snParamsDeviceAppr.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-device-appr',
-    templateUrl: './snParamsDeviceAppr.html'
-  })
+    selector: 'sn-params-device-appr',
+    templateUrl: './snParamsDeviceAppr.html',
+    standalone: false
+})
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

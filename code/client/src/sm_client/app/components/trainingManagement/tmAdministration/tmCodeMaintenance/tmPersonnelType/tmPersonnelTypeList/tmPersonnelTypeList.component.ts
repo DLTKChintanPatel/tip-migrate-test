@@ -17,8 +17,9 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-	selector: 'tm-personnel-type-list',
-	templateUrl: './tmPersonnelTypeList.html'
+    selector: 'tm-personnel-type-list',
+    templateUrl: './tmPersonnelTypeList.html',
+    standalone: false
 })
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {

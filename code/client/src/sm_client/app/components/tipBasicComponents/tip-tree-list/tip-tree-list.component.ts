@@ -10,9 +10,10 @@ import { exportTreeList } from './tip-tree-list-excelExporter';
 import { saveAs } from 'file-saver';
 import { off, on } from 'devextreme/events';
 @Component({
-  selector: 'tip-tree-list',
-  templateUrl: './tip-tree-list.component.html',
-  styleUrls: ['./tip-tree-list.component.scss']
+    selector: 'tip-tree-list',
+    templateUrl: './tip-tree-list.component.html',
+    styleUrls: ['./tip-tree-list.component.scss'],
+    standalone: false
 })
 export class TipTreeListComponent implements OnInit {
 

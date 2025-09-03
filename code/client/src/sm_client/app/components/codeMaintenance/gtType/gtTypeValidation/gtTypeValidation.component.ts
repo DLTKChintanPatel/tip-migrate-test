@@ -8,9 +8,10 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { GtTypeService } from '../gtType.service';
 
 @Component({
-	selector: 'gt-type-validation',
-    templateUrl: './gtTypeValidation.html'
-  })
+    selector: 'gt-type-validation',
+    templateUrl: './gtTypeValidation.html',
+    standalone: false
+})
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;

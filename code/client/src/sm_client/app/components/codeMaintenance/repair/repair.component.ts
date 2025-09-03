@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'repair',
-    templateUrl: './repair.html'
-  })
+    selector: 'repair',
+    templateUrl: './repair.html',
+    standalone: false
+})
 export class Repair extends BaseComponentController implements OnInit, OnDestroy{
     repairService: RepairService;
     angularDataService: AngularDataService;

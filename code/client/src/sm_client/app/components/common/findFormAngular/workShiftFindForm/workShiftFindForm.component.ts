@@ -11,8 +11,9 @@ import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/
 import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkShift.model';
 
 @Component({
-  selector: 'tip-work-shift-find-form',
-  templateUrl: './workShiftFindForm.html'
+    selector: 'tip-work-shift-find-form',
+    templateUrl: './workShiftFindForm.html',
+    standalone: false
 })
 
 export class WorkShiftFindFormComponent implements OnInit {

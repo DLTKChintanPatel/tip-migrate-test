@@ -9,9 +9,10 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 
 @Component({
-	selector: 'tip-code-maintenance-query',
-	templateUrl: './genericCodeMaintenanceQuery.html'
-  })
+    selector: 'tip-code-maintenance-query',
+    templateUrl: './genericCodeMaintenanceQuery.html',
+    standalone: false
+})
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 

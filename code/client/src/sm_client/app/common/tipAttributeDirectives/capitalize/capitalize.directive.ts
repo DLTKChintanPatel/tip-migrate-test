@@ -3,7 +3,8 @@ import { NgControl } from "@angular/forms";
 import lodash from 'lodash';
 
 @Directive({
-    selector: '[capitalize]'
+    selector: '[capitalize]',
+    standalone: false
 })
 export class CapitalizeDirective {
     @Input() capitalize: boolean;

@@ -19,6 +19,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 @Component({
     selector: 'part-criticality-code-list',
     templateUrl: './partCriticalityCodeList.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

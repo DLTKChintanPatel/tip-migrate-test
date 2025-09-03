@@ -17,9 +17,10 @@ import { ContractFindFormComponent } from '../../../../../common/findFormAngular
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 @Component({
-	selector: 'contract-to-location-relation-query',
-	templateUrl: './contractToLocationRelationQuery.html'
-  })
+    selector: 'contract-to-location-relation-query',
+    templateUrl: './contractToLocationRelationQuery.html',
+    standalone: false
+})
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
     angularDataService: AngularDataService;

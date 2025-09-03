@@ -17,9 +17,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { GtStockRoomResponseDTO } from '../../../../common/dataservice/dto/gtStockRoomResponseDTO.model';
 
 @Component({
-	selector: 'stockroom-list',
-	templateUrl: './stockroomList.html'
-  })
+    selector: 'stockroom-list',
+    templateUrl: './stockroomList.html',
+    standalone: false
+})
 export class StockroomList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     stockroomListService: StockroomListService;
     domain: StockroomDomain;

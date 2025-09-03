@@ -18,7 +18,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'design-authority-form-view',
-    templateUrl: './designAuthorityFormView.html'
+    templateUrl: './designAuthorityFormView.html',
+    standalone: false
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityFormViewService: DesignAuthorityFormViewService;

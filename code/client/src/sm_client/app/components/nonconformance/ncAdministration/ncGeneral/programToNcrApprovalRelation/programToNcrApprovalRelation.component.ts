@@ -9,9 +9,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 
 
 @Component({
-	selector: 'program-to-ncr-approval-relation',
-    templateUrl: './programToNcrApprovalRelation.html'
-  })
+    selector: 'program-to-ncr-approval-relation',
+    templateUrl: './programToNcrApprovalRelation.html',
+    standalone: false
+})
 export class ProgramToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
 
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;

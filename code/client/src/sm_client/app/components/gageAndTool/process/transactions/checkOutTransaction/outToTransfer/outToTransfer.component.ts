@@ -18,7 +18,8 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
     selector: 'out-to-transfer',
-    templateUrl: './outToTransfer.html'
+    templateUrl: './outToTransfer.html',
+    standalone: false
 })
 
 export class OutToTransferComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

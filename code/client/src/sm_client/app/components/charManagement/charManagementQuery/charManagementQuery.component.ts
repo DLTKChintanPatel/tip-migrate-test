@@ -17,9 +17,10 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 
 @Component({
-	selector: 'char-management-query',
-	templateUrl: './charManagementQuery.html'
-  })
+    selector: 'char-management-query',
+    templateUrl: './charManagementQuery.html',
+    standalone: false
+})
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;
     angularDataService: AngularDataService;

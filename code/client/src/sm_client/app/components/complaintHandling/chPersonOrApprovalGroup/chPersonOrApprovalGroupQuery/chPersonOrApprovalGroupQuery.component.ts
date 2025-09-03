@@ -16,9 +16,10 @@ import { ChPersonListRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ChApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListRequestDTO.model';
 
 @Component({
-	selector: 'ch-person-or-approval-group-query',
-	templateUrl: './chPersonOrApprovalGroupQuery.html'
-  })
+    selector: 'ch-person-or-approval-group-query',
+    templateUrl: './chPersonOrApprovalGroupQuery.html',
+    standalone: false
+})
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
     vari: any[];

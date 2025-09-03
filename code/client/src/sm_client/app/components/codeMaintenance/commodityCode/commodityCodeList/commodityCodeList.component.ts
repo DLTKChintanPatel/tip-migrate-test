@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode.model';
 
 @Component({
-	selector: 'commodity-code-list',
-	templateUrl: './commodityCodeList.html'
-  })
+    selector: 'commodity-code-list',
+    templateUrl: './commodityCodeList.html',
+    standalone: false
+})
 export class CommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;

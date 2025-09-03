@@ -18,9 +18,10 @@ import { ProcessToDefectRelationCommonController } from '../processToDefectRelat
 import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 
 @Component({
-	selector: 'process-to-defect-relation-query',
-	templateUrl: './processToDefectRelationQuery.html'
-  })
+    selector: 'process-to-defect-relation-query',
+    templateUrl: './processToDefectRelationQuery.html',
+    standalone: false
+})
 export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationQueryService: ProcessToDefectRelationQueryService;
     angularDataService: AngularDataService;

@@ -11,8 +11,9 @@ import { ExportClassificationFindFormService } from './exportClassificationFindF
 import { AcExportClassification } from 'src/sm_client/app/common/dataservice/domain/acExportClassification.model';
 
 @Component({
-  selector: 'tip-export-classification-find-form',
-  templateUrl: './exportClassificationFindForm.html'
+    selector: 'tip-export-classification-find-form',
+    templateUrl: './exportClassificationFindForm.html',
+    standalone: false
 })
 
 export class ExportClassificationFindFormComponent implements OnInit {

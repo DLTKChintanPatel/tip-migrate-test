@@ -10,7 +10,8 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
 
 @Component({
     selector: 'ip-global-params-criteria',
-    templateUrl: './ipGlobalParamsCriteria.html'
+    templateUrl: './ipGlobalParamsCriteria.html',
+    standalone: false
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 

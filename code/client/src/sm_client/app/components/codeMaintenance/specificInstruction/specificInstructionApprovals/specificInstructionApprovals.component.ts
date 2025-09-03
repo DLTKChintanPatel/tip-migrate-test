@@ -13,8 +13,9 @@ import { SpecificInstructionListService } from '../specificInstructionList/speci
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import $log from 'hlog';
 @Component({
-	selector: 'specific-instruction-approvals',
-    templateUrl: './specificInstructionApprovals.html'
+    selector: 'specific-instruction-approvals',
+    templateUrl: './specificInstructionApprovals.html',
+    standalone: false
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;

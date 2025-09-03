@@ -33,7 +33,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'dm-associated-part-numbers',
-    templateUrl: './dmAssociatedPartNumbers.html'
+    templateUrl: './dmAssociatedPartNumbers.html',
+    standalone: false
 })
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {

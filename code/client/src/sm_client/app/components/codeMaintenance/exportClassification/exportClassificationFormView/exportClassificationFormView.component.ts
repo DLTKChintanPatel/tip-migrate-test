@@ -14,6 +14,7 @@ import lodash from "lodash";
 @Component({
     selector: 'export-classification-form-view',
     templateUrl: './exportClassificationFormView.html',
+    standalone: false
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{

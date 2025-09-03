@@ -14,9 +14,10 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.model";
 
 @Component({
-	selector: 'survey-approval-query',
-	templateUrl: './surveyApprovalQuery.html'
-  })
+    selector: 'survey-approval-query',
+    templateUrl: './surveyApprovalQuery.html',
+    standalone: false
+})
 export class SurveyApprovalQuery extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalQueryService: SurveyApprovalQueryService;
     angularDataService: AngularDataService;

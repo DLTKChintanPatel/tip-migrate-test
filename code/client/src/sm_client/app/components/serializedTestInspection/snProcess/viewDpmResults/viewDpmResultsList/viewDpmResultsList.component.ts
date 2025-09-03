@@ -14,9 +14,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { ViewDpmResultsResponse } from 'src/sm_client/app/common/dataservice/dto/viewDpmResultsResponse.model';
 
 @Component({
-	selector: 'view-dpm-results-list',
-	templateUrl: './viewDpmResultsList.html'
-  })
+    selector: 'view-dpm-results-list',
+    templateUrl: './viewDpmResultsList.html',
+    standalone: false
+})
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;
     domain: ViewDpmResultsDomain;

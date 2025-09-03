@@ -144,6 +144,7 @@ type physAccountabilityDataType = {
 @Component({
     selector: 'nc-identification',
     templateUrl: './ncIdentification.html',
+    standalone: false
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     

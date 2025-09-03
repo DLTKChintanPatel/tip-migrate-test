@@ -15,9 +15,10 @@ import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
-	selector: 'nc-type-setup-comments',
-	templateUrl: './ncTypeSetupComments.html'
-  })
+    selector: 'nc-type-setup-comments',
+    templateUrl: './ncTypeSetupComments.html',
+    standalone: false
+})
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

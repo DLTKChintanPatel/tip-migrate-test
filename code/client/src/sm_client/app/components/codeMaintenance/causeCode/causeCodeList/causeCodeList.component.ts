@@ -17,9 +17,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enu
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-	selector: 'cause-code-list',
-	templateUrl: './causeCodeList.html'
-  })
+    selector: 'cause-code-list',
+    templateUrl: './causeCodeList.html',
+    standalone: false
+})
 export class CauseCodeList extends CauseCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     causeCodeListService: CauseCodeListService;
     gridListContainer: string;

@@ -20,9 +20,10 @@ import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manu
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
-	selector: 'ri-maintenance-traceable-codes',
-	templateUrl: './riMaintenanceTraceableCodes.html'
-  })
+    selector: 'ri-maintenance-traceable-codes',
+    templateUrl: './riMaintenanceTraceableCodes.html',
+    standalone: false
+})
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
     riMaintenanceTraceableCodesListGridContainer: string;

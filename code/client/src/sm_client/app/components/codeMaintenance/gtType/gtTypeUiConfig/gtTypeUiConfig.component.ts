@@ -6,8 +6,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'gt-type-ui-config',
-    templateUrl: './gtTypeUiConfig.html'
+    selector: 'gt-type-ui-config',
+    templateUrl: './gtTypeUiConfig.html',
+    standalone: false
 })
 
 export class GtTypeUiConfigComponent extends GtTypeCommonController implements OnInit, OnDestroy {

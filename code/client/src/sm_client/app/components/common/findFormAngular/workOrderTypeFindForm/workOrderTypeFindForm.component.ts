@@ -12,8 +12,9 @@ import { WorkOrderTypeListRequestDTO } from "../../../../common/dataservice/dto/
 import {GWorkOrderType} from "../../../../common/dataservice/domain/gWorkOrderType.model";
 
 @Component({
-  selector: 'tip-work-order-type-find-form',
-  templateUrl: './workOrderTypeFindForm.html'
+    selector: 'tip-work-order-type-find-form',
+    templateUrl: './workOrderTypeFindForm.html',
+    standalone: false
 })
 
 export class WorkOrderTypeFindFormComponent implements OnInit {

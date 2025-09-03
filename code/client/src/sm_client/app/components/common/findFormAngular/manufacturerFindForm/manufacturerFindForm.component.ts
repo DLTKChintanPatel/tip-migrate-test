@@ -10,8 +10,9 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
 
 @Component({
-  selector: 'tip-manufacturer-find-form',
-  templateUrl: './manufacturerFindForm.html'
+    selector: 'tip-manufacturer-find-form',
+    templateUrl: './manufacturerFindForm.html',
+    standalone: false
 })
 
 export class ManufacturerFindFormComponent implements OnInit {

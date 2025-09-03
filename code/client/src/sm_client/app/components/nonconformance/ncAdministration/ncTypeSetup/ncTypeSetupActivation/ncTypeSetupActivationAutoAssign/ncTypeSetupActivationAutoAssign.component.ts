@@ -14,9 +14,10 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
-	selector: 'nc-type-setup-activation-general',
-	templateUrl: './ncTypeSetupActivationAutoAssign.html'
-  })
+    selector: 'nc-type-setup-activation-general',
+    templateUrl: './ncTypeSetupActivationAutoAssign.html',
+    standalone: false
+})
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     findFormField: string;

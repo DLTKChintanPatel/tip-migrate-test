@@ -14,9 +14,10 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 
 @Component({
-	selector: 'specific-criteria-list',
-	templateUrl: './riSpecificCriteriaList.html'
-  })
+    selector: 'specific-criteria-list',
+    templateUrl: './riSpecificCriteriaList.html',
+    standalone: false
+})
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaListService: RiSpecificCriteriaListService;
     domain: RiSpecificCriteriaDomain;

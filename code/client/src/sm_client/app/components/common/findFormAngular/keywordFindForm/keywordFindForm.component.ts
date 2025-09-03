@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.model';
 
 @Component({
-  selector: 'tip-keyword-find-form',
-  templateUrl: './keywordFindForm.html'
+    selector: 'tip-keyword-find-form',
+    templateUrl: './keywordFindForm.html',
+    standalone: false
 })
 
 export class KeywordFindFormComponent implements OnInit {

@@ -11,8 +11,9 @@ import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransa
 import { Enums } from '../enums-angular';
 
 @Component({
-  selector: 'tip-ri-trace-select',
-  templateUrl: './tipRiTraceSelect.html'
+    selector: 'tip-ri-trace-select',
+    templateUrl: './tipRiTraceSelect.html',
+    standalone: false
 })
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -26,9 +26,10 @@ import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { NonconformanceFindFormComponent } from '../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 
 @Component({
-	selector: 'nc-void-query',
-	templateUrl: './ncVoidQuery.html'
-  })
+    selector: 'nc-void-query',
+    templateUrl: './ncVoidQuery.html',
+    standalone: false
+})
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncVoidQueryService: NcVoidQueryService;
     angularDataService: AngularDataService;

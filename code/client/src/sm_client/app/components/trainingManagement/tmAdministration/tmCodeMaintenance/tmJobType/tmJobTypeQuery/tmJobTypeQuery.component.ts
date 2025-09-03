@@ -12,9 +12,10 @@ import $log from 'hlog';
 
 
 @Component({
-	selector: 'tm-job-type-query',
-	templateUrl: './tmJobTypeQuery.html'
-  })
+    selector: 'tm-job-type-query',
+    templateUrl: './tmJobTypeQuery.html',
+    standalone: false
+})
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;
     vari: any[];

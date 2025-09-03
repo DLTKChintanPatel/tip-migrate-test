@@ -15,9 +15,10 @@ import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/am
 
 
 @Component({
-	selector: 'am-pass-fail-code-query',
-	templateUrl: './amPassFailCodeQuery.html'
-  })
+    selector: 'am-pass-fail-code-query',
+    templateUrl: './amPassFailCodeQuery.html',
+    standalone: false
+})
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
     angularDataService: AngularDataService;

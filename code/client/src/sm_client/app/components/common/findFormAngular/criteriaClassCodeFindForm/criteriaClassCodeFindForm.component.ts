@@ -11,8 +11,9 @@ import { GClassCode } from '../../../../common/dataservice/domain/gClassCode.mod
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
-  selector: 'tip-criteria-class-code-find-form',
-  templateUrl: './criteriaClassCodeFindForm.html'
+    selector: 'tip-criteria-class-code-find-form',
+    templateUrl: './criteriaClassCodeFindForm.html',
+    standalone: false
 })
 
 export class CriteriaClassCodeFindFormComponent implements OnInit {

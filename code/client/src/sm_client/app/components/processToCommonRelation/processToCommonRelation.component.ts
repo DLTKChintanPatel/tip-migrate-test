@@ -12,9 +12,10 @@ import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
-	selector: 'process-to-common-relation',
-    templateUrl: './processToCommonRelation.html'
-  })
+    selector: 'process-to-common-relation',
+    templateUrl: './processToCommonRelation.html',
+    standalone: false
+})
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     processToCommonRelationService: ProcessToCommonRelationService;
     angularDataService: AngularDataService;

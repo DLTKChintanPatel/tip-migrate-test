@@ -51,7 +51,8 @@ import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'item-master',
-    templateUrl: './itemMaster.html'
+    templateUrl: './itemMaster.html',
+    standalone: false
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterService: ItemMasterService;

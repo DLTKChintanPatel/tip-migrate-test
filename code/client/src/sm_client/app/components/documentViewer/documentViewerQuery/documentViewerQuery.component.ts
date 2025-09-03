@@ -43,9 +43,10 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 
 @Component({
-	selector: 'document-viewer-query',
-	templateUrl: './documentViewerQuery.html'
-  })
+    selector: 'document-viewer-query',
+    templateUrl: './documentViewerQuery.html',
+    standalone: false
+})
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
     angularDataService: AngularDataService;

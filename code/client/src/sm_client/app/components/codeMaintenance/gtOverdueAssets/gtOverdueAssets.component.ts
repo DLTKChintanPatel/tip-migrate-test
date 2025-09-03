@@ -20,9 +20,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
-	selector: 'gt-overdue-assets',
-    templateUrl: './gtOverdueAssets.html'
-  })
+    selector: 'gt-overdue-assets',
+    templateUrl: './gtOverdueAssets.html',
+    standalone: false
+})
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     siteCodeList: string[];

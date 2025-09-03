@@ -16,7 +16,8 @@ import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreat
 
 @Component({
     selector: 'supplier-type-form-view',
-    templateUrl: './supplierTypeFormView.html'
+    templateUrl: './supplierTypeFormView.html',
+    standalone: false
 })
 export class SupplierTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeFormViewService: SupplierTypeFormViewService;

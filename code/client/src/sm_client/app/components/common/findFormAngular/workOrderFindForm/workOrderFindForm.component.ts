@@ -19,8 +19,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
-  selector: 'tip-work-order-find-form',
-  templateUrl: './workOrderFindForm.html'
+    selector: 'tip-work-order-find-form',
+    templateUrl: './workOrderFindForm.html',
+    standalone: false
 })
 
 export class WorkOrderFindFormComponent implements AfterViewInit {

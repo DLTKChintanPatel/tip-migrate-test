@@ -13,9 +13,10 @@ import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { GtTypeService } from "../gtType.service";
 
 @Component({
-	selector: 'gt-type-activation',
-    templateUrl: './gtTypeActivation.html'
-  })
+    selector: 'gt-type-activation',
+    templateUrl: './gtTypeActivation.html',
+    standalone: false
+})
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];

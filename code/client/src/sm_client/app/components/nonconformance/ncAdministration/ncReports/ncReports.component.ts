@@ -14,9 +14,10 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 
 
 @Component({
-	selector: 'nc-reports',
-    templateUrl: './ncReports.html'
-  })
+    selector: 'nc-reports',
+    templateUrl: './ncReports.html',
+    standalone: false
+})
 export class NcReports extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsService: NcReportsService;
     angularDataService: AngularDataService;

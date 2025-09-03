@@ -40,7 +40,8 @@ interface ApqApprovalData extends ApqData{
 
 @Component({
     templateUrl: './apqApprovals.html',
-    selector: 'apq-approvals'
+    selector: 'apq-approvals',
+    standalone: false
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqApprovalsGridContainer: string;

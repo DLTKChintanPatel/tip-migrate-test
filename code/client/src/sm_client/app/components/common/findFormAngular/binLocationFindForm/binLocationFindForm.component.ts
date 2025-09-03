@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocationDTO.model';
 
 @Component({
-  selector: 'tip-bin-location-find-form',
-  templateUrl: './binLocationFindForm.html'
+    selector: 'tip-bin-location-find-form',
+    templateUrl: './binLocationFindForm.html',
+    standalone: false
 })
 
 export class BinLocationFindFormComponent implements OnInit {

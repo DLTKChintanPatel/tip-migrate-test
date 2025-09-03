@@ -16,9 +16,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/SrValidStatus.model';
 
 @Component({
-	selector: 'supplier-status-list',
-	templateUrl: './supplierStatusList.html'
-  })
+    selector: 'supplier-status-list',
+    templateUrl: './supplierStatusList.html',
+    standalone: false
+})
 export class SupplierStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierStatusListService: SupplierStatusListService;
     domain: SupplierStatusDomain;

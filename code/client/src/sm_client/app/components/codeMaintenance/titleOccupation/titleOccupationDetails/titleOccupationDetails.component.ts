@@ -18,7 +18,8 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './titleOccupationDetails.html'
+    templateUrl: './titleOccupationDetails.html',
+    standalone: false
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationDetailsService: TitleOccupationDetailsService;

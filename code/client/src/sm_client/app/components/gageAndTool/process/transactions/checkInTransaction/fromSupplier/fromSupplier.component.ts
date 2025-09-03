@@ -24,6 +24,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'check-in-transaction-from-supplier',
     templateUrl: './fromSupplier.html',
+    standalone: false
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

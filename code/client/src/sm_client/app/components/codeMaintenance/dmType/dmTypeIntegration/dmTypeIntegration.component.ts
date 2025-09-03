@@ -9,9 +9,10 @@ import { DmTypeService } from '../dmType.service';
 
 
 @Component({
-	selector: 'dm-type-integration',
-    templateUrl: './dmTypeIntegration.html'
-  })
+    selector: 'dm-type-integration',
+    templateUrl: './dmTypeIntegration.html',
+    standalone: false
+})
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
     nmpOptions: string[];
     screenIsViewOnly: boolean;

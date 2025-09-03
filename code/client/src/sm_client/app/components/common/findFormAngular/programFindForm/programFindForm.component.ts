@@ -12,8 +12,9 @@ import { FindFormProgramListRequestDTO } from "../../../../common/dataservice/dt
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 
 @Component({
-  selector: 'tip-program-find-form',
-  templateUrl: './programFindForm.html'
+    selector: 'tip-program-find-form',
+    templateUrl: './programFindForm.html',
+    standalone: false
 })
 
 export class ProgramFindFormComponent implements OnInit {

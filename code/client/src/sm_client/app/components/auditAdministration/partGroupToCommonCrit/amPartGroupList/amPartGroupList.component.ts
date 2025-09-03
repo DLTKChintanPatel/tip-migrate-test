@@ -17,9 +17,10 @@ import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/ge
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
 
 @Component({
-	selector: 'part-group-to-common-crit-list',
-	templateUrl: './amPartGroupList.html'
-  })
+    selector: 'part-group-to-common-crit-list',
+    templateUrl: './amPartGroupList.html',
+    standalone: false
+})
 export class AmPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPartGroupListService: AmPartGroupListService;
     domain: PartGroupToCommonCritDomain;

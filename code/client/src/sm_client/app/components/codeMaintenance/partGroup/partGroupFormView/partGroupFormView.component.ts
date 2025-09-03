@@ -19,7 +19,8 @@ import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils"
 
 @Component({
     selector: 'part-group-form-view',
-    templateUrl: './partGroupFormView.html'
+    templateUrl: './partGroupFormView.html',
+    standalone: false
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;

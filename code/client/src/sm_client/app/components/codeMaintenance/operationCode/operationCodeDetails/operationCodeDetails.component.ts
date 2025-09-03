@@ -34,9 +34,10 @@ import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../../
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
-	selector: 'operation-code-details',
-    templateUrl: './operationCodeDetails.html'
-  })
+    selector: 'operation-code-details',
+    templateUrl: './operationCodeDetails.html',
+    standalone: false
+})
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;
     domain: OperationCodeDomain;

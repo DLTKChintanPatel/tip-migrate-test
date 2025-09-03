@@ -8,9 +8,10 @@ import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 
 @Component({
-	selector: 'nc-type-setup-ui-config',
-    templateUrl: './dmTypeUiConfig.html'
-  })
+    selector: 'nc-type-setup-ui-config',
+    templateUrl: './dmTypeUiConfig.html',
+    standalone: false
+})
 export class DmTypeUiConfig extends DmTypeCommonController implements OnInit, OnDestroy {
     
     constructor(dmTypeService: DmTypeService, dmTypeDomain: DmTypeDomain, 

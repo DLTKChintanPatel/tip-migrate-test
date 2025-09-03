@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 
 @Component({
-  selector: 'tip-part-family-find-form',
-  templateUrl: './partFamilyFindForm.html'
+    selector: 'tip-part-family-find-form',
+    templateUrl: './partFamilyFindForm.html',
+    standalone: false
 })
 
 export class PartFamilyFindFormComponent implements OnInit {

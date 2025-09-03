@@ -34,7 +34,8 @@ import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
     templateUrl: './receivingInspectionList.html',
-    selector: 'receiving-inspection-list'
+    selector: 'receiving-inspection-list',
+    standalone: false
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

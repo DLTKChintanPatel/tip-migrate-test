@@ -16,9 +16,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-limitation-list',
-	templateUrl: './assetLimitationList.html'
-  })
+    selector: 'asset-limitation-list',
+    templateUrl: './assetLimitationList.html',
+    standalone: false
+})
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetLimitationListService: AssetLimitationListService;
     domain: AssetLimitationDomain;

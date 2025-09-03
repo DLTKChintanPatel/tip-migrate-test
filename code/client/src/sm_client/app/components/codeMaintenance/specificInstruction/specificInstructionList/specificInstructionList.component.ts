@@ -24,8 +24,9 @@ import { SpecificInstructionCommonController } from '../specificInstructionCommo
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
-	selector: 'specific-instruction-list',
-    templateUrl: './specificInstructionList.html'
+    selector: 'specific-instruction-list',
+    templateUrl: './specificInstructionList.html',
+    standalone: false
 })
 export class SpecificInstructionListComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionListService: SpecificInstructionListService;

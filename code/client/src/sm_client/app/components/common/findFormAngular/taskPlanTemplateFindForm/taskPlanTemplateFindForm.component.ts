@@ -10,8 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
-  selector: 'tip-task-plan-template-find-form',
-  templateUrl: './taskPlanTemplateFindForm.html'
+    selector: 'tip-task-plan-template-find-form',
+    templateUrl: './taskPlanTemplateFindForm.html',
+    standalone: false
 })
 
 export class TaskPlanTemplateFindFormComponent implements OnInit {

@@ -13,9 +13,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
 
 @Component({
-	selector: 'standard-disposition-list',
-	templateUrl: './standardDispositionList.html'
-  })
+    selector: 'standard-disposition-list',
+    templateUrl: './standardDispositionList.html',
+    standalone: false
+})
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardDispositionListService: StandardDispositionListService;
     domain: StandardDispositionDomain;

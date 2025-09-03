@@ -13,9 +13,10 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'cost-work-type',
-    templateUrl: './costWorkType.html'
-  })
+    selector: 'cost-work-type',
+    templateUrl: './costWorkType.html',
+    standalone: false
+})
 export class CostWorkType extends BaseComponentController implements OnInit, OnDestroy{
     costWorkTypeService: CostWorkTypeService;
     angularDataService: AngularDataService;

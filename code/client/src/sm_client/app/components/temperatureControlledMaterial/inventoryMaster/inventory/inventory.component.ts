@@ -54,7 +54,8 @@ interface TcmInventoryExtenedType extends TcmInventory {
 
 @Component({
     selector: 'inventory',
-    templateUrl: './inventory.html'
+    templateUrl: './inventory.html',
+    standalone: false
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoEdited: boolean;

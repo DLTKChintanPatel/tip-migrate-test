@@ -17,9 +17,10 @@ import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
-	selector: 'ri-master-relation-list',
-	templateUrl: './riMasterRelationList.html'
-  })
+    selector: 'ri-master-relation-list',
+    templateUrl: './riMasterRelationList.html',
+    standalone: false
+})
 export class RiMasterRelationList extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiMasterRelationDomain;
     angularDataService: AngularDataService;

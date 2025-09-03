@@ -24,8 +24,9 @@ import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUppe
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
-	selector: 'tc-list',
-    templateUrl: './tcList.html'
+    selector: 'tc-list',
+    templateUrl: './tcList.html',
+    standalone: false
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;

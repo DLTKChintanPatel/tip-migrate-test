@@ -17,8 +17,9 @@ import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
 
 @Component({
-  selector: 'tip-login-id-find-form',
-  templateUrl: './loginIdFindForm.html'
+    selector: 'tip-login-id-find-form',
+    templateUrl: './loginIdFindForm.html',
+    standalone: false
 })
 
 export class LoginIdFindFormComponent extends BaseComponentController implements AfterViewInit {

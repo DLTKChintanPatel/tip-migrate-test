@@ -15,9 +15,10 @@ import { GtReorderPointReportDTO } from 'src/sm_client/app/common/dataservice/dt
 import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
 
 @Component({
-	selector: 'reorder-point',
-    templateUrl: './reorderPoint.html'
-  })
+    selector: 'reorder-point',
+    templateUrl: './reorderPoint.html',
+    standalone: false
+})
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         toolType?: boolean;

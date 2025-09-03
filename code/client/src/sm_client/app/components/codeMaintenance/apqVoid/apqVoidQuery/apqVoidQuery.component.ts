@@ -14,9 +14,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 
 @Component({
-	selector: 'apq-void-query',
-	templateUrl: './apqVoidQuery.html'
-  })
+    selector: 'apq-void-query',
+    templateUrl: './apqVoidQuery.html',
+    standalone: false
+})
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;

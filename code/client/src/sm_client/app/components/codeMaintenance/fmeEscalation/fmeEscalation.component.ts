@@ -13,9 +13,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
-	selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html'
-  })
+    selector: 'fme-escalation',
+    templateUrl: './fmeEscalation.html',
+    standalone: false
+})
 export class FmeEscalation extends BaseComponentController implements OnInit, OnDestroy{
     fmeEscalationService: FmeEscalationService;
     angularDataService: AngularDataService;

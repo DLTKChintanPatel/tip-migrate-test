@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
     selector: 'source-code-form-view',
-    templateUrl: './sourceCodeFormView.html'
+    templateUrl: './sourceCodeFormView.html',
+    standalone: false
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeFormViewService: SourceCodeFormViewService;

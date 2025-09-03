@@ -28,8 +28,9 @@ import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoReques
 
 
 @Component({
-	selector: 'issued-to-update',
-	templateUrl: './issuedToUpdate.html'
+    selector: 'issued-to-update',
+    templateUrl: './issuedToUpdate.html',
+    standalone: false
 })
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

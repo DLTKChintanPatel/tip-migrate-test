@@ -21,9 +21,10 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
 import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
 
 @Component({
-	selector: 'view-dpm-results-query',
-	templateUrl: './viewDpmResultsQuery.html'
-  })
+    selector: 'view-dpm-results-query',
+    templateUrl: './viewDpmResultsQuery.html',
+    standalone: false
+})
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;

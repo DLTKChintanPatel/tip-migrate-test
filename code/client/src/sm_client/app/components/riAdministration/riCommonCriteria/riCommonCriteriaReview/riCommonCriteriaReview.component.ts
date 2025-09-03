@@ -6,9 +6,10 @@ import { RiCommonCriteriaUsageService } from '../riCommonCriteriaUsage/riCommonC
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
-	selector: 'ri-common-criteria-review',
-	templateUrl: './riCommonCriteriaReview.html'
-  })
+    selector: 'ri-common-criteria-review',
+    templateUrl: './riCommonCriteriaReview.html',
+    standalone: false
+})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	isDataModified: boolean;
 	dataLoading: boolean;

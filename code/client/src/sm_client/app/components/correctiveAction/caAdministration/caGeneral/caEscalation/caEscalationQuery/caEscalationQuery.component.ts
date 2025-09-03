@@ -16,9 +16,10 @@ import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 
 @Component({
-	selector: 'ca-escalation-query',
-	templateUrl: './caEscalationQuery.html'
-  })
+    selector: 'ca-escalation-query',
+    templateUrl: './caEscalationQuery.html',
+    standalone: false
+})
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     domain: CaEscalationDomain;

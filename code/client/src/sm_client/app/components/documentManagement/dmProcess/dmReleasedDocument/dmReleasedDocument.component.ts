@@ -21,7 +21,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 @Component({
     selector: 'dm-released-document',
-    templateUrl: './dmReleasedDocument.html'
+    templateUrl: './dmReleasedDocument.html',
+    standalone: false
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 

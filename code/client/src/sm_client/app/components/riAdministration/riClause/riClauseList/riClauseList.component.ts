@@ -16,9 +16,10 @@ import {CodeMaintenanceGridInfo} from "../../../codeMaintenance/genericCodeMaint
 import {GenericCodeMaintenanceListComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 
 @Component({
-	selector: 'ri-clause-list',
-	templateUrl: './riClauseList.html'
-  })
+    selector: 'ri-clause-list',
+    templateUrl: './riClauseList.html',
+    standalone: false
+})
 export class RiClauseList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseListService: RiClauseListService;
     domain: RiClauseDomain;

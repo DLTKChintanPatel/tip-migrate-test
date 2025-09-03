@@ -16,9 +16,10 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/RiMaintainLocByInspDTO.model';
 
 @Component({
-	selector: 'ri-maintain-loc-by-inspection-list',
-	templateUrl: './riMaintainLocByInspectionList.html'
-  })
+    selector: 'ri-maintain-loc-by-inspection-list',
+    templateUrl: './riMaintainLocByInspectionList.html',
+    standalone: false
+})
 export class RiMaintainLocByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService;
     domain: RiMaintainLocByInspectionDomain;

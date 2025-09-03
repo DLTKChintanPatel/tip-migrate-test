@@ -17,9 +17,10 @@ import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 
 @Component({
-	selector: 'defect-to-factory-relation-query',
-	templateUrl: './defectToFactoryRelationQuery.html'
-  })
+    selector: 'defect-to-factory-relation-query',
+    templateUrl: './defectToFactoryRelationQuery.html',
+    standalone: false
+})
 export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService;
     angularDataService: AngularDataService;

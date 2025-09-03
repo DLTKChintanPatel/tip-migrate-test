@@ -10,9 +10,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'cm-escalation',
-    templateUrl: './cmEscalation.html'
-  })
+    selector: 'cm-escalation',
+    templateUrl: './cmEscalation.html',
+    standalone: false
+})
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

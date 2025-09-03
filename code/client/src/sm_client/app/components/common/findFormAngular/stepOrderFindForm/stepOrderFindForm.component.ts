@@ -11,8 +11,9 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/da
 import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
 @Component({
-  selector: 'tip-step-order-find-form',
-  templateUrl: './stepOrderFindForm.html'
+    selector: 'tip-step-order-find-form',
+    templateUrl: './stepOrderFindForm.html',
+    standalone: false
 })
 
 export class StepOrderFindFormComponent implements OnInit {

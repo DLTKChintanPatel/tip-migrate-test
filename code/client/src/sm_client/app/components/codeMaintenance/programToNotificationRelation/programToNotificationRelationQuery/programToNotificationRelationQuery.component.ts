@@ -15,8 +15,9 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
-	selector:    'program-to-notification-relation-query',
-	templateUrl: './programToNotificationRelationQuery.html'
+    selector: 'program-to-notification-relation-query',
+    templateUrl: './programToNotificationRelationQuery.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();

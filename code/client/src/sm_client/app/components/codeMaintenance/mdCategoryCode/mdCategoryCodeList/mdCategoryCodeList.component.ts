@@ -24,9 +24,10 @@ import lodash from 'lodash';
 
 
 @Component({
-	selector: 'md-category-code-list',
-	templateUrl: './mdCategoryCodeList.html'
-  })
+    selector: 'md-category-code-list',
+    templateUrl: './mdCategoryCodeList.html',
+    standalone: false
+})
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;
     mdCategoryCodeListGridContainer: string;

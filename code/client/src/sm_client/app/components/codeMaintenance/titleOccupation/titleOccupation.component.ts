@@ -13,9 +13,10 @@ import { TitleOccupationCommonController } from './titleOccupationCommon.control
 import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
-	selector: 'title-occupation',
-    templateUrl: './titleOccupation.html'
-  })
+    selector: 'title-occupation',
+    templateUrl: './titleOccupation.html',
+    standalone: false
+})
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;
     angularDataService : AngularDataService;

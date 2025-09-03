@@ -14,7 +14,8 @@ import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
-    templateUrl: './internalCustSerialNumRel.html'
+    templateUrl: './internalCustSerialNumRel.html',
+    standalone: false
 })
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     domain: InternalCustSerialNumRelDomain;
