@@ -12367,3 +12367,4 @@ INVESTIGATION_REQ=Investigation Required
 INVESTIGATION_REQUIRED_ENTER_ASSIGNED_TO_DATE_ASSIGNED=If an investigation is  required, then you must enter an Assigned To and Date Assigned before continuing.
 INVESTIGATION_NOT_REQUIRED_ENTER_COMMENT=If an investigation is not required, then you must enter a comment before continuing.
 NC_DEVICE_HISTORY_POPUP_HISTORY=NC Device History Popup History
+NC_GENERIC_POPUP_4=NC Pop Up ID 44 - Nc Generic Popup(4)

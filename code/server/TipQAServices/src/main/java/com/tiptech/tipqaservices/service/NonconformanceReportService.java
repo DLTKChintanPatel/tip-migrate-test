@@ -1500,7 +1500,8 @@ public class NonconformanceReportService {
 		        EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(),
 		        EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(),
                 EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(),
-                EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()
+                EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()
         );
         return popupIdList.contains(popupID);
     }
@@ -1522,6 +1523,8 @@ public class NonconformanceReportService {
             letter.setNcCustInterfacePopupList(popupData.getNcCustInterfacePopupList());
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue()){
             letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
+        }  else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue()) {
+            letter.setNcGenericPop4List(popupData.getNcGenericPop4List());
         }
     }
 
@@ -1889,6 +1892,9 @@ public class NonconformanceReportService {
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
         } else if( popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()) {
             letter.setNcPdPopupList(popupData.getNcPdPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue()) {
+            letter.setPopupId(popupId);
+            letter.setNcGenericPop4List(popupData.getNcGenericPop4List());
         }
     }
 
@@ -2115,6 +2121,9 @@ public class NonconformanceReportService {
             } else {
                 letter.setNcDisPopupDataList(popupData.getNcDisPopupList());
             }
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue()) {
+            letter.setPopupId(popupId);
+            letter.setNcGenericPop4List(popupData.getNcGenericPop4List());
         }
     }
 
