@@ -268,8 +268,8 @@ public class RiskManagementService extends BaseDAO {
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
         List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
 
-        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
+        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null, request.getShowTaskPlanningDetail(),
                 request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -297,7 +297,7 @@ public class RiskManagementService extends BaseDAO {
             }
         }
 
-        if(request.getShowLine() == null || !request.getShowLine()) {
+        if(request.getShowTaskPlanningDetail() == null || !request.getShowTaskPlanningDetail()) {
             //Remove the Duplicates
             HashSet<Pair<Long, String>> seen = new HashSet<>();
             rskRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getRsksn(), e.getBusinessUnit())));
@@ -635,7 +635,7 @@ public class RiskManagementService extends BaseDAO {
         QueryOptionsDTO qOptions = isNullorEmpty(conditions)
                 ? new QueryOptionsDTO()
                 : queryService.processQuery("RSK", conditions);
-        List<RskListResultDTO> rskResultList = riskManagementDAO.getRskList(session, null, null,
+        List<RskListResultDTO> rskResultList = riskManagementDAO.getRskList(session, null,
                 businessUnit, businessUnitList, null, qOptions, 1, rskRecord.getRsksn(), null);
         RskListResultDTO rskListRow = new RskListResultDTO();
         if(rskResultList != null && !rskResultList.isEmpty()) {
