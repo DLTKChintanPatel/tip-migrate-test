@@ -440,8 +440,12 @@ public class GtReportService {
             certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
             parameters.put("certReportMemoText", certReportMemoText);
         }
-        
-        parameters.put("inspectorRemarks", gtsnRecord.getInspectorRemarks());
+        String inpectorRemarksText = gtsnRecord.getInspectorRemarks();
+        if (inpectorRemarksText.startsWith("{\\rtf1")) {
+            inpectorRemarksText = memoService.convertRTFToHTMLText(inpectorRemarksText);
+            inpectorRemarksText = StringHelper.filterMemoTextForPdf(inpectorRemarksText);
+        }
+        parameters.put("inspectorRemarks", inpectorRemarksText);
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
