@@ -11875,18 +11875,19 @@ public class NonconformanceService {
     }
 
     public TipPopupRequestResponseDTO getNcGenericPop4Data(TipPopupRequestDTO request) {
-        List<NcGenericPop4> ncGenericPop4List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop4.class,
+        /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+        List<NcGenericPop1> ncGenericPop4List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         if (ListUtils.isListNullOrEmpty(ncGenericPop4List) && !request.isFromReport()) {
-            NcGenericPop4 ncGenericPop4 = new NcGenericPop4();
+            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
             ncGenericPop4.setNcLetter(request.getLetter());
             ncGenericPop4.setBusinessUnit(request.getBusinessUnit());
             ncGenericPop4.setNcsn(request.getModuleSn());
             ncGenericPop4List.add(ncGenericPop4);
         } else if (ListUtils.isListNullOrEmpty(ncGenericPop4List)) {
-            NcGenericPop4 ncGenericPop4 = new NcGenericPop4();
+            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
             ncGenericPop4List.add(ncGenericPop4);
         }
         response.setNcGenericPop4List(ncGenericPop4List);
@@ -11894,9 +11895,10 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcGenericPop4Data(TipPopupRequestResponseDTO request) {
-        List<NcGenericPop4> ncGenericPop4List = request.getNcGenericPop4List();
+        /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+        List<NcGenericPop1> ncGenericPop4List = request.getNcGenericPop4List();
 
-        for (NcGenericPop4 ncGenericPop4 : ncGenericPop4List) {
+        for (NcGenericPop1 ncGenericPop4 : ncGenericPop4List) {
             codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop4);
         }
         return new BaseDTO();
