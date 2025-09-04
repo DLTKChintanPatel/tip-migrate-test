@@ -11873,4 +11873,34 @@ public class NonconformanceService {
         // when we are creating new revision for a line, and other lines exist for the letter
         return otherLines.stream().mapToLong(NcDeviceHistoryPopup::getRevision).max().orElse(0) + 1;
     }
+
+    public TipPopupRequestResponseDTO getNcGenericPop4Data(TipPopupRequestDTO request) {
+        /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+        List<NcGenericPop1> ncGenericPop4List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncGenericPop4List) && !request.isFromReport()) {
+            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
+            ncGenericPop4.setNcLetter(request.getLetter());
+            ncGenericPop4.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPop4.setNcsn(request.getModuleSn());
+            ncGenericPop4List.add(ncGenericPop4);
+        } else if (ListUtils.isListNullOrEmpty(ncGenericPop4List)) {
+            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
+            ncGenericPop4List.add(ncGenericPop4);
+        }
+        response.setNcGenericPop4List(ncGenericPop4List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPop4Data(TipPopupRequestResponseDTO request) {
+        /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+        List<NcGenericPop1> ncGenericPop4List = request.getNcGenericPop4List();
+
+        for (NcGenericPop1 ncGenericPop4 : ncGenericPop4List) {
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop4);
+        }
+        return new BaseDTO();
+    }
 }

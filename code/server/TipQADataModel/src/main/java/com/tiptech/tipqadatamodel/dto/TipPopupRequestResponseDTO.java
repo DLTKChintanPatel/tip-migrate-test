@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
-import com.tiptech.tipqadatamodel.domain.NcFailureLevelPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop5;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
@@ -58,6 +57,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcGenericPop7> ncGenericPop7List;
     private List<AmMarineLocationPopup> amMarineLocationPopupList;
     private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
+    private List<NcGenericPop1> ncGenericPop4List; /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -294,5 +294,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcDeviceHistoryPopupList(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
         this.ncDeviceHistoryPopupList = ncDeviceHistoryPopupList;
+    }
+
+    public List<NcGenericPop1> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop1> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

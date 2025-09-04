@@ -42,4 +42,5 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncWorkCenterPopupList?: NcWorkCenterPopup[];
     ncGenericPop7List?: NcGenericPop7[];
     ncDeviceHistoryPopupList?: NcDeviceHistoryPopup[];
+    ncGenericPop4List?: NcGenericPop1[]; // Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
 }
