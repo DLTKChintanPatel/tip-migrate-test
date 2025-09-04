@@ -73,6 +73,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     skipPassFailValidation: boolean;
     toolValidWarningAccepted: boolean;
     calibResultDataModified: boolean;
+    isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
     completeLabel: string;
     inspectorsRemarksSettings: TipAttachmentSettings;
     orignalCalibRec: GtUpdateCaliResultsRequestObj;
@@ -334,10 +335,16 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     loadResultRemarks(): void {
         let self = this;
         this.currentCalibRec.isRemarkRevised = 'F';
+        this.isLoadingMemoData = true; // Disable change detection during memo loading
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.currentCalibRec.remarkText = data;
             self.orignalCalibRec.remarkText = data;
+            // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
+            setTimeout(() => {
+                self.isLoadingMemoData = false;
+            }, 100);
         }).catch(err => {
+            this.isLoadingMemoData = false; // Re-enable change detection even on error
             this.warningMessage = this.getVariMessage(err);
             showModal('#gtCalibResultsWarningModal');
         });
@@ -1382,6 +1389,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     remarkChanged(): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData) {
+            return;
+        }
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }

@@ -66,6 +66,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     skipPassFailValidation: boolean;
     toolValidWarningAccepted: boolean;
     pmResultDataModified: boolean;
+    isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
     orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
     gtMaster: GtMaster;
     inspectorsRemarksSettings: TipAttachmentSettings;
@@ -343,10 +344,16 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     loadResultRemarks(): void {
         this.currentPrevMaintRec.isRemarkRevised = 'F';
+        this.isLoadingMemoData = true; // Disable change detection during memo loading
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             this.currentPrevMaintRec.remarkText = data;
             this.orignalPrevMaintRec.remarkText = data;
+            // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
+            setTimeout(() => {
+                this.isLoadingMemoData = false;
+            }, 100);
         }).catch(err => {
+            this.isLoadingMemoData = false; // Re-enable change detection even on error
             this.warningMessage = this.getVariMessage(err);
             showModal("#gtPrevMaintResultsWarningModal");
         });
@@ -1250,6 +1257,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     remarkChanged(): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData) {
+            return;
+        }
         this.currentPrevMaintRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
