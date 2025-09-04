@@ -223,7 +223,7 @@ public class RiskManagementReportService extends BaseDAO {
 
         if (!rsksnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-            rskDataList = riskManagementDAO.getRskList(null, null, null,
+            rskDataList = riskManagementDAO.getRskList(null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, rsksnList);
         }
 

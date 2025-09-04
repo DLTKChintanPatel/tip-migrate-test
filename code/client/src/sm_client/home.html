@@ -11,8 +11,62 @@
 
 <script src="scripts/jquery.js"></script>
 <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        // Check if URL has all required email parameters
+        const hasState = urlParams.has('state');
+        const hasBusinessUnit = urlParams.has('businessUnit');
+        const recordIdParams = ['ncsn', 'casn', 'chsn', 'dmsn', 'amsn', 'cmsn', 'apqsn', 'rsksn']; //if we send a record link from new modules, we need to include the record-sn variable here
+        const hasRecordId = recordIdParams.some(param => urlParams.has(param));
 
-        $.ajax('http://localhost:8080/TipQAWeb/authorize', {
+        let isFromEmailLink = hasState && hasBusinessUnit && hasRecordId;
+        if (isFromEmailLink) {
+            const emailLinkData = {
+                state: urlParams.get('state'),
+                businessUnit: urlParams.get('businessUnit')
+            };
+
+            $.ajax('http://localhost:8080/TipQAWeb/sqm/getUser', {
+                method: 'PUT',
+                contentType: 'application/json',
+                processData: false,
+                data: JSON.stringify({
+                    loginId: "", 
+                    password: "", 
+                    businessUnit: "", 
+                    moduleId: "TIPQA"
+                }),
+                xhrFields: {
+                    withCredentials: true
+                }
+            })
+            .then(function(userData) {
+                console.log('User is already authenticated');
+                if (emailLinkData.businessUnit != userData.businessUnit) {
+                    getMessageAndShowMessageDialog(userData.loginId, userData.businessUnit, emailLinkData.businessUnit);
+                    return;
+                }
+                
+                // Redirect to record link
+                let url = new URL(window.location.href);
+                let pathName = url.pathname.replace("home", "index.spa");
+                url.pathname = pathName;
+                url.hash = "#!/app/transfer";
+                window.location.replace(url.href);
+                
+            })
+            .catch(function(error) {
+                console.log('User not authenticated or session expired - proceeding with auth flow');
+                proceedWithAuthorizeFlow();
+            });
+        } else {
+            proceedWithAuthorizeFlow();
+        }
+        
+
+        function proceedWithAuthorizeFlow() {
+            console.log('Starting normal authorization flow');
+            // Proceed with normal authentication flow
+            $.ajax('http://localhost:8080/TipQAWeb/authorize', {
             method: 'PUT',
             contentType: 'application/json',
             processData: false,
@@ -56,15 +110,98 @@
                 }else{
                     alert("system.properties is invalid. Please contact your administrator");
                 }
-            }
-        );
+            });
+        }
+
+        function getMessageAndShowMessageDialog(loginId, loggedInBU, emailLinkBu) {
+            $.ajax('http://localhost:8080/TipQAWeb/getLanguageBasedOnPreference', {
+                method: 'PUT',
+                contentType: 'application/json',
+                processData: false,
+                data: JSON.stringify({
+                    loginId: loginId, 
+                    authenticated: true, 
+                }),
+                xhrFields: {
+                    withCredentials: true
+                }
+            })
+            .then(function(langObj) {
+                let dialogTitle = langObj[0].BU_MISMATCH;
+                let warningMessage = langObj[0].LOGGED_IN_BU_MISMATCH_RECORD_BU;
+                warningMessage = warningMessage.replace("%1%", loggedInBU).replace("%2%", emailLinkBu);
+                showBuMismatchDialog(dialogTitle, warningMessage);
+            })
+            .catch(function(error) {
+                console.log('Error while fetching language variables ' + error);
+            });    
+        }
+        
+        // Custom message dialog for BU mismatch warning
+        function showBuMismatchDialog(dialogTitle, warningMessage) {
+            // Create modal backdrop
+            const backdrop = document.createElement('div');
+            backdrop.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 9999;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            `;
+            
+            // Create modal dialog
+            const dialog = document.createElement('div');
+            dialog.style.cssText = `
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                max-width: 500px;
+                padding: 0;
+                margin: 20px;
+            `;
+            
+            dialog.innerHTML = `
+                <div style="padding: 20px; border-bottom: 1px solid #e0e0e0;">
+                    <h4 style="margin: 0; color: #d32f2f; font-family: Arial, sans-serif;">
+                        ${dialogTitle}
+                    </h4>
+                </div>
+                <div style="padding: 20px; font-family: Arial, sans-serif; line-height: 1.5; color: #333;">
+                    ${warningMessage}
+                </div>
+                <div style="padding: 15px 20px; border-top: 1px solid #e0e0e0; text-align: right;">
+                    <button id="buMismatchOkBtn" style="
+                        background-color: #1976d2;
+                        color: white;
+                        border: none;
+                        padding: 10px 24px;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-size: 14px;
+                        font-family: Arial, sans-serif;
+                    ">OK</button>
+                </div>
+            `;
+            
+            backdrop.appendChild(dialog);
+            document.body.appendChild(backdrop);
+            
+            // Handle OK button click
+            document.getElementById('buMismatchOkBtn').addEventListener('click', function() {
+                document.body.removeChild(backdrop);
+                window.location.replace('index.spa.html');
+            });
+            
+        }
     </script>
 
 
     
 </head>
-<body>
-    
-    </body>
-
+    <body></body>
 </html>
