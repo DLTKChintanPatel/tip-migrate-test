@@ -1464,8 +1464,6 @@ public class NonconformanceReportService {
                      TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
                      addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
-                 } else {
-
                  }
              }
 
