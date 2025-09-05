@@ -45,6 +45,7 @@ export type CreateTcModalRecord = {
     providedIn: "root"
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
+    private readonly KEY_NAME = 'compositeKey';
     ncResults: NcSQMListDTO[]; 
     ncData: ExtendedNonconformanceDTO;
     siState: string;
@@ -267,7 +268,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
 	initGridStateInfo() {
-		this.resetGridStateInfo("ncsn");
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

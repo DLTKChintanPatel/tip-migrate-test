@@ -116,6 +116,7 @@ public class IPInspectRecord {
     private String comments;
     private Long auditCommentsMtsn;
     private String projectDesc;
+    private String compositeKey;
 
     private Long totalCount;
 
@@ -776,5 +777,13 @@ public class IPInspectRecord {
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }

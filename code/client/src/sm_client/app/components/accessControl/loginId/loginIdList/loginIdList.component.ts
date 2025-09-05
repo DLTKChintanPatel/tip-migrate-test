@@ -99,8 +99,14 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     
     }
     setupGrid() {
-    this.domain.dataGrid = this.dataGrid;
-      this.loadData();
+        this.domain.dataGrid = this.dataGrid;
+        
+        // Ensure grid has access to domain's composite key configuration
+        this.dataGrid.currentGridState = this.domain.gridStateInfo;
+        console.log('LOGIN ID: setupGrid - assigned currentGridState:', this.dataGrid.currentGridState);
+        console.log('LOGIN ID: setupGrid - compositeKeyProperty:', this.dataGrid.currentGridState?.compositeKeyProperty);
+        
+        this.loadData();
     }
 
     setPivotGridConfig() {
@@ -156,7 +162,19 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         
         this.loginIdGridData = [];
         if (params) {
-            this.setupCustomStoreForQuery(params);
+            // Use composite key CustomStore setup for proper first row selection
+            this.customStore = this.setupCustomStoreWithCompositeKey(params);
+            
+            // Refresh grid configuration after CustomStore creation
+            this.loginIdListGridConfig = this.listGetGridConfig();
+            console.log('LOGIN ID: loadData - updated grid config with composite keyExpr:', this.loginIdListGridConfig.keyExpr);
+            
+            // Ensure grid component has the updated state
+            if (this.dataGrid) {
+                this.dataGrid.currentGridState = this.domain.gridStateInfo;
+                console.log('LOGIN ID: loadData - ensured grid has composite key state');
+                console.log('LOGIN ID: loadData - grid currentGridState.compositeKeyProperty:', this.dataGrid.currentGridState?.compositeKeyProperty);
+            }
         }
         setTimeout(() => {
             this.setPivotGridConfig();
@@ -168,9 +186,70 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         };
         return params;
     }
-  setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
+  setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+      // DEPRECATED: Framework method only supports single keys - kept for reference
       this.customStore = this.dataGrid.setupCustomStoreForQuery("loginid", params,
           (queryParams) => this.performQuery(queryParams));
+  }
+  
+  /**
+   * Creates a CustomStore with composite key configuration supporting loginid + businessUnit
+   * Required for proper first row selection and navigation with composite keys
+   * Framework's setupCustomStoreForQuery only supports single keys
+   * @param params Query parameters for the data load
+   * @returns CustomStore configured with composite key
+   */
+  setupCustomStoreWithCompositeKey(params: QueryBuilderQueryType): CustomStore {
+      // Clear session storage like the framework's setupCustomStoreForQuery method
+      const gridComponent = this.dataGrid;
+      if (gridComponent?.gridHelper && (!gridComponent.currentGridState || 
+          (gridComponent.currentGridState.listQueryInitiated && !gridComponent.currentGridState.shouldUpdateSelectionOnNextLoad))) {
+          sessionStorage.removeItem(gridComponent.gridHelper.genericConfigName);
+      }
+      
+      // Use composite key for Login ID (loginid + businessUnit)
+      const compositeKey = ["loginid", "businessUnit"];
+      
+      console.log('LOGIN ID: Setting up CustomStore with composite key configuration:', compositeKey);
+      
+      let useParamsFilter = true;
+      const customStore = new CustomStore({
+          "key": compositeKey,  // Composite key array for DevExtreme
+          "load": (loadOptions) => {
+              // Use framework's standard validation and processing
+              if (this.dataGrid.isValidLoadOptions(loadOptions)) {
+                  const plainObject = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadOptions);
+                  
+                  // Handle filter with useParamsFilter flag (framework pattern)
+                  if (useParamsFilter) {
+                      plainObject.filter = params.loadOptions?.filter;
+                      useParamsFilter = false;
+                  }
+                  
+                  if (plainObject) {
+                      params.loadOptions = plainObject;
+                  }
+                  
+                  // Set standard export and pagination flags (following framework pattern)
+                  params.exportingData = !!this.dataGrid.isExporting;
+                  params.requireTotalCount = true;
+                  
+                  console.log('LOGIN ID: CustomStore load with composite key - params:', params);
+                  return this.performQuery(params).then((response => {
+                      // CRITICAL: Call framework's post-query processing to populate pageData
+                      const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && true;
+                      this.dataGrid.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+                      return response;
+                  }));
+              } else {
+                  console.warn('LOGIN ID: Invalid load options for composite key CustomStore');
+                  return Promise.resolve({ data: [], totalCount: 0 });
+              }
+          }
+      });
+      
+      console.log('LOGIN ID: CustomStore created with composite key support');
+      return customStore;
   }
       listGridSelect(rowData: LoginIdDTO, navigateToPage: boolean): void {
   
@@ -198,6 +277,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
+        
+        // ADD: Composite key configuration for loginid + businessUnit
+        gridConfig.keyExpr = ["loginid", "businessUnit"];
+        console.log('LOGIN ID: Grid configuration set with composite keyExpr:', gridConfig.keyExpr);
 
         const superOnIninitialized = gridConfig.onInitialized;
         gridConfig.onInitialized = (e) => {

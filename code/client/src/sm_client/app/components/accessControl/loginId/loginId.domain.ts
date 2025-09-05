@@ -96,9 +96,48 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.headerData = {};
         this.recordCreationInProcess = false;
     }
-    initGridStateInfo() {
-		this.resetGridStateInfo("loginid");
-	}
+    initGridStateInfo(keyOverride?: string | string[]) {
+        const key = keyOverride || "loginid"; // Default for backward compatibility
+        
+        if (Array.isArray(keyOverride)) {
+            // Use composite-aware method for array keys
+            this.resetGridStateInfoForCompositeKey(key);
+        } else {
+            // Use parent method for single keys
+            this.resetGridStateInfo(key as string);
+        }
+    }
+    /**
+     * Login ID specific method to handle composite keys properly
+     * Does not call parent method to avoid breaking framework functionality
+     * @param rowKeyProperty Single string or composite key array
+     */
+    resetGridStateInfoForCompositeKey(rowKeyProperty: string | string[]): void {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
+        this.gridStateInfo = {};
+        this.gridStateInfo.loadOptions = {};
+        this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+        this.gridStateInfo.pageData = new Map<number, any[]>();
+        this.gridStateInfo.allSelectedRows = [];		
+        this.isGridUninitializedAfterRecordCreation = false;
+
+        this.gridStateInfo.isGridRowDeletionPerformed = false;
+        this.gridStateInfo.deletedRowMetaData = {};
+
+        this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+        
+        // Store full composite key information for Login ID
+        this.gridStateInfo.compositeKeyProperty = rowKeyProperty;
+        
+        // Store primary key in standard rowKeyProperty for framework compatibility
+        this.gridStateInfo.rowKeyProperty = Array.isArray(rowKeyProperty) ? rowKeyProperty[0] : rowKeyProperty;
+        
+        console.log('LOGIN ID DOMAIN: Reset grid state with composite key:', rowKeyProperty);
+        console.log('LOGIN ID DOMAIN: rowKeyProperty for framework:', this.gridStateInfo.rowKeyProperty);
+        console.log('LOGIN ID DOMAIN: compositeKeyProperty for Login ID:', this.gridStateInfo.compositeKeyProperty);
+    }
+
     onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData);
     }
@@ -117,7 +156,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.savedQuery = null;
         this.gridRefreshClicked = false;
         this.clearNonSetupAttributes();
-        this.initGridStateInfo();
+        this.initGridStateInfo(["loginid", "businessUnit"]);
         this.dataChanged = false
     }
 

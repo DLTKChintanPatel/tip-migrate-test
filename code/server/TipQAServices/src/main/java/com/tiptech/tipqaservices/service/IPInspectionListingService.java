@@ -19,13 +19,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.IPInspectionListDTO;
-import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
-import com.tiptech.tipqaservices.dto.InspectListResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -411,7 +406,7 @@ public class IPInspectionListingService {
             qOptions.getCriteria().add(sb.toString());
         }
         
-        Map<Long, List<IPInspectRecord>> resultMap = inspectionDAO.queryIpListPagination(buList, qOptions, req.getrStatus(), req.getLoadOptions(), req.getExportingData(), userInfo.getLoginId());
+        Map<Long, List<IPInspectRecord>> resultMap = inspectionDAO.queryIpListPagination(buList, qOptions, req.getrStatus(), req.getLoadOptions(), req.getExportingData(), userInfo.getLoginId(), req.getShowTrace());
 
         List<IPInspectRecord> resultList = new ArrayList<>();
         Long totalCount = 0L;
