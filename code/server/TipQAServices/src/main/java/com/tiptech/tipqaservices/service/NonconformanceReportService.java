@@ -1139,6 +1139,17 @@ public class NonconformanceReportService {
         return "";
     }
     
+    private String getDispositionDescFromMemo(Long dispMtsn, String businessUnit) {
+        if(dispMtsn != null && dispMtsn > 0) {
+            try {
+                return memoService.getMemoTextHtml(dispMtsn, "NC", "A", businessUnit);
+            } catch (Exception e) {
+                return "";
+            }
+        }
+        return "";
+    }
+    
     private boolean shouldLoadCustomElement(CustomElementGetResponseDTO customElementResponse) {
         return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty();
     }
@@ -1555,18 +1566,35 @@ public class NonconformanceReportService {
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
             letter.setCauseCode(ncLineD.getCauseCode());
             letter.setDispositionCode(ncLineD.getDisposition());
-            if(map != null && map.containsKey("causeCode")&& !map.get("causeCode")) {
+            // Show cause code if we have a cause code
+            if(ncLineD.getCauseCode() != null && !ncLineD.getCauseCode().trim().isEmpty()) {
                 letter.setShowCauseCode(true);
             } else {
                 letter.setShowCauseCode(false);
             }
-            if(map != null && map.containsKey("disposition") && !map.get("disposition")) {
+            // Show disposition if we have a disposition code
+            if(ncLineD.getDisposition() != null && !ncLineD.getDisposition().trim().isEmpty()) {
                 letter.setShowDisp(true);
             } else {
                 letter.setShowDisp(false);
             }
-            letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
-            letter.setCauseCodeDesc(getCauseCodeDesc(ncLineD.getCauseCode(), buList));
+            // Try to get disposition description from memo first (for Oracle compatibility), fallback to code lookup
+            String dispositionDesc = getDispositionDescFromMemo(ncLineD.getDispMtsn(), ncLineD.getBusinessUnit());
+            if (StringHelper.isNullorEmpty(dispositionDesc)) {
+                dispositionDesc = getDispositionCodeDesc(ncLineD.getDisposition(), buList);
+            }
+            // Clean HTML tags from disposition description for consistent display
+            if (dispositionDesc != null) {
+                dispositionDesc = dispositionDesc.replaceAll("<[^>]*>", "").trim();
+            }
+            letter.setDispositionDesc(dispositionDesc);
+            // Get cause code description with HTML cleaning for consistent display
+            String causeCodeDesc = getCauseCodeDesc(ncLineD.getCauseCode(), buList);
+            // Clean HTML tags from cause code description for consistent display
+            if (causeCodeDesc != null) {
+                causeCodeDesc = causeCodeDesc.replaceAll("<[^>]*>", "").trim();
+            }
+            letter.setCauseCodeDesc(causeCodeDesc);
             letter.setRevisedBy(ncLineD.getLoginid()+"  "+getLoginIdFullName(ncLineD.getLoginid()));
             letter.setRouteCode(ncLineD.getRouteCode());
             letter.setDetailTaskPlan(ncLineD.getDetailTaskPlanReq());
