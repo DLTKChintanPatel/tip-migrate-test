@@ -131,7 +131,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             assertNotNull(result.getNcList());
             assertEquals(2L, result.getTotalCount());
             verify(queryService).processQuery(validQueryRequest.getQueryType(), validQueryRequest.getConditions());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -177,7 +177,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             // Arrange
             setupCommonMocks();
             when(queryService.processQuery(anyString(), anyString())).thenReturn(queryOptions);
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenThrow(new RuntimeException("DAO operation failed"));
 
             // Act & Assert
@@ -203,7 +203,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
 
             // Assert - Verify that joins were added for showLine
             verify(queryService).processQuery(anyString(), anyString());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -220,7 +220,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
 
             // Assert
             verify(queryService).processQuery(anyString(), anyString());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -236,7 +236,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
 
             // Assert
             verify(queryService).processQuery(anyString(), anyString());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
     }
 
@@ -257,7 +257,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
 
             // Assert
             verify(queryService).processQuery(anyString(), anyString());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -273,7 +273,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
 
             // Assert
             verify(queryService).processQuery(anyString(), anyString());
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
     }
 
@@ -292,7 +292,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(expectedTotalCount, expectedRecords);
             
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -310,7 +310,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
         void queryListNc_EmptyResults_ReturnsEmptyResponse() throws Throwable {
             // Arrange
             setupCommonMocks();
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(new HashMap<>());
 
             // Act
@@ -333,7 +333,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(totalCount, records);
             
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -359,7 +359,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(1L, records);
             
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -381,7 +381,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(2L, records);
             
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -452,7 +452,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
         Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
         resultMap.put(2L, testRecords);
         
-        when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+        when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
             .thenReturn(resultMap);
         
         NcPwadmin mockPwadmin = new NcPwadmin();
@@ -503,7 +503,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             // Assert
             assertNotNull(result);
             verify(utilService).isSupplierRestricted();
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), eq(true), anyBoolean(), any(), eq(true), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), eq(true), anyBoolean(), any(), eq(true), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -521,7 +521,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             // Assert
             assertNotNull(result);
             verify(utilService).isSupplierRestricted();
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), eq(false), anyBoolean(), anyString(), eq(false), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), eq(false), anyBoolean(), anyString(), eq(false), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -538,7 +538,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             // Assert
             assertNotNull(result);
             verify(userInfo).isActivateSupplierBySiteCode();
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), eq(true), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), eq(true), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
     }
 
@@ -575,7 +575,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             nonconformanceListService.queryListNc(validQueryRequest);
 
             // Assert
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), eq(true), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), eq(true), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -590,7 +590,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             nonconformanceListService.queryListNc(validQueryRequest);
 
             // Assert
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), eq(true));
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), eq(true), anyBoolean());
         }
 
         @Test
@@ -607,7 +607,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             nonconformanceListService.queryListNc(validQueryRequest);
 
             // Assert
-            verify(nonconformanceListDAO).getListNcForPagination(eq(siteCodeMap), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(eq(siteCodeMap), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
     }
 
@@ -656,7 +656,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             List<NcSQMListDTO> records = createTestNcRecordsWithTypes(List.of("TYPE1"));
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(1L, records);
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -681,7 +681,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             nonconformanceListService.queryListNc(validQueryRequest);
 
             // Assert
-            verify(nonconformanceListDAO).getListNcForPagination(any(), eq("CUSTOMER123"), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), eq("CUSTOMER123"), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -713,7 +713,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             nonconformanceListService.queryListNc(validQueryRequest);
 
             // Assert
-            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), eq(new HashMap<>()), anyBoolean());
+            verify(nonconformanceListDAO).getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), eq(new HashMap<>()), anyBoolean(), anyBoolean());
         }
 
         @Test
@@ -729,7 +729,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             List<NcSQMListDTO> records = createTestNcRecordsWithTypes(List.of("TYPE1", "TYPE2", "TYPE3", "TYPE4"));
             Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
             resultMap.put(4L, records);
-            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean()))
+            when(nonconformanceListDAO.getListNcForPagination(any(), any(), any(), any(), any(), any(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean()))
                 .thenReturn(resultMap);
 
             // Act
@@ -765,7 +765,7 @@ class NonconformanceListServiceTest extends BaseServiceTest {
             verify(nonconformanceListDAO).getListNcForPagination(
                 any(), any(), any(), any(), any(), any(), any(), 
                 anyBoolean(), anyBoolean(), any(), anyBoolean(), anyBoolean(), 
-                argThat(map -> map != null && map.isEmpty()), anyBoolean());
+                argThat(map -> map != null && map.isEmpty()), anyBoolean(), anyBoolean());
         }
     }
 }
