@@ -2413,7 +2413,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     processPromiseList.push(promise);
                 }
             }
-            Promise.all(processPromiseList).then(()=>{
+            return Promise.all(processPromiseList).then(()=>{
                 return Promise.resolve([]);
             });
         } else {

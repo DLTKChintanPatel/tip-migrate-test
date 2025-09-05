@@ -799,7 +799,21 @@ public class CustomDataCaptureService {
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getIsLocked(), element.getCanFlowOver(), element.getScreenName(),maxRev);
+                    
+                    // Check if this elementId was updated in the request - apply the updated canFlowOver within this AM Type
+                    String canFlowOverValue = element.getCanFlowOver(); // Default to existing value from same AM Type
+                    for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
+                        if(specData.getElementId() == element.getElementId()) {
+                            // Same elementId was updated - propagate the NEW canFlowOver value to other screens within this AM Type ONLY
+                            canFlowOverValue = specData.getCanFlowOver();
+                            LOGGER.debug("Applying updated canFlowOver='{}' to elementId={} on screen='{}' within AM Type moduleFk={} moduleRev={}", 
+                                        canFlowOverValue, element.getElementId(), element.getScreenName(), 
+                                        customRecordToSave.getModuleFk(), customRecordToSave.getModuleRev());
+                            break;
+                        }
+                    }
+                    
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getIsLocked(), canFlowOverValue, element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
