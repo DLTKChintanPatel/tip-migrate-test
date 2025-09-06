@@ -46,6 +46,7 @@
       "dom"
     ],
     "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true,
     "useDefineForClassFields": false
@@ -62,7 +63,7 @@
   "include": [
     "./src/**/*.ts",
     "./node_modules/devextreme/**/*.ts"
-, "src/sm_client/app/components/codeMaintenance/taskCode1/taskCode.domain.js", "src/sm_client/app/components/codeMaintenance/apprReject/apprReject.domain.js", "src/sm_client/app/components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.js", "src/sm_client/app/components/codeMaintenance/dmType/dmTypeHistory/dmTypeHistory.component.ts"  ],
+  ],
   "exclude": [
     "node_modules",
     "product",
