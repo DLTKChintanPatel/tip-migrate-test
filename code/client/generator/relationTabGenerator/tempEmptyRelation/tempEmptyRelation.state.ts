@@ -1,13 +1,8 @@
-// MIGRATION: UI-Router state converted to Angular Router route
-// Original UI-Router state: app.tempemptyparent.tempemptyrelationparent.tempemptyrelation -> /tempemptyrelation
-
-import { Route } from '@angular/router';
+import { Ng2StateDeclaration } from '@uirouter/angular';
 import { TempEmptyRelation } from './tempEmptyRelation.component';
 
-export const tempEmptyRelationRoute: Route = {
-  path: "tempemptyrelation",
-  component: TempEmptyRelation
+export const tempEmptyRelationState: Ng2StateDeclaration = {
+  name: "app.tempemptyparent.tempemptyrelationparent.tempemptyrelation",
+  url: "/tempemptyrelation",
+  component: TempEmptyRelation,
 };
-
-// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
-// Original nested state: app.tempemptyparent.tempemptyrelationparent.tempemptyrelation

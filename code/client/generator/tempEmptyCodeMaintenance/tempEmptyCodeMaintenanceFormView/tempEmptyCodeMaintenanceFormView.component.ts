@@ -1,18 +1,17 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router replaced with NavigationService
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/angular';
 import { TempEmptyCodeMaintenanceFormViewService } from './tempEmptyCodeMaintenanceFormView.service';
 import { TempEmptyCodeMaintenanceDomain } from '../tempEmptyCodeMaintenance.domain';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'temp-empty-code-maintenance-form-view',
@@ -23,7 +22,7 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
     angularDataService: AngularDataService;
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    uiRouter: UIRouter;
     newTempEmptyCodeMaintenanceRecord: any;
     record: any;
     vari: any[];
@@ -33,7 +32,7 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
 
     constructor(tempEmptyCodeMaintenanceFormViewService: TempEmptyCodeMaintenanceFormViewService,
             tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceFormView", tipSharedService.angularDataService, tipSharedService.navigationService, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenanceFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceFormViewService = tempEmptyCodeMaintenanceFormViewService;
         this.domain = tempEmptyCodeMaintenanceDomain;
@@ -81,11 +80,11 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
 
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

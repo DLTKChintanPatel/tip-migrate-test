@@ -1,13 +1,8 @@
-// MIGRATION: UI-Router state converted to Angular Router route
-// Original UI-Router state: app.codemaintenance.tempemptycodemaintenance.tempemptycodemaintenancelist -> /tempemptycodemaintenancelist
-
-import { Route } from '@angular/router';
+import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TempEmptyCodeMaintenanceList} from './tempEmptyCodeMaintenanceList.component';
 
-export const tempEmptyCodeMaintenanceListRoute: Route = { 
-  path: "tempemptycodemaintenancelist",
+export const tempEmptyCodeMaintenanceListState: Ng2StateDeclaration = { 
+  name: "app.codemaintenance.tempemptycodemaintenance.tempemptycodemaintenancelist",
+  url: "/tempemptycodemaintenancelist",
   component: TempEmptyCodeMaintenanceList
 };
-
-// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
-// Original nested state: app.codemaintenance.tempemptycodemaintenance.tempemptycodemaintenancelist

@@ -1,8 +1,6 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
-// MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../services/navigation.service";
+import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TempEmptyParentDomain } from "./tempEmptyParent.domain";
@@ -10,16 +8,15 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class TempEmptyParentCommonController extends BaseComponentController {
     domain: TempEmptyParentDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, tempEmptyParentDomain: TempEmptyParentDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, tempEmptyParentDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, tempEmptyParentDomain: TempEmptyParentDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, tempEmptyParentDomain, tipSharedService);
         this.domain = tempEmptyParentDomain;
     }
 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            // MIGRATION: UI-Router replaced with NavigationService
-            this.navigationService.navigate(tab.url);
+            this.uiRouter.stateService.go(tab.url);
         }
     }
 }

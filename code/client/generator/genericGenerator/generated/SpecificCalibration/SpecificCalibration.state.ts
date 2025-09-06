@@ -1,14 +1,11 @@
-// MIGRATION: UI-Router state converted to Angular Router route
-// Original UI-Router state: app.specificcalibration -> /specificcalibration
-
-import { Route } from '@angular/router';
+import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCalibration } from "./SpecificCalibration.component";
 
-export const specificCalibrationRoute: Route = {
-    path: "specificcalibration",
+export const SpecificCalibrationState : Ng2StateDeclaration = {
+    /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
+    name: 'app.specificcalibration',
+    url: '/specificcalibration',
     component: SpecificCalibration,
-    children: [] // Parent route for child routes
-};
-
-// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
-// Note: abstract: true converted to parent route with children array
+    /** remove abstract: true if single page module. */
+    abstract: true
+}
