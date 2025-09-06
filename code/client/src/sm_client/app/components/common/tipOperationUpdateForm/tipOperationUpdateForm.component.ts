@@ -7,7 +7,6 @@ import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservi
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
@@ -20,7 +19,8 @@ import {Enums} from '../enums-angular';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {

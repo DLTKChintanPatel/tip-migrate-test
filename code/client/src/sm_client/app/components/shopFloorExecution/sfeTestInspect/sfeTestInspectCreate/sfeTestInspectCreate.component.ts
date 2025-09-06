@@ -2,6 +2,7 @@ import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
@@ -53,7 +54,9 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent,
+        DxCheckBoxModule,        GridComponent,
+        FormsModule,
         TipDownloadFileComponent
     ]
 })
@@ -127,7 +130,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     forceCompDetail: string;
     hideDateCodeEntry: boolean;
     readOnlyPasswordField: boolean;
-    $state: any;
     ncCreationDone: boolean;
     selectedRowPartNumber: any;
     lastPartNumber: any;
@@ -175,10 +177,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
 
-     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService ) {
+     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService, router: Router) {
     
-        super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
+        super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopFloorExecutiondomain;
 
     }
@@ -755,7 +756,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.navigationService.goToState('app.traceableconfiguration.tclist', { "data": params });
+        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -786,7 +787,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate', { "data": params });
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate')], { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -1338,7 +1339,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]);
     }
     
     selectDefectCode(): void {
@@ -2633,7 +2634,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 doLogout = false;
                 TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                     this.hasCanceledAttachmentBars = true;
-                    this.navigationService.goToState(goingToState, goingToStateParams);
+                    this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                 });
             } else {
                 setTimeout(() => {

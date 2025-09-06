@@ -1,7 +1,6 @@
 
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { TmJobToSkillModule } from "./tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill.module";
 import { TmPersonnelMasterModule } from "./tmProcess/tmPersonnelMaster/tmPersonnelMaster.module";
@@ -12,7 +11,7 @@ import { TmClassSchedulingModule } from "./tmProcess/tmClassScheduling/tmClassSc
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { TrainingManagementComponent } from './trainingManagement.component';

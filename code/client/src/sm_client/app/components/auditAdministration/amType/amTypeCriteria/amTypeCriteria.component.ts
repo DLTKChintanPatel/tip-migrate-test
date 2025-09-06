@@ -2,6 +2,8 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,8 +23,8 @@ export class AmTypeCriteriaComponent extends AmTypeCommonController implements O
     auditScoreList: { id: string; name: string; }[];
     displayOrderRange: number[];
 
-    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeCriteria", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeCriteria", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {

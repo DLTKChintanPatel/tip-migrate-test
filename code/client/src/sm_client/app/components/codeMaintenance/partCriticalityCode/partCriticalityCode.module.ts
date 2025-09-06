@@ -3,9 +3,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router disabled during Angular Router migration
 // 
-import { PartCriticalityCodeQueryModule } from './partCriticalityCodeQuery/partCriticalityCodeQuery.module';
+import { PartcriticalitycodequeryModule } from './partCriticalityCodeQuery/partCriticalityCodeQuery.module';
 import { PartCriticalityCodeFormViewModule } from './partCriticalityCodeFormView/partCriticalityCodeFormView.module';
-import { PartCriticalityCodeListModule } from './partCriticalityCodeList/partCriticalityCodeList.module';
+import { PartcriticalitycodelistModule } from './partCriticalityCodeList/partCriticalityCodeList.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -16,9 +16,9 @@ import { PartCriticalityCode } from './partCriticalityCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        PartCriticalityCodeQueryModule,
+        PartcriticalitycodequeryModule,
         PartCriticalityCodeFormViewModule,
-        PartCriticalityCodeListModule,
+        PartcriticalitycodelistModule,
         PartCriticalityCode
     ],
 })

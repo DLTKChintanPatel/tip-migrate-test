@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -14,7 +15,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { GVendorSitesExt, SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmAddressService } from "./smAddress.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SiteDetailsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
 import { GVendorSites } from "src/sm_client/app/common/dataservice/domain/gVendorSites.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -85,10 +85,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService) {
-		super('smAddress', domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService, router: Router) {
+        super('smAddress', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -110,7 +108,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -138,7 +136,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -170,7 +168,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -1476,7 +1474,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelAddress();
-                                this.navigationService.goToState(transitionInfo.goingToState, {});
+                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
                             });
                         }
                     });

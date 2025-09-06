@@ -4,6 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TransactionLogQueryService } from './transactionLogQuery.service';
 import {TransactionLogDomain} from '../transactionLog.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -49,8 +50,8 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
 
     constructor(transactionLogQueryService: TransactionLogQueryService, angularDataService: AngularDataService, 
-        transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("transactionLogQuery", angularDataService, navigationService, transactionLogDomain, tipSharedService);
+        transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("transactionLogQuery", angularDataService, navigationService, transactionLogDomain, tipSharedService, router);
         
         this.transactionLogQueryService = transactionLogQueryService;
         this.angularDataService = angularDataService;

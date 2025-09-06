@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -10,8 +9,8 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { TraceableConfigurationRoutingModule } from './traceableConfiguration-routing.module';
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TcDetailModule } from "./tcDetail/tcDetail.module";
-import { TcListModule } from "./tcList/tcList.module";
+import { TcdetailModule } from "./tcDetail/tcDetail.module";
+import { TclistModule } from "./tcList/tcList.module";
 import { TraceableConfiguration } from "./traceableConfiguration.component";
 // MIGRATION: State files converted to Angular Router routes
 import { TcManageIndentureModule } from './tcManageIndenture/tcManageIndenture.module';
@@ -20,8 +19,8 @@ import { TcManageIndentureModule } from './tcManageIndenture/tcManageIndenture.m
     imports: [
         FormsModule,
         CommonModule,
-        TcListModule,
-        TcDetailModule,
+        TclistModule,
+        TcdetailModule,
         TipDownloadFileModule,
         TcManageIndentureModule,
         // MIGRATION: Angular Router will be configured separately

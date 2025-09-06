@@ -1,11 +1,9 @@
-// LINT_TAG 35EF68DED0CF285752C1C1403BC869F7314FBF9BF374965053FE2EE44969F687
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -58,8 +56,8 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-            super('dayOfWeek', angularDataService, navigationService, dayOfWeekDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('dayOfWeek', angularDataService, navigationService, dayOfWeekDomain, tipSharedService, router);
 
             this.dayOfWeekService = dayOfWeekService;
             this.angularDataService = angularDataService;

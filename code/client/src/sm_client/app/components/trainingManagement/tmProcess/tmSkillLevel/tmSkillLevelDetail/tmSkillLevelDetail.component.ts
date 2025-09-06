@@ -1,12 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSkillLevelDetailService } from './tmSkillLevelDetail.service';
 import { TmSkillLevelDomain } from '../tmSkillLevel.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -30,7 +29,9 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule
     ],    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -49,8 +50,8 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(tmSkillLevelDetailService: TmSkillLevelDetailService,
-            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+        super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
         this.domain = tmSkillLevelDomain;
@@ -234,7 +235,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(!this.domain.saveDataDisable &&!transitionInfo.goingToState.includes("tmskillleveldetail") && !transitionInfo.goingToState.includes("tmskillleveltraining")) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

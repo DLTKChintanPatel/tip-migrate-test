@@ -1,10 +1,8 @@
-// LINT_TAG 47B374C29AAE6047DEC8525E82025089E6C729C8589278CF355A89865C2F183E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import dxDataGrid from 'devextreme/ui/data_grid';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { CopyGtCalCritsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model';
@@ -12,7 +10,7 @@ import { ExistingCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCritValidateDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCritValidateDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { Router } from '@angular/router';import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -33,7 +31,8 @@ let childScope: any;
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -65,8 +64,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     isCritCreated: boolean;
 
     constructor(public specificCalibrationService: SpecificCalibrationService, public specificCalibrationCopyWizardModalService: SpecificCalibrationCopyWizardModalService,
-        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
-        super("specificCalibrationCopyWizard", specificCalibrationService, domain, tipSharedService);
+        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("specificCalibrationCopyWizard", specificCalibrationService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

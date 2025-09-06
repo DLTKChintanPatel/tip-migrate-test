@@ -1,9 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmTypeRelations } from "../amTypeRelations.component";
 import { AmTypeCommonController } from "../../amTypeCommon.controller";
 import { PassOrFailCodeRelationService } from "./passOrFailCodeRelation.service";
@@ -31,7 +32,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -53,8 +55,8 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
     @ViewChild("passOrFailCodeRelationGrid") dataGrid: GridComponent;
     passOrFailCodeList: AmPfCodes[];
 
-    constructor(relationService: PassOrFailCodeRelationService, private doamin: AmTypeDomain, AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
-        super("passOrFailCodeRelation", doamin, tipSharedService, AmTypeService);
+    constructor(relationService: PassOrFailCodeRelationService, private doamin: AmTypeDomain, AmTypeService: AmTypeService, tipSharedService: TipSharedService, navigationService: NavigationService, router: Router) {
+        super("passOrFailCodeRelation", doamin, tipSharedService, AmTypeService, navigationService, router);
         this.relationService = relationService;
     }
 

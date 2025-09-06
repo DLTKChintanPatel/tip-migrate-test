@@ -1,6 +1,6 @@
-// LINT_TAG 539BACDF3C405A7E4B76E104B57C96DB86C4FC224106A19951261A6AE92E2C2
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,8 +41,8 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(dmHeaderPageGeneralService: DmHeaderPageGeneralService, angularDataService: AngularDataService,
                 dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmHeaderPageGeneral", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmHeaderPageGeneral", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageGeneralService = dmHeaderPageGeneralService;
         this.domain = dmHeaderPageDomain;

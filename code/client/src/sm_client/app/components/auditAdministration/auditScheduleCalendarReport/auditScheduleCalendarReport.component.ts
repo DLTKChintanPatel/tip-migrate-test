@@ -2,10 +2,10 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AuditScheduleCalendarReportCommonController } from "./auditScheduleCalendarReportCommon.controller";
 import { AuditScheduleCalendarReportDomain } from "./auditScheduleCalendarReport.domain";
 import { AuditScheduleCalendarReportService } from "./auditScheduleCalendarReport.service";
@@ -72,8 +72,8 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditScheduleCalendarReportService: AuditScheduleCalendarReportService, angularDataService: AngularDataService, auditScheduleCalendarReportDomain: AuditScheduleCalendarReportDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("auditScheduleCalendarReport", angularDataService, navigationService, auditScheduleCalendarReportDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("auditScheduleCalendarReport", angularDataService, navigationService, auditScheduleCalendarReportDomain, tipSharedService, router);
         
         this.auditScheduleCalendarReportService = auditScheduleCalendarReportService;
         this.angularDataService = angularDataService;

@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -10,7 +11,6 @@ import { IpCommonCriteriaListService } from "./ipCommonCriterialist.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
@@ -43,9 +43,8 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService,
-        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
 
         this.ipCommonCriteriaDomain =  ipCommonCriteriaDomain;
         this.ipCommonCriteriaListService = ipCommonCriterialistService;
@@ -156,7 +155,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.ipcommoncriteria.ipcommoncriteriadetail');
+                    this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriteriadetail')]);
                 } else {
                     this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.findIndex((obj) => {
                         return obj.ipCommCritPk === e.data.ipCommCritPk;

@@ -1,8 +1,8 @@
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
@@ -41,9 +41,8 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
     gridDataSource: TipGridDataSource<ExtendedDmType>;
 	screenIsViewOnly: boolean;
 	
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService) {
-		super("dmTypeList", domain, tipSharedService, dmTypeService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService, router: Router) {
+		super("dmTypeList", domain, tipSharedService, dmTypeService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -85,7 +84,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.navigationService.goToState( 'error', { "data": data.message } );
+						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
                         if (data.dmTypeList.length > 0) {
                             this.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
@@ -150,7 +149,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.dmtype.dmtypeactivation");
+                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]);
                 }
             }
         };

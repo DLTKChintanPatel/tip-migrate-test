@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -9,6 +8,7 @@ import { ChProcessReportTypeListService } from './chProcessReportTypeList.servic
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -17,7 +17,6 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import * as lodash from 'lodash';
 import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservice/dto/chProcessReportListRequestDTO.model";
@@ -28,7 +27,8 @@ import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
   })
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -47,8 +47,8 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
 
     constructor(chProcessReportTypeListService: ChProcessReportTypeListService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeList", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportTypeList", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.chProcessReportTypeListService = chProcessReportTypeListService;
         this.angularDataService = angularDataService;

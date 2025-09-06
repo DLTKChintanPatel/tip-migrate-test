@@ -1,10 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RskTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -108,9 +108,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     @ViewChild('rskTaskPlanForCaGrid') rskTaskPlanForCaGrid: GridComponent;
     @ViewChild('taskDescHtmlEditor') taskDescHtmlEditor: DxHtmlEditorComponent;
 
-    constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService);
+    constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService, router);
     }
 
     ngOnInit(): void {
@@ -1124,7 +1123,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.navigationService.goToState('app.riskmanagement.rskprocessing');
+        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rskprocessing')]);
     }
 
     loadRskTaskPlanGrid(): Promise<any> {

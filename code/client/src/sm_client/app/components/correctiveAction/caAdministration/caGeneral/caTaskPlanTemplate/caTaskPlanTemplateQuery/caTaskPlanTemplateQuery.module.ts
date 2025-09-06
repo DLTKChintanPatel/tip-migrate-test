@@ -1,8 +1,6 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { RouterModule } from "@angular/router";
-import { CaTaskPlanTemplateQuery } from './caTaskPlanTemplateQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
@@ -28,10 +26,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GenericCodeMaintenanceQueryButtonRowModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        CaTaskPlanTemplateQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class CaTaskPlanTemplateQueryModule { }
-
-export { CaTaskPlanTemplateQueryModule };
+export class CataskplantemplatequeryModule {}

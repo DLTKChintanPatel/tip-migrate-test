@@ -1,8 +1,7 @@
-// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -25,8 +24,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
-            tipSharedService: TipSharedService) {
-        super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+            tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

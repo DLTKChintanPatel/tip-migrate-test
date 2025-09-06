@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,8 +37,8 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super("spcParametersComments", spcParametersDomain, tipSharedService);
+    constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("spcParametersComments", spcParametersDomain, tipSharedService, router);
 
         this.spcParametersCommentsService = spcParametersCommentsService;
         this.domain = spcParametersDomain;

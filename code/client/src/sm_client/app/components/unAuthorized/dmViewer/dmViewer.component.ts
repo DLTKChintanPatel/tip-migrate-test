@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, Router } from '@angular/router';
 
 @Component({
     selector: 'dm-viewer',
@@ -13,8 +13,8 @@ import { RouterOutlet } from '@angular/router';
 })
 export class DmViewerComponent extends BaseComponentController implements OnInit, OnDestroy {
     
-    constructor(public navigationService: NavigationService, public tipSharedService: TipSharedService) {
-        super("dmViewer", tipSharedService.angularDataService, navigationService, null, tipSharedService);
+    constructor(public navigationService: NavigationService, public tipSharedService: TipSharedService, router: Router) {
+        super("dmViewer", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

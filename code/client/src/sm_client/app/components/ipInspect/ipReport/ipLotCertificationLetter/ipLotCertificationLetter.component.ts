@@ -1,4 +1,3 @@
-// LINT_TAG 287FFC83B7D337C0718534905971D0961A21D0A9A5A4CFE57AA282CAD9E03BEA
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -6,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -32,8 +31,8 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
 
     constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, angularDataService: AngularDataService, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("iplotcertificationletter", angularDataService, navigationService, null, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("iplotcertificationletter", angularDataService, navigationService, null, tipSharedService, router);
           
         this.angularDataService = angularDataService;
         this.ipLotCertificationLetterService = ipLotCertificationLetterService;

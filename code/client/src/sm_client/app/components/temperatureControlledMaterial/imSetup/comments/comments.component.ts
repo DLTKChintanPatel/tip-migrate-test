@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,9 @@ import {CommentsService} from "./comments.service";
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule
     ],    
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,8 +34,8 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(commentsService: CommentsService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super("comments", imSetupDomain, tipSharedService);
+    constructor(commentsService: CommentsService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("comments", imSetupDomain, tipSharedService, router);
 
         this.commentsService = commentsService;
         this.domain = imSetupDomain;

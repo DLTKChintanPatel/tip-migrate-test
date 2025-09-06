@@ -1,9 +1,8 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -81,8 +80,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caPopUp", caTypeService, caTypeDomain, navigationService, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caPopUp", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.caTypeCaPopUpService = caTypeCaPopUpService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;

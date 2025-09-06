@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -9,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DmProcessComponent } from "./dmProcess.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
 // MIGRATION: State import disabled - converted to Angular Router
@@ -24,14 +22,14 @@ import { PoNumberFindFormModule } from "src/sm_client/app/components/common/find
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DmSubscriptionModule } from "./dm-subscription/dm-subscription.module";
-import { DmListModule } from "./dmList/dmList.module";
+import { DmlistModule } from "./dmList/dmList.module";
 import { DmEvaluationModule } from "./dmEvaluation/dmEvaluation.module";
 import { DmReleasedDocumentModule } from "./dmReleasedDocument/dmReleasedDocument.module";
 import { DmTaskPlanModule } from "./dmTaskPlan/dmTaskPlan.module";
-import { DmApprovalsModule } from "./dmApprovals/dmApprovals.module";
-import { DmReleaseModule } from "./dmRelease/dmRelease.module";
+import { DmapprovalsModule } from "./dmApprovals/dmApprovals.module";
+import { DmreleaseModule } from "./dmRelease/dmRelease.module";
 import { DmWhereUsedModule } from "./dmWhereUsed/dmWhereUsed.module";
-import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module";
+import { DmactionhistoryModule } from "./dmActionHistory/dmActionHistory.module";
 import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -54,15 +52,19 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DmEvaluationModule,
         DmReleasedDocumentModule,
         DmTaskPlanModule,
-        DmReleaseModule,
-        DmListModule,
-        DmApprovalsModule,
+        DmreleaseModule,
+        DmlistModule,
+        DmapprovalsModule,
         DmWhereUsedModule,
-        DmActionHistoryModule,
+        DmactionhistoryModule,
         TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        DmProcessComponent
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
     ],
 })
 export class DmProcessModule { }

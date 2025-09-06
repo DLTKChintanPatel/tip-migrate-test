@@ -1,10 +1,8 @@
-// LINT_TAG D36ED82013D3DFDE1243D39CB61109C3FACA072D1FA5BDDE81AA766C7B0B989E
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { DesignAuthorityListService } from './designAuthorityList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,6 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import DevExpress from 'devextreme';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'design-authority-list',
@@ -24,7 +23,8 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -42,8 +42,8 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
     designAuthorityGridData: GDesignAuthority [];
 
-    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('designAuthorityList', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityList', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
         this.designAuthorityListService = designAuthorityListService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;

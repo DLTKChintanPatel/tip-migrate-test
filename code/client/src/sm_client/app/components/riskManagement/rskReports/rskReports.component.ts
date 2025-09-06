@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -24,8 +24,8 @@ export class RskReports extends RskReportsCommonController implements OnInit, On
     domain: RskReportsDomain;
 
     constructor(rskReportsService: RskReportsService, rskReportsDomain: RskReportsDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("rskReports", rskReportsService, navigationService, rskReportsDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskReports", rskReportsService, navigationService, rskReportsDomain, tipSharedService, router);
 
         this.domain = rskReportsDomain;
 

@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -27,7 +26,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         TipAttributeDirectivesModule,
         // TipInfoDrilldownModule, // MIGRATION: Module disabled during Angular 20 upgrade
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([]),  // Modal component - no routing needed
         CriteriaStatusFormView
     ],
 })

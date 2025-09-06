@@ -1,11 +1,9 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from '../../services/navigation.service';
-import {DocumentViewerService} from './documentViewer.service';
+import { Router } from '@angular/router';import {DocumentViewerService} from './documentViewer.service';
 import {DocumentViewerDomain} from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -31,8 +29,8 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(documentViewerService: DocumentViewerService,
-        documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewer", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
+        documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
+        super("documentViewer", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
 
         this.domain = documentViewerDomain;
         this.angularDataService = tipSharedService.angularDataService;

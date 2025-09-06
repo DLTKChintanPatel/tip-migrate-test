@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'GPP-Password-Requirements',
@@ -18,8 +19,8 @@ export class GlobalProductParametersPasswordRequirementsComponent extends Global
 	domain: GlobalProductParametersDomain;
 
 	constructor(globalProductParametersDomain: GlobalProductParametersDomain,
-				tipSharedService: TipSharedService) {
-		super("globalProductParametersPasswordRequirements", globalProductParametersDomain, tipSharedService);
+				tipSharedService: TipSharedService, router: Router) {
+		super("globalProductParametersPasswordRequirements", globalProductParametersDomain, tipSharedService, router);
 		this.domain = globalProductParametersDomain;
 	}
 

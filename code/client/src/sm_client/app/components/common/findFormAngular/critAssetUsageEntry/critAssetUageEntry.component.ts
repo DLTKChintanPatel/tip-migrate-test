@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { of } from 'rxjs';
+import { FormsModule } from '@angular/forms';import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
@@ -22,7 +21,7 @@ import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'crit-asset-usage-entry',
   templateUrl: './critAssetUsageEntry.component.html',
@@ -94,8 +93,8 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService,
-        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
-        super('assetUsageEntry', angularDataService, navigationService, null, tipSharedService);
+        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService, router: Router) { 
+        super('assetUsageEntry', angularDataService, navigationService, null, tipSharedService, router);
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
         this.tipSharedService = tipSharedService;

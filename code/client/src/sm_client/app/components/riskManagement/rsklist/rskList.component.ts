@@ -4,7 +4,7 @@ import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -12,22 +12,19 @@ import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "src/sm_c
 import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import {  RiskManagementDomain } from "../riskManagement.domian";
-import { RiskManagementService } from "../riskManagement.svc";
-import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
-import { RskListService } from "./rskList.svc";
+import {  RiskManagementDomain, RskProcessQueryParams } from "src/sm_client/app/components/riskManagement/riskManagement.domian";
+import { RiskManagementService } from "src/sm_client/app/components/riskManagement/riskManagement.svc";
+import { RiskManagementCommonController } from "src/sm_client/app/components/riskManagement/riskManagementCommon.controller";
+import { RskListService } from "src/sm_client/app/components/riskManagement/rsklist/rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
-export interface RskProcessQueryParams extends QueryRequestDTO {
-    previewQuery?: boolean;
-}
 @Component({
     templateUrl: './rskList.html',
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    imports: [CommonModule, TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'rsk-list',
     
 })
@@ -56,8 +53,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
     rskListGridData: any;
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super('rskList', domain, tipSharedService, notificationService, riskManagementService);
+        public notificationService: NotificationService, router: Router, public riskManagementService: RiskManagementService) {
+        super('rskList', domain, tipSharedService, notificationService, riskManagementService, router);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
             "showDetail": {

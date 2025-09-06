@@ -1,6 +1,4 @@
-// LINT_TAG EB92D218902E33D2D37CC0D0C258D5D68ABD6B33C6D343A2C4AE58CA5FCB695F
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -16,6 +14,7 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'work-order-type-list',
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -42,8 +42,8 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
     constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeList", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("workOrderTypeList", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
 
         this.workOrderTypeListService = workOrderTypeListService;
         this.angularDataService = angularDataService;

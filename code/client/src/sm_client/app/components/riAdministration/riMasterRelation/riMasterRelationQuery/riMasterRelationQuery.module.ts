@@ -1,13 +1,11 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { RiMasterRelationQuery } from './riMasterRelationQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -21,7 +19,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-// import { SupplierFindFormModule } from './riMasterRelationQuery.component';
+import { RiMasterRelationQuery } from "./riMasterRelationQuery.component";
 
 @NgModule({
     imports: [
@@ -38,9 +36,12 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         PartNumberFindFormModule,
         ManufacturerFindFormModule,
         PartFamilyFindFormModule,
-        // SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
         RiMasterRelationQuery
     ],
 })

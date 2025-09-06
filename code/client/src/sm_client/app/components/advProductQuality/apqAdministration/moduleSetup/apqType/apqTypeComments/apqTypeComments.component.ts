@@ -1,7 +1,7 @@
-// LINT_TAG B13AE0B4564C1CEF524A5257E770AC1327EAB89695D905F143BDDDF17231B454
 'use strict';
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -40,8 +40,8 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;
 
     constructor(apqTypeCommentsService: ApqTypeCommentsService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeComments", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeComments", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqTypeCommentsService = apqTypeCommentsService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqTypeDomain;

@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TSRLetterDistributionOptions } from "src/sm_client/app/common/dataservice/domain/tSRLetterDistributionOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -48,8 +49,8 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitLetterDistributionService: BusinessUnitLetterDistributionService,
-        public domain: BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

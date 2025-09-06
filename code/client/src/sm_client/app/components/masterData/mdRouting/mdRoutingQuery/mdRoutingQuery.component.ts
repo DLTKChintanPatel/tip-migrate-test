@@ -1,12 +1,10 @@
-// LINT_TAG A24E02DB786D588D3FB80F409ACA2FF5DC4A0CE525BA2ADF053965F7F39DFC7A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
-import { map } from 'rxjs/operators';
+import { Router } from '@angular/router';import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
@@ -55,6 +53,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     angularDataService: AngularDataService;
     mdRoutingQueryService: MdRoutingQueryService;
     queryData: any;
+    routingQueryData: any;
     active: boolean;
     workCenterMRUValues: any;
     queryRouteType: any;
@@ -69,15 +68,15 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     operationFormParams: any = {};
     isBUOracleERPIntegrated: boolean;
 
-    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, router: Router){
+        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingQueryService = mdRoutingQueryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.userData = {};
+        this.routingQueryData = {};
         this.queryRouteType = {};
         this.active = true;
         this.domain.usingChildren = false;
@@ -132,38 +131,38 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
     queryRouting() {
         this.domain.selectedRouting = null;
-        if (this.userData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.userData.workCenter);
+        if (this.routingQueryData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.routingQueryData.workCenter);
         }
         let params = {
             "businessUnit":     this.userData.businessUnit,
-            "routeCode":        this.userData.routeCode ? this.userData.routeCode.toUpperCase() : "",
-            "description":      this.userData.description,
-            "routingNumber":    this.userData.routingNumber,
-            "routingReleased":  this.userData.routingReleased,
-            "routeRev":         this.userData.routeRev,
-            "mrpRevision":      this.userData.mrpRevision,
-            "alternate":        this.userData.alternate,
-            "hostOrganization": this.userData.hostOrganization,
-            "orgRouteCode":     this.userData.orgRouteCode ?  this.userData.orgRouteCode.toUpperCase() : "",
-            "ncNumber":         this.userData.ncNumber ? this.userData.ncNumber.toUpperCase() : "",
-            "dateRevisedFrom":  this.userData.dateRevisedFrom ? dateToFrmtDate(this.userData.dateRevisedFrom) : null,
-            "dateRevisedTo":    this.userData.dateRevisedTo ? dateToFrmtDate(this.userData.dateRevisedTo) : null,
-            "whoModified":      this.userData.revisedBy,
+            "routeCode":        this.routingQueryData.routeCode ? this.routingQueryData.routeCode.toUpperCase() : "",
+            "description":      this.routingQueryData.description,
+            "routingNumber":    this.routingQueryData.routingNumber,
+            "routingReleased":  this.routingQueryData.routingReleased,
+            "routeRev":         this.routingQueryData.routeRev,
+            "mrpRevision":      this.routingQueryData.mrpRevision,
+            "alternate":        this.routingQueryData.alternate,
+            "hostOrganization": this.routingQueryData.hostOrganization,
+            "orgRouteCode":     this.routingQueryData.orgRouteCode ?  this.routingQueryData.orgRouteCode.toUpperCase() : "",
+            "ncNumber":         this.routingQueryData.ncNumber ? this.routingQueryData.ncNumber.toUpperCase() : "",
+            "dateRevisedFrom":  this.routingQueryData.dateRevisedFrom ? dateToFrmtDate(this.routingQueryData.dateRevisedFrom) : null,
+            "dateRevisedTo":    this.routingQueryData.dateRevisedTo ? dateToFrmtDate(this.routingQueryData.dateRevisedTo) : null,
+            "whoModified":      this.routingQueryData.revisedBy,
             "routingTypeList":  this.getRoutingTypeList(),
-            "operationCode":    this.userData.operationCode ? this.userData.operationCode.toUpperCase() : "",
-            "workCenter":       this.userData.workCenter ? this.userData.workCenter.toUpperCase() : "",
-            "workCenterDesc":   this.userData.workCenterDesc ? this.userData.workCenterDesc : "",
-            "departmentCode":   this.userData.departmentCode ? this.userData.departmentCode.toUpperCase() : "",
-            "processCode":      this.userData.processCode ? this.userData.processCode.toUpperCase() : "",
-            "toolNumber":       this.userData.toolNumber ? this.userData.toolNumber.toUpperCase() : "",
-            "skillLevel":       this.userData.skillLevel ? this.userData.skillLevel.toUpperCase() : "",
+            "operationCode":    this.routingQueryData.operationCode ? this.routingQueryData.operationCode.toUpperCase() : "",
+            "workCenter":       this.routingQueryData.workCenter ? this.routingQueryData.workCenter.toUpperCase() : "",
+            "workCenterDesc":   this.routingQueryData.workCenterDesc ? this.routingQueryData.workCenterDesc : "",
+            "departmentCode":   this.routingQueryData.departmentCode ? this.routingQueryData.departmentCode.toUpperCase() : "",
+            "processCode":      this.routingQueryData.processCode ? this.routingQueryData.processCode.toUpperCase() : "",
+            "toolNumber":       this.routingQueryData.toolNumber ? this.routingQueryData.toolNumber.toUpperCase() : "",
+            "skillLevel":       this.routingQueryData.skillLevel ? this.routingQueryData.skillLevel.toUpperCase() : "",
             "rStatus":          (this.active == true ? "A" : "I"),
-            "planNumber":       this.userData.planNumber,
+            "planNumber":       this.routingQueryData.planNumber,
             "queryLbu":         this.domain.usingChildren,
-            "planRevision":     this.userData.planRevision,
-            "partNumber":       this.userData.partNumber,
-            "partRevision":     this.userData.partRevision
+            "planRevision":     this.routingQueryData.planRevision,
+            "partNumber":       this.routingQueryData.partNumber,
+            "partRevision":     this.routingQueryData.partRevision
         };
         this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
             .subscribe(data => {
@@ -186,7 +185,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
     clearRouting() {
         let self = this;
-        self.userData = {};
+        self.routingQueryData = {};
         self.queryRouteType = {};
         self.active = true;
         self.domain.usingChildren = false;
@@ -197,7 +196,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
-        this.userData.ncNumber = rowData[0].ncnumber;
+        this.routingQueryData.ncNumber = rowData[0].ncnumber;
     }
 
     openOperation() {
@@ -209,7 +208,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     selectOperationFind(rowData) {
-        this.userData.operationCode = rowData[0].operationCode;
+        this.routingQueryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {
@@ -217,8 +216,8 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     workCenterFindFormGridClickOK(rowData) {
-        this.userData.workCenter = rowData[0].workCenter;
-        this.userData.workCenterDesc = rowData[0].wcDesc;
+        this.routingQueryData.workCenter = rowData[0].workCenter;
+        this.routingQueryData.workCenterDesc = rowData[0].wcDesc;
     }
 
     openDepartmentCode() {
@@ -226,7 +225,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     departmentFindFormGridClickOK(rowData) {
-        this.userData.departmentCode = rowData[0].deptCode;
+        this.routingQueryData.departmentCode = rowData[0].deptCode;
     }
 
     openProcessCode() {
@@ -234,7 +233,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     processCodeFindFormGridClickOK(rowData) {
-        this.userData.processCode = rowData[0].processCode;
+        this.routingQueryData.processCode = rowData[0].processCode;
     }
 
     openAssetNumberFindForm() {
@@ -242,7 +241,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     assetNumberFindFormGridClickOK(data) {
-        this.userData.toolNumber = data.selectedRows[0].toolNum;
+        this.routingQueryData.toolNumber = data.selectedRows[0].toolNum;
     }
 
     findSkillLevel() {
@@ -250,7 +249,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     skillLevelFindFormGridClickOK(result) {
-        this.userData.skillLevel = result[0].skillLevel;
+        this.routingQueryData.skillLevel = result[0].skillLevel;
     }
 
     checkBoxToggled(event: any): void {

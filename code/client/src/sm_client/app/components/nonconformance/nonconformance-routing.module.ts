@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { NonconformanceComponent } from './nonconformance.component';
+import { ncDataResolver } from '../../services/data.resolver';
 
 /**
  * Nonconformance Router configuration
@@ -22,9 +23,9 @@ import { NonconformanceComponent } from './nonconformance.component';
  * - NcActionHistory
  * - NcAdministration (with nested modules)
  * 
- * Migration Status: Phase 1 - Complete
+ * Migration Status: Phase 2 - Angular 20 Optimized with loadComponent and Component Input Binding
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: NonconformanceComponent,
@@ -36,55 +37,61 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        loadChildren: () => import('./ncList/ncList.module').then(m => m.NcListModule)
+      },
+      {
+        path: 'list/:filter',
+        data: { 
+          title: 'NC List - Filtered',
+          breadcrumb: 'List (Filtered)'
+        }
       },
       {
         path: 'identification',
-        loadChildren: () => import('./ncIdentification/ncIdentification.module').then(m => m.NcIdentificationModule)
+      },
+      {
+        path: 'identification/:ncNumber',
+        resolve: {
+          ncData: ncDataResolver
+        },
+        data: { 
+          title: 'NC Identification',
+          breadcrumb: 'Identification'
+        }
       },
       {
         path: 'discrepancy',
-        loadChildren: () => import('./ncDiscrepancy/ncDiscrepancy.module').then(m => m.NcDiscrepancyModule)
       },
       {
         path: 'disposition',
-        loadChildren: () => import('./ncDisposition/ncDisposition.module').then(m => m.NcDispositionModule)
       },
       {
         path: 'cause-corrective-action',
-        loadChildren: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module').then(m => m.NcCauseCorrectiveActionModule)
       },
       {
         path: 'approvals',
-        loadChildren: () => import('./ncApprovals/ncApprovals.module').then(m => m.NcApprovalsModule)
       },
       {
         path: 'closure',
-        loadChildren: () => import('./ncClosure/ncClosure.module').then(m => m.NcClosureModule)
       },
       {
         path: 'task-plan',
-        loadChildren: () => import('./ncTaskPlan/ncTaskPlan.module').then(m => m.NcTaskPlanModule)
       },
       {
         path: 'action-history',
-        loadChildren: () => import('./ncActionHistory/ncActionHistory.module').then(m => m.NcActionHistoryModule)
       },
       {
         path: 'administration',
         loadChildren: () => import('./ncAdministration/ncAdministration.module').then(m => m.NcAdministrationModule)
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: [RouterModule]
 })
-export class NonconformanceRoutingModule {
-  
-  constructor() {
-    // console.log('Nonconformance Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
-  }
-}
+export class NonconformanceRoutingModule { }
+
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

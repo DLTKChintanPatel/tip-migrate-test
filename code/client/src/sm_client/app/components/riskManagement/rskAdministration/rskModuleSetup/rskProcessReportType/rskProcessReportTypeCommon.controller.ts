@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -7,7 +8,6 @@ import {RskProcessReportTypeDomain} from "./rskProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,9 +18,8 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, rskProcessReportTypeDomain: RskProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, rskProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, rskProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -47,19 +46,19 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypelist');
+        this.router.navigate(['app.rskprocessreporttype.rskprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypegeneral');
+        this.router.navigate(['app.rskprocessreporttype.rskprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypeintroduction');
+        this.router.navigate(['app.rskprocessreporttype.rskprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypebodyandclosing');
+        this.router.navigate(['app.rskprocessreporttype.rskprocessreporttypebodyandclosing']);
     }
 
     loadRskProcessReportTypeMemoText(memoType, mtsn) {

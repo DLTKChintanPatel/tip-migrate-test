@@ -3,7 +3,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
-import { FmeTypeActivationComponent } from "./fmeTypeActivation.component";
 import { CommonModule } from "@angular/common";
 
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -21,9 +20,11 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeTypeActivationComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeTypeActivationModule {};
-export { FmeTypeActivationModule };
+export class FmeTypeActivationModule {}

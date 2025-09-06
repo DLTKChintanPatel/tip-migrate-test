@@ -1,14 +1,13 @@
-// LINT_TAG F83BE773515CD96B8B669ABC72FACDBBB5C17636F013ABE3EEB3F2D5C2752CC5
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -22,7 +21,8 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -38,8 +38,8 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToLoginIdComponent') secGrpToLoginIdComponent:GridComponent;
 
-    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupLoginId", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupLoginId", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupLoginIdService = acSecurityGroupLoginIdService;

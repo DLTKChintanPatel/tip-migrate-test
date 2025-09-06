@@ -7,8 +7,8 @@ import { BinLocation } from "./binLocation.component";
 // MIGRATION: State import disabled
 // import { binLocationState} from [state file];
 import { BinLocationFormViewModule } from "../binLocation/binLocationFormView/binLocationFormView.module";
-import { BinLocationListModule } from "../binLocation/binLocationList/binLocationList.module";
-import { BinLocationQueryModule } from './binLocationQuery/binLocationQuery.module';
+import { BinlocationlistModule } from "../binLocation/binLocationList/binLocationList.module";
+import { BinlocationqueryModule } from './binLocationQuery/binLocationQuery.module';
 
 @NgModule({
     imports: [
@@ -16,8 +16,8 @@ import { BinLocationQueryModule } from './binLocationQuery/binLocationQuery.modu
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         BinLocationFormViewModule,
-        BinLocationListModule,
-        BinLocationQueryModule,
+        BinlocationlistModule,
+        BinlocationqueryModule,
         BinLocation
     ],
 })

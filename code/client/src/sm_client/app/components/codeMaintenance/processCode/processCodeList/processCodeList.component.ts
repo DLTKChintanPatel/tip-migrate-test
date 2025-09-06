@@ -1,6 +1,4 @@
-// LINT_TAG EBC1ACC2A7933655A106BA78713CFB679DF60A947FAA86DE45036F3DF704339E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,14 +14,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'process-code-list',
     templateUrl: './processCodeList.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +42,8 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(processCodeListService: ProcessCodeListService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('processCodeList', angularDataService, navigationService, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('processCodeList', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
         
         this.processCodeListService = processCodeListService;
         this.angularDataService = angularDataService;

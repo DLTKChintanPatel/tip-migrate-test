@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -32,8 +31,8 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.programCodeService = programCodeService;
         this.angularDataService = angularDataService;
         this.domain = programCodeDomain;

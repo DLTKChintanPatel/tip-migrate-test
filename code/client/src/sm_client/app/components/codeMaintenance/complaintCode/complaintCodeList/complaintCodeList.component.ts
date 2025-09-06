@@ -1,6 +1,4 @@
-// LINT_TAG 8DC2ED06BDC7D44DC4796E030BAA71C1E12301ADC00C600E1FC521533CF098DC
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ComplaintCodeListService} from "./complaintCodeList.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -16,6 +14,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'complaint-code-list',
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +43,8 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService,) {
-        super("complaintCodeList", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("complaintCodeList", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.complaintCodeListService = complaintCodeListService;
         this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;

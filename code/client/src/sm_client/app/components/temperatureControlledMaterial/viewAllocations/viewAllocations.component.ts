@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,8 +37,8 @@ export class ViewAllocations extends ViewAllocationsCommonController implements 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
 
     constructor(viewAllocationsService: ViewAllocationsService,
-        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
-        super("viewAllocations", viewAllocationsDomain, tipSharedService, viewAllocationsService);
+        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewAllocations", viewAllocationsDomain, tipSharedService, router, viewAllocationsService);
 
         this.domain = viewAllocationsDomain;
         this.viewAllocationsService = viewAllocationsService;

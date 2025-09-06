@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -46,8 +46,8 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeIntroduction", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caProcessReportTypeIntroduction", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.caProcessReportTypeIntroductionService = caProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

@@ -4,7 +4,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitListService } from "./businessUnitList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
@@ -12,6 +11,7 @@ import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/busine
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'business-unit-list',
@@ -31,8 +31,8 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(private businessUnitListService: BusinessUnitListService,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
-        super("businessUnitList", domain, tipSharedService, businessunitSetupService);
+    constructor(private businessUnitListService: BusinessUnitListService, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService, router: Router) {
+        super("businessUnitList", domain, tipSharedService, businessunitSetupService, router);
     }
     
     ngOnInit(): void {
@@ -158,7 +158,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
-                    this.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitactivation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.businessunitsetup.businessunitactivation')]);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     this.rerouteOnDoubleClick = true;

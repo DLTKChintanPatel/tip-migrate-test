@@ -1,10 +1,9 @@
-// LINT_TAG 992DD33CD5D7623C63690A83ED4B25DD752FA41B38D5EDBFECCCF62E3EA6F93E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CriteriaClassificationListService } from './criteriaClassificationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -38,15 +37,14 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
     criteriaClassificationListGridData: GClassCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     criteriaClassificationGridConfig: TipGridConfig<any>;
-    $state: any;
     criteriaClassificationGridHelper: GridHelper;
     domain: CriteriaClassificationDomain;
     criteriaClassificationGridDataSource: any;
     firstLoad: boolean;
 
-    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
+    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
      
-        super('criteriaClassificationList', angularDataService, navigationService, criteriaClassificationdomain, tipSharedService);
+        super('criteriaClassificationList', angularDataService, navigationService, criteriaClassificationdomain, tipSharedService, router);
      
         this.criteriaClassificationListService = criteriaClassificationListService;
 
@@ -129,7 +127,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

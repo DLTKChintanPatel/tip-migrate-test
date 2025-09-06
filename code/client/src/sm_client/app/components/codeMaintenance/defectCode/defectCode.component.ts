@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B7E29A92042C148F7F3714D1E528D807057D909100E6AE1F8F4C7D365103EB8B
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,8 +33,8 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     constructor(defectCodeService: DefectCodeService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectCode", angularDataService, navigationService, defectCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectCode", angularDataService, navigationService, defectCodeDomain, tipSharedService, router);
         this.domain = defectCodeDomain;
         this.angularDataService = angularDataService;
         this.defectCodeService = defectCodeService;

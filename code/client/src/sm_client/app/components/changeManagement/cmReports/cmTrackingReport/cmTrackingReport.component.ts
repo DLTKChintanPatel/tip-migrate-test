@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CmTrackingReportService } from "./cmTrackingReport.service";
 import { CmReportsDomain } from "../cmReports.domain";
 import { CmReportsCommonController } from "../cmReportsCommon.controller";
@@ -153,8 +154,8 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     }
 
     constructor(private cmTrackingReportService: CmTrackingReportService, cmReportsService: CmReportsService,
-                cmReportsDomain: CmReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmTrackingReport", cmReportsService, navigationService, cmReportsDomain, tipSharedService);
+                cmReportsDomain: CmReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTrackingReport", cmReportsService, navigationService, cmReportsDomain, tipSharedService, router);
 
         this.domain = cmReportsDomain;
     }

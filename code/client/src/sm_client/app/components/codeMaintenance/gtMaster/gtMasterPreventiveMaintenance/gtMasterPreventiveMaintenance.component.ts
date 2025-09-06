@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GtMasterService } from "../gtMaster.service";
@@ -87,8 +87,8 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain, router: Router) {
+        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {

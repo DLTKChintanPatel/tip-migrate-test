@@ -1,6 +1,4 @@
-// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
@@ -13,7 +11,7 @@ import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
@@ -35,8 +33,8 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     angularDataService: AngularDataService;
     navigationService: NavigationService;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("acSecurityGroup", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+        super("acSecurityGroup", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupService = acSecurityGroupService;
         this.angularDataService = angularDataService;
@@ -389,11 +387,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery')]);
     }
 
     isLanguageEdited() {

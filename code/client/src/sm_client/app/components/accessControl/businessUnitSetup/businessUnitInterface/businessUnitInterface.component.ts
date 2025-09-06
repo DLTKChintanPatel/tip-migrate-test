@@ -1,4 +1,5 @@
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitInterfaceService } from "./businessUnitInterface.service";
 import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'business-unit-interface',
@@ -26,9 +26,9 @@ export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonC
     
     constructor(private businessUnitInterfaceService: BusinessUnitInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
 
     ngOnInit(): void {

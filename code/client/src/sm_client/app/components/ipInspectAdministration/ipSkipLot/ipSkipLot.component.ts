@@ -3,7 +3,7 @@ import { IpSkipLotDomain } from './ipSkipLot.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotService } from './ipSkipLot.service';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -30,14 +30,13 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
     domain: IpSkipLotDomain;
     vari: any[];
     scope: any;
-    $state: any;
     ipSkipLotPk: any;
     businessUnit: string;
     messageDialogBoxService: MessageDialogBoxService;
     prevState: string;
 
-    constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
-        super("ipSkipLot", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService, protected router: Router) {
+        super("ipSkipLot", ipSkipLotDomain, tipSharedService, router);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;

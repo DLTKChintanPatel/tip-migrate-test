@@ -2,10 +2,9 @@
 import {ElementRef, Injectable, ViewChild} from "@angular/core";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";
@@ -22,8 +21,8 @@ export class CaReportsCommonController extends BaseComponentController {
     domain: CaReportsDomain;
 
     constructor(name: string, caReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, caReportsDomain, tipSharedService);
+                navigationService : NavigationService, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, caReportsDomain, tipSharedService, router);
         this.domain = caReportsDomain;
         this.caReportsService = caReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -1,4 +1,3 @@
-// LINT_TAG 7BAF5B72BDF4B3ED116FF1B6A5E8084701175C6654B82B02394447E5A7256DC9
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -7,6 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -31,8 +31,8 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     
-    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetRepairList", angularDataService, navigationService, assetRepairDomain, tipSharedService);
+    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetRepairList", angularDataService, navigationService, assetRepairDomain, tipSharedService, router);
         
         this.assetRepairListService = assetRepairListService;
         this.domain = assetRepairDomain;

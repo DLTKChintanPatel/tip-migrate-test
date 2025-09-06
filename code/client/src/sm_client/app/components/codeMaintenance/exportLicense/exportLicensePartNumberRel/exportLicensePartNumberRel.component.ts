@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExportLicensePartNumberRelService } from './exportLicensePartNumberRel.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
@@ -22,6 +21,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -88,8 +88,8 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     disableDeleteButtonLower: boolean;
 
     constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, exportLicensePartNumberRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService, router);
 
         this.domain = exportLicensePartNumberRelDomain;
         this.angularDataService = tipSharedService.angularDataService;

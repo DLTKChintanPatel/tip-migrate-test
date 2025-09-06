@@ -4,7 +4,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -45,6 +44,7 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
@@ -62,7 +62,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,    DxTextBoxModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,    DxTextBoxModule,
     TipAttachmentBarComponent,
     GridComponent,
     AssetNumberFindFormComponent,
@@ -178,8 +179,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     @Output() onContentReady = new EventEmitter();
     
     constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, 
-            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain) {
-        super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
+            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain, protected router: Router) {
+        super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService, router)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
         this.domain = specificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
 'use strict';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -6,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
@@ -21,7 +20,8 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
@@ -33,8 +33,8 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
-    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService) {
-        super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService);
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+        super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
 
     }
     ngOnInit(): void {

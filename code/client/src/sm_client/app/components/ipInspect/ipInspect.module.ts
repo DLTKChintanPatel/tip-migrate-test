@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
@@ -8,7 +7,6 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -63,7 +61,6 @@ import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, PartNumberFindFormModule,

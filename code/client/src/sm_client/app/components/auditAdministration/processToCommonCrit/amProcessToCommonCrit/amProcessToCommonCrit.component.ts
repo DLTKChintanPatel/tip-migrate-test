@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +6,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { AmProcessToCommonCritService } from './amProcessToCommonCrit.service';
 import { AmProcessToCommonRelationDomain } from '../amProcessToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -22,6 +20,7 @@ import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/
 import BaseComponentController from "../../../baseComponent.controller";
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -67,8 +66,8 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     constructor(amProcessToCommonCritService: AmProcessToCommonCritService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("processToCommonRelationCommonCrit", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("processToCommonRelationCommonCrit", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService, router);
 
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = processToCommonRelationDomain;

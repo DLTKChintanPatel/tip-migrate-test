@@ -1,11 +1,10 @@
-// LINT_TAG D4D5D92C59649C07D59230F41BB52CFE339F6A49E3CB9A1E5CFE40136E785797
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
@@ -22,7 +21,8 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -38,8 +38,8 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService,internalcustserialnumreldomain: InternalCustSerialNumRelDomain,public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService);
+    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService, router);
 
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelListService = internalCustSerialNumRelListService;
@@ -145,7 +145,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.navigationService.goToState( 'app.internalcustserialnumrel.internalcustserialnumrelformview' );
+        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]);
     }
 
 }

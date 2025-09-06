@@ -1,6 +1,6 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -29,7 +29,8 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -58,8 +59,8 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
 
     constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, 
-        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService);
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService, router);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;

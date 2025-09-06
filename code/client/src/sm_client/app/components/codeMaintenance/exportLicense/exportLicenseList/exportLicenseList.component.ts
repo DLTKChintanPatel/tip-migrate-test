@@ -5,6 +5,7 @@ import { ExportLicenseListService } from './exportLicenseList.service';
 import {ExportLicenseDomain, ExportLicenseDomainEventTypes} from '../exportLicense.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -27,8 +28,8 @@ export class ExportLicenseList extends ExportLicenseCommonController implements 
     gridInfo: CodeMaintenanceGridInfo<AcExportLicense> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(private exportLicenseListService: ExportLicenseListService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
-        super("exportLicenseList", exportLicenseDomain, tipSharedService, exportLicenseListService);
+    constructor(private exportLicenseListService: ExportLicenseListService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseList", exportLicenseDomain, tipSharedService, exportLicenseListService, router);
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_LICENSE_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_LICENSE_LIST_GENERIC_NAME;

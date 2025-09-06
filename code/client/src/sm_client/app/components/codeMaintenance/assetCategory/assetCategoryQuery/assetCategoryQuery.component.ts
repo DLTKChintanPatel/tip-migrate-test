@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetCategoryQueryService } from './assetCategoryQuery.service';
 import {AssetCategoryDomain} from '../assetCategory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,8 +28,8 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCategoryQueryService: AssetCategoryQueryService, angularDataService: AngularDataService, 
-        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetCategoryQuery", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
+        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryQuery", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = assetCategoryDomain;

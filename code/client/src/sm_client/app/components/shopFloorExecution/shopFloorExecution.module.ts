@@ -1,13 +1,11 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipSfeClockModule } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -19,7 +17,6 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -54,7 +51,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         TipDownloadFileModule,
         TipSfeClockModule,
         GridModule,
@@ -94,8 +90,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        ShopFloorExecutionComponent
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+])
     ],
 })
 

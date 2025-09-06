@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core"
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,8 +19,8 @@ import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"
 })
 export class ApprovalGroupComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
 
-    constructor(public approvalGroupService: ApprovalGroupService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService) {
-        super("approvalgroup", approvalGroupService, domain,tipSharedService );
+    constructor(public approvalGroupService: ApprovalGroupService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("approvalgroup", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

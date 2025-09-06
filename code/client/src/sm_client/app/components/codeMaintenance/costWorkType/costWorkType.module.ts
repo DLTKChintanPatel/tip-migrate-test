@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { CostWorkTypeQueryModule } from './costWorkTypeQuery/costWorkTypeQuery.module';
-import { CostWorkTypeListModule } from './costWorkTypeList/costWorkTypeList.module';
+import { CostworktypequeryModule } from './costWorkTypeQuery/costWorkTypeQuery.module';
+import { CostworktypelistModule } from './costWorkTypeList/costWorkTypeList.module';
 import { CostWorkTypeFormViewModule } from './costWorkTypeFormView/costWorkTypeFormView.module';
 import { CostWorkType }  from './costWorkType.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        CostWorkTypeQueryModule, CostWorkTypeListModule,
+        CostworktypequeryModule, CostworktypelistModule,
         CostWorkTypeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

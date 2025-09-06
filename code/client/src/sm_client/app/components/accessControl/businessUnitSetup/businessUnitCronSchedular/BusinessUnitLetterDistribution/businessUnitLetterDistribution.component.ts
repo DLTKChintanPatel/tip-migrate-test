@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,9 +20,9 @@ import { BusinessUnitLetterDistributionCommonController } from "./businessUnitLe
 })
 export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, OnDestroy {
     constructor(public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService, public domain: 
-        BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+        BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
 
-            super("businessUnitLetterDistribution",businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService)
+            super("businessUnitLetterDistribution",businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService, router)
 
     }
 

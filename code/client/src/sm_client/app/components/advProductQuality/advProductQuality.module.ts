@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -26,7 +25,7 @@ import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 import { ApqClosureModule } from './apqClosure/apqClosure.module';
 import { ApqApprovalsModule } from "./apqApprovals/apqApprovals.module";
 import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.module";
-import { ApqReportsModule } from './apqReports/apqReports.module';
+import { ApqreportsModule } from './apqReports/apqReports.module';
 
 @NgModule({
     imports: [
@@ -47,7 +46,7 @@ import { ApqReportsModule } from './apqReports/apqReports.module';
         ApqApprovalsModule,
         ApqActionHistoryModule,
         ApqStatusPresentationModalModule,
-        ApqReportsModule,
+        ApqreportsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AdvProductQualityComponent

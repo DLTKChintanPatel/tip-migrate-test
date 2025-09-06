@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +30,8 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -54,8 +56,8 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
     @ViewChild("rskTypeRelPotentialAreasOfImpactGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelPotentialAreasOfImpact", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelPotentialAreasOfImpact", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

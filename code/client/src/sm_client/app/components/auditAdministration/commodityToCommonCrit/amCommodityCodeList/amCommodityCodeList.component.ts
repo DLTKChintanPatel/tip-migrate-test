@@ -1,11 +1,11 @@
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,7 +21,8 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
@@ -41,9 +42,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     constructor(
         amCommodityCodeListService: AmCommodityCodeListService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
+        router: Router
     ) {
-        super('amCommodityCodeList', domain, tipSharedService);
+        super('amCommodityCodeList', domain, tipSharedService, router);
 
         this.amCommodityCodeListService = amCommodityCodeListService;
         this.domain = domain;

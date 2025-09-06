@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -12,7 +12,6 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
@@ -40,8 +39,8 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
 
     constructor(defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService, angularDataService: AngularDataService, 
-        defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService);
+        defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService, router);
         
         this.defectToFactoryRelationQueryService = defectToFactoryRelationQueryService;
         this.angularDataService = angularDataService;

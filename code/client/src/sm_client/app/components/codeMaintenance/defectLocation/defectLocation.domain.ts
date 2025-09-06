@@ -1,6 +1,4 @@
-// LINT_TAG 120CECB0B3808E3C7633C9DACE2F8290BFC4EBCA40DEAD91B8D7B093C04DEE4E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -30,7 +28,11 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
-    }
+    };
+    userData: {
+        usingChildren : boolean;
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,6 +55,9 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     clear () {
         this.active = true;
         this.queryData = {
+            usingChildren : false
+        };
+        this.userData = {
             usingChildren : false
         };
         this.recordEdited = false;

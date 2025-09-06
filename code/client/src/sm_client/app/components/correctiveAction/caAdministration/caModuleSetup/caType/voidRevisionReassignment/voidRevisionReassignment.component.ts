@@ -9,7 +9,7 @@ import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeVoidRevisionReassignmentService } from './voidRevisionReassignment.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'void-revision-reassignment',
 	templateUrl: './voidrevisionreassignment.html',
@@ -28,8 +28,8 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 	vari: any;
 
 	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("voidRevisionReassignment", caTypeService, caTypeDomain, navigationService, tipSharedService);
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("voidRevisionReassignment", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.caTypeVoidRevisionReassignmentService = caTypeVoidRevisionReassignmentService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;

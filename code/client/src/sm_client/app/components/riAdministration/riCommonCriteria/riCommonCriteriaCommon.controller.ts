@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
@@ -11,7 +12,6 @@ import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
@@ -25,10 +25,9 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     messageDialogBoxService: MessageDialogBoxService
     displayToleranceWarning: boolean;
 
-    constructor(public name: string, public domain: RiCommonCriteriaDomain, 
-        public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
+    constructor(public name: string, public domain: RiCommonCriteriaDomain, public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
 		
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
@@ -251,7 +250,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                         if (this.domain.criteriaGridData.length == 0) {
                             this.domain.selectedListRow = null;
                             this.domain.originalRecord = null;
-                            this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriaquery");
+                            this.router.navigate(['app.ricommoncriteria.ricommoncriteriaquery']);
                         }
 
                         this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
@@ -297,15 +296,17 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     queryAndPopulateListGrid(): void {
         let params = this.getQueryParams();
-        this.userData(params).then(data => {
-            this.populateListGridData(data.riCommCritList);
-            this.navigateToListTab();
+        this.queryData(params).then(data => {
+            if (data) {
+                this.populateListGridData(data.riCommCritList);
+                this.navigateToListTab();
+            }
         })
     }
 
     getCriteriaCodeDetails(critCode: string): Promise<RiCommonCritListResponseDTO> {
         let params = this.getCritCodeOnlyQueryParams(critCode);
-        return this.userData(params);
+        return this.queryData(params);
     }
 
     getQueryParams(): RiCommonCritQueryRequestDTO {
@@ -355,6 +356,6 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     navigateToListTab(): void {
-        this.navigationService.goToState( 'app.ricommoncriteria.ricommoncriterialist' );
+        this.router.navigate(['app.ricommoncriteria.ricommoncriterialist']);
     }
 }

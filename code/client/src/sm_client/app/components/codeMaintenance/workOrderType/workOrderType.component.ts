@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B023FA4577D5A4E513BF299B7BC847F5ECAF6F59F2950033E14787DC3939D894
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -32,8 +31,8 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
         this.workOrderTypeService = workOrderTypeService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;

@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -23,7 +23,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -42,8 +43,8 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     gridHelper: GridHelper;
 
     constructor(viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService, angularDataService: AngularDataService, viewDpmResultsDomain: ViewDpmResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("viewDpmResultsIpRecord", angularDataService, navigationService, viewDpmResultsDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResultsIpRecord", angularDataService, navigationService, viewDpmResultsDomain, tipSharedService, router);
         this.viewDpmResultsIpRecordService = viewDpmResultsIpRecordService;
         this.angularDataService = angularDataService;
         this.domain = viewDpmResultsDomain;

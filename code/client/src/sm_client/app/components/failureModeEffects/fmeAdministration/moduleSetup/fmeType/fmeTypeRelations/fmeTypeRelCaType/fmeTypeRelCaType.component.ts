@@ -1,11 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
+import { Router } from '@angular/router';import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -30,7 +29,8 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -53,8 +53,8 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     @ViewChild("fmeTypeRelCaTypeGrid") dataGrid: GridComponent;
 
     constructor(relationService: FmeTypeRelCaTypeService, FmeTypeDomain: FmeTypeDomain,
-        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService) {
-        super("fmeTypeRelCaType", FmeTypeDomain, tipSharedService, FmeTypeService);
+        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeTypeRelCaType", FmeTypeDomain, tipSharedService, FmeTypeService, router);
         this.relationService = relationService;
         this.domain = FmeTypeDomain;
     }

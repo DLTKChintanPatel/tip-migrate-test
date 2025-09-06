@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -58,8 +58,8 @@ export class CmListComponent extends ChangemanagementCommonController implements
     passedQuery: any;
     
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmListService: CmListService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super('cmList', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, router: Router) {
+        super('cmList', domain, tipSharedService, notificationService, changeManagementService, router);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
             "showDetail": {

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,9 +23,9 @@ implements OnInit, OnDestroy {
 
     constructor(private businessUnitEmailIntegrationService: BusinessUnitEmailIntegrationService,
         public domain: BusinessUnitEmailIntegrationDomain,public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, router: Router) {
 
-        super("businessUnitEmailIntegration", domain, businessSetupDomain, tipSharedService);
+        super("businessUnitEmailIntegration", domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

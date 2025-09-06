@@ -1,9 +1,8 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {ProjectToPlanApprovalRelationService} from './projectToPlanApprovalRelation.service';
+import { Router } from '@angular/router';import {ProjectToPlanApprovalRelationService} from './projectToPlanApprovalRelation.service';
 import {ProjectToPlanApprovalRelationDomain} from './projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
@@ -31,8 +30,8 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
 
     constructor(projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelation", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectToPlanApprovalRelation", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.domain = projectToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;

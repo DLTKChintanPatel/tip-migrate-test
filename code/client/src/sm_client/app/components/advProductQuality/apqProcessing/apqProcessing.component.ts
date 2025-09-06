@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
@@ -88,13 +88,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqProcessingService: ApqProcessingService,
-        public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqProcessing', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqProcessingService: ApqProcessingService, public apqTypeDomain: ApqTypeDomain, router: Router) {
+        super( 'apqProcessing', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -315,7 +310,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result; // TODO:
+                        // this.domain.uiLayout = result;                         
                         if (uiLayoutObj) {
                             // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
@@ -1006,7 +1001,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.navigationService.goToState('app.advproductquality.apqtaskplan');
+        this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqtaskplan')]);
     }
 
     updateDmWhereUsedList(): void {

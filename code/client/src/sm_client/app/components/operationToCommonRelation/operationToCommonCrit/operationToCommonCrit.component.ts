@@ -1,12 +1,10 @@
-// LINT_TAG 506CEE00A15C53A0B05969909CE3E2D87F97CCC0A0113574E72855195A70BEEF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {OperationToCommonCritService} from "./operationToCommonCrit.service";
+import { Router } from '@angular/router';import {OperationToCommonCritService} from "./operationToCommonCrit.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {OperationCodeToCommonCriteriaResponseListDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
@@ -65,8 +63,8 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.commonCriteriaFindForm.componentSetter(e);
     }
 
-    constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain, tipSharedService);
+    constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.operationToCommonCritService = operationToCommonCritService;

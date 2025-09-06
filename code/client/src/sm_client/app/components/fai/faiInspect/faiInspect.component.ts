@@ -1,10 +1,10 @@
 'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FaiInspectService } from './../faiInspect/faiInspect.service';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
@@ -95,12 +95,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
-    constructor(public faiInspectService: FaiInspectService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('faiInspect', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiInspectService: FaiInspectService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, angularDataService?: any) {
+        super('faiInspect', faiService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -897,7 +893,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.navigationService.goToState('app.fai.failist');
+                        this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]);
                     }
                 } );
             } else {
@@ -1159,7 +1155,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.currentModified = false;
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
+                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
             });
         }
     }

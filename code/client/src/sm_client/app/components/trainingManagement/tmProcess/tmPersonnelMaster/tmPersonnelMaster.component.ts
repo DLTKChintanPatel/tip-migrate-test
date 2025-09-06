@@ -1,7 +1,6 @@
-// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -57,8 +56,8 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     commentSectionShow: boolean;
     commentText: string;
 
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
-        super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.tmPmHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_CONTAINER;

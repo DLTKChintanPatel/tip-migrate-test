@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -8,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DmTypeCodeUsage } from "./dmTypeCodeUsage.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -19,11 +17,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        DmTypeCodeUsage
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-  class DmTypeCodeUsageModule { }
-  
-  export { DmTypeCodeUsageModule };
-  
+export class DmtypecodeusageModule {}

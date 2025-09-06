@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,13 +14,13 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { WorkDaysNewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDaysNewRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'ac-work-day',
@@ -58,10 +57,8 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     fri: boolean = false;
     sat: boolean = false;
 
-    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
-        acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
+    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService, acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService, router);
 
         this.domain = acWorkDayDomain;
         this.angularDataService = angularDataService;
@@ -253,7 +250,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.navigationService.goToState("app.accesscontrol.acworkday.acworkdaylist");
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acworkday.acworkdaylist')]);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

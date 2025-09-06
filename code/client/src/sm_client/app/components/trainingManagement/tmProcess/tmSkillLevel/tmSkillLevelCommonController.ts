@@ -1,4 +1,5 @@
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../baseComponent.controller";
 import { TmSkillLevelDomain } from "./tmSkillLevel.domain";
 import * as lodash from 'lodash';
@@ -8,7 +9,6 @@ import { TmParametersRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TmParametersResponseDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersResponseDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
@@ -29,8 +29,8 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
     warningMessage: string;
 
-    constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super(name, tipSharedServie.angularDataService, tipSharedServie.navigationService, tmSkillLevelDomain, tipSharedServie);
+    constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, protected router: Router) {
+        super(name, tipSharedServie.angularDataService, tipSharedServie.navigationService, tmSkillLevelDomain, tipSharedServie, router);
         this.angularDataService = tipSharedServie.angularDataService;
         this.tmSkillLevelService = tmSkillLevelService;
         this.messageDialogBoxService = tipSharedServie.messageDialogBoxService;
@@ -95,7 +95,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                     return;
                 }
                 this.tmSkillLevelService.saveUpdateDeleteSkillLevelRecord(params).subscribe( data =>{
-                    // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveDataToDb, result: ", data );
                     let response: TmSkillLevelSaveUpdateDeleteRequestDTO = data;
                     if ( response.message ) {
                         this.handleValidationErrors(response.message);
@@ -118,7 +118,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting || params.isReactivating || this.domain.retryDeletionAfterValidationFailure) {
                             let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
-                                isReactivating: params.isReactivating,
+    isReactivating: params.isReactivating,
                                 isDeleting: params.isDeleting
                             };
                             
@@ -280,7 +280,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     }
 
     navToTab(url: string): void {
-        this.navigationService.goToState(url);
+        this.router.navigate([this.navigationService.getRouteForState(url)]);
     }
 
     checkIfUnsavedDataAvailable(): boolean {

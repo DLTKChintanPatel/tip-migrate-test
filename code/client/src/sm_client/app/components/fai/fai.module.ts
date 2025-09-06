@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -34,5 +33,4 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
     ],
 })
 
-class FaiModule {};
-export { FaiModule };
+export class FaiModule {}

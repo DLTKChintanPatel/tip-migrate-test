@@ -16,7 +16,6 @@ import dxDataGrid, { ColumnEditCellTemplateData, ContentReadyEvent, RowClickEven
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 import { LoadOptions } from 'devextreme/data';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isSubset, listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';

@@ -1,12 +1,10 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupCauseCodeRelationService } from './ncTypeSetupCauseCodeRelation.service';
+import { Router } from '@angular/router';import { NcTypeSetupCauseCodeRelationService } from './ncTypeSetupCauseCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
@@ -26,7 +24,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         CauseCodeFindFormComponent
     ],    
 })
@@ -51,8 +50,8 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
     @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent;
 
     constructor(relationService: NcTypeSetupCauseCodeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupCauseCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupCauseCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }

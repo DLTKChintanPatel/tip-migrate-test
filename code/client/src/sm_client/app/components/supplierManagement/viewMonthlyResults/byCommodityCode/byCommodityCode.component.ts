@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -21,7 +21,8 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byCommodityCodeService: ByCommodityCodeService;
@@ -42,8 +43,8 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(byCommodityCodeService: ByCommodityCodeService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("byCommodityCode", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, router: Router) {
+        super("byCommodityCode", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService, router);
         this.byCommodityCodeService = byCommodityCodeService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;

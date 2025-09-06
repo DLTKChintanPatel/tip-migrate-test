@@ -2,8 +2,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -154,8 +154,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
+        super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("apqsn"))  {
@@ -400,7 +400,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result; // TODO:
+                        // this.domain.uiLayout = result;
                         if (uiLayoutObj) {
                             // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);

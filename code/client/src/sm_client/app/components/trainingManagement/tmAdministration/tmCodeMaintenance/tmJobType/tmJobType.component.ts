@@ -1,7 +1,7 @@
-// LINT_TAG 885D1B5605DE1E7E618ADFEF66C9ED2E010EA1EC55275DCB8A0888CDF10BEB1D
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +12,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
 import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
 
@@ -35,8 +34,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmJobType", tmJobTypeService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobType", tmJobTypeService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService, router);
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

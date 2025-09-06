@@ -1,6 +1,5 @@
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
@@ -10,8 +9,8 @@ import {CommonModule} from "@angular/common";
 // MIGRATION: State import disabled
 // import {WorkShiftState} from [state file];
 import {WorkShift} from "./workShift.component";
-import {WorkShiftQueryModule} from "./workShiftQuery/workShiftQuery.module";
-import {WorkShiftListModule} from "./workShiftList/workShiftList.module";
+import {WorkshiftqueryModule} from "./workShiftQuery/workShiftQuery.module";
+import {WorkshiftlistModule} from "./workShiftList/workShiftList.module";
 import {WorkShiftFormViewModule} from './workShiftFormView/workShiftFormView.module';
 
 @NgModule({
@@ -19,7 +18,7 @@ import {WorkShiftFormViewModule} from './workShiftFormView/workShiftFormView.mod
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        WorkShiftQueryModule, WorkShiftListModule,
+        WorkshiftqueryModule, WorkshiftlistModule,
         WorkShiftFormViewModule,
         WorkShift
     ],

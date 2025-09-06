@@ -1,4 +1,3 @@
-// LINT_TAG 6963E966D644E4C9BC07D7723C0B07B7CFC4B269F153528ABAE6831C59A1D3CD
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

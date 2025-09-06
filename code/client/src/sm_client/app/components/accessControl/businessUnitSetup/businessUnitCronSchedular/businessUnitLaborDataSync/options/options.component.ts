@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -29,8 +30,8 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     interfaceAgentOptionsData?: any;
 
     constructor(private optionsService: OptionsService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("options", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("options", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

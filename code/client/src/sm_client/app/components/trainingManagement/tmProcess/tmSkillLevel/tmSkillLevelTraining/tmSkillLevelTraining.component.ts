@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -29,7 +30,6 @@ import { TmSkillToPrereqSkill } from "src/sm_client/app/common/dataservice/domai
 import { TmSkillToProc } from "src/sm_client/app/common/dataservice/domain/tmSkillToProc.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
 import { GetSkillTrainingGridDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/getSkillTrainingGridDataResponseDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { TmTrainingType } from "src/sm_client/app/common/dataservice/domain/tmTrainingType.model";
@@ -129,8 +129,8 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     courseTemplateGridDataKey: TmSkillToCourseTemplate;
 
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,
-        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-            super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+            super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
             this.angularDataService = tipSharedService.angularDataService;
             this.domain = tmSkillLevelDomain;
             this.tmSkillLevelTrainingService = tmSkillLevelTrainingService;
@@ -491,7 +491,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         if ( selectedRows ) {
             let rowKeys: TmSkillToProc[] = dataGrid.getSelectedRowKeys();
             rowKeys.forEach(row => {
-                // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
+                //, TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                 let rIndex: number = GridHelper.gridGetRowIndexByKey( self.applicableProcListDataGrid.getGridInstance(), row );
                 self.domain.applicableProcList.splice(rIndex, 1 );
             });
@@ -509,7 +509,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     columnValueChangedForApplicableProc(e, fieldName: string): void {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+            //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             self.dataChangedInApplicableProcGrid();
         };
@@ -639,7 +639,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         if ( selectedRows ) {
             let rowKeys: TmSkillToPrereqSkill[] = dataGrid.getSelectedRowKeys();
             rowKeys.forEach(row => {
-                // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
+                //, TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                 let rIndex: number = GridHelper.gridGetRowIndexByKey( self.preqSkillReqListDataGrid.getGridInstance(), row );
                 self.domain.preqSkillsReqList.splice(rIndex, 1 );
             });
@@ -657,7 +657,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     columnValueChangedForPrereqSkill(e, fieldName: string): void {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+            //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             self.dataChangedInPrereqSkillGrid();
         };
@@ -785,7 +785,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         if ( selectedRows ) {
             let rowKeys: TmSkillToCourseTemplate[] = dataGrid.getSelectedRowKeys();
             rowKeys.forEach(row => {
-                // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
+                //, TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                 let rIndex: number = GridHelper.gridGetRowIndexByKey( self.courseTempListDataGrid.getGridInstance(), row );
                 self.domain.courseTempList.splice(rIndex, 1 );
             });

@@ -1,9 +1,9 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -18,8 +18,8 @@ export class TmReportsCommonController extends BaseComponentController {
     domain: TmReportsDomain;
     moduleType: string;
 
-    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, tmReportsDomain, tipSharedService);
+    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmReportsDomain, tipSharedService, router);
         this.domain = tmReportsDomain;
         this.tmReportsService = tmReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -1,10 +1,10 @@
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -178,8 +178,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     isRequired: boolean;
     dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
-    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
+    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService, router)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
         this.domain = riSpecificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -662,7 +662,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             });
             return false;
         }
-        return true
+        return true;
     }
 
     dependentListPopulateDefault(): void {

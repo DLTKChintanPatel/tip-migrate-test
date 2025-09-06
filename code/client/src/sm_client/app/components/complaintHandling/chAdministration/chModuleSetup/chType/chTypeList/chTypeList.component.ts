@@ -1,10 +1,9 @@
-// LINT_TAG BB2396C8B6CDB743BEC6A1DE9AE5C9BDE1B2C8966BF482F721583657B5E36019
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import dxDataGrid from 'devextreme/ui/data_grid';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
@@ -41,8 +40,8 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    constructor(public chTypeListService: ChTypeListService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
-        super("chTypeList", domain, tipSharedService);
+    constructor(public chTypeListService: ChTypeListService, public domain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("chTypeList", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

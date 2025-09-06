@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,7 +6,6 @@ import { RskVoidDomain } from '../rskVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Enums, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
@@ -21,6 +19,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'rsk-void-form-view',
@@ -51,10 +50,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
-    constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService,
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("rskVoidFormView", angularDataService, navigationService, rskVoidDomain, tipSharedService);
+    constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskVoidFormView", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
 
         this.rskVoidFormViewService = rskVoidFormViewService;
         this.domain = rskVoidDomain;
@@ -365,9 +362,9 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.rskvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

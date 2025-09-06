@@ -7,6 +7,7 @@ import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { Router } from '@angular/router';
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
@@ -30,8 +31,8 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
     this.personnelIdFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super("loginId", loginIdService, domain, tipSharedService);
+    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
+        super("loginId", loginIdService, domain, tipSharedService, router);
         this.domain.setUserData(this.userData);
         super.activate();
 

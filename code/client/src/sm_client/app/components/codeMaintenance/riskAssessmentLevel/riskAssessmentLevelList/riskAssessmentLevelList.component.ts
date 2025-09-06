@@ -1,8 +1,7 @@
-// LINT_TAG 569F89F6DA74112729616C876854B6E30B573E86337649C4C919E39F1C8B1BCC
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -39,9 +38,8 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     mdRiskAssessmentLevelListGenericName: string;
     mdRiskAssessmentLevelListGridContainer: string;
 
-    constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelList', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
+    constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevelList', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelListService = riskAssessmentLevelListService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
@@ -120,7 +118,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
+                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);

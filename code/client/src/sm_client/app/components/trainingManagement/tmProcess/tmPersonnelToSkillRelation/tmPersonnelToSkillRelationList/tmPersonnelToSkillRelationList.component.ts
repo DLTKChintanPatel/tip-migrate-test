@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, getAllSortOptions, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -42,9 +42,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     @ViewChild(GridComponent) tmPersonnelToSkillRelationListGrid: GridComponent;
 
-    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, 
-        public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService) {
-        super("tmPersonnelToSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService);
+    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, router: Router) {
+        super("tmPersonnelToSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService, router);
         
         this.tmPersonnelToSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
         this.tmPersonnelToSkillRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME;
@@ -142,7 +141,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, start: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
@@ -188,7 +187,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             }
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
@@ -224,9 +223,9 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel, start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).subscribe(data =>{
-            // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel, received: ${new Date().getTime() - this.domain.startMs}`);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -274,6 +273,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.navigationService.goToState( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist')]);
     }
 }

@@ -1,6 +1,5 @@
-// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
 'use strict';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -32,9 +31,8 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
 	// showTest: boolean;
-	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService,
-			tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super('workShift', angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
+	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+		super('workShift', angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService, router);
         this.workShiftService = workShiftService;
         this.angularDataService = angularDataService;
 		this.domain = workShiftDomain;
@@ -178,7 +176,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 
     createNewWorkShift() {
         this.domain.newRecord = true;
-		this.navigationService.goToState('app.codemaintenance.workshift.workshiftformview');
+		this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftformview')]);
         this.domain.dispatchEvent('CREATE_WORK_SHIFT_RECORD');
     }
 

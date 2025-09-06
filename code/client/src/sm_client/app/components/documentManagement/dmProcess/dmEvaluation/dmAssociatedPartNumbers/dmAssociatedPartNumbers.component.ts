@@ -1,10 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
 import { DmProcessService } from '../../dmProcess.service';
@@ -39,7 +38,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
@@ -72,9 +72,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
     isDeletingAssociatedPN: boolean = false;
 
-    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
+    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = dmProcessDomain;
         this.todayDate = new Date();
@@ -97,7 +96,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -516,7 +515,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

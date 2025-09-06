@@ -4,7 +4,7 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { RiSkipLotGeneralQueryModule } from './riSkipLotGeneralQuery/riSkipLotGeneralQuery.module';
+import { RiskiplotgeneralqueryModule } from './riSkipLotGeneralQuery/riSkipLotGeneralQuery.module';
 import { RiSkipLotGeneralListModule } from './riSkipLotGeneralList/riSkipLotGeneralList.module';
 import { RiSkipLotGeneralFormViewModule } from './riSkipLotGeneralFormView/riSkipLotGeneralFormView.module';
 import { RiSkipLotGeneral }  from './riSkipLotGeneral.component';
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        RiSkipLotGeneralQueryModule,
+        RiskiplotgeneralqueryModule,
         RiSkipLotGeneralListModule,
         RiSkipLotGeneralFormViewModule,
         GenericCodeMaintenanceModule,

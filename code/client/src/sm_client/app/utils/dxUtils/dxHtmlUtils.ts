@@ -1,5 +1,4 @@
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";// TODO: Fix hlog import - import $log from "hlog";
-import { Properties } from "devextreme/ui/html_editor";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";import { Properties } from "devextreme/ui/html_editor";
 // TODO: Replace with proper logging service
 // TODO: Fix hlog declaration removed
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
@@ -67,7 +66,7 @@ export function getDefaultHtmlEditorConfig() {
     if (!(window as any).tipDevExtremeDialogObserverInstalled) {
         (window as any).tipDevExtremeDialogObserverInstalled = true;
 
-        // Helper: Apply image dimensions and alt text
+        //, Helper: Apply image dimensions and alt text
         const applyImageDimensions = (urlValue: string, widthValue: string, heightValue: string, altValue?: string) => {
             const images = document.querySelectorAll('img[src="' + urlValue + '"]');
 
@@ -106,7 +105,7 @@ export function getDefaultHtmlEditorConfig() {
                         const altDisplaySpan = document.createElement('span');
                         altDisplaySpan.className = 'tip-alt-display';
                         altDisplaySpan.textContent = newAltValue;
-                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important; position: absolute !important; white-space: nowrap !important;';
+                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important;, position: absolute !important; white-space: nowrap !important;';
 
                         if (img.parentNode) {
                             img.parentNode.insertBefore(altDisplaySpan, img.nextSibling);
@@ -139,14 +138,14 @@ export function getDefaultHtmlEditorConfig() {
 
         // Function to fix DevExtreme image dialog behavior
         const setupImageDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
-            // Use positional approach based on screenshot structure: URL, Width, Height, Alt Text
+            // Use positional approach based on screenshot, structure: URL, Width, Height, Alt Text
             const allInputs = Array.from(dialogNode.querySelectorAll('input, textarea, .dx-texteditor-input'));
 
             let widthInput: HTMLInputElement | null = null;
             let heightInput: HTMLInputElement | null = null;
             let altInput: HTMLInputElement | null = null;
 
-            // Based on screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
+            // Based on, screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
             if (allInputs.length >= 4) {
                 widthInput = allInputs[1] as HTMLInputElement;   // Second input = width
                 heightInput = allInputs[2] as HTMLInputElement; // Third input = height
@@ -371,7 +370,7 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     wrapped.find( "meta" ).remove();
     wrapped.find( "title" ).remove();
     memoText = wrapped.html();
-    // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+    //, TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
     return memoText;
 }
 
@@ -395,7 +394,7 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-        license_key: 'gpl',
+    license_key: 'gpl',
         branding: false,
         elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
@@ -452,7 +451,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                 const base64str = `data:${blobInfo.blob().type};base64,${blobInfo.base64()}`;
                 resolve(base64str); // Resolve the promise with the base64 data URI
             } catch (e) {
-                reject({ message: "Image to base64 conversion failed: " + e.message, remove: true });
+                reject({ message: "Image to base64 conversion, failed: " + e.message, remove: true });
             }
         }),
         setup: (editor) => {
@@ -484,9 +483,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     setTimeout(() => {
                         const dialog = document.querySelector('.tox-dialog');
                         if (dialog) {
-                            console.log('TIP Debug: TinyMCE image dialog detected');
-
-                            // Find the Update/OK button and hook into its click
+                                                        // Find the Update/OK button and hook into its click
                             let updateButton = dialog.querySelector('.tox-button--primary') as HTMLButtonElement;
 
                             // Fallback: find button by text content (OK, Update, etc.)
@@ -502,28 +499,17 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                 }
                             }
                             if (updateButton) {
-                                console.log('TIP Debug: Found Update button');
-
-                                // Store original click handler
+                                                                // Store original click handler
                                 const originalClick = updateButton.onclick;
 
                                 updateButton.onclick = (event) => {
-                                    console.log('TIP Debug: Update button clicked');
-
-                                    // Get current dialog values
+                                                                        // Get current dialog values
                                     const urlInput = dialog.querySelector('input[type="url"]') as HTMLInputElement;
                                     const widthInput = dialog.querySelector('input[placeholder*="Width" i], input[aria-label*="Width" i]') as HTMLInputElement;
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 
-                                    console.log('TIP Debug: Dialog values:', {
-                                        url: urlInput?.value,
-                                        width: widthInput?.value,
-                                        height: heightInput?.value,
-                                        alt: altInput?.value
-                                    });
-
-                                    // Let the original handler run first
+                                                                        // Let the original handler run first
                                     if (originalClick) {
                                         originalClick.call(updateButton, event);
                                     }
@@ -532,30 +518,23 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                     setTimeout(() => {
                                         if (urlInput?.value) {
                                             const images = editor.dom.select(`img[src="${urlInput.value}"]`);
-                                            console.log('TIP Debug: Found images to update:', images.length);
-
-                                            images.forEach((img) => {
-                                                console.log('TIP Debug: Updating image attributes');
-
-                                                // Apply alt text if provided
+                                                                                        images.forEach((img) => {
+                                                                                                // Apply alt text if provided
                                                 if (altInput?.value) {
                                                     img.setAttribute('alt', altInput.value);
                                                     img.setAttribute('title', altInput.value);
-                                                    console.log('TIP Debug: Applied alt text:', altInput.value);
-                                                }
+                                                                                                    }
 
                                                 // Apply dimensions if provided
                                                 if (widthInput?.value) {
                                                     img.setAttribute('width', widthInput.value);
                                                     img.style.width = widthInput.value + 'px';
-                                                    console.log('TIP Debug: Applied width:', widthInput.value);
-                                                }
+                                                                                                    }
 
                                                 if (heightInput?.value) {
                                                     img.setAttribute('height', heightInput.value);
                                                     img.style.height = heightInput.value + 'px';
-                                                    console.log('TIP Debug: Applied height:', heightInput.value);
-                                                }
+                                                                                                    }
                                             });
                                         }
                                     }, 100);
@@ -585,7 +564,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         content_style: `
             body {
-                padding: 10px;
+    padding: 10px;
                 font-family: "Open Sans", sans-serif;
                 overflow-x: auto;
             }

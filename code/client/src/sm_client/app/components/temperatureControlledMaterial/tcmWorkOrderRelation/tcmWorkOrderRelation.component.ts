@@ -1,5 +1,6 @@
 'use restrict';
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { RouterModule } from '@angular/router';
@@ -49,8 +50,8 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     constructor(public domain: TcmWorkOrderRelationDomain,
         public tipSharedService: TipSharedService,
-        public tcmWorkOrderRelationService: TcmWorkOrderRelationService) {
-        super("tcmWorkOrderRelation", domain, tipSharedService, tcmWorkOrderRelationService);
+        public tcmWorkOrderRelationService: TcmWorkOrderRelationService, router: Router) {
+        super("tcmWorkOrderRelation", domain, tipSharedService, tcmWorkOrderRelationService, router);
     }
 
     ngOnInit(): void {
@@ -347,7 +348,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         if (response === that.enums.MESSAGE_DIALOG_BOX.OK) {
                             that.domain.currentBuffer = [];
                             this.domain.currentSelectedRecord = {};
-                            that.userData();
+                            that.queryData();
                         }
                     });
             }
@@ -364,7 +365,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.currentInputField.parentWorkOrder = '';
         this.domain.currentInputField.childWorkOrder = '';
         this.domain.currentSelectedRecord = {};
-        this.userData();
+        this.queryData();
     }
 
     cancelButtonDisabled() {
@@ -409,7 +410,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         }
         if (keypressEvent.keyCode == 13 || keypressEvent.keyCode == 9) {
             keypressEvent.preventDefault();
-            this.userData();
+            this.queryData();
         }
     }
 

@@ -1,17 +1,16 @@
-// LINT_TAG DABB9834E95C4123EF0B30E644D106CF7AECE18135D26BE43BF9742A67711757
 'use strict';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'design-authority-query',
@@ -19,7 +18,8 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
@@ -30,8 +30,8 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     navigationService: NavigationService;
     vari: any[];
 
-    constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('designAuthorityQuery', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityQuery', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityQueryService = designAuthorityQueryService;
         this.angularDataService = angularDataService;

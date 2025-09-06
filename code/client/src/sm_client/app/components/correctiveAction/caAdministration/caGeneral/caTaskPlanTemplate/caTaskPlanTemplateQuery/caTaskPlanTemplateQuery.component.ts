@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
+import { Router } from '@angular/router';import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
 import {CaTaskPlanTemplateDomain} from '../caTaskPlanTemplate.domain';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -33,8 +33,8 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
 
     constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService ) {
-        super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = caTaskPlanTemplateDomain;

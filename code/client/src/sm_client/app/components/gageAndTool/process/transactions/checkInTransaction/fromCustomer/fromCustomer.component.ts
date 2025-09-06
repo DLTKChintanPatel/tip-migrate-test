@@ -1,9 +1,8 @@
-// LINT_TAG 56E6EE9DE01BD513FA891DB677A021D423F62232B03638F02EB83375F273A30A
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
+import { Router } from '@angular/router';import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
@@ -53,8 +52,8 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromCustomerService: CheckInTransactionFromCustomerService,
-        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("FromCustomer", checkInTransactionService, domain, tipSharedService);
+        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("FromCustomer", checkInTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

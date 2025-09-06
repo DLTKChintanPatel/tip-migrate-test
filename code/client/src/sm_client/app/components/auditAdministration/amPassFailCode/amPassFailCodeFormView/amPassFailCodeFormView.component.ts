@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,12 +6,12 @@ import { AmPassFailCodeDomain } from '../amPassFailCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular'; 
 import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -40,8 +39,8 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("amPassFailCodeFormView", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amPassFailCodeFormView", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService, router);
 
         this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
         this.domain = amPassFailCodeDomain;

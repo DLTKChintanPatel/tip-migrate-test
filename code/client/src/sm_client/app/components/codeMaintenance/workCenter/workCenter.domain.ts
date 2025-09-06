@@ -1,4 +1,3 @@
-// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -19,6 +18,7 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
+    userData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     viewOnly: boolean;
     originalGridData: GWorkCenter [];
     gridSettings: {};
@@ -32,12 +32,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -65,7 +65,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
             usingChildren: false,
             workCenter: null,
             wcDesc: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            workCenter: null,
+            wcDesc: null,
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

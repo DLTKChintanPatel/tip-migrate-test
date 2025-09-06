@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,6 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMLowerRelService } from "./traceableBOMLowerRel.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { getAllSortOptions, GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -64,8 +64,8 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         this.partNumberFindForm.componentSetter(element);
     }
 
-    constructor(traceableBOMLowerRelService: TraceableBOMLowerRelService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
-        super("traceableBOMLowerRel", traceableBOMService, domain, tipSharedService);
+    constructor(traceableBOMLowerRelService: TraceableBOMLowerRelService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService, router: Router ) {
+        super("traceableBOMLowerRel", traceableBOMService, domain, tipSharedService, router);
 
         this.traceableBOMLowerRelService = traceableBOMLowerRelService;
         this.domain = domain;
@@ -649,7 +649,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) || !this.domain.lowerRelSaveDeleteEnabled) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {ChangeDispositionDomain} from './changeDisposition.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -31,8 +32,8 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
 
     constructor(private changeDispositionService: ChangeDispositionService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changeDisposition", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDisposition", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
         this.domain = changeDispositionDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

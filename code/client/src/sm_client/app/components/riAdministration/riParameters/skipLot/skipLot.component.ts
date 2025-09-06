@@ -1,5 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,7 +21,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule
     ]
 })
 export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
@@ -39,8 +40,8 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
 
     constructor(skipLotService: SkipLotService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("skipLot", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("skipLot", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.skipLotService = skipLotService;
         this.domain = riParametersDomain;

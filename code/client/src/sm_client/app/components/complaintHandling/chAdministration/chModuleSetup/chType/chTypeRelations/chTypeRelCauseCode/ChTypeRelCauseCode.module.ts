@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -30,11 +29,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelCauseCodeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelCauseCodeModule { }
-
-export { ChTypeRelCauseCodeModule };
+export class ChTypeRelCauseCodeModule { }

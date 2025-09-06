@@ -1,10 +1,9 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSkillsExpirationService } from './tmSkillsExpiration.service';
 import { TmReportsDomain } from '../tmReports.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
@@ -60,8 +59,8 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
 
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService, router);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;

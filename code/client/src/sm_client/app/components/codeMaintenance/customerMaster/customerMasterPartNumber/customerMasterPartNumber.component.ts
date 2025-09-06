@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.service";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
@@ -24,6 +23,7 @@ import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ItemMasterDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-part-number-relation',
@@ -31,7 +31,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -68,8 +69,8 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     @ViewChild('custPartSerialForm', { static: false }) custPartInfoElement: ElementRef;
-    constructor(customerMasterPartNumberService: CustomerMasterPartNumberService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterPartNumber", customerMasterDomain, tipSharedService);
+    constructor(customerMasterPartNumberService: CustomerMasterPartNumberService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterPartNumber", customerMasterDomain, tipSharedService, router);
         this.customerMasterPartNumberService = customerMasterPartNumberService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -6,7 +6,6 @@ import { RiPriorityByProjectDomain } from '../riPriorityByProject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
@@ -15,7 +14,7 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -50,8 +49,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
 
     constructor(riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectFormView", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByProjectFormView", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService, router);
 
         this.riPriorityByProjectFormViewService = riPriorityByProjectFormViewService;
         this.domain = riPriorityByProjectDomain;

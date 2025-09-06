@@ -1,8 +1,6 @@
-// LINT_TAG 96B57E8C9C7730CC1E98CC49266B319BF10BA37D7F29EA428EC293B6885D755A
 'use strict';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";

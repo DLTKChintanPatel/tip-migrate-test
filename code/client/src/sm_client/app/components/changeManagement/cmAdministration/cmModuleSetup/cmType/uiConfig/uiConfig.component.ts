@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -25,8 +25,8 @@ import { CmTypeCommonController } from "../cmTypeCommon.controller";
 export class CmTypeUiConfig extends CmTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(cmTypeService: CmTypeService, cmTypeDomain: CmTypeDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmTypeUiConfig", cmTypeDomain, cmTypeService, tipSharedService);
+            navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeUiConfig", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -1,9 +1,9 @@
-// LINT_TAG DFC6A5267D0F6927EF7DB6FE79A06767A0E9AAEB3697561C44A18F4C8867670F
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FindingCodeDomain } from '../findingCode.domain';
@@ -14,7 +14,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
@@ -29,7 +28,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeListService: FindingCodeListService;
@@ -44,10 +44,8 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
     navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService,
-        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("findingCodeList", findingCodeListService,angularDataService, messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService);
+    constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("findingCodeList", findingCodeListService,angularDataService, messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService, router);
         this.findingCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FINDING_CODE_GRID_CONTAINER;
         this.findingCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.FINDING_CODE_GRID_GENERIC_NAME;
         this.findingCodeListService = findingCodeListService;
@@ -136,7 +134,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.codemaintenance.findingcode.findingcodeformview");
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

@@ -1,9 +1,8 @@
-// LINT_TAG 2230746715FA028C1476A2A3420471959583BDD6C7D9F3ABF59E4BC94E6A5B8E
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
@@ -21,7 +20,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        GridModule
+        GridComponent,
+        GridModule
     ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
@@ -34,8 +34,8 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;
 
-    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService);
+    constructor (workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService, router);
 
         this.domain = workInstructionDomain;
 

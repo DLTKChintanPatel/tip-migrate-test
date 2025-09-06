@@ -1,6 +1,4 @@
-// LINT_TAG 52CDD1931DD62C2F49BDC99B98F1335C45C86478CE851766DD212C87A9463633
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
@@ -18,6 +16,7 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
     mapSource: any[];
     active: boolean;
     queryData: {usingChildren: boolean, designAuthority: string, description: string};
+    userData: {usingChildren: boolean, designAuthority: string, description: string};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -35,12 +34,12 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         this.clear();
     }
     
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -66,6 +65,11 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         this.mapSource = [];
         this.active = true;
         this.queryData = {
+            usingChildren: false,
+            designAuthority: null,
+            description: null
+        }
+        this.userData = {
             usingChildren: false,
             designAuthority: null,
             description: null

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
+import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationListService } from "./locationToFactoryRelationList.service";
@@ -22,8 +22,8 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
     gridInfo: CodeMaintenanceGridInfo<GLocationCodes> = {};
 
     constructor(public locationToFactoryRelationListService: LocationToFactoryRelationListService, locationToFactoryRelationService: LocationToFactoryRelationService, 
-        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToFactoryRelationList', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToFactoryRelationList', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

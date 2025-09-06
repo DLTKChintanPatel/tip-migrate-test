@@ -1,6 +1,4 @@
-// LINT_TAG DAF8553A1AAF09C56898A33A59CF555C95E9E8978870C23365F2B954B238259B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +8,7 @@ import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormV
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { GPlanningApprovalType } from 'src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model';
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
@@ -75,9 +73,9 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-		navigationService: NavigationService, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
+		navigationService: NavigationService, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
-		super("planningApprovalTypeFormView", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService);
+		super("planningApprovalTypeFormView", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService, router);
 
 		this.readOnly = this.domain.screenIsViewOnly;
         this.angularDataService = tipSharedService.angularDataService;

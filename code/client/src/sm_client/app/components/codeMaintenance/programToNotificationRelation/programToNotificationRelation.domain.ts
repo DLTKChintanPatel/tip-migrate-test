@@ -1,4 +1,3 @@
-// LINT_TAG 42EAC7F6CA8952C6558DABFEC74736C1AE50A0E29A2D1E2A3C107E3E11AFFAE5
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -28,6 +27,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     tabInfoList: TabInfo[];
     newRecord: boolean;
     queryData: ProgramCodeListRequestDTO;
+    userData: ProgramCodeListRequestDTO;
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -41,11 +41,11 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -115,7 +115,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -155,6 +155,10 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
 
     clearQueryData(){
         this.queryData = {
+            programCode:   '',
+            programDesc:   ''
+        };
+        this.userData = {
             programCode:   '',
             programDesc:   ''
         };

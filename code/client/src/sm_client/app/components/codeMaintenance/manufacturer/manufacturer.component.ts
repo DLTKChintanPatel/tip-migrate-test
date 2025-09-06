@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 9D53E193B1708C3EEB140E23D909F56EDDE8794D8A49EBA0BF85FB18FC273B51
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,8 +35,8 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-            super('manufacturer', angularDataService, navigationService, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('manufacturer', angularDataService, navigationService, manufacturerDomain, tipSharedService, router);
 
             this.manufacturerService = manufacturerService;
             this.angularDataService = angularDataService;

@@ -3,7 +3,7 @@ import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -52,8 +52,8 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-	    super("loginIdFindForm", angularDataService, navigationService, null, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+	    super("loginIdFindForm", angularDataService, navigationService, null, tipSharedService, router);
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

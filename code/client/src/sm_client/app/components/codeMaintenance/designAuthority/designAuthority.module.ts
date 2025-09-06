@@ -22,6 +22,5 @@ import { DesignAuthority } from './designAuthority.component';
         DesignAuthority
     ],
 })
-class DesignAuthorityModule {};
+export class DesignAuthorityModule {}
 
-export { DesignAuthorityModule };

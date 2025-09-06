@@ -1,10 +1,10 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterPartNumberService} from "./itemMasterPartNumber.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
@@ -225,8 +225,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    constructor(itemMasterPartNumberService: ItemMasterPartNumberService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, angularDataService: AngularDataService) {
-        super("itemMasterPartNumber", itemMasterDomain, tipSharedService);
+    constructor(itemMasterPartNumberService: ItemMasterPartNumberService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, angularDataService: AngularDataService, router: Router) {
+        super("itemMasterPartNumber", itemMasterDomain, tipSharedService, router);
         this.itemMasterPartNumberService = itemMasterPartNumberService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

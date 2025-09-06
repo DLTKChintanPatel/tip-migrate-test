@@ -27,6 +27,7 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
+    userData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
@@ -38,11 +39,11 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -66,6 +67,11 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     clear () {
         this.active = true;
         this.queryData = {
+            "usingChildren": false,
+            "complaintCode": "",
+            "complaintDesc": "",
+        };
+        this.userData = {
             "usingChildren": false,
             "complaintCode": "",
             "complaintDesc": "",

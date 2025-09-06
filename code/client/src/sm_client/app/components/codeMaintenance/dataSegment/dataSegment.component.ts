@@ -1,10 +1,9 @@
 'use strict';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -33,9 +32,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     constructor(
         domain: DataSegmentDomain,
         tipSharedService: TipSharedService,
-        dataSegmentService: DataSegmentService
+        dataSegmentService: DataSegmentService,
+        router: Router
     ) {
-        super('dataSegment', tipSharedService, domain);
+        super('dataSegment', tipSharedService, domain, router);
         this.domain = domain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.dataSegmentService = dataSegmentService;

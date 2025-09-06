@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -9,15 +10,15 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class PartGroupCommonController extends BaseComponentController {
     domain: PartGroupDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, partGroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, partGroupDomain, tipSharedService, router);
         this.domain = partGroupDomain;
     }
 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 }

@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
@@ -8,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChProcessReportTypeIntroductionService } from './chProcessReportTypeIntroduction.service';
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -45,8 +45,8 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeIntroduction", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportTypeIntroduction", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.chProcessReportTypeIntroductionService = chProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

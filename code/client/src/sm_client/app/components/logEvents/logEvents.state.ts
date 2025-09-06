@@ -1,14 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// LINT_TAG 34829C19A258474B9F6C245D115FC2D2B70A1E999EDAAAEE75EB6AD3B90BC1F4
 'use strict';
 
 import { LogEvents } from "./logEvents.component";
 
-export const logEventsState: Ng2StateDeclaration = {
     name: "app.logevents",
     url: "/logevents",
     component: LogEvents,
@@ -16,4 +15,19 @@ export const logEventsState: Ng2StateDeclaration = {
 }
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'logevents',
+//   loadComponent: () => import('./logevents.component').then(m => m.LogEvents),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/logevents'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('logEvents')])

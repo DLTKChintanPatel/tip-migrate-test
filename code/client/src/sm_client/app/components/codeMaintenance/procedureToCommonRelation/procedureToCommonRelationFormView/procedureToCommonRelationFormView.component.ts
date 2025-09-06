@@ -1,13 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRelationFormView.service';
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
@@ -31,7 +29,8 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
@@ -67,8 +66,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
 
     constructor(procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService,
         procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
-        tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService) {
-        super("procedureToCommonRelationFormView", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService, router: Router) {
+        super("procedureToCommonRelationFormView", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;
         this.domain = procedureToCommonRelationDomain;
     }

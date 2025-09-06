@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,6 +18,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
+import { Router } from '@angular/router';
 import { GtPmHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmHistoryReportRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
@@ -86,8 +86,8 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     constructor(private gtPmHistoryService: GtPmHistoryService, angularDataService: AngularDataService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtPmHistory", angularDataService, navigationService, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtPmHistory", angularDataService, navigationService, null, tipSharedService, router);
         this.record = {};
     }
 

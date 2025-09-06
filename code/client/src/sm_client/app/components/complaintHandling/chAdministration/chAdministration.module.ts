@@ -1,12 +1,12 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 
 import { ChGeneralModule } from "./chGeneral/chGeneral.module";
 import { ChReportsModule } from './chReports/chReports.module';
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     ChGeneralModule,
     ChReportsModule],
   

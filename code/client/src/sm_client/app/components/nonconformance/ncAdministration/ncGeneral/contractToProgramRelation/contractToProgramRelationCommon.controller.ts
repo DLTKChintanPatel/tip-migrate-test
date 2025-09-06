@@ -2,6 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -9,7 +10,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';
 import { ContractToProgramRelationService } from './contractToProgramRelation.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -20,8 +20,8 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
     domain: ContractToProgramRelationDomain;
 
     constructor(name: string, contractToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, contractToProgramRelationDomain: ContractToProgramRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, contractToProgramRelationDomain, tipSharedService);
+        navigationService : NavigationService, contractToProgramRelationDomain: ContractToProgramRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, contractToProgramRelationDomain, tipSharedService, router);
         this.domain = contractToProgramRelationDomain;
         this.contractToProgramRelationService = contractToProgramRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

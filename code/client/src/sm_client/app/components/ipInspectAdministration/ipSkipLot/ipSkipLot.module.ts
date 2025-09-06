@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,8 +11,8 @@ import { IpSkipLotComponent } from './ipSkipLot.component';
 // 
 // MIGRATION: State import disabled
 import { IpSkipLotFormViewModule } from './ipSkipLotFormView/ipSkipLotFormView.module';
-import { IpSkipLotListModule } from './ipSkipLotList/ipSkipLotList.module';
-import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
+import { IpskiplotlistModule } from './ipSkipLotList/ipSkipLotList.module';
+import { IpskiplotqueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
 
 @NgModule({
     imports: [
@@ -21,9 +20,9 @@ import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        IpSkipLotQueryModule,
+        IpskiplotqueryModule,
         IpSkipLotFormViewModule,
-        IpSkipLotListModule,
+        IpskiplotlistModule,
         IpSkipLotComponent
     ],
 })

@@ -5,6 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component";
 
 @Component({
@@ -22,8 +23,8 @@ export class AmNotificationTemplate extends BaseComponentController implements O
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('amNotificationScreen', angularDataService, navigationService, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('amNotificationScreen', angularDataService, navigationService, null, tipSharedService , router);
     }
 
     ngOnInit(): void {

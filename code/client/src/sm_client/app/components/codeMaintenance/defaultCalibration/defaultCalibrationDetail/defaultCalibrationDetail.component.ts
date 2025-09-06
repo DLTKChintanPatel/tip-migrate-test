@@ -36,6 +36,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 
 type selectType = {
     label?: string,
@@ -111,8 +112,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     @ViewChild("viewTemplateToolbar") visibleAttachmentBar: TipAttachmentBarComponent;
     specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[];
     
-    constructor(private defaultCalibrationDetailService: DefaultCalibrationDetailService, public domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, public defaultCalibrationService: DefaultCalibrationService) {
-        super("defaultCalibrationDetail", domain, tipSharedService, defaultCalibrationService);
+    constructor(private defaultCalibrationDetailService: DefaultCalibrationDetailService, public domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, public defaultCalibrationService: DefaultCalibrationService, router: Router) {
+        super("defaultCalibrationDetail", domain, tipSharedService, defaultCalibrationService, router);
         
         this.defaultCalibrationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_CALIBRATION_LIST_GRID_CONTAINER;
         this.defaultCalibrationHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_CALIBRATION_HISTORY_LIST_GENERIC_NAME;

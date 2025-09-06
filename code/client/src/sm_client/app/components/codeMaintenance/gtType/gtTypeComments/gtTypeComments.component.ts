@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
@@ -32,9 +32,8 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService) {
-		super("gtTypeComments", domain, tipSharedService, gtTypeService);
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService, router: Router) {
+		super("gtTypeComments", domain, tipSharedService, gtTypeService, router);
 			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
 		}
@@ -163,7 +162,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false;
                     }

@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,7 +10,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -212,8 +211,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
 
     constructor(ncReportsParetoService: NcReportsParetoService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncReportsPareto", ncReportsParetoService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncReportsPareto", ncReportsParetoService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;

@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
@@ -42,8 +43,8 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
         }
     }
 
-    constructor(chToCaRelationService: ChToCaRelationService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chToCaRelation', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
+    constructor(chToCaRelationService: ChToCaRelationService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService, router: Router) {
+        super('chToCaRelation', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService, router);
 
         this.chToCaRelationService = chToCaRelationService;
         this.domain = chReportsDomain;

@@ -1,12 +1,11 @@
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCriteriaMod, IpDefaultCriteriaDomain } from "./ipDefaultCriteria.domain";
 import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
@@ -35,7 +34,8 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         DxHtmlEditorModule,
         DxCheckBoxModule,
         FormsModule,
-        TipTwoPaneFormComponent
+        TipTwoPaneFormComponent,
+        DefectLocationFindFormComponent
     ],    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
@@ -99,9 +99,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.defectLocationFindForm.componentSetter(element);
     }
 
-    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
 
-        super("ipDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, ipDefaultCriteriaDomain, tipSharedService);
+        super("ipDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, ipDefaultCriteriaDomain, tipSharedService, router);
 
         this.ipDefaultCriteriaDomain = ipDefaultCriteriaDomain;
         this.ipDefaultCriteriaService = ipDefaultCriteriaService;

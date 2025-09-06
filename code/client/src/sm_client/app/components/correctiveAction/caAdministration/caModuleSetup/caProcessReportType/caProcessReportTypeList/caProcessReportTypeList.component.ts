@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +17,6 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
@@ -27,7 +26,8 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -46,8 +46,8 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
 
     constructor(caProcessReportTypeListService: CaProcessReportTypeListService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeList", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caProcessReportTypeList", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.caProcessReportTypeListService = caProcessReportTypeListService;
         this.angularDataService = angularDataService;

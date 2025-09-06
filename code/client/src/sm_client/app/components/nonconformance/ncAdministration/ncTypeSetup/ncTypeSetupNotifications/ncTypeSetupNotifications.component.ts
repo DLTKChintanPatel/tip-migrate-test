@@ -1,7 +1,6 @@
-// LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,8 +21,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
   })
 export class NcTypeSetupNotifications extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupNotificationsService: NcTypeSetupNotificationsService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupNotifications", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupNotifications", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }
     
     ngOnInit(): void {

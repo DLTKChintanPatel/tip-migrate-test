@@ -1,4 +1,3 @@
-// LINT_TAG ACB20ECAD048A14D009AF7F21BDBF6801BF1F22BA7052DD25F7FF626894B9BC
 'use strict';
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -26,7 +25,12 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         active: boolean;
         usingChildren : boolean;
         [key: string]: any;
-    }
+    };
+    userData: {
+        active: boolean;
+        usingChildren : boolean;
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -60,6 +64,10 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
+        this.queryData = {
+            "active":        true,
+            "usingChildren": false
+        };
         this.userData = {
             "active":        true,
             "usingChildren": false

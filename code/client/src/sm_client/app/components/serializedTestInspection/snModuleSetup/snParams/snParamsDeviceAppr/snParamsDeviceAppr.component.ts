@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,8 +33,8 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
     }
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsDeviceApprService: SnParamsDeviceApprService, snParamsService: SnParamsService) {
-        super("snParamsDeviceAppr", domain, tipSharedService, snParamsService);
+        private snParamsDeviceApprService: SnParamsDeviceApprService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsDeviceAppr", domain, tipSharedService, snParamsService, router);
         
     }
     ngOnInit(): void {

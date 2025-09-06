@@ -1,11 +1,9 @@
-// LINT_TAG 4B7CA6ECBB758DEBDF600AC5C81B544D52EE0A150F48DEC9CB0B486BE738D3B0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -36,8 +34,8 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super("processCodeFormViewService", angularDataService, navigationService, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("processCodeFormViewService", angularDataService, navigationService, processCodeDomain, tipSharedService, router);
     
         this.processCodeFormViewService = processCodeFormViewService;
         this.angularDataService = angularDataService;

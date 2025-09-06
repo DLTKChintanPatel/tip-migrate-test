@@ -3,6 +3,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import * as lodash from 'lodash';
@@ -92,8 +93,8 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
-        private apqApprovalsService: ApqApprovalsService) {
-        super( 'apqApproval', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+        private apqApprovalsService: ApqApprovalsService, public router: Router) {
+        super( 'apqApproval', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.apqApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_CONTAINER;
         this.apqApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_GENERIC_NAME;
 

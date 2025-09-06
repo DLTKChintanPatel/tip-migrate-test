@@ -17,7 +17,6 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
@@ -33,7 +32,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
@@ -100,8 +99,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     tabUrlMap: Map<string, string> = new Map();
 
     constructor(specificCriteriaService: SpecificCriteriaService,
-        specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteria", specificCriteriaDomain, tipSharedService, specificCriteriaService);
+        specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteria", specificCriteriaDomain, tipSharedService, specificCriteriaService, router);
         this.domain = specificCriteriaDomain;
         this.specificCriteriaService = specificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;

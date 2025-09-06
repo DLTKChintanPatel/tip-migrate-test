@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy,ViewChild} from '@angular/core';
@@ -6,12 +5,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { RiCommodityQueryService } from './riCommodityQuery.service';
+import { Router } from '@angular/router';import { RiCommodityQueryService } from './riCommodityQuery.service';
 import {CommodityToCommonCritDomain} from '../commodityToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -49,8 +47,8 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(riCommodityQueryService: RiCommodityQueryService, 
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riCommodityQuery", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riCommodityQuery", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService, router);
         
         this.riCommodityQueryService = riCommodityQueryService;
         this.angularDataService = tipSharedService.angularDataService;

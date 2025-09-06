@@ -1,10 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
@@ -100,7 +99,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, router: Router, navigationService: NavigationService, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("poLine", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("poLine", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.poLineService = poLineService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
@@ -195,7 +194,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 

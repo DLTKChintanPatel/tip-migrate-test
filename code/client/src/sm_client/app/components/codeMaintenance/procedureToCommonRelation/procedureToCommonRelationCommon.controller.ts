@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import * as lodash from 'lodash';
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ProcedureToCommonRelationService } from './procedureToCommonRelation.service';
 import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
@@ -16,8 +16,8 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     domain: ProcedureToCommonRelationDomain;
 
-    constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, procedureToCommonRelationDomain, tipSharedService);
+    constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, procedureToCommonRelationDomain, tipSharedService, router);
         this.domain = procedureToCommonRelationDomain;
         this.procedureToCommonRelationService = procedureToCommonRelationService;
         this.angularDataService = tipSharedService.angularDataService;

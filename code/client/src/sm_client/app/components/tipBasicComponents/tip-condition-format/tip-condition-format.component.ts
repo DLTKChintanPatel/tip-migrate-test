@@ -1,7 +1,6 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { map } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';

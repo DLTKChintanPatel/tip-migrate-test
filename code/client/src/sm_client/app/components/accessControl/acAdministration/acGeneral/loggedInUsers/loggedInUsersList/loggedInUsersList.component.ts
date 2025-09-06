@@ -1,4 +1,3 @@
-// LINT_TAG DEC3DD27AD463822A1543873732AA8188B3607533B708F54938366988F787AD1
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -10,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
@@ -50,9 +50,9 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, router: Router) {
 
-        super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);
+        super("loggedInUsersList",  loggedInUsersDomain, tipSharedService, router);
         
         this.loggedInUsersListService = loggedInUsersListService;
         this.domain = loggedInUsersDomain;

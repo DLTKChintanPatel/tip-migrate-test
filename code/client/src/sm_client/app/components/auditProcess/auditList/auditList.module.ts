@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -25,5 +24,4 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         AuditListComponent
     ],
 })
-class AuditListModule {};
-export { AuditListModule };
+export class AuditListModule {}

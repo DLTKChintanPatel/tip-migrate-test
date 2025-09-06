@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,7 +7,7 @@ import { ProcedureCodeListService } from './procedureCodeList.service';
 import {ProcedureCodeDomain, ProcedureCodeDomainEventTypes} from '../procedureCode.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -32,8 +31,8 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
 
     constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService, router);
 
         this.procedureCodeListService = procedureCodeListService;
 

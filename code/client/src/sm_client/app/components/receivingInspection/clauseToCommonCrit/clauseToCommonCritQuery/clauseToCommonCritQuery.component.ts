@@ -1,11 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ClauseToCommonCritQueryService } from './clauseToCommonCritQuery.service';
+import { Router } from '@angular/router';import { ClauseToCommonCritQueryService } from './clauseToCommonCritQuery.service';
 import {ClauseToCommonCritDomain} from '../clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -31,8 +30,8 @@ export class ClauseToCommonCritQuery extends BaseComponentController {
     uiRouter: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("clauseToCommonCritQuery", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
+        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("clauseToCommonCritQuery", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService, router);
         
         this.clauseToCommonCritQueryService = clauseToCommonCritQueryService;
         this.angularDataService = tipSharedService.angularDataService;

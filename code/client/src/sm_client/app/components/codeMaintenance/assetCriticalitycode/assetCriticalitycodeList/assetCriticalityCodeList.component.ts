@@ -5,6 +5,7 @@ import { AssetCriticalityCodeListService } from './assetCriticalityCodeList.serv
 import {AssetCriticalityCodeDomain, AssetCriticalityCodeDomainEventTypes} from '../assetCriticalityCode.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -29,8 +30,8 @@ export class AssetCriticalityCodeList extends BaseComponentController implements
 
     constructor(assetCriticalityCodeListService: AssetCriticalityCodeListService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeList", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCriticalityCodeList", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService, router);
 
         this.assetCriticalityCodeListService = assetCriticalityCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER;

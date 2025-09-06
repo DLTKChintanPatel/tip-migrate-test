@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,8 +11,8 @@ export class ProductGroupCommonController extends BaseComponentController {
 
     domain: ProductGroupDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, productGroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, productGroupDomain, tipSharedService, router);
         this.domain = productGroupDomain;
     }
 
@@ -59,19 +60,18 @@ export class ProductGroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.productgroup.productgrouplist', {}, {
+        this.router.navigate(['app.codemaintenance.productgroup.productgrouplist'], { queryParams: {
             "reload": 'app.codemaintenance.productgroup.productgrouplist'
-        });
+        } });
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.productgroup.productgroupquery', {}, {
+        this.router.navigate(['app.codemaintenance.productgroup.productgroupquery'], { queryParams: {
             "reload": 'app.codemaintenance.productgroup.productgroupquery'
-        });
+        } });
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.productgroup.productgroupformview', {}, 
-        { "reload": 'app.codemaintenance.action.actionformview' });
+        this.router.navigate(['app.codemaintenance.productgroup.productgroupformview'], { queryParams: { "reload": 'app.codemaintenance.action.actionformview' } });
     }
 }

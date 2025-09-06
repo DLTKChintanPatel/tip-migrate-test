@@ -1,8 +1,7 @@
-// LINT_TAG D7F1288B43E78B65BAFE2FED668492D350B69910FC4C020C0388DD5A00C7D001
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { Router } from '@angular/router';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -49,8 +48,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     @ViewChild('rimaintenanceserialnumber', { static: false }) riMaintenanceSerialNumber: ElementRef;
     @ViewChild('warningModalRiSerial', { static: false }) warningModalRiSerial: ElementRef;
     @ViewChild('warningMessRiSerial', { static: false }) warningMessRiSerial: ElementRef;
-    constructor(public riMaintenanceSerialNumberService: RiMaintenanceSerialNumberService, public riMaintenanceDomain: RiMaintenanceDomain,  public riMaintenanceService: ReceivingMaintenanceService, public tipSharedService: TipSharedService) {
-        super("riMaintenanceSerialNumber", riMaintenanceService,  riMaintenanceDomain, tipSharedService);
+    constructor(public riMaintenanceSerialNumberService: RiMaintenanceSerialNumberService, public riMaintenanceDomain: RiMaintenanceDomain,  public riMaintenanceService: ReceivingMaintenanceService, public tipSharedService: TipSharedService, router: Router) {
+        super("riMaintenanceSerialNumber", riMaintenanceService,  riMaintenanceDomain, tipSharedService, router);
         this.domain = riMaintenanceDomain;
     }
     ngOnInit(): void {

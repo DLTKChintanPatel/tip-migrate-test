@@ -1,6 +1,4 @@
-// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -13,14 +11,15 @@ import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'product-group-query',
 	templateUrl: './productGroupQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -30,8 +29,8 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('productGroupQuery', angularDataService, navigationService, productGroupDomain, tipSharedService);
+    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('productGroupQuery', angularDataService, navigationService, productGroupDomain, tipSharedService, router);
 
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;

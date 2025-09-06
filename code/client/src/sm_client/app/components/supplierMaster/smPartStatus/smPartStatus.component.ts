@@ -1,8 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -84,9 +84,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     @ViewChild('smPartStatusGrid') smPartStatusGrid: GridComponent;
     @ViewChild('dmDocumentGrid') dmDocumentGrid: GridComponent;
 
-    constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
-        super("smPartStatus", domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+        super("smPartStatus", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -101,7 +100,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -126,7 +125,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMPartStatusGrid();
@@ -145,7 +144,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMPartStatusGrid();

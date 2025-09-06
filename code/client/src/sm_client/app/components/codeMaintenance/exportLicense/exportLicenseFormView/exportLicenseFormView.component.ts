@@ -4,7 +4,6 @@ import { ExportLicenseFormViewService } from './exportLicenseFormView.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -14,6 +13,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { Router } from '@angular/router';
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
 import { openTabFunction, showModal } from './../../../../utils/htmlComponentUtils';
 import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -110,8 +110,8 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(private exportLicenseFormViewService: ExportLicenseFormViewService, exportLicenseDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseFormView", exportLicenseDomain, tipSharedService, exportLicenseFormViewService)
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseFormView", exportLicenseDomain, tipSharedService, exportLicenseFormViewService, router)
 
         this.domain = exportLicenseDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

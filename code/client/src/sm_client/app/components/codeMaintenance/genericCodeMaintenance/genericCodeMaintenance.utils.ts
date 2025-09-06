@@ -1,7 +1,6 @@
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { CodeMaintenanceGridInfo } from "./genericCodeMaintenance.types";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,7 +7,7 @@ import { RiCommodityCodeListService } from './riCommodityCodeList.service';
 import {CommodityToCommonCritDomain, CommodityToCommonCritDomainEventTypes} from '../commodityToCommonCrit.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode.model';
@@ -31,8 +30,8 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riCommodityCodeListService: RiCommodityCodeListService,
-        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riCommodityCodeList", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riCommodityCodeList", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService, router);
 
         this.riCommodityCodeListService = riCommodityCodeListService;
 

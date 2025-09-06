@@ -1,14 +1,12 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
+import { Router } from '@angular/router';import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
 import { FactoryToOperationRelationDomain } from '../factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -73,8 +71,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     constructor(factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationFormView", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToOperationRelationFormView", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService, router);
 
         this.factoryToOperationRelationOperationCodeService = factoryToOperationRelationOperationCodeService;
         this.domain = factoryToOperationRelationDomain;

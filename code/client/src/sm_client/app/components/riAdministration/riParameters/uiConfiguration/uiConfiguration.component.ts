@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -24,8 +25,8 @@ export class UiConfiguration extends RiParametersCommonController implements OnI
     languageOptionClassName: string;
 
     constructor(riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-        riParametersService: RiParametersService) {
-        super("riParametersUiConfig", riParametersService, riParametersDomain, tipSharedService);
+        riParametersService: RiParametersService, router: Router) {
+        super("riParametersUiConfig", riParametersService, riParametersDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

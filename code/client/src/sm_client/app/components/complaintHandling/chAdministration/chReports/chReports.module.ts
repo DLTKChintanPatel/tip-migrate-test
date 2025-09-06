@@ -1,10 +1,8 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
@@ -22,7 +20,6 @@ import { ChToNcRelationModule } from './chToNcRelation/chToNcRelation.module';
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         ChLetterModule,
         ChListingModule,
         ChParetoModule,

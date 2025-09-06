@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -17,7 +16,6 @@ import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicCom
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { NcDispositionComponent } from "./ncDisposition.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -42,11 +40,13 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         DataSegmentFindFormModule,
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        NcDispositionComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
     exports: [
-        NcDispositionComponent
-    ],
+        ],
 })
 export class NcDispositionModule {}

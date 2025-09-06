@@ -1,9 +1,9 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,9 +29,8 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifier', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
+    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('subscriptionIdentifier', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService, router);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
@@ -172,7 +171,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     createNewSubscriptionIdentifier() {
         this.domain.newRecord = true;
-        this.navigationService.goToState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]);
         this.domain.dispatchEvent('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
 

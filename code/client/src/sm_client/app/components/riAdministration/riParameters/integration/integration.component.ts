@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -28,8 +28,8 @@ export class Integration extends RiParametersCommonController implements OnInit,
 
     constructor(integrationService: IntegrationService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("integration", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("integration", riParametersService, riParametersDomain, tipSharedService, router);
         
         this.integrationService = integrationService;
         this.angularDataService = tipSharedService.angularDataService;

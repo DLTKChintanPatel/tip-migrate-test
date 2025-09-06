@@ -20,6 +20,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     usingChildren: boolean;
     businessUnit: string;
     queryData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
+    userData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
     partGroupToCommonGridData : (GPartGroup) [];
     firstLoad : boolean;
     currentSelectedPartGroupRecord : GPartGroup;
@@ -39,6 +40,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     constructor () {
         super();
         this.queryData = {partGroup : "", partGroupDesc : "", usingChildren: false};
+        this.userData = {partGroup : "", partGroupDesc : "", usingChildren: false};
         this.usingChildren = false;
         this.menuAccessKey = 'IPfrmIpPgrpToCrit121';
         this.tabInfoList = this.getDefaultTabInfoList("app.partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
@@ -123,7 +125,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,16 +163,21 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
         return this.newRecord;
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clearQueryData(){
         this.queryData = {
+            partGroup: "",
+            partGroupDesc: "",
+            usingChildren: false
+        };
+        this.userData = {
             partGroup: "",
             partGroupDesc: "",
             usingChildren: false

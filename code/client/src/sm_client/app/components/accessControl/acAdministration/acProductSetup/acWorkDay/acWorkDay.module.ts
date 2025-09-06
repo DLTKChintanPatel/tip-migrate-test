@@ -1,13 +1,10 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-
-
 
 import { AcWorkDay }  from './acWorkDay.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -18,7 +15,4 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-
-
-
 

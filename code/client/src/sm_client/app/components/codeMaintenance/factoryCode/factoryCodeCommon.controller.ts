@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -9,9 +10,8 @@ import BaseComponentController from "../../baseComponent.controller";
 
 export class FactoryCodeCommonController extends BaseComponentController {
     domain: FactoryCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
-        factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService){
-            super(name, angularDataService, navigationService, factoryCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService, router: Router){
+            super(name, angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
 
             this.domain = factoryCodeDomain;
     }
@@ -33,14 +33,14 @@ export class FactoryCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodelist');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodequery');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodeformview');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodeformview']);
     }
 }

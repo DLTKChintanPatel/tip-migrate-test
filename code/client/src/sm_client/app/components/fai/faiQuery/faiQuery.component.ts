@@ -1,8 +1,8 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
@@ -52,12 +52,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public faiQueryService: FaiQueryService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('faiQuery', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiQueryService: FaiQueryService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, angularDataService?: any) {
+        super('faiQuery', faiService, domain, tipSharedService, notificationService, router);
 
         if (this.userData.moduleId != "SFE") {
             if (this.userData.menuAccessMap.IPfrmIpFirstReceipt121 && this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType == 'E') {
@@ -588,7 +584,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             } else {
                 this.domain.faiListData = data.faiList;
                 this.domain.selectedRow = null;
-                this.tipSharedService.navigationService.goToState( 'app.fai.failist' );
+                this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]);
             }
         } );
     }

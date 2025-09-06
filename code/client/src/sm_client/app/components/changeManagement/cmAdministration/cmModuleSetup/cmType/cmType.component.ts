@@ -1,6 +1,5 @@
-// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -35,8 +34,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
 
-    constructor(cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmType", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmType", cmTypeDomain, cmTypeService, tipSharedService, router);
         this.domain = cmTypeDomain;
         this.domain.isStyleEngineering = false;
     }

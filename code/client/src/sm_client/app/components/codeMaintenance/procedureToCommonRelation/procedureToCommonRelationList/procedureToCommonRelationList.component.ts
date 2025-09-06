@@ -1,9 +1,8 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
+import { Router } from '@angular/router';import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
 import {ProcedureToCommonRelationDomain, ProcedureToCommonRelationDomainEventTypes} from '../procedureToCommonRelation.domain';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -28,8 +27,8 @@ export class ProcedureToCommonRelationList extends ProcedureToCommonRelationComm
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, procedureToCommonRelationService: ProcedureToCommonRelationService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationList", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("procedureToCommonRelationList", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
 
         this.procedureToCommonRelationListService = procedureToCommonRelationListService;
         this.domain = procedureToCommonRelationDomain;

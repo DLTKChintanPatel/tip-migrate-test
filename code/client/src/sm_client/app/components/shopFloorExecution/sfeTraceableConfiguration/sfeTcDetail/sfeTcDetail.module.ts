@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -24,7 +23,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceApproval/deviceApproval.module";
+import { DeviceapprovalModule } from "../../../traceableConfiguration/deviceApproval/deviceApproval.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -49,10 +48,10 @@ import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceAppr
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
-        DeviceApprovalModule,
+        DeviceapprovalModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SfeTcDetailModule {}

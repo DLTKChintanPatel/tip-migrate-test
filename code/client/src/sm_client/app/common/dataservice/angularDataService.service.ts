@@ -3201,6 +3201,11 @@ export class AngularDataService {
         });
     }
 
+    post<T>(api: string, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        // Delegate to doPut for compatibility with existing infrastructure
+        return this.doPut<T>(api, queryData, hideLoadPanel, customHeader);
+    }
+
     startApiTimer(): void {
         this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
     }

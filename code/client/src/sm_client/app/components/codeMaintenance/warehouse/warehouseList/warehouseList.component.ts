@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseListService } from "./warehouseList.service";
@@ -22,7 +22,8 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -42,8 +43,8 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(warehouseListService: WarehouseListService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("warehouseList", angularDataService, navigationService, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehouseList", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         this.warehouseListService = warehouseListService;
         this.angularDataService = angularDataService;
         this.domain = warehouseDomain;

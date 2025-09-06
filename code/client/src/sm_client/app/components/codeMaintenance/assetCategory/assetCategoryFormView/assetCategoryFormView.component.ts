@@ -5,11 +5,11 @@ import { AssetCategoryDomain } from '../assetCategory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -34,8 +34,8 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("assetCategoryFormView", angularDataService, navigationService, assetCategoryDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryFormView", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
         this.domain = assetCategoryDomain;
         this.angularDataService = angularDataService;
         this.record = {};

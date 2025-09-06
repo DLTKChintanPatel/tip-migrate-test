@@ -1,4 +1,3 @@
-// LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -12,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { TitleOccupationQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-@Component({
+import { Router } from '@angular/router';@Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
     standalone: true,
@@ -33,8 +32,8 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
 
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;

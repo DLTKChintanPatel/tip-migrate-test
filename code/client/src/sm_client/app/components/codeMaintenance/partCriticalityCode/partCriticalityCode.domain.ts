@@ -1,4 +1,3 @@
-// LINT_TAG CC4CCFB224BD4D47D54A7149D7F951499923B4999BA8F4ADBA8C9023048F3C88
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';

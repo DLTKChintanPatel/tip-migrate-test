@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { DxGanttComponent } from 'devextreme-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

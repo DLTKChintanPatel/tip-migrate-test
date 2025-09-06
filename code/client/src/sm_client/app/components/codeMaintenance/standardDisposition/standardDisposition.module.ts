@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { StandardDispositionQueryModule } from './standardDispositionQuery/standardDispositionQuery.module';
-import { StandardDispositionListModule } from './standardDispositionList/standardDispositionList.module';
+import { StandarddispositionqueryModule } from './standardDispositionQuery/standardDispositionQuery.module';
+import { StandarddispositionlistModule } from './standardDispositionList/standardDispositionList.module';
 import { StandardDispositionFormViewModule } from './standardDispositionFormView/standardDispositionFormView.module';
 import { StandardDisposition }  from './standardDisposition.component';
 import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericCodeMaintenance.module";
@@ -22,7 +21,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        StandardDispositionQueryModule, StandardDispositionListModule,
+        StandarddispositionqueryModule, StandarddispositionlistModule,
         StandardDispositionFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

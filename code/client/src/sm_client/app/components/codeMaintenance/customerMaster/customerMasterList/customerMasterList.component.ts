@@ -13,8 +13,8 @@ import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.m
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-// TODO: Fix hlog import - import $log from "hlog";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-list',
@@ -22,7 +22,8 @@ import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/gri
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -40,8 +41,8 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     lastRowCLickedId: number;
 
     constructor(customerMasterListService: CustomerMasterListService,
-                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterList", customerMasterDomain, tipSharedService);
+                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterList", customerMasterDomain, tipSharedService, router);
 
         this.customerMasterListService = customerMasterListService;
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CUSTOMER_MASTER_GRID_CONTAINER;

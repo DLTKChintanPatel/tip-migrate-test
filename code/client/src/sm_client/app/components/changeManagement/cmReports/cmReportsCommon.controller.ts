@@ -3,6 +3,7 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmReportsDomain } from "./cmReports.domain";
@@ -13,8 +14,8 @@ import { CmReportsService } from "./cmReports.service";
 export class CmReportsCommonController extends BaseComponentController {
     domain: CmReportsDomain;
     supplierRestricted: boolean;
-    constructor(name: string, private cmReportsService: CmReportsService, navigationService: NavigationService, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, cmReportsDomain, tipSharedService);
+    constructor(name: string, private cmReportsService: CmReportsService, navigationService: NavigationService, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, cmReportsDomain, tipSharedService, router);
 
         this.domain = cmReportsDomain;
         this.supplierRestricted = this.getSupplierRestrictionInformation().supplierRestricted;

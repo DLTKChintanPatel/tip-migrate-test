@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -13,6 +12,7 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import BaseComponentController from '../../../baseComponent.controller';
 import { AmObjComments } from 'src/sm_client/app/common/dataservice/domain/amObjComments.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'audit-objective-comments-list',
     templateUrl: './auditObjectiveCommentsList.html',
@@ -29,8 +29,8 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
 
     constructor(auditObjectiveCommentsListService: AuditObjectiveCommentsListService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsList", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("auditObjectiveCommentsList", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService, router);
 
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 

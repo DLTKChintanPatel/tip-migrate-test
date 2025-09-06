@@ -1,7 +1,5 @@
-// // LINT_TAG 8E2130CBBEDB3DC67CACC8B57E3EA24AE64F1B8855F9AD5880A9B741186C5C4D
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -18,7 +16,7 @@ import { RouterModule } from "@angular/router";
     CommonModule,
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
   
   ],
 })

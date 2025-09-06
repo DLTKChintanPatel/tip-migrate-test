@@ -1,12 +1,11 @@
-// LINT_TAG 22C7FAA9AD2DFBEA69B00753BE61443D35099C75D13FC39875A020220C1CA93D
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,7 +26,8 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -51,8 +51,8 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     gridHelper: GridHelper;
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
-    constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
-        super("riMaintenanceClauseCode", receivingInspectionService, riMaintenanceDomain, tipSharedService);
+    constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService, router: Router) {
+        super("riMaintenanceClauseCode", receivingInspectionService, riMaintenanceDomain, tipSharedService, router);
         this.domain = riMaintenanceDomain;
     }
     ngOnInit(): void {

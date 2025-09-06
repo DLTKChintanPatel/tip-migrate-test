@@ -1,7 +1,5 @@
-// LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import {Component,OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,8 +27,8 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     domain: InternalCustSerialNumRelDomain;
     internalcustserialnumrelservice: InternalCustSerialNumRelService;
-    constructor ( internalcustserialnumreldomain: InternalCustSerialNumRelDomain, internalcustserialnumrelservice: InternalCustSerialNumRelService, public tipSharedService: TipSharedService ) {
-        super( 'InternalCustSerialNumRel', internalcustserialnumreldomain, tipSharedService );
+    constructor ( internalcustserialnumreldomain: InternalCustSerialNumRelDomain, internalcustserialnumrelservice: InternalCustSerialNumRelService, public tipSharedService: TipSharedService, protected router: Router ) {
+        super( 'InternalCustSerialNumRel', internalcustserialnumreldomain, tipSharedService, router );
         this.domain = internalcustserialnumreldomain;
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         super.activate();

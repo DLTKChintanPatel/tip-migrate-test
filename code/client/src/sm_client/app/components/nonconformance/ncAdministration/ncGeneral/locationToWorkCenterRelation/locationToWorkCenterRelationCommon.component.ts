@@ -1,13 +1,13 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain";
+import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain";
 import { LocationToWorkCenterRelationService } from "./locationToWorkCenterRelation.service";
 
 export class LocationToWorkCenterRelationCommonController extends BaseComponentController {
     
     constructor(public name: string, public domain: LocationToWorkCenterRelationDomain, public locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     showMessageBox(msg: string, modalMode: string): Promise<string> {

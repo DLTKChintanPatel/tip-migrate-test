@@ -2,8 +2,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -73,8 +73,8 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditScheduleReportService: AuditScheduleReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditScheduleReportDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("auditScheduleReport", angularDataService, navigationService, auditScheduleReportDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("auditScheduleReport", angularDataService, navigationService, auditScheduleReportDomain, tipSharedService, router);
         
         this.auditScheduleReportService = auditScheduleReportService;
         this.angularDataService = angularDataService;

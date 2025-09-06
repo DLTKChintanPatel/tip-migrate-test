@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import {Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, ElementRef, TemplateRef} from '@angular/core';
@@ -8,7 +7,7 @@ import { SupplierStatusListService } from './supplierStatusList.service';
 import {SupplierStatusDomain, SupplierStatusDomainEventTypes} from '../supplierStatus.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -32,8 +31,8 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
 
     constructor(supplierStatusListService: SupplierStatusListService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("supplierStatusList", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierStatusList", angularDataService, navigationService, supplierStatusDomain, tipSharedService, router);
 
         this.supplierStatusListService = supplierStatusListService;
 

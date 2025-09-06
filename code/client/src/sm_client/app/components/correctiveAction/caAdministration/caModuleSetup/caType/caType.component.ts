@@ -1,8 +1,7 @@
-// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -37,9 +36,8 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     useHistory: boolean | null;
     domain: CaTypeDomain;
 
-    constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caType", caTypeService, caTypeDomain, navigationService, tipSharedService);
+    constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caType", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -146,7 +144,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         }
-        this.navigationService.goToState('app.catype.activation');
+        this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]);
     }
 
     openDeleteConfirmModal() {

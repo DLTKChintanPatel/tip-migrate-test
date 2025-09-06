@@ -1,12 +1,11 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { RiPriorityByPoLineNumberQueryModule } from './riPriorityByPoLineNumberQuery/riPriorityByPoLineNumberQuery.module';
+import { RiprioritybypolinenumberqueryModule } from './riPriorityByPoLineNumberQuery/riPriorityByPoLineNumberQuery.module';
 import { RiPriorityByPoLineNumberListModule } from './riPriorityByPoLineNumberList/riPriorityByPoLineNumberList.module';
 import { RiPriorityByPoLineNumberFormViewModule } from './riPriorityByPoLineNumberFormView/riPriorityByPoLineNumberFormView.module';
 import { RiPriorityByPoLineNumber }  from './riPriorityByPoLineNumber.component';
@@ -22,7 +21,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        RiPriorityByPoLineNumberQueryModule,
+        RiprioritybypolinenumberqueryModule,
         RiPriorityByPoLineNumberListModule,
         RiPriorityByPoLineNumberFormViewModule,
         GenericCodeMaintenanceModule,

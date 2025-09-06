@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -12,9 +13,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 export class ComplaintCodeCommonController extends BaseComponentController {
     domain: ComplaintCodeDomain;
     navigationService: NavigationService;
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, complaintCodeDomain: ComplaintCodeDomain,
-                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, complaintCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, complaintCodeDomain, tipSharedService, router);
         this.domain = complaintCodeDomain;
         // Removed UI-Router reference - replaced with NavigationService
     }
@@ -31,14 +31,14 @@ export class ComplaintCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.complaintcode.complaintcodelist');
+        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.complaintcode.complaintcodequery');
+        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.complaintcode.complaintcodeformview');
+        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodeformview']);
     }
 }

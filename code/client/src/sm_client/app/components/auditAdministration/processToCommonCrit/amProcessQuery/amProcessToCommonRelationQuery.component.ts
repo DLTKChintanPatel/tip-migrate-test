@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
@@ -6,6 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmProcessToCommonRelationQueryService } from './amProcessToCommonRelationQuery.service';
 import {AmProcessToCommonRelationDomain} from '../amProcessToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -42,8 +42,8 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(processToCommonRelationQueryService: AmProcessToCommonRelationQueryService, angularDataService: AngularDataService,
-                processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("processToCommonRelationQuery", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
+                processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("processToCommonRelationQuery", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService, router);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
         this.angularDataService = angularDataService;

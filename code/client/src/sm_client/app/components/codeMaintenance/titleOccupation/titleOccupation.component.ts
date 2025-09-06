@@ -1,7 +1,5 @@
-// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,8 +35,8 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("titleOccupation", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("titleOccupation", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
         this.domain = titleOccupationDomain;
         this.angularDataService = angularDataService;
         this.titleOccupationService = titleOccupationService;

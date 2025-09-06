@@ -1,15 +1,14 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CostWorkTypeFormViewService } from './costWorkTypeFormView.service';
 import { CostWorkTypeDomain } from '../costWorkType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
@@ -37,11 +36,10 @@ export class CostWorkTypeFormView extends BaseComponentController {
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-
     constructor(costWorkTypeFormViewService: CostWorkTypeFormViewService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService,  tipSharedService: TipSharedService) {
-        super("costWorkTypeFormView", angularDataService, navigationService, costWorkTypeDomain, tipSharedService)
+        navigationService: NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("costWorkTypeFormView", angularDataService, navigationService, costWorkTypeDomain, tipSharedService, router);
 
         this.costWorkTypeFormViewService = costWorkTypeFormViewService;
         this.domain = costWorkTypeDomain;
@@ -49,7 +47,6 @@ export class CostWorkTypeFormView extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
-
 
     validationCheck() {
         let validate = true;

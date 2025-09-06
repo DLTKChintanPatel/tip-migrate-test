@@ -1,6 +1,6 @@
-// LINT_TAG 88A8292D9DCA1D822206E56BF2AC561C650AE41F62502813034F27DB55EEB5DD
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
@@ -10,7 +10,6 @@ import { SpecificInstructionApprovalsService } from './specificInstructionApprov
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 @Component({
@@ -29,8 +28,8 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
-    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService) {
-        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService, notificationService);
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router) {
+        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService, notificationService, router);
         super.activate();
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;
         this.domain = specificInstructionDomain;
@@ -55,7 +54,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                self.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
             }
         });
         
@@ -75,7 +74,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
     }

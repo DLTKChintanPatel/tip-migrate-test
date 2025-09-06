@@ -3,6 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,7 +12,6 @@ import { getAllSortOptions, GridComponent, gridDoubleClick } from "src/sm_client
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsHistoryService } from "./ipGlobalParamsHistory.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
@@ -25,7 +25,8 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
@@ -44,8 +45,8 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;
 
-  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-    super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService);
+  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+    super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService, router);
 
     domain = domain;
     this.ipGlobalParamsHistoryService = ipGlobalParamsCriteriaService;
@@ -271,7 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.tipSharedService.navigationService.goToState( 'app.ipglobalparams.ipglobalparamsactivation' );
+        this.router.navigate([this.navigationService.getRouteForState('app.ipglobalparams.ipglobalparamsactivation')]);
     }
 }
 

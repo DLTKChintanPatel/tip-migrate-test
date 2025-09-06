@@ -1,4 +1,4 @@
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -13,9 +13,8 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     domain: ViewMonthlyResultsDomain;
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-        tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(name, angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, protected router: Router) {
+        super(name, angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, router);
         this.domain = viewMonthlyResultsDomain;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
     }
@@ -23,7 +22,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

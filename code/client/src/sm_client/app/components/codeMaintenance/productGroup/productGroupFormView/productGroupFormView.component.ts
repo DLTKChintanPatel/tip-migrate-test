@@ -1,6 +1,4 @@
-// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import { Router } from '@angular/router';import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import * as lodash from 'lodash';
 
 @Component({
@@ -33,8 +31,8 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     record: ChProductGroup;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('productGroupFormView', angularDataService, navigationService, productGroupDomain, tipSharedService);
+    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('productGroupFormView', angularDataService, navigationService, productGroupDomain, tipSharedService, router);
 
         this.productGroupFormViewService = productGroupFormViewService;
         this.domain = productGroupDomain;

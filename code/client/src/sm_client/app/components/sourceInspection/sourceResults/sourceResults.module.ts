@@ -2,7 +2,6 @@
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
@@ -14,7 +13,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { SourceResultsComponent } from "./sourceResults.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -29,8 +27,11 @@ import { SourceResultsComponent } from "./sourceResults.component";
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        SourceResultsComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 export class SourceResultsModule {}

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -13,12 +12,11 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { SmAddressModule } from "./smAddress/smAddress.module";
-import { SmCurrentRatingModule } from "./smCurrentRating/smCurrentRating.module";
 import { SmAssociatedDocumentsModule } from "./smAssociatedDocuments/smAssociatedDocuments.module";
 import { SmAssociatedSubtiersModule } from "./smAssociatedSubtiers/smAssociatedSubtiers.module";
 import { SmCommodityModule } from "./smCommodity/smCommodity.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
+import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmPartCertificationModule } from "./smPartCertification/smPartCertification.module";
 import { SmPartStatusModule } from "./smPartStatus/smPartStatus.module";
 import { SmProcessCapabilityModule } from "./smProcessCapability/smProcessCapability.module";
@@ -52,7 +50,6 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmAddressModule,
         SmReportSetupModule,
         SmSurveyResultsModule,
-        SmCurrentRatingModule,
         SmPartStatusModule,
         SmPartCertificationModule,
         SmCommodityModule,
@@ -64,7 +61,11 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
         SupplierMasterComponent
     ],
 })

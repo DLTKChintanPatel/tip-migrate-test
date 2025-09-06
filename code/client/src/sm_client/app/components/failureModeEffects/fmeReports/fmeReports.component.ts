@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -28,8 +28,8 @@ export class FmeReports extends FmeReportsCommonController implements OnInit, On
     domain: FmeReportsDomain;
     
     constructor(fmeReportsService: FmeReportsService, angularDataService: AngularDataService,
-        fmeReportsDomain: FmeReportsDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeReports", fmeReportsService, angularDataService, navigationService, fmeReportsDomain, tipSharedService);
+        fmeReportsDomain: FmeReportsDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeReports", fmeReportsService, angularDataService, navigationService, fmeReportsDomain, tipSharedService, router);
 
         this.domain = fmeReportsDomain;
     }

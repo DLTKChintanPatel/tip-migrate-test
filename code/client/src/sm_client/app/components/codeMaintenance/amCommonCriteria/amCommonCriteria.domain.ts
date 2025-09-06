@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     originalGridData: (AmCommCrit) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,16 +53,20 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -140,8 +144,8 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.critDesc = '';
        
         return {
-            "whoModified": userData.loginId,
-            "businessUnit": userData.businessUnit,
+            "whoModified": queryData.loginId,
+            "businessUnit": queryData.businessUnit,
             "attachmentGrp": 0,
             "attachmentGrpTemplate": 0,
             "amCommCritPk": 0,
@@ -186,6 +190,10 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };

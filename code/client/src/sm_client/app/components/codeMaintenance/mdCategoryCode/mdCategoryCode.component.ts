@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 716598364DE26F2692FB500AC94E6D8FD74825BAE35A65E025D31BE2EAA38600
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -32,8 +32,8 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     readOnly: boolean;
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("mdCategoryCode", mdCategoryCodeService,angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdCategoryCode", mdCategoryCodeService,angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;

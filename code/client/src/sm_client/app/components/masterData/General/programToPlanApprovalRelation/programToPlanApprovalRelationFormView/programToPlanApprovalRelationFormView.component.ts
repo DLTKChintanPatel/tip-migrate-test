@@ -2,12 +2,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 // MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -65,8 +64,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationFormView", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToPlanApprovalRelationFormView", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;

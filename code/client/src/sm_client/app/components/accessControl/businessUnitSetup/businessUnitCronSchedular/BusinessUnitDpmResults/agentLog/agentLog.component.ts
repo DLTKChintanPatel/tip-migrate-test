@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -12,7 +13,6 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitDpmResultsDomain } from "../businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "../businessUnitDpmResults.service";
 import { AgentLogService } from "./agentLog.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -35,7 +35,8 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AgentLogComponent extends BusinessUnitDpmResultsCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -51,8 +52,8 @@ export class AgentLogComponent extends BusinessUnitDpmResultsCommonController im
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitDpmResultsService: BusinessUnitDpmResultsService,
-    public domain: BusinessUnitDpmResultsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitDpmResultsService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitDpmResultsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitDpmResultsService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

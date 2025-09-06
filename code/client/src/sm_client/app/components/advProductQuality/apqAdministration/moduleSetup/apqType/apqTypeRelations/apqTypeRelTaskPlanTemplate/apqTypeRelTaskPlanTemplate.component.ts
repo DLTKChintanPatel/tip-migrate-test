@@ -1,6 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,6 +18,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
@@ -54,8 +53,8 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     @ViewChild(TaskPlanTemplateFindFormComponent) taskPlanTemplateFindForm: TaskPlanTemplateFindFormComponent;
 
     constructor(relationService: ApqTypeRelTaskPlanTemplateService, tempEmptyParentDomain: ApqTypeDomain,
-        tempEmptyParentService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, navigationService, tipSharedService);
+        tempEmptyParentService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;
     }

@@ -1,10 +1,9 @@
-// LINT_TAG A1E5E4B442CD42DABECC1FDC61282701A76944AB3F1647F4FC73B1906A44FA2
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProgramCodeDomain} from "../programCode.domain";
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -40,8 +40,8 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     programCodeGridHelper: GridHelper;
     programCodeGridDataSource: TipGridDataSource<any>;
     constructor(programCodeListService : ProgramCodeListService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeList", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("programCodeList", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.programCodeListService = programCodeListService;
         this.domain = programCodeDomain;
 

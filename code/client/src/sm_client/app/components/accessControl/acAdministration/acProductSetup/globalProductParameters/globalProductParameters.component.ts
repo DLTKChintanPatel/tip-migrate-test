@@ -13,6 +13,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'global-product-parameters',
     templateUrl: './globalProductParameters.html',
@@ -34,8 +35,8 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParameters", globalProductParametersDomain, tipSharedService);
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParameters", globalProductParametersDomain, tipSharedService, router);
 
         this.domain = globalProductParametersDomain;
         this.globalProductParametersService = globalProductParametersService;

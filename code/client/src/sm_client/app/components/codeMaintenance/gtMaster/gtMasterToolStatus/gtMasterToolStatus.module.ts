@@ -37,5 +37,4 @@ import { AssetCriticalityFindFormModule } from 'src/sm_client/app/components/com
     ],
 })
 
-class GtMasterToolStatusModule {};
-export { GtMasterToolStatusModule };
+export class GtMasterToolStatusModule {}

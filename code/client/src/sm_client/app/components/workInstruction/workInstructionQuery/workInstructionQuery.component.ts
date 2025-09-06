@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -47,7 +47,8 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule,
+        TipDateFieldModule,
+        FormsModule,
         DxCheckBoxModule,
         WorkOrderFindFormComponent,
         PartNumberFindFormComponent,
@@ -183,8 +184,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super('workinstructionquery', workInstructionDomain, tipSharedService);
+    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
+        super('workinstructionquery', workInstructionDomain, tipSharedService, router);
 
     }
 

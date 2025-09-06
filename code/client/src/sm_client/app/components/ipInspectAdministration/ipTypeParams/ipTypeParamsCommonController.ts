@@ -1,7 +1,6 @@
-// LINT_TAG 36E175A8828B37D82C7DCA177746BBCB7A3A9BE40417972E2CB41EB9CED6384E
+import { Router } from '@angular/router';
 'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -21,9 +20,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipTypeParamsDomain, tipSharedService);
+    constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -96,7 +94,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParmas;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false;
                     } else {

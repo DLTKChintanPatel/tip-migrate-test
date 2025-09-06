@@ -1,6 +1,4 @@
-// LINT_TAG 62203D173E72729D89CC25AF2A1BAB56CB6D5901A19CFE5074252ADC67FE5512
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +15,7 @@ import { TitleOccupationCommonController } from '../titleOccupationCommon.contro
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'defect-code-form-view',
     templateUrl: './titleOccupationDetails.html',
@@ -44,9 +42,9 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
 
     constructor(titleOccupationDetailsService: TitleOccupationDetailsService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, titleOccupationService: TitleOccupationService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("titleOccupationDetails", angularDataService, navigationService, titleOccupationDomain, tipSharedService)
+        super("titleOccupationDetails", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
         
         this.titleOccupationDetailsService = titleOccupationDetailsService;
         this.titleOccupationService = titleOccupationService;

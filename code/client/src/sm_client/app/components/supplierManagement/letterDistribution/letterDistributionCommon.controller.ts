@@ -1,6 +1,6 @@
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { Router } from '@angular/router';import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { LetterDistributionDomain } from './letterDistribution.domain';
 import { LetterDistributionService } from './letterDistribution.svc';
 import { SrVendorLetter } from 'src/sm_client/app/common/dataservice/domain/srVendorLetter.model';
@@ -12,8 +12,8 @@ export class LetterDistributionCommonController extends BaseComponentController 
     letterDistributionService: LetterDistributionService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, letterDistributionDomain, tipSharedService);
+    constructor(name: string, letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, letterDistributionDomain, tipSharedService, router);
         this.domain = letterDistributionDomain;
         this.letterDistributionService = letterDistributionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

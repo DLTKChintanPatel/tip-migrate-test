@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SfeDashboardDomain } from "./sfeDashboard.domain";
 import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -34,7 +34,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -116,9 +117,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.operatorAssignLoginIdFindForm.componentSetter(e);
     }
 
-    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain,
-                tipSharedService: TipSharedService) {
-        super("sfeDashboard", angularDataService, tipSharedService.navigationService, sfeDashboardDomain, tipSharedService);
+    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sfeDashboard", angularDataService, tipSharedService.navigationService, sfeDashboardDomain, tipSharedService, router);
         
         this.sfeDashboardService = sfeDashboardService;
         this.angularDataService = angularDataService;
@@ -727,7 +727,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.navigationService.goToState(navigateToState, { "data": { "params": params } } );
+            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: { "data": { "params": params } } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

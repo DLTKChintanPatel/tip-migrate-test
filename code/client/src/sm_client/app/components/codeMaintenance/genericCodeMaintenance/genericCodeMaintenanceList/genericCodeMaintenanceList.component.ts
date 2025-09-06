@@ -1,9 +1,9 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {GridComponent, TipGridDxTemplates} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -22,7 +22,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
@@ -36,8 +37,8 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("genericList", angularDataService, navigationService, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("genericList", angularDataService, navigationService, tipSharedService, router);
 
         this.angularDataService = angularDataService;
     }

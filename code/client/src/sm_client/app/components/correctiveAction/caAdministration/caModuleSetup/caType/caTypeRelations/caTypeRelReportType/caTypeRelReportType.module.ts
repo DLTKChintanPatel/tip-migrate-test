@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -12,8 +11,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeRelReportType } from './caTypeRelReportType.component';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -21,15 +18,11 @@ import { CaTypeRelReportType } from './caTypeRelReportType.component';
         DevExtremeModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        CaTypeRelReportType
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeRelReportTypeModule { }
-
-export { CaTypeRelReportTypeModule };
+export class CatyperelreporttypeModule {}

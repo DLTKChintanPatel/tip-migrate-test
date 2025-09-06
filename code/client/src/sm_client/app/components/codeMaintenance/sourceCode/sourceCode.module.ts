@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { SourceCodeQueryModule } from './sourceCodeQuery/sourceCodeQuery.module';
-import { SourceCodeListModule } from './sourceCodeList/sourceCodeList.module';
+import { SourcecodequeryModule } from './sourceCodeQuery/sourceCodeQuery.module';
+import { SourcecodelistModule } from './sourceCodeList/sourceCodeList.module';
 import { SourceCodeFormViewModule } from './sourceCodeFormView/sourceCodeFormView.module';
 import { SourceCode }  from './sourceCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -25,7 +24,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        SourceCodeQueryModule, SourceCodeListModule,
+        SourcecodequeryModule, SourcecodelistModule,
         SourceCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule

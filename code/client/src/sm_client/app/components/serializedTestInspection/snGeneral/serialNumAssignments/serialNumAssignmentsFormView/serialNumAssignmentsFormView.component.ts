@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -87,8 +88,8 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
     }
 
     constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsFormViewService: SerialNumAssignmentsFormViewService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super("serialNumAssignmentsFormView", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("serialNumAssignmentsFormView", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
         
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME;

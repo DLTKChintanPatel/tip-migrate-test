@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +10,6 @@ import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'ri-common-criteria',
@@ -28,9 +27,8 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 	isCritCreated: boolean;
 	displayToleranceWarning: boolean;
 	
-    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService);
+    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
+		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -152,7 +150,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.domain.isReactivatingRecord = false;
-        this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
+        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')], { queryParams: {} });
     }
 
     deleteWarning(): void {

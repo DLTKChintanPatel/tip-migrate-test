@@ -1,10 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
+import { Router } from '@angular/router';import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
 import {TmSkillClassificationDomain} from '../tmSkillClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -29,8 +28,8 @@ export class TmSkillClassificationQuery extends BaseComponentController {
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, angularDataService: AngularDataService, 
-        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService) {
-        super("tmSkillClassificationQuery", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
+        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("tmSkillClassificationQuery", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService, router);
         
         this.tmSkillClassificationQueryService = tmSkillClassificationQueryService;
         this.angularDataService = angularDataService;

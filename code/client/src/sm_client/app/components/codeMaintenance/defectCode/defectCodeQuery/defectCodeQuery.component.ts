@@ -1,6 +1,4 @@
-// LINT_TAG B4F528567738F48E5A0EE356B20DF5856AA42E38A3C86263FDC03A476767E967
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -8,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -21,7 +20,8 @@ import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservi
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],  })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
@@ -33,8 +33,8 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService, router);
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;

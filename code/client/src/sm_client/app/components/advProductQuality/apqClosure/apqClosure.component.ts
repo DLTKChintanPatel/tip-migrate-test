@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
@@ -76,8 +75,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqClosure', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
+        super( 'apqClosure', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

@@ -3,6 +3,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -15,7 +16,6 @@ import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipA
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
@@ -160,11 +160,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService,
-		public nonconformanceService: NonconformanceService,
-		private ncTaskPlanService: NcTaskPlanService) {
-		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, router: Router) {
+        super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService, router);
 
             this.thisContext = this;
 	}
@@ -673,7 +670,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let dataList: NcTaskPlanExtended[] = []
+                let dataList: NcTaskPlanExtended[] = [];
                 for (let i = 0; i < result.taskPlanData.length; i++) {
                     let taskPlan: NcTaskPlanExtended =  result.taskPlanData[i];
                     taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
@@ -789,7 +786,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.tipSharedService.navigationService.goToState(this.fromState, params);
+                    this.router.navigate([this.navigationService.getRouteForState(this.fromState)], { queryParams: params });
                 }
             }
 
@@ -799,7 +796,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.tipSharedService.navigationService.goToState(this.fromState);
+            this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
         });
     }
 

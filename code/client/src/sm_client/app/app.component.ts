@@ -1,5 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
-'use strict';
 // TODO: Migration - Replace hlog with Angular console logging
 // TODO: Fix hlog declaration removed
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
@@ -13,6 +11,7 @@ import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicCompo
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 // MIGRATION: UI-Router replaced with NavigationService bridge
 import { NavigationService } from './services/navigation.service';
+import { Router } from '@angular/router';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
 import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
@@ -252,11 +251,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, 
-            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef){
+    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router){
         // MIGRATION: Temporarily comment out super call - will fix BaseComponentController separately
         // super("app", olddataService, navigationService, appDomain, tipSharedService);
-        super("app", olddataService, null, appDomain, tipSharedService);
+        super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
@@ -399,7 +397,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.navigationService.goToState("app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery")
+            this.router.navigate([this.navigationService.getRouteForState('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')])
         } else {
             this.waitForUserData();
         }
@@ -706,8 +704,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 }
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
-                this.navigationService.goToState("app.dashboard");
-                // this.navigationService.goToState('app.dashboard',{}, { reload: 'app.dashboard' });
+                this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+                // this.router.navigate([this.navigationService.getRouteForState(app.dashboard)], { queryParams: {}, { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -731,7 +729,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
         hideModal('#warnEmptySerials');
         this.angularDataService.getUser().getUserData().serials = [];
-        this.navigationService.goToState('app.wostatus');
+        this.router.navigate([this.navigationService.getRouteForState('app.wostatus')]);
     }
 
     warningNo () {
@@ -865,7 +863,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
-            this.navigationService.goToState('app.wostatus', {}, { "reload": 'app.wostatus' });
+            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
             hideModal("#selectSerials");
             $('#woStatus').addClass('active');
             $('#dashboard').removeClass('active');
@@ -1012,7 +1010,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
-                        this.navigationService.goToState(navigateToState, navigateWithStateParams);
+                        this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: navigateWithStateParams });
                     } else {
                         let workFlowTab = this.userData.moduleId;
                         let sfeLoadUrl = null;
@@ -1140,7 +1138,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
-        this.navigationService.goToState("app.dashboard");
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
     }
 
     switchApplication(fromFavorite?: boolean) {
@@ -1232,7 +1230,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
-                this.navigationService.goToState("app.transfer", {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' });
+                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, skipLocationChange: false }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
             }
         });
@@ -1456,9 +1454,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         let url = new URL(originalUrl);
         if (!isNullOrEmptyString(url.searchParams.toString())) {
-            this.navigationService.goToState("app.transfer", getJsonObjFromUrl(url.searchParams.toString()));
+            this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: getJsonObjFromUrl(url.searchParams.toString()) });
         } else {
-            this.navigationService.goToState("app.transfer")
+            this.router.navigate([this.navigationService.getRouteForState('app.transfer')])
         }
     }
 
@@ -1736,7 +1734,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 (clickedItem.moduleAccess == "GTfrmCheckOut" && (this.getMenuAccessMatch('GTfrmCheckOutCustomer233') != 'N' || this.getMenuAccessMatch('GTfrmCheckOutEmp233') != 'N' || this.getMenuAccessMatch('GTfrmCheckOutSupplier233') != 'N' || this.getMenuAccessMatch('GTfrmTransferOutEmp233') ))) {
                 console.log("You have permission to launch the selected link!");
                 let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
-                this.selectedFavorite.accessType = accessType
+                this.selectedFavorite.accessType = accessType;
                 if((this.userData.moduleId !== clickedItem.moduleName) && (this.userData.moduleId === "SFE" || clickedItem.moduleName === "SFE")) {
                     this.switchApplication(true);
                 } else {
@@ -2046,7 +2044,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
-                this.navigationService.goToState(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule });
+                this.router.navigate([this.navigationService.getRouteForState(getActiveMenuObj.singleActiveMenupath)], { queryParams: { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule } });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
@@ -6351,7 +6349,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     navigateTo(stateUri, accessType) {
-        this.navigationService.goToState(stateUri, { "accessType": accessType });
+        this.router.navigate([this.navigationService.getRouteForState(stateUri)], { queryParams: { "accessType": accessType } });
     }
 
     navigateToMenuItem(menuItem) {
@@ -6360,7 +6358,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 "accessType": menuItem.accessType,
                 "module": menuItem.module
             };
-            this.navigationService.goToState(menuItem.url, params);
+            this.router.navigate([this.navigationService.getRouteForState(menuItem.url)], { queryParams: params });
         }
     }
 
@@ -6449,12 +6447,12 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtPwadmin(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate([this.navigationService.getRouteForState('error')], { queryParams: { "data": data.message } });
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
                 if(this.firstUpdatePwAdminForGt && !noSelect) {
-                    this.navigationService.goToState('app.dashboard');
+                    this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
                 }
                 this.firstUpdatePwAdminForGt = true;
             }
@@ -6469,7 +6467,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtMenuItemAccess(request)
             .subscribe(data => {
                 if (data?.message) {
-                    this.navigationService.goToState('error', { "data": data?.message });
+                    this.router.navigate([this.navigationService.getRouteForState('error')], { queryParams: { "data": data?.message } });
                 } else {
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;

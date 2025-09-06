@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { FederalSupplyCodeQueryModule } from './federalSupplyCodeQuery/federalSupplyCodeQuery.module';
-import { FederalSupplyCodeListModule } from './federalSupplyCodeList/federalSupplyCodeList.module';
+import { FederalsupplycodequeryModule } from './federalSupplyCodeQuery/federalSupplyCodeQuery.module';
+import { FederalsupplycodelistModule } from './federalSupplyCodeList/federalSupplyCodeList.module';
 import { FederalSupplyCodeFormViewModule } from './federalSupplyCodeFormView/federalSupplyCodeFormView.module';
 import { FederalSupplyCode }  from './federalSupplyCode.component';
 import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericCodeMaintenance.module";
@@ -22,7 +21,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        FederalSupplyCodeQueryModule, FederalSupplyCodeListModule,
+        FederalsupplycodequeryModule, FederalsupplycodelistModule,
         FederalSupplyCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

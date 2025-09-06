@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CharManagementQueryService } from './charManagementQuery.service';
 import {CharManagementDomain} from '../charManagement.domain';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
@@ -36,8 +36,8 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     queryDropDown: QueryDropDownType;
 
     constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementQuery", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementQuery", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
         
         this.charManagementQueryService = charManagementQueryService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {SampleMethodService} from './sampleMethod.service';
+import { Router } from '@angular/router';import {SampleMethodService} from './sampleMethod.service';
 import {SampleMethodDomain} from './sampleMethod.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -36,8 +35,8 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
 
     constructor(sampleMethodService: SampleMethodService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("sampleMethod", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sampleMethod", angularDataService, navigationService, sampleMethodDomain, tipSharedService, router);
 
         this.domain = sampleMethodDomain;
         this.angularDataService = angularDataService;

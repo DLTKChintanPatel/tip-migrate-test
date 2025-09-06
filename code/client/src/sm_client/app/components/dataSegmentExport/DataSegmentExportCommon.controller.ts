@@ -1,12 +1,12 @@
 import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DataSegmentExportDTOExtendedType, DataSegmentExportDomain } from "./dataSegmentExport.domain";
+import { Router } from '@angular/router';import { DataSegmentExportDTOExtendedType, DataSegmentExportDomain } from "./dataSegmentExport.domain";
 import { DataSegmentExportService } from "./dataSegmentExport.service";
 
 export class DataSegmentExportCommonController extends BaseComponentController {
     constructor(public name: string, public domain: DataSegmentExportDomain, 
-        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     prevRecord() {

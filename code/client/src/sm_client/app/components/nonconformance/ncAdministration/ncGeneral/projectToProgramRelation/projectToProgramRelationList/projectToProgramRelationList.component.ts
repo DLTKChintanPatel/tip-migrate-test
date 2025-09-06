@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToProgramRelationListService } from './projectToProgramRelationList.service';
 import {ProjectToProgramRelationDomain, ProjectToProgramRelationDomainEventTypes} from '../projectToProgramRelation.domain';
@@ -34,8 +34,8 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
 
     constructor(projectToProgramRelationListService: ProjectToProgramRelationListService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, projectToProgramRelationService : ProjectToProgramRelationService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService, router);
 
         this.projectToProgramRelationListService = projectToProgramRelationListService;
 

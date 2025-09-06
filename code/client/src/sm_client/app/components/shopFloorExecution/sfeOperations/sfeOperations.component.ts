@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { Router } from '@angular/router';import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -27,8 +27,8 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     @ViewChild("sfeOperationGrid") sfeOperationsDataGrid: GridComponent;
 
     constructor(public sfeOperationsService: SfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
+        public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
+        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
     ngOnInit(): void {
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();

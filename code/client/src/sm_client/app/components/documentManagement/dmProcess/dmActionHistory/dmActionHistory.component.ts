@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -8,6 +7,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -61,9 +61,8 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor (private dmActionHistoryService: DmActionHistoryService, tipSharedService: TipSharedService,
-        domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
-        super( 'dmActionHistory', domain, tipSharedService, dmProcessService, notificationService);
+    constructor(private dmActionHistoryService: DmActionHistoryService, tipSharedService: TipSharedService, domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService, protected router: Router) {
+        super('dmActionHistory', domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -92,7 +91,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
-            this.navigationService.goToState( this.tipSharedService.stateInfoService.getPreviousState() ); 
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]); 
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
@@ -101,11 +100,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 } );
             }
            this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
             });
         }
        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
     }
 
@@ -126,7 +125,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             }
             this.loadData();
         } else {
-            this.navigationService.goToState(this.tipSharedService.stateInfoService.getPreviousState());
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]);
         }
         this.setEditorConfig();
     }
@@ -232,7 +231,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.currentActionHistoryComments = data.text;
                 }
@@ -290,7 +289,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

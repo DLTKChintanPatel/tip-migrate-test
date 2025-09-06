@@ -1,4 +1,3 @@
-// LINT_TAG E430E4B426973E380E4C57F1ED6D8D08DF469BD9FA25E323B43E41E13A3122F2
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
@@ -29,7 +28,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     currentRecordIndex: number;
     defaultAll: string;
     businessUnit: string;
-    userData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
+    userData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string; businessUnit: string};
     mapSource: DataSource;
     
     constructor () {
@@ -47,6 +46,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
             "toolOptions": "E",
+            "businessUnit": null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -74,7 +74,8 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
             "itemNumber": null,
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
-            "toolOptions": "E"
+            "toolOptions": "E",
+            "businessUnit": null
         };
         this.recordEdited = false;
         this.newRecord = false;

@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,6 +7,7 @@ import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -33,8 +33,8 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
 
     constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService, router);
 
         this.apqEscalationListService = apqEscalationListService;
 

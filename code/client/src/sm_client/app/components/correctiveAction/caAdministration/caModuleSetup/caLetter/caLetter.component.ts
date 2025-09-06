@@ -3,9 +3,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,7 +26,8 @@ interface CaLetterRecordType extends CaLetterDTO {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule
     ],    
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
@@ -44,8 +44,8 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
   
   constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
-    navigationService : NavigationService, tipSharedService: TipSharedService) {
-    super("caLetter", angularDataService, navigationService, null, tipSharedService);
+    navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+    super("caLetter", angularDataService, navigationService, null, tipSharedService, router);
     this.isScreenReadOnly =  !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E');        
     this.currentSelectedRecordIndex = 0;
   }

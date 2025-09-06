@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -11,8 +12,8 @@ export class BinLocationCommonController extends BaseComponentController {
 
     domain: BinLocationDomain
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, binLocationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         this.domain = binLocationDomain;
     }
 
@@ -68,15 +69,15 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationlist');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationquery');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationformview');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationformview']);
     }
 
 }

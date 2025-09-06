@@ -1,11 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetFamilyQueryService } from './assetFamilyQuery.service';
 import {AssetFamilyDomain} from '../assetFamily.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -34,8 +33,8 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetFamilyQueryService: AssetFamilyQueryService, angularDataService: AngularDataService, 
-        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetFamilyQuery", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
+        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetFamilyQuery", angularDataService, navigationService, assetFamilyDomain, tipSharedService, router);
         
         this.assetFamilyQueryService = assetFamilyQueryService;
         this.angularDataService = angularDataService;

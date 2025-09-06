@@ -1,8 +1,7 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -40,7 +39,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -81,8 +81,8 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     constructor(relationService: ApqLoginIdRelationService, ApprovalGroupDomain: ApprovalGroupDomain,
-        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("apqLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService);
+        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("apqLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "APQ";

@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import BaseComponentController from '../baseComponent.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
@@ -47,9 +47,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     purchasingDetailsConfig:TipGridConfig<any>;
     RIPurchasingDetailsGridContainer:string;
    
-    constructor(name, public receivingInspectionService: ReceivingMaintenanceService,
-        public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMaintenanceDomain, tipSharedService);
+    constructor(name, public receivingInspectionService: ReceivingMaintenanceService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMaintenanceDomain, tipSharedService, router);
         this.domain= riMaintenanceDomain;
         this.riMaintenanceService= receivingInspectionService;
         this.currentKeyDataResults =  [];
@@ -476,7 +475,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', { "focusId": id });
+            this.router.navigate(['app.rimaintenance.rimaintenanceidentification'], { queryParams: { "focusId": id } });
         }
     }
 
@@ -486,7 +485,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenancedatedetail', { "focusId": id });
+            this.router.navigate(['app.rimaintenance.rimaintenancedatedetail'], { queryParams: { "focusId": id } });
         }
     }
 
@@ -667,7 +666,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.rimaintenance.rimaintenancecriteria") {
                         this.domain.dispatchEvent('RELOAD_CRITERIA_TAB');
                     } else {
-                        this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenancecriteria');
+                        this.router.navigate(['app.rimaintenance.rimaintenancecriteria']);
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;

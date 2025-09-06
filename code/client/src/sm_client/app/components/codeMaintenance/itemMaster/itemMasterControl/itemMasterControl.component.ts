@@ -1,4 +1,5 @@
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,6 @@ import {ItemMasterControlService} from "./itemMasterControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterHoldRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterHoldRequestDTO.model";
 import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
@@ -95,8 +95,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         this.auditTrailInfoDrillDown.componentSetter(e);
     }
 
-    constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterControl", itemMasterDomain, tipSharedService);
+    constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterControl", itemMasterDomain, tipSharedService, router);
         this.domain = itemMasterDomain;
         this.itemMasterControlService = itemMasterControlService;
     }

@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -34,8 +34,8 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(caTaskPlanTemplateListService: CaTaskPlanTemplateListService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateList", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caTaskPlanTemplateList", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
         this.caTaskPlanTemplateListService = caTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

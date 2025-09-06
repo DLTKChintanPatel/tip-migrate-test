@@ -1,10 +1,9 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RskType } from "src/sm_client/app/common/dataservice/domain/rskType.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -107,9 +106,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     @ViewChild(RskSubscriptionComponent) set cmSubscriptionComponentInit(element: RskSubscriptionComponent) {
         this.rskSubscriptionComponent.componentSetter(element);
     }
-    constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
+    constructor(public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, router: Router) {
+            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService, router);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }
@@ -357,7 +355,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.navigationService.goToState("app.riskmanagement.rsklist");
+                    this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
                 }
             }
         });
@@ -376,7 +374,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.navigationService.goToState('app.riskmanagement.rsklist');
+                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
             }
         });
     }

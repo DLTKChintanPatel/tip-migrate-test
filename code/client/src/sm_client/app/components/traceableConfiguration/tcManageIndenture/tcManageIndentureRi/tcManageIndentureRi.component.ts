@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,7 +19,8 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
@@ -33,8 +35,8 @@ export class TcManageIndentureRiComponent extends TcManageIndentureCommmonContro
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureRiService : TcManageIndentureRiService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureRi", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureRi", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureRiService = tcManageIndentureRiService;
         this.domain = traceableConfigurationDomain;

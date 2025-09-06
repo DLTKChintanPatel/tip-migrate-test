@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, resolveForwardRef, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import {ContractToProgramRelationService} from './contractToProgramRelation.service';
@@ -34,8 +34,8 @@ export class ContractToProgramRelation extends ContractToProgramRelationCommonCo
 
     constructor(contractToProgramRelationService: ContractToProgramRelationService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("contractToProgramRelation", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("contractToProgramRelation", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService, router);
 
         this.domain = contractToProgramRelationDomain;
         this.angularDataService = angularDataService;

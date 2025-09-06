@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import {TmJobToSkillService} from './tmJobToSkill.service';
+import { Router } from '@angular/router';import {TmJobToSkillService} from './tmJobToSkill.service';
 import {TmJobToSkillDomain} from './tmJobToSkill.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -32,8 +31,8 @@ export class TmJobToSkill extends BaseComponentController implements OnInit, OnD
 
     constructor(tmJobToSkillService: TmJobToSkillService,
         tmJobToSkillDomain: TmJobToSkillDomain,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmJobToSkill", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobToSkill", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService, router);
 
         this.domain = tmJobToSkillDomain;
         this.angularDataService = tipSharedService.angularDataService;

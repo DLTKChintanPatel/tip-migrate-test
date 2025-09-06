@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -40,8 +40,8 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
     }
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
-        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService) {
-        super("snParamsTraceableConfigDetails", domain, tipSharedService, snParamsService);
+        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService, router: Router) {
+        super("snParamsTraceableConfigDetails", domain, tipSharedService, snParamsService, router);
 	}
 
 	ngOnInit(): void {

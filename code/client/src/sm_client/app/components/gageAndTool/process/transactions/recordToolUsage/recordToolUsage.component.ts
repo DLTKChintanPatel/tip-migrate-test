@@ -1,10 +1,9 @@
-// LINT_TAG 6C4699CC0E4F1CF65AC3F90F97BA3BCB1D2BB411402318D6A851F4B243628794
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -69,8 +68,8 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     @ViewChild(GridComponent) recordToolUsageDataGrid: GridComponent;
 
     constructor(recordToolUsageService: RecordToolUsageService, angularDataService: AngularDataService, recordToolUsageDomain: RecordToolUsageDomain, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("recordToolUsage", angularDataService, navigationService, recordToolUsageDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("recordToolUsage", angularDataService, navigationService, recordToolUsageDomain, tipSharedService, router);
         this.domain = recordToolUsageDomain;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;

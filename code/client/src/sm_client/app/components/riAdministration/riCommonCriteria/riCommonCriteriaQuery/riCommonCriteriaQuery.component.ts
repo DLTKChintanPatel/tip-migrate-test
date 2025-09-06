@@ -4,6 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -57,8 +58,8 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
     }
 	
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService);
+		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
+		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService, router);
 
     }
 

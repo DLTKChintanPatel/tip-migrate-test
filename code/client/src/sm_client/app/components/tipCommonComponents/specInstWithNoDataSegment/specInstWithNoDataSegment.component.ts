@@ -2,7 +2,7 @@ import { Component, Input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../baseComponent.controller";
+import { Router } from '@angular/router';import BaseComponentController from "../../baseComponent.controller";
 import { SafeHtml } from "@angular/platform-browser";
 
 @Component({
@@ -17,8 +17,8 @@ import { SafeHtml } from "@angular/platform-browser";
 export class SpecInstWithNoDataSegmentComponent extends BaseComponentController {
     @Input() innerHtmlContent: string | SafeHtml;
     
-    constructor(public tipSharedService: TipSharedService) {
-        super("specInstWithNoDataSegment", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(public tipSharedService: TipSharedService, router: Router) {
+        super("specInstWithNoDataSegment", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
 }// Missing CommonModule export

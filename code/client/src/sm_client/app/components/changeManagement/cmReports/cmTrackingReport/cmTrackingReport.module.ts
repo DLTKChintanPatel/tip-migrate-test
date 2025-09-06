@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
@@ -25,7 +24,6 @@ import {ProductGroupFindFormModule} from "src/sm_client/app/components/common/fi
 import {ReassigneeFindFormModule} from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import {TipDownloadFileModule} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import {FormsModule} from "@angular/forms";
-import {BrowserModule} from "@angular/platform-browser";
 import {TipDateFieldModule} from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
@@ -34,7 +32,6 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

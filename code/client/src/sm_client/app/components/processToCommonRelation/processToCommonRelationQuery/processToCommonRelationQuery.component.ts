@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToCommonRelationQueryService } from './processToCommonRelationQuery.service';
 import {ProcessToCommonRelationDomain} from '../processToCommonRelation.domain';
@@ -30,8 +30,8 @@ export class ProcessToCommonRelationQuery extends BaseComponentController {
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
         processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService,
-        messageDialogBoxService: MessageDialogBoxService) {
-        super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService, router);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;

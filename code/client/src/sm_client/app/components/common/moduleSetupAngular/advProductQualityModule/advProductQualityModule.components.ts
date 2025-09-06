@@ -1,4 +1,3 @@
-// LINT_TAG 64B41671974DAF706FB80502E00C85035CB222C17F7816321CC949F69321CF6B
 'use strict';
 
 import { Component, Input } from "@angular/core";

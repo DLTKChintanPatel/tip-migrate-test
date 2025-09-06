@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,7 +7,7 @@ import { ChPersonOrApprovalGroupListService } from './chPersonOrApprovalGroupLis
 import {ChPersonOrApprovalGroupDomain, ChPersonOrApprovalGroupDomainEventTypes, RecordType} from '../chPersonOrApprovalGroup.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -33,8 +32,8 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
 
     constructor(chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService, angularDataService: AngularDataService,
         chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupList", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chPersonOrApprovalGroupList", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService, router);
 
         this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
 

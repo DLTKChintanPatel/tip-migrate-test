@@ -1,6 +1,5 @@
 import {FormsModule} from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -14,6 +13,4 @@ import {GlobalProductParametersActivationComponent} from './globalProductParamet
 import {CommonModule} from "@angular/common";
 import {LoginIdFindFormModule} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
-
 

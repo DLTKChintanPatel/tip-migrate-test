@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -46,10 +47,10 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     hasSecGroups: boolean;
     warningMessage: string;
 
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
-        super('savequery', angularDataService, null, null, null);
-		this.findFormData = {}
+        super('savequery', angularDataService, null, null, null, router);
+		this.findFormData = {};
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;

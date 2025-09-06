@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { NcEscalationListService } from './ncEscalationList.service';
 import {NcEscalationDomain, NcEscalationDomainEventTypes} from '../ncEscalation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -29,8 +29,8 @@ export class NcEscalationList extends BaseComponentController implements OnInit,
 
     constructor(ncEscalationListService: NcEscalationListService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncEscalationList", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncEscalationList", angularDataService, navigationService, ncEscalationDomain, tipSharedService, router);
 
         this.ncEscalationListService = ncEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_ESCALATION_GRID_CONTAINER;

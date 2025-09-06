@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 // MIGRATION: UI-Router removed
@@ -10,15 +11,15 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 export class GageRRCommonController extends BaseComponentController {
     domain: GageRRDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, gageRRDomain: GageRRDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, gageRRDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, gageRRDomain: GageRRDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.domain = gageRRDomain;
     }
 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

@@ -1,8 +1,7 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {
+import { Router } from '@angular/router';import {
     ExtdActiveWorkOrderResponseDTO,
     ExtdAddMaterialAllocationToGridResponseDTO,
     ExtdGetMaterialAllocationListResponseDTO,
@@ -140,8 +139,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
-        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }

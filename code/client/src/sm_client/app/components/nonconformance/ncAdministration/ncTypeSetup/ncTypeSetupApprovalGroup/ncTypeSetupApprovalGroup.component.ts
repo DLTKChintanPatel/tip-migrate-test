@@ -1,13 +1,11 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { Router } from '@angular/router';import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeSetupApprovalGroupService } from './ncTypeSetupApprovalGroup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -35,7 +33,8 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         ReassigneeFindFormComponent,
         GridComponent,
         FormsModule,
-        TipTwoPaneFormComponent
+        TipTwoPaneFormComponent,
+        LocationFindFormComponent
     ],    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -70,8 +69,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     mapSource: DataSource;
 
     constructor(relationService: NcTypeSetupApprovalGroupService, nctypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = nctypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

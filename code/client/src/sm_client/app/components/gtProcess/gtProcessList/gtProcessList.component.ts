@@ -1,9 +1,9 @@
-// LINT_TAG C64DAFD216DCEC47A8C2E92EB91732C6BAE4494C24E503281668A24E4ADB60B3
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtProcessListService } from "./gtProcessList.service";
 import { GtProcessDomain } from "../gtProcess.domain";
@@ -65,8 +65,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     lastRowCLickedId: number;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
-        public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super("gtProcessList", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, domain, notificationService);
+        public domain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router) {
+        super("gtProcessList", angularDataService, navigationService, tipSharedService, gtProcessService, domain, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -187,7 +187,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         return this.gtProcessListService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};

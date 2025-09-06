@@ -1,6 +1,4 @@
-// LINT_TAG DAA847FEFC1E93C295313B5C8B032EB879124AE2C41BA43725FFB4FC278C7137
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -13,6 +11,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {ExportClassificationQueryService} from "./exportClassificationQuery.service";
 import {AcExportClassificationRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'export-classification-query',
@@ -20,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -32,8 +32,8 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     navigationService: NavigationService;
     vari: any[];
     constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationQuery", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("exportClassificationQuery", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
         this.exportClassificationQueryService = exportClassificationQueryService;
         this.domain = exportClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;

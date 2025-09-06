@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
@@ -24,9 +25,9 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
 
     constructor(private businessUnitDeltekInterfaceService: BusinessUnitDeltekInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitDeltekInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitDeltekInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
     ngOnInit(): void {
        super.onInit();
@@ -39,10 +40,6 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
            this.loadData();
        } );
-
-    //    this.subscribeToEventQueueService(this.domain,'$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-    //        this.changeState(event);
-    //    }); // to do
 
        this.dispOptions = [
            {

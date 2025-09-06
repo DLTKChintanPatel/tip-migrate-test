@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,8 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule
     ],})
 export class Bodytext extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
@@ -22,8 +24,8 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
     @ViewChild("trendsParagraphTextEditor") trendsParagraphTextEditor: DxHtmlEditorComponent;
     @ViewChild("goalsTextEditor") goalsTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super("commBody", supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("commBody", supplierCommAdminDomain, tipSharedService, router);
 
         this.domain = supplierCommAdminDomain;
     }

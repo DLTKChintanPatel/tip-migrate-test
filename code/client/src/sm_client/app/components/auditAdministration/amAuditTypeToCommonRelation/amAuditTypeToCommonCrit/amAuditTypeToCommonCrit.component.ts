@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +7,6 @@ import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.servic
 import { AmAuditTypeToCommonRelationDomain } from '../amAuditTypeToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -23,6 +21,7 @@ import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCr
 import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'am-audit-type-to-common-crit',
@@ -65,8 +64,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonCrit", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amAuditTypeToCommonCrit", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService, router);
 
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amAuditTypeToCommonRelationDomain;

@@ -1,11 +1,10 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CommodityToCommonCriteriaService } from './commodityToCommonRelationFormView.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import * as lodash from 'lodash';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -68,8 +67,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
-        navigationService: NavigationService, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
-        super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService, router: Router) {
+        super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService, router);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;
         this.angularDataService = angularDataService;

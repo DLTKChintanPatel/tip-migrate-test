@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -25,11 +24,4 @@ import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmT
         CmTypeRelationsComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeRelationsModule { }
-
-export { CmTypeRelationsModule };
+export class CmTypeRelationsModule { }

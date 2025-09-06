@@ -1,8 +1,7 @@
-// LINT_TAG 7326AED60CF52C95723C44088C52430E5F804E1F82E78B9265237BF69FF51F5A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {FracasCommonController} from "../fracasCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,9 +31,9 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     vari: any[];
     record: any;
     constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("fracasFormView", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasFormView", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasFormViewService = fracasFormViewService;
         this.domain = fracasDomain;
 

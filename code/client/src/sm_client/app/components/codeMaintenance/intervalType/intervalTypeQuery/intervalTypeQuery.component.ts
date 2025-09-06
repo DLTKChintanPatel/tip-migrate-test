@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { IntervalTypeQueryService } from './intervalTypeQuery.service';
 import {IntervalTypeDomain} from '../intervalType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -33,8 +33,8 @@ export class IntervalTypeQuery extends BaseComponentController {
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(intervalTypeQueryService: IntervalTypeQueryService, angularDataService: AngularDataService, 
-        intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("intervalTypeQuery", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
+        intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("intervalTypeQuery", angularDataService, navigationService, intervalTypeDomain, tipSharedService, router);
         
         this.intervalTypeQueryService = intervalTypeQueryService;
         this.angularDataService = angularDataService;

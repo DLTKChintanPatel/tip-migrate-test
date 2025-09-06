@@ -1,12 +1,12 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
@@ -125,6 +125,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
 	userData: UserData;
+	router: Router;
 	caTypeDiscrepancyLoaded: boolean = false;
 	discrepancyAttachSettings: TipAttachmentSettings;
 	standardTextAttachSettings: TipAttachmentSettings;
@@ -143,7 +144,8 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService) {
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, router: Router) {
+  		this.router = router;
   	}
 
 	ngOnInit(): void {
@@ -522,15 +524,15 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.navigationService.goToState('app.correctiveaction.caidentification', 
-			{ 	"caType": caType, 
-				"caReturnState": this.stateInfoService.getCurrentState(), 
+		this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: { 
+				"caType": caType, 
+				"caReturnState": this.stateInfoService.getCurrentState(),
 				"fromModule": this.parentModule, 
 				"caDataInfo": caDataInfo, 
 				"isCreateFromOtherMod": true, 
 				"flowOverItemMasterDataSegments": true,
-				"stateToReturnFromParent": this.params.stateToReturnFromParent  }
-			);
+				"stateToReturnFromParent": this.params.stateToReturnFromParent
+			}});
 
 	}
 

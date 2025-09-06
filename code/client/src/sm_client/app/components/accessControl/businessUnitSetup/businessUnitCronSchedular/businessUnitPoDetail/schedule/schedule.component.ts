@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -47,8 +48,8 @@ export class ScheduleComponent extends BusinessUnitPoDetailCommonController impl
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitPoDetailService: BusinessUnitPoDetailService,
-        public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

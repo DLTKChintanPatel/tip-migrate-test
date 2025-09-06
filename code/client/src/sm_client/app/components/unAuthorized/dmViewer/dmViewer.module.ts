@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -10,7 +9,7 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { UnauthorizedDocumentViewerListModule } from "./dmViewerList/dmViewerList.module";
 import { UnauthorizedDocumentViewerQueryModule } from './dmViewer.component';
 

@@ -1,8 +1,8 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import * as lodash from 'lodash';
@@ -14,10 +14,9 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     screenIsViewOnly: boolean;
     SapECCAgents: string[] = ['VendorApproval'];
 
-    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
-        public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, protected router: Router) {
 
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.currentScreenName = this.name;
         this.domain.runOnceEnabled = this.name == 'agentLog';
@@ -126,10 +125,8 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 "hostMapping":       'app.configurationinterface.hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.tipSharedService.navigationService.goToState(url, {
-                'listData':  this.domain.originalGridDataFromInterface,
-                'agentData': params
-            });
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {
+                'listData':  this.domain.originalGridDataFromInterface }});
 
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
@@ -140,9 +137,9 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         if (!this.domain.recordEdited) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.tipSharedService.navigationService.goToState('app.configurationinterface.agentlog');
+                this.router.navigate(['app.configurationinterface.agentlog']);
             } else {
-                this.tipSharedService.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface']);
             }
         }
     }
@@ -150,7 +147,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.tipSharedService.navigationService.goToState('app.configurationinterface.hostmapping');
+            this.router.navigate(['app.configurationinterface.hostmapping']);
         }
     }
 

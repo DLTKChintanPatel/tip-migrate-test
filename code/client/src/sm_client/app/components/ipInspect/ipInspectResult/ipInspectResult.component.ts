@@ -4,6 +4,7 @@ import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnIn
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
@@ -319,10 +320,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.spcResultDetailsComponent.componentSetter(element);
     }
 
-    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
-        public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService,
-        public notificationService: NotificationService, public tcDetailService: TcDetailService) {
-        super('ipInspectResult', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
+    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService, public notificationService: NotificationService, public tcDetailService: TcDetailService, protected router: Router) {
+        super('ipInspectResult', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -543,9 +542,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             "stateToReturn": this.stateInfoService.getCurrentState()
                         };
                         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-                            this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+                            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: params });
                         } else {
-                            this.navigationService.goToState('app.nonconformance.ncidentification', params);
+                            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params });
                         }
                     }
                 } else {
@@ -574,14 +573,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState() });
+                    this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState() } });
                 }
             }
         };
         return gridConfig;
     }
 
-    updateUidEnabled () {
+    updateUidEnabled(): void {
         let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows.length === 0) {
@@ -597,7 +596,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.uidEnabled = true;
     }
 
-    getBomPartRevisionGrid ( lang ) {
+    getBomPartRevisionGrid(lang): any {
         let gridConfig =GridComponent.getGridDefaultConfig(this.selectBOMPartRevContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipInspectResultService.getBomPartRevListColumns( lang );
         gridConfig.columnAutoWidth = true;
@@ -634,7 +633,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         return gridConfig;
     }
 
-    nonOpenAllowed () {
+    nonOpenAllowed(): boolean {
         let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
@@ -646,7 +645,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    openAllowed () {
+    openAllowed(): boolean {
         let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
@@ -658,7 +657,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    calculateOpenQuantity () {
+    calculateOpenQuantity(): void {
         let totRem = this.getNum( this.domain.inspectDetails.ipRec.qtyAccepted );
         totRem += this.getNum( this.domain.inspectDetails.ipRec.qtyScrap );
         totRem += this.getNum( this.domain.inspectDetails.ipRec.qtyMrb );
@@ -668,7 +667,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.quantities.openQuantity = this.getNum( this.domain.inspectDetails.ipRec.lotQty ) - totRem;
     }
 
-    getNum ( val ) {
+    getNum(val): number {
         val = +val || 0;
         return val;
     }
@@ -3035,7 +3034,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
         criteriaList.forEach(criterion => {           
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
@@ -3430,9 +3429,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "accessType": "E"
                     };
                     if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params  });
                     } else {
-                        this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')], { queryParams: params  });
                     }
                 } else {
                     this.createTcForNonTraceableIp();
@@ -3518,9 +3517,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-            this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params  });
         } else {
-            this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')], { queryParams: params  });
         }
     }
 

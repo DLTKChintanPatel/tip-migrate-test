@@ -1,4 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,8 +18,8 @@ import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCom
 export class Qualitative extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy {
     domain: ProcessMonthlyResultsDomain;
 
-    constructor( processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
-        super("qualitative", processMonthlyResultsDomain, tipSharedService);
+    constructor( processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("qualitative", processMonthlyResultsDomain, tipSharedService, router);
 
         this.domain = processMonthlyResultsDomain;
     }

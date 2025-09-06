@@ -1,6 +1,4 @@
-// LINT_TAG 194AF569F787C44AAD421FECC1943A5256496FF38E65CC302F25726F0BB2024
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -9,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workShiftUpdateRequestDTO.model";
@@ -33,8 +32,8 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     vari: any[];
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
-            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftFormView", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
+            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("workShiftFormView", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService, router);
         this.workShiftFormViewService = workShiftFormViewService;
         this.domain = workShiftDomain;
         this.angularDataService = angularDataService;

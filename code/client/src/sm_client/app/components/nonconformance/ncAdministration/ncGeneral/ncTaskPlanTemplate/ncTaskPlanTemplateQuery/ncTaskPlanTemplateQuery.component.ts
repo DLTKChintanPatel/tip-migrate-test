@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
+import { Router } from '@angular/router';import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
 import {NcTaskPlanTemplateDomain} from '../ncTaskPlanTemplate.domain';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -37,8 +37,8 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
 
     constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super("ncTaskPlanTemplateQuery", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("ncTaskPlanTemplateQuery", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
         this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = ncTaskPlanTemplateDomain;

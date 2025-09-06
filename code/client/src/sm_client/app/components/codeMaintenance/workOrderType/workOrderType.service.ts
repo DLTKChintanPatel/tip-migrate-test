@@ -1,4 +1,3 @@
-// LINT_TAG BD8F1E6198C7C42C3567BEECA085AC33A23FB1A5190B2E49378744A487E50DFD
 'use strict';
 
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";

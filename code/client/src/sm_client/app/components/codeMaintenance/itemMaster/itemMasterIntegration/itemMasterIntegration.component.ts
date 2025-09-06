@@ -1,11 +1,11 @@
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {ItemMasterDomain} from "../itemMaster.domain";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterIntegrationService} from "./itemMasterIntegration.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
@@ -67,8 +67,8 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     }
 
     constructor(itemMasterIntegrationService: ItemMasterIntegrationService,
-                domain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterIntegration", domain, tipSharedService);
+                domain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterIntegration", domain, tipSharedService, router);
 
         this.itemMasterIntegrationService = itemMasterIntegrationService;
         this.domain = domain;

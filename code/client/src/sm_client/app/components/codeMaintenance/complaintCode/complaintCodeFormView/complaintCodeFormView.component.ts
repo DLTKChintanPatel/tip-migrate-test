@@ -1,6 +1,4 @@
-// LINT_TAG 2A5B73BADA0F7A4206CE34AD51FC7AF4926E01CA780403D88544438125B5659B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +10,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {ComplaintCodeFormViewService} from "./complaintCodeFormView.service";
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'complaint-code-form-view',
@@ -32,8 +31,8 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     vari: any[];
     record: any;
     constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,navigationService : NavigationService,
-                tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeFormView", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("complaintCodeFormView", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
         this.domain = complaintCodeDomain;
         this.angularDataService = angularDataService;

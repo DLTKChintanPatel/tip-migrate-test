@@ -1,11 +1,10 @@
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
@@ -28,7 +27,8 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule,
+        RouterModule,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -51,7 +51,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     constructor(purchasingDetailService: PurchasingDetailService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, router: Router, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("purchasingDetail", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("purchasingDetail", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.purchasingDetailService = purchasingDetailService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
@@ -97,7 +97,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.purchasingDetailService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else {
             if (!isNullOrUndefined(this.purchasingDetailService.origPoLine) && this.purchasingDetailService.origPoLine.businessUnit !== this.userData.businessUnit) {
                 this.setUserCanEditWithCBUMenuAccess(this.purchasingDetailService.origPoLine);
@@ -275,7 +275,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.deletePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else {
                 this.removePO();
             }
@@ -315,7 +315,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.reactivatePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else {
                 this.removePO();
                 this.navigateToListTab();
@@ -383,7 +383,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.purchasingDetailService.getInspectionPlans(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.navigationService.goToState('error', { "data": this.warningMessage });
+                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
                     //  critCode;
@@ -435,7 +435,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 let data = result;
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.navigationService.goToState('error', { "data": this.warningMessage });
+                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     this.poAuditGridData = data.auditTrail;
                     this.dataGrid.getGridInstance().refresh();

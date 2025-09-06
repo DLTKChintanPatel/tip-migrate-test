@@ -1,6 +1,4 @@
-// LINT_TAG FD74F81F3995005031E6E5FAAE531A4433696397E22CC8061F081FEFCDAFE748
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -80,7 +78,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule,
         BinLocationFindFormComponent
     ]
 })
@@ -452,7 +452,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     ncTypeChanged() {
-        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue)
+        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue);
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();

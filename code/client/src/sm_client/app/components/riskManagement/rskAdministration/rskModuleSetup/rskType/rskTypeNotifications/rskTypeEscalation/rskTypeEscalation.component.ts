@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,8 +27,8 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeEscalation", domain, rskTypeService, tipSharedService);
+    constructor(public rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeEscalation", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -9,5 +9,4 @@ import { MaterialExpirationWarningMessagesComponent  } from './materialExpiratio
     ],
     exports: [MaterialExpirationWarningMessagesComponent],
 })
-class MaterialExpirationWarningMessagesModule{};
-export {MaterialExpirationWarningMessagesModule};
+export class MaterialExpirationWarningMessagesModule {}

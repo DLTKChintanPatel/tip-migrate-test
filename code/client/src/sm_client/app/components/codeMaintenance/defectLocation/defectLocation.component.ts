@@ -1,7 +1,5 @@
-// LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,8 +35,8 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectLocation", angularDataService, navigationService, defectLocationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectLocation", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         this.domain = defectLocationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

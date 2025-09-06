@@ -1,5 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LocationCodeFormViewService } from './locationCodeFormView.service';
@@ -7,7 +7,6 @@ import { LocationCodeDomain } from '../locationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
@@ -49,8 +48,8 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
 
     constructor(locationCodeFormViewService: LocationCodeFormViewService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("locationCodeFormView", angularDataService, navigationService, locationCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("locationCodeFormView", angularDataService, navigationService, locationCodeDomain, tipSharedService, router);
 
         this.locationCodeFormViewService = locationCodeFormViewService;
         this.domain = locationCodeDomain;

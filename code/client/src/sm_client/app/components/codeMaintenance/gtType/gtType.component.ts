@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +12,6 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";
@@ -35,8 +35,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
-        super("gtType", domain, tipSharedService, gtTypeService);
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, router: Router) {
+        super("gtType", domain, tipSharedService, gtTypeService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -234,10 +234,10 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.navigationService.goToState('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')], { queryParams: { "focus": "gtTypeCode" } });
     }
 
-    isDeleteDisable(){
+    isDeleteDisable(): boolean {
         return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.gtTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.gtType || !(this.domain.gtType.gtTypePk >0);
     }
 

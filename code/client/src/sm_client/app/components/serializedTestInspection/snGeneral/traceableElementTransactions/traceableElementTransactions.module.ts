@@ -1,12 +1,11 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { TraceableElementTransactionsQueryModule } from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.module';
+import { TraceableelementtransactionsqueryModule } from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.module';
 import { TraceableElementTransactionsListModule } from './traceableElementTransactionsList/traceableElementTransactionsList.module';
 import { TraceableElementTransactionsFormViewModule } from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.module';
 import { TraceableElementTransactions }  from './traceableElementTransactions.component';
@@ -23,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        TraceableElementTransactionsQueryModule,
+        TraceableelementtransactionsqueryModule,
         TraceableElementTransactionsListModule,
         TraceableElementTransactionsFormViewModule,
         GenericCodeMaintenanceModule,

@@ -1,5 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -9,7 +7,6 @@ import { DmDepartmentToApprovalRelationDomain } from '../dmDepartmentToApprovalR
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
 import * as lodash from 'lodash';
@@ -26,6 +23,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { Router } from '@angular/router';
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
     templateUrl: './dmDepartmentToApprovalRelationFormView.html',
@@ -63,8 +61,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
     constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService, router);
 
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.domain = dmDepartmentToApprovalRelationDomain;

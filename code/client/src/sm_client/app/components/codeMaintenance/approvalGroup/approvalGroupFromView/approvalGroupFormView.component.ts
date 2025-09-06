@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,6 @@ import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
@@ -29,8 +28,8 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     currentSelectedRecordBackup: GApprGroups;
     dataChanged: boolean;
     
-    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("approvalgroupformview", approvalGroupService, domain,tipSharedService);
+    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("approvalgroupformview", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -137,7 +136,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 this.loadData();
                 if (this.domain.isNew) {
                     this.domain.isNew = false;
-                    this.tipSharedService.navigationService.goToState( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
                 }
                 this.setUserAccess();
             });
@@ -158,7 +157,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         this.domain.saveDataDisable = true;
         if (this.domain.isNew) {
             this.domain.isNew = false;
-            this.tipSharedService.navigationService.goToState( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+            this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
         }
     }
 

@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +9,7 @@ import MessageDialogBoxService from "../../../../../messageDialogBox/messageDial
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ch-process-report-type-general',
@@ -30,8 +30,8 @@ export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonControl
 
     constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeGeneral", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportTypeGeneral", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.chProcessReportTypeGeneralService = chProcessReportTypeGeneralService;
         this.domain = chProcessReportTypeDomain;

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -28,8 +27,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
-import { TcDetail } from "./tcDetail.component";
+import { DeviceapprovalModule } from "../deviceApproval/deviceApproval.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -60,16 +58,18 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
-        DeviceApprovalModule,
+        DeviceapprovalModule,
         TipDownloadFileModule,
         TipRiTraceSelectModule,
         DxTextBoxModule,
         TipSfeIncompleteOperationModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        TcDetail
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-export class TcDetailModule { }
-
+export class TcdetailModule {}

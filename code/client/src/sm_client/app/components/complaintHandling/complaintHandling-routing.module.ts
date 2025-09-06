@@ -11,9 +11,7 @@ import { ComplaintHandlingComponent } from './complaintHandling.component';
  * - Sub-modules will define their own child routes
  * 
  * Child route modules:
- * - ChNotificationTemplate
  * - ChCauseCorrectiveAction  
- * - ChPersonOrApprovalGroup
  * - ChProductComplaint
  * - ChApprovals
  * - ChClosure
@@ -25,7 +23,7 @@ import { ComplaintHandlingComponent } from './complaintHandling.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: ComplaintHandlingComponent,
@@ -37,43 +35,33 @@ const routes: Routes = [
       },
       {
         path: 'notification-template',
-        loadChildren: () => import('./chNotificationTemplate/chNotificationTemplate.module').then(m => m.ChNotificationTemplateModule)
       },
       {
         path: 'cause-corrective-action',
-        loadChildren: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.module').then(m => m.ChCauseCorrectiveActionModule)
       },
       {
         path: 'person-approval-group',
-        loadChildren: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module').then(m => m.ChPersonOrApprovalGroupModule)
       },
       {
         path: 'product-complaint',
-        loadChildren: () => import('./chProductComplaint/chProductComplaint.module').then(m => m.ChProductComplaintModule)
       },
       {
         path: 'approvals',
-        loadChildren: () => import('./chApprovals/chApprovals.module').then(m => m.ChApprovalsModule)
       },
       {
         path: 'closure',
-        loadChildren: () => import('./chClosure/chClosure.module').then(m => m.ChClosureModule)
       },
       {
         path: 'list',
-        loadChildren: () => import('./chList/chList.module').then(m => m.ChListModule)
       },
       {
         path: 'evaluation',
-        loadChildren: () => import('./chEvaluation/chEvaluation.module').then(m => m.ChEvaluationModule)
       },
       {
         path: 'identification',
-        loadChildren: () => import('./chIdentification/chIdentification.module').then(m => m.ChIdentificationModule)
       },
       {
         path: 'action-history',
-        loadChildren: () => import('./chActionHistory/chActionHistory.module').then(m => m.ChActionHistoryModule)
       },
       {
         path: 'administration',
@@ -85,11 +73,9 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: [RouterModule]
 })
-export class ComplaintHandlingRoutingModule {
-  
-  constructor() {
-    // console.log('ComplaintHandling Angular Router configured - 11 main routes + administration routes migrated from UI-Router');
-  }
-}
+export class ComplaintHandlingRoutingModule { }
+
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,8 +22,8 @@ export class SnParamsCodeUsage extends SnParamsCommonController implements OnIni
     screenIsViewOnly: boolean;
 
    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-    private snParamsCodeUsageService: SnParamsCodeUsageService, snParamsService: SnParamsService) {
-        super("snParamsCodeUsageModule", domain, tipSharedService, snParamsService);
+    private snParamsCodeUsageService: SnParamsCodeUsageService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsCodeUsageModule", domain, tipSharedService, snParamsService, router);
     }
 
     ngOnInit(): void {

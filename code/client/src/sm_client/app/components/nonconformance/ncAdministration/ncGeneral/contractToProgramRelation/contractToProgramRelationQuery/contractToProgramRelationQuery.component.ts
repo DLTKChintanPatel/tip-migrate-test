@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,7 +13,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {CODE_MAINTENANCE_TABS} from "src/sm_client/app/components/common/enums-angular";
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
@@ -42,8 +41,8 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
 
     constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationQuery", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService, router: Router) {
+        super("contractToProgramRelationQuery", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService, router);
 
         this.contractToProgramRelationQueryService = contractToProgramRelationQueryService;
         this.angularDataService = angularDataService;

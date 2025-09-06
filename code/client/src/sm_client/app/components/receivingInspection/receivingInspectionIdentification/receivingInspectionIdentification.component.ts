@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -179,9 +179,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
-        public riParametersDomain: RiParametersDomain) {
+        public riParametersDomain: RiParametersDomain, router: Router) {
 		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService, 
-        tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'));
+        tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'), router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -5,6 +5,7 @@ import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -12,7 +13,6 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { AgentLogService } from "./agentLog.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -36,7 +36,8 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -52,8 +53,8 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-    public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

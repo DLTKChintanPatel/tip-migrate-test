@@ -12,7 +12,9 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        TipDownloadFileModule,
+        TipDownloadFileModule
+    ],
+    declarations: [
         SupplierMasterAuditTrailComponent
     ],
     exports: [SupplierMasterAuditTrailComponent],

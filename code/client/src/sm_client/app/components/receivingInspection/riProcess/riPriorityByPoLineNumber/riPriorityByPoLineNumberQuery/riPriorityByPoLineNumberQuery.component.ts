@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
@@ -6,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
+import { Router } from '@angular/router';import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
 import {RiPriorityByPoLineNumberDomain} from '../riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
@@ -45,8 +44,8 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     poNumberMRUValues?: string[];
     priorityComboList?: string[];
     constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, angularDataService: AngularDataService, 
-        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberQuery", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPoLineNumberQuery", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService, router);
         
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
         this.angularDataService = angularDataService;

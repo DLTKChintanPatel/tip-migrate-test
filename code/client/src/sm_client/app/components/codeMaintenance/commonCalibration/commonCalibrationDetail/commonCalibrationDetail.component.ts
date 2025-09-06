@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -43,6 +42,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'common-calibration-detail',
@@ -50,7 +50,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipDateFieldModule,        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ]
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {
@@ -113,8 +115,8 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     @ViewChild('requiredToolsGrid') requiredToolsDataGrid: GridComponent;
 
     constructor(public commonCalibrationDetailService: CommonCalibrationDetailService, domain: CommonCalibrationDomain, 
-        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService) {
-        super('commonCalibrationDetail', domain, commonCalibrationService, tipSharedService);
+        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService, router: Router) {
+        super('commonCalibrationDetail', domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

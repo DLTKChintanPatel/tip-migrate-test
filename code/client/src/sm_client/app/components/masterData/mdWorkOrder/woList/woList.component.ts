@@ -2,13 +2,13 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig,TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -31,7 +31,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        GridComponent,        FormsModule
+        DxCheckBoxModule,        GridComponent,
+        FormsModule
     ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
@@ -53,8 +54,8 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
    
-    constructor(private woQueryService: WOQueryService,private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderList', domain, tipSharedService);
+    constructor(private woQueryService: WOQueryService, private woListService: WOListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('workOrderList', domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -259,9 +260,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

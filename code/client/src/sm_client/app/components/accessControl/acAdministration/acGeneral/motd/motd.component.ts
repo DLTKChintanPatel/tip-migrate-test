@@ -14,6 +14,7 @@ import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'motd',
     templateUrl: './motd.html',
@@ -27,8 +28,8 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     motdService: MotdService;
 
-    constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super('motd', motdDomain, tipSharedService);
+    constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+        super('motd', motdDomain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = motdDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -120,7 +121,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
         this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
-        this.navigationService.goToState("app.motd.motddetail", {},{"reload": "app.motd.motddetail"});
+        this.router.navigate([this.navigationService.getRouteForState('app.motd.motddetail')], { queryParams: {} });
     }
 
     canSaveOrCancel() {
@@ -171,8 +172,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {},
-                     {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
     }
 
     saveChanges() {

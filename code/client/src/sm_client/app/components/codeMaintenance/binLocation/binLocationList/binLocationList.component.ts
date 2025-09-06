@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { BinLocationListService } from './binLocationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -36,14 +36,12 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     binLocationListGridData: GBinLocationCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     binLocationGridConfig: TipGridConfig<any>;
-    $state: any;
     binLocationGridHelper: GridHelper;
     domain: BinLocationDomain;
     binLocationGridDataSource: any;
 
-    constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, 
-        binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("binLocationList", angularDataService, navigationService, binLocationDomain, tipSharedService);
+    constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("binLocationList", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
@@ -133,7 +131,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.binlocation.binlocationformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.binlocation.binlocationformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

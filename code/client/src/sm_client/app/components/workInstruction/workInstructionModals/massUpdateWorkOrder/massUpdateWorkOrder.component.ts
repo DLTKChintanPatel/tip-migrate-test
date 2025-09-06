@@ -1,4 +1,3 @@
-// LINT_TAG 6BB131F430218D0DF4C562D7DFB8DD4BA2DCA46C9F58F2AD65832DD9EAC05BE2
 'use strict';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -42,7 +41,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        TipAttachmentBarModule,
+        GridComponent,
+        TipAttachmentBarModule,
         DxHtmlEditorModule,
         GridModule,
         TipAttachmentBarComponent

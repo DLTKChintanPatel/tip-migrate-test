@@ -1,14 +1,13 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcessToCommonCriteriaService } from './processToCommonCriteria.service';
 import { ProcessToCommonRelationDomain } from '../processToCommonRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpProcessToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaResponseDTO.model';
@@ -31,7 +30,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonCriteriaService: ProcessToCommonCriteriaService;
@@ -68,8 +68,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     constructor(processToCommonCriteriaService: ProcessToCommonCriteriaService,
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelationFormView", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("processToCommonRelationFormView", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService, router);
 
         this.processToCommonCriteriaService = processToCommonCriteriaService;
         this.domain = processToCommonRelationDomain;
@@ -464,7 +464,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

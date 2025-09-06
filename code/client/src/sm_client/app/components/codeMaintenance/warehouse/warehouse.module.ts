@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -14,7 +13,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { Warehouse } from "./warehouse.component";
 import { WarehouseQueryModule } from "./warehouseQuery/warehouseQuery.module";
 import { WarehouseListModule } from "./warehouseList/warehouseList.module";
-import { WarehousePartNumberModule } from "./warehousePartNumber/warehousePartNumber.module";
+import { WarehousepartnumberModule } from "./warehousePartNumber/warehousePartNumber.module";
 import { WarehouseFormViewModule } from './warehouseFormView/warehouseFormView.module';
 
 @NgModule({
@@ -24,7 +23,7 @@ import { WarehouseFormViewModule } from './warehouseFormView/warehouseFormView.m
         RouterModule,
         GenericCodeMaintenanceTabsModule, WarehouseQueryModule,
         WarehouseListModule,
-        WarehousePartNumberModule,
+        WarehousepartnumberModule,
         WarehouseFormViewModule,
         Warehouse
     ],

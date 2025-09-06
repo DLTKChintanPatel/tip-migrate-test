@@ -1,11 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GageRRAppraiserService } from "./gageRRAppraiser.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";
 import { GageRRDomain } from "../../gageRR.domain";
@@ -49,8 +49,8 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     constructor(gageRRAppraiserService: GageRRAppraiserService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gageRRAppraiser", angularDataService, navigationService, gageRRDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRAppraiser", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRAppraiserService = gageRRAppraiserService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;

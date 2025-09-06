@@ -17,6 +17,5 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         DxHtmlEditorModule
     ],
 })
-class MassUpdateWorkOrderModule {};
+export class MassUpdateWorkOrderModule {}
 
-export { MassUpdateWorkOrderModule };

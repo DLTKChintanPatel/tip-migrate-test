@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, ViewChild} from '@angular/core';
 // MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
 import {CaEscalationDomain} from '../caEscalation.domain';
@@ -43,8 +43,8 @@ export class CaEscalationQuery extends BaseComponentController {
     caNumberMRUValues: any;
 
     constructor(private caEscalationQueryService: CaEscalationQueryService, 
-        caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caEscalationQuery",  tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
+        caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalationQuery",  tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;

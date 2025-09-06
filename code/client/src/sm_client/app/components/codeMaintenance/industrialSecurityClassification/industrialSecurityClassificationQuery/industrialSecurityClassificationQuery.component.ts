@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { IndustrialSecurityClassificationQueryService } from './industrialSecurityClassificationQuery.service';
 import {IndustrialSecurityClassificationDomain} from '../industrialSecurityClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,8 +27,8 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, angularDataService: AngularDataService, 
-        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationQuery", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
+        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("industrialSecurityClassificationQuery", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = industrialSecurityClassificationDomain;

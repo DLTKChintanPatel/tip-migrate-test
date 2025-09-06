@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {ItemMasterDomain} from "./itemMaster.domain";
@@ -20,8 +21,8 @@ export class ItemMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     uiConfigPromise: Promise<void>;
 
-    constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, itemMasterDomain, tipSharedService);
+    constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, itemMasterDomain, tipSharedService, router);
         this.domain = itemMasterDomain;
         this.setAccess();
     }
@@ -118,9 +119,9 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

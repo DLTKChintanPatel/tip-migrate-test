@@ -50,5 +50,4 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
         GtMasterIdentificationComponent
     ],
 })
-class GtMasterIdentificationModule {};
-export { GtMasterIdentificationModule };
+export class GtMasterIdentificationModule {}

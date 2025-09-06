@@ -1,9 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
+import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component';
 import { LocationToWorkCenterRelationQueryService } from './locationToWorkCenterRelationQuery.service';
@@ -34,8 +33,8 @@ export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCe
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     
     constructor(public locationToWorkCenterRelationQueryService: LocationToWorkCenterRelationQueryService, locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelationQuery', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService);
+        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelationQuery', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -1,7 +1,7 @@
-// LINT_TAG F154FD054619F1436C8D55BB471288081AA0C34E6E84AB8FB327C4EEE634A338
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,7 +12,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
@@ -26,7 +25,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
   })
   export class TmPersonnelClassList extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
@@ -43,8 +43,8 @@ import * as lodash from 'lodash';
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmPersonnelClassListService: TmPersonnelClassListService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassList", tmPersonnelClassListService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClassList", tmPersonnelClassListService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.tmPersonnelClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
         this.tmPersonnelClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.tmPersonnelClassListService = tmPersonnelClassListService;

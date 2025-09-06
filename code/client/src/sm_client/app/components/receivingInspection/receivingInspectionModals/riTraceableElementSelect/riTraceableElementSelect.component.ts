@@ -1,8 +1,7 @@
-// LINT_TAG 352BB105376EADB7ABD55AFAF6098DD8345892D771219B4E74F0EAD7E07FEA37
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -54,8 +53,8 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     currentScope: RiTraceableElementSelect;
 
     constructor(public domain: ReceivingInspectionDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

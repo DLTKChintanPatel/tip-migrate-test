@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from '../../baseComponent.controller';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -7,20 +8,16 @@ import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation
 export class AmCommodityToCommoncritCommonController extends BaseComponentController {
     // domain: AmCommodityToCommonRealtionDomain;
     navigationService: NavigationService;
-    constructor(
-        name: string,
-        commodityToCommonCritDomain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
-    ) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService);
+    constructor(name: string, commodityToCommonCritDomain: AmCommodityToCommonRealtionDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService, router);
         // this.domain = commodityToCommonCritDomain;
         // Removed UI-Router reference - replaced with NavigationService
     }
 
     navToList(){
-        this.navigationService.goToState('app.amcommoditytocommonrelation.amcommoditycodelist');
+        this.router.navigate(['app.amcommoditytocommonrelation.amcommoditycodelist']);
     }
     navToCommonCrit() {
-        this.navigationService.goToState('app.amcommoditytocommonrelation.amcommoditytocommoncrit');
+        this.router.navigate(['app.amcommoditytocommonrelation.amcommoditytocommoncrit']);
     }
 }

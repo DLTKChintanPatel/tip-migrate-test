@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionlevellotqtyrelService } from "./inspectionlevellotqtyrel.service";
@@ -24,7 +24,8 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -51,8 +52,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     mapSource: any;
 
     constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("inspectionlevellotqtyrel", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionlevellotqtyrel", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService, router);
         this.inspectionLevelLotQtyRelService = inspectionLevelLotQtyRelService;
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;

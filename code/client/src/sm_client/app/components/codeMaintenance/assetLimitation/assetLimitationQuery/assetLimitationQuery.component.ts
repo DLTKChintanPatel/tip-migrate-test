@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetLimitationQueryService } from './assetLimitationQuery.service';
 import {AssetLimitationDomain} from '../assetLimitation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -33,8 +33,8 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetLimitationQueryService: AssetLimitationQueryService, angularDataService: AngularDataService, 
-        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService) {
-        super("assetLimitationQuery", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
+        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("assetLimitationQuery", angularDataService, navigationService, assetLimitationDomain, tipSharedService, router);
         
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.angularDataService = angularDataService;

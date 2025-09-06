@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 18EEC6A79354C90A99A0F0A2E9FC0AD01D7F79D39BD5BDF32D8D188EA0E617D4
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -35,8 +35,8 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
 
     constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("criteriaStatus", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("criteriaStatus", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.domain = criteriaStatusDomain;
         this.angularDataService = angularDataService;

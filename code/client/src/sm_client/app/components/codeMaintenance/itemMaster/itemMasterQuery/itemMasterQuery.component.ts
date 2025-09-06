@@ -1,4 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,6 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterQueryService} from "./itemMasterQuery.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
 import {GetItemMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
@@ -179,8 +179,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
-        super("itemMasterQuery", itemMasterDomain, tipSharedService);
+    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, router: Router) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
+        super("itemMasterQuery", itemMasterDomain, tipSharedService, router);
         this.itemMasterQueryService = itemMasterQueryService;
         this.domain = itemMasterDomain;
         this.stateInfoService = tipSharedService.stateInfoService;

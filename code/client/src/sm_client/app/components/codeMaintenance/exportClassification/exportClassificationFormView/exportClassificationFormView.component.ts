@@ -1,6 +1,4 @@
-// LINT_TAG 9DAD8EF721530CAEA842C1E3D5E95C38CFEE5C0E97EDB3A62A183A11A6B5CBC4
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -12,6 +10,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {ExportClassificationFormViewService} from "./exportClassificationFormView.service";
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'export-classification-form-view',
@@ -32,8 +31,8 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     vari: any[];
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationFormView", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("exportClassificationFormView", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
 
         this.exportClassificationFormViewService = exportClassificationFormViewService;
         this.domain = exportClassificationDomain;

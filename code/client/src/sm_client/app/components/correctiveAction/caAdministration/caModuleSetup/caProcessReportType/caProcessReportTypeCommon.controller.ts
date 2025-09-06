@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -7,7 +8,6 @@ import {CaProcessReportTypeDomain} from "./caProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,9 +18,8 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, caProcessReportTypeDomain: CaProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, caProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, caProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = caProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -47,19 +46,19 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypelist');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypegeneral');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypeintroduction');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypebodyandclosing');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypebodyandclosing']);
     }
 
     loadCaProcessReportTypeMemoText(memoType, mtsn) {

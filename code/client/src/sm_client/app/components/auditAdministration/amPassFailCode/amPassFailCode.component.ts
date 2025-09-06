@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmPassFailCodeService} from './amPassFailCode.service';
 import {AmPassFailCodeDomain} from './amPassFailCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +14,6 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'am-pass-fail-code',
@@ -37,8 +36,8 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
 
     constructor(amPassFailCodeService: AmPassFailCodeService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("amPassFailCode", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amPassFailCode", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService, router);
 
         this.domain = amPassFailCodeDomain;
         this.angularDataService = angularDataService;

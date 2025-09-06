@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -8,7 +9,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdSupplierAccessService } from "./loginIdSupplierAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -28,7 +28,8 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -62,8 +63,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
           this.supplierFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdSupplierAccess", loginIdService, domain, tipSharedService);
+    constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdSupplierAccess", loginIdService, domain, tipSharedService, router);
 
         super.activate();
     }

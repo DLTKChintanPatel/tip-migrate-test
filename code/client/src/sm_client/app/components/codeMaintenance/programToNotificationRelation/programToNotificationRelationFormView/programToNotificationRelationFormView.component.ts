@@ -1,13 +1,11 @@
-// LINT_TAG D3DCC723BB9504D977114AEFECF0614FBEB925E2234EA497A68CAEF2933BEA77
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ProgramToNotificationRelationFormViewService } from './programToNotificationRelationFormView.svc';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
+import { Router } from '@angular/router';import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -56,8 +54,8 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
     selectedRelationCopy: FactoryDisposionCommentRelDTO;
     selectedRelationIndex: number;
 
-    constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super('programToNotificationRelationFormView', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService);
+    constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('programToNotificationRelationFormView', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService, router);
         this.programToNotificationRelationFormViewService = programToNotificationRelationFormViewService;
     }
 

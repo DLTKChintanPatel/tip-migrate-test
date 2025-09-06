@@ -1,6 +1,5 @@
 import {FormsModule} from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -26,12 +25,4 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         SpcParametersComments
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class SpcParametersCommentsModule {
-}
-
-export {SpcParametersCommentsModule};
+export class SpcParametersCommentsModule {}

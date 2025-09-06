@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 9BF0B7F6266207BA7C789FC0156AF396F7653C2A12B4C016A7B4E17976F6F4F8
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
@@ -34,8 +33,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     vari: any[];
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-            super('processCode', angularDataService, navigationService, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('processCode', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
 
             this.processCodeService = processCodeService;
             this.angularDataService = angularDataService;

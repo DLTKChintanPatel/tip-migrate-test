@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -32,8 +33,8 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = snProcessReportTypeDomain;
         this.angularDataService = angularDataService;

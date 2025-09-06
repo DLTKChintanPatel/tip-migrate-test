@@ -1,6 +1,7 @@
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
 import * as lodash from 'lodash';
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
@@ -13,7 +14,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DomSanitizer } from "@angular/platform-browser";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
@@ -44,8 +44,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
 
     constructor(private businessUnitSetupDetailsService: BusinessUnitSetupDetailsService, public domain: 
         BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService,
-        public domSanitizer: DomSanitizer) {
-        super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService);
+        public domSanitizer: DomSanitizer, router: Router) {
+        super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService, router);
     }
 
     ngOnInit(): void {

@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
@@ -24,9 +25,9 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
 
     constructor(private businessUnitOutboundInterfaceService: BusinessUnitOutboundInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitOutboundInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitOutboundInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
     ngOnInit(): void {
        super.onInit();

@@ -1,4 +1,3 @@
-// LINT_TAG D984302FF4695927F25A568BB233B84FE81BB4213462FF1F89247DE44F4769D
 'use strict';
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
@@ -20,6 +19,7 @@ export type FracasDomainEventTypes =
 export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData: {fracasIdentifier: string; description: string; usingChildren: boolean};
+    userData: {fracasIdentifier: string; description: string; usingChildren: boolean};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -37,11 +37,11 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -65,6 +65,11 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
     clear () {
         this.active = true;
         this.queryData = {
+            fracasIdentifier: "",
+            description: "",
+            usingChildren: false
+        };
+        this.userData = {
             fracasIdentifier: "",
             description: "",
             usingChildren: false

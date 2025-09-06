@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import * as lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
@@ -27,8 +28,13 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 export class DashboardService {
     dashboardGridData: any[];
     enums: Enums;
-    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService) {
+    router: Router;
+    navigationService: any;
+    
+    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, router: Router) {
         this.enums = new Enums();
+        this.router = router;
+        // Note: navigationService needs to be injected if needed
     }
 
     getSupplierDashboard(params: SupplierDashboardRequestDTO) {
@@ -141,7 +147,7 @@ export class DashboardService {
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.tipSharedService.navigationService.goToState(navigateToState, { "data": { "params": params } } );
+            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: { "data": { "params": params } } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             // angular.element('#warningMess').modal('show');

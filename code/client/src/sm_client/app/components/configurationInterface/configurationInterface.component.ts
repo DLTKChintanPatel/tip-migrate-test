@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,6 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
 @Component({
@@ -22,8 +21,8 @@ import * as lodash from 'lodash';
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService) {
-        super("configurationInterface",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("configurationInterface",configurationInterfaceService,  domain, tipSharedService, router);
         
     }
     ngOnInit(): void {

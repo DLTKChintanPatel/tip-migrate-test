@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -12,7 +12,6 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, TM_SKILL_LEVEL_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { InspSkillLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
@@ -46,8 +45,8 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSkillLevelQueryService: TmSkillLevelQueryService, 
-            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super("tmSkillLevelQuery", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+        super("tmSkillLevelQuery", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
         
         this.tmSkillLevelQueryService = tmSkillLevelQueryService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -85,9 +84,9 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
             "allowSupervisorOverride": getStringValueForTriStateCheckbox(this.domain.userData.allowSupervisorOverride),
             "queryLbu":                this.domain.userData.usingChildren,
         };
-        // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult, start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).subscribe(data =>{
-            // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult, received: ${new Date().getTime() - this.domain.startMs}`);
             let response: InspectionSkillLevelResponseDTO = data;
             if (response.message && !this.isMessageTypeInfo(response.message, response.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);

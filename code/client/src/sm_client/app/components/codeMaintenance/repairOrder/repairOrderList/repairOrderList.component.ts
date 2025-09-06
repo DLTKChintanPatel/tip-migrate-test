@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairOrderListService } from './repairOrderList.service';
 import {RepairOrderDomain, RepairOrderDomainEventTypes} from '../repairOrder.domain';
@@ -27,8 +28,8 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
     gridInfo: CodeMaintenanceGridInfo<GRepairOrders> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(repairOrderListService: RepairOrderListService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderList", repairOrderDomain, tipSharedService);
+    constructor(repairOrderListService: RepairOrderListService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderList", repairOrderDomain, tipSharedService, router);
 
         this.repairOrderListService = repairOrderListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_CONTAINER;

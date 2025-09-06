@@ -1,10 +1,8 @@
-// LINT_TAG 105178F06285FFBB20BCAE0AB8FBC4058C7303B04D798FA00EA8B9A54C7E7882
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
+import { Router } from '@angular/router';import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationQueryService } from './factoryToDispositionRelationQuery.svc';
 import { FactoryToDispositionRelationDomain } from '../factoryToDispositionRelation.domain';
@@ -33,8 +31,8 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService;
     domain: FactoryToDispositionRelationDomain;
 
-    constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
-        super('factoryToDispositionRelationQuery', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
+    constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('factoryToDispositionRelationQuery', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService, router);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationQueryService = factoryToDispositionRelationQueryService;
     }

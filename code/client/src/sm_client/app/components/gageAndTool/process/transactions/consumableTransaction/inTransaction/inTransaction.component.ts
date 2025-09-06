@@ -1,4 +1,3 @@
-// LINT_TAG 59CF21EC05A23A3D8B3159DBB51A0D326F78D2084254295BD2E2609668F1152
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -9,6 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
 // MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
@@ -28,7 +28,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ],    
 })
 
@@ -51,8 +52,8 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     
     constructor(inTransactionService: InTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain,
         messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, 
-        consumableTransactionService: ConsumableTransactionService) {
-        super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
+        consumableTransactionService: ConsumableTransactionService, protected router: Router) {
+        super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         
         this.domain = consumableTransactionDomain;
         this.angularDataService = angularDataService;

@@ -5,7 +5,7 @@ import { StandardDispositionListService } from './standardDispositionList.servic
 import {StandardDispositionDomain, StandardDispositionDomainEventTypes} from '../standardDisposition.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -29,8 +29,8 @@ export class StandardDispositionList extends BaseComponentController implements 
 
     constructor(standardDispositionListService: StandardDispositionListService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService, router);
 
         this.standardDispositionListService = standardDispositionListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_DISPOSITION_LIST_GRID_CONTAINER;

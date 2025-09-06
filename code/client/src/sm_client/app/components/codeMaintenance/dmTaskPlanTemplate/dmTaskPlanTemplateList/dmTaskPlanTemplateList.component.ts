@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
@@ -32,8 +33,8 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(dmTaskPlanTemplateListService: DmTaskPlanTemplateListService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateList", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmTaskPlanTemplateList", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.dmTaskPlanTemplateListService = dmTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

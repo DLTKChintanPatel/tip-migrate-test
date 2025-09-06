@@ -12,7 +12,9 @@ import { SpecInstComponent  } from './specInstComponent.component';
         CommonModule,
         FormsModule,
         SpecInstWithNoDataSegmentModule,
-        SpecInstWithDataSegmentsModule,
+        SpecInstWithDataSegmentsModule
+    ],
+    declarations: [
         SpecInstComponent
     ],
     exports: [SpecInstComponent],

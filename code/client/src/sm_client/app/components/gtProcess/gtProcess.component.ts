@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,6 @@ import { NavigationService } from '../../services/navigation.service';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -41,8 +40,8 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService, router: Router) {
+        super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }

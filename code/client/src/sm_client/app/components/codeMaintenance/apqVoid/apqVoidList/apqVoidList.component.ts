@@ -1,4 +1,3 @@
-// LINT_TAG 95164FFC0C32BA9DEFCA70DF60027C032F10A51AFD5523D1D3689DEC0CF132A0
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
@@ -11,9 +10,9 @@ import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/
 import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import {  TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
@@ -29,7 +28,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
@@ -47,8 +47,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqVoidList", apqVoidListService,angularDataService, messageDialogBoxService,navigationService, apqVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoidList", apqVoidListService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
         this.apqVoidListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
         this.apqVoidListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_VOID_LIST_GENERIC_NAME;
         this.apqVoidListService = apqVoidListService;

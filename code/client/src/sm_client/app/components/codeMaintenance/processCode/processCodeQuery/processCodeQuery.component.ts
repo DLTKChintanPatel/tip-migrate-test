@@ -1,6 +1,4 @@
-// LINT_TAG 2AA6D71108BCCBE3CAC7C4D20532F929E38BF303EC94D42827EEB390D7A9BF78
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
@@ -14,7 +12,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 // MIGRATION: Replaced NavigationService with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { Router } from '@angular/router';import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { ProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeListRequestDTO.model';
 
 @Component({
@@ -23,7 +21,8 @@ import { ProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -36,8 +35,8 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     vari: any[];
     constructor(processCodeQueryService: ProcessCodeQueryService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super('factoryCodeQuery', angularDataService, navigationService, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super('factoryCodeQuery', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
         
         this.processCodeQueryService = processCodeQueryService;
         this.angularDataService = angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AuditObjectiveCommentsService} from './auditObjectiveComments.service';
 import {AuditObjectiveCommentsDomain} from './auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -16,7 +16,6 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'audit-objective-comments',
@@ -41,8 +40,8 @@ export class AuditObjectiveComments extends BaseComponentController implements O
 
     constructor(auditObjectiveCommentsService: AuditObjectiveCommentsService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("auditObjectiveComments", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("auditObjectiveComments", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService, router);
 
         this.domain = auditObjectiveCommentsDomain;
         this.angularDataService = angularDataService;

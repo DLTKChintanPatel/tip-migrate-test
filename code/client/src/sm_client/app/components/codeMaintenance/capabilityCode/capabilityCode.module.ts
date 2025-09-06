@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -9,8 +8,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { CapabilityCodeQueryModule } from './capabilityCodeQuery/capabilityCodeQuery.module';
-import { CapabilityCodeListModule } from './capabilityCodeList/capabilityCodeList.module';
+import { CapabilitycodequeryModule } from './capabilityCodeQuery/capabilityCodeQuery.module';
+import { CapabilitycodelistModule } from './capabilityCodeList/capabilityCodeList.module';
 import { CapabilityCodeFormViewModule } from './capabilityCodeFormView/capabilityCodeFormView.module';
 import { CapabilityCode }  from './capabilityCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -26,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        CapabilityCodeQueryModule, CapabilityCodeListModule,
+        CapabilitycodequeryModule, CapabilitycodelistModule,
         CapabilityCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

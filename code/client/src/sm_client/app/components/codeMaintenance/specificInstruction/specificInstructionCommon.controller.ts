@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -32,8 +33,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
     specificInstructionListService: SpecificInstructionListService;
     mapSource: DataSource;
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super(name, angularDataService, navigationService, specificInstructionDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
+        super(name, angularDataService, navigationService, specificInstructionDomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
@@ -272,7 +273,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+        this.router.navigate(['app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist']);
     }
 
     initStateForManufacturingPlan() {

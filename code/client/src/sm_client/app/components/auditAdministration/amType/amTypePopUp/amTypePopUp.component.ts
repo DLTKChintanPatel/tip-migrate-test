@@ -2,6 +2,8 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,8 +28,8 @@ export class AmTypePopUpComponent extends AmTypeCommonController implements OnIn
         this.tipPopupComponent.componentSetter(element);
     }
 
-    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypePopUp", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypePopUp", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {

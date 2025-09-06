@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
@@ -36,8 +36,8 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     @ViewChild(GridComponent) tmTrainingClassGrid: GridComponent;
     addCol: {[key: string]: QueryBuilderField;};
 
-    constructor(public classSchedulingListService: ClassSchedulingListService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
-        super('classSchedulingList', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
+    constructor(public classSchedulingListService: ClassSchedulingListService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService, router: Router) {
+        super('classSchedulingList', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -74,7 +74,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             this.queryArg.autoLoad = false;
             this.updateDataSource();
         } else if (this.domain.lastQuery) {
-            this.userData(this.domain.lastQuery);
+            this.queryData(this.domain.lastQuery);
         }
     }
 
@@ -109,7 +109,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, start: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             this.tmTrainingClassListDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
@@ -119,7 +119,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             });
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
@@ -152,7 +152,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     queryFomQueryBuilder($event: QueryParamsType): void {
-        this.userData($event.params, $event.querySource);
+        this.queryData($event.params, $event.querySource);
     }
 
     queryData(params: QueryRequestDTO, qsource?: string): void {
@@ -162,9 +162,9 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = params;
-        // TODO: Fix hlog usage - $log.info(`queryClassSchedule start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryClassSchedule, start: ${new Date().getTime() - this.domain.startMs}`);
         this.classSchedulingListService.queryClassSchedule(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info(`queryClassSchedule received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`queryClassSchedule, received: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('queryClassSchedule: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);

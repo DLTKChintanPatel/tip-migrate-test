@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -41,8 +42,8 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;	
 
     constructor(riParametersService: RiParametersService,
-        riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("riParameters", riParametersService, riParametersDomain, tipSharedService);
+        riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riParameters", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.domain = riParametersDomain;
         this.angularDataService = tipSharedService.angularDataService;

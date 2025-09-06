@@ -1,8 +1,7 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpMasterRelationService} from './ipMasterRelation.service';
@@ -57,8 +56,8 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     }
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     constructor(ipMasterRelationService: IpMasterRelationService,
-        ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("ipMasterRelation", ipMasterRelationService, ipMasterRelationDomain, tipSharedService);
+        ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipMasterRelation", ipMasterRelationService, ipMasterRelationDomain, tipSharedService, router);
 
         this.domain = ipMasterRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;

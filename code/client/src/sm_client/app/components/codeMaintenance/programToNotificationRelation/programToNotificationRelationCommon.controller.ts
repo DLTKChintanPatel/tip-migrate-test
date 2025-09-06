@@ -2,7 +2,7 @@ import * as lodash from 'lodash';
 import { GtProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginRequestDTO.model';
 import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -14,8 +14,8 @@ export class ProgramToNotificationRelationCommonController extends BaseComponent
     programToNotificationRelationService: ProgramToNotificationRelationService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, programToNotificationRelationDomain, tipSharedService);
+    constructor(name: string, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, programToNotificationRelationDomain, tipSharedService, router);
         this.domain = programToNotificationRelationDomain;
         this.programToNotificationRelationService = programToNotificationRelationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

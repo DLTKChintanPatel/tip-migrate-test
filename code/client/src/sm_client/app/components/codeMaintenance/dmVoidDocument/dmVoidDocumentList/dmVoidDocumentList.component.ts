@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmVoidDocumentListService } from './dmVoidDocumentList.service';
@@ -31,8 +31,8 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
 
     constructor(dmVoidDocumentListService: DmVoidDocumentListService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentList", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmVoidDocumentList", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService, router);
 
         this.dmVoidDocumentListService = dmVoidDocumentListService;
 

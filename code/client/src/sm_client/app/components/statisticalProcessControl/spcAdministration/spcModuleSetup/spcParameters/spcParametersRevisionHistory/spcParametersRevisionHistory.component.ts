@@ -1,6 +1,5 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-
+import { Router } from '@angular/router';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +12,6 @@ import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBa
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import {SpcSetupListRequestDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
 import {SpcSetupDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupDTO.model";
 import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
@@ -24,7 +22,8 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -39,8 +38,8 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService, spcParametersDomain: SpcParametersDomain,
-                tipSharedService: TipSharedService) {
-        super("spcParametersRevisionHistory", spcParametersDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("spcParametersRevisionHistory", spcParametersDomain, tipSharedService, router);
 
         this.spcParametersRevisionHistoryService = spcParametersRevisionHistoryService;
         this.domain = spcParametersDomain;

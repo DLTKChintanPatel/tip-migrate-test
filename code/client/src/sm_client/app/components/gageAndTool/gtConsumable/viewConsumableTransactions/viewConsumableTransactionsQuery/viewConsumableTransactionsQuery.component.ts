@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -6,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
+import { Router } from '@angular/router';import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
 import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
@@ -53,8 +52,8 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
 
     workOrderMRUValues: string[];
     constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
-        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsQuery", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewConsumableTransactionsQuery", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService, router);
         
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
         this.angularDataService = angularDataService;

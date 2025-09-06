@@ -1,8 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,6 +13,7 @@ import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeListService } from './correctiveActionCodeList.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'corrective-action-code-list',
@@ -40,8 +40,8 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeList', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('correctiveActionCodeList', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
         this.correctiveActionCodeListService = correctiveActionCodeListService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;

@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,8 +32,8 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
-    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
-        super("snParams", domain, tipSharedService, snParamsService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService, router: Router) {
+        super("snParams", domain, tipSharedService, snParamsService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -116,14 +117,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
             } else {
                 this.dataChanged();
                 if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.tipSharedService.navigationService.goToState( "app.snparams.snparamsvalidation");
+                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
             if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.tipSharedService.navigationService.goToState( "app.snparams.snparamsvalidation");
+                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
             }
         }
     }
@@ -198,7 +199,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
-                            this.tipSharedService.navigationService.goToState( this.tipSharedService.stateInfoService.getCurrentState(), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: { "reload": this.tipSharedService.stateInfoService.getCurrentState() } });
                         }
                     }
                 });
@@ -251,4 +252,4 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}// Missing CommonModule export
+}

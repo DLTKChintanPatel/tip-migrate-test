@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,8 +37,8 @@ export class NcReports extends NcReportsCommonController implements OnInit, OnDe
     
     constructor(ncReportsService: NcReportsService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
         this.ncReportsService = ncReportsService;
         this.vari = this.angularDataService.returnLanguage();
         this.domain = ncReportsDomain;

@@ -1,6 +1,6 @@
-// LINT_TAG 914BF7B959D5DC06AFD6B1D6EFCE57E1754B669D1709B98C27DB3C209F83967C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -38,8 +38,8 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.infoDrillDown.componentSetter(e);
     }
 
-    constructor(logEventsListService : LogEventsListService, logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService){
-        super("logEventsList", logEventsDomain, tipSharedService )
+    constructor(logEventsListService : LogEventsListService, logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router){
+        super("logEventsList", logEventsDomain, tipSharedService, router)
 
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;

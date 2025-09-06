@@ -1,8 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
@@ -13,6 +12,7 @@ import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCom
 import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormView.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'corrective-action-code-form-view',
@@ -35,8 +35,8 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeFormView', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('correctiveActionCodeFormView', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
         this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;

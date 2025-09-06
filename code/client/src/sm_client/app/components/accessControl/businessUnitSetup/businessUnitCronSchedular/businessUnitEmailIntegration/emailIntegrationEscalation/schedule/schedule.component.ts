@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -37,8 +38,8 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     }
 
     constructor(private scheduleService: ScheduleService, emailIntegrationEscalationService: EmailIntegrationEscalationService,
-        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("agentLog", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("agentLog", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService, router);
         }
 
     ngOnInit(): void {

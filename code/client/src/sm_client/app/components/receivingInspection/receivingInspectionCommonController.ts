@@ -1,5 +1,5 @@
+import { Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
@@ -78,9 +78,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
 
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
-        super(name,  tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(name: string, public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true, router: Router) {
+        super(name,  tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
@@ -743,9 +742,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         this.receivingInspectionService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.tipSharedService.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": result.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                     this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
@@ -763,9 +762,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.tipSharedService.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": this.getVariMessage(data.message)
-                    });
+                    }});
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
@@ -1596,12 +1595,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     }
 
     saveChanges() {
-        console.log('🔧 [DEBUG] saveChanges() called', {
-            isInitiationCompleting: this.domain.isInitiationCompleting,
-            isIdentificationTabEdited: this.domain.isIdentificationTabEdited,
-            timestamp: new Date().toISOString()
-        });
-        let Promises = [];
+                let Promises = [];
         let preventCancelChanges = false;
         // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
         // Removed in response to TASK 1951501
@@ -1654,12 +1648,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             });
             Promises.push(promise);
         }
-        console.log('🔧 [DEBUG] About to call Promise.all', {
-            promisesCount: Promises.length,
-            preventCancelChanges: preventCancelChanges,
-            isInitiationCompleting: this.domain.isInitiationCompleting
-        });
-        Promise.all(Promises).then(results => {
+                Promise.all(Promises).then(results => {
             if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                 setTimeout(()=>{
                     this.domain.cancelChanges();

@@ -1,6 +1,4 @@
-// LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
@@ -20,6 +18,7 @@ import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from 'src/sm_c
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
@@ -53,8 +52,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService) {
-        super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+        public advProductQualityService: AdvProductQualityService, public router: Router) {
+        super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         this.apqListService = apqListService;
         this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;

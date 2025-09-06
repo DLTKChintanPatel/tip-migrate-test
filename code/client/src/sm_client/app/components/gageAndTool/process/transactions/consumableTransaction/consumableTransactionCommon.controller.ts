@@ -1,6 +1,6 @@
 import BaseComponentController from "../../../../baseComponent.controller";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import DataSource from 'devextreme/data/data_source';
 import { ConsumableTransactionDomain } from "./consumableTransaction.domain";
@@ -13,8 +13,8 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     filter: any;
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,
-		public consumableTransactionService: ConsumableTransactionService) {
-			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+		public consumableTransactionService: ConsumableTransactionService, router: Router) {
+			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 	}
 
     getCurrentLoggedInUserData() {

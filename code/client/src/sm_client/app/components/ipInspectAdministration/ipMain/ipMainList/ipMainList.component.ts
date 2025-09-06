@@ -1,10 +1,9 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
+import { Router } from '@angular/router';import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainListService } from "./ipMainList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
@@ -33,9 +32,9 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
     @ViewChild(GridComponent) gridComponent: GridComponent;
     
     constructor(private ipMainListService: IpMainListService,public domain: IpMainDomain, tipSharedService: TipSharedService
-        , ipMainService: IpMainService) {
+        , ipMainService: IpMainService, router: Router) {
 
-        super('ipMainList', ipMainService, domain, tipSharedService);
+        super('ipMainList', ipMainService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

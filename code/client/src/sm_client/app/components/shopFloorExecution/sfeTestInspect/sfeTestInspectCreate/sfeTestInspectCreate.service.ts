@@ -29,7 +29,7 @@ import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComp
     providedIn: "root"
 })
 export class SfeTestInspectCreateService {
-    constructor(private angularDataService: AngularDataService, private router: Router, private activatedRoute: ActivatedRoute) {}
+    constructor(private angularDataService: AngularDataService, router: Router, private activatedRoute: ActivatedRoute) {}
 
     getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: any, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
         return new Promise(resolve => {

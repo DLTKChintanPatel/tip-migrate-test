@@ -1,7 +1,7 @@
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog'
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -64,9 +64,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -120,20 +119,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.navigationService.goToState( 'app.changemanagement.cmidentification', stateParams );
+            this.router.navigate(['app.changemanagement.cmidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.navigationService.goToState('app.changemanagement.cmprocessing');
+        this.router.navigate(['app.changemanagement.cmprocessing']);
     }
 
     navigateToApproval(): void {
-        this.navigationService.goToState('app.changemanagement.cmapprovals');
+        this.router.navigate(['app.changemanagement.cmapprovals']);
     }
 
     navigateToClosure(): void {
-        this.navigationService.goToState('app.changemanagement.cmclosure');
+        this.router.navigate(['app.changemanagement.cmclosure']);
     }
 
     showCmTypeModal(): void {

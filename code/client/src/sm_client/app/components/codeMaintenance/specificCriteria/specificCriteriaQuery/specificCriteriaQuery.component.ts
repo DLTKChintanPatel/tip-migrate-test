@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { SpecificCriteriaQueryService } from './specificCriteriaQuery.service';
 import {SpecificCriteriaDomain} from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -94,8 +94,8 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     findFormTarget: string;
     selectedField: string;
 
-    constructor(specificCriteriaQueryService: SpecificCriteriaQueryService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteriaQuery", specificCriteriaDomain, tipSharedService, specificCriteriaQueryService);
+    constructor(specificCriteriaQueryService: SpecificCriteriaQueryService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteriaQuery", specificCriteriaDomain, tipSharedService, specificCriteriaQueryService, router);
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

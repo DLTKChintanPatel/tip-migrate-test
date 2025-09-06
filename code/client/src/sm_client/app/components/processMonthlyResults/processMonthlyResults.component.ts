@@ -1,5 +1,6 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from './processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "./processMonthlyResultsCommon.controller";
@@ -12,6 +13,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 @Component({
     selector: 'process-monthly-results',
     templateUrl: './processMonthlyResults.html',
@@ -21,6 +23,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
+    RouterModule,
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
     CommodityFindFormComponent
@@ -44,8 +47,8 @@ export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController
         this.commodityFindForm.componentSetter(e);
     }
     constructor(processMonthlyResultsService: ProcessMonthlyResultsService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("processmonthlyresults", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("processmonthlyresults", processMonthlyResultsDomain, tipSharedService, router);
 
         this.domain = processMonthlyResultsDomain;
         this.processMonthlyResultsService = processMonthlyResultsService;

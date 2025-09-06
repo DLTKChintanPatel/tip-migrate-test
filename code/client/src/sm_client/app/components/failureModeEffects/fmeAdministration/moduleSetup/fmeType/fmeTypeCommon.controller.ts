@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
@@ -22,9 +22,8 @@ export class FmeTypeCommonController extends BaseComponentController {
     record: FmeTypeExtendedType;
     hasSavedAttachmentBars: boolean;
 
-    constructor(public name: string, public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     activate() {
@@ -64,7 +63,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         } else {
             this.domain.isScreenReadOnly = true;
             this.warningMessage = "You are not authorized to access FME Type";
-            this.tipSharedService.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
     }
 
@@ -182,7 +181,7 @@ export class FmeTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                     }
                 }

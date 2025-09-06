@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -41,11 +40,11 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
     }
 
     onBusinessUnitUpdated(queryData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = queryData.businessUnit
     }
 
     shouldClear(queryData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -121,8 +120,8 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        userData.loginId,
-            "businessUnit" :    userData.businessUnit
+            "revisedBy":        queryData.loginId,
+            "businessUnit" :    queryData.businessUnit
         };
     }
 

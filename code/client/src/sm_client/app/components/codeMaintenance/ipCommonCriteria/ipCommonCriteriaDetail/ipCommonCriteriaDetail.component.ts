@@ -39,6 +39,7 @@ import { CommonCriteriaValidationInterface } from "src/sm_client/app/interfaces/
 import { ExtendedIpCommCrit } from "src/sm_client/app/common/dataservice/domain/ipCommCrit.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'ip-common-criteria-detail',
@@ -161,8 +162,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, angularDataService: AngularDataService,
-        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
 
         this.ipCommonCriteriaDetailService  = ipCommonCriteriaDetailService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
@@ -1453,8 +1454,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     } else {
                         this.createNewCustomElement();
                     }
-                    // TODO:
-                    //Data is not loading in datagrid on first attempt
+                                        //Data is not loading in datagrid on first attempt
                      this.customDataCalcDataGrid.getGridInstance().refresh();
                 }
             });

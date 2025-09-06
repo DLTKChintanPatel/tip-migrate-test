@@ -1,6 +1,6 @@
-// LINT_TAG 605CF3051D172D1AA351E4C8D090330032BEEB6D4C363CA2AB8FF7F2A489A31F
 'use strict';
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
+import { Router } from '@angular/router';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -11,7 +11,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-personnel-class-query',
@@ -19,7 +18,8 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],    
   })
 
@@ -30,8 +30,8 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, 
-        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
+        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.tmPersonnelClassQueryService = tmPersonnelClassQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;

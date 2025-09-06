@@ -1,5 +1,4 @@
 import { map } from 'rxjs/operators';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -85,7 +84,7 @@ export class PurchasingDetailService {
     newPlanningStatus: any;
     poLineNoteAttachment: TipAttachmentBarComponent; 
   
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private router: Router, private activatedRoute: ActivatedRoute) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, protected router: Router, private activatedRoute: ActivatedRoute) {
            this.angularDataService = angularDataService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;

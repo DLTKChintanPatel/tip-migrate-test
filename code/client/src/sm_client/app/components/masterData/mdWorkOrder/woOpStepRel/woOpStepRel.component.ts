@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -9,7 +10,6 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
@@ -48,7 +48,8 @@ export type WoOpStepRelAuditParam = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -118,9 +119,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
     
-    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
-                public nonconformanceService: NonconformanceService) {
-        super("woOpStepRel", domain, tipSharedService);
+    constructor(public woOpStepRelService: WOOpStepRelService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
+                public nonconformanceService: NonconformanceService, protected router: Router) {
+        super("woOpStepRel", domain, tipSharedService, router);
     }
  
     ngOnInit(): void {

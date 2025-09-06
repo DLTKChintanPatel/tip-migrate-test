@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +9,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DocumentViewerListService } from 'src/sm_client/app/components/documentViewer/documentViewerList/documentViewerList.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-dm-viewer-list',
@@ -28,8 +28,8 @@ export class GlobalProductParametersDmViewerListComponent extends GlobalProductP
     dmViewerGridConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(private dmViewerListService: DocumentViewerListService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParametersDmViewerList", globalProductParametersDomain, tipSharedService);
+    constructor(private dmViewerListService: DocumentViewerListService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersDmViewerList", globalProductParametersDomain, tipSharedService, router);
         this.domain = globalProductParametersDomain;
         this.dmViewerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_CONTAINER;
         this.dmViewerGridGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_GENERIC_NAME;       

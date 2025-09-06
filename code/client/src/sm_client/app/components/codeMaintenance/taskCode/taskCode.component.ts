@@ -1,9 +1,9 @@
-import { RouterModule } from '@angular/router';// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -33,9 +33,9 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     userData: any;
     taskCodeService: TaskCodeService;
    
-    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
        
-		super('taskCode', angularDataService, navigationService, taskCodeDomain, tipSharedService);
+		super('taskCode', angularDataService, navigationService, taskCodeDomain, tipSharedService, router);
         this.domain = taskCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG DABD5A7B2EF3AE95814E48277B7D4A9D793D269FC3B0BABC1EFB14F789E7D49A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -77,8 +76,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     // MIGRATION: StateParams replaced with Angular Router params
     stateParams: any;
   
-    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
-       super("operationCode", angularDataService, navigationService, operationcodedomain,  tipSharedService);
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
+       super("operationCode", angularDataService, navigationService, operationcodedomain,  tipSharedService, router);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -91,7 +90,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.stateParams = this.activatedRoute.snapshot.params;
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.warningMessage = "You are not authorized to access operation Codes";
-        //     this.navigationService.goToState('error', {data: this.warningMessage });
+        //     this.router.navigate(['error'], { queryParams: {data: this.warningMessage } });
         // } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
         //     this.screenViewOnly = false;
         // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
@@ -137,7 +136,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             //what to do here ???
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
 
         if (isNullOrEmpty(this.domain.accessType)) {
@@ -206,6 +205,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
     disabledRefreshBtn() {
         return this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist") ? false : true;
+    }
+
+    goToApprovals() {
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.operationcode.operationcodeapprovals')]);
     }
 
     dateToFrmtDate(dateObj) {
@@ -277,9 +280,9 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
         //oopCodeScope and state.go??
         if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-            this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+            this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
         } else {
-            this.navigationService.goToState("app.operationcode.operationcodedetails");
+            this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedetails')]);
         }
         this.domain.dispatchEvent('CREATE_OPERATION_CODE');
     }
@@ -383,11 +386,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         } else {
             state = "app.codemaintenance.specificinstruction.specificinstructionquery";
         }
-        this.navigationService.goToState(state,
-            { "operationCode": (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null) });
+        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: { "operationCode": (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null) } });
     }
 
-    initializeStateVariables() {
+    initializeStateVariables(): void {
         if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.queryState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
             this.listState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist";
@@ -405,11 +407,11 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         }
     }
 
-    showWarningMessageDialog(msg, decision) {
+    showWarningMessageDialog(msg: string, decision: string) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-    addPlanToOperationCode() {
+    addPlanToOperationCode(): void {
         this.showWarningMessageDialog('WOULD_YOU_LIKE_TO_COPY_OPETATION_CODE_FOR_USE_IN_THE_MANUFACTURING_PLAN', MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 let params = {
@@ -440,7 +442,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         });
     }
 
-    disableAddToPlan() {
+    disableAddToPlan(): boolean {
         return lodash.isEqual(this.domain.currentSelectedOperationRecord, {})
         || this.domain.currentSelectedOperationRecord == null
         || objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -453,7 +455,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         ;
     }
 
-    disabledCopyOperation() {
+    disabledCopyOperation(): boolean {
         return this.domain.accessType != 'E'
         || lodash.isEqual(this.domain.currentSelectedOperationRecord, {})
         || this.domain.currentSelectedOperationRecord == null
@@ -465,22 +467,22 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         ;
     }
 
-    refreshList() {
+    refreshList(): void {
         this.domain.dispatchEvent('REFRESH_OPERATION_CODE_LIST');
        // this.opCodeScope.$broadcast('REFRESH_OPERATION_CODE_LIST');
     }
 
-    toggleShowCurrentOperation() {
+    toggleShowCurrentOperation(): void {
         this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
         this.domain.dispatchEvent('CHANGE_CURRENT_PLAN');
       //  this.opCodeScope.$broadcast('CHANGE_CURRENT_PLAN');
     }
 
-    toggleHeader() {
+    toggleHeader(): void {
         this.displayDetail = !this.displayDetail;
     }
 
-    viewOnlyCheckForMfgPlan() {
+    viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
@@ -488,7 +490,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
 
-    openAuditTrailModal () {
+    openAuditTrailModal(): void {
        // angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
         showModal("#operationCodeAuditTrailWarningModal");
         let params = {
@@ -515,7 +517,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         } );
     }
 
-    listAuditTrailGetGridConfig ( self ) {
+    listAuditTrailGetGridConfig(self: any): any {
         let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeAuditTrailListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.operationCodeservice.getAuditTrailListGridColumns( this.vari[0] );
         // gridConfig.bindingOptions = {
@@ -536,16 +538,16 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         return gridConfig;
     }
 
-    disableAuditTrail() {
+    disableAuditTrail(): boolean {
         return this.objectIsNullOrEmpty(this.domain.currentSelectedOperationRecord);
     }
 
-    deleteOperationCode() {
+    deleteOperationCode(): void {
         this.domain.currentSelectedOperationRecord.rstatus = "I";
         this.deleteOrReactivateOperationCode();
     }
 
-    deleteOrReactivateOperationCode() {
+    deleteOrReactivateOperationCode(): void {
         this.prepareOperationCodeBeforeSaving();
         let params = {
             "isOperationCodeDetailUpdated":   true,
@@ -588,22 +590,22 @@ export class OperationCodeComponent extends  BaseComponentController implements 
                 if (this.domain.currentOperationCodeGridResults.length == 0) {
                     this.domain.clearDomain();
                     if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery");
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery')]);
                     } else {
-                        this.navigationService.goToState("app.operationcode.operationcodequery");
+                        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodequery')]);
                     }
                 } else {
                     if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist')]);
                     } else {
-                        this.navigationService.goToState("app.operationcode.operationcodelist");
+                        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodelist')]);
                     }
                 }
             }
         } );
     }
 
-    prepareOperationCodeBeforeSaving () {
+    prepareOperationCodeBeforeSaving(): void {
         let fieldsToConvert = [ 'allowEditPieceLevelData' ];
 
         fieldsToConvert.forEach(field => {
@@ -631,6 +633,30 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
     getVariMessage(messageKey: string): string {
         return this.vari && this.vari[0] && this.vari[0][messageKey] ? this.vari[0][messageKey] : messageKey;
+    }
+
+    goToQuery(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodequery')]);
+    }
+
+    goToList(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodelist')]);
+    }
+
+    goToCodeDetails(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedetails')]);
+    }
+
+    goToDataCapture(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcustomdatacapture')]);
+    }
+
+    goToSkillLevelRelation(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodeskilllevelrelation')]);
+    }
+
+    goToDefectCodeRelation(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedefectrelation')]);
     }
 
     // MIGRATION: Use MESSAGE_DIALOG_BOX directly instead of enums wrapper

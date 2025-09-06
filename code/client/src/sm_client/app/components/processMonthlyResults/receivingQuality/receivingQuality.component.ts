@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +18,8 @@ import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/sup
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,8 +33,8 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(receivingQualityService: ReceivingQualityService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("receivingQuality", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("receivingQuality", processMonthlyResultsDomain, tipSharedService, router);
         this.receivingQualityService = receivingQualityService;
         this.domain = processMonthlyResultsDomain;
     }

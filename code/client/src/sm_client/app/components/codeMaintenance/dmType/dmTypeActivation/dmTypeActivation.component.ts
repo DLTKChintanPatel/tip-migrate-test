@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DmTypeCommonController } from "../dmTypeCommon.controller";
@@ -7,7 +8,6 @@ import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
 import { frequencyTypeList } from "src/sm_client/app/components/common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -24,7 +24,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule
     ],  })
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
@@ -45,8 +46,8 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
     }
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeActivationService: DmTypeActivationService, dmTypeService: DmTypeService) {
-        super("dmType", domain, tipSharedService, dmTypeService);
+        private dmTypeActivationService: DmTypeActivationService, dmTypeService: DmTypeService, router: Router) {
+        super("dmType", domain, tipSharedService, dmTypeService, router);
 		
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

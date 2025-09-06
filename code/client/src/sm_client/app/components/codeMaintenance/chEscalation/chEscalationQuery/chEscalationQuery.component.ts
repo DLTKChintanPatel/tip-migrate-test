@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -6,13 +5,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChEscalationQueryService } from './chEscalationQuery.service';
 import {ChEscalationDomain} from '../chEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -49,8 +48,8 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(ComplaintFindFormComponent) complaintFindFormComponent: ComplaintFindFormComponent;
 
     constructor(chEscalationQueryService: ChEscalationQueryService, angularDataService: AngularDataService, 
-        chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("chEscalationQuery", angularDataService, navigationService, chEscalationDomain, tipSharedService);
+        chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chEscalationQuery", angularDataService, navigationService, chEscalationDomain, tipSharedService, router);
         
         this.chEscalationQueryService = chEscalationQueryService;
         this.angularDataService = angularDataService;

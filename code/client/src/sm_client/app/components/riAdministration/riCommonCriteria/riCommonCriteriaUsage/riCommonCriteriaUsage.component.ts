@@ -1,12 +1,12 @@
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { RiCommonCriteriaUsageService } from './riCommonCriteriaUsage.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -52,8 +52,8 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
     @ViewChild(GridComponent) riCommonClauseUsageGrid: GridComponent;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService,  public riCommonCriteriaService: RiCommonCriteriaService) {
-			super("riCommonCriteriaUsage", domain, tipSharedService, riCommonCriteriaService);
+			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService,  public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
+			super("riCommonCriteriaUsage", domain, tipSharedService, riCommonCriteriaService, router);
     }
 
     ngOnInit(): void {

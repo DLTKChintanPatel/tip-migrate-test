@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -37,8 +37,8 @@ export class EventLocation extends BaseComponentController implements OnInit, On
 
     constructor(eventLocationService: EventLocationService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("eventLocation", angularDataService, navigationService, eventLocationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("eventLocation", angularDataService, navigationService, eventLocationDomain, tipSharedService, router);
 
         this.domain = eventLocationDomain;
         this.angularDataService = angularDataService;

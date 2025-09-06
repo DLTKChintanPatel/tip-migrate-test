@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -44,8 +45,8 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
     skipLotHistoryList: RiSkipLotHist[];
 
     constructor(private riMasterRelationSkipLotService: RiMasterRelationSkipLotService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationSkipLot", riMasterRelationDomain, tipSharedService, riMasterRelationService)
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationSkipLot", riMasterRelationDomain, tipSharedService, riMasterRelationService, router)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

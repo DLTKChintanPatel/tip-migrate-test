@@ -1,11 +1,9 @@
-// LINT_TAG 69252A926D805E1FB2516004AA93125DE884403BC5FF463741E574EDA74A6E37
 'use strict';
 
 import { Component, Input } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -134,7 +132,8 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class NonConformanceModuleComponent {

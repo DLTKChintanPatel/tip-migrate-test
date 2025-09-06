@@ -1,14 +1,12 @@
-// LINT_TAG 6714C8DFAFB59226C5D70280A272D47AC12D25BDBFFCD4097D8D72F1E1EDCBC6
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
+import { Router } from '@angular/router';import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
@@ -38,8 +36,8 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
 
     constructor(private ncTypeSetupActivationAutoAssignService: NcTypeSetupActivationAutoAssignService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupActivationAutoAssign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupActivationAutoAssign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

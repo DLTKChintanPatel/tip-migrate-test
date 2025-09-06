@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -11,16 +10,16 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { CaType } from "./caType.component";
-import { CaTypeListModule } from "./caTypeList/caTypeList.module";
-import { CaTypeActivationModule } from "./activation/activation.module";
-import { CaTypeIntegrationModule } from "./integration/integration.module";
-import { CaTypeCodeUsageModule } from "./codeUsage/codeUsage.module";
+import { CatypelistModule } from "./caTypeList/caTypeList.module";
+import { ActivationModule } from "./activation/activation.module";
+import { IntegrationModule } from "./integration/integration.module";
+import { CodeusageModule } from "./codeUsage/codeUsage.module";
 import { CaTypeCaPopUpModule } from "./caPopUp/caPopUp.module";
 import { CaTypeNotificationsModule } from "./caNotifications/caNotifications.module";
-import { CaTypeValidationModule } from "./validation/validation.module";
-import { CaTypeVoidRevisionReassignmentModule } from "./voidRevisionReassignment/voidRevisionReassignment.module";
-import { CaTypeCommentsModule } from "./caTypeComments/caTypeComments.module";
-import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module";
+import { ValidationModule } from "./validation/validation.module";
+import { VoidrevisionreassignmentModule } from "./voidRevisionReassignment/voidRevisionReassignment.module";
+import { CatypecommentsModule } from "./caTypeComments/caTypeComments.module";
+import { CatyperelationsModule } from "./caTypeRelations/caTypeRelations.module";
 // TODO: // CaTypeUiConfigModule // TODO: Module not found not found in component - commenting out
 // import { // CaTypeUiConfigModule // TODO: Module not found } from './caType.component';
 
@@ -30,23 +29,16 @@ import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module"
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        CaTypeListModule,
-        CaTypeActivationModule,
-        CaTypeIntegrationModule,
-        CaTypeCodeUsageModule,
+        CatypelistModule,
+        ActivationModule,
+        IntegrationModule,
+        CodeusageModule,
         CaTypeCaPopUpModule,
         CaTypeNotificationsModule,
-        CaTypeValidationModule,
-        CaTypeVoidRevisionReassignmentModule,
-        CaTypeRelationsModule,
-        CaTypeCommentsModule,
+        ValidationModule,
+        VoidrevisionreassignmentModule,
+        CatyperelationsModule,
+        CatypecommentsModule,
         CaType],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeModule { }
-
-export { CaTypeModule };
+export class CaTypeModule { }

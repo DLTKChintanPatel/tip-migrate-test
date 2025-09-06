@@ -1,15 +1,13 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NcReportsDomain } from './ncReports.domain';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -20,8 +18,8 @@ export class NcReportsCommonController extends BaseComponentController {
     domain: NcReportsDomain;
     supplierRestricted: any;
 
-    constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, null, tipSharedService);
+    constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, null, tipSharedService, router);
         this.ncReportsService = ncReportsService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.supplierRestrictionObj = this.getSupplierRestrictionInformation();

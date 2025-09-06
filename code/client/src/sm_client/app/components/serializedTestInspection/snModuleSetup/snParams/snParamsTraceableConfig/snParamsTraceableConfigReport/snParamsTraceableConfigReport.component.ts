@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
@@ -29,8 +29,8 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 	firstLoad: boolean;
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
-        private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
-		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService); 
+        private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService, router: Router) {
+		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService, router); 
 		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
         this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;       
         this.snTraceTemplateConfig = this.getListGridConfigs();

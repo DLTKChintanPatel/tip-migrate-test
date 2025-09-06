@@ -1,10 +1,9 @@
-// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TaskCodeListService } from './taskCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -38,15 +37,14 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
     taskCodeListGridData: GTaskCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     taskCodeGridConfig: TipGridConfig<any>;
-    $state: any;
     taskCodeGridHelper: GridHelper;
     domain: TaskCodeDomain;
     taskCodeGridDataSource: any;
     firstLoad: boolean;
 
-    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
+    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         
-        super('taskCodeList', angularDataService, navigationService, taskCodedomain, tipSharedService);
+        super('taskCodeList', angularDataService, navigationService, taskCodedomain, tipSharedService, router);
         
         this.taskCodeListService = taskCodeListService;
 
@@ -141,7 +139,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.taskcode.taskcodeformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.taskcode.taskcodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

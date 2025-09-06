@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DefectLocationToDefectRelationListService } from './defectLocationToDefectRelationList.service';
 import {DefectLocationToDefectRelationDomain, DefectLocationToDefectRelationDomainEventTypes} from '../defectLocationToDefectRelation.domain';
@@ -36,9 +36,9 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
     constructor(defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, navigationService: NavigationService,
         tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, 
-        defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
+        defectLocationToDefectRelationService: DefectLocationToDefectRelationService, router: Router) {
         super("defectLocationToDefectRelationList", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
-            navigationService, defectLocationToDefectRelationDomain, tipSharedService);
+            navigationService, defectLocationToDefectRelationDomain, tipSharedService, router);
 
         this.defectLocationToDefectRelationListService = defectLocationToDefectRelationListService;
 

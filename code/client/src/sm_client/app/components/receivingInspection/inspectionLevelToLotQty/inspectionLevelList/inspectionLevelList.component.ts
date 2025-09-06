@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionLevelListService } from "./inspectionLevelList.service";
@@ -14,14 +13,15 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'inspection-level-list',
     templateUrl: './inspectionLevelList.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +43,8 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     isFilteredOrSorted: any;
 
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionLevelList", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService, router);
         this.inspectionLevelListService = inspectionLevelListService;
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;

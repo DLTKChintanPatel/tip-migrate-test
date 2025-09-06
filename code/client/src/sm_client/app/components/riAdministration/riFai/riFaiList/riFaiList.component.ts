@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -30,8 +30,8 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
     @ViewChild('riFaiListGrid') riFaiListDataGrid: GridComponent;
     gridHelper: GridHelper;
 
-    constructor (private riFaiListService: RiFaiListService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService ) {
-        super( 'riFaiList', domain, tipSharedService, riFaiService);
+    constructor (private riFaiListService: RiFaiListService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService, router: Router ) {
+        super( 'riFaiList', domain, tipSharedService, riFaiService, router);
     }
 
     ngOnInit(): void {
@@ -107,7 +107,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.rifai.rifaiinspect");
+                    this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]);
                 }
             }
         };

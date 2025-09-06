@@ -1,6 +1,4 @@
-// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -13,6 +11,7 @@ import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
@@ -21,7 +20,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],})
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
@@ -30,8 +30,8 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('apprRejectQuery', angularDataService, navigationService, apprRejectDomain, tipSharedService);
+    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectQuery', angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectQueryService = apprRejectQueryService;
         this.domain = apprRejectDomain;

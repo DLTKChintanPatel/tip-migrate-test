@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
@@ -14,17 +13,17 @@ import { CommodityToCommonCrit }  from './commodityToCommonCrit.component';
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { RiCommodityQueryModule } from "./riCommodityQuery/riCommodityQuery.module";
-import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommodityToCommonCrit.module";
+import { RicommodityqueryModule } from "./riCommodityQuery/riCommodityQuery.module";
+import { RicommoditytocommoncritModule } from "./riCommodityToCommonCrit/riCommodityToCommonCrit.module";
 
 @NgModule({
     imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        RiCommodityQueryModule,
+        RicommodityqueryModule,
         RiCommodityCodeListModule,
-        RiCommodityToCommonCritModule,
+        RicommoditytocommoncritModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

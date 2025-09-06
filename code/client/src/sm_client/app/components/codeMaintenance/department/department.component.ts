@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -31,8 +31,8 @@ export class Department extends DepartmentCommonController implements OnInit, On
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor( departmentService: DepartmentService, angularDataService: AngularDataService, navigationService: NavigationService,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentService = departmentService;
         this.angularDataService = angularDataService;
         this.domain = departmentDomain;

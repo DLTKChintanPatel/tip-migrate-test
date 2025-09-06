@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -27,6 +26,11 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         active: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        active: boolean,
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,16 +47,21 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            usingChildren: false,
+            active: true,
+            detectionControl: null
+        };
+        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null
@@ -63,7 +72,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         this.currentGridResults = [];
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit":         userData.businessUnit,
             "RStatus":              'A',
@@ -162,6 +171,11 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            active: true,
+            detectionControl: null
+        };
+        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null

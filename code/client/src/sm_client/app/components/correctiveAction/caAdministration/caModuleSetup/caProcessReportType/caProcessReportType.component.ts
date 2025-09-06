@@ -1,7 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,7 +10,6 @@ import {CaProcessReportTypeService} from './caProcessReportType.service';
 import {CaProcessReportTypeDomain} from './caProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {CaProcessReportTypeCommonController} from "./caProcessReportTypeCommon.controller";
 import {CaProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
@@ -39,8 +37,8 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caProcessReportType", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caProcessReportType", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = caProcessReportTypeDomain;
         this.angularDataService = angularDataService;

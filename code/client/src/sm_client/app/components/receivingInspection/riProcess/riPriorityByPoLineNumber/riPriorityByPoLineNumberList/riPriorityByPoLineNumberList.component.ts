@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,7 +7,7 @@ import { RiPriorityByPoLineNumberListService } from './riPriorityByPoLineNumberL
 import {RiPriorityByPoLineNumberDomain, RiPriorityByPoLineNumberDomainEventTypes} from '../riPriorityByPoLineNumber.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -32,8 +31,8 @@ export class RiPriorityByPoLineNumberList extends BaseComponentController implem
 
     constructor(riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberList", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPoLineNumberList", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService, router);
 
         this.riPriorityByPoLineNumberListService = riPriorityByPoLineNumberListService;
 

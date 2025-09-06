@@ -1,9 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
+import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationQueryService } from "./locationToFactoryRelationQuery.service";
@@ -36,8 +35,8 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     
     constructor(public locationToFactoryRelationQueryService: LocationToFactoryRelationQueryService, locationToFactoryRelationService: LocationToFactoryRelationService, 
-        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToFactoryRelationQuery', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToFactoryRelationQuery', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

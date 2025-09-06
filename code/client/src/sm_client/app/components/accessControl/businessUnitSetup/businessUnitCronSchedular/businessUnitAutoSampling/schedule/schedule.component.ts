@@ -7,6 +7,7 @@ import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfo
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
@@ -47,8 +48,8 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitAutoSamplingService: BusinessUnitAutoSamplingService,
-        public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

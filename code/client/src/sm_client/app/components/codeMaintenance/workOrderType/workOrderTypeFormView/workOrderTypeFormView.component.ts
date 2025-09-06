@@ -1,4 +1,3 @@
-// LINT_TAG C9E06F00FD3A78E90806F8615301A8B29258408AAB1D8C967562575509DFD369
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,9 +9,9 @@ import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeFormViewService} from "./workOrderTypeFormView.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'work-order-type-form-view',
@@ -33,8 +32,8 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
     vari: any[];
     record: any;
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeFormView", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService)
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("workOrderTypeFormView", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router)
 
         this.workOrderTypeFormViewService = workOrderTypeFormViewService;
         this.domain = workOrderTypeDomain;

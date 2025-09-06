@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RouterModule } from '@angular/router';
@@ -8,7 +9,6 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -92,8 +92,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     @ViewChild("ulHistoryAttachment") ulHistoryAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("llHistoryAttachment") llHistoryAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(traceableBOMService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService ) {
-        super("traceableBOM", traceableBOMService, domain, tipSharedService);
+    constructor(traceableBOMService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, router: Router ) {
+        super("traceableBOM", traceableBOMService, domain, tipSharedService, router);
 
         this.traceableBOMUpperHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
         this.traceableBOMUpperHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;

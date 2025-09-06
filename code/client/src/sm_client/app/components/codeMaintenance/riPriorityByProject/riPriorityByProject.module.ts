@@ -4,8 +4,8 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { RiPriorityByProjectQueryModule } from './riPriorityByProjectQuery/riPriorityByProjectQuery.module';
-import { RiPriorityByProjectListModule } from './riPriorityByProjectList/riPriorityByProjectList.module';
+import { RiprioritybyprojectqueryModule } from './riPriorityByProjectQuery/riPriorityByProjectQuery.module';
+import { RiprioritybyprojectlistModule } from './riPriorityByProjectList/riPriorityByProjectList.module';
 import { RiPriorityByProjectFormViewModule } from './riPriorityByProjectFormView/riPriorityByProjectFormView.module';
 import { RiPriorityByProject }  from './riPriorityByProject.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -20,8 +20,8 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        RiPriorityByProjectQueryModule,
-        RiPriorityByProjectListModule,
+        RiprioritybyprojectqueryModule,
+        RiprioritybyprojectlistModule,
         RiPriorityByProjectFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule

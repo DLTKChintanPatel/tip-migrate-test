@@ -1,6 +1,7 @@
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
@@ -10,7 +11,6 @@ import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-// TODO: Fix hlog import - import $log from "hlog";
 import {TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import {TipPivotGridHelper} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
@@ -152,8 +152,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     isPivotGridUpdated: boolean = false;
 
     constructor(itemMasterListService: ItemMasterListService,
-                itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService) {
-        super("itemMasterList", itemMasterDomain, tipSharedService);
+                itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterList", itemMasterDomain, tipSharedService, router);
 
         this.itemMasterListService = itemMasterListService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -1,6 +1,4 @@
-// LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +10,7 @@ import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { Router } from '@angular/router';
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
@@ -37,8 +36,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
     }
 
     constructor(public chTypePopupService: ChTypePopupService, chTypeDomain: ChTypeDomain, 
-        chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chTypePopup", chTypeDomain, tipSharedService);
+        chTypeService: ChTypeService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("chTypePopup", chTypeDomain, tipSharedService, router);
         this.domain = chTypeDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

@@ -1,4 +1,3 @@
-// LINT_TAG 995C3F7C94A04982505178D88216DE1A74CCA75D9D3D0443BD9F13D434E98F87
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
@@ -21,7 +20,8 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class ShopFloorExecutionModuleComponent {

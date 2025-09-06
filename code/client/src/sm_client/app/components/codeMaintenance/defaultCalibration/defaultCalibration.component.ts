@@ -1,5 +1,5 @@
 'use strict';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -30,8 +30,8 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     lookupObj: any;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService) {
-        super("defaultCalibration", domain, tipSharedService, defaultCalibrationService);
+    constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService, router: Router) {
+        super("defaultCalibration", domain, tipSharedService, defaultCalibrationService, router);
         this.domain.allAttachmentBarSettings = [];
     }
 

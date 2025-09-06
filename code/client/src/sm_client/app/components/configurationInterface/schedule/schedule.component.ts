@@ -16,6 +16,7 @@ import { ConfigurationInterfaceService } from "../configurationInterface.service
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { ScheduleService } from "./schedule.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'schedule',
@@ -48,8 +49,8 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     }
 
     constructor(private scheduleService: ScheduleService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("schedule",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("schedule",configurationInterfaceService,  domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -391,7 +392,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
                     this.domain.originalGridData = this.domain.originalGridData.map ((agentInfo) => {
                         if (agentInfo.agentPk == this.userData.agentPk && agentInfo.agentStatusPk == this.userData.agentStatusPk
-                                && agentInfo.agentOprionsPk == this.userData.agentOprionsPk) {
+                                && agentInfo.agentOptions == this.userData.agentOptions) {
                             return this.userData;
                         } else {
                             return agentInfo;

@@ -1,6 +1,4 @@
-// LINT_TAG 42BB19541B822BD1461BF6DBD4563D0C6F84A35EC7491287A9BF6098BFFC46AF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +12,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
@@ -27,7 +26,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
     criteriaStatusListService: CriteriaStatusListService;
@@ -46,8 +46,8 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
 
     constructor(criteriaStatusListService: CriteriaStatusListService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("criteriaStatusList", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("criteriaStatusList", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.criteriaStatusListService = criteriaStatusListService;
         this.criteriaStatusService = criteriaStatusService;

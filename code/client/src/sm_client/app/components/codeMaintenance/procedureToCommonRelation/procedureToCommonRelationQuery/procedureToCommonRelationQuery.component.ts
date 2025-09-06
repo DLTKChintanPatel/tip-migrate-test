@@ -1,9 +1,8 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -42,8 +41,8 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
         this.procedureCodeFindForm.componentSetter(element);
     }
     constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, procedureToCommonRelationService : ProcedureToCommonRelationService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationQuery", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("procedureToCommonRelationQuery", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
         
         this.procedureToCommonRelationQueryService = procedureToCommonRelationQueryService;
         this.domain = procedureToCommonRelationDomain;

@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,7 +21,7 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
 })
 export class SnParamsTraceableConfig extends SnParamsCommonController {
     constructor(snParamsDomain: SnParamsDomain, snParamsService: SnParamsService,
-            tipSharedService: TipSharedService) {
-        super("snParamsTraceableConfig", snParamsDomain, tipSharedService, snParamsService);
+            tipSharedService: TipSharedService, router: Router) {
+        super("snParamsTraceableConfig", snParamsDomain, tipSharedService, snParamsService, router);
     }
 }

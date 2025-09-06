@@ -3,8 +3,8 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 // import {fracasState} from [state file];
-import {FracasQueryModule} from "./fracasQuery/fracasQuery.module";
-import {FracasListModule} from "./fracasList/fracasList.module";
+import {FracasqueryModule} from "./fracasQuery/fracasQuery.module";
+import {FracaslistModule} from "./fracasList/fracasList.module";
 import {FracasFormViewModule} from "./fracasFormView/fracasFormView.module";
 import {Fracas} from './fracas.component';
 
@@ -13,8 +13,8 @@ import {Fracas} from './fracas.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        FracasQueryModule,
-        FracasListModule,
+        FracasqueryModule,
+        FracaslistModule,
         FracasFormViewModule,
         Fracas
     ],

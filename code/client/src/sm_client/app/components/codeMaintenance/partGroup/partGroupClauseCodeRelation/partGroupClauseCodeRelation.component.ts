@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupDomain } from "../partGroup.domain";
 import { PartGroupClauseCodeRelationService } from "./partGroupClauseCodeRelation.service";
 import { PartGroupCommonController } from "../partGroupCommon.controller";
@@ -31,7 +32,9 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ]
 })
 
@@ -67,8 +70,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     @ViewChild("clauseCodeNotesContainer") clauseCodeNotesContainer: DxHtmlEditorComponent;
 
     constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, angularDataService: AngularDataService, partGroupDomain: PartGroupDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("partGroupClauseCodeRelation", angularDataService, navigationService, partGroupDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupClauseCodeRelation", angularDataService, navigationService, partGroupDomain, tipSharedService, router);
         this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
         this.angularDataService = angularDataService;
         this.domain = partGroupDomain;

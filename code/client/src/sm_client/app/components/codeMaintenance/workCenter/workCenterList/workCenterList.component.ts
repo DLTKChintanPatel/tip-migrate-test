@@ -3,8 +3,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -41,8 +40,8 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('workCenterList', angularDataService, navigationService, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenterList', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterListService = workCenterListService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;

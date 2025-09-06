@@ -1,10 +1,9 @@
-// LINT_TAG 7AF774D8028A0ADEBECC4A8A68444C1BF2B4940D97F3FDFD1250F4B2C2987440
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {FracasListService} from "./fracasList.service";
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +43,8 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(fracasListService: FracasListService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fracasList", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fracasList", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 

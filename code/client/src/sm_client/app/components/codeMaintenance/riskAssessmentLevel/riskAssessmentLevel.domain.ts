@@ -1,4 +1,3 @@
-// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -19,6 +18,7 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
+    userData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
     viewOnly: boolean;
     originalGridData: GRiskAssessmentLevel [];
     gridSettings: {};
@@ -35,12 +35,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -49,7 +49,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            riskAssessmentLevel: null,
+            riskAssessmentDescription: null,
+        };
     }
 
     createRecord() {
@@ -76,7 +81,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            riskAssessmentLevel: null,
+            riskAssessmentDescription: null,
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

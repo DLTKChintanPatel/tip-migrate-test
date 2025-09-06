@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExportLicenseCountryCodeRelService } from './exportLicenseCountryCodeRel.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
@@ -16,6 +15,7 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -58,8 +58,8 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, exportLicenseCountryCodeRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService, router);
 
         this.domain = exportLicenseCountryCodeRelDomain;
         this.angularDataService = tipSharedService.angularDataService;

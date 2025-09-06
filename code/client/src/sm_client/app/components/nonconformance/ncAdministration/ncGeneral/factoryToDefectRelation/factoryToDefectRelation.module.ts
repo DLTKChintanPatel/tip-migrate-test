@@ -1,13 +1,12 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { FactoryToDefectRelationQueryModule } from './factoryToDefectRelationQuery/factoryToDefectRelationQuery.module';
-import { FactoryToDefectRelationListModule } from './factoryToDefectRelationList/factoryToDefectRelationList.module';
+import { FactorytodefectrelationlistModule } from './factoryToDefectRelationList/factoryToDefectRelationList.module';
 import { FactoryToDefectRelationDefectCodeModule } from './factoryToDefectRelationDefectCode/factoryToDefectRelationDefectCode.module';
 import { FactoryToDefectRelation }  from './factoryToDefectRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -25,7 +24,7 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDefectRelationQueryModule,
-        FactoryToDefectRelationListModule,
+        FactorytodefectrelationlistModule,
         FactoryToDefectRelationDefectCodeModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

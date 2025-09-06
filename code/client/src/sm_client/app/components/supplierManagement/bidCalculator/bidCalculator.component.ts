@@ -1,8 +1,8 @@
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';// MIGRATION: Replacing UI-Router with NavigationService
@@ -28,6 +28,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         GridComponent,
         FormsModule,
         DxTextBoxModule,
@@ -71,12 +72,8 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    constructor(
-        bidCalculatorService: BidCalculatorService,
-        bidCalculatorDomain: BidCalculatorDomain,
-        tipSharedService: TipSharedService,
-    ) {
-        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.navigationService, bidCalculatorDomain, tipSharedService);
+    constructor(bidCalculatorService: BidCalculatorService, bidCalculatorDomain: BidCalculatorDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.navigationService, bidCalculatorDomain, tipSharedService, router);
 
         this.domain = bidCalculatorDomain;
         this.bidCalculatorService = bidCalculatorService;
@@ -282,7 +279,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.bidCalculatorService.getSupplierData(params).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             }
             this.supplierBidsAndData = data['amTypes']; //! amTypes does not exist on BidCalculatorResponseDTO
             // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierBidsAndData);

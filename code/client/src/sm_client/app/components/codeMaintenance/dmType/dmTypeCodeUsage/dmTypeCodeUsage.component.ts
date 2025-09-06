@@ -1,9 +1,9 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -21,8 +21,8 @@ export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, 
     screenIsViewOnly: boolean;
     
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeCodeUsageService: DmTypeCodeUsageService, dmTypeService: DmTypeService) {
-        super("dmTypeCodeUsage", domain, tipSharedService, dmTypeService);
+        private dmTypeCodeUsageService: DmTypeCodeUsageService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeCodeUsage", domain, tipSharedService, dmTypeService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {

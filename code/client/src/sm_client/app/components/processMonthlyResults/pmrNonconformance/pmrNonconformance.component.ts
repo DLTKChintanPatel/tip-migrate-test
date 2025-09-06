@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,7 +19,8 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class PmrNonconformance extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -37,8 +39,8 @@ export class PmrNonconformance extends ProcessMonthlyResultsCommonController imp
     @ViewChild("nonConformanceDataGrid") nonConformanceDataGrid: GridComponent;
 
     constructor(pmrNonconformanceService: PmrNonconformanceService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("PmrNonconformance", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("PmrNonconformance", processMonthlyResultsDomain, tipSharedService, router);
         this.pmrNonconformanceService = pmrNonconformanceService;
         this.domain = processMonthlyResultsDomain;
     }

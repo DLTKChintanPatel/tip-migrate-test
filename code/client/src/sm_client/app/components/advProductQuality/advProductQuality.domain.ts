@@ -89,7 +89,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     showTaskPlanningDetail: boolean;
     apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = []
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];

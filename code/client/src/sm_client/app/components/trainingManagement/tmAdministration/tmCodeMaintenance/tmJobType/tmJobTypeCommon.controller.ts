@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -8,7 +9,6 @@ import {TmJobTypeDomain} from './tmJobType.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmJobTypeCommonController extends BaseComponentController {
@@ -16,8 +16,8 @@ export class TmJobTypeCommonController extends BaseComponentController {
     tmJobTypeService: any;
     domain: TmJobTypeDomain;
  
-    constructor(name: string,tmJobTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, tmJobTypeDomain, tipSharedService);
+    constructor(name: string, tmJobTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmJobTypeDomain, tipSharedService, router);
         this.domain = tmJobTypeDomain;
         this.tmJobTypeService = tmJobTypeService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -35,15 +35,15 @@ export class TmJobTypeCommonController extends BaseComponentController {
         }
     }
     navToListTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypelist');
+        this.router.navigate(['app.trainingmanagement.tmjobtype.tmjobtypelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypequery');
+        this.router.navigate(['app.trainingmanagement.tmjobtype.tmjobtypequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypeformview');
+        this.router.navigate(['app.trainingmanagement.tmjobtype.tmjobtypeformview']);
     }
     setRecord(record) {
         this.domain.currentSelectedRecord = record;

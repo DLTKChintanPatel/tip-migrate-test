@@ -1,6 +1,6 @@
-// LINT_TAG 56B2383570A76A8E36E74BF4E70E1B430EE14D3F9A067C470A702E8CA30B893D
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,12 +16,13 @@ import { ChVoidRevisionReassignmentService } from './chVoidRevisionReassignment.
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],    
 })
 export class ChVoidRevisionReassignmentComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    constructor(public chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chVoidRevisionReassignment", domain, tipSharedService);
+    constructor(public chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chVoidRevisionReassignment", domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

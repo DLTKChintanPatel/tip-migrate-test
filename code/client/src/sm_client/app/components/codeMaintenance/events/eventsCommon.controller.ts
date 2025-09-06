@@ -1,5 +1,5 @@
-// LINT_TAG 708ECE9B4D630F7F2D5E560682BB0D06E69B9F12BEA10E9062D288FA68CBE9FA
 'use strict';
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,17 +13,17 @@ import {firstValueFrom} from "../../../utils/observableUtils";
 export class EventsCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: EventsDomain;
-    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService);
+    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService, router);
         this.domain = eventsDomain;
         this.setAccess();
     }
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }
@@ -48,7 +48,7 @@ export class EventsCommonController extends BaseComponentController {
         }
     }
 
-    showWarningMessage(msg: string) {
+    showWarningMessage(msg: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -64,7 +64,7 @@ export class EventsCommonController extends BaseComponentController {
         }
     }
 
-    saveData(record) : Promise<boolean|void> {
+    saveData(record: any): Promise<boolean|void> {
         let params : EventUpdateRequestDTO = {
             "isNew":        this.domain.newRecord,
             "event":        record,

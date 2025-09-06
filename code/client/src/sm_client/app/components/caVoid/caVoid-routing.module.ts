@@ -1,10 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { CaVoid } from './caVoid.component';
-import { CaVoidQuery } from './caVoidQuery/caVoidQuery.component';
-import { CaVoidList } from './caVoidList/caVoidList.component';
-import { CaVoidFormView } from './caVoidFormView/caVoidFormView.component';
 
 /**
  * CA Void Router configuration
@@ -17,7 +13,7 @@ import { CaVoidFormView } from './caVoidFormView/caVoidFormView.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: CaVoid,
@@ -29,7 +25,6 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: CaVoidQuery,
         data: { 
           title: 'CA Void Query',
           breadcrumb: 'Query'
@@ -37,7 +32,6 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: CaVoidList,
         data: { 
           title: 'CA Void List',
           breadcrumb: 'List'
@@ -45,7 +39,6 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: CaVoidFormView,
         data: { 
           title: 'CA Void Form',
           breadcrumb: 'Form'
@@ -55,13 +48,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class CaVoidRoutingModule {
-  
-  constructor() {
-    // console.log('CaVoid Angular Router configured - 4 routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

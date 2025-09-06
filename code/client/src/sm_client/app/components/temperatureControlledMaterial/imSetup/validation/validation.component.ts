@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -57,8 +58,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super("validation", imSetupDomain, tipSharedService);
+    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("validation", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
         this.validationService = validationService;

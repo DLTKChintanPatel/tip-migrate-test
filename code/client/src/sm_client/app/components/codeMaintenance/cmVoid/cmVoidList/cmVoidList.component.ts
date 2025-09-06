@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,6 +7,7 @@ import { CmVoidListService } from './cmVoidList.service';
 import {CmVoidDomain, CmVoidDomainEventTypes} from '../cmVoid.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -32,8 +32,8 @@ export class CmVoidList extends BaseComponentController implements OnInit, OnDes
 
     constructor(cmVoidListService: CmVoidListService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmVoidList", angularDataService, navigationService, cmVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmVoidList", angularDataService, navigationService, cmVoidDomain, tipSharedService, router);
 
         this.cmVoidListService = cmVoidListService;
 

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -24,8 +24,8 @@ export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonControlle
 
     gridGtHelper: GridHelper;
 
-    constructor(businessUnitSetupService: BusinessUnitSetupService, domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("businessUnitSetup", domain, tipSharedService, businessUnitSetupService);
+    constructor(businessUnitSetupService: BusinessUnitSetupService, domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("businessUnitSetup", domain, tipSharedService, businessUnitSetupService, router);
         super.activate();
     }
     ngOnInit(): void {

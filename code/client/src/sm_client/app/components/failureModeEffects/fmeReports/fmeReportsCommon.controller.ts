@@ -2,10 +2,9 @@
 import {ElementRef, Injectable, ViewChild} from "@angular/core";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from "../../baseComponent.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -17,8 +16,8 @@ export class FmeReportsCommonController extends BaseComponentController {
     domain: FmeReportsDomain;
 
     constructor(name: string, private fmeReportsService: FmeReportsService, angularDataService: AngularDataService, navigationService : NavigationService, 
-        fmeReportsDomain: FmeReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, fmeReportsDomain, tipSharedService);
+        fmeReportsDomain: FmeReportsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, fmeReportsDomain, tipSharedService, router);
 
         this.domain = fmeReportsDomain;
     }

@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import { Router } from '@angular/router';import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component";
 
 @Component({
@@ -18,8 +18,8 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
 export class RskNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;
 
-    constructor(tipSharedService: TipSharedService) {
-        super('rskNotificationTemplate', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService );
+    constructor(tipSharedService: TipSharedService, router: Router) {
+        super('rskNotificationTemplate', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

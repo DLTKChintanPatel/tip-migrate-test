@@ -1,6 +1,4 @@
-// LINT_TAG A7CF50B98C5B10E6E46FAA4FA725D644D466DF1D4AE54FCBDE7BA01331EC7189
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -15,6 +13,7 @@ import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBa
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -42,8 +42,8 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     exportClassificationGridHelper: GridHelper;
     exportClassificationGridDataSource: TipGridDataSource<any>;
     constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationList", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("exportClassificationList", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
 
         this.exportClassificationListService = exportClassificationListService;
         this.domain = exportClassificationDomain;

@@ -1,8 +1,6 @@
-// LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
 import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -33,6 +31,7 @@ import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/d
 import { DomSanitizer } from "@angular/platform-browser";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
@@ -40,7 +39,8 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         EditorModule,
         TipOperationUpdateFormComponent,
         DataSegmentFindFormComponent,
@@ -125,9 +125,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
-        private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
-        super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService);
+    constructor (workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
+        private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer, protected router: Router) {
+        super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService, router);
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -894,7 +894,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.onEditorPreparing = (e: any) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            //, TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1259,7 +1259,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -1764,13 +1764,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //                     if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     }

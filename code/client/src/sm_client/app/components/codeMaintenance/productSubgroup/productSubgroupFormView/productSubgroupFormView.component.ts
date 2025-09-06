@@ -1,10 +1,9 @@
-// LINT_TAG 449ACBDD62492911E5AFAB5323E8847E2840CF3CE63EF29C9385168D3BB865D8
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
@@ -32,8 +31,8 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     vari: any[];
     record: any;
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupFormView', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('productSubgroupFormView', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);
 
         this.productSubgroupFormViewService = productSubgroupFormViewService;
         this.domain = productSubgroupDomain;

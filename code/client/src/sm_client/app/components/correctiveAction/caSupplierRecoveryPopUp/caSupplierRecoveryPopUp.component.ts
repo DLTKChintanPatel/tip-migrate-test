@@ -1,13 +1,11 @@
-// LINT_TAG 8648B7BCD68EC05DC4E1CD83AB498EF824D9A853CB5AF3FED2FB20256A403F75
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { caSupplierRecoverySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caSupplierRecoverySaveRequestDTO.model';
@@ -55,7 +53,10 @@ export type CaSupRecPopUpInitParamType = {
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ],    
 })
 
@@ -106,8 +107,8 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.auditTrailComponent.componentSetter(element);
     }
 
-    constructor(tipSharedService: TipSharedService) {
-        super( "caSupplierRecoveryPopup", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService );
+    constructor(tipSharedService: TipSharedService, router: Router) {
+        super("caSupplierRecoveryPopup", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

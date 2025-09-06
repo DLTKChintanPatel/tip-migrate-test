@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { RepairOrderQueryModule } from './repairOrderQuery/repairOrderQuery.module';
-import { RepairOrderListModule } from './repairOrderList/repairOrderList.module';
+import { RepairorderqueryModule } from './repairOrderQuery/repairOrderQuery.module';
+import { RepairorderlistModule } from './repairOrderList/repairOrderList.module';
 import { RepairOrderFormViewModule } from './repairOrderFormView/repairOrderFormView.module';
 import { RepairOrder }  from './repairOrder.component';
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
@@ -18,7 +17,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { RepairOrderWorkOrdersModule } from './repairOrderWorkOrders/repairOrderWorkOrders.module';
+import { RepairorderworkordersModule } from './repairOrderWorkOrders/repairOrderWorkOrders.module';
 
 @NgModule({
     imports: [
@@ -26,9 +25,9 @@ import { RepairOrderWorkOrdersModule } from './repairOrderWorkOrders/repairOrder
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        RepairOrderQueryModule, RepairOrderListModule,
+        RepairorderqueryModule, RepairorderlistModule,
         RepairOrderFormViewModule,
-        RepairOrderWorkOrdersModule,
+        RepairorderworkordersModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

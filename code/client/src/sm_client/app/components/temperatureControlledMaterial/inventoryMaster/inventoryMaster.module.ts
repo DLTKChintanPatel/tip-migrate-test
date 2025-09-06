@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -8,10 +7,10 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../../services/module-access.guard';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { InventoryMasterComponent } from "./inventoryMaster.component";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
@@ -28,7 +27,12 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         FormsModule,
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
@@ -38,8 +42,6 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipAuditTrailModule,
         InventoryMasterListModule,
         InventoryModule,
-        TipDateFieldModule,
-        InventoryMasterComponent
-    ],
+        TipDateFieldModule],
 })
 export class InventoryMasterModule {}

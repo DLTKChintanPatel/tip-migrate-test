@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
@@ -43,8 +43,8 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService) {
-		super("dmTypeHistory", domain, tipSharedService, dmTypeService);
+        private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService, router: Router) {
+		super("dmTypeHistory", domain, tipSharedService, dmTypeService, router);
     }
 	ngOnInit(): void {
 		super.onInit();

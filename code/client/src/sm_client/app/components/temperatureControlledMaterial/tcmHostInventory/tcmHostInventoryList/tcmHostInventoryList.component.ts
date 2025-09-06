@@ -4,6 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TcmHostInventoryListService } from './tcmHostInventoryList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -32,8 +33,8 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
     gridListConfig: TipGridConfig<GLotTransactions>;
     queryArg: QueryBuilderConfig;
 
-    constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService, private tcmHostInventoryListService: TcmHostInventoryListService) {
-        super('tcmHostInventoryList', domain, tipSharedService);
+    constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService, private tcmHostInventoryListService: TcmHostInventoryListService, protected router: Router) {
+        super('tcmHostInventoryList', domain, tipSharedService, router);
 
     }
 

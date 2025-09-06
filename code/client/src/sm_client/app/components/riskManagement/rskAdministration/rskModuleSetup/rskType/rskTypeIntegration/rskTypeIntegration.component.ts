@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -20,8 +21,8 @@ import { RskTypeIntegrationService } from "./rskTypeIntegration.svc";
 export class RskTypeIntegrationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];
     
-    constructor(public rskTypeIntegrationService: RskTypeIntegrationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeIntegration", domain, rskTypeService, tipSharedService);
+    constructor(public rskTypeIntegrationService: RskTypeIntegrationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeIntegration", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

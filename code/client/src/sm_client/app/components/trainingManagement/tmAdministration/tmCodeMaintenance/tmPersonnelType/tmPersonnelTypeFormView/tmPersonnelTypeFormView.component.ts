@@ -1,7 +1,6 @@
-// LINT_TAG 2256FB04A5B9FCB7FFD43786E2A206D94B850277021C8AB9FF458C5D16DF2191
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
+import { Router } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,8 +32,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('tmPersonnelTypeFormView', navigationService, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelTypeFormView', navigationService, tmPersonnelTypeDomain, tipSharedService, router);
       
         this.tmPersonnelTypeFormViewService = tmPersonnelTypeFormViewService;
         this.domain = tmPersonnelTypeDomain;

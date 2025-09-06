@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
@@ -7,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
+import { Router } from '@angular/router';import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
 import {ChPersonOrApprovalGroupDomain} from '../chPersonOrApprovalGroup.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -60,8 +59,8 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, angularDataService: AngularDataService, 
-        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupQuery", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chPersonOrApprovalGroupQuery", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService, router);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
         this.domain = chPersonOrApprovalGroupDomain;

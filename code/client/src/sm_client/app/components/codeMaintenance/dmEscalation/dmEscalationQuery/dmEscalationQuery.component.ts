@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -52,8 +52,8 @@ export class DmEscalationQuery extends BaseComponentController {
     @ViewChild(DmTypeFindFormComponent) dmTypeFindFormComponent: DmTypeFindFormComponent;
 
     constructor(dmEscalationQueryService: DmEscalationQueryService, angularDataService: AngularDataService, 
-        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmEscalationQuery", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
+        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmEscalationQuery", angularDataService, navigationService, dmEscalationDomain, tipSharedService, router);
         
         this.dmEscalationQueryService = dmEscalationQueryService;
         this.angularDataService = angularDataService;

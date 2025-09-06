@@ -9,7 +9,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { CurrentBusinessUnitService } from "./currentBusinessUnit.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -23,6 +22,7 @@ import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIds
 import { AcIdsBum } from "src/sm_client/app/common/dataservice/domain/acIdsBum.model";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'current-business-unit',
@@ -30,7 +30,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         DxCheckBoxModule,
         WorkShiftFindFormComponent
     ],    
@@ -85,8 +86,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
              this.customerFindForm.componentSetter(element);
     }
 
-    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("currentBusinessUnit", loginIdService, domain, tipSharedService);
+    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();

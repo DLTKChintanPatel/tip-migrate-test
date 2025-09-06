@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { Component, Input, OnInit, Inject } from '@angular/core';
@@ -23,8 +23,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-    	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService, router);
   	}
 
 	ngOnInit(): void {

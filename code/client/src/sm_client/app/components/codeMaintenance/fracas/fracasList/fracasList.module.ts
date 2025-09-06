@@ -6,16 +6,17 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: State import disabled
 // import {fracasListState} from [state file];
-import {FracasList} from './fracasList.component';
-
 @NgModule({
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([]),
-        FracasList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    declarations: [
     ],
 })
-class FracasListModule { }
-
-export { FracasListModule };
+export class FracaslistModule {}

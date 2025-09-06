@@ -8,7 +8,9 @@ import { CmSubscriptionComponent  } from './cm-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule,
+        TipProcessSubscriptionModule
+    ],
+    declarations: [
         CmSubscriptionComponent
     ],
     exports: [CmSubscriptionComponent],

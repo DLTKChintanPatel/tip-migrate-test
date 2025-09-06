@@ -29,6 +29,10 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
         usingChildren: boolean,
         locateCode: string
     };
+    userData: {
+        usingChildren: boolean,
+        locateCode: string
+    };
     
     constructor() {
         super();
@@ -38,11 +42,11 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any): void {
+    onBusinessUnitUpdated(userData: any): void {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -145,12 +149,16 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any): any {
+    getNewRecord(userData: any): any {
         return {};
     }
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            locateCode:    ''
+        };
+        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

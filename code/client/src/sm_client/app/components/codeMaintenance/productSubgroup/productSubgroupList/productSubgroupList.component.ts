@@ -1,10 +1,9 @@
-// LINT_TAG D85274360E7E7DF2A0D3FC0F010E8C29FC1B165A9397F6EA0F42288AACA8BFF7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -42,8 +42,8 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     productSubgroupGridHelper: GridHelper;
     productSubgroupGridDataSource: TipGridDataSource<any>;
     constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupList', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('productSubgroupList', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);
 
         this.productSubgroupListService = productSubgroupListService;
         this.angularDataService = angularDataService;

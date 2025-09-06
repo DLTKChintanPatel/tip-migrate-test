@@ -1,4 +1,3 @@
-// LINT_TAG BBAF90E0960053D65260F4E0C11D637A27EEAB32581543E4F9E858F0ED5A2779
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -27,6 +26,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     originalGridData: (LoggedInUsersList) [];
     newRecord: boolean;
     userData: queryDataType; 
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -78,6 +78,10 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clear (): void {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -181,6 +185,10 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clearQueryData(): void {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };

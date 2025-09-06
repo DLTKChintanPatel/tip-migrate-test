@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ProcedureToCommonRelationList } from './procedureToCommonRelationList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -17,10 +16,11 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        ProcedureToCommonRelationList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class ProcedureToCommonRelationListModule { }
-
-export { ProcedureToCommonRelationListModule };
+export class ProceduretocommonrelationlistModule {}

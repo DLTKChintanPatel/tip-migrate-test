@@ -1,9 +1,9 @@
 import { ExtendedGMotd } from './../motd.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { MotdDomain } from '../motd.domain';
 import { MotdCommonController } from '../motdCommon.controller';
 import { MotdListService } from './motdList.service';
@@ -19,7 +19,8 @@ import DataSource from 'devextreme/data/data_source';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -33,8 +34,8 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     gridDataSource: TipGridDataSource<any>;
     motdGridConfig: TipGridConfig<any>;
 
-    constructor(motdListService: MotdListService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super("motdlist", motdDomain, tipSharedService);
+    constructor(motdListService: MotdListService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+        super("motdlist", motdDomain, tipSharedService, router);
         this.motdListService = motdListService;
         this.domain = motdDomain;
     }

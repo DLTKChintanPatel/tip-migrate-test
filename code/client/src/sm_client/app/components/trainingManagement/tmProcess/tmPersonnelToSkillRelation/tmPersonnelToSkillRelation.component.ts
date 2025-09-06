@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -29,8 +29,8 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
 
     constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
         public domain: TmPersonnelToSkillRelationDomain, 
-        public tipSharedService: TipSharedService) {
-        super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

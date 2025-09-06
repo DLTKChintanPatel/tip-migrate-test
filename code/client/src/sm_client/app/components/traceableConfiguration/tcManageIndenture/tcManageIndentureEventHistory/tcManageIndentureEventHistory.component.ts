@@ -2,6 +2,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -51,8 +52,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain) {
-        super('tcManageIndentureEventHistory', domain, tipSharedService);
+    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain, protected router: Router) {
+        super('tcManageIndentureEventHistory', domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

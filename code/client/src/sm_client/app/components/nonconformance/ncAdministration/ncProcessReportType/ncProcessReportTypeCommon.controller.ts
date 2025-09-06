@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -7,7 +8,6 @@ import {NcProcessReportTypeDomain} from "./ncProcessReportType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,9 +18,8 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, ncProcessReportTypeDomain: NcProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, ncProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, ncProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = ncProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -47,19 +46,19 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypelist');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypegeneral');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypeintroduction');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypebodyandclosing');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypebodyandclosing']);
     }
 
     loadNcProcessReportTypeMemoText(memoType, mtsn) {

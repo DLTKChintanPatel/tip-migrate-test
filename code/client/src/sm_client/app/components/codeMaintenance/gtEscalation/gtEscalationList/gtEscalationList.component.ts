@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { GtEscalationListService } from './gtEscalationList.service';
 import {GtEscalationDomain, GtEscalationDomainEventTypes} from '../gtEscalation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -28,8 +29,8 @@ export class GtEscalationList extends BaseComponentController implements OnInit,
 
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
 
         this.gtEscalationListService = gtEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ESCALATION_GRID_CONTAINER;

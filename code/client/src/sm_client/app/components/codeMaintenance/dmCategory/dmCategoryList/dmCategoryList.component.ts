@@ -13,6 +13,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { DmCategoryDomain, DmCategoryDomainEventTypes } from '../dmCategory.domain';
 import { DmCategoryListService } from './dmCategoryList.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-category-list',
 	templateUrl: './dmCategoryList.html',
@@ -31,8 +32,8 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
 
     constructor(dmCategoryListService: DmCategoryListService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmCategoryList", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmCategoryList", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.dmCategoryListService = dmCategoryListService;
         this.messageDialogBoxService = messageDialogBoxService;

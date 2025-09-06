@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,7 +24,8 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -50,8 +52,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService) {
-		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
     }
 
     ngOnInit(): void {

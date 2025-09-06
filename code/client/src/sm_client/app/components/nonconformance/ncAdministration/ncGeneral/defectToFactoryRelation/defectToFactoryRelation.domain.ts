@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -51,11 +50,11 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     }
 
     onBusinessUnitUpdated(queryData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = queryData.businessUnit
     }
 
     shouldClear(queryData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -137,7 +136,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
 
     getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 

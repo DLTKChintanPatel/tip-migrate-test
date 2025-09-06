@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {ManufacturerSiteService} from './manufacturerSite.service';
+import { Router } from '@angular/router';import {ManufacturerSiteService} from './manufacturerSite.service';
 import {ManufacturerSiteDomain} from './manufacturerSite.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -36,8 +35,8 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
 
     constructor(manufacturerSiteService: ManufacturerSiteService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("manufacturerSite", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("manufacturerSite", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService, router);
 
         this.domain = manufacturerSiteDomain;
         this.angularDataService = angularDataService;

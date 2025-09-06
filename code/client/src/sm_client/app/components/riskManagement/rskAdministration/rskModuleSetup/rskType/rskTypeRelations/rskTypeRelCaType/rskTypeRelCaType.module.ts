@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -25,11 +24,4 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RskTypeRelCaType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class RskTypeRelCaTypeModule {}
-
-export { RskTypeRelCaTypeModule };
+export class RskTypeRelCaTypeModule {}

@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable, Query } from '@angular/core';
@@ -23,6 +22,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     originalGridData: (RiSkipLotTmpl) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -160,11 +160,14 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
         this.queryData = {
             active: true
         };
+        this.userData = {
+            active: true
+        };
     }
 
 }
 
-interface QueryType {
+export interface QueryType {
     partGroup?: string;
     skipFrequency?: number;
     overrideDays?: number;

@@ -1,8 +1,8 @@
-// LINT_TAG F52FF1D5F3464B0B8FC3E8BDADCB378F46706014061D81863ADA1706943D0FFD
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -14,8 +14,8 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
     domain: CriteriaClassificationDomain;
     criticalityCodeList: string[];
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
        
         this.domain = criteriaClassificationDomain;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,6 +1,4 @@
-// LINT_TAG 44FB335680F38CDE1DDFD2B6D1503FE5D1F52CB61009051C2130D895ACD92F0A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
 import {SnPwadmin} from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";

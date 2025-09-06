@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
@@ -42,7 +41,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     currentRecord: FaiDTOExtendedType;     
     gridResults: FaiDTO[];
     ipTypes: IpType[];     
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = []
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     allAttachmentBarSettings: TipAttachmentBarComponent[];    
     ipPwadmin: IpPwadmin;
     ipSetup: IpSetup;

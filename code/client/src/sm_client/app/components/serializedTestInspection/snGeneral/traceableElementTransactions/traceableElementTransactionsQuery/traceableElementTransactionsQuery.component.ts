@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
+import { Router } from '@angular/router';import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
 import {TraceableElementTransactionsDomain} from '../traceableElementTransactions.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -160,8 +160,8 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     }
 
     constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService, 
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
+            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceableElementTransactionsDomain;

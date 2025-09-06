@@ -18,6 +18,7 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
     saveDataDisable: boolean;
     active: boolean;    
     queryData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
+    userData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
     viewOnly: boolean;
     originalGridData: GCaCode [];
     gridSettings: {};
@@ -61,6 +62,15 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
         AP.set( this, {} );
         this.active = true;
         this.queryData = {
+            usingChildren: false,
+            correctCode: null,
+            correctLongDesc: null,
+            appliesToFracas: null,
+            caTrace: null,
+            chTrace: null,
+            ncTrace: null,
+        };
+        this.userData = {
             usingChildren: false,
             correctCode: null,
             correctLongDesc: null,

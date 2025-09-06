@@ -1,11 +1,9 @@
-// LINT_TAG 6FFEE69ED23B28B2883316942FAAE6445F58070267A13D29C1E824F34CCF282C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ActivatedRoute } from '@angular/router';
-// TODO: Fix hlog import - import $log from "hlog";
+import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
@@ -92,8 +90,8 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     flag_chkInStkRoom: boolean;
     flag_chkOutStkRoom: boolean;
 
-    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute){
-        super("assetTransactionQuery", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute, router: Router){
+        super("assetTransactionQuery", angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
         // MIGRATION: UI-Router StateParams replaced with Angular Router params
         this.fromState = this.activatedRoute.snapshot.queryParams;
         this.assetTransactionQueryService = assetTransactionQueryService;

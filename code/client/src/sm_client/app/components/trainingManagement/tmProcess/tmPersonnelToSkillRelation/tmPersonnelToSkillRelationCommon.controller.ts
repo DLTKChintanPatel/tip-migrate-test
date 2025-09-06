@@ -1,5 +1,5 @@
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
+import { Router } from '@angular/router';import BaseComponentController from "../../../baseComponent.controller";
 import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -8,8 +8,8 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
     constructor(public name: string, 
         public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService,
         public domain: TmPersonnelToSkillRelationDomain,
-        public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     isTmSkillRelationByPersonnelViewOnly() {

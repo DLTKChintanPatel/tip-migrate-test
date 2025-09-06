@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
 import { TCMWORelationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -23,7 +23,8 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],     
 })
 
@@ -39,8 +40,8 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     @ViewChild(GridComponent) tcmWorkOrderRelationListGrid: GridComponent;
 
     constructor(private tcmWorkOrderRelationListService: TcmWorkOrderRelationListService, public domain: TcmWorkOrderRelationDomain, 
-        public tipSharedService: TipSharedService, public tcmWorkOrderRelationService: TcmWorkOrderRelationService) {
-        super("tcmWorkOrderRelationList", domain, tipSharedService, tcmWorkOrderRelationService);
+        public tipSharedService: TipSharedService, public tcmWorkOrderRelationService: TcmWorkOrderRelationService, router: Router) {
+        super("tcmWorkOrderRelationList", domain, tipSharedService, tcmWorkOrderRelationService, router);
 
         this.mapSource = null;
         this.tcmWorkOrderGridData = [];

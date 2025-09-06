@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -8,15 +9,15 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class CorrectiveActionCodeCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodelist');
+        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodelist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodeformview');
+        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodeformview']);
     }
 }

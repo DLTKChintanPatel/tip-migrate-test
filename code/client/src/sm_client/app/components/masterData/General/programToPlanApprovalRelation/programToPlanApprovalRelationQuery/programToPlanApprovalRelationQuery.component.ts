@@ -2,7 +2,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
+import { Router } from '@angular/router';import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
 import {ProgramToPlanApprovalRelationDomain} from '../programToPlanApprovalRelation.domain';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -44,8 +44,8 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
 
     constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, angularDataService: AngularDataService, 
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super("programToPlanApprovalRelationQuery", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("programToPlanApprovalRelationQuery", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = programToPlanApprovalRelationDomain;

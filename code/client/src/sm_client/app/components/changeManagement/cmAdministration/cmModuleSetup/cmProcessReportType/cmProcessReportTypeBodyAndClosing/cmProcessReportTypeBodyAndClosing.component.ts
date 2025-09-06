@@ -1,5 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmProcessReportTypeBodyAndClosingService } from './cmProcessReportTypeBodyAndClosing.service';
 import { CmProcessReportTypeDomain } from '../cmProcessReportType.domain';
@@ -41,8 +41,8 @@ export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmProcessReportTypeBodyAndClosing", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmProcessReportTypeBodyAndClosing", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.cmProcessReportTypeBodyAndClosingService = cmProcessReportTypeBodyAndClosingService;
         this.domain = cmProcessReportTypeDomain;

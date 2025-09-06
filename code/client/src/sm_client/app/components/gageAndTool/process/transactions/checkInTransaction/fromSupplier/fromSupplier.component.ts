@@ -1,5 +1,3 @@
-// LINT_TAG 90D67FF72FE2A910CE16027EEED93D4C4101AB38C36B7CFA633E82BA7D4566C6
-// LINT_TAG A84462B9AE645824D9279361D5DEFF11482A9C268053A6738CCE40298FBC36E2
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
@@ -7,7 +5,7 @@ import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionFromSupplierService } from './fromSupplier.service';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -46,8 +44,8 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
     
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromSupplierService: CheckInTransactionFromSupplierService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("FromSupplier", checkInTransactionService, domain, tipSharedService);
+    constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromSupplierService: CheckInTransactionFromSupplierService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("FromSupplier", checkInTransactionService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = this.tipSharedService.angularDataService;
     }

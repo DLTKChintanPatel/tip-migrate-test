@@ -1,6 +1,5 @@
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
@@ -10,7 +9,7 @@ import {CommonModule} from "@angular/common";
 // MIGRATION: State import disabled
 // import {programCodeState} from [state file];
 import {ProgramCode} from "./programCode.component";
-import {ProgramCodeQueryModule} from "./programCodeQuery/programCodeQuery.module";
+import {ProgramcodequeryModule} from "./programCodeQuery/programCodeQuery.module";
 import {ProgramCodeListModule} from "./programCodeList/programCodeList.module";
 import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormView.module';
 
@@ -19,7 +18,7 @@ import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormVi
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        ProgramCodeQueryModule, ProgramCodeListModule,
+        ProgramcodequeryModule, ProgramCodeListModule,
         ProgramCodeFormViewModule,
         ProgramCode
     ],

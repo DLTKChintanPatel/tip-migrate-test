@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
@@ -32,8 +32,8 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
     @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild("ipGlobalParamsCommentsHtmlEditor") ipSetupHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(ipGlobalParamsCommentsService: IpGlobalParamsCommentsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-        super("ipGlobalParamsComments", domain, tipSharedService, ipGlobalParamsService);
+    constructor(ipGlobalParamsCommentsService: IpGlobalParamsCommentsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+        super("ipGlobalParamsComments", domain, tipSharedService, ipGlobalParamsService, router);
 
         this.domain = domain;
         this.ipGlobalParamsCommentsService = ipGlobalParamsCommentsService;

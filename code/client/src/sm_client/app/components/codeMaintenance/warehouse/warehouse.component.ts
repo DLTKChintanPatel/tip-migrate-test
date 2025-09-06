@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { WarehouseCommonController } from "./warehouseCommon.controller";
 import { WarehouseDomain } from "./warehouse.domain";
 import { WarehouseService } from "./warehouse.service";
@@ -36,8 +35,8 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("warehouse", angularDataService, navigationService, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehouse", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         
         this.warehouseService = warehouseService;
         this.angularDataService = angularDataService;

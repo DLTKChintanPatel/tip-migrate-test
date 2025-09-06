@@ -1,13 +1,11 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {StockroomService} from './stockroom.service';
+import { Router } from '@angular/router';import {StockroomService} from './stockroom.service';
 import {StockroomDomain} from './stockroom.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -40,8 +38,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
     constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
 
         this.domain = stockroomDomain;
         this.angularDataService = angularDataService;

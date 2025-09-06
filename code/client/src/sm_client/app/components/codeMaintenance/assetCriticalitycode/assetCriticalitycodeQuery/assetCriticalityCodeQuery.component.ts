@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetCriticalityCodeQueryService } from './assetCriticalityCodeQuery.service';
 import {AssetCriticalityCodeDomain} from '../assetCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -29,8 +29,8 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, angularDataService: AngularDataService, 
-        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeQuery", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
+        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCriticalityCodeQuery", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = assetCriticalityCodeDomain;

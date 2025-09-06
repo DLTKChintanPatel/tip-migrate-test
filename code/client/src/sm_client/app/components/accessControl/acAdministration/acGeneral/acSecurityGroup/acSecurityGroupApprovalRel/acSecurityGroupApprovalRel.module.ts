@@ -1,8 +1,6 @@
-// // LINT_TAG EDC7CD874B890DAF056EE394EC1D4397715A09332CC742454F11A2C3DB922510
- 'use strict';
+//  'use strict';
  import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
  import { NgModule  } from "@angular/core";
  import { FormsModule } from "@angular/forms";
@@ -11,7 +9,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
  import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
  import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
- import { AcSecurityGroupApprovalRelComponent } from "./acSecurityGroupApprovalRel.component";
  import { acSecurityGroupApprovalRelRoute } from "./acSecurityGroupApprovalRel.state";
  import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
  import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
@@ -29,8 +26,11 @@ import { DxTextBoxModule } from 'devextreme-angular';
         ReassigneeFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AcSecurityGroupApprovalRelComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
  

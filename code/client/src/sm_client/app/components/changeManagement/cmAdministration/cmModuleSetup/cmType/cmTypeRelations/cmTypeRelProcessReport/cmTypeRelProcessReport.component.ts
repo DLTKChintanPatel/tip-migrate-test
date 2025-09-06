@@ -1,6 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -22,6 +20,7 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportListResponseDTO.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'cm-type-rel-process-report',
@@ -29,7 +28,8 @@ import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataser
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -50,8 +50,8 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
     processReportList: string[];
     @ViewChild("cmTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelProcessReport", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelProcessReport", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

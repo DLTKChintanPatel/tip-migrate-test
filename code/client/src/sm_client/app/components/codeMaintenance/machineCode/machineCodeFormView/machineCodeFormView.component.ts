@@ -1,9 +1,7 @@
-// LINT_TAG 21F75F901AB51B82B32CFEACB1FB8F571E410D21C1F4204BA15D082B44C8C94B
 'use strict';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +10,7 @@ import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeFormViewService } from './machineCodeFormView.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'machine-code-form-view',
@@ -33,8 +32,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('machineCodeFormView', angularDataService, navigationService, machineCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('machineCodeFormView', angularDataService, navigationService, machineCodeDomain, tipSharedService, router);
         
         this.machineCodeFormViewService = machineCodeFormViewService;
         this.domain = machineCodeDomain;

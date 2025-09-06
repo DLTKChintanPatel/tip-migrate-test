@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog"; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,8 +55,8 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
-        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateCourse", navigationService, domain, tipSharedService, tmCourseTemplateService);
+        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, router: Router) {
+        super("tmCourseTemplateCourse", navigationService, domain, tipSharedService, tmCourseTemplateService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -272,7 +272,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

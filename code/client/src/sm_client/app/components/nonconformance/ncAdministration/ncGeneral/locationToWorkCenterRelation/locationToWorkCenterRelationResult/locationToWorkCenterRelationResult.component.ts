@@ -1,10 +1,9 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain'; 
+import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain'; 
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component'; 
 import { LocationToWorkCenterRelationResultService } from './locationToWorkCenterRelationResult.service'; 
@@ -31,7 +30,8 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -55,8 +55,8 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     @ViewChild("relationGrid") relationGrid: GridComponent;
 
     constructor(public relationService: LocationToWorkCenterRelationResultService, locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelationResult', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService);
+        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelationResult', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -1,10 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { PopupCodeSetupDomain } from "./popupCodeSetup.domain";
 import { PopupCodeSetupService } from "./popupCodeSetup.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -85,8 +84,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     }
 
     constructor(private popupCodeSetupService: PopupCodeSetupService, popupCodeSetupDomain: PopupCodeSetupDomain,
-                tipSharedService: TipSharedService) {
-        super("popupCodeSetup", tipSharedService.angularDataService, tipSharedService.navigationService, popupCodeSetupDomain, tipSharedService);
+                tipSharedService: TipSharedService, router: Router) {
+        super("popupCodeSetup", tipSharedService.angularDataService, tipSharedService.navigationService, popupCodeSetupDomain, tipSharedService, router);
         
         this.popupCodeSetupService = popupCodeSetupService;
         this.angularDataService = tipSharedService.angularDataService;

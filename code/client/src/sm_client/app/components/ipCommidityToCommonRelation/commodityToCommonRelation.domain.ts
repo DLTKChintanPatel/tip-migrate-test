@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,7 +22,8 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     currentSelectedRecord: GCommCode;
     originalGridData: (GCommCode) [];
     newRecord: boolean;
-    queryData: QueryType; 
+    queryData: QueryType;
+    userData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -72,6 +72,10 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -179,6 +183,10 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };

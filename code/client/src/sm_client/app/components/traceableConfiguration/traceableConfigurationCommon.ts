@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
+import { Router } from '@angular/router';import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -36,9 +36,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     processReport: any;
     disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
-    constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
+    constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, router: Router ) {
        
-        super( name,tipSharedService.angularDataService,tipSharedService.navigationService,  domain, tipSharedService );
+        super(name,tipSharedService.angularDataService,tipSharedService.navigationService,  domain, tipSharedService, router);
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
             //TODO

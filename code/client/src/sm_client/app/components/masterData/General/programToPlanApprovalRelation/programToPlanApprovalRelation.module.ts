@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { ProgramToPlanApprovalRelationQueryModule } from './programToPlanApprovalRelationQuery/programToPlanApprovalRelationQuery.module';
-import { ProgramToPlanApprovalRelationListModule } from './programToPlanApprovalRelationList/programToPlanApprovalRelationList.module';
+import { ProgramtoplanapprovalrelationqueryModule } from './programToPlanApprovalRelationQuery/programToPlanApprovalRelationQuery.module';
+import { ProgramtoplanapprovalrelationlistModule } from './programToPlanApprovalRelationList/programToPlanApprovalRelationList.module';
 import { ProgramToPlanApprovalRelation }  from './programToPlanApprovalRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ProgramToPlanApprovalRelationQueryModule, ProgramToPlanApprovalRelationListModule,
+        ProgramtoplanapprovalrelationqueryModule, ProgramtoplanapprovalrelationlistModule,
         ProgramToPlanApprovalRelation,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

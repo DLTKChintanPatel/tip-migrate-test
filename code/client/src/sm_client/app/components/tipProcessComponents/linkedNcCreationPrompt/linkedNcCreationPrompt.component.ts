@@ -1,6 +1,8 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../services/navigation.service';
 import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,13 +31,11 @@ import {RiCustomData} from "src/sm_client/app/common/dataservice/domain/riCustom
 import {DmCustomData} from "src/sm_client/app/common/dataservice/domain/dmCustomData.model";
 import {Ncline} from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import {AttachmentCopyRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -125,7 +125,8 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 
@@ -137,7 +138,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     stateInfoService: StateInfoService;
     currentStateName: string;
 
@@ -186,13 +186,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
+    
+    router: Router;
+    navigationService: NavigationService;
 
-	constructor(tipSharedService: TipSharedService) {
+	constructor(tipSharedService: TipSharedService, router: Router, navigationService: NavigationService) {
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
-        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.router = router;
+        this.navigationService = navigationService;
 	}
 
     ngOnInit(): void {
@@ -655,36 +659,31 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_REPAIR", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_PROCESS", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "DM", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else  if (this.parentModule == 'CH') {
-            this.goToState('app.nonconformance.ncidentification', { 
-                ncType: ncType, 
-                stateToReturn: this.currentStateName, 
-                fromModule: "CH", 
-                ncDataInfo: ncDataInfo, 
-                isCreateFromOtherMod: true  
-            });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { 
+                ncType: ncType }});
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
@@ -903,12 +902,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
-    }
-
-    goToState(url: string, params) : void {
-        if (url) {
-            this.navigationService.goToState(url, params);
-        }
     }
 
     showWarningMessage(msg) {

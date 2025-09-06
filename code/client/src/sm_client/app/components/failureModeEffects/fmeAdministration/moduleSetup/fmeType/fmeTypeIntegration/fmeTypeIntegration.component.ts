@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -20,8 +20,8 @@ export class FmeTypeIntegrationComponent extends FmeTypeCommonController impleme
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeIntegration", domain, tipSharedService, fmeTypeService);
+        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeIntegration", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {

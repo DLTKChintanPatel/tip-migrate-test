@@ -1,6 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -21,6 +19,7 @@ import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTyp
 import { CmTypeCaTypeRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeCaTypeRelUpdateSaveRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'cm-type-rel-ca-type',
@@ -28,7 +27,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -49,8 +49,8 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
     caTypeLookUpData: string[];
     @ViewChild("cmTypeRelCaTypeGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: CmTypeRelCaTypeService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelCaType", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public relationService: CmTypeRelCaTypeService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelCaType", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

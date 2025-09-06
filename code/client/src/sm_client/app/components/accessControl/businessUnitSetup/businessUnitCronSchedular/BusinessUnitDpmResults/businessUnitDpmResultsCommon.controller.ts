@@ -5,7 +5,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'DPM';
@@ -19,8 +19,8 @@ export class BusinessUnitDpmResultsCommonController extends BaseComponentControl
     screenIsViewOnly: boolean;
 
     constructor(name: string,public  businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
-        public domain: BusinessUnitDpmResultsDomain, public businessSetupDomain: BusinessUnitSetupDomain,tipSharedService: TipSharedService ) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public domain: BusinessUnitDpmResultsDomain, public businessSetupDomain: BusinessUnitSetupDomain,tipSharedService: TipSharedService, router: Router ) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initializeComponent();
     }
 

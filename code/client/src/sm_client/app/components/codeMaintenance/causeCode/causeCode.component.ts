@@ -1,7 +1,5 @@
-// LINT_TAG 78D57FBD34948B8BA1827B97BEEC649E6B2E97DCF1F3545F9DAE09A550C4B7E4
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,8 +36,8 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("causeCode", angularDataService, navigationService, causeCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("causeCode", angularDataService, navigationService, causeCodeDomain, tipSharedService, router);
         this.domain = causeCodeDomain;
         this.angularDataService = angularDataService;
         this.causeCodeService = causeCodeService;

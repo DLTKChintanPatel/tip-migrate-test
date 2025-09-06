@@ -1,15 +1,13 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
+import { Router } from '@angular/router';import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
 import {SampleAdjustDomain, SampleMethod} from '../sampleAdjust.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GenericCodeMaintenanceFormViewComponent} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import {objectIsEmpty} from 'src/sm_client/app/utils/objectUtils';
 import * as lodash from 'lodash';
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
@@ -48,8 +46,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
     constructor(sampleAdjustFormViewService: SampleAdjustFormViewService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("sampleAdjustFormView", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sampleAdjustFormView", angularDataService, navigationService, sampleAdjustDomain, tipSharedService, router);
 
         this.sampleAdjustFormViewService = sampleAdjustFormViewService;
         this.domain = sampleAdjustDomain;

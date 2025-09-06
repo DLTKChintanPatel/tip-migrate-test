@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -48,8 +48,8 @@ export class Comments extends RiParametersCommonController implements OnInit, On
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     constructor(commentsService: CommentsService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("comments", riParametersService, riParametersDomain,tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("comments", riParametersService, riParametersDomain,tipSharedService, router);
         
         this.commentsService = commentsService;
         this.angularDataService = tipSharedService.angularDataService;

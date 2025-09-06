@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -34,8 +34,8 @@ export class DmVoidDocument extends BaseComponentController implements OnInit, O
 
     constructor(dmVoidDocumentService: DmVoidDocumentService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmVoidDocument", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmVoidDocument", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService, router);
 
         this.domain = dmVoidDocumentDomain;
         this.angularDataService = angularDataService;

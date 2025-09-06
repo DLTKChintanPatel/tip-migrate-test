@@ -1,10 +1,10 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterRelatedSegmentsService} from "./itemMasterRelatedSegments.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
@@ -35,7 +35,8 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -68,8 +69,8 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService);
+    constructor(itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService, router);
         this.itemMasterRelatedSegmentsService = itemMasterRelatedSegmentsService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

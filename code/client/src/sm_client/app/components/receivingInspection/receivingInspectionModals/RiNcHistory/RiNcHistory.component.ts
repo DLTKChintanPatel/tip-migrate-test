@@ -1,11 +1,10 @@
-// LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -23,7 +22,8 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -37,8 +37,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
     @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
     @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
-    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService) {
-        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService, true);
+    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
     }
     ngOnInit(): void {
@@ -149,7 +149,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         if (ncsn) {
             ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
             setTimeout(() => {
-                this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true }});
             }, 0);
         }
     }

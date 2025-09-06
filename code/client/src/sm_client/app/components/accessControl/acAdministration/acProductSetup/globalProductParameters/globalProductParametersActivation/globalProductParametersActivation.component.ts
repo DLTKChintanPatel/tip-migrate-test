@@ -9,6 +9,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import {
     LoginIdFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-activation',
@@ -28,8 +29,8 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
         this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParametersActivation", globalProductParametersDomain, tipSharedService);
+    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersActivation", globalProductParametersDomain, tipSharedService, router);
         this.domain = globalProductParametersDomain;
     }
 

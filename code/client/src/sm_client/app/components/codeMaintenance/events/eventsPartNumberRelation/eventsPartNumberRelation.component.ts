@@ -2,13 +2,13 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { Router } from '@angular/router';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsPartNumberRelationService} from "./eventsPartNumberRelation.service";
 import {EventsDomain} from "../events.domain";
@@ -32,7 +32,8 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
@@ -63,8 +64,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(eventsPartNumberRelationService: EventsPartNumberRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsPartNumberRelation", eventsDomain, tipSharedService);
+    constructor(eventsPartNumberRelationService: EventsPartNumberRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsPartNumberRelation", eventsDomain, tipSharedService, router);
         this.eventsPartNumberRelationService = eventsPartNumberRelationService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

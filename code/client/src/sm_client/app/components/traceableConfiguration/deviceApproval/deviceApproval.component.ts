@@ -2,6 +2,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -54,8 +55,8 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     @ViewChild(ItemMasterControlFindFormComponent) set  ItemMasterControlFormFormInit(e: ItemMasterControlFindFormComponent) {
         this.itemMasterControlForm.componentSetter(e);
     }
-    constructor ( public deviceapprovalservice: DeviceApprovalService, public traceableConfigurationService: TraceableConfigurationService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService ) {
-        super( "tcDetail", traceableconfigurationdomain, traceableConfigurationService, tipSharedService );
+    constructor(public deviceapprovalservice: DeviceApprovalService, public traceableConfigurationService: TraceableConfigurationService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super( "tcDetail", traceableconfigurationdomain, traceableConfigurationService, tipSharedService, router );
         this.deviceapprovalservice = deviceapprovalservice;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
 
@@ -117,9 +118,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("sfetraceableconfiguration")) {
-                this.tipSharedService.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
             } else {
-                this.navigationService.goToState('app.traceableconfiguration.tcdetail');
+                this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]);
             }
         }
     }

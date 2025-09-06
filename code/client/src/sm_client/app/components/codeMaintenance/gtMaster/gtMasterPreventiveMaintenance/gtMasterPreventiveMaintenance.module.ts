@@ -28,5 +28,4 @@ import { MaintenanceDetailsModule } from '../../../gageAndTool/common/maintenanc
         GtMasterPreventiveMaintenanceComponent
     ],
 })
-class GtMasterPreventiveMaintenanceModule {};
-export { GtMasterPreventiveMaintenanceModule };
+export class GtMasterPreventiveMaintenanceModule {}

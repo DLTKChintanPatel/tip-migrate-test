@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { TEscalationOptions } from "src/sm_client/app/common/dataservice/domain/tEscalationOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -7,7 +8,6 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 export class EmailIntegrationEscalationCommonController extends BusinessUnitEmailIntegrationCommonController {
@@ -29,9 +29,10 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
         public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         public domain: BusinessUnitEmailIntegrationDomain,
         public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
+        router: Router
     ) {
-        super(name, domain , businessSetupDomain, tipSharedService);
+        super(name, domain , businessSetupDomain, tipSharedService, router);
 
         if (this.userData.menuAccessMap.ACfrmAcBum332 && this.userData.menuAccessMap.ACfrmAcBum332.accessType == 'E') {
             this.screenIsViewOnly = false;

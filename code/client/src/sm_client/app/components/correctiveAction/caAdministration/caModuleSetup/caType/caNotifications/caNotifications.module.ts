@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -11,7 +10,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { CaTypeNotifications } from "./caNotifications.component";
-import { CaNotificationModule } from "./notification/notification.module";
+import { NotificationModule } from "./notification/notification.module";
 // TODO: Missing module - CaEscalationModule not exported from component
 // import { CaEscalationModule } from './caNotifications.component';
 
@@ -21,7 +20,7 @@ import { CaNotificationModule } from "./notification/notification.module";
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        CaNotificationModule
+        NotificationModule
         // TODO: CaEscalationModule commented out - module not found
         ,
         CaTypeNotifications

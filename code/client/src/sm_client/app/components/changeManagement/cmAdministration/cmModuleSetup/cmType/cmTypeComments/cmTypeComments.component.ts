@@ -1,10 +1,10 @@
-// LINT_TAG 5FDA145B2CBEFA1811D4678C3D50A957BA29EDF6D5253404C543098C9510B10
 'use strict';
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -31,8 +31,8 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
     @ViewChild("cmTypeCommentsEditor") cmTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("cmTypeCommentsAttachments") cmTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public cmTypeCommentsService: CmTypeCommentsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeComments", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public cmTypeCommentsService: CmTypeCommentsService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeComments", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

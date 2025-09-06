@@ -1,5 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +38,8 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
         PartNumberFindFormComponent,
         PoNumberFindFormComponent,
         ProcessFindFormComponent,
-        SupplierFindFormComponent
+        SupplierFindFormComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent
     ]
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
@@ -82,8 +83,8 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     constructor(charManagementService: CharManagementService,
-        charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagement", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
+        charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagement", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;

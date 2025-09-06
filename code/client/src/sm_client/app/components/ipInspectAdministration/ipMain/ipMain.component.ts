@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,9 +19,9 @@ import { IpMainCommonController } from "./ipMainCommon.controller";
 })
 export class IpMainComponent extends IpMainCommonController implements OnInit, OnDestroy {
 
-    constructor(ipMainService: IpMainService, domain: IpMainDomain, tipSharedService: TipSharedService) {
+    constructor(ipMainService: IpMainService, domain: IpMainDomain, tipSharedService: TipSharedService, router: Router) {
 
-        super('ipMain', ipMainService, domain, tipSharedService);
+        super('ipMain', ipMainService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

@@ -4,11 +4,10 @@ import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
 import { TmSetupCommonController } from "./tmSetupCommon.controller";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -35,9 +34,9 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(tmSetupService: TmSetupService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+    constructor(tmSetupService: TmSetupService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
 
-        super('tmSetup', tmSetupDomain, tipSharedService);
+        super('tmSetup', tmSetupDomain, tipSharedService, router);
 
         this.domain = tmSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -410,7 +409,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+        //, TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

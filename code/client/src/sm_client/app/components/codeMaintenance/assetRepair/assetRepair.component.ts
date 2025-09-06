@@ -1,4 +1,3 @@
-// LINT_TAG E31B4367EF1907015F2870C4515DB1684151D660409FBF2B07C0C4F8B2291F44
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
@@ -6,6 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AssetRepairService} from './assetRepair.service';
 import {AssetRepairDomain} from './assetRepair.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -37,8 +37,8 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetRepairService: AssetRepairService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('assetRepair', angularDataService, navigationService, assetRepairDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('assetRepair', angularDataService, navigationService, assetRepairDomain, tipSharedService, router);
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;

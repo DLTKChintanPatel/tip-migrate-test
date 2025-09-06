@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { RskTrackingReportService } from "./rskTrackingReport.service";
+import { Router } from '@angular/router';import { RskTrackingReportService } from "./rskTrackingReport.service";
 import { RskReportsDomain } from "../rskReports.domain";
 import { RskReportsCommonController } from "../rskReportsCommon.controller";
 import {RskReportsService} from "../rskReports.service";
@@ -155,8 +155,8 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     }
 
     constructor(private rskTrackingReportService: RskTrackingReportService, rskReportsService: RskReportsService,
-        rskReportsDomain: RskReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("rskTrackingReport", rskReportsService, navigationService, rskReportsDomain, tipSharedService);
+        rskReportsDomain: RskReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTrackingReport", rskReportsService, navigationService, rskReportsDomain, tipSharedService, router);
 
         this.domain = rskReportsDomain;
     }

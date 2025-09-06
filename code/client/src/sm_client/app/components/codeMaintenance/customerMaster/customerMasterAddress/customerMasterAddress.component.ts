@@ -11,9 +11,9 @@ import * as lodash from 'lodash';
 import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
 import {CustomerMasterDeleteAddressRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
 import {CustomerMasterSaveAddressRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-address',
@@ -37,8 +37,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     selectedAddressCopy: GCustomerSites;
     addressNewRecord: boolean;
     currentScreenViewOnly: boolean;
-    constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterAddress", customerMasterDomain, tipSharedService);
+    constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterAddress", customerMasterDomain, tipSharedService, router);
         this.customerMasterAddressService = customerMasterAddressService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

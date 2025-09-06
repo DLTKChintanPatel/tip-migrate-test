@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -21,9 +21,8 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
         FormsModule
     ],})
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
-		super("planningApprovalType", navigationService, planningApprovalTypeDomain, tipSharedService);
+    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {	
+		super("planningApprovalType", navigationService, planningApprovalTypeDomain, tipSharedService, router);
 
         this.domain.resetDomain();
         this.domain.setUserData(this.userData);
@@ -66,7 +65,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
-        this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypeformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypeformview')]);
     }
 
     deleteOrReactiveRecord(btnName) {

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 
 import { NcProcessReportTypeIntroductionModule } from './ncProcessReportTypeIntroduction/ncProcessReportTypeIntroduction.module';
-import { NcProcessReportTypeListModule } from './ncProcessReportTypeList/ncProcessReportTypeList.module';
-import { NcProcessReportTypeGeneralModule } from './ncProcessReportTypeGeneral/ncProcessReportTypeGeneral.module';
+import { NcprocessreporttypelistModule } from './ncProcessReportTypeList/ncProcessReportTypeList.module';
+import { NcprocessreporttypegeneralModule } from './ncProcessReportTypeGeneral/ncProcessReportTypeGeneral.module';
 import { NcProcessReportType }  from './ncProcessReportType.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -24,8 +23,8 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcProcessReportTypeIntroductionModule,
-        NcProcessReportTypeListModule,
-        NcProcessReportTypeGeneralModule,
+        NcprocessreporttypelistModule,
+        NcprocessreporttypegeneralModule,
         NcProcessReportTypeBodyAndClosingModule,
         NcProcessReportType
     ],

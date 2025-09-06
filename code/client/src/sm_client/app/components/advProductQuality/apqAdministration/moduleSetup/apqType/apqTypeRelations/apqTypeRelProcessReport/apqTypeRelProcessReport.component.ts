@@ -1,7 +1,6 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +25,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -50,8 +50,8 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     @ViewChild("apqTypeRelProcessReportGrid") dataGrid: GridComponent;
 
     constructor(relationService: ApqTypeRelProcessReportService, apqTypeDomain: ApqTypeDomain,
-        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = apqTypeDomain;
     }

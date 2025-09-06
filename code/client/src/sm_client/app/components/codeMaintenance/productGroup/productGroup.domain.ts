@@ -1,4 +1,3 @@
-// LINT_TAG 3B97FB382AC607472A4D92F4033DE239DF74CF263CDC23D6790CB8E63BC0A580
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
@@ -16,6 +15,7 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -33,11 +33,11 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
@@ -111,6 +111,10 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     clear () {
         this.active = true;
         this.queryData = {
+            "active":        true,
+            "usingChildren": false
+        };
+        this.userData = {
             "active":        true,
             "usingChildren": false
         };

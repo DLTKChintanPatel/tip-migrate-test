@@ -1,4 +1,4 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { Router } from '@angular/router';
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -38,8 +38,8 @@ export class CharManagementCommonController extends BaseComponentController {
     stateParams: any;
     activeBubbleColor: string;
 
-    constructor(name: string,charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, null, tipSharedService);
+    constructor(name: string, charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
         this.charManagementService = charManagementService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = charManagementDomain;
@@ -179,16 +179,16 @@ export class CharManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.navigationService.goToState('app.charmanagement.charmanagementformview');
+            this.router.navigate(['app.charmanagement.charmanagementformview']);
         }
     }
 
     navigateToList () : void {
-        this.navigationService.goToState('app.charmanagement.charmanagementlist');
+        this.router.navigate(['app.charmanagement.charmanagementlist']);
     }
 
     navigateToQuery () : void {
-        this.navigationService.goToState('app.charmanagement.charmanagementquery');
+        this.router.navigate(['app.charmanagement.charmanagementquery']);
     }
 
     allowPrev() {

@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationFirstReceiptService } from './riMasterRelationFirstReceipt.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
@@ -46,8 +47,8 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
     firstReceiptHistoryList: RiFirstRcptHist[];
 
     constructor(private riMasterRelationFirstReceiptService: RiMasterRelationFirstReceiptService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationService)
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationService, router)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

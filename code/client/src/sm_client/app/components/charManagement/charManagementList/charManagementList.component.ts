@@ -1,13 +1,12 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementListService } from './charManagementList.service';
 import {CharManagementDomain} from '../charManagement.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -30,7 +29,8 @@ import { CharManagementService } from '../charManagement.service';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        GenericCodeMaintenanceListComponent
     ]
 })
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -49,8 +49,8 @@ export class CharManagementList extends CharManagementCommonController implement
     gridHelper: GridHelper;
     
     constructor(charManagementListService: CharManagementListService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementList", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementList", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.charManagementListService = charManagementListService;
 

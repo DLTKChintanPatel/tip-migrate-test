@@ -1,14 +1,14 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SupplierCommAdminDomain} from "./supplierCommAdmin.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class SupplierCommAdminCommonController extends BaseComponentController {
     domain: SupplierCommAdminDomain;
 
-    constructor(name: string, supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, supplierCommAdminDomain, tipSharedService);
+    constructor(name: string, supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, supplierCommAdminDomain, tipSharedService, router);
         this.domain = supplierCommAdminDomain;
         this.setAccess();
     }
@@ -16,7 +16,7 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

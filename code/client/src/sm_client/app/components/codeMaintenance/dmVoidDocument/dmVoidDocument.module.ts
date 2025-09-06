@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { DmVoidDocumentQueryModule } from './dmVoidDocumentQuery/dmVoidDocumentQuery.module';
-import { DmVoidDocumentListModule } from './dmVoidDocumentList/dmVoidDocumentList.module';
+import { DmvoiddocumentqueryModule } from './dmVoidDocumentQuery/dmVoidDocumentQuery.module';
+import { DmvoiddocumentlistModule } from './dmVoidDocumentList/dmVoidDocumentList.module';
 import { DmVoidDocumentFormViewModule } from './dmVoidDocumentFormView/dmVoidDocumentFormView.module';
 import { DmVoidDocument }  from './dmVoidDocument.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        DmVoidDocumentQueryModule, DmVoidDocumentListModule,
+        DmvoiddocumentqueryModule, DmvoiddocumentlistModule,
         DmVoidDocumentFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

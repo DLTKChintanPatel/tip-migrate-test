@@ -1,10 +1,10 @@
-// LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { LoggedInUsersDomain } from '../loggedInUsers.domain';
 import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller';
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
@@ -43,9 +43,9 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
 
     constructor(loggedInUsersChartService: LoggedInUsersChartService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, router: Router) {
 
-        super("loggedInUsersChart", loggedInUsersDomain, tipSharedService)
+        super("loggedInUsersChart", loggedInUsersDomain, tipSharedService, router)
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
         this.vari = tipSharedService.angularDataService.languageObject;

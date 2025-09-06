@@ -1,11 +1,10 @@
-// LINT_TAG 66D536C9A05E472AC060B6A1ED65A17B795CAE1EB6A2F3B51FAEAE1947622AE2
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
@@ -101,8 +100,8 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     nmpOptions: { id: string; name: any; }[];
     approvalOnly: boolean;
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
-        super("operationCodeQuery", angularDataService, navigationService, operationcodedomain,  tipSharedService);
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService, protected router: Router) {
+        super("operationCodeQuery", angularDataService, navigationService, operationcodedomain,  tipSharedService, router);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;
@@ -258,17 +257,17 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails');
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
                     } else {
-                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist');
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist')]);
                     }
                 } else if (this.navigationService.getCurrentParams().operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
-                    this.navigationService.goToState('app.operationcode.operationcodedetails');
+                    this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedetails')]);
                     
                 } else {
-                    this.navigationService.goToState('app.operationcode.operationcodelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodelist')]);
                 }
             }
         });

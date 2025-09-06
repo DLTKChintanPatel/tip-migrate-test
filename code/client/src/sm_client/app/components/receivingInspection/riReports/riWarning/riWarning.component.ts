@@ -6,6 +6,7 @@ import { RiWarningCommonController } from './RiWarningCommon.controller';
 import { RiWarningDomain } from './riWarning.domain';
 import { RiWarningService } from './riWarning.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
     selector: 'ri-warning',
@@ -20,8 +21,8 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
     navigationService: NavigationService;
 
     constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 
-            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-            super('riwarning', navigationService, riWarningDomain, tipSharedService);
+            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+            super('riwarning', navigationService, riWarningDomain, tipSharedService, router);
         this.riWarningService = riWarningService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;

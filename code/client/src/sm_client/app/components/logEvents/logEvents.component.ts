@@ -1,6 +1,7 @@
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
@@ -73,8 +74,8 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     @ViewChild('eventTypeModal', {static: false}) eventTypeModal: ElementRef;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(logEventsService: LogEventsService, logEventsDoamin: LogEventsDomain,tipSharedService: TipSharedService) {
-        super("logEvents", logEventsDoamin, tipSharedService);
+    constructor(logEventsService: LogEventsService, logEventsDoamin: LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("logEvents", logEventsDoamin, tipSharedService, router);
         this.logEventsService = logEventsService;
         this.domain = logEventsDoamin;
         // Removed UI-Router reference - replaced with NavigationService

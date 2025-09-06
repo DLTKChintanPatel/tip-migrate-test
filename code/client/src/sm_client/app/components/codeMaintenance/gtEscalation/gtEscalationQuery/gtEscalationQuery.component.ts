@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
@@ -39,8 +39,8 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(private gtEscalationQueryService: GtEscalationQueryService, angularDataService: AngularDataService, 
-        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtEscalationQuery", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
+        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalationQuery", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = gtEscalationDomain;

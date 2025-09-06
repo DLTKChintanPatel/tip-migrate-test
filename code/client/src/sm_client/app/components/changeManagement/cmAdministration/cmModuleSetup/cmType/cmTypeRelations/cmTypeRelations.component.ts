@@ -1,7 +1,6 @@
-// LINT_TAG D625FE7FAE7376174D599CA2456AF5B0C6C4A614AE6F45972907D1E63FA7982A
 'use strict';
 
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -23,8 +22,8 @@ import { CmTypeRelationsService } from "./cmTypeRelations.svc";
     ],    
 })
 export class CmTypeRelationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    constructor(public cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelations", CmTypeDomain, CmTypeService, tipSharedService);
+    constructor(public cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelations", CmTypeDomain, CmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

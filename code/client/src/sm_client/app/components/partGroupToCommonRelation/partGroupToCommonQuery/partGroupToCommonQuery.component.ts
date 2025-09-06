@@ -1,4 +1,3 @@
-// LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -7,6 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {PartGroupToCommonQueryService} from './partGroupToCommonQuery.service';
 import {PartGroupToCommonRelationDomain} from '../partGroupToCommonRelation.domain';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
@@ -46,8 +46,8 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.partGroupFindForm.componentSetter(e);
     }
 
-    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super( 'partGroupToCommonQuery', angularDataService, navigationService,  partGroupToCommonRelationDomain, tipSharedService );
+    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super('partGroupToCommonQuery', angularDataService, navigationService,  partGroupToCommonRelationDomain, tipSharedService, router);
        
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
         this.angularDataService = angularDataService;
@@ -76,7 +76,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.navigationService.goToState( "app.partgrouptocommonrelation.partgrouptocommonlist" );
+               // this.router.navigate([this.navigationService.getRouteForState('app.partgrouptocommonrelation.partgrouptocommonlist')]);
             }
         } );
     }

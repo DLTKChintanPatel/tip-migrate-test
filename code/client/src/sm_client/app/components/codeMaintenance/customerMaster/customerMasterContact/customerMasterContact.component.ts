@@ -16,9 +16,9 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-contact',
@@ -26,7 +26,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -52,8 +53,8 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     gridListConfig: TipGridConfig<GCustomerSites>
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterContact", customerMasterDomain, tipSharedService);
+    constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterContact", customerMasterDomain, tipSharedService, router);
         this.customerMasterContactService = customerMasterContactService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

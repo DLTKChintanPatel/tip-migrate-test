@@ -3,6 +3,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAging } from "src/sm_client/app/common/dataservice/domain/apqAging.model";
@@ -59,8 +60,8 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
-        private apqActionHistoryService: ApqActionHistoryService) {
-        super( 'apqActionHistory', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+        private apqActionHistoryService: ApqActionHistoryService, public router: Router) {
+        super( 'apqActionHistory', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.apqActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GRID_CONTAINER;
         this.apqActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GENERIC_NAME;
         this.apqActionHistoryData = [];

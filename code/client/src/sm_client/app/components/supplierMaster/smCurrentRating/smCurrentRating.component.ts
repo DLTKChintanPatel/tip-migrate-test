@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -14,7 +15,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmCurrentRatingService } from "./smCurrentRating.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -66,10 +66,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService) {
-		super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService, router: Router) {
+        super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService, router);
         this.stateName = this.navigationService.getCurrentState().name;
     }
 
@@ -189,7 +187,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -905,7 +903,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
                                             this.cancelClick();
-                                            this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }

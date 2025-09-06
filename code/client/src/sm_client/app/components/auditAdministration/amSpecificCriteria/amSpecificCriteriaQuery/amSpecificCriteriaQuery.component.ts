@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.service';
 import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -55,8 +55,8 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     siteCodeList: string[];
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
-        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaQuery", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
+        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteriaQuery", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = amSpecificCriteriaDomain;

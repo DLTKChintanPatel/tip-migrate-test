@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +10,6 @@ import {FmeProcessReportTypeService} from './fmeProcessReportType.service';
 import {FmeProcessReportTypeDomain} from './fmeProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {FmeProcessReportTypeCommonController} from "./fmeProcessReportTypeCommon.controller";
 import {FmeProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/fmeProcessReportDeleteRequestDTO.model";
 import {FmeProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/fmeProcessReportUpdateSaveRequestDTO.model";
@@ -38,8 +37,8 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = fmeProcessReportTypeDomain;
         this.angularDataService = angularDataService;

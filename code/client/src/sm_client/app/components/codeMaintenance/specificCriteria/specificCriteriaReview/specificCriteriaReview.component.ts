@@ -13,6 +13,7 @@ import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.cont
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,8 +40,8 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     critRecord: IpCriteria;
-    constructor(specificCriteriaReviewService: SpecificCriteriaReviewService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteriaReview", specificCriteriaDomain, tipSharedService, specificCriteriaReviewService)
+    constructor(specificCriteriaReviewService: SpecificCriteriaReviewService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteriaReview", specificCriteriaDomain, tipSharedService, specificCriteriaReviewService, router)
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = specificCriteriaDomain;

@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
@@ -20,7 +21,6 @@ import { DmNotifications } from 'src/sm_client/app/common/dataservice/domain/dmN
 import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -81,9 +81,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.supplierFindForm.componentSetter(element);
     }
 	
-	constructor (private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService,
-		domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
-		super( 'dmRelease', domain, tipSharedService, dmProcessService, notificationService);    
+	constructor(private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService, domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService, protected router: Router) {
+		super('dmRelease', domain, tipSharedService, dmProcessService, notificationService, router);    
         this.notificationService = notificationService;
     }
 
@@ -102,7 +101,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -123,7 +122,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
 	}
 	
@@ -279,7 +278,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.navigationService.goToState("app.documentmanagement.dmprocess.dmtaskplan");
+        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]);
     }
 
     process(): void {
@@ -292,7 +291,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
@@ -308,11 +307,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.domain.selectedListRow = currentGridResult[index];
                     }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     }
                 }
             });
@@ -714,11 +713,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 										this.domain.saveDataDisable = true;
 										this.notificationEdited = false;
 										this.domain.resetDmData();
-										this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+										this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     });
                                 }
                             });
-                        return false
+                        return false;
                     }
                 }
                 super.cleanup();

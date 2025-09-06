@@ -1,9 +1,9 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,9 +27,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService);
+    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterService = workCenterService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
@@ -196,6 +195,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.workcenter.workcenterquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]);
     }
 }// Missing CommonModule export

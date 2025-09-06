@@ -3,9 +3,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { ChReportsDomain } from "./chReports.domain";
 import { ChReportsService } from "./chReports.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChReportsCommonController } from "./chReportsCommon.controller";
@@ -26,8 +25,8 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
 
     chReportsService: ChReportsService;
 
-    constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
-        super("chReports", angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
+    constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService, router: Router) {
+        super("chReports", angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService, router);
 
         this.chReportsService = chReportsService;
     }

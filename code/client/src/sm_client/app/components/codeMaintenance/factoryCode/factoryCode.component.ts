@@ -1,6 +1,4 @@
-// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed, using Angular Router
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FactoryCodeService } from './factoryCode.service';
 import { FactoryCodeDomain } from './factoryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -41,8 +39,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, private activatedRoute: ActivatedRoute){
-            super('factoryCode', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, private activatedRoute: ActivatedRoute, router: Router){
+            super('factoryCode', angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
 
             this.factoryCodeService = factoryCodeService;
             this.angularDataService = angularDataService;

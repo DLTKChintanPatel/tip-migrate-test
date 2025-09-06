@@ -1,6 +1,4 @@
-// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChActionHistoryService } from './chActionHistory.service';
 import { ComplaintHandlingDomain } from '../complaintHandling.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,6 +24,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -59,9 +58,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     @ViewChild(GridComponent) chActionHistoryDataGrid: GridComponent;
     @ViewChild('instructionsMemo') htmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
-    constructor ( public chActionHistoryService: ChActionHistoryService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
-        public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
-        super( 'chActionHistory', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain );
+    constructor(public chActionHistoryService: ChActionHistoryService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService, router: Router) {
+        super( 'chActionHistory', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain, router);
 
         /* $scope.$on('tip:logout', () => {
             // TODO: Fix hlog usage - $log.info("chActionHistory tip:logout");
@@ -95,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
         this.screenIsViewOnly = true;
         if ( !isNullOrEmptyZeroAsNotNull(this.userData.suppliers) && lodash.size(this.userData.suppliers) > 0 ) {
-            this.navigationService.goToState(this.tipSharedService.stateInfoService.getPreviousState());
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
             if ( this.vari ) {
@@ -107,7 +105,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 } );
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-                this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName } );
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
             });
         }
     }
@@ -128,7 +126,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
         this.loadData();
     }

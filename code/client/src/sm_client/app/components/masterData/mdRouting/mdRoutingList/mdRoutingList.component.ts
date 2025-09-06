@@ -1,12 +1,10 @@
-// LINT_TAG 3E45256C9C4A03C3B93E2907415FA1907DC6D07C64DB22E9B13DE87AABA3E252
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';import DataSource from 'devextreme/data/data_source';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -24,7 +22,8 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
@@ -42,8 +41,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     gridListHelper: GridHelper;
     @ViewChild('gridListComponent') gridListComponent: GridComponent;
 
-    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingList", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent, router: Router){
+        super("mdRoutingList", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;

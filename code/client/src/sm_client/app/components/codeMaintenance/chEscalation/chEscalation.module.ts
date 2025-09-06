@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { ChEscalationQueryModule } from './chEscalationQuery/chEscalationQuery.module';
-import { ChEscalationListModule } from './chEscalationList/chEscalationList.module';
+import { ChescalationqueryModule } from './chEscalationQuery/chEscalationQuery.module';
+import { ChescalationlistModule } from './chEscalationList/chEscalationList.module';
 import { ChEscalationFormViewModule } from './chEscalationFormView/chEscalationFormView.module';
 import { ChEscalation }  from './chEscalation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        ChEscalationQueryModule, ChEscalationListModule,
+        ChescalationqueryModule, ChescalationlistModule,
         ChEscalationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

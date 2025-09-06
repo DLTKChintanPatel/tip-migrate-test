@@ -4,8 +4,8 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { RskVoidQueryModule } from './rskVoidQuery/rskVoidQuery.module';
-import { RskVoidListModule } from './rskVoidList/rskVoidList.module';
+import { RskvoidqueryModule } from './rskVoidQuery/rskVoidQuery.module';
+import { RskvoidlistModule } from './rskVoidList/rskVoidList.module';
 import { RskVoidFormViewModule } from './rskVoidFormView/rskVoidFormView.module';
 import { RskVoid }  from './rskVoid.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -20,8 +20,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        RskVoidQueryModule,
-        RskVoidListModule,
+        RskvoidqueryModule,
+        RskvoidlistModule,
         RskVoidFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

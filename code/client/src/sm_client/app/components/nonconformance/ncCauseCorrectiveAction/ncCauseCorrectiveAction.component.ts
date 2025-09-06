@@ -4,6 +4,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -104,11 +105,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: any;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService,
-        private ncCaCoService: NcCauseCorrectiveActionService) {
-		super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
+        super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
 		
         this.siState = this.domain.getSiStateData();
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
@@ -140,11 +138,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -172,7 +170,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -656,7 +654,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         }
     }
 
@@ -1494,7 +1492,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 }, 100);
             });
         }

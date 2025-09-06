@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,8 +55,8 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,
-        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService);
+        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService, router);
         
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -24,7 +24,6 @@ import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponen
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -78,8 +77,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
     constructor(documentViewerListService: DocumentViewerListService, 
-            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
+            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
+        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
 
         this.documentViewerListService = documentViewerListService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

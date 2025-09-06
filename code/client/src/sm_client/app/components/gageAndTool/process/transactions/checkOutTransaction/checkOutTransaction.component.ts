@@ -1,10 +1,9 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 3A905150AFC8E003075CC3CDA34C4C7CBAE9CE6C2C202C364AA404C25D0257D4
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import dxTreeList from 'devextreme/ui/tree_list';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
@@ -62,8 +61,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.assetNumberFindFormComponent.componentSetter(element);
     }
 
-    constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService);
+    constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

@@ -1,7 +1,7 @@
-// LINT_TAG 6199E95BA05F83CC1E867D0A75EE71347C09267A8504197F9BB97AAAF5EF96EC
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../../../services/navigation.service';
@@ -31,8 +31,8 @@ export class ApqEscalation extends ApqTypeCommonController implements OnInit, On
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
     constructor(apqEscalationService: ApqEscalationService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqEscalation", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalation", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqEscalationService = apqEscalationService;
         this.domain = apqTypeDomain;
     }

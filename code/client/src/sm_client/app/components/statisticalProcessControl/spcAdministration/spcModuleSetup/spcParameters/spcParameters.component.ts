@@ -1,5 +1,6 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
@@ -29,8 +30,8 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(spcParametersService: SpcParametersService, spcParametersDomain: SpcParametersDomain,
-                tipSharedService: TipSharedService) {
-        super("SpcParameters", spcParametersDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("SpcParameters", spcParametersDomain, tipSharedService, router);
 
         this.domain = spcParametersDomain;
         this.userData = this.angularDataService.getUser().getUserData();

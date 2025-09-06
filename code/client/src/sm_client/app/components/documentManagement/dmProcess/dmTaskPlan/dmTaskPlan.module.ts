@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -8,7 +7,6 @@ import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DmTaskPlanComponent } from "./dmTaskPlan.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -32,8 +30,11 @@ import { TipTaskPlanCommonModule } from "src/sm_client/app/components/tipProcess
         DxNumberBoxModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        DmTaskPlanComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 export class DmTaskPlanModule {}

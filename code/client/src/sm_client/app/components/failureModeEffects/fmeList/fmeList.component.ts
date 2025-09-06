@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
@@ -7,7 +6,7 @@ import { FmeListService } from "./fmeList.service";
 import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { Router } from '@angular/router';import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
@@ -47,8 +46,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             public domain: FailureModeEffectsDomain, 
             public failureModeEffectsService: FailureModeEffectsService,
             public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('fmeList', failureModeEffectsService, domain, tipSharedService, notificationService);
+            public notificationService: NotificationService, router: Router) {
+        super('fmeList', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {

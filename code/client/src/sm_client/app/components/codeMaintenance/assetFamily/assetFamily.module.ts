@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -9,8 +8,8 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 
-import { AssetFamilyQueryModule } from './assetFamilyQuery/assetFamilyQuery.module';
-import { AssetFamilyListModule } from './assetFamilyList/assetFamilyList.module';
+import { AssetfamilyqueryModule } from './assetFamilyQuery/assetFamilyQuery.module';
+import { AssetfamilylistModule } from './assetFamilyList/assetFamilyList.module';
 import { AssetFamilyFormViewModule } from './assetFamilyFormView/assetFamilyFormView.module';
 import { AssetFamily }  from './assetFamily.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -26,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        AssetFamilyQueryModule, AssetFamilyListModule,
+        AssetfamilyqueryModule, AssetfamilylistModule,
         AssetFamilyFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

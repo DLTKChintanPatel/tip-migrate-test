@@ -1,6 +1,6 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -30,8 +30,8 @@ export class EventLocationQuery extends BaseComponentController {
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(eventLocationQueryService: EventLocationQueryService, angularDataService: AngularDataService, 
-        eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("eventLocationQuery", angularDataService, navigationService, eventLocationDomain, tipSharedService);
+        eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("eventLocationQuery", angularDataService, navigationService, eventLocationDomain, tipSharedService, router);
         
         this.eventLocationQueryService = eventLocationQueryService;
         this.angularDataService = angularDataService;

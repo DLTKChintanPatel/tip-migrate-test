@@ -1,7 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -20,7 +19,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule,
+        DxHtmlEditorModule,
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })
@@ -32,8 +32,8 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(private fmeTypeCommentsService: FmeTypeCommentsService, public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeComments", domain, tipSharedService, fmeTypeService);
+        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeComments", domain, tipSharedService, fmeTypeService, router);
 
         this.loading = false;
     }

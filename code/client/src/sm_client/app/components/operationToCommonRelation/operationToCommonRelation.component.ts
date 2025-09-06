@@ -1,8 +1,7 @@
-// LINT_TAG 96EA02BF8DE7C10D7CB71DA5A9FC1F8D59442761C498CD4B0F3BAAD5F585B017
 'use strict';
 import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
@@ -30,8 +29,8 @@ export class OperationToCommonRelation extends BaseComponentController implement
     operationToCommmonRelationService: OperationToCommonRelationService;
     tipSharedService: TipSharedService;
 
-    constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService ) {
-        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationToCommonRelationDomain, tipSharedService);
+    constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService, router: Router ) {
+        super('operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationToCommonRelationDomain, tipSharedService, router);
         this.domain = operationToCommonRelationDomain;
         this.operationToCommmonRelationService = operationToCommonRelationService;
         super.activate();
@@ -100,7 +99,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     }
 
     navToRelTab() {
-        this.navigationService.goToState('app.operationtocommonrelation.operationtocommoncriteria', {});
+        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]);
     }
 
 }

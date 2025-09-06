@@ -1,4 +1,3 @@
-// LINT_TAG 238659A1C47249832975794950B5DEA65428BE5B3D4DC71ED346CB9D6A82B4A0
 'use strict';
 
 import {Injectable} from "@angular/core";
@@ -26,6 +25,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         productSubgroup: string,
         productSubgroupDesc: string
     };
+    userData: {
+        usingChildren: boolean,
+        productSubgroup: string,
+        productSubgroupDesc: string
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -42,11 +46,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -74,7 +78,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
             productSubgroup: "",
             productSubgroupDesc: ""
         };
-        this.userData.usingChildren = false;
+        this.userData = {
+            usingChildren: false,
+            productSubgroup: "",
+            productSubgroupDesc: ""
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

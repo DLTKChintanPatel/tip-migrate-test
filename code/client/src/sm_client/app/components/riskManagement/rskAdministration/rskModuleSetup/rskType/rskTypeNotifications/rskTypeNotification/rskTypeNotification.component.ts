@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
@@ -25,8 +26,8 @@ export class RskTypeNotificationComponent extends RskTypeCommonController implem
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public rskTypeNotificationService: RskTypeNotificationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeNotification", domain, rskTypeService, tipSharedService);
+    constructor(public rskTypeNotificationService: RskTypeNotificationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeNotification", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

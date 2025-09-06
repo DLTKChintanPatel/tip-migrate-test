@@ -5,6 +5,7 @@ import { ChangeDispositionListService } from './changeDispositionList.service';
 import {ChangeDispositionDomain, ChangeDispositionDomainEventTypes} from '../changeDisposition.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -29,8 +30,8 @@ export class ChangeDispositionList extends BaseComponentController implements On
 
     constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
 
         this.changeDispositionListService = changeDispositionListService;
 

@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -48,8 +49,8 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     processReportList: string[];
     @ViewChild("rskTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelProcessReport", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelProcessReport", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

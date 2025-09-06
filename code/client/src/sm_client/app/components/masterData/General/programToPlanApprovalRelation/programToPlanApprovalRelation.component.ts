@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -29,8 +29,8 @@ export class ProgramToPlanApprovalRelation extends BaseComponentController imple
     domain: ProgramToPlanApprovalRelationDomain;
 
     constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelation", tipSharedService.angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToPlanApprovalRelation", tipSharedService.angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.domain = programToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;

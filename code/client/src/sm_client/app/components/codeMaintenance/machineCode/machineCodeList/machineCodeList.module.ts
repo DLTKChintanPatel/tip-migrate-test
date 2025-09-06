@@ -6,18 +6,17 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { MachineCodeList } from './machineCodeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([]),
-        MachineCodeList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-
-class MachineCodeListModule { }
-
-export { MachineCodeListModule };
+export class MachinecodelistModule {}

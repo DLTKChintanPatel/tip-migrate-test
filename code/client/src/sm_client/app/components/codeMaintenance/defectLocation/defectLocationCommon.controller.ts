@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -11,8 +12,8 @@ import BaseComponentController from '../../baseComponent.controller';
 export class DefectLocationCommonController extends BaseComponentController {
     domain: DefectLocationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, defectLocationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
 
         this.domain = defectLocationDomain;
     }
@@ -34,14 +35,14 @@ export class DefectLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationlist');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationquery');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationformview');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationformview']);
     }
 }

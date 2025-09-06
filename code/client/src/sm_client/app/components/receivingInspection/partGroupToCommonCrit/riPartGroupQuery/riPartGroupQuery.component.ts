@@ -1,4 +1,3 @@
-// LINT_TAG D521509A705AB4A988B0F5A9D888853C4488C0F8AF807507EDFC6EE88B57FCAB
 'use strict';
 import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -7,6 +6,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
@@ -19,7 +19,8 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -30,10 +31,9 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     partGroupDesc:string;
     partGroup:string;
 
-    constructor(riPartGroupQueryService: RiPartGroupQueryService,
-                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
+    constructor(riPartGroupQueryService: RiPartGroupQueryService, ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
         super("riPartGroupQuery",tipSharedService.tipHelpModalService.angularDataService,
-            tipSharedService.navigationService, ripartgrouptocommonrelationdomain, tipSharedService);
+            tipSharedService.navigationService, ripartgrouptocommonrelationdomain, tipSharedService, router);
         this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupQueryService = riPartGroupQueryService;
         this.domain = ripartgrouptocommonrelationdomain;
@@ -62,7 +62,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.navigationService.goToState('app.ripartgrouptocommonrelation.ripartgrouplist', {});
+                this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouplist')]);
             }
         });
     }

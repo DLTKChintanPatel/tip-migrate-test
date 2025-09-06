@@ -1,10 +1,9 @@
-// LINT_TAG 51984756CB49E545C16B72298E09829DEE58F356B51A6DF4527BAE306026DFFF
 'use strict';
 import {Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import baseComponentController from '../../baseComponent.controller';
+import { Router } from '@angular/router';import baseComponentController from '../../baseComponent.controller';
 import { DomSanitizer } from '@angular/platform-browser';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
@@ -25,8 +24,8 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
     attachment:any;
     imageUrl:any;
     @ViewChild('critRecMeasurementPopUp', { static: false }) critRecMeasurementPopUp: ElementRef;
-    constructor(public tipSharedService:TipSharedService, public sanitizer: DomSanitizer) {
-        super( 'CritRecMeasurementPopUp', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(public tipSharedService:TipSharedService, public sanitizer: DomSanitizer, router: Router) {
+        super('CritRecMeasurementPopUp', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

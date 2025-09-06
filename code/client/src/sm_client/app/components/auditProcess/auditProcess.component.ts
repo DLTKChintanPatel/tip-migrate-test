@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -91,11 +90,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     
     private isNavigating: boolean = false;
     
-    constructor(public auditProcessService: AuditProcessService, 
-            public domain: AuditProcessDomain, 
-            public notificationService: NotificationService,
-            public tipSharedService: TipSharedService) {
-        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
+    constructor(public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService, router);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -199,7 +195,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.navigationService.goToState('app.auditprocess.auditlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -303,10 +299,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', {'data': data.message});
+                    this.router.navigate(['error'], { queryParams: {'data': data.message} });
                 } else {
                     this.reloadList(data);
-                    this.navigationService.goToState('app.auditprocess.auditlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -470,7 +466,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.navigationService.goToState('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
+        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')], { queryParams: newAuditParams });
     }
 
     //unlockAudit
@@ -623,7 +619,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     let auditList = this.domain.getAuditList();
                     auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
@@ -645,7 +641,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             } else {
                 this.clearRecordChanged();
                 this.clearHeaderInfo();
-                this.navigationService.goToState('app.auditprocess.auditlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
             }
         });
     }
@@ -770,7 +766,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo = this.domain.stateToReturn;
-            this.tipSharedService.navigationService.goToState(stateToGo, params);
+            this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
             this.domain.stateToReturn = null;
         }
     }

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
+import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
 import { LocationToWorkCenterRelationService } from "../locationToWorkCenterRelation.service";
 import { LocationToWorkCenterRelationCommonController } from "../locationToWorkCenterRelationCommon.component"; 
 import { LocationToWorkCenterRelationListService } from "./locationToWorkCenterRelationList.service";
@@ -21,8 +21,8 @@ export class LocationToWorkCenterRelationListComponent extends LocationToWorkCen
     gridInfo: CodeMaintenanceGridInfo<GLocationCodes> = {};
 
     constructor(public locationToWorkCenterRelationListService: LocationToWorkCenterRelationListService, locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelationList', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService);
+        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelationList', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

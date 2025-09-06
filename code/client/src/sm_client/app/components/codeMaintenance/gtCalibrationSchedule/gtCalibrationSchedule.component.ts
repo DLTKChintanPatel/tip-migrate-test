@@ -1,8 +1,8 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtCalibrationScheduleService} from './gtCalibrationSchedule.service';
@@ -36,7 +36,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule,
+        TipDateFieldModule,
+        FormsModule,
         TipDownloadFileComponent
     ],  })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
@@ -102,8 +103,8 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     constructor(private gtCalibrationScheduleService: GtCalibrationScheduleService, angularDataService: AngularDataService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtCalibrationSchedule", angularDataService, navigationService, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtCalibrationSchedule", angularDataService, navigationService, null, tipSharedService, router);
         this.record = {};
     }
 

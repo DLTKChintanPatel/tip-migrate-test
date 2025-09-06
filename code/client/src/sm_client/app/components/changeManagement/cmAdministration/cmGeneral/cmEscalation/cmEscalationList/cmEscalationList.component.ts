@@ -4,6 +4,7 @@ import { CmEscalationListService } from './cmEscalationList.service';
 import {CmEscalationDomain, CmEscalationDomainEventTypes} from '../cmEscalation.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -30,8 +31,8 @@ export class CmEscalationList extends BaseComponentController implements OnInit,
 
     constructor(cmEscalationListService: CmEscalationListService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
 
         this.cmEscalationListService = cmEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_ESCALATION_GRID_CONTAINER;

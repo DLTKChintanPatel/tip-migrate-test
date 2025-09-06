@@ -1,6 +1,4 @@
-// LINT_TAG DC4A1C92386755AA0F99340C626359EFB4CC26F9B9276AE65040335A375A0363
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
@@ -23,6 +21,7 @@ import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFi
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -121,10 +120,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     @ViewChild("inspectorsRemarksAttachment") inspectorsRemarksAttachment: TipAttachmentBarComponent;
     @ViewChild("faiScopeAttachment") faiScopeAttachment: TipAttachmentBarComponent;
 
-    constructor(public receivingInspectionService: ReceivingInspectionService, 
-        public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
-        notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true);
+    constructor(public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain, notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riFirstArticle = {};
@@ -259,11 +256,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                         (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                        this.navigationService.goToState('app.receivinginspection.traceableresult');
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')]);
                     }
                 } else {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                        this.navigationService.goToState('app.receivinginspection.nontraceableresult');
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')]);
                     }
                 }
                 this.updateGrid();
@@ -1689,7 +1686,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
         criteriaList.forEach(criterion => {           
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
@@ -1918,7 +1915,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.saveRiResult(this);
         this.loadData();
         setTimeout(() => {
-            this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() } });
         }, 0);
     }
 

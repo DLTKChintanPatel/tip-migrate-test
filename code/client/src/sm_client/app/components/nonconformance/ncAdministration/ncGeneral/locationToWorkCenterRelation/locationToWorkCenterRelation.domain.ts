@@ -29,6 +29,10 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
         usingChildren: boolean,
         locateCode: string
     };
+    userData: {
+        usingChildren: boolean,
+        locateCode: string
+    };
     
     constructor() {
         super();
@@ -38,11 +42,11 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any): void {
+    onBusinessUnitUpdated(userData: any): void {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -151,6 +155,10 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            locateCode:    ''
+        };
+        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

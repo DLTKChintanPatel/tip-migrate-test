@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { InventoryMasterCommonController } from "./inventoryMasterCommon.controller";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -94,8 +95,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
     
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain, 
-        public tipSharedService: TipSharedService) {
-        super('inventorymaster', inventoryMasterService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super('inventorymaster', inventoryMasterService, domain, tipSharedService, router);
 
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.isImUpdating = false;

@@ -1,7 +1,6 @@
 import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { RouterModule } from "@angular/router";
-import { AssetCriticalityCodeQuery } from './assetCriticalityCodeQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -9,7 +8,6 @@ import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
 import { DxCheckBoxModule } from 'devextreme-angular';
-// MIGRATION: Replacing UI-Router with Angular Router
 // 
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -25,10 +23,11 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AssetCriticalityCodeQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class AssetCriticalityCodeQueryModule { }
-
-export { AssetCriticalityCodeQueryModule };
+export class AssetcriticalitycodequeryModule {}

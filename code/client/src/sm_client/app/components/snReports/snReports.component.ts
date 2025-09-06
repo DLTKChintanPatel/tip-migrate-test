@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,8 +19,8 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
     ],  })
 export class SnReports extends SnReportsCommonController implements OnInit, OnDestroy{
 
-    constructor(navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("snReports", navigationService, tipSharedService);
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("snReports", navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

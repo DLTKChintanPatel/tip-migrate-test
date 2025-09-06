@@ -1,5 +1,6 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupService} from './imSetup.service';
 import {ImSetupDomain} from './imSetup.domain';
@@ -32,8 +33,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(imSetupService: ImSetupService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService) {
-        super("imSetup", imSetupDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("imSetup", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
         this.userData = this.angularDataService.getUser().getUserData();

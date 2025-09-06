@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,8 +11,8 @@ export class ApprRejectCommonController extends BaseComponentController {
 
     domain: ApprRejectDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, apprRejectDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
         this.domain = apprRejectDomain;
     }
 
@@ -67,15 +68,15 @@ export class ApprRejectCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectlist');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectquery');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectformview');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectformview']);
     }
 
 }

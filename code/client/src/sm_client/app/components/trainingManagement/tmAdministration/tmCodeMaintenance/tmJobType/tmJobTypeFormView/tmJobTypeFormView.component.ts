@@ -1,6 +1,6 @@
-// LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,8 +36,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     dataChanged: boolean;
     constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService, router);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;

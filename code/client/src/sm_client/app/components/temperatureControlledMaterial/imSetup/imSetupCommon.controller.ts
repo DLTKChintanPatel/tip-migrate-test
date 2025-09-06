@@ -1,10 +1,10 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ImSetupDomain} from "./imSetup.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import {
     TcmExcludedLocationCodeRequestDTO
 } from "src/sm_client/app/common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
@@ -13,8 +13,8 @@ import {map} from "rxjs/operators";
 export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
 
-    constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, imSetupDomain, tipSharedService);
+    constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
         this.setAccess();
     }
@@ -22,7 +22,7 @@ export class ImSetupCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

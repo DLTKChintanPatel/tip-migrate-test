@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -37,11 +36,4 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
         RskTypeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeModule { }
-
-export { RskTypeModule };
+export class RskTypeModule { }

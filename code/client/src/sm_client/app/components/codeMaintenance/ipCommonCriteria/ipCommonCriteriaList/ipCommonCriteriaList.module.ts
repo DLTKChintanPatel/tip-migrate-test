@@ -5,12 +5,10 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { IpCommonCriterialist } from './ipCommonCriteriaList.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -18,8 +16,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        IpCommonCriterialist
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 class IpCommonCriteriaListModule { }

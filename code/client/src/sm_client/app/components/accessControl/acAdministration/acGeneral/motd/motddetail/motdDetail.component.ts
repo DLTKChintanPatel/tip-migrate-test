@@ -1,10 +1,10 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { ExtendedGMotd, ExtendedGMotdExt, MotdDomain } from '../motd.domain';
 import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
@@ -52,8 +52,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     @ViewChild("motdDetailAttachments") motdDetailAttachments: TipAttachmentBarComponent;
     @ViewChild("motdMemoContainer") motdDetailHtmlEditorComponent: DxHtmlEditorComponent;
     
-    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super("motddetail", motdDomain, tipSharedService);
+    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+        super("motddetail", motdDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService; 
         this.motdDetailService = motdDetailService;
     }

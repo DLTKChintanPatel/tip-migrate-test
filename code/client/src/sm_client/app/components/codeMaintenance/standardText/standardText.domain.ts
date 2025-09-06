@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     originalGridData: (GStandardText) [];
     newRecord: boolean;
     queryData: QueryDataType; //Add properties, or create a separate type for queryData
+    userData: QueryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,6 +49,10 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     }
 
     clear () {
+        this.queryData = {
+            active: true,
+            usingChildren: false
+        };
         this.userData = {
             active: true,
             usingChildren: false
@@ -177,6 +181,10 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     }
 
     clearQueryData(){
+        this.queryData = {
+            active: true,
+            usingChildren : false
+        };
         this.userData = {
             active: true,
             usingChildren : false

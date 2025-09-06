@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import moment from 'moment';
@@ -37,8 +38,8 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
   @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-    super("ipfai", angularDataService, navigationService, null, tipSharedService);
+  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+    super("ipfai", angularDataService, navigationService, null, tipSharedService, router);
   }
 
   ngOnInit(): void {

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -8,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { AgentLogModule } from "./agentLog/agentLog.module";
-import { BusinessUnitLetterDistributionComponent } from "./businessUnitLetterDistribution.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,8 +19,13 @@ import { ScheduleModule } from './schedule/schedule.module';
         AgentLogModule,
         ScheduleModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        BusinessUnitLetterDistributionComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    declarations: [
     ],
 })
 export class BusinessUnitLetterDistributionModule {};

@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
 import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
@@ -64,9 +65,8 @@ export class RiskManagementCommonController extends BaseComponentController {
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     isRecordLockProcessing: boolean = false;
     
-    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -1215,20 +1215,20 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.navigationService.goToState( 'app.riskmanagement.rskidentification', stateParams );
+            this.router.navigate(['app.riskmanagement.rskidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.navigationService.goToState('app.riskmanagement.rskprocessing');
+        this.router.navigate(['app.riskmanagement.rskprocessing']);
     }
 
     navigateToApproval(): void {
-        this.navigationService.goToState('app.riskmanagement.rskapprovals');
+        this.router.navigate(['app.riskmanagement.rskapprovals']);
     }
 
     navigateToClosure(): void {
-        this.navigationService.goToState('app.riskmanagement.rskclosure');
+        this.router.navigate(['app.riskmanagement.rskclosure']);
     }
 
     drilldownRevisedBy(): void {

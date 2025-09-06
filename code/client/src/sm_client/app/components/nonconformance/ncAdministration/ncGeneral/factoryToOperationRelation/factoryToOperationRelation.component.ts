@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from '../../../../../services/navigation.service';
-import {FactoryToOperationRelationService} from './factoryToOperationRelation.service';
+import { Router } from '@angular/router';import {FactoryToOperationRelationService} from './factoryToOperationRelation.service';
 import {FactoryToOperationRelationDomain} from './factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
@@ -35,8 +34,8 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
 
     constructor(factoryToOperationRelationService: FactoryToOperationRelationService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelation", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToOperationRelation", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService, router);
 
         this.domain = factoryToOperationRelationDomain;
         this.angularDataService = angularDataService;

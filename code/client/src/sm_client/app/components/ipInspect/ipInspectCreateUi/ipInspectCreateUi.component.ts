@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -47,8 +48,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         }
     }
     constructor ( ipInspectCreateUiService: ipInspectCreateUiService,  ipinspectdomain:IpInspectDomain,
-                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, ) {
-        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService);
+                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
+        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
         this.name = "ipInspectCreateUi";
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectCreateUiService;

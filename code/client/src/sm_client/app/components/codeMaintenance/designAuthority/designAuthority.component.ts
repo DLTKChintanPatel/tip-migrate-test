@@ -1,7 +1,5 @@
-// LINT_TAG A7781E596F0B9AC9688862D5EF9C98B81C4F1E5187C4D3428046FA57815CC974
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,8 +32,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('designAuthority', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthority', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityService = designAuthorityService;
         this.angularDataService = angularDataService;
@@ -201,10 +199,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthoritylist')]);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthorityquery')]);
     }
 }// Missing CommonModule export

@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -19,6 +18,7 @@ import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/data
 import { FmeCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCustomDataSaveRequestDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { Router } from '@angular/router';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
@@ -42,7 +42,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     isFromUIConfig: boolean;
-    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;;
+    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     focusId: string;
     zoomMemoForm: TipZoomMemoFormComponent;
     goingToStateWithoutSaving: string;
@@ -52,12 +52,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     isRecordLockProcessing: boolean = false;
-    constructor(public name: string, 
-        public failureModeEffectsService: FailureModeEffectsService,
-        public domain: FailureModeEffectsDomain,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public failureModeEffectsService: FailureModeEffectsService, public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.BROADCAST_MESSAGES = {
@@ -77,7 +73,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.tipSharedService.navigationService.goToState('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
+            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('NOT_AUTHORIZED') } });
         }
     }
 
@@ -86,13 +82,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.subscribeForRecordLockNotification();
     }
 
-    drilldownAssignedTo() {
+    drilldownAssignedTo(): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy(): void {
         if (this.isFromUIConfig) {
             return;
         }
@@ -101,7 +97,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }, 0);
     }
 
-    navigateToTabBasedOnStatus() {
+    navigateToTabBasedOnStatus(): void {
         if (this.getFmeRecordToRead().fmeStatus == "WA") {
             this.navigateToApproval();
         } else if (this.getFmeRecordToRead().fmeStatus == "WCL") {
@@ -109,11 +105,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getFmeRecordToRead() {
+    getFmeRecordToRead(): ExtendedFmeRecord {
         return lodash.cloneDeep(this.domain.getFmeRecord());
     }
 
-    onNotificationArrived(data) {
+    onNotificationArrived(data: any): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             this.showWarningMessage(this.getRecordLockStatusMessage());
@@ -130,11 +126,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     // #Record Lock
-    shouldCheckRecordLockInThisScreen() {
+    shouldCheckRecordLockInThisScreen(): boolean {
         return this.name != 'failuremodeeffects' && this.getCurrentRecordSn() > 0;
     }
 
-    checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean): Promise<any> {
         let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
@@ -154,7 +150,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean): any {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -170,7 +166,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    subscribeForRecordLockNotification() {
+    subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
@@ -184,21 +180,21 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getCurrentRecordSn() {
+    getCurrentRecordSn(): number {
         return lodash.get(this, "domain.selectedFmeListRow.fmesn", 0);
     }
 
-    resetRecordLockInformation() {
+    resetRecordLockInformation(): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = false;
         this.domain.recordLockStatusMessage = "";
     }
 
-    shouldSubscribeToRecordLockForCurrentRecord() {
+    shouldSubscribeToRecordLockForCurrentRecord(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
     }
 
-    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
+    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
@@ -207,15 +203,15 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.makeScreenViewOnly();
     }
 
-    showWarningMessage(msgKey: string) {
+    showWarningMessage(msgKey: string): Promise<any> {
         return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    getRecordLockStatusMessage() {
+    getRecordLockStatusMessage(): string {
         return this.domain.recordLockStatusMessage;
     }
 
-    handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO) {
+    handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO): Promise<any> {
         if (lockedInOtherSession === 'T') {
             return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
@@ -231,7 +227,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return Promise.resolve();
     }
 
-    updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<any> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -253,7 +249,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    unsubscribeFmeRecord() {
+    unsubscribeFmeRecord(): void {
         if (this.notificationService) {
             this.domain.subscribedRecords.forEach(row => {
                 this.notificationService.unsubscribe(row.topic, row.scope);
@@ -261,7 +257,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    subscribeFmeRecord() {
+    subscribeFmeRecord(): void {
         if (this.notificationService) {
             this.unsubscribeFmeRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentFmeRecord(), this);
@@ -269,51 +265,51 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    isCurrentRecordLockedByCurrentSession() {
+    isCurrentRecordLockedByCurrentSession(): boolean {
         return this.getRecordLockedInCurrentSession() > 0;
     }
 
-    isCurrentRecordLocked() {
+    isCurrentRecordLocked(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
     }
 
-    setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO) {
+    setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
     }
 
-    makeScreenViewOnly() {
+    makeScreenViewOnly(): void {
         this.resetEditFlags();
         this.domain.setIsFmeRecordViewOnly(true);
         this.domain.dispatchEvent(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY);
     }
 
-    showMessageBox(message: string, option: string, preserveSpaces?: boolean) {
+    showMessageBox(message: string, option: string, preserveSpaces?: boolean): Promise<any> {
         return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
-    getSubscriptionTokenForCurrentFmeRecord(fmesn?: number) {
+    getSubscriptionTokenForCurrentFmeRecord(fmesn?: number): string {
         if (!fmesn) {
             fmesn = this.getCurrentRecordSn();
         }
         return "FME" + fmesn + this.userData.businessUnit;
     }
 
-    isCurrentRecordLockedByOther() {
+    isCurrentRecordLockedByOther(): boolean {
         return this.domain.currentRecordLockedByOther;
     }
 
-    getRecordLockedInCurrentSession() {
+    getRecordLockedInCurrentSession(): number {
         return this.domain.lockedSnInCurrentSession;
     }
 
-    resetEditFlags() {
+    resetEditFlags(): void {
         this.domain.setIsFmeCreating(false);
         this.domain.setIsFmeUpdating(false);
     }
 
-    setCurrentRecord ( record: FmeListResultDTO ) {
+    setCurrentRecord(record: FmeListResultDTO): void {
         this.cleanUpForPreviousRecord();
         this.domain.selectedFmeListRow = record;
         this.setOriginalCurrentFmeRecord();
@@ -330,14 +326,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             } );
     }
 
-    cleanUpForPreviousRecord() {
+    cleanUpForPreviousRecord(): void {
         if (this.isCurrentRecordLockedByCurrentSession()) {
             this.unlockFme(this.getRecordLockedInCurrentSession(), true);
         }
         this.unsubscribeFmeRecord();
     }
 
-    getFmeData(record: FmeListResultDTO) {
+    getFmeData(record: FmeListResultDTO): any {
         let params: FailureModeEffectsRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "fmesn":        record.fmesn,
@@ -345,12 +341,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.failureModeEffectsService.getFmeData( params );
     }
 
-    setOriginalCurrentFmeRecord() {
+    setOriginalCurrentFmeRecord(): void {
         let currentSelectedRow = lodash.cloneDeep(this.domain.selectedFmeListRow);
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
-    setFmeDataInScreen(fmeData: FmeData) {
+    setFmeDataInScreen(fmeData: FmeData): void {
         if (fmeData) {
             this.domain.setFmeData(fmeData);
             this.domain.setFmeRecord({ ...this.domain.getFmeRecord(), ...this.domain.getFmeRecordAdditionalInfo() });
@@ -365,7 +361,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    lockFme ( lockSn: number ) {
+    lockFme(lockSn: number): Promise<any> {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
                 this.unlockFme(this.getRecordLockedInCurrentSession(), true);
@@ -386,7 +382,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    unlockFme ( lockSn: number, cleanup?: boolean ) {
+    unlockFme(lockSn: number, cleanup?: boolean): void {
         if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -401,13 +397,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getAllDateFieldsOfFmeRecord() {
+    getAllDateFieldsOfFmeRecord(): string[] {
         return [ 'fmeDateCreat', 'dateModified', 'dueDate', 'fmeExtension', 'dateRiskCompleted',
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
     }
 
     /** formate Date field to save the record */
-    formatDatesToString (fmeRecord: FmeRecord) {
+    formatDatesToString(fmeRecord: FmeRecord): void {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
@@ -417,7 +413,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /** formate Date fields for UI */
-    formatStringToDate (fmeRecord: ExtendedFmeRecord) {
+    formatStringToDate(fmeRecord: ExtendedFmeRecord): void {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
@@ -426,13 +422,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    resetFmeRecordTextAttachmentEditFlags(fmeRecord: ExtendedFmeRecord) {
+    resetFmeRecordTextAttachmentEditFlags(fmeRecord: ExtendedFmeRecord): void {
         let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
         textAttachmentEditFlags.forEach(flagName => fmeRecord[flagName] = 'F');
     }
 
-    getEmptyFmeData() {
+    getEmptyFmeData(): any {
         return {
             "fmeRecord":      {},
             "fmeType":        {},
@@ -443,7 +439,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         };
     }
 
-    getDefaultContacts(fmeRecord: ExtendedFmeRecord) {
+    getDefaultContacts(fmeRecord: ExtendedFmeRecord): void {
         if ( fmeRecord && fmeRecord.fmeSupplier ) {
             let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     fmeRecord.fmeSupplier,
@@ -467,28 +463,28 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    isScreenReadOnly() {
+    isScreenReadOnly(): boolean {
         return !this.doesUserHasEditMenuAccessOnScreen() || objectIsEmpty(this.domain.fmeData) || objectIsEmpty(this.domain.getFmeRecord()) || this.domain.isFmeRecordViewOnly();
     }
 
-    doesUserHasEditMenuAccessOnScreen() {
+    doesUserHasEditMenuAccessOnScreen(): boolean {
         return true && this.domain.userHasEditAccess;
     }
 
-    isWebAdminAndFromUiConfig() {
+    isWebAdminAndFromUiConfig(): boolean {
         return (this.userData.isWebAdmin && this.isFromUIConfig);
     }
 
-    isViewOnlyUIConfig() {
+    isViewOnlyUIConfig(): boolean {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
         return menuAccess?.accessType != 'E';
     }
 
-    getListQueryConditions() {
+    getListQueryConditions(): any {
         return lodash.get(this, "domain.query.conditions", null);
     }
 
-    saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
+    saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true): void {
         this.domain.doNotCheckRecordLockStatus = true;
         this.resetEditFlags();
         if (!objectIsEmpty(fmeData)) {
@@ -505,7 +501,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    insertRecordIntoGrid(listRow: FmeListResultDTO) {
+    insertRecordIntoGrid(listRow: FmeListResultDTO): void {
         let originalGridList = this.getOriginalGridRecords();
         let gridListResult = this.getCurrentGridRecords();
 
@@ -515,7 +511,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setSelectedListRow(listRow);
     }
 
-    updateSelectedListRow(fmeListRow: FmeListResultDTO) {
+    updateSelectedListRow(fmeListRow: FmeListResultDTO): void {
         let selectedListRow = this.domain.getSelectedListRow();
         if (objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
@@ -528,28 +524,28 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setOriginalCurrentSelectedRow(selectedListRow);
     }
 
-    findAndMergeRecordOnList(list: FmeListResultDTO[], record: FmeListResultDTO, match = (a, b) => false ) {
+    findAndMergeRecordOnList(list: FmeListResultDTO[], record: FmeListResultDTO, match = (a, b) => false): void {
         let item = list.find(element =>  match(element, record));
         if (item) {
             lodash.merge(item, record);
         }
     }
 
-    getCurrentGridRecords() {
+    getCurrentGridRecords(): FmeListResultDTO[] {
         if (!this.domain.currentGridResults || this.domain.currentGridResults.length == 0) {
             this.domain.currentGridResults = [];
         }
         return this.domain.currentGridResults;
     }
 
-    getOriginalGridRecords() {
+    getOriginalGridRecords(): FmeListResultDTO[] {
         if (!this.domain.originalFmeGridData || this.domain.originalFmeGridData.length == 0) {
             this.domain.originalFmeGridData = [];
         }
         return this.domain.originalFmeGridData;
     }
 
-    dataModified(lockRecord: boolean = true) {
+    dataModified(lockRecord: boolean = true): void {
         this.domain.setIsFmeUpdating(true);
         if (lockRecord && !this.domain.isFmeCreating) {
            this.lockFmeRecord(this.domain.getFmeRecord().fmesn);
@@ -568,29 +564,29 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    navigateToIdentification (stateParams = {}, alternateBroadcastMessage = null) {
+    navigateToIdentification(stateParams = {}, alternateBroadcastMessage = null): void {
         if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.failuremodeeffects.fmeidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.tipSharedService.navigationService.goToState( 'app.failuremodeeffects.fmeidentification', stateParams );
+            this.router.navigate(['app.failuremodeeffects.fmeidentification'], { queryParams: stateParams });
         }
     }
 
-    navigateToProcessing() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeprocessing');
+    navigateToProcessing(): void {
+        this.router.navigate(['app.failuremodeeffects.fmeprocessing']);
     }
 
-    navigateToApproval() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeapprovals');
+    navigateToApproval(): void {
+        this.router.navigate(['app.failuremodeeffects.fmeapprovals']);
     }
 
-    navigateToClosure() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeclosure');
+    navigateToClosure(): void {
+        this.router.navigate(['app.failuremodeeffects.fmeclosure']);
     }
 
-    validateRequiredCustomFields(viewList: string[] = []) {
+    validateRequiredCustomFields(viewList: string[] = []): boolean {
         let isValid = true;
         let invalidCustomElements: TipQaUiElement[] = [];
         viewList.forEach(viewName => {
@@ -604,7 +600,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return isValid;
     }
 
-    getInvalidCustomElements(viewName: string, invalidCustomElements: TipQaUiElement[]) {
+    getInvalidCustomElements(viewName: string, invalidCustomElements: TipQaUiElement[]): void {
         this[viewName].forEach(element => {
             if (!this.isElementValid(element)) {
                 invalidCustomElements.push(element.label);
@@ -612,7 +608,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         });
     }
 
-    isElementValid(element: TipQaUiElement) {
+    isElementValid(element: TipQaUiElement): boolean {
         let isValid = true;
         if (element.isCustomElement && element.isRequired  && isNullOrEmpty(this.customElementData[element.bindValue])) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
@@ -622,7 +618,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return isValid;
     }
 
-    prepareErrorMessageForCustomElements(invalidCustomElements: TipQaUiElement[]) {
+    prepareErrorMessageForCustomElements(invalidCustomElements: TipQaUiElement[]): string {
         let errorMessage = '';
         invalidCustomElements.forEach(key => {
             let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
@@ -631,12 +627,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorMessage;
     }
 
-    showErrorMessageForInvalidFields(errorMessage: string) {
-        this.showWarningMessage(errorMessage)
+    showErrorMessageForInvalidFields(errorMessage: string): Promise<any> {
+        return this.showWarningMessage(errorMessage)
             .then(() => this.doFocus());
     }
 
-    doFocus() {
+    doFocus(): void {
         let focusId = this.focusId;
         this.focusId = "";
         if (focusId) {
@@ -646,7 +642,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    handleValidationErrors(message: string, ignoreUiElements?) {
+    handleValidationErrors(message: string, ignoreUiElements?: any): any {
         let notFoundFields: string[] = [];
         let invalidFields: string[] = [];
         let errors = JSON.parse(message);
@@ -664,7 +660,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
     }
 
-    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]) {
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]): any {
         let errorAndWarningMessageObj = {};
         if (invalidFields && invalidFields.length > 0) {
             errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
@@ -674,7 +670,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorAndWarningMessageObj;
     }
 
-    prepareErrorMessage(invalidFields: string[]) {
+    prepareErrorMessage(invalidFields: string[]): string {
         let errorMessage = '';
         this.focusId = invalidFields[0];
         invalidFields.forEach(key => {
@@ -688,7 +684,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorMessage;
     }
 
-    prepareWarningMessage(notFoundFields: string[]) {
+    prepareWarningMessage(notFoundFields: string[]): string {
         let warningMessage = '';
         let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
@@ -706,12 +702,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return warningMessage;
     }
     
-    getDisplayLabel(key: string) {
+    getDisplayLabel(key: string): string {
         let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
         return displayLabelOfAllValidationRequiredField[key];
     }
 
-    isUserAcceptedWarning(errorMessage: string, warningMessage: string) {
+    isUserAcceptedWarning(errorMessage: string, warningMessage: string): Promise<boolean> {
         if (!isNullOrEmpty(errorMessage)) {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
@@ -727,7 +723,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getAllValidationRequiredFieldWithDisplayLabel() {
+    getAllValidationRequiredFieldWithDisplayLabel(): any {
         return {
             'fmeSummary':           'FME_SUMMARY',
             'fmePo':                'PO_NUMBER',
@@ -751,7 +747,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
-    updateCustomElementsValidations() {
+    updateCustomElementsValidations(): void {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
                 const element = this.lookUpUIElementById.get(key);
@@ -765,7 +761,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    addDataSegment() {
+    addDataSegment(): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => {
                 let findFormParams = {
@@ -776,7 +772,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
@@ -797,7 +793,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Load custom element in screen */
-    loadCustomElements() {
+    loadCustomElements(): Promise<any[]> {
         let moduleFk = this.domain.getFmeType() ? this.domain.getFmeType().fmeTypePk : 0;
         let moduleRev = this.domain.getFmeType() ? this.domain.getFmeType().typeRev : 0;
         let moduleSn = 0;
@@ -815,6 +811,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
+                    return [];
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -824,7 +821,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
+                        return data.elements;
                     }
+                    return [];
                 }
             });
         } else {
@@ -833,7 +832,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -886,12 +885,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+    attachmentModifiedCustomElement(elementToView: any, attachmentGrp: any): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
 
-    getAttachmentSettings(isReadOnly: boolean) {
+    getAttachmentSettings(isReadOnly: boolean): any {
         let attachmentSetting = {
             "isViewOnly":          isReadOnly,
             "moduleType":          "FME",
@@ -908,7 +907,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData(fmeRecord: ExtendedFmeRecord) {
+    loadCustomElementsData(fmeRecord: ExtendedFmeRecord): Promise<any> | undefined {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
             for (let key of this.lookUpUIElementById.keys()) {
@@ -939,7 +938,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: FmeCustomData[] ) {
+    assignCustomDataToElement(dataFromDb: FmeCustomData[]): void {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -987,7 +986,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getMemoTextByMtsn( mtsn: number ) {
+    getMemoTextByMtsn(mtsn: number): Promise<any> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'FME',
@@ -1001,7 +1000,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } );
     }
 
-    updateRecordsToElementsRelation() {
+    updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
@@ -1036,7 +1035,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData (fmeRecord: ExtendedFmeRecord) {
+    saveCustomElementsData(fmeRecord: ExtendedFmeRecord): Promise<any[]> | Promise<any> {
         let dataToSave = this.createCustomElemenetDataDto();
         if (fmeRecord && fmeRecord.fmesn) {
             let params: FmeCustomDataSaveRequestDTO = {
@@ -1059,7 +1058,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto (): CustomElementDataDTO[] {
+    createCustomElemenetDataDto(): CustomElementDataDTO[] {
         let customElementDataDTO: CustomElementDataDTO[] = [];
         if ( this.customElementData ) {
             for ( let key in this.customElementData ) {
@@ -1113,7 +1112,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return customElementDataDTO;
     }
 
-    viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
+    viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string): void {
         this.domain.infoDrillDown.loadComponent()
             .then(component => {
                 component.showInfoDrilldown(caption, {
@@ -1125,7 +1124,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    handleProcessValidationErrors(approvalOrLoginId: string, message: string) {
+    handleProcessValidationErrors(approvalOrLoginId: string, message: string): void {
         let errorAndWarningMessageObj = this.handleValidationErrors(message, false);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -1140,19 +1139,19 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         });
     }
 
-    updateFmeType(self: any) {
+    updateFmeType(self: any): void {
         // this is a placeholder method, the child class should implement this method
     }
 
-    isEditingRecord() {
+    isEditingRecord(): boolean {
         return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
     }
 
-    isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
+    isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo): boolean {
         return transitionInfo.goingToState.includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {

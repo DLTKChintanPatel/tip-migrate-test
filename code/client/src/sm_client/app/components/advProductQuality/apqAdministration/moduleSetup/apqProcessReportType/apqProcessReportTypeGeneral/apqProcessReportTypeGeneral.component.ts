@@ -1,5 +1,4 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -31,8 +30,8 @@ export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonContr
 
     constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeGeneral", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqProcessReportTypeGeneral", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.apqProcessReportTypeGeneralService = apqProcessReportTypeGeneralService;
         this.domain = apqProcessReportTypeDomain;

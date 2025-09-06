@@ -1,11 +1,10 @@
-// LINT_TAG 1CF9CF7BDEF095DDEF6CAB4DB87705C714D1ED9E8D38FA7578A21A7119BFE2
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -22,7 +21,8 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],    
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
@@ -42,8 +42,8 @@ export class OperationToCommonQuery extends BaseComponentController implements O
     @ViewChild(OperationFindFormComponent) set WarehouseFindFormInit(e: OperationFindFormComponent) {
         this.operationCodeFindForm.componentSetter(e);
     }
-    constructor ( operationToCommonQueryService: OperationToCommonQueryService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'operationToCommonQuery',  tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain,tipSharedService);
+    constructor ( operationToCommonQueryService: OperationToCommonQueryService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('operationToCommonQuery',  tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain,tipSharedService, router);
         super.activate();
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
@@ -87,7 +87,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.navigationService.goToState('app.operationtocommonrelation.operationtocommonlist', {});
+                this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommonlist')]);
             }
         } );
     }

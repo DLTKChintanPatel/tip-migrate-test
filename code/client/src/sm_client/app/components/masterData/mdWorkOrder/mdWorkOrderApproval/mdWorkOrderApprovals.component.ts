@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
@@ -17,8 +18,8 @@ export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController i
 
     approvalViewOnly: boolean;
     thisContext: any;
-    constructor(mdWorkOrderApprovalsService: MdWorkOrderApprovalsService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("mdWorkOrderApprovals", domain, tipSharedService);
+    constructor(mdWorkOrderApprovalsService: MdWorkOrderApprovalsService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("mdWorkOrderApprovals", domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

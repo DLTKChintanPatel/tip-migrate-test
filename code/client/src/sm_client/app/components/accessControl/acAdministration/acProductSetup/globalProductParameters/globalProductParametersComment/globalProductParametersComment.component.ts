@@ -13,6 +13,7 @@ import {GlobalProductParametersCommonController} from "../globalProductParameter
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-comments',
@@ -35,8 +36,8 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
     constructor(globalProductParametersCommentService: GlobalProductParametersCommentService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParametersComment", globalProductParametersDomain, tipSharedService);
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersComment", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersCommentService = globalProductParametersCommentService;
         this.domain = globalProductParametersDomain;

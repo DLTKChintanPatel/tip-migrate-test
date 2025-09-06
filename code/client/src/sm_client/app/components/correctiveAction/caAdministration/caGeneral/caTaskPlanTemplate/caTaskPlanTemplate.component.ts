@@ -1,6 +1,7 @@
 'use strict';
 import { Component, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model";
@@ -30,8 +31,8 @@ export class CaTaskPlanTemplate extends BaseComponentController {
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, navigationService : NavigationService,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService) {
-        super("caTaskPlanTemplate", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService, router: Router) {
+        super("caTaskPlanTemplate", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
         this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;

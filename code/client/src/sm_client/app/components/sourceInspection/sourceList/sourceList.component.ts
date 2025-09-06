@@ -6,8 +6,7 @@ import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceListService } from "./sourceList.service";
- // TODO: Fix hlog import - import $log from "hlog";
-import {  GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+ import {  GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import * as lodash from 'lodash';
@@ -26,6 +25,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'source-list',
@@ -80,8 +80,8 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.poNumberFindForm.componentSetter(element);
     }
 
-    constructor(public sourceListService: SourceListService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
-        super("sourceList", sourceInspectionService, domain, tipSharedService);
+    constructor(public sourceListService: SourceListService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, router: Router)  {
+        super("sourceList", sourceInspectionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
           super.onInit();
@@ -410,7 +410,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     navigateToIdentification(params) {
-        this.navigationService.goToState('app.sourceinspection.sourceidentification', params);
+        this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')], { queryParams: params });
     }
 
     // PO Number tab

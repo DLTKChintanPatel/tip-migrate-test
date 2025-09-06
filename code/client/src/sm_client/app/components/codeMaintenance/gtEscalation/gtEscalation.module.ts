@@ -3,7 +3,7 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { GtEscalationQueryModule } from './gtEscalationQuery/gtEscalationQuery.module';
+import { GtescalationqueryModule } from './gtEscalationQuery/gtEscalationQuery.module';
 import { GtEscalationListModule } from './gtEscalationList/gtEscalationList.module';
 import { GtEscalationFormViewModule } from './gtEscalationFormView/gtEscalationFormView.module';
 import { GtEscalation }  from './gtEscalation.component';
@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        GtEscalationQueryModule,
+        GtescalationqueryModule,
         GtEscalationListModule,
         GtEscalationFormViewModule,
         GenericCodeMaintenanceModule,

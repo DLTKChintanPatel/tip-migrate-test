@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeVoidListService } from './fmeVoidList.service';
@@ -32,8 +32,8 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
 
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService, router);
 
         this.fmeVoidListService = fmeVoidListService;
 

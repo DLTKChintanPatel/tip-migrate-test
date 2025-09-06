@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -71,8 +71,8 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riTraceabilityModal', { static: false }) riTraceabilityModal: ElementRef;
     gridHelper: GridHelper;
-    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService ) {
-        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true);
+    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
         this.riDomain = domain;
     }

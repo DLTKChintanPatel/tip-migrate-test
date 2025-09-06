@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import {RskEscalationService} from './rskEscalation.service';
+import { Router } from '@angular/router';import {RskEscalationService} from './rskEscalation.service';
 import {RskEscalationDomain} from './rskEscalation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
@@ -38,8 +37,8 @@ export class RskEscalation extends BaseComponentController {
     fromEscalation?: boolean = false;
     constructor(rskEscalationService: RskEscalationService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("rskEscalation", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskEscalation", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
 
         this.domain = rskEscalationDomain;
         this.angularDataService = angularDataService;

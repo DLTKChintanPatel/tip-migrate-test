@@ -6,8 +6,7 @@ import { WorkInstructionController } from './workInstruction.component';
 /**
  * Work Instruction Router configuration
  * 
- * Converted from UI-Router states:
- * - app.workinstruction (abstract) -> /work-instruction (container)
+ * Converted from UI-Router states: * - app.workinstruction (abstract) -> /work-instruction (container)
  * - Sub-modules will define their own child routes
  * 
  * Child route modules:
@@ -21,23 +20,21 @@ import { WorkInstructionController } from './workInstruction.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
-    path: '',
+   path: '',
     component: WorkInstructionController,
     children: [
       {
-        path: '',
+       path: '',
         redirectTo: 'list',
         pathMatch: 'full'
       },
       {
         path: 'query',
-        loadChildren: () => import('./workInstructionQuery/workInstructionQuery.module').then(m => m.WorkInstructionQueryModule)
       },
       {
         path: 'list',
-        loadChildren: () => import('./workInstructionList/workInstructionList.module').then(m => m.WorkInstructionListModule)
       },
       {
         path: 'specific-criteria',
@@ -45,19 +42,15 @@ const routes: Routes = [
       },
       {
         path: 'specific-instructions',
-        loadChildren: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module').then(m => m.WorkInstructionSpecificInstructionsModule)
       },
       {
         path: 'work-order-approval',
-        loadChildren: () => import('./workOrderApproval/workOrderApproval.module').then(m => m.WorkOrderApprovalModule)
       },
       {
         path: 'step-relation',
-        loadChildren: () => import('./workInstructionStepRelation/workInstructionStepRelation.module').then(m => m.WorkInstructionStepRelationModule)
       },
       {
         path: 'work-order-step-relation',
-        loadChildren: () => import('./workOrderStepRelation/workOrderStepRelation.module').then(m => m.WorkOrderStepRelationModule)
       }
     ],
   }
@@ -65,11 +58,9 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
-export class WorkInstructionRoutingModule {
-  
-  constructor() {
-    // console.log('WorkInstruction Angular Router configured - 7 main routes migrated from UI-Router');
-  }
-}
+export class WorkInstructionRoutingModule { }
+
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

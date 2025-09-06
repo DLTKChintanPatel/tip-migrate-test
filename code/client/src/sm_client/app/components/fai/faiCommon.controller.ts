@@ -2,7 +2,7 @@ import * as lodash from 'lodash';
 import { TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { FaiDomain } from "./fai.domain";
+import { Router } from '@angular/router';import { FaiDomain } from "./fai.domain";
 import { FaiService } from "./fai.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -25,8 +25,9 @@ export class FaiCommonController extends BaseComponentController {
         public faiService: FaiService,
         public domain: FaiDomain,
         public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public notificationService: NotificationService,
+        router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     setCurrentRecordFromSelected () {

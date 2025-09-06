@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {SupplierStatusService} from './supplierStatus.service';
+import { Router } from '@angular/router';import {SupplierStatusService} from './supplierStatus.service';
 import {SupplierStatusDomain} from './supplierStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -38,8 +37,8 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
 
     constructor(supplierStatusService: SupplierStatusService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("supplierStatus", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierStatus", angularDataService, navigationService, supplierStatusDomain, tipSharedService, router);
 
         this.domain = supplierStatusDomain;
         this.angularDataService = angularDataService;

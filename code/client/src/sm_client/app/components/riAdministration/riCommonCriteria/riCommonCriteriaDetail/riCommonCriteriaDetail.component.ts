@@ -1,4 +1,4 @@
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -180,8 +180,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild('customDataCalcGrid') customDataCalcGridComponent: GridComponent;
 
    	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService) {
-			super("riCommonCriteriaDetail", domain, tipSharedService, riCommonCriteriaService);
+		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
+			super("riCommonCriteriaDetail", domain, tipSharedService, riCommonCriteriaService, router);
       
     }
 	ngOnInit(): void {

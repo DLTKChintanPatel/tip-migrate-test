@@ -1,20 +1,18 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { DevExtremeModule } from "devextreme-angular";
+import { ModuleAccessGuard } from '../../../../../services/module-access.guard';
 
-import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DxHtmlEditorModule } from 'devextreme-angular';
+import { DxHtmlEditorModule, DevExtremeModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
@@ -26,10 +24,11 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        NcTypeSetupTaskPlanTemplate
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class NcTypeSetupTaskPlanTemplateModule { }
-
-export { NcTypeSetupTaskPlanTemplateModule };
+export class NctypesetuptaskplantemplateModule {}

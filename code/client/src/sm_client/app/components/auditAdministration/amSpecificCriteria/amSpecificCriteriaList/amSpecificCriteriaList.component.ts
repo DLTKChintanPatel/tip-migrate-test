@@ -5,6 +5,7 @@ import { AmSpecificCriteriaListService } from './amSpecificCriteriaList.service'
 import {AmSpecificCriteriaDomain, AmSpecificCriteriaDomainEventTypes} from '../amSpecificCriteria.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -28,8 +29,8 @@ export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController i
 
     constructor(amSpecificCriteriaListService: AmSpecificCriteriaListService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaList", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteriaList", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
 
         this.amSpecificCriteriaListService = amSpecificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;

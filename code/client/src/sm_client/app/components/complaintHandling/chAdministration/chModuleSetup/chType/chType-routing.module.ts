@@ -34,23 +34,18 @@ const routes: Routes = [
       },
       {
         path: 'activation',
-        loadChildren: () => import('./chActivation/chActivation.module').then(m => m.ChActivationModule)
       },
       {
         path: 'list',
-        loadChildren: () => import('./chTypeList/chTypeList.module').then(m => m.ChTypeListModule)
       },
       {
         path: 'integration',
-        loadChildren: () => import('./chIntegration/chIntegration.module').then(m => m.ChIntegrationModule)
       },
       {
         path: 'defaults',
-        loadChildren: () => import('./chDefaults/chDefaults.module').then(m => m.ChDefaultsModule)
       },
       {
         path: 'comments',
-        loadChildren: () => import('./chTypeComments/chTypeComments.module').then(m => m.ChTypeCommentsModule)
       },
       {
         path: 'relations',
@@ -58,15 +53,12 @@ const routes: Routes = [
       },
       {
         path: 'popup',
-        loadChildren: () => import('./chTypePopup/chTypePopup.module').then(m => m.ChTypePopupModule)
       },
       {
         path: 'void-revision-reassignment',
-        loadChildren: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.module').then(m => m.ChVoidRevisionReassignmentModule)
       },
       {
         path: 'escalation',
-        loadChildren: () => import('./chEscalation/chEscalation.module').then(m => m.ChEscalationModule)
       },
       {
         path: 'ui-config',
