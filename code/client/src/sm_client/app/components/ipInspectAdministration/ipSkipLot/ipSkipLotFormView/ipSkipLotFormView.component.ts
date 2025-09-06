@@ -1,7 +1,6 @@
-// LINT_TAG CDC3F6CCFDFE917A8F85CAF61EB1878701E5B6A72F669BEB213CEA2CC07BBA18
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -37,7 +36,8 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -72,8 +72,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     constructor(ipSkipLotFormViewService: IpSkipLotFormViewService, ipSkipLotDomain: IpSkipLotDomain,
-        tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService, private ipSkipLotListService: IpSkipLotListService) {
-        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService);
+        tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService, private ipSkipLotListService: IpSkipLotListService, protected router: Router) {
+        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService, router);
         this.ipSkipLotFormViewService = ipSkipLotFormViewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;

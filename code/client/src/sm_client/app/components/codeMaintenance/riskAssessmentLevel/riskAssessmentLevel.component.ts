@@ -1,10 +1,8 @@
-// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
 'use strict';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -31,9 +29,8 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevel', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
+    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevel', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelService = riskAssessmentLevelService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
@@ -116,7 +113,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.navigationService.goToState('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

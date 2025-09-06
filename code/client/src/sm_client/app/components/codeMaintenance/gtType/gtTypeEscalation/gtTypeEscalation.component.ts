@@ -1,9 +1,9 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeEscalationService } from './gtTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -31,8 +31,8 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
     }
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeEscalationService: GtTypeEscalationService, gtTypeService: GtTypeService) {
-        super("gtTypeEscalation", domain, tipSharedService, gtTypeService);
+        private gtTypeEscalationService: GtTypeEscalationService, gtTypeService: GtTypeService, router: Router) {
+        super("gtTypeEscalation", domain, tipSharedService, gtTypeService, router);
         
     }
     ngOnInit(): void {

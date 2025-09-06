@@ -1,6 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FmeTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
 import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -33,10 +33,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     warningYesNoMessage: string;
 
-    constructor(public domain: FmeTypeDomain,
-        public tipSharedService: TipSharedService,
-        public fmeTypeService: FmeTypeService) {
-        super("fmeType", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeType", domain, tipSharedService, fmeTypeService, router);
     }
 
     ngOnInit(): void {
@@ -96,7 +94,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.navigationService.goToState('app.fmetype.fmetypeactivation');
+        this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]);
     }
 
     openDeleteConfirmModal() {

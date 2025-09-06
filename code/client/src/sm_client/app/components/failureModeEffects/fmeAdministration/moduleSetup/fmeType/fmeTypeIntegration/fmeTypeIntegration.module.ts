@@ -7,7 +7,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FmeTypeIntegrationComponent } from "./fmeTypeIntegration.component";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
@@ -16,9 +15,11 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeTypeIntegrationComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeTypeIntegrationModule {};
-export { FmeTypeIntegrationModule };
+export class FmeTypeIntegrationModule {}

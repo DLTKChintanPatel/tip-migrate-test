@@ -1,6 +1,5 @@
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {CommonModule} from "@angular/common";
 // MIGRATION: UI-Router disabled during Angular Router migration

@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
 import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,10 +10,10 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -44,8 +43,8 @@ export class CountryCodeFormView extends BaseComponentController {
 
     constructor(countryCodeFormViewService: CountryCodeFormViewService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("countryCodeFormView", angularDataService, navigationService, countryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("countryCodeFormView", angularDataService, navigationService, countryCodeDomain, tipSharedService, router);
 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;

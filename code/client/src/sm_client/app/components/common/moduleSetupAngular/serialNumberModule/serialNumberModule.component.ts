@@ -1,10 +1,8 @@
-// LINT_TAG 286A48CCDCC5FFC50BBA406D9AE50B3DEE035B79382E20430F5E2D6556231121
 'use strict';
 import { Component, Input } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-
+import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
@@ -19,7 +17,8 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class SerialNumberModuleComponent {

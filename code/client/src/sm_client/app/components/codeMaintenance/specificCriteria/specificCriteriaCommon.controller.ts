@@ -1,9 +1,8 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from '../../baseComponent.controller';
+import { Router } from '@angular/router';import BaseComponentController from '../../baseComponent.controller';
 import { SpecificCriteriaDomain } from './specificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
@@ -31,8 +30,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     inspectionLevelDisable: boolean;
     readOnly: boolean;
 
-    constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
         this.domain = specificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.specificCriteriaService = specificCriteriaService;

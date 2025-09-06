@@ -2,10 +2,10 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AmToCaRelationReportCommonController } from "./amToCaRelationReportCommon.controller";
 import { AmToCaRelationReportDomain } from "./amToCaRelationReport.domain";
 import { AmToCaRelationReportService } from "./amToCaRelationReport.service";
@@ -72,8 +72,8 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(amToCaRelationReportService: AmToCaRelationReportService, angularDataService: AngularDataService, amToCaRelationReportDomain: AmToCaRelationReportDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("amToCaRelationReport", angularDataService, navigationService, amToCaRelationReportDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amToCaRelationReport", angularDataService, navigationService, amToCaRelationReportDomain, tipSharedService, router);
         
         this.amToCaRelationReportService = amToCaRelationReportService;
         this.angularDataService = angularDataService;

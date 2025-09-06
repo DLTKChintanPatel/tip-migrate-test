@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
@@ -41,7 +41,8 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -84,8 +85,9 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain,
+        router: Router) {
+        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {

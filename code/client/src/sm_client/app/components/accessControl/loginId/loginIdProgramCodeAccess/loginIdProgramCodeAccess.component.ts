@@ -10,7 +10,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProgramCodeAccessService } from "./loginIdProgramCodeAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -22,6 +21,7 @@ import { ProgramCodeAccessBusinessUnitDTO } from "src/sm_client/app/common/datas
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'login-id-program-code-access',
@@ -29,7 +29,8 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -61,8 +62,8 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
          this.programFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService);
+    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

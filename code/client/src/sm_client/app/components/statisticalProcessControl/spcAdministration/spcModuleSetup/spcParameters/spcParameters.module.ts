@@ -1,6 +1,5 @@
 import {CommonModule} from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -15,7 +14,7 @@ import {FormsModule} from "@angular/forms";
 import {SpcParametersControlModule} from "./spcParametersControl/spcParametersControl.module";
 import {SpcParametersCommentsModule} from "./spcParametersComments/spcParametersComments.module";
 import {SpcParametersRevisionHistoryModule} from "./spcParametersRevisionHistory/spcParametersRevisionHistory.module";
-import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGeneral.module";
+import {SpcparametersgeneralModule} from "./spcParametersGeneral/spcParametersGeneral.module";
 @NgModule({
     imports: [
         CommonModule,
@@ -25,16 +24,8 @@ import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGe
         SpcParametersControlModule,
         SpcParametersCommentsModule,
         SpcParametersRevisionHistoryModule,
-        SpcParametersGeneralModule,
+        SpcparametersgeneralModule,
         SpcParameters
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class SpcParametersModule {
-}
-
-export {SpcParametersModule};
+export class SpcParametersModule {}

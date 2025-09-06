@@ -1,8 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedGtType, GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
@@ -16,7 +16,8 @@ import { GtTypeService } from '../gtType.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
     domain: GtTypeDomain;
@@ -26,8 +27,8 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     cdbOptions: { id: string; name: string; }[];
     
 	constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-       private gtTypeCalibrationService: GtTypeCalibrationService, gtTypeService: GtTypeService) {
-			super("gtTypeCalibration", domain, tipSharedService, gtTypeService);
+       private gtTypeCalibrationService: GtTypeCalibrationService, gtTypeService: GtTypeService, router: Router) {
+			super("gtTypeCalibration", domain, tipSharedService, gtTypeService, router);
             this.domain = domain;
             this.validationTypes = [ {
                 "id":   'T',

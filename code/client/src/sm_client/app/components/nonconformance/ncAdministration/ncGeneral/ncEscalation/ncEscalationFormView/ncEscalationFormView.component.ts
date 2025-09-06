@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { NcEscalationFormViewService } from './ncEscalationFormView.service';
+import { Router } from '@angular/router';import { NcEscalationFormViewService } from './ncEscalationFormView.service';
 import { NcEscalationDomain } from '../ncEscalation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -46,8 +45,8 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private ncEscalationFormViewService: NcEscalationFormViewService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncEscalationFormView", angularDataService, navigationService, ncEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncEscalationFormView", angularDataService, navigationService, ncEscalationDomain, tipSharedService, router);
 
         this.domain = ncEscalationDomain;
         this.angularDataService = angularDataService;

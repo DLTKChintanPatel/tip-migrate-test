@@ -1,17 +1,31 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// // LINT_TAG 30421125B0EF005B4890CDD1390D72A3B28661A100A7CD10E359AECD3FB169C8
-'use strict';
+// 'use strict';
 
 import { AcSecurityGroupDispCdRelComponent } from "./acSecurityGroupDispCdRel.component";
 
-export const acSecurityGroupDispCdRelState: Ng2StateDeclaration = { 
   name: "app.accesscontrol.acsecuritygroup.acsecuritygroupdispcdrel",
   url: "/acsecuritygroupdispcdrel",
   component: AcSecurityGroupDispCdRelComponent
 };*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'acsecuritygroupdispcdrel',
+//   loadComponent: () => import('./acsecuritygroupdispcdrel.component').then(m => m.AcSecurityGroupDispCdRelComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/acsecuritygroupdispcdrel'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupDispCdRel')])

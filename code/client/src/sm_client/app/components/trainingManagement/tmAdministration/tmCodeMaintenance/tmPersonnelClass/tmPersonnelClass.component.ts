@@ -1,7 +1,7 @@
-// LINT_TAG 61B1054A412181A1EA0D30192D29E004E5AC9ECEE7D09283763777B0008BCE6
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +12,6 @@ import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
 import {TmPersonnelClassService} from './tmPersonnelClass.service';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import { TmPersonnelClassCommonController } from './tmPersonnelClassCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
 
@@ -35,8 +34,8 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     readOnly: boolean;
     constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

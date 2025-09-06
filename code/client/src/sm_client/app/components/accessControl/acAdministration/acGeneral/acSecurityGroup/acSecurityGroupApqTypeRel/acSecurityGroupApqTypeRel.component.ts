@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -50,8 +50,8 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupApqTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupApqTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.acSecurityGroupApqTypeRelService = acSecurityGroupApqTypeRelService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

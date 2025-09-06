@@ -1,8 +1,7 @@
-// LINT_TAG CB3F9E15520572B9CA795D1B6F9CC97E563A2FFED91C69ACAB4CDF91CDFEBC7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
@@ -28,7 +27,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -45,8 +45,8 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;
     gridcanedit: boolean;
 
-    constructor(sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeFormViewService = sampleMethodToSampleSizeFormViewService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

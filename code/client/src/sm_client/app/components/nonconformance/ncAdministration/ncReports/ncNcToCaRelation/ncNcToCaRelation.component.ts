@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -68,8 +68,8 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
 
     constructor(ncNcToCaRelationService: NcNcToCaRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncNcToCaRelation", ncNcToCaRelationService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncNcToCaRelation", ncNcToCaRelationService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;

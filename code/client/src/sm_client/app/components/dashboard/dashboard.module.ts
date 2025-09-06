@@ -1,5 +1,4 @@
 // MIGRATION: Replacing UI-Router with Angular Router
-import { DashboardComponent } from './dashboard.component'
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -14,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
-import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
+import { SfedashboardModule } from '../sfeDashboard/sfeDashboard.module';
 // MIGRATION: TipUiSortableModule import removed - component-based import is incorrect
 
 @NgModule({
@@ -29,10 +28,13 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
         LoginIdFindFormModule,
         DataManagerModule,
         ChartWizardModule,
-        SfeDashboardModule,
+        SfedashboardModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        DashboardComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 export class DashboardModule { }

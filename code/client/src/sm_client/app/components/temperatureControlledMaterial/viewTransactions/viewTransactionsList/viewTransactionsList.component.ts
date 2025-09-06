@@ -1,7 +1,5 @@
-// LINT_TAG DEA2F6410E0880C8C3A033AF3ADE39AE4B357863C529A0A939ECF3A16CCD455E
 //import 'html2pdf';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ViewTransactionDTO } from 'src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
@@ -10,7 +8,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ViewTransactionsDomain } from './../viewTransactions.domain';
+import { Router } from '@angular/router';import { ViewTransactionsDomain } from './../viewTransactions.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { ViewTransactionsCommonController } from './../viewTransactionsCommon.controller';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
@@ -64,8 +62,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
-        public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactionsList", tipSharedService.navigationService, domain, tipSharedService, viewTransactionsService);
+        public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService, router: Router) {
+        super("viewTransactionsList", tipSharedService.navigationService, domain, tipSharedService, viewTransactionsService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.clear();
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;

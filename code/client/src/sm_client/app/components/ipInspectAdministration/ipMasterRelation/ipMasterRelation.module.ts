@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { IpMasterRelationQueryModule } from './ipMasterRelationQuery/ipMasterRelationQuery.module';
-import { IpMasterRelationListModule } from './ipMasterRelationList/ipMasterRelationList.module';
+import { IpmasterrelationqueryModule } from './ipMasterRelationQuery/ipMasterRelationQuery.module';
+import { IpmasterrelationlistModule } from './ipMasterRelationList/ipMasterRelationList.module';
 import { IpMasterRelation }  from './ipMasterRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -21,7 +20,7 @@ import { FormsModule } from "@angular/forms";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { IpMasterRelationSamplingModule } from './ipMasterRelationSampling/ipMasterRelationSampling.module';
+import { IpmasterrelationsamplingModule } from './ipMasterRelationSampling/ipMasterRelationSampling.module';
 
 @NgModule({
     imports: [
@@ -33,9 +32,9 @@ import { IpMasterRelationSamplingModule } from './ipMasterRelationSampling/ipMas
         TipInfoDrilldownModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
-        IpMasterRelationQueryModule,
-        IpMasterRelationListModule,
-        IpMasterRelationSamplingModule,
+        IpmasterrelationqueryModule,
+        IpmasterrelationlistModule,
+        IpmasterrelationsamplingModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

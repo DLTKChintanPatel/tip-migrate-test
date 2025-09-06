@@ -1,6 +1,6 @@
-// LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
@@ -13,7 +13,6 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
 
 @Component({
@@ -22,7 +21,8 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -37,8 +37,8 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
     ipSkipLotGridData: IpSkipLot[];
 
-    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
-        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService, router);
 
         this.ipSkipLotListService = ipSkipLotListService;
         this.domain = ipSkipLotDomain;

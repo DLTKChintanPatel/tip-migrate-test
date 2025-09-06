@@ -19,7 +19,7 @@ export class TmCourseTemplateListSerivce {
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: Array<TipGridColumn> = [{
-                alignment: 'center',
+    alignment: 'center',
                 dataField: 'courseId',
                 caption: lang["COURSE_ID"]
             },

@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
 import { DmProcessDomain } from "../dmProcess.domain";
@@ -20,7 +21,8 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
@@ -31,9 +33,8 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     dmWhereUsedGridData: DmWhereUsed[];
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
-    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, 
-        domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService);
+    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -44,7 +45,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
         this.dmWhereUsedGridData = [];
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
         super.recordLockCheck();
     }

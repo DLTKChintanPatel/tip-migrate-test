@@ -1,8 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SecGrpToNcTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToNcTypeRelSaveRequestDTO.model';
@@ -17,6 +16,7 @@ import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupNcTypeRelService } from './acSecurityGroupNcTypeRel.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-nc-type-rel',
@@ -24,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -50,8 +51,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
     
-    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupNcTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupNcTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupNcTypeRelService = acSecurityGroupNcTypeRelService;
         this.angularDataService = angularDataService;

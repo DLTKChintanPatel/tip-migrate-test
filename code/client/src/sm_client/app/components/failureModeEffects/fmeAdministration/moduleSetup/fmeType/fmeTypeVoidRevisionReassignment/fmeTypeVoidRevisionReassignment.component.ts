@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -14,13 +14,14 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
-    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeVoidRevisionReassignment", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeVoidRevisionReassignment", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {

@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmEscalationList } from './amEscalationList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.module';
 
@@ -15,10 +14,11 @@ import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.
         GenericCodeMaintenanceListModule,
         AmEscalationQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AmEscalationList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class AmEscalationListModule { }
-
-export { AmEscalationListModule };
+export class AmescalationlistModule {}

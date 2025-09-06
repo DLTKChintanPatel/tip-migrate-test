@@ -3,7 +3,6 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { AuditFindFormComponent, AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";

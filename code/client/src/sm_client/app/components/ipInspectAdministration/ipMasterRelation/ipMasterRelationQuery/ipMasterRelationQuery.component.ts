@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy,  ViewChild} from '@angular/core';
@@ -11,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { Router } from '@angular/router';import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { IpMasterRelationQueryDTO } from 'src/sm_client/app/common/dataservice/dto/ipMasterRelationQueryDTO.model';
@@ -63,8 +62,8 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(ipMasterRelationQueryService: IpMasterRelationQueryService, 
-            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("ipMasterRelationQuery", ipMasterRelationQueryService, ipMasterRelationDomain, tipSharedService);
+            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipMasterRelationQuery", ipMasterRelationQueryService, ipMasterRelationDomain, tipSharedService, router);
         
         this.ipMasterRelationQueryService = ipMasterRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;

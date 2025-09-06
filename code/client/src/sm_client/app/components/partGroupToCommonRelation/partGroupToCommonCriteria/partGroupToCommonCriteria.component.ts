@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from './../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -29,7 +28,7 @@ import { OperationFindFormComponent } from 'src/sm_client/app/components/common/
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'part-group-to-common-criteria',
     templateUrl: './partGroupToCommonCriteria.html',
@@ -79,8 +78,8 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
         partgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCriteria", angularDataService, navigationService, partgrouptocommonrelationdomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupToCommonCriteria", angularDataService, navigationService, partgrouptocommonrelationdomain, tipSharedService, router);
 
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;

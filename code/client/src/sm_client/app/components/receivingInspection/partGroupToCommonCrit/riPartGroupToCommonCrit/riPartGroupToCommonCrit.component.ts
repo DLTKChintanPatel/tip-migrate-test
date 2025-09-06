@@ -1,11 +1,9 @@
-// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiPgrpToComCritDTO } from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import * as lodash from 'lodash';
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -69,9 +67,9 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
-                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
+                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
         super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService,
-                                                           ripartgrouptocommonrelationdomain, tipSharedService);
+                                                           ripartgrouptocommonrelationdomain, tipSharedService, router);
         super.activate();
         this.riPartGroupToCommonCritService = riPartGroupToCommonCritService;
         this.domain = ripartgrouptocommonrelationdomain;

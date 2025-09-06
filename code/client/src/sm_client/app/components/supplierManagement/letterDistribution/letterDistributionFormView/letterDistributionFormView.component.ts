@@ -1,7 +1,6 @@
-// LINT_TAG FB20C13578EFAAF15793BBBE63D7802F7BBC252D8D4A2EF86DC000BD3D5BB9D5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -42,8 +41,8 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     siteCodeList: string[];
     businessUnit: string;
 
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService) {
-        super('letterdistributionformview', letterDistributionDomain, letterDistributionService, tipSharedService);
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService, router: Router) {
+        super('letterdistributionformview', letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionFormViewService = letterDistributionFormViewService;
     }
 

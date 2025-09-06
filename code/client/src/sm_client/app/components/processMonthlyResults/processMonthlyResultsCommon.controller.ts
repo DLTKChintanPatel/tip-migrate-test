@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {
@@ -28,8 +29,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     supplierMRUValues: string[];
     commodityCodeMRUValues: string[];
 
-    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, processMonthlyResultsDomain, tipSharedService);
+    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, processMonthlyResultsDomain, tipSharedService, router);
         this.domain = processMonthlyResultsDomain;
         this.setAccess();
 
@@ -57,7 +58,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     navToTab(tabName: string) : void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

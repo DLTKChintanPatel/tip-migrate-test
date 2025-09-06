@@ -11,5 +11,4 @@ import { PersonnelToSkillRelPromptComponent  } from './personnelToSkillRelPrompt
     ],
     exports: [PersonnelToSkillRelPromptComponent],
 })
-class PersonnelToSkillRelPromptModule{};
-export { PersonnelToSkillRelPromptModule };
+export class PersonnelToSkillRelPromptModule {}

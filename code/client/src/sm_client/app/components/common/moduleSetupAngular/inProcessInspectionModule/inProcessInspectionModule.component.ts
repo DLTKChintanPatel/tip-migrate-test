@@ -1,4 +1,3 @@
-// LINT_TAG 34A4A052245ADCD5E08B03AAC727BFA53F054B35CD11406C5EA8DA4684BFB32B
 'use strict';
 
 import { Component, Input } from "@angular/core";
@@ -65,7 +64,8 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class InProcessInspectionModuleComponent {

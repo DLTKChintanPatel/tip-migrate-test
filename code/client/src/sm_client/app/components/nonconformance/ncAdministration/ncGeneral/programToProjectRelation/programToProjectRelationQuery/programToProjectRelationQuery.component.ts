@@ -1,11 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ProgramToProjectRelationQueryService } from './programToProjectRelationQuery.service';
+import { Router } from '@angular/router';import { ProgramToProjectRelationQueryService } from './programToProjectRelationQuery.service';
 import {ProgramToProjectRelationDomain} from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
@@ -16,7 +15,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import * as lodash from 'lodash';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'program-to-project-relation-query',
@@ -41,8 +39,8 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(programToProjectRelationQueryService: ProgramToProjectRelationQueryService, angularDataService: AngularDataService, 
-        programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("programToProjectRelationQuery", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
+        programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToProjectRelationQuery", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService, router);
         
         this.programToProjectRelationQueryService = programToProjectRelationQueryService;
         this.angularDataService = angularDataService;

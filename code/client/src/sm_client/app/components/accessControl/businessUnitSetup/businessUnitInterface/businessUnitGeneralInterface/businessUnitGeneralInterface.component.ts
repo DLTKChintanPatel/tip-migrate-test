@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
@@ -87,11 +88,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.notificationTempFindForm.componentSetter(element);
     }
 
-    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService
-        ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService) {
+    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService, router: Router) {
         
-        super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService, router);
         this.encryptDecryptService = encryptDecryptService;
     }
     ngOnInit(): void {
@@ -391,14 +390,14 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            if(params.schemaName){
-                params.schemaName = this.encryptDecryptService.encrypt("passphrase", params.schemaName);
+            if(params.SchemaName){
+                params.SchemaName = this.encryptDecryptService.encrypt("passphrase", params.SchemaName);
             }
             if(params.dbConnUrl && params.dbConnUrl != "N/A"){
                 params.dbConnUrl = this.encryptDecryptService.encrypt("passphrase", params.dbConnUrl);
             }
-            if(params.schemaPassword){
-                params.schemaPassword = this.encryptDecryptService.encrypt("passphrase",params.schemaPassword);
+            if(params.SchemaPassword){
+                params.SchemaPassword = this.encryptDecryptService.encrypt("passphrase",params.SchemaPassword);
             }
             params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
@@ -530,8 +529,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.userData.dbConnUrl,
-            "schemaName":     this.userData.schemaName,
-            "schemaPassword": this.userData.schemaPassword,
+            "schemaName":     this.userData.SchemaName,
+            "schemaPassword": this.userData.SchemaPassword,
             "dbType":         this.userData.interfaceDbType
         };
 
@@ -597,11 +596,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.navigationService.goToState('app.configurationinterface.agentlog', {
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')], { queryParams: {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        });
+        }});
     }
 
     exportDclDml() {
@@ -880,8 +879,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testSAPConnection() {
         const params: RestConnectionRequestDTO = {
             "webServiceUrl": this.userData.dbConnUrl,
-            "username":      this.userData.schemaName,
-            "password":      this.userData.schemaPassword,
+            "username":      this.userData.SchemaName,
+            "password":      this.userData.SchemaPassword,
             "testUrl":       "/sap/bc/ping?sap-client=" + this.userData.erpProperties.sapClientId
         };
 

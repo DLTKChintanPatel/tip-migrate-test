@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
@@ -22,7 +22,8 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
@@ -38,8 +39,8 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     repairOrderWorkOrdersListGridConfig: TipGridConfig<any>;
     repairOrderWorkOrdersGridHelper: GridHelper;
 
-    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderWorkOrders", repairOrderDomain, tipSharedService);
+    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderWorkOrders", repairOrderDomain, tipSharedService, router);
         
         this.repairOrderWorkOrdersService = repairOrderWorkOrdersService;
         this.domain = repairOrderDomain;

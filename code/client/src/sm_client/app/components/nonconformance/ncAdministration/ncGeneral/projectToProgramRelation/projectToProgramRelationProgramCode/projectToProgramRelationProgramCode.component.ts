@@ -1,12 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRelationProgramCode.service';
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -69,8 +68,8 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     constructor(projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService) {
-        super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService, router: Router) {
+        super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService, router);
 
         this.projectToProgramRelationProgramCodeService = projectToProgramRelationProgramCodeService;
         this.domain = projectToProgramRelationDomain;

@@ -1,9 +1,7 @@
-// LINT_TAG 66B0E0ED07722A306DB2B10EC917E84D2F6B9AC0D21E83AB31EF0DF2582AE865
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -13,7 +11,7 @@ import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
 import { RiskAssessmentLevelFormViewService } from './riskAssessmentLevelFormView.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'risk-assessment-level-form-view',
     templateUrl: './riskAssessmentLevelFormView.html',
@@ -35,8 +33,8 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelFormView', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevelFormView', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelFormViewService = riskAssessmentLevelFormViewService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;

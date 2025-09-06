@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,10 +6,10 @@ import { MassDocReassignmentDomain } from '../massDocReassignment.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'mass-doc-reassignment-form-view',
     templateUrl: './massDocReassignmentFormView.html',
@@ -33,8 +32,8 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
 
     constructor(massDocReassignmentFormViewService: MassDocReassignmentFormViewService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("massDocReassignmentFormView", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("massDocReassignmentFormView", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService, router);
 
         this.massDocReassignmentFormViewService = massDocReassignmentFormViewService;
         this.domain = massDocReassignmentDomain;

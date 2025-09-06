@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -11,8 +12,8 @@ import BaseComponentController from '../../baseComponent.controller';
 export class TitleOccupationCommonController extends BaseComponentController {
     domain: TitleOccupationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, titleOccupationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
 
         this.domain = titleOccupationDomain;
     }
@@ -34,15 +35,15 @@ export class TitleOccupationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationlist');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationquery');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationdetails');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationdetails']);
     }
 
     setAccess() {

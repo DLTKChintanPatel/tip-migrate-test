@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import * as lodash from 'lodash';
 import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
@@ -33,8 +34,8 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     prevValue: boolean = null;
 
     constructor(private optionsService: OptionsService, businessUnitPoDetailService: BusinessUnitPoDetailService,
-    public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("options", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("options", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService, router);
     }
     
     ngOnInit(): void {

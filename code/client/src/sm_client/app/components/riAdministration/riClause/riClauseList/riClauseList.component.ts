@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -7,7 +6,7 @@ import { RiClauseListService } from './riClauseList.service';
 import {RiClauseDomain, RiClauseDomainEventTypes} from '../riClause.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import {GClauseCode} from "src/sm_client/app/common/dataservice/domain/gClauseCode.model";
@@ -32,8 +31,8 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
 
     constructor(riClauseListService: RiClauseListService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
 
         this.riClauseListService = riClauseListService;
 

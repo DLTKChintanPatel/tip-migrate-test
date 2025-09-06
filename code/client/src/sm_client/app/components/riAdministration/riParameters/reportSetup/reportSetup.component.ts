@@ -1,5 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -42,8 +42,8 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
     unusedHeaderModel3: string;
     constructor(reportSetupService: ReportSetupService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("reportSetup", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("reportSetup", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.reportSetupService = reportSetupService;
         this.domain = riParametersDomain;

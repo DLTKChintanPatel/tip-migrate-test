@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { AmAuditTypeQueryModule } from "./amAuditTypeQuery/amAuditTypeQuery.module";
+import { AmaudittypequeryModule } from "./amAuditTypeQuery/amAuditTypeQuery.module";
 import { AmAuditTypeListModule } from './amAuditTypeList/amAuditTypeList.module';
-import { AmAuditTypeToCommonCritModule } from "./amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.module";
+import { AmaudittypetocommoncritModule } from "./amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.module";
 import { AmAuditTypeToCommonRelation }  from './amAuditTypeToCommonRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -22,9 +21,9 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        AmAuditTypeQueryModule,
+        AmaudittypequeryModule,
         AmAuditTypeListModule,
-        AmAuditTypeToCommonCritModule,
+        AmaudittypetocommoncritModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

@@ -1,6 +1,4 @@
-// LINT_TAG 9E03A16A9226A997F0A2CB3D97B181D5654DFC3582988B49CD1556E31DB9BCD5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -12,6 +10,7 @@ import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import * as lodash from 'lodash';
@@ -33,8 +32,8 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     record: GBinLocationCodes;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService);
+    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;

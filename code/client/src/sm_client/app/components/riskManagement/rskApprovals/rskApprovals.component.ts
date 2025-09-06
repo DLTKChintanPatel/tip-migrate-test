@@ -19,7 +19,7 @@ import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataserv
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -45,7 +45,9 @@ interface RskApprovalsData extends RskData {
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ],    
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -83,8 +85,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     @ViewChild('updateCommentsAttachment') updateCommentsAttachment: TipAttachmentBarComponent;
 
     constructor(public rskApprovalsService: RskApprovalsService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('rskApprovals', domain, tipSharedService, notificationService, riskManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super('rskApprovals', domain, tipSharedService, notificationService, riskManagementService, router);
     }
 
     ngOnInit(): void {

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -20,8 +20,8 @@ import { DocumentManagementService } from "./documentManagement.service";
     ],  })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {
 
-    constructor(angularDataService: AngularDataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super('documentManagement', angularDataService, navigationService, tipSharedService);
+    constructor(angularDataService: AngularDataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super('documentManagement', angularDataService, navigationService, tipSharedService, router);
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

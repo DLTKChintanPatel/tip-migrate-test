@@ -1,9 +1,7 @@
-// LINT_TAG FFFBBF10E953F61C43F0DADDA445B7B97868FBCE203D01A31DA08BA450DF813F
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model';
 import { ExportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model';
@@ -17,6 +15,7 @@ import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBu
 import { ImportExportBuSettingsService } from './importExportBuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
 import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'import-export-bu-settings',
@@ -46,8 +45,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     fileRef: FileList;
 
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
-        public domain: ImportExportBuSettingsDomain, public tipSharedServie: TipSharedService) {
-        super('importExportBuSettings', importExportBuSettingsService, domain, tipSharedServie);
+        public domain: ImportExportBuSettingsDomain, public tipSharedServie: TipSharedService, router: Router) {
+        super('importExportBuSettings', importExportBuSettingsService, domain, tipSharedServie, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

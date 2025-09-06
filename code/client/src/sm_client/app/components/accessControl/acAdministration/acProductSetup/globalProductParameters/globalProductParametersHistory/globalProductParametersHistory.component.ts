@@ -10,11 +10,11 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-revision-history',
@@ -22,7 +22,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -37,8 +38,8 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(globalProductParametersHistoryService: GlobalProductParametersHistoryService, globalProductParametersDomain: GlobalProductParametersDomain,
-                tipSharedService: TipSharedService) {
-        super("globalProductParametersHistory", globalProductParametersDomain, tipSharedService);
+                tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersHistory", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersHistoryService = globalProductParametersHistoryService;
         this.domain = globalProductParametersDomain;

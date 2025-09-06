@@ -1,6 +1,4 @@
-// LINT_TAG EF71807140F7DFD96D8032822E9B84744CC5839275C98D8DE3BE83DDA2780832
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'title-occupation-list',
 	templateUrl: './titleOccupationList.html',
@@ -45,8 +43,8 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
 
     constructor(titleOccupationListService: TitleOccupationListService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("titleOccupationList", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("titleOccupationList", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
         
         this.titleOccupationListService = titleOccupationListService;
         this.domain = titleOccupationDomain;

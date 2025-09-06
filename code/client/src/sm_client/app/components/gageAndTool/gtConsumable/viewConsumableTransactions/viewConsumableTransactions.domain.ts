@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,6 +23,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
     originalGridData: (GtInventoryTrans) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,6 +50,10 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };

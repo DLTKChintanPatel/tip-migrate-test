@@ -1,4 +1,3 @@
-// LINT_TAG 9DACD0575726E0B3C2FDD1EE324524CA4210437FB49631799C0F648282926C7D
 export var protocol = 'ws';
 import { Injectable, OnDestroy } from '@angular/core';
 import { environment } from '../../../../environments/environment';

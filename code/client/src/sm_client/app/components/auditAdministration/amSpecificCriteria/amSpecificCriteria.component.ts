@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmSpecificCriteriaDomain} from './amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -61,8 +62,8 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
 
     constructor(private amSpecificCriteriaService: AmSpecificCriteriaService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("amSpecificCriteria", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteria", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

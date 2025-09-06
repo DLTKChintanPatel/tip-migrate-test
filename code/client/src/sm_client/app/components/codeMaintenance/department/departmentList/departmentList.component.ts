@@ -1,6 +1,4 @@
-// LINT_TAG E2F1BBFF7BF37D31CD07B2063F0BB36F05A110BF08CD1386C5223AF229691064
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +14,7 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {DepartmentListService} from "./departmentList.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'department-list',
@@ -23,7 +22,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -42,8 +42,8 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
     constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, navigationService: NavigationService,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentlist", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("departmentlist", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentListService = departmentListService;
         this.domain = departmentDomain;
 

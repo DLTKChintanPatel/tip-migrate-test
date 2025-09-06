@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -163,8 +163,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     constructor(ncReportsHistoryService: NcReportsHistoryService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncReportsHistory", ncReportsHistoryService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncReportsHistory", ncReportsHistoryService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;

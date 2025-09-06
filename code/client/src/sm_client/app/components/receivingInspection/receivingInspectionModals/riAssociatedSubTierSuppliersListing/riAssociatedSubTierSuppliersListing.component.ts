@@ -1,7 +1,6 @@
-// LINT_TAG 20EFD5D8DD493A7C400E5C1C2632D8D925916880A3B964B3DEDE8024DA1DB5D6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +24,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -50,8 +50,8 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
     @ViewChild('selectassociatedsubtiersupplier', { static: false }) selectassociatedsubtiersupplier: ElementRef;
 
-    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService) {
-        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
+        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         
     } 
 

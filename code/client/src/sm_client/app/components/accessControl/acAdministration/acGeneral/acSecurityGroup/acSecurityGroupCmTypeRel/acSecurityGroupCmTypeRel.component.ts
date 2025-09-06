@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SecGrpToCmTypeRelDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToCmTypeRelDTO.model";
@@ -26,7 +26,8 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -50,8 +51,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupCmTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupCmTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupCmTypeRelService = acSecurityGroupCmTypeRelService;
         this.secGrpToCmTypeRelationGridData = [];

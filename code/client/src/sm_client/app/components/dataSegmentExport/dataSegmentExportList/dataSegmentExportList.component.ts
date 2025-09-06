@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { DataSegmentExportDTO } from 'src/sm_client/app/common/dataservice/dto/dataSegmentExportDTO.model';
+import { Router } from '@angular/router';
 import { DataSegmentExportCommonController } from './../DataSegmentExportCommon.controller';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
@@ -32,8 +32,8 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
     constructor(private dataSegmentExportListService: DataSegmentExportListService, public domain: DataSegmentExportDomain, 
-        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService) {
-        super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService);
+        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService, protected router: Router) {
+        super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService, router);
 
         this.domain.clear();
         this.dataSegmentExportGridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
@@ -103,7 +103,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     }
 
     queryData(queryParams: QueryParamsType) {
-        this.userDataSegmentExportList(queryParams.params);
+        this.queryDataSegmentExportList(queryParams.params);
     }
 
     queryDataSegmentExportList(params: QueryBuilderQueryType) {

@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -11,8 +12,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, null, tipSharedService, router);
     }
 
     onInit(domain?: CodeMaintenanceDomainInterface<any, any>) {
@@ -31,7 +32,7 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -15,7 +14,7 @@ import { DocumentManagement } from "./documentManagement.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SessionVariablesModule } from "./sessionVariables/sessionVariables.module";
+import { SessionvariablesModule } from "./sessionVariables/sessionVariables.module";
 import { DmProcessModule } from './dmProcess/dmProcess.module';
 
 @NgModule({
@@ -24,7 +23,7 @@ import { DmProcessModule } from './dmProcess/dmProcess.module';
         FormsModule,
         CommonModule,
         DxHtmlEditorModule,
-        SessionVariablesModule,
+        SessionvariablesModule,
         DmProcessModule,
         // MIGRATION: Angular Router will be configured separately
         DocumentManagementRoutingModule,

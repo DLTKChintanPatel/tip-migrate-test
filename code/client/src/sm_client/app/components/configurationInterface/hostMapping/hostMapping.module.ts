@@ -2,7 +2,6 @@
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -12,7 +11,6 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { HostMappingComponent } from "./hostMapping.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -26,8 +24,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        HostMappingComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 

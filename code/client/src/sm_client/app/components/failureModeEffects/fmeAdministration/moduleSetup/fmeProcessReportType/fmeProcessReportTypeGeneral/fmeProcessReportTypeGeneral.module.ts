@@ -7,7 +7,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import {FmeProcessReportTypeGeneral} from "./fmeProcessReportTypeGeneral.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
@@ -15,10 +14,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeProcessReportTypeGeneral
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeProcessReportTypeGeneralModule { }
-
-export { FmeProcessReportTypeGeneralModule };
+export class FmeprocessreporttypegeneralModule {}

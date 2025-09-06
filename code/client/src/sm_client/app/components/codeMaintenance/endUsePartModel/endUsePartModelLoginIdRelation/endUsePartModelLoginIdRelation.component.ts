@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,6 +10,7 @@ import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { GModelToLoginidRel } from 'src/sm_client/app/common/dataservice/domain/gModelToLoginidRel.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
@@ -30,7 +30,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
@@ -56,8 +57,8 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("endUsePartModelLoginIdRelation", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelLoginIdRelation", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
         this.domain = endUsePartModelDomain;

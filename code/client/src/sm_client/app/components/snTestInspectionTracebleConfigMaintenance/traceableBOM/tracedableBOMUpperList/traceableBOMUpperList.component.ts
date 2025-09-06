@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -11,7 +12,6 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMUpperListService } from "./traceableBOMUpperList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
 
@@ -37,8 +37,8 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(traceableBOMUpperListService: TraceableBOMUpperListService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
-        super("traceableBOM", traceableBOMService, domain, tipSharedService);
+    constructor(traceableBOMUpperListService: TraceableBOMUpperListService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService, router: Router) {
+        super("traceableBOM", traceableBOMService, domain, tipSharedService, router);
 
         this.traceableBOMUpperListService = traceableBOMUpperListService;
         this.domain = domain;
@@ -161,7 +161,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.traceablebom.traceablebomlowerrel');
+                    this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomlowerrel')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -194,7 +194,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState)) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

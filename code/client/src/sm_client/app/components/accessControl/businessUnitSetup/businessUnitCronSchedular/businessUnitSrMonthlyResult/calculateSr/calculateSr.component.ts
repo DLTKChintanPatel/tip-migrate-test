@@ -1,6 +1,7 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -63,8 +64,8 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
 
     constructor(private calculateSrService: CalculateSrService, businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
-        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("calculateSr", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("calculateSr", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

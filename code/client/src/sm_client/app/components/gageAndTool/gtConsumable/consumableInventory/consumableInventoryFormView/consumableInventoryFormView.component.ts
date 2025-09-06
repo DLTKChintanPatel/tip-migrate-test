@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,7 +6,6 @@ import { ConsumableInventoryDomain } from '../consumableInventory.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -22,7 +20,7 @@ import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtCon
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -68,8 +66,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     consumableAttachmentSettings: TipAttachmentSettings;
     constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("consumableInventoryFormView", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("consumableInventoryFormView", angularDataService, navigationService, consumableInventoryDomain, tipSharedService, router);
 
         this.consumableInventoryFormViewService = consumableInventoryFormViewService;
         this.domain = consumableInventoryDomain;

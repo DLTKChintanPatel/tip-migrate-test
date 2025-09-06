@@ -1,4 +1,3 @@
-// LINT_TAG 4760E87FF6FBF379DE5679D0F51010D380C1AF03AED91730AAFE6DA6A12DD8D7
 'use strict';
 
 import { Component, Input } from "@angular/core";
@@ -51,7 +50,8 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class ChangeManagementModuleComponent {

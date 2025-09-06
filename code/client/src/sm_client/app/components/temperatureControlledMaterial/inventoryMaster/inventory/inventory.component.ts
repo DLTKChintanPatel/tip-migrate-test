@@ -9,6 +9,7 @@ import { InventoryMasterCommonController, TcmInventoryRecordType } from "../inve
 import { InventoryService } from "./inventory.service";
 import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -131,8 +132,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(private inventoryService: InventoryService, public domain: InventoryMasterDomain,
-        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService) {
-        super('inventory', inventoryMasterService, domain, tipSharedService);
+        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService, router: Router) {
+        super('inventory', inventoryMasterService, domain, tipSharedService, router);
 
         this.memoEdited = false;
         this.memoText = '';
@@ -434,7 +435,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -457,7 +458,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.purchasingUom = null;
@@ -486,7 +487,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -514,7 +515,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -1127,7 +1128,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.msdsNumber = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.shelfLifeWarningDays = null;
             // mslLevel default value is 1(From Database)

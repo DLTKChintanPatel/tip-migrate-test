@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -12,7 +11,6 @@ import { DxCheckBoxModule } from "devextreme-angular";
 import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { RiFaiQuery } from "./riFaiQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,10 +29,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        RiFaiQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // Component is now loaded dynamically
     ],
 })
-  class RiFaiQueryModule { }
-
-export { RiFaiQueryModule };
+export class RifaiqueryModule {}

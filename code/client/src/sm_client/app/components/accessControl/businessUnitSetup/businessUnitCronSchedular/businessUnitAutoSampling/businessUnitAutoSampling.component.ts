@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "./businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "./businessUnitAutoSampling.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 
@@ -33,9 +32,9 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
     screenIsViewOnly: boolean;
 
     constructor(private businessUnitAutoSamplingService: BusinessUnitAutoSamplingService, 
-    public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+    public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
         super("businessUnitAutoSampling", tipSharedService.angularDataService, tipSharedService.navigationService, domain, 
-        tipSharedService);
+        tipSharedService, router);
     }
 
     ngOnInit(): void {

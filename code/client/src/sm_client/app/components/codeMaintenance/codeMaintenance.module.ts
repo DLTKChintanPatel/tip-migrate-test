@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
@@ -103,18 +103,18 @@ import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module"
 import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
-import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
+import { GtassetscurrentlyinuseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
 import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
 import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.component";
-import { GtReprintReceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
-import { GtPMScheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
+import { GtreprintreceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
+import { GtpmscheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
 import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
-import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
-import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
-import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrationSchedule.module";
+import { GtassethistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
+import { GtcalibrationhistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
+import { GtcalibrationscheduleModule } from "./gtCalibrationSchedule/gtCalibrationSchedule.module";
 import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module";
 import { GtOverdueAssetsModule } from "./gtOverdueAssets/gtOverdueAssets.module";
-import { GtPmHistoryModule } from "./gtPmHistory/gtPmHistory.module";
+import { GtpmhistoryModule } from "./gtPmHistory/gtPmHistory.module";
 import { WarehouseModule } from "./warehouse/warehouse.module";
 import { RepairOrderModule } from "./repairOrder/repairOrder.module";
 import { ExportLicenseModule } from "./exportLicense/exportLicense.module";
@@ -137,7 +137,7 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
         MachineCodeModule,
         InspectionLevelModule,
         CountryCodeModule,
@@ -240,19 +240,19 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         SampleAdjustModule,
         DmVoidDocumentModule,
         SampleMethodModule,
-        GtAssetHistoryModule,
+        GtassethistoryModule,
         LocationCodeModule,
         CommodityCodeModule,
-        GtCalibrationHistoryModule,
-        GtCalibrationScheduleModule,
+        GtcalibrationhistoryModule,
+        GtcalibrationscheduleModule,
         GtInactiveToolsModule,
-        GtAssetsCurrentlyInUseModule,
+        GtassetscurrentlyinuseModule,
         GtCertificationLetterModule,
-        GtReprintReceiptsModule,
-        GtPMScheduleModule,
+        GtreprintreceiptsModule,
+        GtpmscheduleModule,
         ReorderPointModule,
         GtOverdueAssetsModule,
-        GtPmHistoryModule,
+        GtpmhistoryModule,
         RepairOrderModule,
         ExportLicenseModule,
         PopupCodeSetupModule,

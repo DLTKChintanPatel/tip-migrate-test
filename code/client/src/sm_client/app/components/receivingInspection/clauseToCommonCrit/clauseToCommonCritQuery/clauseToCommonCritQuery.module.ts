@@ -1,13 +1,11 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ClauseToCommonCritQuery } from './clauseToCommonCritQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -24,10 +22,11 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        ClauseToCommonCritQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class ClauseToCommonCritQueryModule { }
-
-export { ClauseToCommonCritQueryModule };
+export class ClausetocommoncritqueryModule {}

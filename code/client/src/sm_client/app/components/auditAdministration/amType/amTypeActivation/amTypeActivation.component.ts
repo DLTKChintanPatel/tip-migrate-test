@@ -3,6 +3,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,8 +38,8 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeActivation", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeActivation", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {

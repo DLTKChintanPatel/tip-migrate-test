@@ -1,7 +1,5 @@
-// LINT_TAG 55F7811CAFBF087435A170D8AAC955D05C1CB2A2689176979BE79D98922018A7
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -10,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
-import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,8 +21,11 @@ import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleT
         FindFormModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AcSecurityGroupListComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 

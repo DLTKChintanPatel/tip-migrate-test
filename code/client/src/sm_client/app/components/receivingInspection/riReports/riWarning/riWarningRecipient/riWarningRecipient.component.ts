@@ -19,6 +19,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import * as lodash from 'lodash';
 import { RiWarningRecipientService } from './riWarningRecipient.service';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
@@ -57,8 +58,8 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     gridDataSource: TipGridDataSource<any>;
 
     constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, 
-            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riwarningrecipient', navigationService, riWarningDomain, tipSharedService);
+            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super('riwarningrecipient', navigationService, riWarningDomain, tipSharedService, router);
         this.domain = riWarningDomain;
         this.riWarningRecipientService = riWarningRecipientService;
         this.messageDialogBoxService = messageDialogBoxService;

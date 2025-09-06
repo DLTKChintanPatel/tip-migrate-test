@@ -1,9 +1,8 @@
-// LINT_TAG E6C0107ECB9006AC0F507D2F98E05EC6D2847A7EA1BD3D52F13F5A9FFD50EF12
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupValidationService } from './ncTypeSetupValidation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -29,8 +28,8 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
     constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupValidation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupValidation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

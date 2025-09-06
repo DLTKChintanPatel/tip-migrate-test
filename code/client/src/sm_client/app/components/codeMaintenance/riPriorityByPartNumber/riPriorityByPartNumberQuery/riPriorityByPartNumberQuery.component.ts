@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -6,13 +5,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
+import { Router } from '@angular/router';import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
 import {RiPriorityByPartNumberDomain} from '../riPriorityByPartNumber.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -45,8 +43,8 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
     constructor(riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService, angularDataService: AngularDataService, 
-        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumberQuery", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService);
+        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPartNumberQuery", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService, router);
         
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
         this.angularDataService = angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG 25D8A7BEFA108EDC532B1137C2E157A1D6242E84BDDBB2298AE688DE33CD0A1A
 'use strict';
 import { ChDefaultsService } from './chDefaults.service';
 import { ChTypeDomain } from '../chType.domain';
@@ -6,6 +5,7 @@ import { ChTypeService } from '../chType.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -34,8 +34,8 @@ export class ChDefaultsComponent extends ChTypeCommonController implements OnIni
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindFormComponent.componentSetter(element);
     }
-    constructor(public chDefaultsService: ChDefaultsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chDefaults", domain, tipSharedService);
+    constructor(public chDefaultsService: ChDefaultsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chDefaults", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

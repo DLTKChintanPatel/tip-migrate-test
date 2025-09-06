@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from '../../services/navigation.service';
-import {NcVoidService} from './ncVoid.service';
+import { Router } from '@angular/router';import {NcVoidService} from './ncVoid.service';
 import {NcVoidDomain} from './ncVoid.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../baseComponent.controller';
@@ -31,8 +30,8 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(ncVoidService: NcVoidService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncVoid", angularDataService, navigationService, ncVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncVoid", angularDataService, navigationService, ncVoidDomain, tipSharedService, router);
 
         this.domain = ncVoidDomain;
         this.angularDataService = angularDataService;

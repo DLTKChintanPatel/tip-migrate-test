@@ -34,5 +34,4 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         GtMasterPropertyRecordComponent
     ],
 })
-class GtMasterPropertyRecordModule {};
-export { GtMasterPropertyRecordModule };
+export class GtMasterPropertyRecordModule {}

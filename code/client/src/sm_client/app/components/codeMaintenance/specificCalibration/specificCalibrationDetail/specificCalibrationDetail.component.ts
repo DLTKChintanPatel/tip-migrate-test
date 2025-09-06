@@ -1,4 +1,3 @@
-// LINT_TAG BBC42896DDDF7CADB2B3FEAC2A24C45B167E44D60E2B1CD67701B11DB282D17C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -7,7 +6,6 @@ import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Subscription } from 'rxjs';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
@@ -26,7 +24,7 @@ import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { Router } from '@angular/router';import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -50,7 +48,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 
@@ -132,8 +132,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     constructor ( public specificCalibrationDetailService: SpecificCalibrationDetailService, public specificCalibrationService: SpecificCalibrationService,
-        public domain: SpecificCalibrationDomain, public  tipSharedService: TipSharedService) {
-        super( 'specificCalibrationDetail', specificCalibrationService, domain,tipSharedService );
+        public domain: SpecificCalibrationDomain, public  tipSharedService: TipSharedService, router: Router) {
+        super( 'specificCalibrationDetail', specificCalibrationService, domain, tipSharedService, router );
         this.angularDataService = this.tipSharedService.angularDataService;
 
     }

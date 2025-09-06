@@ -13,7 +13,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'ca-type-comments',
 	templateUrl: './catypecomments.html',
@@ -39,8 +39,8 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	vari: any;
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("catypecomments", caTypeService, caTypeDomain, navigationService, tipSharedService);
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("catypecomments", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.caTypeCommentsService = caTypeCommentsService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;

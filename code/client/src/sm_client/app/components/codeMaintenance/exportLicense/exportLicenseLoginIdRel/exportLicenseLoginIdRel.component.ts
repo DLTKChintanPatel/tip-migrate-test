@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
@@ -15,6 +14,7 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { ExportLicenseLoginIdRelService } from './exportLicenseLoginIdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
@@ -60,8 +60,8 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, exportLicenseLoginIdRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService, router);
 
         this.domain = exportLicenseLoginIdRelDomain;
         this.angularDataService = tipSharedService.angularDataService;

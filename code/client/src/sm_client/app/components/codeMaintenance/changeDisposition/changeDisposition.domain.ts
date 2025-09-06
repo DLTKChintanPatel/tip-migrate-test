@@ -20,7 +20,8 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
     currentSelectedRecord: CmChangeDisposition;
     originalGridData: (CmChangeDisposition) [];
     newRecord: boolean;
-    queryData: ChangeDispositionQueryData; 
+    queryData: ChangeDispositionQueryData;
+    userData: ChangeDispositionQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +38,20 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -113,7 +118,7 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit":         userData.businessUnit,
             "RStatus":              'A',
@@ -154,6 +159,10 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };

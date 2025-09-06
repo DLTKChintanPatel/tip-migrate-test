@@ -1,8 +1,6 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { RouterModule } from "@angular/router";
-import { FederalSupplyCodeQuery } from './federalSupplyCodeQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -29,10 +27,11 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FederalSupplyCodeQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FederalSupplyCodeQueryModule { }
-
-export { FederalSupplyCodeQueryModule };
+export class FederalsupplycodequeryModule {}

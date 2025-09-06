@@ -1,7 +1,7 @@
-// LINT_TAG 34C11B64AF78A489B0E6BA89C3B751BE02654A3A90316BF0191C7DC24760AF25
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -68,8 +68,8 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 		this.dataSegmentFindForm.componentSetter(element)
 	}
 
-    constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super("logEventsQuery", logEventsDomain, tipSharedService);
+    constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("logEventsQuery", logEventsDomain, tipSharedService, router);
         this.logEventsQueryService = logEventsQueryService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;

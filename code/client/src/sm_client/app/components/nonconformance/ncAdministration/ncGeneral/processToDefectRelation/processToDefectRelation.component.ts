@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -35,9 +35,9 @@ export class ProcessToDefectRelation extends ProcessToDefectRelationCommonContro
 
     constructor(processToDefectRelationService: ProcessToDefectRelationService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("processToDefectRelation", processToDefectRelationService, angularDataService, messageDialogBoxService, 
-            navigationService, processToDefectRelationDomain, tipSharedService);
+            navigationService, processToDefectRelationDomain, tipSharedService, router);
 
         this.domain = processToDefectRelationDomain;
         this.angularDataService = angularDataService;

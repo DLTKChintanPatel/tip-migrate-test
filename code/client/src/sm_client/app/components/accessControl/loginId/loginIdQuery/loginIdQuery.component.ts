@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import moment from "moment";
@@ -27,7 +28,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
+        TipDateFieldModule,
+        DxCheckBoxModule,        FormsModule
     ],    
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
@@ -65,8 +67,8 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.projectFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdQuery", loginIdService, domain, tipSharedService);
+    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdQuery", loginIdService, domain, tipSharedService, router);
 
         super.activate();
     }
@@ -146,9 +148,9 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         if (this.domain.gridRefreshClicked) {
-            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.loginid.loginidlist')], { queryParams: {} });
         } else {
-            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist');
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.loginid.loginidlist')]);
         }
     }
 

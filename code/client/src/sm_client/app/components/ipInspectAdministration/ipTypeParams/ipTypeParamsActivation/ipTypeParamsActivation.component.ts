@@ -1,10 +1,9 @@
-// LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
+import { Router } from '@angular/router';import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
@@ -39,8 +38,8 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
     }
 
     constructor(ipTypeParamsActivationService: IpTypeParamsActivationService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {
-        super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

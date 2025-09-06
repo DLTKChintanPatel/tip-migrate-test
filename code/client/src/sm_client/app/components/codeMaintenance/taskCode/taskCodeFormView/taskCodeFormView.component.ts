@@ -1,6 +1,4 @@
-// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -14,7 +12,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import * as lodash from 'lodash'
+import { Router } from '@angular/router';import * as lodash from 'lodash'
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -51,8 +49,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(taskCodeFormViewService: TaskCodeFormViewService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('taskCodeFormView', angularDataService, navigationService, taskCodeDomain, tipSharedService);
+    constructor(taskCodeFormViewService: TaskCodeFormViewService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('taskCodeFormView', angularDataService, navigationService, taskCodeDomain, tipSharedService, router);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
         this.domain = taskCodeDomain;

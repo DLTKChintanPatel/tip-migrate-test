@@ -1,4 +1,4 @@
-// LINT_TAG 708ECE9B4D630F7F2D5E560682BB0D06E69B9F12BEA10E9062D288FA68CBE9FA
+import { Router } from '@angular/router';
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed
@@ -12,9 +12,8 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 export class ExportClassificationCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: ExportClassificationDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, exportClassificationDomain: ExportClassificationDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, exportClassificationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, exportClassificationDomain, tipSharedService, router);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = exportClassificationDomain;
     }
@@ -25,14 +24,14 @@ export class ExportClassificationCommonController extends BaseComponentControlle
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationquery');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationquery']);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationlist');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationlist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationformview');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationformview']);
     }
 }

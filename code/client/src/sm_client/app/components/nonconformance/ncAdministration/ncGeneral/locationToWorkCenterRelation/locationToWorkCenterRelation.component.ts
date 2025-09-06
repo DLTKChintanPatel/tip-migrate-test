@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain"; 
@@ -23,8 +23,8 @@ import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCe
 })
 export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterRelationCommonController  implements OnInit, OnDestroy {
     
-    constructor(locationToWorkCenterRelationService: LocationToWorkCenterRelationService, domain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelation', domain, locationToWorkCenterRelationService, tipSharedService);
+    constructor(locationToWorkCenterRelationService: LocationToWorkCenterRelationService, domain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelation', domain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

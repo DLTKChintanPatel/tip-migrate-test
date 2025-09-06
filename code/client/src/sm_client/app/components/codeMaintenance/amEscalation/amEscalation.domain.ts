@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,6 +23,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     originalGridData: (AmEscalationDTO) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -67,6 +67,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
 
     clear () {
         this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -172,6 +173,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {};
+        this.userData = {};
     }
 
 }

@@ -1,8 +1,7 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { ExtendedIpMaster, IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,8 +18,8 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     partNumberMRUValues: any;
     partNumberDisabled: any;
 
-    constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipMasterRelationDomain, tipSharedService);
+    constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipMasterRelationDomain, tipSharedService, router);
         this.ipMasterRelationService = ipMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipMasterRelationDomain;

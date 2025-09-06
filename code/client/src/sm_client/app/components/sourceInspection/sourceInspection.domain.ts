@@ -1,6 +1,5 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/riPoLineShipment.model";

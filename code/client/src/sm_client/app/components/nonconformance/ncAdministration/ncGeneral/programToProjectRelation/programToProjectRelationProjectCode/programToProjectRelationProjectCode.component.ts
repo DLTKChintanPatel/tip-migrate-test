@@ -1,14 +1,12 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
+import { Router } from '@angular/router';import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
 import { ProgramToProjectRelationDomain } from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 import BaseComponentController from '../../../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -71,8 +69,8 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
     constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("programToProjectRelationProjectCode", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToProjectRelationProjectCode", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService, router);
 
         this.programToProjectRelationProjectCodeService = programToProjectRelationProjectCodeService;
         this.domain = programToProjectRelationDomain;
@@ -409,10 +407,10 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
                     if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {
                         exists = true;
-                        break;
+                        break;;
                     } else if (this.multiSelectLocationFindForm && this.programToProjectRelationGridData[j].project == data[i].project) {
                         exists = true;
-                        break;
+                        break;;
                     }
                 }
                 if (!exists) {
@@ -431,7 +429,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                     this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectLocationFindForm = false;
-                    break
+                    break;
                 }
                 params.programCode = this.domain.currentSelectedRecord.programCode;
             } else {

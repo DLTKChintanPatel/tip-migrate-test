@@ -1,7 +1,6 @@
-// LINT_TAG AE7381B36EE36EB0EF7AC67C5BA6CD83A968CB8254A500DF5B0BFE99A01956FA
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
@@ -27,7 +26,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
@@ -61,8 +61,8 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     @ViewChild('deleteCommentsModel', { static: false }) deleteCommentsModel: ElementRef;
     @ViewChild('saveCommentsModel', { static: false }) saveCommentsModel: ElementRef;
     constructor(public riMaintenanceTraceableCodesService: ReceivingInspectionTraceableCodesService, public riMaintenanceDomain: RiMaintenanceDomain,
-         public riMaintenanceService: ReceivingMaintenanceService, public riParametersDomain: RiParametersDomain, public tipSharedService:TipSharedService) {
-        super("riMaintenanceTraceableCodes", riMaintenanceService, riMaintenanceDomain, tipSharedService);
+         public riMaintenanceService: ReceivingMaintenanceService, public riParametersDomain: RiParametersDomain, public tipSharedService:TipSharedService, router: Router) {
+        super("riMaintenanceTraceableCodes", riMaintenanceService, riMaintenanceDomain, tipSharedService, router);
 
         this.riMaintenanceTraceableCodesService = riMaintenanceTraceableCodesService;
         

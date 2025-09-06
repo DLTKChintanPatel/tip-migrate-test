@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -6,6 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ContractToProgramRelationListService } from './contractToProgramRelationList.service';
 import {ContractToProgramRelationDomain, ContractToProgramRelationDomainEventTypes} from '../contractToProgramRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../../baseComponent.controller";
@@ -36,8 +36,8 @@ export class ContractToProgramRelationList extends ContractToProgramRelationComm
 
     constructor(contractToProgramRelationListService: ContractToProgramRelationListService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService, router: Router) {
+        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService, router);
 
         this.contractToProgramRelationListService = contractToProgramRelationListService;
 

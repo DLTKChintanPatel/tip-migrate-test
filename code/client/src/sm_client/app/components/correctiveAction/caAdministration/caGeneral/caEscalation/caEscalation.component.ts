@@ -1,6 +1,7 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import {CaEscalationDomain} from './caEscalation.domain';
 import { CaEscalationService } from './caEscalation.service';
@@ -29,8 +30,8 @@ export class CaEscalation extends BaseComponentController {
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
         this.domain = caEscalationDomain;
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

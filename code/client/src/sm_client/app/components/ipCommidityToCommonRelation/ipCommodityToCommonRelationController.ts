@@ -1,4 +1,5 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
 
@@ -14,8 +15,8 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
     domain: IpCommodityToCommonRelationDomain;
     ipCommodityToCommonRelationService: CommodityToCommonRelationService;
 
-    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, navigationService: NavigationService, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
-        super(name, angularDataService, navigationService, domain, tipSharedService);
+    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, navigationService: NavigationService, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, domain, tipSharedService, router);
         this.ipCommodityToCommonRelationService = ipCommodityToCommonRelationService;
     }
 

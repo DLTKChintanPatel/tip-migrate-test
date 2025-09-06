@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 
-import { ProgramToProjectRelationQueryModule } from './programToProjectRelationQuery/programToProjectRelationQuery.module';
-import { ProgramToProjectRelationListModule } from './programToProjectRelationList/programToProjectRelationList.module';
+import { ProgramtoprojectrelationqueryModule } from './programToProjectRelationQuery/programToProjectRelationQuery.module';
+import { ProgramtoprojectrelationlistModule } from './programToProjectRelationList/programToProjectRelationList.module';
 
 import { ProgramToProjectRelation }  from './programToProjectRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -23,8 +22,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        ProgramToProjectRelationQueryModule,
-        ProgramToProjectRelationListModule,
+        ProgramtoprojectrelationqueryModule,
+        ProgramtoprojectrelationlistModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

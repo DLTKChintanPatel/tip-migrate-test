@@ -1,9 +1,7 @@
-import { RouterModule } from '@angular/router';// // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
-'use strict';
+import { Router, RouterModule } from '@angular/router';// 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -88,8 +86,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.operationFindFormComponent.componentSetter(element);
     }
   
-  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
+        super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService, router);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
@@ -122,7 +120,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
@@ -433,7 +431,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.navigationService.goToState(state, stateParams);
+        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: stateParams });
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -492,7 +490,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]);
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -626,7 +624,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
     // }
 
     // setCurrentOpFilter(flag) {
@@ -697,6 +695,22 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             || lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.rStatus', null) != 'A'
             || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E'
 			|| isObjectNullOrEmpty(this.domain.selectedStep);
+    }
+
+    goToQuery(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]);
+    }
+
+    goToList(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]);
+    }
+
+    goToDetails(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
+    }
+
+    goToApprovals(): void {
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]);
     }
  }
 

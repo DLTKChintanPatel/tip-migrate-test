@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetClassificationQueryService } from './assetClassificationQuery.service';
 import {AssetClassificationDomain} from '../assetClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,8 +28,8 @@ export class AssetClassificationQuery extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetClassificationQueryService: AssetClassificationQueryService, angularDataService: AngularDataService, 
-        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetClassificationQuery", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
+        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetClassificationQuery", angularDataService, navigationService, assetClassificationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = assetClassificationDomain;

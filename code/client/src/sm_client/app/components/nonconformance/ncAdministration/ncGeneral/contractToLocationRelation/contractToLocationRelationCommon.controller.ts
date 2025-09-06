@@ -2,6 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
@@ -19,8 +20,8 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, contractToLocationRelationDomain, tipSharedService);
+        navigationService : NavigationService, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, contractToLocationRelationDomain, tipSharedService, router);
         this.domain = contractToLocationRelationDomain;
         this.contractToLocationRelationService = contractToLocationRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

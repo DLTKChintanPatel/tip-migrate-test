@@ -1,9 +1,8 @@
-// LINT_TAG 8CB86CD16A6B2B039358A1A905746F7A488F424E3E2591E15BC5531BF2586B78
 'use strict';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionByEmployeeService } from './byEmployee.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
+import { Router } from '@angular/router';import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -54,8 +53,8 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionbyEmployeeService: CheckInTransactionByEmployeeService,
-        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("ByEmployee", checkInTransactionService, domain, tipSharedService);
+        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("ByEmployee", checkInTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

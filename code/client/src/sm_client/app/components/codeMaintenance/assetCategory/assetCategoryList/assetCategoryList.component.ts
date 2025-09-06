@@ -5,6 +5,7 @@ import { AssetCategoryListService } from './assetCategoryList.service';
 import {AssetCategoryDomain, AssetCategoryDomainEventTypes} from '../assetCategory.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -29,8 +30,8 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
 
     constructor(assetCategoryListService: AssetCategoryListService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetCategoryList", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryList", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
 
         this.assetCategoryListService = assetCategoryListService;
 

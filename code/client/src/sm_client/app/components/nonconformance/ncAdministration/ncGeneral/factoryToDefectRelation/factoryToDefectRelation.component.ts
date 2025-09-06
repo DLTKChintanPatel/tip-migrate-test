@@ -1,5 +1,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -33,8 +34,8 @@ export class FactoryToDefectRelation extends FactoryToDefectRelationCommonContro
 
     constructor(factoryToDefectRelationService: FactoryToDefectRelationService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("factoryToDefectRelation", factoryToDefectRelationService, angularDataService, messageDialogBoxService, navigationService, factoryToDefectRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToDefectRelation", factoryToDefectRelationService, angularDataService, messageDialogBoxService, navigationService, factoryToDefectRelationDomain, tipSharedService, router);
 
         this.domain = factoryToDefectRelationDomain;
         this.angularDataService = angularDataService;

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -30,11 +29,4 @@ import { FormsModule } from '@angular/forms';
         CmProcessReportType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmProcessReportTypeModule { }
-
-export { CmProcessReportTypeModule };
+export class CmProcessReportTypeModule { }

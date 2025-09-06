@@ -1,5 +1,5 @@
-// LINT_TAG 6E63FF06150429ADFA8A266A1672B5B5E3185A9B66CF7513D8A5B7EFBD1F7285
 'use strict';
+import { Router } from '@angular/router';
 import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
 import { PlanningTypeQueryService } from './planningTypeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
@@ -15,14 +15,14 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { PlanningTypeDomain } from '../planningType.domain';
 import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 @Component({
 	selector: 'planning-type-query',
 	templateUrl: './planningTypeQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],  })
 
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
@@ -33,8 +33,8 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(planningTypeQueryService: PlanningTypeQueryService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
+        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService, router);
         this.planningTypeQueryService = planningTypeQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;

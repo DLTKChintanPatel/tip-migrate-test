@@ -1,12 +1,10 @@
-// LINT_TAG 24ACF5808A4D3D4DD86FA954BBC3C9EC953C89F5404EA01C223AF50DE2EEC40F
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -24,7 +22,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -41,8 +40,8 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super("recordLockFormViewService", angularDataService, navigationService, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("recordLockFormViewService", angularDataService, navigationService, recordLockDomain, tipSharedService, router);
     
         this.recordLockFormViewService = recordLockFormViewService;
         this.angularDataService = angularDataService;

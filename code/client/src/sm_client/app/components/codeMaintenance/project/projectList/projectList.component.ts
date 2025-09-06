@@ -1,9 +1,9 @@
-// LINT_TAG CCE2DFB8ACE27161D92D467062F570206BC7AD2DD69F803F9AE1E356607B7F52
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProjectDomain } from '../project.domain';
@@ -14,7 +14,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
@@ -29,7 +28,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],  })
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;
@@ -45,10 +45,8 @@ import * as lodash from 'lodash';
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;
-    constructor(projectListService: ProjectListService, angularDataService: AngularDataService,
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("projectList", projectListService,angularDataService, messageDialogBoxService,navigationService, projectDomain, tipSharedService);
+    constructor(projectListService: ProjectListService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectList", projectListService,angularDataService, messageDialogBoxService,navigationService, projectDomain, tipSharedService, router);
         this.projectListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER;
         this.projectListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME;
         this.projectListService = projectListService;
@@ -140,7 +138,7 @@ import * as lodash from 'lodash';
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.codemaintenance.project.projectformview");
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

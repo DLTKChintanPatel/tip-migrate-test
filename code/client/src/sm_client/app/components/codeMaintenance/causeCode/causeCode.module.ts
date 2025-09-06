@@ -4,8 +4,8 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { CauseCodeQueryModule } from './causeCodeQuery/causeCodeQuery.module';
-import { CauseCodeListModule } from './causeCodeList/causeCodeList.module';
+import { CausecodequeryModule } from './causeCodeQuery/causeCodeQuery.module';
+import { CausecodelistModule } from './causeCodeList/causeCodeList.module';
 import { CauseCodeFormViewModule } from './causeCodeFormView/causeCodeFormView.module';
 import { CauseCode }  from './causeCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -16,8 +16,8 @@ import { CauseCode }  from './causeCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        CauseCodeQueryModule,
-        CauseCodeListModule,
+        CausecodequeryModule,
+        CausecodelistModule,
         CauseCodeFormViewModule,
         CauseCode
     ],

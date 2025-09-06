@@ -1,4 +1,3 @@
-// LINT_TAG 10B2A7143DC2A859D0682AC78479818B00716C7C976042906F69D87DDB1446C5
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -13,7 +12,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { Router } from '@angular/router';import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -69,8 +68,8 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.programFindFormComponent.componentSetter(element);
     }
     constructor(public outToCustomerService: OutToCustomerService, public checkOutTransactionService: CheckOutTransactionService,
-        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super("OutToCustomer", checkOutTransactionService, domain, tipSharedService);
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("OutToCustomer", checkOutTransactionService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -1,4 +1,3 @@
-// LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -10,7 +9,6 @@ import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -22,6 +20,7 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -57,8 +56,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     lookUpUIElementById: any;
     constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqVoidForm",apqVoidFormService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoidForm", apqVoidFormService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
         this.apqVoidFormService = apqVoidFormService;
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;

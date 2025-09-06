@@ -1,6 +1,4 @@
-// LINT_TAG 77EFC01410040178F119BD25841AE7546A2DAA04D6424B5495586CF365E0ECB9
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -21,7 +19,7 @@ import { WorkOrderTravellerValidationResponseDTO } from 'src/sm_client/app/commo
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
@@ -82,8 +80,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         this.routeCodeFindFormComponent.componentSetter(element);
     }
 
-    constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
-        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.navigationService, null/* no domain */, tipSharedService);
+    constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService, router: Router) {
+        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.navigationService, null/* no domain */, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -189,7 +187,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
         let reportCheckResult: WorkOrderTravellerValidationResponseDTO =  await firstValueFrom(this.tipSharedService.angularDataService.checkForPrintableWOTravelerReports( params ));
         if (reportCheckResult) {
-            // TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            //, TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
             this.printableWorkOrderList = reportCheckResult.approvedWorkOrderList;
             if (reportCheckResult.message) {
                 let warningMessage = this.getVariMessage(reportCheckResult.message);
@@ -219,7 +217,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     downloadReport (): void {
         hideModal('#processReport');
         let downloadParams: DownloadAttachmentHttpParams = {
-            name: 'workOrderTravelerReport',
+    name: 'workOrderTravelerReport',
             method: "PUT",
             fields: this.prepParamsForReport()            
         }

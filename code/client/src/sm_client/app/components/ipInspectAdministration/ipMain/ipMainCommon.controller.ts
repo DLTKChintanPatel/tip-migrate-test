@@ -8,6 +8,7 @@ import { IPWorkOrderSerialListRequestDTO } from "src/sm_client/app/common/datase
 import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { copyProperties } from "src/sm_client/app/utils/objectUtils";
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
 import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";
@@ -16,9 +17,9 @@ export class IpMainCommonController extends BaseComponentController {
 
     scrapStatusBySerial: Map<String, Boolean>;
 
-    constructor(name: string,private ipMainService: IpMainService,public domain: IpMainDomain, tipSharedService) {
+    constructor(name: string, private ipMainService: IpMainService, public domain: IpMainDomain, tipSharedService, router: Router) {
 
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.vari = this.angularDataService.returnLanguage();
     
@@ -54,7 +55,7 @@ export class IpMainCommonController extends BaseComponentController {
     }
 
     navToFormViewTab(): void {
-        this.tipSharedService.navigationService.goToState("app.ipmain.ipmainident");
+        this.router.navigate(["app.ipmain.ipmainident"]);
     }
 
     allowPrevIP() {
@@ -268,15 +269,15 @@ export class IpMainCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("shopfloorexecution.sfeipinspect")) {
-                        this.tipSharedService.navigationService.goToState( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                        this.router.navigate(["app.shopfloorexecution.sfeipinspect.sfeipinspectident"]).then(() => window.location.reload());
                     } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.tipSharedService.navigationService.goToState( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                        this.router.navigate(["app.ipinspect.ipinspectident"]).then(() => window.location.reload());
                     } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipmain")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.tipSharedService.navigationService.goToState( "app.ipmain.ipmainident", {},  { "reload": 'app.ipmain.ipmainident' } );
+                        this.router.navigate(["app.ipmain.ipmainident"]).then(() => window.location.reload());
                     }
                 }
             });

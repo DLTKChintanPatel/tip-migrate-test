@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -96,8 +97,8 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     constructor(queryBuildService: QueryBuildService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
         messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("queryBuild", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+                purchasingDetailService: PurchasingDetailService, router: Router) {
+        super("queryBuild", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.queryBuildService = queryBuildService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;

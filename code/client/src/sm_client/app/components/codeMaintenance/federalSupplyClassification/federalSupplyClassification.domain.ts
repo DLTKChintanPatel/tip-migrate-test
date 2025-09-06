@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
+    userData: FederalSupplyClassificationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -45,16 +45,19 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -120,7 +123,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -160,6 +163,11 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            fedSupplyClass: "",
+            fedSupplyClassDesc: ""
+        };
+        this.userData = {
             active: true,
             fedSupplyClass: "",
             fedSupplyClassDesc: ""

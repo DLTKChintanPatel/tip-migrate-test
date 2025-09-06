@@ -1,11 +1,11 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterAlternatePartsService} from "./itemMasterAlternateParts.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {GetAlternatePartListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAlternatePartListRequestDTO.model";
 import {GAltItem} from "src/sm_client/app/common/dataservice/domain/gAltItem.model";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -24,7 +24,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -45,8 +46,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
 
     @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
 
-    constructor(itemMasterAlternatePartsService: ItemMasterAlternatePartsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterAlternateParts", itemMasterDomain, tipSharedService);
+    constructor(itemMasterAlternatePartsService: ItemMasterAlternatePartsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterAlternateParts", itemMasterDomain, tipSharedService, router);
         this.itemMasterAlternatePartsService = itemMasterAlternatePartsService;
         this.domain = itemMasterDomain;
     }

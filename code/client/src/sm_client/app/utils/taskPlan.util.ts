@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -15,7 +14,7 @@ export default class TaskPlanUtil {
         let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
         gridConfig.columns = params.columns;
         gridConfig.editing = {
-            mode: "cell",
+    mode: "cell",
             allowUpdating: params.gridCanEdit,
         };
         gridConfig.selection = {
@@ -117,7 +116,7 @@ export default class TaskPlanUtil {
         return !allOpen;
     }
 
-    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
+    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
         let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;

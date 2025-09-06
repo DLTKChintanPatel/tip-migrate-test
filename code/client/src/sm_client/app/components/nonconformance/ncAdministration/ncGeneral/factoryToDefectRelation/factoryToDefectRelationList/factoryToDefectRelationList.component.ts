@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryToDefectRelationListService } from './factoryToDefectRelationList.service';
@@ -32,9 +33,9 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
 
     constructor(factoryToDefectRelationListService: FactoryToDefectRelationListService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService, router: Router) {
         super("factoryToDefectRelationList", factoryToDefectRelationService, angularDataService, messageDialogBoxService,
-            navigationService, factoryToDefectRelationDomain, tipSharedService);
+            navigationService, factoryToDefectRelationDomain, tipSharedService, router);
 
         this.factoryToDefectRelationListService = factoryToDefectRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

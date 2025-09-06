@@ -12,6 +12,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'disposition-code-list',
 	templateUrl: './dispositionCodeList.html',
@@ -28,8 +29,8 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
 
     constructor(dispositionCodeListService: DispositionCodeListService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
 
         this.dispositionCodeListService = dispositionCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_DISPOSITION_CODE_GRID_CONTAINER;

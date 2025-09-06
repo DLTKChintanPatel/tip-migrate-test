@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -16,6 +15,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/GKeyword.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'key-word-list',
 	templateUrl: './keyWordList.html',
@@ -32,8 +32,8 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
 
     constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService, router);
 
         this.keyWordListService = keyWordListService;
 

@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,7 +7,7 @@ import { ViewConsumableTransactionsListService } from './viewConsumableTransacti
 import {ViewConsumableTransactionsDomain, ViewConsumableTransactionsDomainEventTypes} from '../viewConsumableTransactions.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -34,8 +33,8 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
 
     constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsList", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewConsumableTransactionsList", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService, router);
 
         this.viewConsumableTransactionsListService = viewConsumableTransactionsListService;
 

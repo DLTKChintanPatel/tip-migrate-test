@@ -1,12 +1,11 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UIRouterModule with Angular Router  
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
@@ -16,7 +15,6 @@ import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/fin
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { WorkOrderTraveller } from "./workOrderTraveller.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: Duplicate import removed
@@ -35,14 +33,11 @@ import { WorkOrderTraveller } from "./workOrderTraveller.component";
         DxTemplateModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        WorkOrderTraveller
-    ],
-    exports: [
-        WorkOrderTraveller
-    ],
+        RouterModule.forChild([
+  {
+   path: '',
+  }
+])],
+    exports: [],
 })
-
-class WorkOrderTravellerModule {  }
-
-export { WorkOrderTravellerModule };
+export class WorkordertravellerModule {}

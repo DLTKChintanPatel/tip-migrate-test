@@ -1,8 +1,6 @@
-// // LINT_TAG 3CAC0B4E628B39194040399B04A971815D4E001AAD5FD7872B8574809B1C2405
-// 'use strict';
+// // 'use strict';
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -11,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
-import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,8 +24,11 @@ import { DispositionCodeFindFormModule } from 'src/sm_client/app/components/comm
         TipAttributeDirectivesModule,
         DispositionCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AcSecurityGroupCmTypeRelComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 

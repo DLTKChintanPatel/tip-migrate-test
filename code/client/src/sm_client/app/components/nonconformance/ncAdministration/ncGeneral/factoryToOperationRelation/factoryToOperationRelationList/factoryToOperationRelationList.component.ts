@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -7,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { FactoryToOperationRelationListService } from './factoryToOperationRelationList.service';
 import {FactoryToOperationRelationDomain, FactoryToOperationRelationDomainEventTypes} from '../factoryToOperationRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -31,8 +30,8 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
 
     constructor(factoryToOperationRelationListService: FactoryToOperationRelationListService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationList", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToOperationRelationList", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService, router);
 
         this.factoryToOperationRelationListService = factoryToOperationRelationListService;
 

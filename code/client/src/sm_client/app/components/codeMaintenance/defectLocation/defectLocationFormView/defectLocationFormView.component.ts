@@ -1,12 +1,11 @@
-// LINT_TAG 90C0EA08A700B0DF4ACBD5748CCBD34CF32CD66D6D509FA13E01FA63FE974659
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -35,9 +34,9 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("defectLocationFormView", angularDataService, navigationService, defectLocationDomain, tipSharedService);
+        super("defectLocationFormView", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;

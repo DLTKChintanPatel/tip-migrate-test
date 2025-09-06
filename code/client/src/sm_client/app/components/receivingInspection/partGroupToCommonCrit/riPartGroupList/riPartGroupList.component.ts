@@ -1,9 +1,8 @@
-// LINT_TAG CD7194E0B4A1C67BB1EA8A7BAB96EAB385DCBBAD16B1F3DA0465A8495B4CA07B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -22,7 +21,8 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -37,8 +37,8 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     riPartGroupListGridConfig: TipGridConfig<any>;
     riPartGroupGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('riPartGroupList', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, riPartGroupToCommonRelationDomain, tipSharedService);
+    constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('riPartGroupList', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, riPartGroupToCommonRelationDomain, tipSharedService, router);
         super.activate();
         this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupListService = riPartGroupListService;
@@ -126,7 +126,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     }
 
     changeState() {
-        this.navigationService.goToState('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit');
+        this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit')]);
     }
 
     updateHeaderInfo(data) {

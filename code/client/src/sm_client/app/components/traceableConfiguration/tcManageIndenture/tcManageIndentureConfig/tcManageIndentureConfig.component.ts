@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -50,8 +51,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     @ViewChild("serialAssignAttachment") serialAssignAttachment: TipAttachmentBarComponent;
 
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.domain = traceableConfigurationDomain;

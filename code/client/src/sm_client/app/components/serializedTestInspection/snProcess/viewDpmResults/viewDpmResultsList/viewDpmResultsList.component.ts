@@ -1,9 +1,8 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ViewDpmResultsListService } from './viewDpmResultsList.service';
+import { Router } from '@angular/router';import { ViewDpmResultsListService } from './viewDpmResultsList.service';
 import {ViewDpmResultsDomain, ViewDpmResultsDomainEventTypes} from '../viewDpmResults.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -28,8 +27,8 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(viewDpmResultsListService: ViewDpmResultsListService, 
-            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsList", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService);
+            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResultsList", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
 
         this.viewDpmResultsListService = viewDpmResultsListService;
 

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,7 +11,6 @@ import {ApqProcessReportTypeDomain} from './apqProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ApqProcessReportTypeCommonController} from "./apqProcessReportTypeCommon.controller";
 import {ApqProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportDeleteRequestDTO.model";
 import {ApqProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportUpdateSaveRequestDTO.model";
@@ -37,8 +36,8 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
     constructor(apqProcessReportTypeService: ApqProcessReportTypeService, angularDataService: AngularDataService,
         apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqProcessReportType", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqProcessReportType", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = apqProcessReportTypeDomain;
         this.angularDataService = angularDataService;

@@ -1,6 +1,6 @@
-// LINT_TAG 4563001D9A1687B6A01626AD334C3AD24447A6D791D8FEBF426B80BC5A70D01E
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
 import { LetterDistributionDomain, LetterDistributionDomainEventTypes, LetterDistributionGridDataType } from '../letterDistribution.domain';
@@ -24,8 +24,8 @@ export class LetterDistributionListComponent extends LetterDistributionCommonCon
     gridInfo: CodeMaintenanceGridInfo<LetterDistributionGridDataType> = {};
     letterDistributionListService: LetterDistributionListService;
     
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionListService: LetterDistributionListService, tipSharedService: TipSharedService) {
-        super("letterdistributionlist", letterDistributionDomain, letterDistributionService, tipSharedService);
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionListService: LetterDistributionListService, tipSharedService: TipSharedService, router: Router) {
+        super("letterdistributionlist", letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionListService = letterDistributionListService
     }
 

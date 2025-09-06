@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -8,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { ModuleAccessGuard } from '../../../../../services/module-access.guard';
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DefectLocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module";
@@ -25,7 +24,7 @@ import { SupplierFindFormModule } from "src/sm_client/app/components/common/find
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
-import { NcReportsHistory } from "./ncReportsHistory.component";
+import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -53,10 +52,11 @@ import { NcReportsHistory } from "./ncReportsHistory.component";
         LoginIdFindFormModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        NcReportsHistory
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class NcReportsHistoryModule { }
-
-export { NcReportsHistoryModule };
+export class NcreportshistoryModule {}

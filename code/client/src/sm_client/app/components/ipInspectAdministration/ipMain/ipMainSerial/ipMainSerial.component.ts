@@ -3,13 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { Router } from '@angular/router';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -62,9 +61,9 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     @ViewChild(TipTwoPaneFormComponent) twoPanForm: TipTwoPaneFormComponent;
 
     constructor(private ipMainSerialService: IpMainSerialService,public domain: IpMainDomain, tipSharedService: TipSharedService
-        , ipMainService: IpMainService) {
+        , ipMainService: IpMainService, router: Router) {
 
-        super('ipMainSerial', ipMainService, domain, tipSharedService);
+        super('ipMainSerial', ipMainService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

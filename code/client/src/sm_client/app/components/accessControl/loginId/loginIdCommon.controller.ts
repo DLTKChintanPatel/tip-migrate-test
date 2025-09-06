@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { PersonnelIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,7 +10,6 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
@@ -29,8 +29,8 @@ export class LoginIdCommonController extends BaseComponentController {
     personnelIdRecord: PersonnelIdResponseDTOMod;
     modifyPassModalPassFieldChanged: boolean;
 
-    constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.isScreenReadOnly = false;
         this.domain.allAttachmentBarComponents = [];
@@ -254,7 +254,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid.loginiddetails");
+        this.router.navigate(["app.accesscontrol.loginid.loginiddetails"]);
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
@@ -317,7 +317,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid.loginiddetails");
+                this.router.navigate(["app.accesscontrol.loginid.loginiddetails"]);
             }
         });
     }
@@ -508,7 +508,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid." + erroneousTab);
+                        this.router.navigate([this.navigationService.getRouteForState("app.accesscontrol.loginid." + erroneousTab)]);
                     }
                 } else {
                     if (data.acIds) {
@@ -651,7 +651,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.tipSharedService.navigationService.goToState('app.accesscontrol.loginid.loginidlist');
+                    this.router.navigate(['app.accesscontrol.loginid.loginidlist']);
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1100,7 +1100,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                     } 
                 }

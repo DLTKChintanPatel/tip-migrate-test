@@ -1,11 +1,8 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
-import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.module";
 import { LoggedInUsersModule } from "./acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
-
 
 import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.module";
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
@@ -13,8 +10,8 @@ import { LoginIdModule } from "./loginId/loginId.module";
 
 import { RouterModule } from "@angular/router";
 import { GlobalProductParametersModule } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
-import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
-import { AccessControlComponent } from "./accessControl.component";
+import { ServerlogmaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
+import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.module";
 @NgModule({
     imports: [
     CommonModule,
@@ -23,10 +20,14 @@ import { AccessControlComponent } from "./accessControl.component";
     AcSecurityGroupModule,
     GlobalProductParametersModule,
     ImportExportBuSettingsModule,
-    ServerLogMaintenanceModule,
+    ServerlogmaintenanceModule,
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([])
-    // AccessControlComponent removed - standalone components don't need wrapper modules
+    RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+])
 ],
 })
 

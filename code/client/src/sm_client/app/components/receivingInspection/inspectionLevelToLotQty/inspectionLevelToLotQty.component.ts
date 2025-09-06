@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "./inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
 import { InspectionLevelToLotQtyService } from "./inspectionLevelToLotQty.service";
@@ -26,8 +25,8 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
     vari: any[];
 
     constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("inspectionLevelToLotQty", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionLevelToLotQty", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService, router);
         
         this.inspectionLevelToLotQtyService = inspectionLevelToLotQtyService;
         this.angularDataService = angularDataService;

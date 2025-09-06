@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +6,6 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
@@ -34,9 +33,9 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     screenIsViewOnly: boolean;
 
     constructor(private businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
-        public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+        public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
             super("businessUnitDpmResults", tipSharedService.angularDataService, tipSharedService.navigationService, domain, 
-            tipSharedService);
+            tipSharedService, router);
         }
 
     ngOnInit(): void {

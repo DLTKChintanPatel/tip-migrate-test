@@ -1,13 +1,13 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -114,9 +114,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 
-    constructor(navigationService : NavigationService, tipSharedService: TipSharedService,
-            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router) {
+        super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
 
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -377,7 +376,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 return false;
             } else {
                 this.setupWO = data.woSetup;
@@ -488,7 +487,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.defaultQueryWO = {};
                 this.defaultQueryWOId = null;

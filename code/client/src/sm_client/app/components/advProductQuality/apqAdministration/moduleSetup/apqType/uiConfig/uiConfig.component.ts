@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -25,8 +25,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeUiConfig", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+            navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeUiConfig", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

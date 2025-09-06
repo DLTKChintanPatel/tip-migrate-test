@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +14,8 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{

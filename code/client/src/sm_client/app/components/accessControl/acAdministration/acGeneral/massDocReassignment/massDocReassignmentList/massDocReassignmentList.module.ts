@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -11,7 +10,4 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { MassDocReassignmentList } from './massDocReassignmentList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
-
-
-
 

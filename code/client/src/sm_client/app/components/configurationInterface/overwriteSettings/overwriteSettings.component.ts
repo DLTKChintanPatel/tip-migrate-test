@@ -7,7 +7,7 @@ import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfo
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
 import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
@@ -21,7 +21,8 @@ import { overwriteSettingsService } from "./overwriteSettings.service";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -32,8 +33,8 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     queryData: AgentInfoDTO;
 
     constructor(private overwriteSettingsService: overwriteSettingsService ,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("overwriteSettings",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("overwriteSettings",configurationInterfaceService,  domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

@@ -1,7 +1,6 @@
-// LINT_TAG 793990A1C1AB1BCE8E8453B13825F69283E04371D9ABDF2898D0524427C69D5B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -95,8 +94,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelFormView', internalcustserialnumreldomain, tipSharedService);
+    constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super('internalCustSerialNumRelFormView', internalcustserialnumreldomain, tipSharedService, router);
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelFormViewService = internalCustSerialNumRelFormViewService;
     }

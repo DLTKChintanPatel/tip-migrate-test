@@ -1,6 +1,4 @@
-// LINT_TAG C737BA7431D63B89DD93F8981E1FD1876B58535A697306CC4CA997EE14E861A0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,6 +13,7 @@ import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
 import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'factory-code-form-view',
@@ -37,8 +36,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     warningMessOkClickAction: any;
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super("factoryCodeFormViewService", angularDataService, navigationService, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("factoryCodeFormViewService", angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
     
         this.factoryCodeFormViewService = factoryCodeFormViewService;
         this.angularDataService = angularDataService;

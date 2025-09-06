@@ -1,6 +1,6 @@
-// LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -35,8 +35,8 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
     dataChanged: boolean;
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;

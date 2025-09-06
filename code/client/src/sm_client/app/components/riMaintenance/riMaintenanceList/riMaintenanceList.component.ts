@@ -1,9 +1,8 @@
-// LINT_TAG 951031106FA66DF2C6F2C6F66B4FD88EA4BAE2EF60EC27237DE2E2052E97E2E5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -49,9 +48,8 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     doubleClickDelay: boolean;
     suppressSelectionEvent = false;
 
-    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
-        public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService) {
-		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
+    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService, protected router: Router) {
+		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -234,7 +232,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.navigationService.goToState("app.rimaintenance.rimaintenanceidentification");
+                        this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]);
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

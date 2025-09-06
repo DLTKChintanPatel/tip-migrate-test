@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,8 +27,8 @@ export class SnParamsTestInspection extends SnParamsCommonController implements 
     alreadySelectedTemplateDescription: string;
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsTestInspectionService: SnParamsTestInspectionService, snParamsService: SnParamsService) {
-        super("snParamsTestInspection", domain, tipSharedService, snParamsService);
+        private snParamsTestInspectionService: SnParamsTestInspectionService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsTestInspection", domain, tipSharedService, snParamsService, router);
         
     }
     ngOnInit(): void {

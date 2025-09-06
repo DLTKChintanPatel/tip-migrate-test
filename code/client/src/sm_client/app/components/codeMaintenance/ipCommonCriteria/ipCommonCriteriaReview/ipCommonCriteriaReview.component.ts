@@ -14,6 +14,7 @@ import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ip-common-criteria-review',
@@ -21,7 +22,8 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule
     ]
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
@@ -39,8 +41,8 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, angularDataService: AngularDataService, navigationService:
-        NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaReview",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
+        NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaReview",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router);
 
         this.ipCommonCriteriaReviewService = ipCommonCriteriaReviewService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;

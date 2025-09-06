@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ExportLicenseQueryService } from './exportLicenseQuery.service';
 import {ExportLicenseDomain} from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -39,8 +39,8 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     siteCodeList: string[];
 
-    constructor(private exportLicenseQueryService: ExportLicenseQueryService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
-        super("exportLicenseQuery", exportLicenseDomain, tipSharedService, exportLicenseQueryService);
+    constructor(private exportLicenseQueryService: ExportLicenseQueryService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseQuery", exportLicenseDomain, tipSharedService, exportLicenseQueryService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

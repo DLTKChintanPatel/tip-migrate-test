@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ViewChild, OnInit, OnDestroy } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
@@ -44,8 +44,8 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
     @ViewChild("certificationReportTextContainer") ertificationReportHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeHistoryService: GtTypeHistoryService, gtTypeService: GtTypeService) {
-		super("gtTypeHistory", domain, tipSharedService, gtTypeService);
+        private gtTypeHistoryService: GtTypeHistoryService, gtTypeService: GtTypeService, router: Router) {
+		super("gtTypeHistory", domain, tipSharedService, gtTypeService, router);
         this.certificationReportForType = "";
     }
 	ngOnInit(): void {

@@ -57,5 +57,4 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     ],
 })
 
-class FailureModeEffectsModule {};
-export { FailureModeEffectsModule };
+export class FailureModeEffectsModule {}

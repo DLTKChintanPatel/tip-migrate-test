@@ -1,7 +1,5 @@
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -9,10 +7,9 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { Activation } from './activation.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-// import { RouterModule } from './activation.component';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
     imports: [
@@ -21,10 +18,11 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        Activation
+        RouterModule.forChild([
+            {
+                path: '',
+            }
+        ]),
     ],
 })
-class ActivationModule { }
-
-export { ActivationModule };
+export class ActivationModule { }

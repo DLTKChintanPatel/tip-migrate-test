@@ -1,10 +1,9 @@
-// LINT_TAG 51F18EF5D640F4553E943F1F3664929A7275E22F4F6B620B1AB7C767964D8AAC
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {FactoryToDispositionRelationService} from './factoryToDispositionRelation.svc';
+import { Router } from '@angular/router';import {FactoryToDispositionRelationService} from './factoryToDispositionRelation.svc';
 import {FactoryToDispositionRelationDomain} from './factoryToDispositionRelation.domain';
 import { FactoryToDispositionRelationCommonController } from './factoryToDispositionRelationCommon.controller';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
@@ -28,8 +27,8 @@ export class FactoryToDispositionRelation extends FactoryToDispositionRelationCo
     domain: FactoryToDispositionRelationDomain;
     factoryToDispositionRelationService: FactoryToDispositionRelationService;
 
-    constructor(factoryToDispositionRelationService: FactoryToDispositionRelationService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, tipSharedService: TipSharedService) {
-        super('factoryToDispositionRelation', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
+    constructor(factoryToDispositionRelationService: FactoryToDispositionRelationService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('factoryToDispositionRelation', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService, router);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationService = factoryToDispositionRelationService;
     }

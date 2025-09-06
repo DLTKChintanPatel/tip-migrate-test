@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,8 +11,8 @@ export class TaskCodeCommonController extends BaseComponentController {
 
     domain: TaskCodeDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, taskCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, taskCodeDomain, tipSharedService, router);
         this.domain = taskCodeDomain;
     }
 
@@ -67,15 +68,15 @@ export class TaskCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodelist');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodequery');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodeformview');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodeformview']);
     }
 
 }

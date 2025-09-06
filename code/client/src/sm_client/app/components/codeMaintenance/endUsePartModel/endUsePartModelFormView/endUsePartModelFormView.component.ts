@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -13,6 +12,7 @@ import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils'
@@ -46,8 +46,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     memoLoading: boolean;
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("endUsePartModelFormView", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelFormView", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;

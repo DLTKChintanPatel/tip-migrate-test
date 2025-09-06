@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -29,8 +29,8 @@ export class SnParamsOperationRoutes extends SnParamsCommonController implements
     }
 
    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-    private snParamsOperationRoutesService: SnParamsOperationRoutesService, snParamsService: SnParamsService) {
-        super("snParamsOperationRoutesModule", domain, tipSharedService, snParamsService);
+    private snParamsOperationRoutesService: SnParamsOperationRoutesService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsOperationRoutesModule", domain, tipSharedService, snParamsService, router);
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE

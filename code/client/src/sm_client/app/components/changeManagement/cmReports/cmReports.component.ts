@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,8 +23,8 @@ import { CmReportsService } from "./cmReports.service";
 export class CmReports extends CmReportsCommonController implements OnInit, OnDestroy{
     domain: CmReportsDomain;
     constructor(cmReportsService: CmReportsService, cmReportsDomain: CmReportsDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmReports", cmReportsService, navigationService, cmReportsDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmReports", cmReportsService, navigationService, cmReportsDomain, tipSharedService, router);
 
         this.domain = cmReportsDomain;
     }

@@ -1,4 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -28,8 +29,8 @@ export class SpcParametersControl extends SpcParametersCommonController implemen
         this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super("spcParametersControl", spcParametersDomain, tipSharedService);
+    constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("spcParametersControl", spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
     }
 

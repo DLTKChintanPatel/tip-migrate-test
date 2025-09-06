@@ -3,6 +3,7 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApqReportsDomain } from "./apqReports.domain";
@@ -12,8 +13,8 @@ import { ApqReportsService } from "./apqReports.service";
 
 export class ApqReportsCommonController extends BaseComponentController {
     domain: ApqReportsDomain;
-    constructor(name: string, private apqReportsService: ApqReportsService, navigationService: NavigationService, apqReportsDomain: ApqReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, apqReportsDomain, tipSharedService);
+    constructor(name: string, private apqReportsService: ApqReportsService, navigationService: NavigationService, apqReportsDomain: ApqReportsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, apqReportsDomain, tipSharedService, router);
 
         this.domain = apqReportsDomain;
     }

@@ -1,7 +1,7 @@
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { Router } from '@angular/router';import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
@@ -24,8 +24,8 @@ export class TraceableBOMCommonController extends BaseComponentController {
     isScreenReadOnly: boolean;
     placeholderLowerPk: number = -1;
     
-    constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.traceableBOMService = traceableBomService;
         this.domain = domain;

@@ -1,9 +1,8 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProjectToNcrApprovalRelationListService } from './projectToNcrApprovalRelationList.service';
+import { Router } from '@angular/router';import { ProjectToNcrApprovalRelationListService } from './projectToNcrApprovalRelationList.service';
 import {ProjectToNcrApprovalRelationDomain, ProjectToNcrApprovalRelationDomainEventTypes} from '../projectToNcrApprovalRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -28,8 +27,8 @@ export class ProjectToNcrApprovalRelationList extends BaseComponentController im
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService, 
-            projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService);
+            projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("projectToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService, router);
 
         this.projectToNcrApprovalRelationListService = projectToNcrApprovalRelationListService;
 

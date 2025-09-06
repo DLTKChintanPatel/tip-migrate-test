@@ -1,4 +1,5 @@
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,9 +20,9 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 })
 export class SfeTestInspectComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy {
         constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService ) {
+            tipSharedService: TipSharedService, router: Router ) {
 
-        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
+        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
 
     ngOnInit(): void {

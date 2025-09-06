@@ -2,8 +2,8 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
@@ -40,9 +40,8 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
     subscriptionIdentifierGenericName: string;
     subscriptionIdentifierListData: GSubscriptionIdent [];
 
-    constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierList', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
+    constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('subscriptionIdentifierList', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService, router);
         this.subscriptionIdentifierListService = subscriptionIdentifierListService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
@@ -134,7 +133,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

@@ -1,9 +1,9 @@
-// LINT_TAG C80852FC967359A08749C38B8B614BD8CBBF183C75133EBE19A573F11E744008
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,13 +18,12 @@ import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.se
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],})
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
-        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeQuery", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService);
+    constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningApprovalTypeQuery", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService, router);
 
         this.domain.setQueryModeBtnState();
     }
@@ -79,7 +78,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
 
                     //Move to list
                     this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
-                    this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypelist')]);
                 }
             });
     }

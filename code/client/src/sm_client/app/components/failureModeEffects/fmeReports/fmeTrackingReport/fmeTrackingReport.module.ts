@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
@@ -20,7 +19,6 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { FmeTrackingReport }  from './fmeTrackingReport.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -31,7 +29,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         TipDateFieldModule,
         TipDownloadFileModule,
         TipAttributeDirectivesModule,
@@ -48,10 +45,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProductGroupFindFormModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeTrackingReport
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeTrackingReportModule { }
-
-export { FmeTrackingReportModule };
+export class FmetrackingreportModule {}

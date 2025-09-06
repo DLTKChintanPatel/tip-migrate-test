@@ -1,6 +1,6 @@
-// LINT_TAG B52B7CFFF7DD06FBAF3553A0CC9022C3E29FBCD6A1BE9D0A12F22414D8DAE364
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,13 +18,14 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],    
 })
 export class ChForceCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(public chForceCodeUsageService: ChForceCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chForceCodeUsage", domain, tipSharedService);
+    constructor(public chForceCodeUsageService: ChForceCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chForceCodeUsage", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

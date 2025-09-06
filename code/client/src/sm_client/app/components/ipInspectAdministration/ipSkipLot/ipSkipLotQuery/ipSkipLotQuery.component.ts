@@ -1,6 +1,6 @@
-// LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
+        TipDateFieldModule,
+        DxCheckBoxModule,        FormsModule
     ],    
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
@@ -51,8 +52,8 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
-        super("ipSkipLotQuery", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("ipSkipLotQuery", ipSkipLotDomain, tipSharedService, router);
         this.domain = ipSkipLotDomain;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
         this.angularDataService = tipSharedService.angularDataService;

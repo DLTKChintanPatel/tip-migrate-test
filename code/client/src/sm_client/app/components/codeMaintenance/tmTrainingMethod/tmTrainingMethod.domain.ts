@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     originalGridData: (TmTrainingMethod) [];
     newRecord: boolean;
     queryData: QueryType; //Add properties, or create a separate type for queryData
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +39,20 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -116,7 +120,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit
@@ -157,6 +161,10 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };

@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,6 @@ import BaseComponentController from "../../baseComponent.controller";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GenericApprovalService } from "./genericApproval.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -41,7 +41,9 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ]
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
@@ -100,8 +102,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
 
-    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService) {
-        super("gaApprovals", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router) {
+        super("gaApprovals", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

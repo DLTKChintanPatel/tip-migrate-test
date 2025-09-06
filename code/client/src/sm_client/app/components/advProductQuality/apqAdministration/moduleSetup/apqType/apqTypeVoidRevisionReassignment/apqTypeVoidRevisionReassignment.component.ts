@@ -1,10 +1,10 @@
-// LINT_TAG 746DE9B7F96386888D0190C95BB44D8C01E604A5249C9CC58F1B39600114B634
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeVoidRevisionReassignmentService } from './apqTypeVoidRevisionReassignment.service';
@@ -27,8 +27,8 @@ export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController imp
     domain: ApqTypeDomain;
 
     constructor(apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeVoidRevisionReassignment", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeVoidRevisionReassignment", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqTypeVoidRevisionReassignmentService = apqTypeVoidRevisionReassignmentService;
         this.domain = apqTypeDomain;
         

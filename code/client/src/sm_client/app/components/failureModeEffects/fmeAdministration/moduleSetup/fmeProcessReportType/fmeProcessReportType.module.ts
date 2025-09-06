@@ -5,8 +5,8 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 
 import { FmeProcessReportTypeIntroductionModule } from './fmeProcessReportTypeIntroduction/fmeProcessReportTypeIntroduction.module';
-import { FmeProcessReportTypeListModule } from './fmeProcessReportTypeList/fmeProcessReportTypeList.module';
-import { FmeProcessReportTypeGeneralModule } from './fmeProcessReportTypeGeneral/fmeProcessReportTypeGeneral.module';
+import { FmeprocessreporttypelistModule } from './fmeProcessReportTypeList/fmeProcessReportTypeList.module';
+import { FmeprocessreporttypegeneralModule } from './fmeProcessReportTypeGeneral/fmeProcessReportTypeGeneral.module';
 import { FmeProcessReportType }  from './fmeProcessReportType.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -21,8 +21,8 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeProcessReportTypeIntroductionModule,
-        FmeProcessReportTypeListModule,
-        FmeProcessReportTypeGeneralModule,
+        FmeprocessreporttypelistModule,
+        FmeprocessreporttypegeneralModule,
         FmeProcessReportTypeBodyAndClosingModule,
         FmeProcessReportType
     ],

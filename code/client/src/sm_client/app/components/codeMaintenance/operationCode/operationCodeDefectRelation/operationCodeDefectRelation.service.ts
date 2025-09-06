@@ -1,7 +1,5 @@
-// LINT_TAG D925C68D7187CE7F90D75FE3C2F7F73DCEBF9D50F8114B7574C52522F7A433C4
 'use strict';
 import { Injectable } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { OperationSkillAndDefectRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillAndDefectRelationRequestDTO.model';

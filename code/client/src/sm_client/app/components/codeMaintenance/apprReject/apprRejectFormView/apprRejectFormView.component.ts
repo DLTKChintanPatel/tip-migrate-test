@@ -1,6 +1,4 @@
-// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,6 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash'
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
 
@@ -32,8 +31,8 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     record: GApprReject;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('apprRejectFormView', angularDataService, navigationService, apprRejectDomain, tipSharedService);
+    constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectFormView', angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;

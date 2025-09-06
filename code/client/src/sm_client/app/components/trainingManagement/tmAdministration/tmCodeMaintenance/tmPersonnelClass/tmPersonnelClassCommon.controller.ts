@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -6,7 +7,6 @@ import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmPersonnelClassCommonController extends BaseComponentController {
@@ -14,8 +14,8 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     tmPersonnelClassService: any;
     domain: TmPersonnelClassDomain;
  
-    constructor(name: string,tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelClassDomain, tipSharedService);
+    constructor(name: string, tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.domain = tmPersonnelClassDomain;
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -41,15 +41,15 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview']);
     }
 
     saveData(record) {

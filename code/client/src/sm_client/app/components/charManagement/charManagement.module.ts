@@ -1,12 +1,11 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { CharManagementQueryModule } from './charManagementQuery/charManagementQuery.module';
+import { CharmanagementqueryModule } from './charManagementQuery/charManagementQuery.module';
 import { CharManagementListModule } from './charManagementList/charManagementList.module';
 import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
 import { CharManagement }  from './charManagement.component';
@@ -38,7 +37,7 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
         PoNumberFindFormModule,
         SupplierFindFormModule,
         ManufacturerFindFormModule,
-        CharManagementQueryModule,
+        CharmanagementqueryModule,
         CharManagementListModule,
         CharManagementFormViewModule,
         GenericCodeMaintenanceModule,

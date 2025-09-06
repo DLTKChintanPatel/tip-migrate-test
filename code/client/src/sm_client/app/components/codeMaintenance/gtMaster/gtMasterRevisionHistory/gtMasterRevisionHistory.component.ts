@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
@@ -23,7 +23,8 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -40,8 +41,8 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterRevisionHistory", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain, router: Router) {
+        super("gtMasterRevisionHistory", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {

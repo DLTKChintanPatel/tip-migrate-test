@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,10 +30,8 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService,
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("endUsePartModel", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+    constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModel", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         this.domain = endUsePartModelDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -170,7 +169,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             }
         });

@@ -1,10 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -20,16 +20,16 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("endUsePartModelQuery", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+    constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelQuery", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.endusepartmodel")) {
@@ -71,7 +71,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             });
     }

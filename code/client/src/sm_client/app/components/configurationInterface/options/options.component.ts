@@ -10,7 +10,7 @@ import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/datas
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitDTOExt } from "../../accessControl/businessUnitSetup/businessUnitSetup.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -28,7 +28,8 @@ import { OptionsService } from "./options.service";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -69,8 +70,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     constructor(private optionsService: OptionsService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("options",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("options",configurationInterfaceService,  domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -250,7 +251,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             return this.saveVendor();
         }
    
-        let agentOptionsString = this.userData.interfaceOptionsString;
+        let agentOptionsString = this.userData.interfaceOptions;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
@@ -311,9 +312,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                     this.outboundAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.outboundOptionsDataKey]);
 
                     this.domain.originalGridData.forEach((agent)=> {
-                        if (agent.interfaceOptionsPk == this.userData.interfaceOptionsPk) {
+                        if (agent.interfaceOptions == this.userData.interfaceOptions) {
                             agent.interfaceOptions = this.userData.interfaceOptions;
-                            agent.interfaceOptionsString = this.userData.interfaceOptionsString;
+                            agent.interfaceOptions = this.userData.interfaceOptions;
                         }
                     });
 

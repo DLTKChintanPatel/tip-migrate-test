@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -14,7 +13,4 @@ import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/c
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
-
-
-
 

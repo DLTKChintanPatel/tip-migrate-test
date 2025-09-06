@@ -23,6 +23,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmActionHistoryService } from "./cmActionHistory.svc";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'cm-action-history',
@@ -57,8 +58,9 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
     constructor(public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: ChangeManagementService,
-        private cmActionHistoryService: CmActionHistoryService) {
-        super( 'cmActionHistory', domain, tipSharedService, notificationService, advProductQualityService);
+        private cmActionHistoryService: CmActionHistoryService,
+        router: Router) {
+        super( 'cmActionHistory', domain, tipSharedService, notificationService, advProductQualityService, router);
         this.cmActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_ACTION_HISTORY_GRID_CONTAINER;
         this.cmActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_ACTION_HISTORY_GENERIC_NAME;
         this.cmActionHistoryData = [];

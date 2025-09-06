@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
@@ -39,11 +39,11 @@ import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAudit
 import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
-import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
+import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
-import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
-import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
+import { FirstpassyieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
+import { IpfaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
@@ -55,7 +55,7 @@ import { ComplaintHandlingModule } from "./complaintHandling/complaintHandling.m
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
-import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
+import { CanotificationtemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
@@ -67,7 +67,7 @@ import { TemperatureControllerMaterialModule } from "./temperatureControlledMate
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
 import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
-import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
+import { TcsessionvariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
@@ -87,7 +87,7 @@ import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/ri
 import { IpTypeParamsModule } from "./ipInspectAdministration/ipTypeParams/ipTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
-import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
+import { WorkordertravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
 import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.module";
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.module";
@@ -135,7 +135,7 @@ import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
-import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { IplotcertificationletterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
@@ -166,7 +166,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
@@ -208,10 +208,10 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     DmCategoryModule,
     ApqTypeModule,
     CorrectiveActionModule,
-    CaReportsActionPendingModule,
+    CareportsactionpendingModule,
     TrainingManagementModule,
-    FirstPassYieldModule,
-    IpFaiModule,
+    FirstpassyieldModule,
+    IpfaiModule,
     AmSpecificCriteriaModule,
     AmCommonCriteriaModule,
     FmeProcessReportTypeModule,
@@ -223,7 +223,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
-    CaNotificationTemplateModule,
+    CanotificationtemplateModule,
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
     DmTaskPlanTemplateModule,
@@ -234,7 +234,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     DocumentManagementModule,
     ErrorModule,
     NcTaskPlanTemplateModule,
-    TcSessionVariablesModule,
+    TcsessionvariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
     RepairOrderModule,
@@ -249,7 +249,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     IpCommonCriteriaModule,
     IpDefaultCriteriaModule,
     IpGlobalParamsModule,
-    WorkOrderTravellerModule,
+    WorkordertravellerModule,
     IpSkipLotModule,
     ProcedureToCommonRelationModule,
     RiDefaultCriteriaModule,
@@ -298,7 +298,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CheckOutTransactionModule,
     SerialAssignModule,
     ConfigurationInterfaceModule,
-    IpLotCertificationLetterModule,
+    IplotcertificationletterModule,
     ShopFloorExecutionModule,
     DefaultCalibrationModule,
     DmHeaderPageModule,

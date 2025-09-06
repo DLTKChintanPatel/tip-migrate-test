@@ -1,6 +1,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from '../../baseComponent.controller';
@@ -9,8 +10,8 @@ import { MachineCodeDomain } from './machineCode.domain'
 
 export class MachineCodeCommonController extends BaseComponentController {
     domain: MachineCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, machineCodeDomain: MachineCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, machineCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, machineCodeDomain: MachineCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, machineCodeDomain, tipSharedService, router);
 
         this.domain = machineCodeDomain;
     }

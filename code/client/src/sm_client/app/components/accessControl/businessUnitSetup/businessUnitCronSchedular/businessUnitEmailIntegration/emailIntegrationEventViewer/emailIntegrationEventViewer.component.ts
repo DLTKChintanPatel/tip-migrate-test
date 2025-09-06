@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { GEmailMsgWeb } from "src/sm_client/app/common/dataservice/domain/gEmailMsgWeb.model";
 import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
@@ -25,7 +26,6 @@ import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEma
 import { EmailIntegrationEventViewerService } from "./emailIntegrationEventViewer.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'email-integration-event-viewer',
@@ -65,8 +65,8 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     constructor(private emailIntegrationEventViewerService: EmailIntegrationEventViewerService, 
      public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
-     tipSharedService: TipSharedService) {
-        super("emailIntegrationEventViewer", domain, businessSetupDomain, tipSharedService);
+     tipSharedService: TipSharedService, router: Router) {
+        super("emailIntegrationEventViewer", domain, businessSetupDomain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

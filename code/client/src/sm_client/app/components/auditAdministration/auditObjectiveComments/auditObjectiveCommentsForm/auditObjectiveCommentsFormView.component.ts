@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,7 +7,6 @@ import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -18,6 +16,7 @@ import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from 'src/s
 import * as lodash from 'lodash';
 import { AmObjectiveCommentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -55,8 +54,8 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
 
     constructor(auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsFormView", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("auditObjectiveCommentsFormView", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService, router);
 
         this.auditObjectiveCommentsFormViewService = auditObjectiveCommentsFormViewService;
         this.domain = auditObjectiveCommentsDomain;

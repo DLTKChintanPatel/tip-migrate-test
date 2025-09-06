@@ -1,4 +1,3 @@
-// LINT_TAG DEDC34F669AA9CC64A2D5493215E7E686F5E532D25674C4A6CDAEED9556F0FB5
 'use strict';
 import { Component, Input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -52,7 +51,8 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class AuditManagementModuleComponent {

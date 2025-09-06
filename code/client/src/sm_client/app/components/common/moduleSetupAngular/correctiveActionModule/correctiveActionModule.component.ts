@@ -1,4 +1,3 @@
-// LINT_TAG EBBC9709F8C9A6606BF1CD4258116858CA6704934C4EA6E01B2AF80302860396
 'use strict';
 
 import { Component, Input } from "@angular/core";
@@ -57,7 +56,8 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class CorrectiveActionModuleComponent {

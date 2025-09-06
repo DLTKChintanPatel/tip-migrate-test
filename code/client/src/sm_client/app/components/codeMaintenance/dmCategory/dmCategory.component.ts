@@ -12,6 +12,7 @@ import { DmCategoryDomain } from "./dmCategory.domain";
 import { DmCategoryService } from "./dmCategory.service";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-category',
     templateUrl: './dmCategory.html',
@@ -29,8 +30,8 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, navigationService: NavigationService,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService) {
-        super("dmCategory", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService, router: Router) {
+        super("dmCategory", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.domain = dmCategoryDomain;
         this.angularDataService = angularDataService;

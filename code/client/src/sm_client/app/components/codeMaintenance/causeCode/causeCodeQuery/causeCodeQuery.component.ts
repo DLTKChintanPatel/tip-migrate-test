@@ -1,6 +1,4 @@
-// LINT_TAG 5017101002DB36B7EDFCACAE2EDEE9520B2643B5A71D03F2FB2FEA6229364455
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -15,6 +13,7 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { CauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'cause-code-query',
 	templateUrl: './causeCodeQuery.html',
@@ -35,8 +34,8 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("causeCodeQuery", angularDataService, navigationService, causeCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("causeCodeQuery", angularDataService, navigationService, causeCodeDomain, tipSharedService, router);
 
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;

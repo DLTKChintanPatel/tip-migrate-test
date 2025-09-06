@@ -14,13 +14,13 @@ import { ConfigurationInterfaceService } from "../configurationInterface.service
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 
 import { AgentLogService } from "./agentLog.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadOptions } from "devextreme/data";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'agentLog',
@@ -28,7 +28,8 @@ import { LoadOptions } from "devextreme/data";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -43,8 +44,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     @ViewChild("agentLog") gridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("agentLog",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("agentLog",configurationInterfaceService,  domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -147,8 +148,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
-                    lodash.merge(this.userData, data.agentInfoList[0]);
-                    this.domain.currentSelectedAgent.agentStatus = this.userData.agentStatus;
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
                 }
             });
     }
@@ -201,7 +202,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 .subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
-                        this.userData.agentStatus = 'RunOnce';
+                        this.queryData.agentStatus = 'RunOnce';
                         this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
                     }
                 });

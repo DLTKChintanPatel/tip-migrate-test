@@ -1,7 +1,7 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeEscalationService } from './dmTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -31,8 +31,8 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
     }
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeEscalationService: DmTypeEscalationService, dmTypeService: DmTypeService) {
-        super("dmTypeEscalation", domain, tipSharedService, dmTypeService);
+        private dmTypeEscalationService: DmTypeEscalationService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeEscalation", domain, tipSharedService, dmTypeService, router);
         
     }
     ngOnInit(): void {

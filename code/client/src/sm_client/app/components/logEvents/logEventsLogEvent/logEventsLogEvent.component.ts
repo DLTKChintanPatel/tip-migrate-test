@@ -1,6 +1,7 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -42,8 +43,8 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
-        logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService) {
-        super("listEventslogEvents", logEventsDomain, tipSharedService )
+        logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("listEventslogEvents", logEventsDomain, tipSharedService, router)
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ApqTrackingReportService } from "./apqTrackingReport.service";
 import { ApqReportsDomain } from "../apqReports.domain";
 import { ApqReportsCommonController } from "../apqReportsCommon.controller";
@@ -161,8 +162,8 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     }
 
     constructor(private apqTrackingReportService: ApqTrackingReportService, apqReportsService: ApqReportsService,
-                apqReportsDomain: ApqReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTrackingReport", apqReportsService, navigationService, apqReportsDomain, tipSharedService);
+                apqReportsDomain: ApqReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTrackingReport", apqReportsService, navigationService, apqReportsDomain, tipSharedService, router);
 
         this.domain = apqReportsDomain;
     }

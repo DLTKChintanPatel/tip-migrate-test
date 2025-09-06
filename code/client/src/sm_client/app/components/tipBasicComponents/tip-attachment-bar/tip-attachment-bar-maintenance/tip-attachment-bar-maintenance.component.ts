@@ -94,7 +94,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   
   closeMaintenanceMenu() {
     console.log("closed")
-    this.maintenanceVisible = false
+    this.maintenanceVisible = false;
     this.setDefaults();
   }
   

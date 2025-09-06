@@ -1,4 +1,3 @@
-// LINT_TAG ED0294294DF10460FEAB65417DC3362D78BF938DB9ADA6B2E4A1ED3DF37EB75C
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
@@ -16,6 +15,7 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -33,11 +33,11 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
         this.clear();      
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
@@ -62,6 +62,10 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
         this.active = true;
         this.queryData = {};
         this.queryData = {
+            "active":        true,
+            "usingChildren": false
+        };
+        this.userData = {
             "active":        true,
             "usingChildren": false
         };

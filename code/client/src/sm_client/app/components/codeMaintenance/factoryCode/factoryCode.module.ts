@@ -4,9 +4,9 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 
-import { FactoryCodeQueryModule } from './factoryCodeQuery/factoryCodeQuery.module';
+import { FactorycodequeryModule } from './factoryCodeQuery/factoryCodeQuery.module';
 import { FactoryCodeFormViewModule } from './factoryCodeFormView/factoryCodeFormView.module';
-import { FactoryCodeListModule } from './factoryCodeList/factoryCodeList.module';
+import { FactorycodelistModule } from './factoryCodeList/factoryCodeList.module';
 import { FactoryCode } from './factoryCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -17,9 +17,9 @@ import { FactoryCode } from './factoryCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        FactoryCodeQueryModule,
+        FactorycodequeryModule,
         FactoryCodeFormViewModule,
-        FactoryCodeListModule,
+        FactorycodelistModule,
         FactoryCode
     ],
 })

@@ -1,6 +1,4 @@
-// LINT_TAG 2481BAD60F3077D06B6FE0FD9FD2CEDB89B8B548BF50D970EA4B421C1E4BD5A6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
@@ -19,6 +17,7 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     originalGridData: (GClassCode)[];
@@ -54,7 +53,11 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.queryData = {
             "active":        true,
             "usingChildren": false
-        }
+        };
+        this.userData = {
+            "active":        true,
+            "usingChildren": false
+        };
         this.active = true;
     }
 

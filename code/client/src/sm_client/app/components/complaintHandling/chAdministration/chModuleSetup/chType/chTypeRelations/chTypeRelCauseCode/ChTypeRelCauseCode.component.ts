@@ -1,8 +1,7 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -35,7 +34,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         CauseCodeFindFormComponent
     ],    
 })
@@ -64,8 +64,8 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
     };
 
     constructor(public relationService: ChTypeRelCauseCodeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelCauseCode", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelCauseCode", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

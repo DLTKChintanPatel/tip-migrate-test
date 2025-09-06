@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -12,7 +13,6 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
 import { AgentLogService } from "./agentLog.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -34,7 +34,8 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -50,8 +51,8 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
-    public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

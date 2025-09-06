@@ -1,10 +1,9 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -28,8 +27,8 @@ export class CaTypeIntegration extends CaTypeCommonController implements OnInit,
     angularDataService: AngularDataService;
 
     constructor(caTypeIntegrationService: CaTypeIntegrationService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("integration", caTypeService, caTypeDomain, navigationService, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("integration", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.caTypeIntegrationService = caTypeIntegrationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;

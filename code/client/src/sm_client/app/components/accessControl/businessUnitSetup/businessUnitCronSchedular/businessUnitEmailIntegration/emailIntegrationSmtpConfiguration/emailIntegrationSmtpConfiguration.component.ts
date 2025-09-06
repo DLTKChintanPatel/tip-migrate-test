@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -18,7 +19,6 @@ import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegrat
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'email-integration-smtp-configuration',
@@ -50,8 +50,8 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
     constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-           super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+           super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService, router);
        }
 
     ngOnInit(): void {

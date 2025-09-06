@@ -1,7 +1,6 @@
-// LINT_TAG 11FA582F7611855F6E051EA4B37056FC4D2CE445E349285DBD9B2D63823FFBE0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -87,8 +86,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     selectedDataIndex: number;
     fromModule: string;
     
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
-        super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService, router: Router) {
+        super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmBusinessUnitService = tmBusinessUnitService;
         this.tmBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER;
@@ -656,8 +655,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

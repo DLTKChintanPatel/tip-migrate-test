@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule, Router } from '@angular/router';
+'use strict';
 import { DataSegmentExportService } from './dataSegmentExport.service';
 import { DataSegmentExportDomain } from './dataSegmentExport.domain';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -20,8 +21,8 @@ import { DataSegmentExportCommonController } from './DataSegmentExportCommon.con
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {
     constructor(public domain: DataSegmentExportDomain,
         public tipSharedService: TipSharedService,
-        public dataSegmentExportService: DataSegmentExportService) {
-        super("dataSegmentExport", domain, tipSharedService, dataSegmentExportService);
+        public dataSegmentExportService: DataSegmentExportService, protected router: Router) {
+        super("dataSegmentExport", domain, tipSharedService, dataSegmentExportService, router);
     }
 
     ngOnInit(): void {

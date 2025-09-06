@@ -1,10 +1,9 @@
-// LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
@@ -32,8 +32,8 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     navigationService: NavigationService;
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fracasQuery", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fracasQuery", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasQueryService = fracasQueryService;
         this.domain = fracasDomain;
     }

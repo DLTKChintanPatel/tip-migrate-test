@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 84384DB3DED4236D5A99EE70D21B3D727F81AFD12F3D1999739AEB6C7D01AB80
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -30,10 +30,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
-    constructor(planningTypeService: PlanningTypeService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
+    constructor(planningTypeService: PlanningTypeService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
@@ -159,7 +157,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.navigationService.goToState('app.masterdata.planningtype.planningtypeformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.planningtype.planningtypeformview')]);
     }
 
     cancelChanges() {

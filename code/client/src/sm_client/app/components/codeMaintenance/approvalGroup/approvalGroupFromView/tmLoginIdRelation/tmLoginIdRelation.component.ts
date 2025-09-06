@@ -1,6 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -30,6 +28,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'tm-login-id-relation',
@@ -37,7 +36,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class TmLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -78,8 +78,8 @@ export class TmLoginIdRelationComponent extends ApprovalGroupCommonController im
     }
 
     constructor(relationService: TmLoginIdRelationService, ApprovalGroupDomain: ApprovalGroupDomain,
-        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("tmLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService);
+        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("tmLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "TM";

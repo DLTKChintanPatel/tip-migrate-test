@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,8 +45,8 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.rskProcessReportTypeIntroductionService = rskProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

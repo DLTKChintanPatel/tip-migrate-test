@@ -18,5 +18,4 @@ import { GtMasterToolUsageComponent  } from './gtMasterToolUsage.component';
         GtMasterToolUsageComponent
     ],
 })
-class GtMasterToolUsageModule {};
-export { GtMasterToolUsageModule };
+export class GtMasterToolUsageModule {}

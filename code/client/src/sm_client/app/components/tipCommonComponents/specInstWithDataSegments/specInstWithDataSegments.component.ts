@@ -2,9 +2,8 @@ import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Inp
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../baseComponent.controller";
+import { Router } from '@angular/router';import BaseComponentController from "../../baseComponent.controller";
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -16,7 +15,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {
@@ -38,8 +38,8 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
 
-    constructor(public tipSharedService: TipSharedService, private changeDetectorRef: ChangeDetectorRef) {
-        super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(public tipSharedService: TipSharedService, private changeDetectorRef: ChangeDetectorRef, router: Router) {
+        super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
         this.angularDataService = this.tipSharedService.angularDataService;
         this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;
         this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;

@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
@@ -15,6 +14,4 @@ import {CaProcessReportTypeBodyAndClosing} from "./caProcessReportTypeBodyAndClo
 // import {caProcessReportTypeBodyAndClosingState} from [state file];
 import {DxHtmlEditorModule} from "devextreme-angular";
 import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
-
-
 

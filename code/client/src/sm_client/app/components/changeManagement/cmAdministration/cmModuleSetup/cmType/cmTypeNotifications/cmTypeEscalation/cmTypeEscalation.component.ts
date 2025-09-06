@@ -1,8 +1,8 @@
-// LINT_TAG 6199E95BA05F83CC1E867D0A75EE71347C09267A8504197F9BB97AAAF5EF96EC
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../../cmType.domain';
 import { CmTypeService } from '../../cmType.svc';
@@ -27,8 +27,8 @@ export class CmTypeEscalationComponent extends CmTypeCommonController implements
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public cmTypeEscalationService: CmTypeEscalationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeEscalation", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public cmTypeEscalationService: CmTypeEscalationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeEscalation", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

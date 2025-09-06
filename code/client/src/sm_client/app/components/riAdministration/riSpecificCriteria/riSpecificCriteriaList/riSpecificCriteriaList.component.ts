@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaListService } from './riSpecificCriteriaList.service';
 import {RiSpecificCriteriaDomain, RiSpecificCriteriaDomainEventTypes} from '../riSpecificCriteria.domain';
@@ -27,8 +28,8 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(riSpecificCriteriaListService: RiSpecificCriteriaListService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaList", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaListService);
+    constructor(riSpecificCriteriaListService: RiSpecificCriteriaListService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaList", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaListService, router);
 
         this.riSpecificCriteriaListService = riSpecificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;

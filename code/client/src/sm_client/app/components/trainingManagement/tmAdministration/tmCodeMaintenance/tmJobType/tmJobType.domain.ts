@@ -1,4 +1,3 @@
-// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
@@ -20,6 +19,7 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
+    userData: Query;
     originalGridData: (TmJobCode) [];
     currentGridResults: (TmJobCode) [];
     booleanFields: (string)[];
@@ -42,10 +42,10 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
         super();
         this.clear();
     }
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
     getOriginalGridData() {
@@ -106,6 +106,7 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
     clear () {
         this.active = true;
         this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

@@ -1,12 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EnvironmentFormViewService } from './environmentFormView.service';
 import { EnvironmentDomain } from '../environment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ChEnvironment } from 'src/sm_client/app/common/dataservice/domain/chEnvironment.model';
@@ -37,8 +36,8 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     constructor(environmentFormViewService: EnvironmentFormViewService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("environmentFormView", angularDataService, navigationService, environmentDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("environmentFormView", angularDataService, navigationService, environmentDomain, tipSharedService, router);
 
         this.environmentFormViewService = environmentFormViewService;
         this.domain = environmentDomain;

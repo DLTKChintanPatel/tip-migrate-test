@@ -1,10 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChangeManagementDomain, ExtendedCmRecord } from '../changeManagement.domain';
@@ -139,9 +139,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-    constructor(public cmTaskPlanService: CmTaskPlanService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("cmTaskPlan", domain, tipSharedService, notificationService, changeManagementService);
+    constructor(public cmTaskPlanService: CmTaskPlanService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("cmTaskPlan", domain, tipSharedService, notificationService, changeManagementService, router);
     }
 
     ngOnInit(): void {
@@ -1034,7 +1033,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.navigationService.goToState('app.changemanagement.cmprocessing');
+            this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmprocessing')]);
         });
     }
 

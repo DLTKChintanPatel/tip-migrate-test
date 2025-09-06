@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { NavigationService } from '../../services/navigation.service';
@@ -295,9 +296,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     isFromPartialBatchComplete: boolean;
     hasNonOutMaterial: boolean;
     
-    constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService, public navigationService: NavigationService) {
-        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, public navigationService: NavigationService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
             this.angularDataService = tipSharedService.angularDataService;
     }
@@ -481,7 +481,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         if (newPath) {
-            this.navigationService.goToState(newPath);
+            this.router.navigate([this.navigationService.getRouteForState(newPath)]);
         }
 
         return Promise.resolve();
@@ -761,7 +761,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
             this.setCurrentOperation(rowToBeSelected);
         } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.shopfloorexecution.sfetraceableconfiguration')) {
-            this.navigationService.goToState('app.shopfloorexecution.sfelist');
+            this.router.navigate(['app.shopfloorexecution.sfelist']);
         }
     }
     
@@ -6008,7 +6008,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     !currentName.includes('sfeorderstatus') &&
                     !currentName.includes('sfetransactions')) {
                     //38416: As per JMW take user to instruction screen
-                   this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
+                   this.router.navigate(['app.shopfloorexecution.sfeinstructions']);
                 }
             }
             return hasSkill;
@@ -7742,7 +7742,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
         if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.navigationService.goToState(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
+            this.router.navigate([this.navigationService.getRouteForState(this.domain.stateChangeGoingState)], { queryParams: this.domain.stateChangeParam });
         } else if (this.domain.clockMode == "multiOn") {
             if (fromMutliOpClocModal) {
                 this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
@@ -9065,7 +9065,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.navigationService.goToState("app.shopfloorexecution.sfelist");
+        this.router.navigate(["app.shopfloorexecution.sfelist"]);
     }
 
     // TODO Migration: need to find out how to apply this html string

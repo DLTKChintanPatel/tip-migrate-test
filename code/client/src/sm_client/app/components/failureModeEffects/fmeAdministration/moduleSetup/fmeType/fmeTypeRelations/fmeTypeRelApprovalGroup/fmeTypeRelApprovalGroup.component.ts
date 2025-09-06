@@ -1,11 +1,10 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
+import { Router } from '@angular/router';import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/FmeTypeApprGroupRelDTO.model';
@@ -29,7 +28,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -59,8 +59,8 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     }
 
     constructor(relationService: FmeTypeRelApprovalGroupService, FmeTypeDomain: FmeTypeDomain,
-        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService) {
-        super("fmeTypeRelApprovalGroup", FmeTypeDomain, tipSharedService, FmeTypeService);
+        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeTypeRelApprovalGroup", FmeTypeDomain, tipSharedService, FmeTypeService, router);
         this.relationService = relationService;
         this.domain = FmeTypeDomain;
     }

@@ -1,10 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { StandardDispositionQueryService } from './standardDispositionQuery.service';
+import { Router } from '@angular/router';import { StandardDispositionQueryService } from './standardDispositionQuery.service';
 import {StandardDispositionDomain} from '../standardDisposition.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -31,8 +30,8 @@ export class StandardDispositionQuery extends BaseComponentController implements
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardDispositionQueryService: StandardDispositionQueryService, angularDataService: AngularDataService, 
-        standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("standardDispositionQuery", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
+        standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardDispositionQuery", angularDataService, navigationService, standardDispositionDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = standardDispositionDomain;

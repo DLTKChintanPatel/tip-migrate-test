@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -35,8 +35,8 @@ export class FmeVoid extends BaseComponentController implements OnInit, OnDestro
 
     constructor(fmeVoidService: FmeVoidService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeVoid", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeVoid", angularDataService, navigationService, fmeVoidDomain, tipSharedService, router);
 
         this.domain = fmeVoidDomain;
         this.angularDataService = angularDataService;

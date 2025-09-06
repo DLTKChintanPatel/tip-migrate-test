@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -23,11 +22,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeVoidRevisionReassignmentComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeVoidRevisionReassignmentModule { }
-
-export { RskTypeVoidRevisionReassignmentModule };
+export class RskTypeVoidRevisionReassignmentModule { }

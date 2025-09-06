@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -9,7 +10,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupSupplierAccessService } from "./approvalGroupSupplierAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import * as lodash from 'lodash';
@@ -28,7 +28,8 @@ import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -57,8 +58,8 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     }
 
-    constructor(public approvalGroupSupplierAccessService: ApprovalGroupSupplierAccessService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("approvalgroupsupplieraccess", approvalGroupService, domain,tipSharedService );
+    constructor(public approvalGroupSupplierAccessService: ApprovalGroupSupplierAccessService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("approvalgroupsupplieraccess", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
        super.onInit();

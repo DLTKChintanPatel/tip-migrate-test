@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -21,9 +21,9 @@ import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDa
 export class BusinessUnitLaborDataSyncComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 
     constructor(public businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService, public domain: 
-        BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+        BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
 
-            super("businessUnitLaborDataSync",businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService)
+            super("businessUnitLaborDataSync",businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router)
 
     }
 

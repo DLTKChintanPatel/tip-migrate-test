@@ -2,6 +2,8 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,8 +23,8 @@ export class AmTypeValidationComponent extends AmTypeCommonController implements
     nmpOptions: { id: string; name: any; }[];
 
     constructor(public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeValidation", domain, tipSharedService, amTypeService);
+        public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeValidation", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {

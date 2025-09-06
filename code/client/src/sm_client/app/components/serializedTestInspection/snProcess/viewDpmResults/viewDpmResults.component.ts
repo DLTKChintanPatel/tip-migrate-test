@@ -1,10 +1,9 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {ViewDpmResultsService} from './viewDpmResults.service';
+import { Router } from '@angular/router';import {ViewDpmResultsService} from './viewDpmResults.service';
 import {ViewDpmResultsDomain} from './viewDpmResults.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,8 +28,8 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(viewDpmResultsService: ViewDpmResultsService,
-        viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResults", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService);
+        viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResults", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
 
         this.domain = viewDpmResultsDomain;
         this.angularDataService = tipSharedService.angularDataService;

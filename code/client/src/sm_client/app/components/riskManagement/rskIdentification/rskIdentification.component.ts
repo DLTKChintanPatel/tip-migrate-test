@@ -9,7 +9,7 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -34,7 +34,6 @@ import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domia
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
@@ -152,8 +151,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
-        public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
-        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, router: Router, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
+        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

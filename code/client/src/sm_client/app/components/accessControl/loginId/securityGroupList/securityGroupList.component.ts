@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,7 +12,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { SecurityGroupListService } from "./securityGroupList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -30,7 +30,8 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -70,8 +71,8 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     this.securityGroupFindForm.componentSetter(element);
     }
 
-    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("securitGroupList", loginIdService, domain, tipSharedService);
+    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("securitGroupList", loginIdService, domain, tipSharedService, router);
         this.initiate();
 
     }

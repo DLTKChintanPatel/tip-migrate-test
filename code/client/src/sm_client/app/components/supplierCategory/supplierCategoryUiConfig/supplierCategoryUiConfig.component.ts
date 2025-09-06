@@ -1,4 +1,5 @@
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,8 +25,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 export class SupplierCategoryUiConfigComponent extends SupplierCategoryCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(supplierCategoryService: SupplierCategoryService, supplierCategoryDomain: SupplierCategoryDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("supplierCategoryUiConfig", supplierCategoryDomain, supplierCategoryService, tipSharedService);
+            navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierCategoryUiConfig", supplierCategoryDomain, supplierCategoryService, tipSharedService, router);
     }
 
     ngOnInit(): void {

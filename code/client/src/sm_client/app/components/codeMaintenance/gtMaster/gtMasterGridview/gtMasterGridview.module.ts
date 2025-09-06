@@ -39,5 +39,4 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
 })
 
-class GtMasterGridViewModule {};
-export { GtMasterGridViewModule };
+export class GtMasterGridViewModule {}

@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -48,7 +48,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-        DxHtmlEditorModule,        DxCheckBoxModule,    DxTextBoxModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,    DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
@@ -99,8 +100,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateFormView", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmTaskPlanTemplateFormView", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.dmTaskPlanTemplateFormViewService = dmTaskPlanTemplateFormViewService;
         this.domain = dmTaskPlanTemplateDomain;

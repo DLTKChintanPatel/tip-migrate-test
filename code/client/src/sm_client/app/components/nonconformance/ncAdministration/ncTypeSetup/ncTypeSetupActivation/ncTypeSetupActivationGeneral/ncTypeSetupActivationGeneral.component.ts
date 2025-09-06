@@ -1,11 +1,9 @@
-// LINT_TAG 8E22C1D402827CC002EF68C70E7DC7FBD7173CE6EFA4FC9ECF39D536DE46C71
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
+import { Router } from '@angular/router';import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
@@ -44,8 +42,8 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
     }
 
     constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService,  public tipSharedService: TipSharedService) {
-        super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService,  public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

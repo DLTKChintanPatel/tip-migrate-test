@@ -1,8 +1,8 @@
-// LINT_TAG 893F6136BEA8A74A2914586DFEC6A6856CCFD1088469CD183DAA6D490918ED6
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
@@ -36,8 +36,8 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
         this.reassigneeFindForm.componentSetter(element);
     }
 
-    constructor(public cmTypeActivationService: CmTypeActivationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeActivation", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public cmTypeActivationService: CmTypeActivationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeActivation", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

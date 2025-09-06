@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
@@ -7,13 +8,13 @@ import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain
 
 export class MdWorkOrderCommonController extends BaseComponentController {
 
-    constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: MdWorkOrderDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.activate();
     }
 
     workOrderScreen () {
-        this.tipSharedService.navigationService.goToState("app.masterdata.mdworkorder.woquery");
+        this.router.navigate(["app.masterdata.mdworkorder.woquery"]);
     }
 
     convertDates( elem: WorkOrderQueryResultMod ) {

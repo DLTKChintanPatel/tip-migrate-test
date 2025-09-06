@@ -1,4 +1,3 @@
-// LINT_TAG 29016E4719CACF690F098736664F5522808F7F371D2D441198C84D00ADA7F453
 'use strict'
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
@@ -22,6 +21,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -45,7 +45,11 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
         this.queryData = {
             "active": true,
             "usingChildren": false
-        }
+        };
+        this.userData = {
+            "active": true,
+            "usingChildren": false
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

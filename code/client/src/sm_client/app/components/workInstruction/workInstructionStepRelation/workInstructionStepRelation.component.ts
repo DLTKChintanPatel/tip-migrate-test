@@ -1,7 +1,6 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -20,7 +19,8 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        RouterOutlet,
+        RouterModule,        GridComponent,
+        RouterOutlet,
         RouterLink,
         AngularSplitModule,
         GridModule
@@ -36,8 +36,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstructionStepRelation', domain, tipSharedService );
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
 
         if ( !this.vari ) {
             this.initLanguage( );

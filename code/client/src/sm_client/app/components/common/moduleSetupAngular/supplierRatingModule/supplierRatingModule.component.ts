@@ -1,4 +1,3 @@
-// LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -18,7 +17,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class SupplierRatingModuleComponent {

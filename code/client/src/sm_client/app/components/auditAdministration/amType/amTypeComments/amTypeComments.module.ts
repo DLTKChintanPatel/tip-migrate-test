@@ -1,7 +1,6 @@
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { RouterModule } from '@angular/router';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +10,6 @@ import { NgModule  } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmTypeCommentsComponent } from "./amTypeComments.component";
 import { CommonModule } from "@angular/common";
 
 @NgModule({
@@ -22,10 +20,12 @@ import { CommonModule } from "@angular/common";
         TipAttachmentBarModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AmTypeCommentsComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
 })
-class AmTypeCommentsModule {};
+export class AmTypeCommentsModule {}
 
-export { AmTypeCommentsModule };

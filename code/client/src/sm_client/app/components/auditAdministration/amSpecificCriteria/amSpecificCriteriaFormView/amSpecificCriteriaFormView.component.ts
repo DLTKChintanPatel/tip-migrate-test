@@ -4,7 +4,6 @@ import { AmSpecificCriteriaFormViewService } from './amSpecificCriteriaFormView.
 import { AmSpecificCriteriaDomain } from '../amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -25,6 +24,7 @@ import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDa
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -76,8 +76,8 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaFormView", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteriaFormView", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
 
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;

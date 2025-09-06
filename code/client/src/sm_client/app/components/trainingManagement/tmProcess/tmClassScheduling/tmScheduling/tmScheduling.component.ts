@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -80,8 +80,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     memoText: string;
     readOnly: boolean;
     
-    constructor(public tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
-        super('tmScheduling', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
+    constructor(public tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmScheduling', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -230,7 +230,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             e.editorOptions.disabled = e.parentType == "dataRow" && e.row.data.attendance != "A" && this.isCellEditorDisabled(e.dataField);
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = (args: any) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                    //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     if (e.dataField == "personnelId") {
                         e.row.data.personnelId = args.value;
                     } else if (e.dataField == 'scheduled') {
@@ -421,10 +421,10 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
         let selectedRows: TmSchedulingDTO[] = dataGrid.getSelectedRowsData();
         if (selectedRows && this.domain.currentSelectedRecord) {
-            // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+            //, TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
             let rowKeys: TmSchedulingDTO[] = dataGrid.getSelectedRowKeys();
             rowKeys.forEach((row) => {
-                // TODO: Fix hlog usage - $log.info('clickDelete row', row);
+                //, TODO: Fix hlog usage - $log.info('clickDelete row', row);
                 let rowIndex: number = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rowIndex);
             });
@@ -575,7 +575,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;

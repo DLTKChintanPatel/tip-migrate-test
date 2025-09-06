@@ -14,6 +14,7 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-category-query',
 	templateUrl: './dmCategoryQuery.html',
@@ -29,8 +30,8 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super("dmCategoryQuery", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("dmCategoryQuery", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
         this.dmCategoryQueryService = dmCategoryQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmCategoryDomain;

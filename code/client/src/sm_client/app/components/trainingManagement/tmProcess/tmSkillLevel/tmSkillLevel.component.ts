@@ -1,6 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 // MIGRATION: UI-Router removed
@@ -17,7 +17,6 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -50,8 +49,8 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     skillLevelHistoryGridListHelper: GridHelper;
 
     constructor(tmSkillLevelService: TmSkillLevelService,
-        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService) {
-        super("tmSkillLevel", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, router: Router) {
+        super("tmSkillLevel", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
 
         this.domain = tmSkillLevelDomain;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -49,8 +49,8 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     siteCodeList: string[];
 
-    constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderQuery", repairOrderDomain, tipSharedService);
+    constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderQuery", repairOrderDomain, tipSharedService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -1,11 +1,11 @@
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from 'devextreme/data/data_source';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmCommToCrit } from 'src/sm_client/app/common/dataservice/domain/amCommToCrit.model';
@@ -69,9 +69,10 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     constructor(
         amCommodityToCommonCritService: AmCommodityToCommonCritService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
+        router: Router
     ) {
-        super('amCommodityToCommonCrit', domain, tipSharedService);
+        super('amCommodityToCommonCrit', domain, tipSharedService, router);
 
         this.amCommodityToCommonCritService = amCommodityToCommonCritService;
         this.domain = domain;

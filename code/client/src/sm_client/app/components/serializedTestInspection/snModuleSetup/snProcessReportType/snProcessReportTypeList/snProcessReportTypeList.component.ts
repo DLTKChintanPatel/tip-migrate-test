@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +17,6 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
 @Component({
@@ -45,8 +44,8 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeList", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("snProcessReportTypeList", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.snProcessReportTypeListService = snProcessReportTypeListService;
         this.angularDataService = angularDataService;

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -23,8 +23,8 @@ export class ApqReports extends ApqReportsCommonController implements OnInit, On
     domain: ApqReportsDomain;
 
     constructor(apqReportsService: ApqReportsService, apqReportsDomain: ApqReportsDomain,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqReports", apqReportsService, navigationService, apqReportsDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqReports", apqReportsService, navigationService, apqReportsDomain, tipSharedService, router);
 
         this.domain = apqReportsDomain;
 

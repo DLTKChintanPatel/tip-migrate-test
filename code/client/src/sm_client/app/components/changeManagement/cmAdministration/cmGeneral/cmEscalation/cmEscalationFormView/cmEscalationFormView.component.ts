@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CmEscalationFormViewService } from './cmEscalationFormView.service';
 import { CmEscalationDomain } from '../cmEscalation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -13,6 +12,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/CmRecord.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
@@ -48,8 +48,8 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private cmEscalationFormViewService: CmEscalationFormViewService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmEscalationFormView", angularDataService, navigationService, cmEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalationFormView", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
 
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;

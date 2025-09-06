@@ -1,11 +1,10 @@
-// LINT_TAG 1A990537A8E405B13FE26E21C5209AB20EFA4C921C7F7E424FB6E7233F55C477
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
@@ -45,7 +44,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ],    
 })
@@ -106,9 +107,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
-    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
-            super("chClosure", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
+        super("chClosure", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
             
             // Removed UI-Router reference - replaced with NavigationService
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -134,15 +134,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -171,12 +171,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.resetMemoTextFlags();
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -227,7 +227,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.resetMemoTextFlags();
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 
@@ -701,11 +701,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.navigationService.goToState( 'app.sourceinspection.sourceresults' );
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.navigationService.goToState( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -858,9 +858,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.navigationService.goToState( 'app.sourceinspection.sourceresults' );
+                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.navigationService.goToState( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
             }
         }
     }

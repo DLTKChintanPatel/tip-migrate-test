@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -21,7 +20,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
-import { ChangeManagementComponent } from "./changeManagement.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +29,7 @@ import { CmClosureModule } from "./cmClosure/cmClosure.module";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
 import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
-import {CmReportsModule} from "./cmReports/cmReports.module";
+import {CmreportsModule} from "./cmReports/cmReports.module";
 import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
 import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
 
@@ -57,13 +55,16 @@ import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
         CmProcessReportTypeModule,
         CmNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        CmReportsModule,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        CmreportsModule,
         CmProcessingModule,
         CmTaskPlanModule,
         CmApprovalsModule,
-        CmActionHistoryModule,
-        ChangeManagementComponent
+        CmActionHistoryModule
     ],
 })
 export class ChangeManagementModule { }

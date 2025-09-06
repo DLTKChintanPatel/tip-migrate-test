@@ -1,5 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -84,8 +84,8 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     constructor(mtbfReportingService: MtbfReportingService,
         snReportsDomain: SnReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-            super("ncReports",  navigationService, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+            super("ncReports",  navigationService, tipSharedService, router);
 
         this.mtbfReportingService = mtbfReportingService;
         this.domain = snReportsDomain;

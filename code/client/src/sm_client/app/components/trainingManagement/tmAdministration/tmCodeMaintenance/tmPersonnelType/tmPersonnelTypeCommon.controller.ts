@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -10,8 +11,8 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
 
     domain: TmPersonnelTypeDomain;
 
-    constructor(name: string, navigationService: NavigationService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelTypeDomain, tipSharedService);
+    constructor(name: string, navigationService: NavigationService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelTypeDomain, tipSharedService, router);
         this.domain = tmPersonnelTypeDomain;
     }
 
@@ -67,15 +68,15 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypelist');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypequery');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview']);
     }
 
 }

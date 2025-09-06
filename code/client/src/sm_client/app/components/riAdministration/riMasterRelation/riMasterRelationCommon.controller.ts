@@ -1,9 +1,9 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { RiMasterRelationDomain } from './riMasterRelation.domain';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -19,8 +19,8 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     dateTypes: string[];
 
     constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, 
-        riMasterRelationService: RiMasterRelationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMasterRelationDomain, tipSharedService);
+        riMasterRelationService: RiMasterRelationService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMasterRelationDomain, tipSharedService, router);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;

@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {ConsumableInventoryService} from './consumableInventory.service';
+import { Router } from '@angular/router';import {ConsumableInventoryService} from './consumableInventory.service';
 import {ConsumableInventoryDomain} from './consumableInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -37,8 +36,8 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
 
     constructor(consumableInventoryService: ConsumableInventoryService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("consumableInventory", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("consumableInventory", angularDataService, navigationService, consumableInventoryDomain, tipSharedService, router);
 
         this.domain = consumableInventoryDomain;
         this.angularDataService = angularDataService;

@@ -8,7 +8,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GtMasterRevisionHistoryComponent } from "./gtMasterRevisionHistory.component";
 import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -21,14 +20,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipPivotGridModule,
         DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
         DxCheckBoxModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
-        GtMasterRevisionHistoryComponent
     ],
 })
 
-class GtMasterRevisionHistoryModule {};
-export { GtMasterRevisionHistoryModule };
+export class GtMasterRevisionHistoryModule {}

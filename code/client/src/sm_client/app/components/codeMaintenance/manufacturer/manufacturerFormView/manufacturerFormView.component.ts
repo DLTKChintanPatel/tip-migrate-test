@@ -1,11 +1,10 @@
-// LINT_TAG BA51F1F0DBFE09E12FB1C9F86D8D32CD594DE5E63E9544A71DEBA4ABEC4AD86A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -41,8 +40,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
     constructor(manufacturerFormViewService: ManufacturerFormViewService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super("manufacturerFormView", angularDataService, navigationService, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("manufacturerFormView", angularDataService, navigationService, manufacturerDomain, tipSharedService, router);
     
         this.manufacturerFormViewService = manufacturerFormViewService;
         this.angularDataService = angularDataService;

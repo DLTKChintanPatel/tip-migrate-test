@@ -12,9 +12,9 @@ import {CustomerMasterGeneralService} from "./customerMasterGeneral.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-general',
@@ -22,7 +22,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule
     ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
@@ -40,8 +41,8 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(e);
     }
-    constructor(customerMasterGeneralService: CustomerMasterGeneralService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterGeneral", customerMasterDomain, tipSharedService);
+    constructor(customerMasterGeneralService: CustomerMasterGeneralService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterGeneral", customerMasterDomain, tipSharedService, router);
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.customerMasterGeneralService = customerMasterGeneralService;

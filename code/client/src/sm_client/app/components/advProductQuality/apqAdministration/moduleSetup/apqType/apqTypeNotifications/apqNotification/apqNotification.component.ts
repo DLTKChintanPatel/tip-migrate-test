@@ -1,7 +1,7 @@
-// LINT_TAG 5D5E412862A52610F49EDA493DFDD0F440E70620E6E50C07FABC2947C2D386E7
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../../../services/navigation.service';
@@ -30,8 +30,8 @@ export class ApqNotification extends ApqTypeCommonController implements OnInit, 
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
     constructor(apqNotificationService: ApqNotificationService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqNotification", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqNotification", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqNotificationService = apqNotificationService;
         this.domain = apqTypeDomain;
     }

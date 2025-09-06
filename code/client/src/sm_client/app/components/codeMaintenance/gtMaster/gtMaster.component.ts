@@ -1,5 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -59,12 +59,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+    constructor(public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
+        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -349,11 +345,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.gtmaster.gtmastergridview');
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.gtmaster.gtmastergridview');
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]);
     }
 
     convertCheckbox(value) {
@@ -506,7 +502,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.navigationService.goToState('app.gtmaster.gtmastergridview', { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                            this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')], { queryParams: { "refreshData": true } });
                         }
                     }
                 });
@@ -514,7 +510,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         });
     }
 
-    openReportModal() {
+    openReportModal(): void {
         this.processReport = {
             'reportOption':         'currentRecord',
             'showSqlQueryOnReport': false
@@ -522,11 +518,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         showModal('#GtMasterReportModal');
     }
 
-    emailReport() {
+    emailReport(): void {
         this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport()});
     }
 
-    downloadReport() {
+    downloadReport(): void {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
@@ -535,14 +531,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         }
     }
 
-    showAuditTrail() {
+    showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit)
             })
     }
 
-    validateRequestData() {
+    validateRequestData(): boolean {
         let isValid = true;
         if (!this.userData.businessUnit) {
             isValid = false;
@@ -573,7 +569,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         return params;
     }
 
-    printLabel() {
+    printLabel(): void {
         this.domain.dispatchEvent('GT_MASTER_PRINT_LABELS');
     }
 }

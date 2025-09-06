@@ -2,6 +2,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -49,9 +50,8 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
     
-    constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
+    constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService, router);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
         this.domain.userData.supplierList = [];
@@ -76,7 +76,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     onKeyDown(event) {
         if(event.key == "Enter") {
-            this.userData();
+            this.queryData();
         }
     }
 
@@ -92,7 +92,8 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             "itemNumber": null,
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
-            "toolOptions": "E"
+            "toolOptions": "E",
+            "businessUnit": null
         };
     }
 
@@ -134,7 +135,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.navigationService.goToState('app.assetinventory.assetinventorylist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]);
                 }
             } );
     }

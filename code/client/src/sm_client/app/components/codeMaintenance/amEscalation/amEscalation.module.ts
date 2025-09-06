@@ -5,7 +5,7 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 
 import { AmEscalationQueryModule } from './amEscalationQuery/amEscalationQuery.module';
-import { AmEscalationListModule } from './amEscalationList/amEscalationList.module';
+import { AmescalationlistModule } from './amEscalationList/amEscalationList.module';
 import { AmEscalationFormViewModule } from './amEscalationFormView/amEscalationFormView.module';
 import { AmEscalation }  from './amEscalation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        AmEscalationListModule,
+        AmescalationlistModule,
         AmEscalationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

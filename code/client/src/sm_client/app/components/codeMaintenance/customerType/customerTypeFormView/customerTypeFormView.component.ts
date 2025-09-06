@@ -1,10 +1,9 @@
-// LINT_TAG 878C4040F605D615DA926F7B6B5E1AACE59B7907A9DE35D241948B0B8FCF13D0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -39,8 +38,8 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     warningMessOkClickAction = null;
     constructor(customerTypeFormViewService: CustomerTypeFormViewService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super("customerTypeFormViewService", angularDataService, navigationService, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("customerTypeFormViewService", angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
     
         this.customerTypeFormViewService = customerTypeFormViewService;
         this.angularDataService = angularDataService;

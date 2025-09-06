@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { OnInit, OnDestroy, Component } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,8 +23,8 @@ OnInit, OnDestroy {
 
     constructor(emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService ) {
-        super("emailIntegrationEscalation", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router ) {
+        super("emailIntegrationEscalation", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

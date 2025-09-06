@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -31,8 +31,8 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
     readOnly: boolean;
     constructor(findingCodeService: FindingCodeService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("findingCode", findingCodeService,angularDataService,messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("findingCode", findingCodeService,angularDataService,messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService, router);
         this.findingCodeService = findingCodeService;
         this.angularDataService = angularDataService;
         this.domain = findingCodeDomain;

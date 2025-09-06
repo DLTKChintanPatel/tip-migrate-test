@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -26,8 +26,8 @@ export class IpGlobalParams extends IpGlobalParamsController implements OnInit, 
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(ipGlobalParamsService: IpGlobalParamsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
-        super("ipGlobalParams", domain, tipSharedService, ipGlobalParamsService);
+    constructor(ipGlobalParamsService: IpGlobalParamsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipGlobalParams", domain, tipSharedService, ipGlobalParamsService, router);
 
         this.domain = domain;
         this.ipGlobalParamsService = ipGlobalParamsService;

@@ -8,10 +8,8 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FmeNotificationComponent } from "./fmeNotification.component";
 import { CommonModule } from "@angular/common";
 import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -20,9 +18,11 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
         TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeNotificationComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeNotificationModule {};
-export { FmeNotificationModule };
+export class FmeNotificationModule {}

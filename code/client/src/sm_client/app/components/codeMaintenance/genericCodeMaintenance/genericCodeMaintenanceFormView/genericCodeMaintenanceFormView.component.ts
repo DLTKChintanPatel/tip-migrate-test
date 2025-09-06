@@ -1,8 +1,7 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,7 +9,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 
@@ -38,8 +36,8 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     newRecord: any;
     readOnly: boolean;
 
-    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService);
+    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService, router);
 
         this.angularDataService = angularDataService;
 

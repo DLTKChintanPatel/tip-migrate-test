@@ -1,6 +1,4 @@
-// LINT_TAG 74D39E253B322189B31824752FE32B250074B19D117A4DD60D57E2BFA59E2192
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'design-authority-form-view',
@@ -38,8 +37,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     newRecord: GDesignAuthority;
     readOnly: boolean;
 
-    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('designAuthorityFormView', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityFormView', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityFormViewService = designAuthorityFormViewService;
         this.angularDataService = angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG A710EC41B9B764196A5A9085A945CE36963781CC35789F794D688CD64207FAE7
 'use strict';
 
 import { Component, Input } from "@angular/core";
@@ -65,7 +64,8 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class GageAndToolModuleComponent {

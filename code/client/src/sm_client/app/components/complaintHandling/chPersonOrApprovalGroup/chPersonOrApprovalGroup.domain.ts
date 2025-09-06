@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     currentSelectedRecord: RecordType;
     originalGridData: (RecordType) [];
     userData: QueryType; 
+    queryData: QueryType;
     businessUnit: string;
     newRecord: boolean;
     dataGrid: GridComponent;
@@ -53,6 +53,13 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
 
     clear () {
         this.userData = {
+            "person": {
+                "orderBy": "department"
+            },
+            "approvalGroup": {},
+            "usingChildren": false
+        };
+        this.queryData = {
             "person": {
                 "orderBy": "department"
             },
@@ -161,6 +168,13 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
 
     clearQueryData(){
         this.userData = {
+            "person": {
+                "orderBy": "department"
+            },
+            "approvalGroup": {},
+            "usingChildren": false
+        };
+        this.queryData = {
             "person": {
                 "orderBy": "department"
             },

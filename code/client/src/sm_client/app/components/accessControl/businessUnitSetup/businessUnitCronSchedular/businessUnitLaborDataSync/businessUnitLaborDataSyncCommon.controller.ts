@@ -3,8 +3,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "./businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "./businessUnitLaborDataSync.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { Router } from '@angular/router';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 
 const SERVICE_TYPE = 'CRONS';
@@ -20,8 +20,8 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
 
     constructor(name: string,public  businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
         public domain: BusinessUnitLaborDataSyncDomain,public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initializeComponent();
     }
 

@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { Router } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,7 +15,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
+        TipDateFieldModule,
+        DxHtmlEditorModule,        FormsModule
     ],})
 export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
@@ -23,8 +24,8 @@ export class Introduction extends SupplierCommAdminCommonController implements O
 
     @ViewChild("introductionTextEditor") introductionTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super("commIntro", supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("commIntro", supplierCommAdminDomain, tipSharedService, router);
 
         this.domain = supplierCommAdminDomain;
     }

@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
@@ -19,8 +20,8 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 })
 export class FmeTypeRelationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
-    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeRelations", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeRelations", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {

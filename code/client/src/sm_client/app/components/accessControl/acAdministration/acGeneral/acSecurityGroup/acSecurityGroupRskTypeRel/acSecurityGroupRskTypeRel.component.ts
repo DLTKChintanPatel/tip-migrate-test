@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SecGrpToRskTypeRelSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
@@ -23,7 +23,8 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
@@ -47,8 +48,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupRskTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupRskTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.acSecurityGroupRskTypeRelService = acSecurityGroupRskTypeRelService;
         this.secGrpToRskTypeRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];

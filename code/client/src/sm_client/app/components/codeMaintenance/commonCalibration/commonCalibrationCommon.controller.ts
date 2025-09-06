@@ -8,11 +8,12 @@ import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckbo
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { Router } from '@angular/router';
 
 export class CommonCalibrationCommonController extends BaseCommonCriteriaController {
 
-    constructor(public name: string, public domain: CommonCalibrationDomain, public commonCalibrationService: CommonCalibrationService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public domain: CommonCalibrationDomain, public commonCalibrationService: CommonCalibrationService,  public tipSharedService: TipSharedService, public router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     showWarningMessage(msg: string, decision: string) {

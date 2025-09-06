@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -22,7 +23,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,        FormsModule
+        TipDownloadFileComponent,
+        FormsModule
     ],    
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
@@ -51,8 +53,8 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         }
     }
 
-    constructor(chLetterService: ChLetterService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chLetter', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
+    constructor(chLetterService: ChLetterService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService, router: Router) {
+        super('chLetter', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService, router);
 
         this.chLetterService = chLetterService;
         this.domain = chReportsDomain;

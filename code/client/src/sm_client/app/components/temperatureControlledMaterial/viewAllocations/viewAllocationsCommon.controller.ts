@@ -1,5 +1,6 @@
 // MIGRATION: Replaced NavigationService with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -11,9 +12,9 @@ export class ViewAllocationsCommonController extends BaseComponentController {
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     constructor(public name: string,
-        public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
+        public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService, router: Router,
         public viewAllocationsService: ViewAllocationsService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.navigationService = tipSharedService.navigationService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { DmDepartmentToApprovalRelationQueryModule } from './dmDepartmentToApprovalRelationQuery/dmDepartmentToApprovalRelationQuery.module';
-import { DmDepartmentToApprovalRelationListModule } from './dmDepartmentToApprovalRelationList/dmDepartmentToApprovalRelationList.module';
+import { DmdepartmenttoapprovalrelationqueryModule } from './dmDepartmentToApprovalRelationQuery/dmDepartmentToApprovalRelationQuery.module';
+import { DmdepartmenttoapprovalrelationlistModule } from './dmDepartmentToApprovalRelationList/dmDepartmentToApprovalRelationList.module';
 import { DmDepartmentToApprovalRelationFormViewModule } from './dmDepartmentToApprovalRelationFormView/dmDepartmentToApprovalRelationFormView.module';
 import { DmDepartmentToApprovalRelation }  from './dmDepartmentToApprovalRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        DmDepartmentToApprovalRelationQueryModule, DmDepartmentToApprovalRelationListModule,
+        DmdepartmenttoapprovalrelationqueryModule, DmdepartmenttoapprovalrelationlistModule,
         DmDepartmentToApprovalRelationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

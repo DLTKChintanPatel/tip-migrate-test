@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -11,8 +12,8 @@ import BaseComponentController from '../../baseComponent.controller';
 export class CriteriaStatusCommonController extends BaseComponentController {
     domain: CriteriaStatusDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, criteriaStatusDomain: CriteriaStatusDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, criteriaStatusDomain: CriteriaStatusDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.domain = criteriaStatusDomain;
     }
@@ -43,15 +44,15 @@ export class CriteriaStatusCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.criteriastatus.criteriastatuslist');
+        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatuslist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.criteriastatus.criteriastatusquery');
+        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatusquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.criteriastatus.criteriastatusformview');
+        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatusformview']);
     }
     
 }

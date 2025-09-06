@@ -1,17 +1,16 @@
-// LINT_TAG E6D2B1CAF721EC93027B9EC2988F2EAE4E19EFEC032A9E44B7739254F1E04EBF
 'use strict';
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeFormViewService} from "./programCodeFormView.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
@@ -31,8 +30,8 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     vari: any[];
     record: any;
     constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeFormView", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("programCodeFormView", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.programCodeFormViewService = programCodeFormViewService;
         this.domain = programCodeDomain;
         this.angularDataService = angularDataService;

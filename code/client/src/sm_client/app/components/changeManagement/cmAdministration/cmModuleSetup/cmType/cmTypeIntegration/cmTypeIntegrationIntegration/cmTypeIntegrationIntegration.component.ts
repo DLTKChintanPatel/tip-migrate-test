@@ -1,8 +1,8 @@
-// LINT_TAG C4E5FEFAD1C8BF3EE3325FE05CE55591A9F35EE240A00214022D7491819416EC
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmTypeDomain } from "../../cmType.domain";
 import { CmTypeService } from "../../cmType.svc";
@@ -20,8 +20,8 @@ import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegrat
 })
 export class CmTypeIntegrationIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     
-    constructor(public cmTypeIntegrationIntegrationService: CmTypeIntegrationIntegrationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeIntegrationIntegration", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public cmTypeIntegrationIntegrationService: CmTypeIntegrationIntegrationService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeIntegrationIntegration", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

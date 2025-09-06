@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -7,6 +6,7 @@ import { ChangePriorityListService } from './changePriorityList.service';
 import {ChangePriorityDomain, ChangePriorityDomainEventTypes} from '../changePriority.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -32,8 +32,8 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
 
     constructor(changePriorityListService: ChangePriorityListService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changePriorityList", angularDataService, navigationService, changePriorityDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changePriorityList", angularDataService, navigationService, changePriorityDomain, tipSharedService, router);
 
         this.changePriorityListService = changePriorityListService;
 

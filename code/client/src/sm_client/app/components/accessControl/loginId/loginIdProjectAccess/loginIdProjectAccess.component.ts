@@ -10,7 +10,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProjectAccessService } from "./loginIdProjectAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import {  ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
@@ -19,6 +18,7 @@ import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'login-id-project-access',
@@ -26,7 +26,8 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -59,8 +60,8 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
           this.projectFindForm.componentSetter(element);
     }
     
-    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdProjectAccess", loginIdService, domain, tipSharedService);
+    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdProjectAccess", loginIdService, domain, tipSharedService, router);
 
     }
 

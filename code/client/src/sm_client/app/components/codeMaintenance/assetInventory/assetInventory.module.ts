@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -9,8 +8,6 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { AssetInventoryQueryModule } from './assetInventoryQuery/assetInventoryQuery.module';
-import { AssetInventoryListModule } from './assetInventoryList/assetInventoryList.module';
 import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { AssetInventory }  from './assetInventory.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -23,8 +20,12 @@ import { AssetInventory }  from './assetInventory.component';
         FormsModule,
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AssetInventoryQueryModule, AssetInventoryListModule,
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
         AssetNumberFindFormModule,
         AssetInventory
     ],

@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,8 +24,8 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     testInfoTypes: string[];
     vari: any;
     warningMessage: any;
-    constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-    super('tmSetupValidation', tmSetupDomain, tipSharedService);
+    constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+    super('tmSetupValidation', tmSetupDomain, tipSharedService, router);
 
         this.tmSetupValidationService = tmSetupValidationService;
         this.domain = tmSetupDomain;
@@ -57,7 +57,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

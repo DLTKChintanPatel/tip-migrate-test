@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -14,7 +15,6 @@ import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasic
 import * as lodash from 'lodash';
 import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
@@ -41,8 +41,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     useHistory: string = "";
     newDMType: boolean = false;
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmType", domain, tipSharedService, dmTypeService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super("dmType", domain, tipSharedService, dmTypeService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -237,7 +237,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
         this.showWarningMessage(message).then(() => {
             if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeactivation')) {
-                this.navigationService.goToState('app.dmtype.dmtypeactivation').then(() => {
+                this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]).then(() => {
                     setTimeout(() => {
                         $("#autoAssignDocOwner").trigger("focus");
                     }, 0);
@@ -269,10 +269,10 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.navigationService.goToState('app.dmtype.dmtypeactivation', { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' });
+        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')], { queryParams: { "focus": "dmTypeCode" } });
     }
 
-    isDeleteDisabled(){
+    isDeleteDisabled(): boolean {
         return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.dmTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.dmType || !(this.domain.dmType.dmTypePk >0);
     }
 

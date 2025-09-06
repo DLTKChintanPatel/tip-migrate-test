@@ -1,11 +1,9 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
@@ -44,6 +42,7 @@ import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSamp
 import * as pdfjsLib from 'pdfjs-dist';
 import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 
@@ -254,8 +253,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     constructor(charManagementFormViewService: CharManagementFormViewService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementFormView", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementFormView", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;

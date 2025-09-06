@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -9,17 +10,17 @@ import BaseComponentController from '../../baseComponent.controller';
 export class DesignAuthorityCommonController extends BaseComponentController {
     domain: DesignAuthorityDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, designAuthorityDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.domain = designAuthorityDomain;
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthoritylist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityformview');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthorityformview']);
     }
 }

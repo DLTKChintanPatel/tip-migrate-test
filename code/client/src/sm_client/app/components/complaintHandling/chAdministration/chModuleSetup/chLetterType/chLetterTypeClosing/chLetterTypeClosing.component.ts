@@ -3,11 +3,11 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeClosingService } from "./chLetterTypeClosing.service";
@@ -21,7 +21,8 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
+        DxHtmlEditorModule,
+        DxCheckBoxModule,        FormsModule
     ],    
 })
 
@@ -38,8 +39,8 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
     constructor(chLetterTypeClosingService: ChLetterTypeClosingService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("chLetterTypeClosing", angularDataService, navigationService, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chLetterTypeClosing", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.chLetterTypeClosingService = chLetterTypeClosingService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;

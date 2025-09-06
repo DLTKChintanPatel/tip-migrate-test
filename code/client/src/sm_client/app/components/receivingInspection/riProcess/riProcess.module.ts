@@ -1,12 +1,12 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { RiPriorityByPoLineNumberModule } from "./riPriorityByPoLineNumber/riPriorityByPoLineNumber.module";
 // import { RiPriorityByInspectionModule } from './riProcess.component';
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     RiPriorityByPoLineNumberModule,
     // RiPriorityByInspectionModule
   ],

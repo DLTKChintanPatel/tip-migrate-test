@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
@@ -8,8 +9,8 @@ export class LogEventsCommonController extends BaseComponentController {
     domain: LogEventsDomain;
     navigationService: NavigationService;
 
-    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, logEventsDomain, tipSharedService);
+    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, logEventsDomain, tipSharedService, router);
         this.domain = logEventsDomain;
         // Removed UI-Router reference - replaced with NavigationService
 
@@ -18,9 +19,9 @@ export class LogEventsCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

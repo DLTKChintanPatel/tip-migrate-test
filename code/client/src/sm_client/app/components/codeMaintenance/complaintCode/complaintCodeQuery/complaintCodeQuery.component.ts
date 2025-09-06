@@ -1,6 +1,4 @@
-// LINT_TAG 496187ACBF2ACF6B0E23378C524EE5C22542B2C9D4BC4F959A0BF02E21074FFF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -15,6 +13,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ComplaintCodeCommonController } from '../complaintCodeCommon.controller';
 import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/complaintCodeListRequestDTO.model";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'complaint-code-query',
@@ -22,7 +21,8 @@ import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
@@ -33,8 +33,8 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     navigationService: NavigationService;
     vari: any[];
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
-                navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeQuery", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("complaintCodeQuery", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.complaintCodeQueryService = complaintCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;

@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {StandardClosureDomain} from './standardClosure.domain';
+import { Router } from '@angular/router';import {StandardClosureDomain} from './standardClosure.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -32,8 +32,8 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
 
     constructor(private standardClosureService: StandardClosureService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("standardClosure", angularDataService, navigationService, standardClosureDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosure", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

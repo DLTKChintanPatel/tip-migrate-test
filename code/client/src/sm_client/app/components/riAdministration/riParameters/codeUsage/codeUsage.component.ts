@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -29,8 +29,8 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
    
     constructor(codeusageService: CodeusageService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("codeusage", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("codeusage", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.codeusageService = codeusageService;
 

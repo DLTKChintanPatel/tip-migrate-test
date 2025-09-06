@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {IndustrialSecurityClassificationDomain} from './industrialSecurityClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -30,8 +31,8 @@ export class IndustrialSecurityClassification extends BaseComponentController im
 
     constructor(private industrialSecurityClassificationService: IndustrialSecurityClassificationService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassification", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("industrialSecurityClassification", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService, router);
         this.domain = industrialSecurityClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

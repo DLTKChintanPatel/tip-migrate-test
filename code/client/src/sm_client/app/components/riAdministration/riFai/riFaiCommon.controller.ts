@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -6,7 +7,6 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
@@ -16,8 +16,8 @@ export class RiFaiCommonController extends BaseComponentController {
     currentModified: boolean;
     isNewRecord: boolean;
 
-    constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riFaiDomain, tipSharedService);
+    constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riFaiDomain, tipSharedService, router);
         this.domain = riFaiDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

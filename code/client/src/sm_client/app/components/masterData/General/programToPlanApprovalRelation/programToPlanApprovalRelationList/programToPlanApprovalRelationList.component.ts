@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 // MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -31,8 +31,8 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
 
     constructor(programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationList", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToPlanApprovalRelationList", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.programToPlanApprovalRelationListService = programToPlanApprovalRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

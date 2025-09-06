@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule, Router } from '@angular/router';
+'use strict';
 import { GtTypeDomain } from './../gtType.domain';
 import { GtTypeService } from './../gtType.service';
 import { GtTypeCommonController } from './../gtTypeCommon.controller';
@@ -24,8 +25,8 @@ export class GtTypeUiConfigComponent extends GtTypeCommonController implements O
     languageOptionClassName: string;
     generalUiConfig: string;
 
-    constructor(public domain: GtTypeDomain, public tipSharedService: TipSharedService, public gtTypeService: GtTypeService) {
-        super("gtTypeUiConfig", domain, tipSharedService, gtTypeService);
+    constructor(public domain: GtTypeDomain, public tipSharedService: TipSharedService, public gtTypeService: GtTypeService, router: Router) {
+        super("gtTypeUiConfig", domain, tipSharedService, gtTypeService, router);
     }
 
     ngOnInit(): void {

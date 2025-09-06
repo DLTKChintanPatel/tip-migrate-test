@@ -1,8 +1,7 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -31,7 +30,8 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -55,8 +55,8 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(public relationService: ChTypeRelProcessReportTypeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelProcessReportType", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelProcessReportType", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

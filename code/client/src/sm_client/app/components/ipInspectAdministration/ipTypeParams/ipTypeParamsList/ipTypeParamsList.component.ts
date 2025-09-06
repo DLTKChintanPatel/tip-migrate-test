@@ -1,10 +1,9 @@
-// LINT_TAG 242375204B9C8BC10E8BAAD25CCE79B43A56726F7978B9014CF8A21A16AE9230
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -51,9 +50,8 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     ipTypeParamsListGridConfig: TipGridConfig<IpType>;
     firstLoad: boolean;
 
-    constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
-        super("ipTypeParamsList", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+    constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsList", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.ipTypeParamsListService = ipTypeParamsListService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -201,7 +199,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     navigateToActivationPage() {
-        this.navigationService.goToState( 'app.iptypeparams.iptypeparamsactivation' );
+        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsactivation')]);
     }
     
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

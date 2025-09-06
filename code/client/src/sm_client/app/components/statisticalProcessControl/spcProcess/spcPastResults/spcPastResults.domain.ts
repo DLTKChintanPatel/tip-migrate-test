@@ -1,8 +1,6 @@
-// LINT_TAG C896E61256600FA793F780F7B5BDEA9D438E8A131D784EAFF08DD8D97B62AF24
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { SpcPointDTO } from 'src/sm_client/app/common/dataservice/dto/spcPointDTO.model';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';

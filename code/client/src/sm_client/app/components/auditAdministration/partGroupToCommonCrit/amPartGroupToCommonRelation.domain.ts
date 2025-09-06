@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,7 +22,8 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     currentSelectedRecord: GPartGroup;
     originalGridData: (GPartGroup) [];
     newRecord: boolean;
-    queryData: PartGroupToCommonCritQuery 
+    queryData: PartGroupToCommonCritQuery;
+    userData: PartGroupToCommonCritQuery; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -181,6 +181,11 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
     clearQueryData(){
         this.queryData = {
+            partGroup: "",
+            partGroupDesc: "",
+            usingChildren: false
+        };
+        this.userData = {
             partGroup: "",
             partGroupDesc: "",
             usingChildren: false

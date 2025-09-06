@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -25,11 +24,4 @@ import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component"
         RskTypeNotificationsComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeNotificationsModule { }
-
-export { RskTypeNotificationsModule };
+export class RskTypeNotificationsModule { }

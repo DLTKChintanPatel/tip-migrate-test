@@ -1,5 +1,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,7 +16,6 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
@@ -36,6 +36,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
@@ -47,6 +48,7 @@ let inputElem = null;
         GenericCodeMaintenanceTabsComponent,
         FormsModule,
         CommonModule,
+        RouterModule,
         GridComponent,
         PartNumberFindFormComponent,
         CustomerFindFormComponent,
@@ -101,8 +103,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     showError: boolean;
     uploadedCritRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService);
+    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService, router);
         this.domain = riSpecificCriteriaDomain;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;

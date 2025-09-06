@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -9,10 +8,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-// MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
 // CategoryCodeFindFormModule import removed - was empty class from component file
 
 @NgModule({
@@ -23,8 +20,11 @@ import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
         GridModule,
         // CategoryCodeFindFormModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        // CaTypeRelCategoryCode removed - standalone component
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
     declarations: [
         // No declarations - standalone components managed separately
@@ -33,4 +33,4 @@ import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
         // No exports - standalone components used directly
     ]
 })
-export class CaTypeRelCategoryCodeModule { }
+export class CatyperelcategorycodeModule {}

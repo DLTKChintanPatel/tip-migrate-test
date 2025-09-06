@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChListService } from "./chList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
@@ -60,8 +60,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
     constructor(public chListService: ChListService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public complainthandlingservice: ComplaintHandlingService,
-        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
-        super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain, router: Router) {
+        super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         if (this.domain.isShopFloorCh) {
             this.domain.externalDomain = shopFloorExecutionDomain;

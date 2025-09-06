@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -13,8 +12,8 @@ import { SampleMethodToSampleSize } from "./sampleMethodToSampleSize.component";
 // 
 // MIGRATION: State import disabled
 import { SampleMethodToSampleSizeFormViewModule } from "./sampleMethodToSampleSizeFormView/sampleMethodToSampleSizeFormView.module";
-import { SampleMethodToSampleSizeListModule } from "./sampleMethodToSampleSizeList/sampleMethodToSampleSizeList.module";
-import { SampleMethodToSampleSizeQueryModule } from './sampleMethodToSampleSizeQuery/sampleMethodToSampleSizeQuery.module';
+import { SamplemethodtosamplesizelistModule } from "./sampleMethodToSampleSizeList/sampleMethodToSampleSizeList.module";
+import { SamplemethodtosamplesizequeryModule } from './sampleMethodToSampleSizeQuery/sampleMethodToSampleSizeQuery.module';
 
 @NgModule({
     imports: [
@@ -23,7 +22,7 @@ import { SampleMethodToSampleSizeQueryModule } from './sampleMethodToSampleSizeQ
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        SampleMethodToSampleSizeQueryModule, SampleMethodToSampleSizeListModule,
+        SamplemethodtosamplesizequeryModule, SamplemethodtosamplesizelistModule,
         SampleMethodToSampleSizeFormViewModule,
         SampleMethodToSampleSize
     ],

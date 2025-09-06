@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from './rskType.domain';
@@ -15,8 +15,8 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
-    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     onInit(): void {
@@ -89,11 +89,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypeactivation');
+        this.router.navigate(['app.rsktype.rsktypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypelist');
+        this.router.navigate(['app.rsktype.rsktypelist']);
     }
 
     validateNotificationTemplate(field: string): void {

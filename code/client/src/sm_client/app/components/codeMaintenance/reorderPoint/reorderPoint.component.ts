@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -7,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {ReorderPointService} from './reorderPoint.service';
+import { Router } from '@angular/router';import {ReorderPointService} from './reorderPoint.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
@@ -64,8 +63,8 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     }
     
     constructor(private reorderPointService: ReorderPointService, angularDataService: AngularDataService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("reorderPoint", angularDataService, navigationService, null, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("reorderPoint", angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

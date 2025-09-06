@@ -1,7 +1,6 @@
-// LINT_TAG 3A1CF03D6BFB0835D97028CEA562B2628ED63BA02A75467439B89668400ADA
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -60,8 +59,8 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
 
     constructor(public domain: ReceivingInspectionDomain,  
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService) {
-		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

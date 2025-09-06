@@ -1,9 +1,8 @@
-// LINT_TAG F87707D8B49A4F7160F8319771010E5C4CFB77F7B6002F6C4A25368D3F01F36C
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupVoidRevReassignService } from './ncTypeSetupVoidRevReassign.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -26,8 +25,8 @@ export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController impl
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupVoidRevReassign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupVoidRevReassign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

@@ -1,9 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChangePriorityQueryService } from './changePriorityQuery.service';
 import {ChangePriorityDomain} from '../changePriority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -40,8 +40,8 @@ export class ChangePriorityQuery extends BaseComponentController {
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(changePriorityQueryService: ChangePriorityQueryService, angularDataService: AngularDataService, 
-        changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changePriorityQuery", angularDataService, navigationService, changePriorityDomain, tipSharedService);
+        changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changePriorityQuery", angularDataService, navigationService, changePriorityDomain, tipSharedService, router);
         
         this.changePriorityQueryService = changePriorityQueryService;
         this.angularDataService = angularDataService;

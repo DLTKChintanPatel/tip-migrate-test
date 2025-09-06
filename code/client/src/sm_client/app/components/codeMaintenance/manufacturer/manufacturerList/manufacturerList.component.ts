@@ -1,6 +1,4 @@
-// LINT_TAG 65B9179F1F1439BB4F2AA170DE1D8A5942CA14FE912F17FA65D925BC0D1E72BB
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,14 +14,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'manufacturer-list',
     templateUrl: './manufacturerList.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +42,8 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(manufacturerListService: ManufacturerListService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('manufacturerList', angularDataService, navigationService, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('manufacturerList', angularDataService, navigationService, manufacturerDomain, tipSharedService, router);
         
         this.manufacturerListService = manufacturerListService;
         this.angularDataService = angularDataService;

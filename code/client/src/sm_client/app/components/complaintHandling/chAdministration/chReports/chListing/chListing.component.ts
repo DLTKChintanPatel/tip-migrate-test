@@ -2,12 +2,12 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChListingService } from "./chListing.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
@@ -28,7 +28,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
+        TipDownloadFileComponent,
+        TipDateFieldModule,
+        FormsModule
     ],    
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
@@ -102,8 +104,8 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         }
     }
 
-    constructor(chListingService: ChListingService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chListing', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
+    constructor(chListingService: ChListingService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService, router: Router) {
+        super('chListing', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService, router);
 
         this.chListingService = chListingService;
         this.domain = chReportsDomain;

@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtEscalationDomain} from './gtEscalation.domain';
 import { GtEscalationService } from './gtEscalation.service';
@@ -27,8 +28,8 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor( angularDataService: AngularDataService, gtEscalationDomain: GtEscalationDomain,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtEscalation", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalation", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
         this.domain = gtEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -42,8 +42,8 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindFormComponent: ConsumableInventoryFindFormComponent;
     
     constructor(consumableTransactionDomain: ConsumableTransactionDomain, angularDataService: AngularDataService, consumableTransactionService: ConsumableTransactionService,
-        tipSharedService: TipSharedService) {
-        super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
+        tipSharedService: TipSharedService, protected router: Router) {
+        super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         this.angularDataService = angularDataService;
         this.domain = consumableTransactionDomain;
         this.vari = this.angularDataService.returnLanguage();

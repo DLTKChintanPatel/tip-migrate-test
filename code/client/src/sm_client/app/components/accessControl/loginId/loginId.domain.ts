@@ -118,7 +118,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.gridRefreshClicked = false;
         this.clearNonSetupAttributes();
         this.initGridStateInfo();
-        this.dataChanged = false
+        this.dataChanged = false;
     }
 
     clearNonSetupAttributes() {

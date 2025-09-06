@@ -1,8 +1,8 @@
-// LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
@@ -10,7 +10,6 @@ import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
@@ -39,8 +38,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;

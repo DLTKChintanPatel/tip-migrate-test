@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { cloneDeep } from "lodash";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -23,7 +24,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -47,9 +49,8 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     gridAgentOrganizationConfig: TipGridConfig<any>;
     gridAgentWarehouseConfig: TipGridConfig<any>;
 
-    constructor(private hostMappingService: HostMappingService ,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("hostMapping",configurationInterfaceService,  domain, tipSharedService);
+    constructor(private hostMappingService: HostMappingService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, protected router: Router) {
+        super("hostMapping",configurationInterfaceService,  domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -337,7 +338,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.navigationService.goToState('app.configurationinterface.agentlog');
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]);
     }
 
 }

@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -16,6 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'disposition-code-query',
 	templateUrl: './dispositionCodeQuery.html',
@@ -37,8 +37,8 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private dispositionCodeQueryService: DispositionCodeQueryService, angularDataService: AngularDataService, 
-        dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dispositionCodeQuery", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
+        dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCodeQuery", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = dispositionCodeDomain;

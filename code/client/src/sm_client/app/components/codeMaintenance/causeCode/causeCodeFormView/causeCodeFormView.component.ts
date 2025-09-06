@@ -1,6 +1,4 @@
-// LINT_TAG 4FCD4945C87DFB58070AB0392526F1B20A42404D71D92D0BE7E2BCB73A0B3351
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +14,7 @@ import * as lodash from 'lodash';
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -39,9 +38,9 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("causeCodeFormView", angularDataService, navigationService, causeCodeDomain, tipSharedService);
+        super("causeCodeFormView", angularDataService, navigationService, causeCodeDomain, tipSharedService, router);
         
         this.causeCodeFormViewService = causeCodeFormViewService;
         this.causeCodeService = causeCodeService;

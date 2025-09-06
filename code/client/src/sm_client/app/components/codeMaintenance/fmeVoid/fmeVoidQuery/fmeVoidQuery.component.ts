@@ -1,9 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -15,7 +15,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'fme-void-query',
@@ -39,9 +38,8 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
-        fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeVoidQuery", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
+    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeVoidQuery", angularDataService, navigationService, fmeVoidDomain, tipSharedService, router);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
         this.angularDataService = angularDataService;
@@ -205,9 +203,9 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

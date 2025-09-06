@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -86,8 +86,8 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     critStatusArray: string[];
     accountabilityArray: string[];
 
-    constructor(riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaQuery", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaQueryService);
+    constructor(riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaQuery", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaQueryService, router);
         this.riSpecificCriteriaQueryService = riSpecificCriteriaQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

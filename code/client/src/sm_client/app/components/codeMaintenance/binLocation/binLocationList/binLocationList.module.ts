@@ -5,17 +5,19 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { BinLocationList } from './binLocationList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([]),
-        BinLocationList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    declarations: [
     ],
 })
-class BinLocationListModule { }
-
-export { BinLocationListModule };
+export class BinlocationlistModule {}

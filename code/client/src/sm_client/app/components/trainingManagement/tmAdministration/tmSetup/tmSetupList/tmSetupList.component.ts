@@ -1,7 +1,7 @@
 import { OnDestroy, AfterViewInit, ViewChild, Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
@@ -12,16 +12,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import * as lodash from 'lodash';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 // MIGRATION: UI-Router removed - StateParams functionality replaced by ActivatedRoute
-// import { StateParams } from '@uirouter/core/lib/params/stateParams';
-
 @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],    
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -36,8 +35,8 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super('tmSetupList', tmSetupDomain, tipSharedService);
+    constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmSetupList', tmSetupDomain, tipSharedService, router);
 
         this.tmSetupListService = tmSetupListService;
         this.domain = tmSetupDomain;
@@ -263,7 +262,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

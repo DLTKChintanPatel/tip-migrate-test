@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { TmTrainingTypeQueryModule } from './tmTrainingTypeQuery/tmTrainingTypeQuery.module';
-import { TmTrainingTypeListModule } from './tmTrainingTypeList/tmTrainingTypeList.module';
+import { TmtrainingtypequeryModule } from './tmTrainingTypeQuery/tmTrainingTypeQuery.module';
+import { TmtrainingtypelistModule } from './tmTrainingTypeList/tmTrainingTypeList.module';
 import { TmTrainingTypeFormViewModule } from './tmTrainingTypeFormView/tmTrainingTypeFormView.module';
 import { TmTrainingType }  from './tmTrainingType.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        TmTrainingTypeQueryModule, TmTrainingTypeListModule,
+        TmtrainingtypequeryModule, TmtrainingtypelistModule,
         TmTrainingTypeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

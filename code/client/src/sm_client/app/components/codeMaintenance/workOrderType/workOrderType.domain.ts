@@ -1,4 +1,3 @@
-// LINT_TAG C4F58DF3AE314871DA4D4A04F2255E4C31A2AF050494EDE01E50A3C5ADA717D1
 'use strict';
 
 import {Injectable} from "@angular/core";
@@ -28,6 +27,11 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: {
+        usingChildren: boolean;
+        [key: string]: any;
+
+    };
+    userData: {
         usingChildren: boolean;
         [key: string]: any;
 
@@ -71,6 +75,11 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
     clear () {
         this.active = true;
         this.queryData = {
+            usingChildren: false,
+            workOrderType: "",
+            workOrderTypeDesc: ""
+        };
+        this.userData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""

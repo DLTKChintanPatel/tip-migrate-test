@@ -1,7 +1,7 @@
-// LINT_TAG F263C15C51EE38DB431095E584AE77633354EEAA3E4E523EB1DD735969E3DAEF
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,7 +14,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
@@ -29,7 +28,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
   })
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
@@ -46,8 +46,8 @@ import * as lodash from 'lodash';
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService, router);
             this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
             this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;

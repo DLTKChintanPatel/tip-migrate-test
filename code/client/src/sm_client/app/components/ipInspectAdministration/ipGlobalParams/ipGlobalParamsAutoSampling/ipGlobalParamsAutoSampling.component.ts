@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
@@ -25,8 +25,8 @@ export class IpGlobalParamsAutoSampling extends IpGlobalParamsController impleme
     initSampleLevelArray: string[];
     autoSampRunDate: string;
 
-    constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-        super("ipGlobalParamsAutoSampling", domain, tipSharedService, ipGlobalParamsService);
+    constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+        super("ipGlobalParamsAutoSampling", domain, tipSharedService, ipGlobalParamsService, router);
 
         this.domain = domain;
         this.ipGlobalParamsAutoSamplingService = ipGlobalParamsAutoSamplingService;

@@ -1,6 +1,4 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,14 +17,15 @@ import { CaTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/ca
 import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'ca-type-rel-report-type',
     templateUrl: './catypeRelReportType.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 
@@ -54,8 +53,8 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     reportTypeList: CaProcessReport[];
 
     constructor(relationService: CaTypeRelReportTypeService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caTypeRelReportType", caTypeService, caTypeDomain, navigationService, tipSharedService);
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caTypeRelReportType", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = caTypeDomain;
     }

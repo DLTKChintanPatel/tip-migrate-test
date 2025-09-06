@@ -4,8 +4,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from '../workCenter.domain';
@@ -18,7 +17,8 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],  })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;
@@ -29,8 +29,8 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('workCenterQuery', angularDataService, navigationService, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenterQuery', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterQueryService = workCenterQueryService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;

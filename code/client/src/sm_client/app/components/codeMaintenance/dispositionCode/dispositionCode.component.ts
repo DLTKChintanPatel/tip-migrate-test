@@ -10,6 +10,7 @@ import { DispositionCodeService } from './dispositionCode.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'disposition-code',
     templateUrl: './dispositionCode.html',
@@ -29,8 +30,8 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
 
     constructor(private dispositionCodeService: DispositionCodeService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dispositionCode", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCode", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

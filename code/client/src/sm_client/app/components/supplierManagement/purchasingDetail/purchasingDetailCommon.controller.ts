@@ -1,8 +1,8 @@
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
@@ -14,8 +14,8 @@ import { map } from "rxjs/operators";
 export class PurchasingDetailCommonController extends BaseComponentController {
     domain: PurchasingDetailDomain;
     purchasingDetailService: PurchasingDetailService;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService) {
-        super(name, angularDataService, navigationService, purchasingDetailDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService, protected router: Router) {
+        super(name, angularDataService, navigationService, purchasingDetailDomain, tipSharedService, router);
         this.domain = purchasingDetailDomain;
         this.purchasingDetailService = purchasingDetailService;
     }
@@ -23,7 +23,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 
@@ -81,6 +81,6 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     navigateToListTab() {
-        this.navigationService.goToState('app.suppliermanagement.purchasingdetail.gridview',{},{ "reload": 'app.suppliermanagement.purchasingdetail.gridview' });
+        this.router.navigate(['app.suppliermanagement.purchasingdetail.gridview'], { queryParams: { "reload": 'app.suppliermanagement.purchasingdetail.gridview' } });
     }
 }

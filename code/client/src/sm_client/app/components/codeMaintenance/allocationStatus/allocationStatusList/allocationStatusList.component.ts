@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,6 +7,7 @@ import { AllocationStatusListService } from './allocationStatusList.service';
 import {AllocationStatusDomain, AllocationStatusDomainEventTypes} from '../allocationStatus.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -36,8 +36,8 @@ export class AllocationStatusList extends BaseComponentController implements OnI
    
     constructor(allocationStatusListService: AllocationStatusListService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("allocationStatusList", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("allocationStatusList", angularDataService, navigationService, allocationStatusDomain, tipSharedService, router);
 
         this.allocationStatusListService = allocationStatusListService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -57,12 +57,10 @@ export class AllocationStatusList extends BaseComponentController implements OnI
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.userData().then(() => {
-            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TCMAllocationStatus, AllocationStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-                this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.allocationStatusListService.getListGridColumns(this.vari[0]), 
-                this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        });
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TCMAllocationStatus, AllocationStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.allocationStatusListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

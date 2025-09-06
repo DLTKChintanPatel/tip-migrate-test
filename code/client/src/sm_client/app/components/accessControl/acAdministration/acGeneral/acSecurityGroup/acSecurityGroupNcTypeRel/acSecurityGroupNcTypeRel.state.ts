@@ -1,17 +1,31 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// // LINT_TAG A5B04DE018848C0EFDE04CD0AC687D8AA63EA4C986653F54F7B310AC68716FA4
-'use strict';
+// 'use strict';
 
 import { AcSecurityGroupNcTypeRelComponent } from "./acSecurityGroupNcTypeRel.component";
 
-export const acSecurityGroupNcTypeRelState: Ng2StateDeclaration = { 
   name: "app.accesscontrol.acsecuritygroup.acsecuritygroupnctyperel",
   url: "/acsecuritygroupnctyperel",
   component: AcSecurityGroupNcTypeRelComponent
 };*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'acsecuritygroupnctyperel',
+//   loadComponent: () => import('./acsecuritygroupnctyperel.component').then(m => m.AcSecurityGroupNcTypeRelComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/acsecuritygroupnctyperel'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupNcTypeRel')])

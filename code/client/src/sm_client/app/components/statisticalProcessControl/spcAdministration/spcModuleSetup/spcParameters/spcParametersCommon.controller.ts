@@ -1,16 +1,16 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SpcParametersDomain} from "./spcParameters.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class SpcParametersCommonController extends BaseComponentController {
     domain: SpcParametersDomain;
 
-    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, spcParametersDomain, tipSharedService);
+    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
         this.setAccess();
     }
@@ -18,7 +18,7 @@ export class SpcParametersCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

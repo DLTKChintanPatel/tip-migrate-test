@@ -1,8 +1,7 @@
-// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,8 +25,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caTypeUiConfig", caTypeService, caTypeDomain, navigationService, tipSharedService);
+            navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caTypeUiConfig", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

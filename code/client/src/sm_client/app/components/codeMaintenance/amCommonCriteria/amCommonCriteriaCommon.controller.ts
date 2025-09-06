@@ -1,6 +1,7 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCriteria.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,8 +15,8 @@ import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/d
 
 export class AmCommonCriteriaCommonController extends BaseCommonCriteriaController {
     constructor(moduleName: string, angularDataService: AngularDataService, navigationService: NavigationService,
-        public domain: AmCommonCriteriaDomain, public tipSharedService: TipSharedService, public amCommonCriteriaService: AmCommonCriteriaService) {
-        super(moduleName, angularDataService, navigationService, domain, tipSharedService);
+        public domain: AmCommonCriteriaDomain, public tipSharedService: TipSharedService, public amCommonCriteriaService: AmCommonCriteriaService, router: Router) {
+        super(moduleName, angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     getCommonCriteriaList(queryActiveInactive: boolean): Promise<ExtendedAmCommCrit[]> {

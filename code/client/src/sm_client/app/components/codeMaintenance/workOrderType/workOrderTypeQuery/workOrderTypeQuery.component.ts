@@ -1,6 +1,4 @@
-// LINT_TAG D02E6EECE23824741B63F553A59B8E7D3F3BD68BACB242B56CC7014B881CB2FF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -14,6 +12,7 @@ import {WorkOrderTypeQueryService} from "./workOrderTypeQuery.service";
 import {WorkOrderTypeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeListRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'work-order-type-query',
@@ -21,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -33,8 +33,8 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
         this.workOrderTypeQueryService = workOrderTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;

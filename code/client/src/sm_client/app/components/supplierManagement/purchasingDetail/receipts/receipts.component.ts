@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -20,7 +21,8 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -41,8 +43,8 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
 
     constructor(receiptsService: ReceiptsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("receipts", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+                purchasingDetailService: PurchasingDetailService, router: Router) {
+        super("receipts", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.receiptsService = receiptsService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;

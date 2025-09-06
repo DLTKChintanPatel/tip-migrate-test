@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -15,13 +14,13 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChangeManagementFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'cm-void-query',
 	templateUrl: './cmVoidQuery.html',
@@ -52,9 +51,8 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
-        cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmVoidQuery", angularDataService, navigationService, cmVoidDomain, tipSharedService);
+    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("cmVoidQuery", angularDataService, navigationService, cmVoidDomain, tipSharedService, router);
         
         this.cmVoidQueryService = cmVoidQueryService;
         this.angularDataService = angularDataService;
@@ -246,9 +244,9 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

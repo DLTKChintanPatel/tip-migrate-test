@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,8 +31,8 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     warningMessage: string;
-    constructor (public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService , public tipSharedService: TipSharedService ) {
-        super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService );
+    constructor(public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService, router );
         this.tcTabUrlMap =  new Map();
         this.updateTcTabUrls();
        
@@ -74,7 +75,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.navigationService.goToState(stateUrl);
+            this.router.navigate([this.navigationService.getRouteForState(stateUrl)]);
         }
     }
    

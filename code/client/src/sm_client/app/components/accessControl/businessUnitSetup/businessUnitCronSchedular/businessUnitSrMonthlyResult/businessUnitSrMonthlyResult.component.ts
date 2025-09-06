@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,9 +21,9 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
 export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, OnDestroy {
 
     constructor(public businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService, public domain: 
-        BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+        BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
 
-            super("businessUnitSrMonthlyResult",businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService)
+            super("businessUnitSrMonthlyResult",businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService, router)
 
     }
 

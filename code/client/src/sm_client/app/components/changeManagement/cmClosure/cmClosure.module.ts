@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -13,7 +12,6 @@ import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { CmClosureComponent } from "./cmClosure.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -29,11 +27,13 @@ import { CmClosureComponent } from "./cmClosure.component";
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        CmClosureComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
     exports: [
-        CmClosureComponent
-    ],
+        ],
 })
 export class CmClosureModule {}

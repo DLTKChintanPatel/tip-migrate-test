@@ -1,11 +1,10 @@
-import { RouterModule } from '@angular/router';// LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
+import { RouterModule } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -89,8 +88,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
-        super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
+        super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;

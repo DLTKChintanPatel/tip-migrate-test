@@ -9,11 +9,11 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',
@@ -49,9 +49,9 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
 
     constructor(private businessUnitActivationService: BusinessUnitActivationService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitActivation", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitActivation", domain, tipSharedService, businessUnitSetupService, router);
     }
 
     ngOnInit(): void {

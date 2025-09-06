@@ -1,10 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {FederalSupplyClassificationService} from './federalSupplyClassification.service';
 import {FederalSupplyClassificationDomain} from './federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -34,8 +34,8 @@ export class FederalSupplyClassification extends BaseComponentController impleme
 
     constructor(federalSupplyClassificationService: FederalSupplyClassificationService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService,tipSharedService: TipSharedService) {
-        super("federalSupplyClassification", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
+        navigationService : NavigationService,tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyClassification", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService, router);
 
         this.domain = federalSupplyClassificationDomain;
         this.angularDataService = angularDataService;

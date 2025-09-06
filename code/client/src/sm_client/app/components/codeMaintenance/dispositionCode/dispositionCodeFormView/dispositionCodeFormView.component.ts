@@ -5,7 +5,6 @@ import { DispositionCodeFormViewService } from './dispositionCodeFormView.servic
 import { DispositionCodeDomain } from '../dispositionCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
@@ -13,6 +12,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'disposition-code-form-view',
     templateUrl: './dispositionCodeFormView.html',
@@ -35,8 +35,8 @@ export class DispositionCodeFormView extends BaseComponentController {
 
     constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dispositionCodeFormView", angularDataService, navigationService, dispositionCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCodeFormView", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
 
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;

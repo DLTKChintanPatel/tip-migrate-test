@@ -5,7 +5,7 @@ import { StandardClosureListService } from './standardClosureList.service';
 import {StandardClosureDomain, StandardClosureDomainEventTypes} from '../standardClosure.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -29,8 +29,8 @@ export class StandardClosureList extends BaseComponentController implements OnIn
 
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
 
         this.standardClosureListService = standardClosureListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_CLOSURE_LIST_GRID_CONTAINER;

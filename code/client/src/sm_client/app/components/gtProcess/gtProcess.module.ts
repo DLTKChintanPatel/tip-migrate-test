@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -16,9 +15,9 @@ import { FormsModule } from "@angular/forms";
 import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
-import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
-import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
+import { GtprocessidentModule } from "./gtProcessIdent/gtProcessIdent.module";
+import { GtprocesstoolcriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
+import { GtprocesspmresultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
 import { GtProcessListModule } from "./gtProcessList/gtProcessList.module";
 import { GtProcessCaliResultsModule } from "./gtResults/gtProcessCaliResults/gtProcessCaliResults.module";
 import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProcessPmResults.module';
@@ -33,8 +32,8 @@ import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProce
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GtProcessIdentModule, GtProcessToolCriteriaModule,
-        GtProcessPmResultModule,
+        GtprocessidentModule, GtprocesstoolcriteriaModule,
+        GtprocesspmresultModule,
         GtProcessListModule,
         GtProcessCaliResultsModule,
         GtProcessPmResultsModule,

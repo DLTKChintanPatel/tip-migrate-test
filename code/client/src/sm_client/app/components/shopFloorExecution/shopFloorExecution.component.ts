@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -675,9 +675,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
     }
 
-    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService,
-                tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {
-        super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
+    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router) {
+        super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopfloorexecutiondomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.serialNumbers = null;
@@ -4431,8 +4430,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return firstValueFrom(this.shopFloorExecutionService.saveMaterialAllocationListForDataSegment(params))
             .then(data => {
                 if (data.message) {
-                    // TODO:
-                } else {
+                                    } else {
                     this.deletedMaterialAllocation.set(element.id as number, []);
                 }
             });
@@ -5664,7 +5662,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        this.navigationService.goToState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params);
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params });
     }
 
     clickConfiguration(): void {
@@ -9671,7 +9669,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             hideModal('#sfeGroupManagement');
             this.clearGroupManagementInfo();
-            this.navigationService.goToState("app.shopfloorexecution.sfelist");
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]);
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
@@ -9679,7 +9677,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementCancelClicked(): void {
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
-        this.navigationService.goToState("app.shopfloorexecution.sfelist");
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]);
         this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 
@@ -10302,7 +10300,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             currentSerializedRowIndex > 0 ? gridData[currentSerializedRowIndex - 1].dataSegments : null).then(validationResult => {
             if (validationResult.success) {
                 this.groupManagementGridInfo.selectedRow.dataSegments = validationResult.dataSegments;
-                return null
+                return null;
             } else {
                 return validationResult.message;
             }
@@ -11177,9 +11175,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.angularDataService.setCurrentOperationInfo(null);
         let goToState = 'app.shopfloorexecution.sfelist';
         if (this.currentStateName == goToState) {
-            this.navigationService.goToState(goToState, { 'reload': goToState });
+            this.router.navigate([this.navigationService.getRouteForState(goToState)], { queryParams: { 'reload': goToState } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(goToState);
+            this.router.navigate([this.navigationService.getRouteForState(goToState)]);
         }
     }
 

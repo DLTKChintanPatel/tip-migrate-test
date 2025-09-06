@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -7,7 +8,6 @@ import {ChProcessReportTypeDomain} from "./chProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,9 +18,8 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, chProcessReportTypeDomain: ChProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, chProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, chProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -47,19 +46,19 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.chprocessreporttype.chprocessreporttypelist');
+        this.router.navigate(['app.chprocessreporttype.chprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.chprocessreporttype.chprocessreporttypegeneral');
+        this.router.navigate(['app.chprocessreporttype.chprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.chprocessreporttype.chprocessreporttypeintroduction');
+        this.router.navigate(['app.chprocessreporttype.chprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.chprocessreporttype.chprocessreporttypebodyandclosing');
+        this.router.navigate(['app.chprocessreporttype.chprocessreporttypebodyandclosing']);
     }
 
     loadChProcessReportTypeMemoText(memoType, mtsn) {

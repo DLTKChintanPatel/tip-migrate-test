@@ -4,7 +4,7 @@ import { FailureModeEffectsCommonController } from './../failureModeEffectsCommo
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -90,8 +90,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         public domain: FailureModeEffectsDomain, 
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-        super('fmeApproval', failureModeEffectsService, domain, tipSharedService, notificationService)
+        public notificationService: NotificationService, router: Router) {
+        super('fmeApproval', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit() {

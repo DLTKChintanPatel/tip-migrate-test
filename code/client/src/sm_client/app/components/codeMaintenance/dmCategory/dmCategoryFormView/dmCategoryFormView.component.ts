@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -28,6 +27,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { Router } from '@angular/router';
 @Component({
     selector: 'dm-category-form-view',
     templateUrl: './dmCategoryFormView.html',
@@ -68,8 +68,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmCategoryFormView", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmCategoryFormView", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.domain = dmCategoryDomain;

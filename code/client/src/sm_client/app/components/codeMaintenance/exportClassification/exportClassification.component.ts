@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
 // MIGRATION: UI-Router removed
@@ -32,8 +32,8 @@ export class ExportClassification extends ExportClassificationCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('exportClassification', angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('exportClassification', angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
         this.exportClassificationService = exportClassificationService;
         this.domain = exportClassificationDomain;
         this.angularDataService = angularDataService;

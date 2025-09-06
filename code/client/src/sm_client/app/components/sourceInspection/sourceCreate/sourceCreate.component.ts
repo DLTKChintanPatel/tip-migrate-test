@@ -1,6 +1,7 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
@@ -136,8 +137,8 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
-        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService, router: Router)  {
+        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -164,7 +165,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    clear () {
+    clear(): void {
         this.defaultContacts = [];
         this.poNumber = null;
         this.poLineNumber = null;
@@ -187,14 +188,14 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.cancelHide = false;
     }
 
-    riSetupData() {
+    riSetupData(): Promise<void> {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
                 this.siConfigData = data.riSetup;
                 this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
@@ -202,7 +203,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    getPwadmin() {
+    getPwadmin(): Promise<void> {
         let params = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
@@ -211,7 +212,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
                 this.riPwAdmin = data.riPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
@@ -219,7 +220,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    createSI() {
+    createSI(): void {
         this.clear();
         this.supplierLength = this.userData.suppliers.length;
         if (this.supplierLength == 1) {
@@ -271,7 +272,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         showModal('#siCreate');
     }
 
-    setDefaultSerialLotTraceability(itemMasterRecord: GItemMaster | ItemMasterDTO) {
+    setDefaultSerialLotTraceability(itemMasterRecord: GItemMaster | ItemMasterDTO): void {
         if (!itemMasterRecord) {
             this.siPartTraceBySerialNumber = 'F';
             this.isLotControlled = 'F';
@@ -280,32 +281,32 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
         this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
-        this.siPartRecord = itemMasterRecord;;
+        this.siPartRecord = itemMasterRecord;
     }
 
-    openNcSupplierFindForm() {
+    openNcSupplierFindForm(): void {
       
         this.supplierFindForm.loadComponent().then(element => {
             element.showFindForm(this, this.supplier);
-        })
+        });
     }
 
-    queryManufacturer() {
+    queryManufacturer(): void {
         this.manufacturerFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
-    manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
+    manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent): void {
         this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
       
     }
 
-    singleValueFromArray(array: ManufacturerFindFormEvent, field: string) {
+    singleValueFromArray(array: ManufacturerFindFormEvent, field: string): string {
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 
-    getDefaultContacts() {
+    getDefaultContacts(): void {
         this.invalidSiteCode = false;
         if ( this.supplier ) {
             let params = {
@@ -329,13 +330,13 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    populateFields() {
+    populateFields(): void {
         if (this.poNumber != null && this.poLineNumber != null && this.poLineNumber != 0 && this.releaseNum != null) {
             this.populateData();
         }
     }
 
-    populateData() {
+    populateData(): void {
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
             "poNumber":       this.poNumber.toUpperCase(),
@@ -390,7 +391,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSupplierName(params));
     }
 
-    getSIRecordData(requestData) {
+    getSIRecordData(requestData: any): Promise<any> {
         let userData = this.userData;
         let request = {
             "supplier":           requestData.supplier,
@@ -407,7 +408,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDate() {
+    formatDate(): void {
         this.siScheduleDate = this.siScheduleDate ? frmtDateToDate(this.siScheduleDate) : null;
     }
 
@@ -426,7 +427,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     }
     // }
 
-    countAvailableQty() {
+    countAvailableQty(): void {
         this.countPOQty();
         this.InspQtyError = false;
         this.minusQty = false;
@@ -439,7 +440,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    validateInspQty(inspQty?) {
+    validateInspQty(inspQty?: number): void {
         this.invalidInput = false;
         // this.countAvailableQty();
         if (this.availableQty <= 0) {
@@ -455,7 +456,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    countPOQty() {
+    countPOQty(): void {
         let poQty = [];
         if ( this.shipmentList ) {
             for (let i = 0; i < this.shipmentList.length; i++) {
@@ -469,11 +470,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.shipmentQty = shipmentQty;
     }
 
-    populateInternalContact() {
+    populateInternalContact(): void {
         this.internalContact = this.newWhoResp;
     }
 
-    getInternalContact() {
+    getInternalContact(): void {
         this.infoMessage = "";
         if (!this.supplier) {
             this.invalidSupplier = true;
@@ -500,11 +501,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    siCreate() {
+    siCreate(): void {
         this.siValidate().then(() => this.siDbCreate()).catch(() => {});
     }
 
-    siDbCreate() {
+    siDbCreate(): void {
         if (this.siPoPartNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
         }
@@ -568,7 +569,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    setSICreateData(params) {
+    setSICreateData(params: any): Promise<any> {
         let userData = this.userData;
         let request = {
             "supplier":        params.supplier,
@@ -593,7 +594,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.setSICreate(request));
     }
 
-    siValidate() {
+    siValidate(): Promise<boolean> {
         return new Promise((resolve, reject) => {
             let isValid = true;
             if (!this.siPoPartNumber) {
@@ -643,7 +644,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     } else {
                         this.focusInspQty();
                     }
-                })
+                });
             }
             if (isValid) {
                 resolve(true);
@@ -653,11 +654,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    validatePO ( params ) {
+    validatePO(params: any): Promise<any> {
         return firstValueFrom(this.sourceCreateService.validatePO( params ));
     }
 
-    clearModelFields() {
+    clearModelFields(): void {
         this.supplier = null;
         this.siteCode = null;
         this.poNumber = null;
@@ -666,7 +667,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siScheduleDate = null;
         this.siPoPartRevision = null;
         this.inspQty = null;
-        this.siPomfgPartNumber = null,
+        this.siPomfgPartNumber = null;
         this.siPartTraceBySerialNumber = null;
         this.internalContact = null;
         this.InspQtyError = false;
@@ -681,11 +682,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.isLotControlled = null;
     }
 
-    cancelSI() {
+    cancelSI(): void {
         this.clearModelFields();
     }
 
-    updateSiteCode() {
+    updateSiteCode(): void {
         if (this.userData.restrictSupplier) {
             this.siteCodeList = [];
             this.defaultContacts = [];
@@ -708,7 +709,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
+    validateSupplierAndGetSiteCodes(): void {
         if (this.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -746,7 +747,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     defer.then(data => {
     //         $log.info('Received Selected Row Data: ', data);
     //         if (data.message) {
-    //             this.navigationService.goToState('error', { "data": data.message });
+    //             this.router.navigate(['error'], { queryParams: { "data": data.message } });
     //         } else {
     //             if (data) {
     //                 parentScope.siCreateCallback(data);
@@ -755,14 +756,14 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     });
     // }
 
-    getSiIdentification(rowData, lockRecord) {
+    getSiIdentification(rowData: any, lockRecord: boolean): Promise<any> {
         if (rowData) {
             return firstValueFrom(this.sourceCreateService.getSiIdentiData(rowData));
         }
     }
 
-    validatePartTraceBySerialNum() {
-        let message = ""
+    validatePartTraceBySerialNum(): void {
+        let message = "";
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord?.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "P":
@@ -786,8 +787,8 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    validatePartTraceByLot() {
-        let message = ""
+    validatePartTraceByLot(): void {
+        let message = "";
         if (this.isLotControlled == "F" && (this.siPartRecord?.traceByHeatCode == 'T' || this.siPartRecord?.traceByLotCode == 'T'
             || this.siPartRecord?.traceByDateCode == 'T')) {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
@@ -812,32 +813,32 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    setDefaultTraceBySerial() {
+    setDefaultTraceBySerial(): void {
         this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
     }
 
-    insertPoNumber() {
+    insertPoNumber(): void {
       
         this.poNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
-    supplierFindFormGridClickOK(supplier: SupplierFindFormEvent) {
+    supplierFindFormGridClickOK(supplier: SupplierFindFormEvent): void {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.disableSupplierField = false;
         this.supplier = supplier[0].supplierNumber;
         this.updateSiteCode();
     }
 
-    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
         this.poNumber = selectedRow[0].poNumber;
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
         this.populateFields();
     }
 
-    poNumberBlur () {
+    poNumberBlur(): void {
         if (!this.poNumber) {
             return;
         }
@@ -861,16 +862,16 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     this.populateFields();
                 }
             }
-        } );
+        });
     }
 
-    insertPartNumber() {
+    insertPartNumber(): void {
         this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
-    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
             this.siPoPartRevision = selectedRow[0].partRevision;
@@ -878,7 +879,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    getSiIdentificationData(params, lockRecord) {
+    getSiIdentificationData(params: any, lockRecord: boolean): Promise<any> {
         let userData = this.userData;
         let request: SiIdentificationRequestDTO = {
             "risn":                     params.risn,
@@ -917,11 +918,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    focusInspQty () {
+    focusInspQty(): void {
        this.doFocus('#inspQty');
     }
 
-    populatePartRelatedFields() {
+    populatePartRelatedFields(): void {
         const params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.siPoPartNumber
@@ -932,13 +933,12 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    openSourceCreateModal() {
+    openSourceCreateModal(): void {
         Promise.all(this.initPromises).then(() => {
             if(this.canCreateSiSetup && this.canCreateSiModule) {
                 this.createSI();
             }
-        })
-
+        });
     }
 }
 

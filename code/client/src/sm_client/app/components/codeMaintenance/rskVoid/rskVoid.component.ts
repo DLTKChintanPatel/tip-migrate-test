@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {RskVoidService} from './rskVoid.service';
+import { Router } from '@angular/router';import {RskVoidService} from './rskVoid.service';
 import {RskVoidDomain} from './rskVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -35,8 +34,8 @@ export class RskVoid extends BaseComponentController implements OnInit, OnDestro
 
     constructor(rskVoidService: RskVoidService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("rskVoid", angularDataService, navigationService, rskVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskVoid", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
 
         this.domain = rskVoidDomain;
         this.angularDataService = angularDataService;

@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {TmSurveyFollowUpFreqService} from './tmSurveyFollowUpFreq.service';
+import { Router } from '@angular/router';import {TmSurveyFollowUpFreqService} from './tmSurveyFollowUpFreq.service';
 import {TmSurveyFollowUpFreqDomain} from './tmSurveyFollowUpFreq.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -38,8 +37,8 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
 
     constructor(tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreq", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmSurveyFollowUpFreq", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService, router);
 
         this.domain = tmSurveyFollowUpFreqDomain;
         this.angularDataService = angularDataService;

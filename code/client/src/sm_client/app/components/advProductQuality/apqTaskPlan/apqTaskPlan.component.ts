@@ -2,9 +2,9 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -159,12 +159,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.taskPlanCommonComponent.componentSetter(element);
     }
     
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqTaskPlanService: ApqTaskPlanService) {
-        super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, router: Router) {
+        super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
         this.apqTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_GENERIC_NAME;
@@ -751,7 +747,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return firstValueFrom(this.apqTaskPlanService.saveApqTaskPlans(request)).then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false
+                    return false;
                 } else {
                     this.forceLoadApqTaskRelatedMemo = true;
                     this.isModified = false;
@@ -1264,7 +1260,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.navigationService.goToState('app.advproductquality.apqprocessing');
+            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]);
         });
     }
 

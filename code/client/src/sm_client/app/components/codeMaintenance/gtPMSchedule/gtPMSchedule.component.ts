@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -22,6 +21,7 @@ import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from 'src/
 import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
+import { Router } from '@angular/router';
 import { GtPmScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmScheduleDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -98,8 +98,8 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     
     constructor(private gtPMScheduleService: GtPMScheduleService, angularDataService: AngularDataService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtPMSchedule", angularDataService, navigationService, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtPMSchedule", angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

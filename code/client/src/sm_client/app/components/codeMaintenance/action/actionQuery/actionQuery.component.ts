@@ -1,12 +1,11 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ActionQueryService } from './actionQuery.service';
 import {ActionDomain} from '../action.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -35,8 +34,8 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(actionQueryService: ActionQueryService, angularDataService: AngularDataService, 
-        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("actionQuery", angularDataService, navigationService, actionDomain, tipSharedService);
+        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("actionQuery", angularDataService, navigationService, actionDomain, tipSharedService, router);
         
         this.actionQueryService = actionQueryService;
         this.angularDataService = angularDataService;

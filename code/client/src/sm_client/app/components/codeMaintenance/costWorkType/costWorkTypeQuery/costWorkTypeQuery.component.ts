@@ -1,9 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CostWorkTypeQueryService } from './costWorkTypeQuery.service';
 import {CostWorkTypeDomain} from '../costWorkType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -30,8 +30,8 @@ export class CostWorkTypeQuery extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 
-        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("costWorkTypeQuery", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
+        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("costWorkTypeQuery", angularDataService, navigationService, costWorkTypeDomain, tipSharedService, router);
         
         this.costWorkTypeQueryService = costWorkTypeQueryService;
         this.angularDataService = angularDataService;
@@ -42,7 +42,11 @@ export class CostWorkTypeQuery extends BaseComponentController {
 
     queryData() {
         let params: CostWorkTypeListRequestDTO = {
-            costWorkType: this.domain.userData.costWorkType,
+            costWorkType: this.domain.userData.costWorkType ? {
+                costWorkType: this.domain.userData.costWorkType,
+                costWorkTypeDesc: this.domain.userData.costWorkTypeDesc,
+                businessUnit: this.userData.businessUnit
+            } : undefined,
             businessUnit: this.userData.businessUnit
         };
 

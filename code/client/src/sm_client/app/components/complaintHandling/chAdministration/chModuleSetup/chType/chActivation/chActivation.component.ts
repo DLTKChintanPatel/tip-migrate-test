@@ -1,4 +1,3 @@
-// LINT_TAG F1DD6513FF2CCBF70B25DB7349713057EF8B3BDE088D69CCE839FC67C1F041A5
 'use strict';
 import { ChActivationService } from './chActivation.service';
 import { ChTypeDomain } from '../chType.domain';
@@ -6,6 +5,7 @@ import { ChTypeService } from '../chType.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -67,8 +67,8 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
         this.notificationTemplateFindFormComponent.componentSetter(element);
     }
 
-    constructor(public chActivationService: ChActivationService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chActivation", domain, tipSharedService);
+    constructor(public chActivationService: ChActivationService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chActivation", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

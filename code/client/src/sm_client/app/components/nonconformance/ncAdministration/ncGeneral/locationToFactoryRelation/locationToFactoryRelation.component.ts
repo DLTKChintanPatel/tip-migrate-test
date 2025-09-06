@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToFactoryRelationDomain } from "./locationToFactoryRelation.domain";
+import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "./locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "./locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "./locationToFactoryRelationCommon.controller";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -23,8 +23,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 export class LocationToFactoryRelationComponent extends LocationToFactoryRelationCommonController  implements OnInit, OnDestroy {
     
-    constructor(locationToFactoryRelationService: LocationToFactoryRelationService, domain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToFactoryRelation', domain, locationToFactoryRelationService, tipSharedService);
+    constructor(locationToFactoryRelationService: LocationToFactoryRelationService, domain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToFactoryRelation', domain, locationToFactoryRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

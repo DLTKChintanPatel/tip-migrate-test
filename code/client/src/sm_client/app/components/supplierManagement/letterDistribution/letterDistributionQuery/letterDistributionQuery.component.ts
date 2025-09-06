@@ -1,7 +1,6 @@
-// LINT_TAG F5747BCAF8F63889CDB288A11CC82E5273E649524267F583A4C5EE6B2E995D82
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
+import { Router } from '@angular/router';
 import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionDomain } from '../letterDistribution.domain';
@@ -40,8 +39,8 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     letterDistributionQueryService: LetterDistributionQueryService;
 
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionQueryService: LetterDistributionQueryService, tipSharedService: TipSharedService) {
-        super("letterdistributionquery", letterDistributionDomain, letterDistributionService, tipSharedService);
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionQueryService: LetterDistributionQueryService, tipSharedService: TipSharedService, router: Router) {
+        super("letterdistributionquery", letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionQueryService = letterDistributionQueryService;
     }
 

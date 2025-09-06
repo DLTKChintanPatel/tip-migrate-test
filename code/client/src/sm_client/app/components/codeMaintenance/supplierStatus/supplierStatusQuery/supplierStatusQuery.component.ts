@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -6,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { SupplierStatusQueryService } from './supplierStatusQuery.service';
+import { Router } from '@angular/router';import { SupplierStatusQueryService } from './supplierStatusQuery.service';
 import {SupplierStatusDomain} from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -44,8 +43,8 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(supplierStatusQueryService: SupplierStatusQueryService, angularDataService: AngularDataService, 
-        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("supplierStatusQuery", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
+        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierStatusQuery", angularDataService, navigationService, supplierStatusDomain, tipSharedService, router);
         
         this.supplierStatusQueryService = supplierStatusQueryService;
         this.angularDataService = angularDataService;

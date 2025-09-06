@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
@@ -22,8 +23,8 @@ export class ApqNotificationTemplate extends BaseComponentController implements 
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('apqNotificationScreen', angularDataService, navigationService, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('apqNotificationScreen', angularDataService, navigationService, null, tipSharedService, router );
     }
 
     ngOnInit(): void {

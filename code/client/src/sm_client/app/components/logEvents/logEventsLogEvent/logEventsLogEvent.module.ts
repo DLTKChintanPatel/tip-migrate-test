@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -17,7 +16,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately,
-        GridModule,
+        GridModule
+    ],
+    declarations: [
         LogEventsLogEvent
     ],
     exports: [

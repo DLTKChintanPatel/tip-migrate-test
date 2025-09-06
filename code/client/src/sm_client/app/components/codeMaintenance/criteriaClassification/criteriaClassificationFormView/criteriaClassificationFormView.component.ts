@@ -1,6 +1,4 @@
-// LINT_TAG F51AB833FC68B954590350BFF495AB2529CB4DD4CE934F00A30584EC3B99FAA6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,6 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {  GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import * as lodash from 'lodash'
 
@@ -33,8 +32,8 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     record: GClassCode;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('criteriaClassificationFormView', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('criteriaClassificationFormView', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
        
         this.criteriaClassificationFormViewService = criteriaClassificationFormViewService;
         this.domain = criteriaClassificationDomain;

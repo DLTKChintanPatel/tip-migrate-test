@@ -1,6 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -25,6 +23,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'cm-type-rel-task-plan-template',
@@ -32,7 +31,8 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         TaskPlanTemplateFindFormComponent
     ],    
 })
@@ -56,8 +56,8 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
     }
     @ViewChild("cmTypeRelTaskPlanTemplateGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: CmTypeRelTaskPlanTemplateService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelTaskPlanTemplate", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public relationService: CmTypeRelTaskPlanTemplateService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelTaskPlanTemplate", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

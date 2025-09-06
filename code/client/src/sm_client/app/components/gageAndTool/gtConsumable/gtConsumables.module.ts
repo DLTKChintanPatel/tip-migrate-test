@@ -1,13 +1,13 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { ConsumableItemModule } from './consumableItem/consumableItem.module';
 import { ConsumableInventoryModule } from "./consumableInventory/consumableInventory.module";
 import { ViewConsumableTransactionsModule } from './viewConsumableTransactions/viewConsumableTransactions.module';
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     ConsumableItemModule,
     ConsumableInventoryModule,
     ViewConsumableTransactionsModule],

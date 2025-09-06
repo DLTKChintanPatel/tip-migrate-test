@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -8,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 
-import { SfeWorkOrderPriorityQueryModule } from './sfeWorkOrderPriorityQuery/sfeWorkOrderPriorityQuery.module';
-import { SfeWorkOrderPriorityListModule } from './sfeWorkOrderPriorityList/sfeWorkOrderPriorityList.module';
+import { SfeworkorderpriorityqueryModule } from './sfeWorkOrderPriorityQuery/sfeWorkOrderPriorityQuery.module';
+import { SfeworkorderprioritylistModule } from './sfeWorkOrderPriorityList/sfeWorkOrderPriorityList.module';
 import { SfeWorkOrderPriorityFormViewModule } from './sfeWorkOrderPriorityFormView/sfeWorkOrderPriorityFormView.module';
 import { SfeWorkOrderPriority }  from './sfeWorkOrderPriority.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        SfeWorkOrderPriorityQueryModule, SfeWorkOrderPriorityListModule,
+        SfeworkorderpriorityqueryModule, SfeworkorderprioritylistModule,
         SfeWorkOrderPriorityFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

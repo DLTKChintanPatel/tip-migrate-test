@@ -13,6 +13,7 @@ import { CustomerMasterService } from './customerMaster.service';
 import {CustomerMasterInactivateCustomerRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
     selector: 'customer-master',
     templateUrl: './customerMaster.html',
@@ -31,8 +32,8 @@ export class CustomerMaster extends CustomerMasterCommonController {
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(customerMasterService: CustomerMasterService, customerMasterDomain: CustomerMasterDomain,
-                tipSharedService: TipSharedService) {
-        super("CustomerMaster", customerMasterDomain, tipSharedService);
+                tipSharedService: TipSharedService, router: Router) {
+        super("CustomerMaster", customerMasterDomain, tipSharedService, router);
 
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

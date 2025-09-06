@@ -1,6 +1,6 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +25,6 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
 import { ComplaintHandlingCommonController } from "./complaintHandlingCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
@@ -174,10 +173,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
-    constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
+    constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
 
-        super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+        super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
@@ -1640,7 +1638,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         "casn": caRecord.casn, 
                         "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
                     }
-                    this.navigationService.goToState('app.correctiveaction.caidentification', this.caIdentificationStateRedirectionParams);
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: this.caIdentificationStateRedirectionParams });
                 }
             });
     }
@@ -1681,7 +1679,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo: string = this.domain.stateToReturn;
-            this.tipSharedService.navigationService.goToState(stateToGo, params);
+            this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
             this.domain.stateToReturn = null;
         }
     }

@@ -6,12 +6,10 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
-import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -19,8 +17,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         DevExtremeModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FmeTypeRelProcessReportComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 class FmeTypeRelProcessReportModule { }

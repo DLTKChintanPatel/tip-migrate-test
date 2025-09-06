@@ -1,16 +1,14 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
-import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module";
+//, MIGRATION: State import disabled
 import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
@@ -23,7 +21,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         TmPersonnelMasterListModule,
-        PersonnelMasterModule,
         TmBusinessUnitModule,
         PersonnelToSkillRelPromptModule,
         GridModule,
@@ -34,6 +31,4 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ],
 })
 
-class TmPersonnelMasterModule {}
-
-export {TmPersonnelMasterModule};
+export class TmPersonnelMasterModule {}

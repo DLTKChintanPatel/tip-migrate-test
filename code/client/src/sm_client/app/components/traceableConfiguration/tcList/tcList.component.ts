@@ -27,6 +27,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'tc-list',
@@ -83,8 +84,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.assetNumberFindForm.componentSetter(e);
     }
     
-    constructor ( public tcListService: DocumentViewerQueryService, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , tipSharedService: TipSharedService ) {
-        super( "tcList", domain, traceableConfigurationService, tipSharedService )
+    constructor(public tcListService: DocumentViewerQueryService, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super( "tcList", domain, traceableConfigurationService, tipSharedService, router )
         this.shelfLifeUpdateModalData = {};
     }
 
@@ -480,9 +481,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.tipSharedService.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
         } else {
-            this.tipSharedService.navigationService.goToState( 'app.traceableconfiguration.tcdetail' );
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]);
         }
     }
 
@@ -810,7 +811,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
                             }, 100);
                         });
                     }
@@ -876,7 +877,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
-            this.tipSharedService.navigationService.goToState(navigateToState, params);
+            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: params });
        
        }
 

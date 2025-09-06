@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,8 +21,8 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        public dmProcessService: DmProcessService, notificationService: NotificationService) {
-        super("dmEvaluation", domain, tipSharedService, dmProcessService, notificationService);
+        public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
+        super("dmEvaluation", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
         this.notificationService = notificationService;

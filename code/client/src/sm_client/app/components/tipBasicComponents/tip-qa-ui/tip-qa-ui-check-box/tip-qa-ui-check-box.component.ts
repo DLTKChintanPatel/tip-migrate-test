@@ -11,7 +11,8 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],})
 
 export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {

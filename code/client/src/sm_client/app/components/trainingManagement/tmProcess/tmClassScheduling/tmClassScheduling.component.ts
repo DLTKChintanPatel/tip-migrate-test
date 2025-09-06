@@ -1,8 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,7 +33,10 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        RouterModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ],    
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
@@ -51,8 +53,8 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     @ViewChild("classPurposeHistContainer") classPurposeHistContainer: DxHtmlEditorComponent;
     @ViewChild("instructorCommentsHistContainer") instructorCommentsHistContainer: DxHtmlEditorComponent;
     
-    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
-        super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService);
+    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -175,7 +177,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.navigationService.goToState('app.trainingmanagement.tmclassscheduling.tmclass', {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmclassscheduling.tmclass')], { queryParams: {} });
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }
@@ -361,7 +363,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            //, TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: TmTrainingClassHist[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {

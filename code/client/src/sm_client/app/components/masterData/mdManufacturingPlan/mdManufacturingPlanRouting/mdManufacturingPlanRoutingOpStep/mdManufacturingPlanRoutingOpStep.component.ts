@@ -2,8 +2,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
@@ -74,8 +74,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.operationFindFormComponent.componentSetter(element);
     }
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("MdManufacturingPlanRoutingOpStep", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router) {
+        super("MdManufacturingPlanRoutingOpStep", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
@@ -145,7 +145,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
-            this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+            this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
         
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -155,7 +155,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
-            //this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            //this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 
@@ -1214,7 +1214,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     navigateToRouteTab() {
-        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute')]);
     }
 
     canAddToPlan(): boolean {

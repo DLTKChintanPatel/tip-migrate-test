@@ -1,6 +1,6 @@
-// LINT_TAG AFEF6EA79B712213F829A71FB31CF95236E6AE5EF9A7CD456EA5730D283E69A5
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -21,7 +21,8 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,
+        FormsModule,
         TipDownloadFileComponent
     ]
 })
@@ -42,8 +43,8 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     @ViewChild('riserialmodal', { static: false }) riserialmodal: ElementRef;
     @ViewChild('rilabeloptionmodal', { static: false }) rilabeloptionmodal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService) {
-        super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
+        super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
       
     }
     ngOnInit(): void {

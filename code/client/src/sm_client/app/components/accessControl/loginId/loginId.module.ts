@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -11,8 +10,6 @@ import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 
-import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
-import { LoginIdComponent } from "./loginId.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -22,6 +19,7 @@ import { LoginIdProgramCodeAccessModule } from "./loginIdProgramCodeAccess/login
 import { LoginIdProjectAccessModule } from "./loginIdProjectAccess/loginIdProjectAccess.module";
 import { LoginIdQueryModule } from "./loginIdQuery/loginIdQuery.module";
 import { LoginIdSupplierAccessModule } from "./loginIdSupplierAccess/loginIdSupplierAccess.module";
+import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
 
 // TipNavigationBarModule import removed - module does not exist
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -43,10 +41,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     TipAttributeDirectivesModule,
     // TipNavigationBarModule removed - module does not exist
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([]),
-    LoginIdComponent
+    RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
 ],
 })
-class LoginIdModule {};
+export class LoginIdModule {}
 
-export { LoginIdModule };

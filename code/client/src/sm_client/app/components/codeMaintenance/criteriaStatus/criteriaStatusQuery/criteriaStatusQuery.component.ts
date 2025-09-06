@@ -1,6 +1,4 @@
-// LINT_TAG 788E92044AC49B264FCA38355DED951CA51EA1EE96BB0227E42AE449C4F996EC
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -15,6 +13,7 @@ import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controll
 import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusListRequestDTO.model';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'criteria-status-query',
@@ -22,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],  })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
@@ -34,8 +34,8 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("criteriaStatusQuery", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("criteriaStatusQuery", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;

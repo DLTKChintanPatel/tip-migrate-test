@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
@@ -256,9 +257,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     fldName: string;
     lookupParams: any;
     
-    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
+    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, router: Router) {
+        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
@@ -325,7 +325,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.navigationService.goToState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]);
             }
         } );
 

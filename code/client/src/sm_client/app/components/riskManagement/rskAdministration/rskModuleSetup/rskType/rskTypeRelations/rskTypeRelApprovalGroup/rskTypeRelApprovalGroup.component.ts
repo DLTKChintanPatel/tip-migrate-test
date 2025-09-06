@@ -1,6 +1,6 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,8 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -56,8 +57,8 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
     }
     @ViewChild("rskTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelApprovalGroupService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelApprovalGroup", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelApprovalGroupService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelApprovalGroup", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

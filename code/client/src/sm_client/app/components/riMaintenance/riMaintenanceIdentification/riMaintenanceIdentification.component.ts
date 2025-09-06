@@ -1,7 +1,6 @@
-// LINT_TAG B98A208AAC3DD8DBB56CA4822911B4DABCDC3C44FF3D778D3D2602B29FBDA712
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -202,8 +201,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     stateParams:any;
 
-    constructor(riMaintenanceIdentificationService: ReceivingInspectionIdentificationService, riMaintenanceDomain:RiMaintenanceDomain, riMaintenanceService: ReceivingMaintenanceService, riParametersDomain: RiParametersDomain, tipSharedService:TipSharedService) {
-        super("riMaintenanceIdentification", riMaintenanceService, riMaintenanceDomain,tipSharedService);
+    constructor(riMaintenanceIdentificationService: ReceivingInspectionIdentificationService, riMaintenanceDomain:RiMaintenanceDomain, riMaintenanceService: ReceivingMaintenanceService, riParametersDomain: RiParametersDomain, tipSharedService:TipSharedService, router: Router) {
+        super("riMaintenanceIdentification", riMaintenanceService, riMaintenanceDomain,tipSharedService, router);
        
         this.riMaintenanceIdentificationService = riMaintenanceIdentificationService;
         this.riMaintenanceService = riMaintenanceService;

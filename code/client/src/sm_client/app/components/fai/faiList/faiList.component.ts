@@ -1,8 +1,8 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
@@ -23,7 +23,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -35,12 +36,8 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
-    constructor(public faiListService: FaiListService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('faiList', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiListService: FaiListService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, angularDataService?: any) {
+        super('faiList', faiService, domain, tipSharedService, notificationService, router);
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_CONTAINER;
         this.faiListGridName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_GENERIC_NAME;
@@ -115,7 +112,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.navigationService.goToState( 'app.fai.faiinspect' );
+                    this.router.navigate([this.navigationService.getRouteForState('app.fai.faiinspect')]);
                 } else {
                     this.domain.selectedRow = e.key;
                     this.domain.faiListIdx = e.component.getRowIndexByKey( e.key );

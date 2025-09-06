@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 // import { NavigationService } from '../../../../../services/navigation.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import dxDataGrid from "devextreme/ui/data_grid";
@@ -30,10 +31,8 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	planningApprovalTypeGridDataSource: TipGridDataSource<GPlanningApprovalType>;
 	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
 
-    constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
-        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeList", navigationService, planningApprovalTypeDomain, tipSharedService);
+    constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningApprovalTypeList", navigationService, planningApprovalTypeDomain, tipSharedService, router);
         this.planningApprovalTypeGridContainer =  this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
         this.planningApprovalTypeGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
         this.angularDataService = tipSharedService.angularDataService;
@@ -105,7 +104,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
                 this.updateFocusedRow(e.data);
 
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypeformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypeformview')]);
                 }
             }
         };

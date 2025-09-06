@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -43,8 +44,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         this.contractFindForm.componentSetter(element);
     }
 
-    constructor(private woPriorityService: WOPriorityService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woPriority", domain, tipSharedService)
+    constructor(private woPriorityService: WOPriorityService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("woPriority", domain, tipSharedService, router)
     }
     ngOnInit(): void {
         super.onInit();

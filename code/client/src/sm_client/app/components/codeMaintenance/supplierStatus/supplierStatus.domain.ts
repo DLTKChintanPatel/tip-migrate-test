@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -23,6 +22,16 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
     originalGridData: (SrValidStatus) [];
     newRecord: boolean;
     queryData: {
+        active: boolean;
+        usingChildren: boolean;
+        statusCode: string;
+        supplierStatus: string;
+        statusDesc: string;
+        appliesToSupplier: boolean;
+        appliesToPart: boolean;
+        appliesToCommodity: boolean;
+    };
+    userData: {
         active: boolean;
         usingChildren: boolean;
         statusCode: string;
@@ -59,6 +68,16 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            statusCode: "",
+            supplierStatus: "",
+            statusDesc: "",
+            appliesToSupplier: null,
+            appliesToPart: null,
+            appliesToCommodity: null,
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             statusCode: "",

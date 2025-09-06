@@ -1,5 +1,4 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
-'use strict';
+import { Router } from '@angular/router';'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -45,8 +44,8 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.apqProcessReportTypeIntroductionService = apqProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

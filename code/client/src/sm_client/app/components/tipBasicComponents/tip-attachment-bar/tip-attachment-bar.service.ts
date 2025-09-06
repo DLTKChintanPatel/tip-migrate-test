@@ -140,7 +140,7 @@ export class TipAttachmentBarService {
       if (response.body.attachmentGrp != null && response.body.attachmentGrp > 0) {
         return response.body;
       }
-      throw response.body.message
+      throw response.body.message;
     })
   }
 

@@ -1,7 +1,6 @@
-// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -212,8 +211,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer ) {
-        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true);
+                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router ) {
+        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.sanitizer = snaitizer;
     }
 
@@ -298,15 +297,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RECEIVING_INSPECTION_CHANGES", (event) => {
-            console.log('🔧 [DEBUG] Criteria component received SAVE_RECEIVING_INSPECTION_CHANGES event', {
-                criteriaListLength: this.domain.RICriteriaListData?.length || 0,
-                selectedCriteria: this.domain.selectedCriteria?.riResultPk || null,
-                isInAutoAcceptMode: this.isInAutoAcceptMode,
-                modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
-                modifiedPks: this.currentModifiedRICriteriaPKList,
-                timestamp: new Date().toISOString()
-            });
-            let rows: RICriteriaRecordDTO[] = [];
+                        let rows: RICriteriaRecordDTO[] = [];
             
             if (this.isInAutoAcceptMode) {
                 // In auto-accept mode, save all rows with machine data changes
@@ -338,17 +329,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     }
                 }
             }
-            console.log('🔧 [DEBUG] Criteria rows collected for save', {
-                rowsCount: rows.length,
-                rowPks: rows.map(r => r.riResultPk),
-                timestamp: new Date().toISOString()
-            });
-            let self = this;
+                        let self = this;
             if (rows.length > 0) {
-                console.log('🔧 [DEBUG] About to call saveMultiRow');
-            } else {
-                console.log('🔧 [DEBUG] No rows to save, skipping saveMultiRow');
-            }
+                            } else {
+                            }
             this.saveMultiRow( rows, true)
             .then(() => {
                 this.loadInspectionData();
@@ -2673,20 +2657,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
-        console.log('🔧 [DEBUG] saveMultiRow called', {
-            rowDataLength: rowData?.length || 0,
-            firstRowPk: rowData?.[0]?.riResultPk || null,
-            lastEditedRowPk: this.lastEditedRow?.riResultPk || null,
-            modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
-            rowPks: rowData?.map(r => r.riResultPk) || [],
-            timestamp: new Date().toISOString()
-        });
-        
-        // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
+                // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
         // This fixes the issue where modified criteria aren't saved during doSkipLot
         if (!rowData?.length) {
-            console.log('🔧 [DEBUG] saveMultiRow returning early - no rows provided');
-            return true;
+                        return true;
         }
         
         // Enhanced validation: Check if any of the provided rows are actually modified
@@ -2696,8 +2670,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         );
         
         if (!hasModifiedRows && !this.isInAutoAcceptMode) {
-            console.log('🔧 [DEBUG] saveMultiRow returning early - no modified rows detected');
-            return true;
+                        return true;
         }
 
         let findPopulatedWithoutAction = false;
@@ -2717,16 +2690,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         // This happens during auto-completion when inspectionData hasn't been loaded yet
         const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
         
-        console.log('🔧 [DEBUG] saveMultiRow riRecord resolution', {
-            hasInspectionData: !!this.inspectionData?.riRecord,
-            hasDomainData: !!this.domain.riIdentRec?.riRecord,
-            usingInspectionData: !!this.inspectionData?.riRecord,
-            risn: riRecord?.risn,
-            businessUnit: riRecord?.businessUnit,
-            timestamp: new Date().toISOString()
-        });
-        
-        if (!riRecord || !riRecord.risn) {
+                if (!riRecord || !riRecord.risn) {
             console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
                 hasInspectionData: !!this.inspectionData?.riRecord,
                 hasDomainData: !!this.domain.riIdentRec?.riRecord,
@@ -2778,17 +2742,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
-        console.log('🔧 [DEBUG] About to call riSaveRiCriteriaList', {
-            criteriaRecordsCount: saveInspectionRowRequestDTO.riCriteriaRecords?.length || 0,
-            timestamp: new Date().toISOString()
-        });
-        const result = await firstValueFrom(this.receivingInspectionCriteriaService.riSaveRiCriteriaList(saveInspectionRowRequestDTO));
-        console.log('🔧 [DEBUG] riSaveRiCriteriaList response received', {
-            hasMessage: !!result.message,
-            message: result.message,
-            timestamp: new Date().toISOString()
-        });
-        saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                const result = await firstValueFrom(this.receivingInspectionCriteriaService.riSaveRiCriteriaList(saveInspectionRowRequestDTO));
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         if (result.message) {
             this.saveFunction = this.saveMultiRow;
             return this.handleSaveCriteriaValidation(result.message, rowData);

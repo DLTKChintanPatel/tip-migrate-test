@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,8 +27,8 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     serialPartNumberOptions: BasicDropdownElement[];
 
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService) {
-        super("snParamsValidation", domain, tipSharedService, snParamsService);
+        private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService, router: Router) {
+        super("snParamsValidation", domain, tipSharedService, snParamsService, router);
     }
     
     ngOnInit(): void {

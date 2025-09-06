@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain } from "../gageRR.domain";
 import { GageRRQueryService } from "./gageRRQuery.service";
@@ -76,8 +75,8 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     }
 
     constructor(gageRRQueryService: GageRRQueryService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gageRRQuery", angularDataService, navigationService, gageRRDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRQuery", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRQueryService = gageRRQueryService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;

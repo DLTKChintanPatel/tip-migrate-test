@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {ChangeClassificationService} from './changeClassification.service';
 import {ChangeClassificationDomain} from './changeClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +36,8 @@ export class ChangeClassification extends BaseComponentController implements OnI
 
     constructor(changeClassificationService: ChangeClassificationService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changeClassification", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeClassification", angularDataService, navigationService, changeClassificationDomain, tipSharedService, router);
 
         this.domain = changeClassificationDomain;
         this.angularDataService = angularDataService;

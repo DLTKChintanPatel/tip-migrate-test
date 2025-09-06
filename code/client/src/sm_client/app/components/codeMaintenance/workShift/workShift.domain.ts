@@ -1,6 +1,4 @@
-// LINT_TAG 9053CC30D4BA95C4F816B7A6CF459EE30B072DB477E2EB35F78C23163D5CD944
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
@@ -27,6 +25,10 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         usingChildren: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        [key: string]: any;
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -46,11 +48,11 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -58,6 +60,9 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         AP.set(this, {});
         this.active = true;
         this.queryData = {
+            usingChildren: false
+        };
+        this.userData = {
             usingChildren: false
         };
         this.recordEdited = false;

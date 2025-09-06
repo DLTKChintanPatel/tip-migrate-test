@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 48242B530A2603C8ABD2BCDD4B21BD2BC9F88606F3503CCC569A2FE651271C8A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "./fracas.domain";
@@ -33,8 +32,8 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     navigationService: NavigationService;
     vari: any[];
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fracas", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fracas", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = fracasDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

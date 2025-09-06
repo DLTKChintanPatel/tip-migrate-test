@@ -1,4 +1,4 @@
-// LINT_TAG 6C1C8C25D54D0118574C2DF1CF0ADE8597FF4323E64598396A1D61A5F9DE5F9F
+import { Router } from '@angular/router';
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed
@@ -11,9 +11,8 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 export class ProductSubgroupCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: ProductSubgroupDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productSubgroupDomain: ProductSubgroupDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, productSubgroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, productSubgroupDomain, tipSharedService, router);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = productSubgroupDomain;
     }
@@ -24,15 +23,15 @@ export class ProductSubgroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.productsubgroup.productsubgrouplist');
+        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgrouplist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.productsubgroup.productsubgroupquery');
+        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgroupquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.productsubgroup.productsubgroupformview');
+        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgroupformview']);
     }
 
 }

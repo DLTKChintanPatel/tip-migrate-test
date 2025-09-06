@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
+import { RouterModule } from '@angular/router';
 'use strict';
 
 import BaseComponentController from '../../baseComponent.controller';
@@ -70,8 +70,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
-       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
+       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.domain = mdManufacturingPlanDomain;
        
         this.angularDataService = angularDataService;

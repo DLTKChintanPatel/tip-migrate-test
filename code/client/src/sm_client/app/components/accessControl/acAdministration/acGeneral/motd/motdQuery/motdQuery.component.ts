@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { MotdDomain } from "../motd.domain";
 import { MotdCommonController } from "../motdCommon.controller";
 import { MotdQueryService } from "./motdQuery.service";
@@ -19,7 +20,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule,
+        DxCheckBoxModule,
+        FormsModule,
         TipDateFieldModule
     ],    
 })
@@ -28,8 +30,8 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     motdQueryService: MotdQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-    super("motdQuery", motdDomain, tipSharedService);
+    constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+    super("motdQuery", motdDomain, tipSharedService, router);
     this.motdQueryService = motdQueryService;
     this.angularDataService = tipSharedService.angularDataService;
     this.domain = motdDomain;

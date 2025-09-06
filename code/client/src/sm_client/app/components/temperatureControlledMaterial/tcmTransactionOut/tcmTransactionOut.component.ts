@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionOutDomain } from "./tcmTransactionOut.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TcmTransactionOutService } from "./tcmTransactionOut.service";
+import { Router } from '@angular/router';import { TcmTransactionOutService } from "./tcmTransactionOut.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -126,8 +126,8 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     constructor(private tcmTransactionOutService: TcmTransactionOutService, 
         public domain: TcmTransactionOutDomain, 
-        public tipSharedService: TipSharedService) {
-        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = this.tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService

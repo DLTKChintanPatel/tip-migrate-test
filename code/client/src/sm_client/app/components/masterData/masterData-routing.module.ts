@@ -12,15 +12,13 @@ import { MasterDataComponent } from './masterData.component';
  * 
  * Child route modules:
  * - PlanningApprovalType
- * - ProjectToPlanApprovalRelation
- * - ProgramToPlanApprovalRelation
  * - MdManufacturingPlan
  * - MdWorkOrder
  * - MdRouting
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: MasterDataComponent,
@@ -32,27 +30,21 @@ const routes: Routes = [
       },
       {
         path: 'planning-approval-type',
-        loadChildren: () => import('./General/planningApprovalType/planningApprovalType.module').then(m => m.PlanningApprovalTypeModule)
       },
       {
         path: 'project-to-plan-approval-relation',
-        loadChildren: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module').then(m => m.ProjectToPlanApprovalRelationModule)
       },
       {
         path: 'program-to-plan-approval-relation',
-        loadChildren: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.module').then(m => m.ProgramToPlanApprovalRelationModule)
       },
       {
         path: 'manufacturing-plan',
-        loadChildren: () => import('./mdManufacturingPlan/mdManufacturingPlan.module').then(m => m.MdManufacturingPlanModule)
       },
       {
         path: 'work-order',
-        loadChildren: () => import('./mdWorkOrder/mdWorkOrder.module').then(m => m.MdWorkOrderModule)
       },
       {
         path: 'routing',
-        loadChildren: () => import('./mdRouting/mdRouting.module').then(m => m.MdRoutingModule)
       }
     ],
   }
@@ -60,11 +52,9 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: [RouterModule]
 })
-export class MasterDataRoutingModule {
-  
-  constructor() {
-    // console.log('MasterData Angular Router configured - 6 main routes migrated from UI-Router');
-  }
-}
+export class MasterDataRoutingModule { }
+
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

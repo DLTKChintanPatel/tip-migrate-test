@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -28,8 +28,8 @@ export class IpCommonCriteria extends IpCommonCriteriaController implements OnIn
 
     constructor(ipCommonCriteriaService: IpCommonCriteriaService, angularDataService: AngularDataService,
         ipCommonCriteriaDomain: IpCommonCriteriaDomain,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("ipCommonCriteria",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ipCommonCriteria",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router);
         
         this.ipCommonCriteriaService = ipCommonCriteriaService;
 

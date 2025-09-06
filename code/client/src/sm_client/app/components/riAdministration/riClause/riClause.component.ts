@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {RiClauseService} from './riClause.service';
+import { Router } from '@angular/router';import {RiClauseService} from './riClause.service';
 import {RiClauseDomain} from './riClause.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -40,8 +39,8 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
 
     constructor(riClauseService: RiClauseService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
 
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;

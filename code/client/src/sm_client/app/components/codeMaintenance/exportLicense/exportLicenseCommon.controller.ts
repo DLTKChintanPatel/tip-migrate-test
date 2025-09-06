@@ -1,6 +1,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
@@ -9,7 +10,6 @@ import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -26,8 +26,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
     dateTypes: string[];
     prevAttachGrp: number;
 
-    constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
+    constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
         this.exportLicenseService = exportLicenseService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;

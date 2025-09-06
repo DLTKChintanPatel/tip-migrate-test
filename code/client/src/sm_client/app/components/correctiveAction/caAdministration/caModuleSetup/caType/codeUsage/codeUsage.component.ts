@@ -4,7 +4,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -24,7 +23,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { Router } from '@angular/router';import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
 	selector: 'code-usage',
@@ -66,8 +65,8 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoFormComponent: TipZoomMemoFormComponent;
 
 	constructor(caTypeCodeUsageService: CaTypeCodeUsageService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("codeUsage", caTypeService, caTypeDomain, navigationService, tipSharedService);
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("codeUsage", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.caTypeCodeUsageService = caTypeCodeUsageService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;

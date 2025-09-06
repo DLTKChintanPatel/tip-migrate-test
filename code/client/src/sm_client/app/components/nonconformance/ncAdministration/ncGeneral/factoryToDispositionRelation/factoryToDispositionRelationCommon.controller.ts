@@ -7,14 +7,14 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { Router } from '@angular/router';
 export class FactoryToDispositionRelationCommonController extends BaseComponentController {
     domain: FactoryToDispositionRelationDomain;
     factoryToDispositionRelationService: FactoryToDispositionRelationService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, factoryToDispositionRelationDomain, tipSharedService);
+    constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, factoryToDispositionRelationDomain, tipSharedService, router);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationService = factoryToDispositionRelationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

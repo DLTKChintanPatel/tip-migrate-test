@@ -1,13 +1,11 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { NcVoidQueryService } from './ncVoidQuery.service';
+import { Router } from '@angular/router';import { NcVoidQueryService } from './ncVoidQuery.service';
 import {NcVoidDomain} from '../ncVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../components/common/enums-angular';
@@ -67,8 +65,8 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     criticalView?: TipQaUiElement[];
     constructor(ncVoidQueryService: NcVoidQueryService, angularDataService: AngularDataService, 
-        ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncVoidQuery", angularDataService, navigationService, ncVoidDomain, tipSharedService);
+        ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncVoidQuery", angularDataService, navigationService, ncVoidDomain, tipSharedService, router);
         
         this.ncVoidQueryService = ncVoidQueryService;
         this.angularDataService = angularDataService;

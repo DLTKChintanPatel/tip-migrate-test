@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -9,8 +10,8 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     domain: TraceableConfigurationDomain;
     navigationService: NavigationService;
 
-    constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, traceableConfigurationDomain, tipSharedService);
+    constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, traceableConfigurationDomain, tipSharedService, router);
         this.domain = traceableConfigurationDomain;
         // Removed UI-Router reference - replaced with NavigationService
 
@@ -19,9 +20,9 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }
@@ -83,7 +84,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        // this.navigationService.goToState('app.nonconformance.nclist', { "data": { "params": params } } );
+        // this.router.navigate(['app.nonconformance.nclist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
@@ -103,7 +104,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        // this.navigationService.goToState('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        // this.router.navigate(['app.receivinginspection.receivinginspectionlist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
@@ -123,7 +124,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        // this.navigationService.goToState('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        // this.router.navigate(['app.ipinspect.ipinspectlist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.ipinspect.ipinspectlist', params);
     }
 

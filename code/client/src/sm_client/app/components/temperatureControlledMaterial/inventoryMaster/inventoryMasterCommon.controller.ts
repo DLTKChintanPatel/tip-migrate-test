@@ -2,6 +2,7 @@
 import * as lodash from 'lodash';
 import moment from 'moment';
 import QRCode from 'qrcode';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
@@ -39,11 +40,8 @@ export class InventoryMasterCommonController extends BaseComponentController {
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
 
-    constructor(public name: string, 
-        public inventoryMasterService: InventoryMasterService,
-        public domain: InventoryMasterDomain,
-        public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain, public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     onAfterViewInit(): void {
@@ -142,7 +140,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        this.tipSharedService.navigationService.goToState('app.inventorymaster.inventory');
+        this.router.navigate(['app.inventorymaster.inventory']);
         if (this.qrImage) {
             this.qrImage.src = "";
         }

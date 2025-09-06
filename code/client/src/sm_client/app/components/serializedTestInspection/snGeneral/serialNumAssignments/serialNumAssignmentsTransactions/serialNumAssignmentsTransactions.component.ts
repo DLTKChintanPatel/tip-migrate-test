@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -21,7 +21,8 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -33,8 +34,8 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsTransactionsService: SerialNumAssignmentsTransactionsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super("serialNumAssignmentsTransactions", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("serialNumAssignmentsTransactions", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
 
     }
     

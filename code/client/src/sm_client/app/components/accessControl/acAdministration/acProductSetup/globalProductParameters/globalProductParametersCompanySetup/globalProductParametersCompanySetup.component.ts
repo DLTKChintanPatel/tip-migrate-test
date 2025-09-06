@@ -10,6 +10,7 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GSetupModule} from "src/sm_client/app/common/dataservice/dto/gSetupModule.model";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'GPP-company-setup',
@@ -17,7 +18,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -30,8 +32,8 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 	gridHelper: GridHelper;
 	@ViewChild('clientModuleGrid') dataGrid: GridComponent;
 
-	constructor( globalProductParametersCompanySetupService : GlobalProductParametersCompanySetupService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-		super("globalProductParametersCompanySetup", globalProductParametersDomain, tipSharedService);
+	constructor( globalProductParametersCompanySetupService : GlobalProductParametersCompanySetupService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+		super("globalProductParametersCompanySetup", globalProductParametersDomain, tipSharedService, router);
 
 		this.globalProductParametersCompanySetupService = globalProductParametersCompanySetupService;
 		this.domain = globalProductParametersDomain;

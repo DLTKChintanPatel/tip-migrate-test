@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -9,7 +10,6 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 import { DefectToFactoryRelationService } from './defectToFactoryRelation.service';
 import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
@@ -20,11 +20,8 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name: string,defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService,
-        defectToFactoryRelationDomain: DefectToFactoryRelationDomain,
-        tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, defectToFactoryRelationDomain, tipSharedService);
+    constructor(name: string, defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, defectToFactoryRelationDomain: DefectToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, defectToFactoryRelationDomain, tipSharedService, router);
 
         this.domain = defectToFactoryRelationDomain;
         this.angularDataService = angularDataService;
@@ -36,10 +33,10 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     }
 
     navigateToListTab() {
-        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationlist');
+        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationlist']);
     }
 
     navigateToFactoryCodeRelTab() {
-        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationfactorycode');
+        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationfactorycode']);
     }
 }

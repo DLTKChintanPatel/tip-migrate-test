@@ -1,9 +1,9 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RiFaiInspectService } from './riFaiInspect.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
@@ -34,7 +34,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })
@@ -59,8 +61,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     @ViewChild("faiScopeAttachment") faiScopeAttachmentComponent: TipAttachmentBarComponent;
     riFaiTraceListGridConfig: TipGridConfig<RiFirstArticleTransact>;
 
-    constructor (private riFaiInspectService: RiFaiInspectService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService ) {
-        super( 'riFaiInspect', domain, tipSharedService, riFaiService);
+    constructor(private riFaiInspectService: RiFaiInspectService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService, router: Router) {
+        super( 'riFaiInspect', domain, tipSharedService, riFaiService, router);
 
     }
 
@@ -519,7 +521,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.currentModified = false;
         this.domain.dispatchEvent('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
-            this.navigationService.goToState( this.goingToStateWithoutSaving, {} );
+            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
         }
     }
 

@@ -1,6 +1,4 @@
-// LINT_TAG 8CD0D691F13537CF248BD5E80EE449C49AF2396D4279BE147F9539CEABB7DED
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -181,8 +179,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
     lookupParams: any;
     disOkRemoveSerialBtn: boolean;
    
-    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router, private activatedRoute: ActivatedRoute){
-        super("serialAssign", angularDataService, navigationService, serialAssignDomain,  tipSharedService);
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router, private activatedRoute: ActivatedRoute){
+        super("serialAssign", angularDataService, navigationService, serialAssignDomain,  tipSharedService, router);
    
        // this.fromState = $stateParams.fromState;
         this.domain = serialAssignDomain;

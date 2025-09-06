@@ -1,15 +1,14 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component,
+        ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {RiDefaultCriteriaService} from './riDefaultCriteria.service';
+import { Router } from '@angular/router';import {RiDefaultCriteriaService} from './riDefaultCriteria.service';
 import {ExtendedRiCriteria, LabelValueType, RiDefaultCriteriaDomain} from './riDefaultCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -119,8 +118,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     riDefaultCriteriaHistoryGridHelper: GridHelper;
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
-        riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, riDefaultCriteriaDomain, tipSharedService);
+        riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, riDefaultCriteriaDomain, tipSharedService, router);
 
         this.domain = riDefaultCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;

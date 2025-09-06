@@ -7,6 +7,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -22,7 +23,8 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
@@ -31,9 +33,8 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
         this.inspSkillLevelFindForm.componentSetter(element);
     }
 
-    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, 
-        domain: CommonCalibrationDomain, tipSharedService: TipSharedService) {
-        super("commonCalibrationQuery", domain, commonCalibrationService, tipSharedService);
+    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("commonCalibrationQuery", domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -51,7 +52,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
                 this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
-                this.navigationService.goToState("app.commoncalibration.commoncalibrationlist");
+                this.router.navigate([this.navigationService.getRouteForState('app.commoncalibration.commoncalibrationlist')]);
             }
         });
     }

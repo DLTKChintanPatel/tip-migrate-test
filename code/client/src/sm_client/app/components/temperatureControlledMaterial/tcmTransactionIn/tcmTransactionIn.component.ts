@@ -1,10 +1,10 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionInService } from "./tcmTransactionIn.service";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmTransactionInDomain } from "./tcmTransactionIn.domain";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
@@ -145,8 +145,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     constructor(private tcmTransactionInService: TcmTransactionInService,
         public domain: TcmTransactionInDomain,
-        public tipSharedService: TipSharedService) {
-        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

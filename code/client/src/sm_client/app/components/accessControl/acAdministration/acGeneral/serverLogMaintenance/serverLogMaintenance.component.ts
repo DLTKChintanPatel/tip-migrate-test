@@ -2,8 +2,8 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
@@ -62,8 +62,8 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
     constructor(serverLogMaintenanceService: ServerLogMaintenanceService, angularDataService: AngularDataService,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("serverLogMaintenance", angularDataService, navigationService, null, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("serverLogMaintenance", angularDataService, navigationService, null, tipSharedService, router);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
         this.angularDataService = angularDataService;

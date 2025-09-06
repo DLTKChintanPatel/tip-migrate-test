@@ -1,7 +1,5 @@
-// LINT_TAG B14D72AD46EF9D30F45DE4C91DA3F67098A60513ECBA9AB2903276A8808C071C
 'use strict';
 import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Injectable } from '@angular/core';
@@ -25,6 +23,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
+    userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
@@ -34,11 +33,11 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -51,6 +50,12 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
+            "allowQueryLbu": false,
+            "active":        true,
+            "machine": null,
+            "machineDesc": null
+        };
+        this.userData = {
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,

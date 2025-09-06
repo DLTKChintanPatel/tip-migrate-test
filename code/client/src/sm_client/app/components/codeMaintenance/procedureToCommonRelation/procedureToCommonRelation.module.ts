@@ -4,8 +4,8 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { ProcedureToCommonRelationQueryModule } from './procedureToCommonRelationQuery/procedureToCommonRelationQuery.module';
-import { ProcedureToCommonRelationListModule } from './procedureToCommonRelationList/procedureToCommonRelationList.module';
+import { ProceduretocommonrelationqueryModule } from './procedureToCommonRelationQuery/procedureToCommonRelationQuery.module';
+import { ProceduretocommonrelationlistModule } from './procedureToCommonRelationList/procedureToCommonRelationList.module';
 import { ProcedureToCommonRelationFormViewModule } from './procedureToCommonRelationFormView/procedureToCommonRelationFormView.module';
 import { ProcedureToCommonRelation }  from './procedureToCommonRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -22,8 +22,8 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ProcedureToCommonRelationQueryModule,
-        ProcedureToCommonRelationListModule,
+        ProceduretocommonrelationqueryModule,
+        ProceduretocommonrelationlistModule,
         ProcedureToCommonRelationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

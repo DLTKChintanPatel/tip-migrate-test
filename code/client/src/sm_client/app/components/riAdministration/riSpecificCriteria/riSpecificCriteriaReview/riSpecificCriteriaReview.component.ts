@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -38,8 +39,8 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     @ViewChild(GridComponent) dataGrid: GridComponent;
     critRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaReview", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaReviewService)
+    constructor(riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaReview", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaReviewService, router)
         this.riSpecificCriteriaReviewService = riSpecificCriteriaReviewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riSpecificCriteriaDomain;

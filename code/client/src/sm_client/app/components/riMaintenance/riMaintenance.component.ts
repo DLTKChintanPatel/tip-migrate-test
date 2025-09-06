@@ -1,6 +1,6 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
@@ -114,8 +114,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.sourceCreateModal.componentSetter(e);
     }
 
-    constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
-        super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
+    constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService, router: Router  ) {
+        super("riMaintenance", receivingMaintenanceService, domain, tipSharedService, router);
         this.riMaintenanceService = receivingMaintenanceService;
     }
     
@@ -256,9 +256,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.riMaintenanceService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": result.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                 }
@@ -275,9 +275,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": data.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
@@ -354,7 +354,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', params, { "reload": 'app.rimaintenance.rimaintenanceidentification' });
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')], { queryParams: params });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -370,7 +370,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', {});
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]);
         });
     }
 

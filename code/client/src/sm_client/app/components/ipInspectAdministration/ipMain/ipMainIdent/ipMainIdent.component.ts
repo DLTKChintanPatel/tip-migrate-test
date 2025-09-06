@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { Router } from '@angular/router';import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
@@ -28,7 +28,6 @@ import { IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainIdentService } from "./ipMainIdent.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -199,8 +198,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     constructor(private ipMainIdentService: IpMainIdentService,public domain: IpMainDomain, tipSharedService: TipSharedService
-        , ipMainService: IpMainService) {
-            super('ipMainIdent', ipMainService, domain, tipSharedService);
+        , ipMainService: IpMainService, router: Router) {
+            super('ipMainIdent', ipMainService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {

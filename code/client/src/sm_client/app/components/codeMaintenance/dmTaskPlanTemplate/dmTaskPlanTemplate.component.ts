@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GTaskPlanTemplateUpperResponseDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model";
@@ -31,8 +31,8 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
 
     constructor(angularDataService: AngularDataService, dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, navigationService: NavigationService,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmTaskPlanTemplateService: DmTaskPlanTemplateService,
-        private activatedRoute: ActivatedRoute) {
-        super("dmTaskPlanTemplate", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
+        private activatedRoute: ActivatedRoute, router: Router) {
+        super("dmTaskPlanTemplate", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.domain = dmTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;

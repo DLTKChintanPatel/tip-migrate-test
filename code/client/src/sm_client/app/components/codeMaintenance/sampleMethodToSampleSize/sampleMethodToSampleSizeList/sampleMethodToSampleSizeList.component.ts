@@ -1,11 +1,10 @@
-// LINT_TAG 1E62EE6FA274539B3CD53727C8A4A125D81A20714EF392D7D275E22ED6E9A36B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeListService } from './sampleMethodToSampleSizeList.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -24,7 +23,8 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -39,8 +39,8 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
     @ViewChild(GridComponent) sampleMethodDataGrid: GridComponent;
     sampleMethodGridData: GSamplePlansDTO[];
 
-    constructor(sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeListService = sampleMethodToSampleSizeListService;
 

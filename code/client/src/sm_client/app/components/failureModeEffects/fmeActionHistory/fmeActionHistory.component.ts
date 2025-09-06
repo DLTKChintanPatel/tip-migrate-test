@@ -16,7 +16,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -57,8 +57,8 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     constructor(public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public failureModeEffectsService: FailureModeEffectsService,
-        private fmeActionHistoryService: FmeActionHistoryService) {
-        super( 'fmeActionHistory', failureModeEffectsService, domain, tipSharedService, notificationService);
+        private fmeActionHistoryService: FmeActionHistoryService, router: Router) {
+        super('fmeActionHistory', failureModeEffectsService, domain, tipSharedService, notificationService, router);
         this.fmeActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_ACTION_HISTORY_GRID_CONTAINER;
         this.fmeActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_ACTION_HISTORY_GENERIC_NAME;
         this.fmeActionHistoryData = [];

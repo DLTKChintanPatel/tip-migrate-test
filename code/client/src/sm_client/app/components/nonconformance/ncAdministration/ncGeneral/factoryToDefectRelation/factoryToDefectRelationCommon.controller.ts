@@ -2,7 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -20,8 +20,8 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
     domain: FactoryToDefectRelationDomain;
 
     constructor(name: string, factoryToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, factoryToDefectRelationDomain, tipSharedService);
+        navigationService : NavigationService, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, factoryToDefectRelationDomain, tipSharedService, router);
         this.domain = factoryToDefectRelationDomain;
         this.factoryToDefectRelationService = factoryToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

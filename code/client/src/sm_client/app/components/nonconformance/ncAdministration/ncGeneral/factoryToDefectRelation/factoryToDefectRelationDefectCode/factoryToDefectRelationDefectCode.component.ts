@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,7 +9,6 @@ import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelat
 import { FactoryToDefectRelationDomain } from '../factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -61,9 +61,9 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService, router: Router) {
         super("factoryToDefectRelationDefectCode", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
-            navigationService, factoryToDefectRelationDomain, tipSharedService);
+            navigationService, factoryToDefectRelationDomain, tipSharedService, router);
 
         this.factoryToDefectRelationDefectCodeService = factoryToDefectRelationDefectCodeService;
         this.domain = factoryToDefectRelationDomain;

@@ -1,13 +1,12 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
-import {ComplaintCodeQueryModule} from './complaintCodeQuery/complaintCodeQuery.module';
-import {ComplaintCodeListModule} from "./complaintCodeList/complaintCodeList.module";
+import {ComplaintcodequeryModule} from './complaintCodeQuery/complaintCodeQuery.module';
+import {ComplaintcodelistModule} from "./complaintCodeList/complaintCodeList.module";
 import {ComplaintCodeFormViewModule} from "./complaintCodeFormView/complaintCodeFormView.module";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
@@ -20,7 +19,7 @@ import {ComplaintCode} from './complaintCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        ComplaintCodeQueryModule, ComplaintCodeListModule,
+        ComplaintcodequeryModule, ComplaintcodelistModule,
         ComplaintCodeFormViewModule,
         ComplaintCode
     ],

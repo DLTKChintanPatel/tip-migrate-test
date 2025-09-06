@@ -3,13 +3,12 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { Router } from '@angular/router';import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -229,8 +228,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     ]);
 
     constructor(navigationService : NavigationService, tipSharedService: TipSharedService, 
-            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
+            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, router: Router) {
+        super("queryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
         
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

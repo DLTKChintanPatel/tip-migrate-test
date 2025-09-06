@@ -1,6 +1,7 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -9,7 +10,6 @@ import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.do
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { MaintainenceService } from "./maintainence.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
@@ -31,7 +31,8 @@ import dxDataGrid from "devextreme/ui/data_grid";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -65,8 +66,8 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
 
     constructor(private maintainenceService: MaintainenceService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("maintainence", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("maintainence", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
      }
     ngOnInit(): void {
         super.onInit();

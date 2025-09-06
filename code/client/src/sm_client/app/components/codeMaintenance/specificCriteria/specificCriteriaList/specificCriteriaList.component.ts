@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaListService } from './specificCriteriaList.service';
 import {SpecificCriteriaDomain, SpecificCriteriaDomainEventTypes} from '../specificCriteria.domain';
@@ -30,8 +31,8 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(specificCriteriaListService: SpecificCriteriaListService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, 
-            private workInstructionDomain: WorkInstructionDomain) {
-        super("specificCriteriaList", specificCriteriaDomain, tipSharedService, specificCriteriaListService);
+            private workInstructionDomain: WorkInstructionDomain, protected router: Router) {
+        super("specificCriteriaList", specificCriteriaDomain, tipSharedService, specificCriteriaListService, router);
 
         this.specificCriteriaListService = specificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;

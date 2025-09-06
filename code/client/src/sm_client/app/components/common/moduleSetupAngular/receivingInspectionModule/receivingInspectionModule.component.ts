@@ -1,4 +1,3 @@
-// LINT_TAG 34E14BCB878B80812DB51CA4ED988ECDBD075E77E479C8C8CA7EF062CA4A0A4B
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
@@ -18,7 +17,8 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class ReceivingInspectionModuleComponent {

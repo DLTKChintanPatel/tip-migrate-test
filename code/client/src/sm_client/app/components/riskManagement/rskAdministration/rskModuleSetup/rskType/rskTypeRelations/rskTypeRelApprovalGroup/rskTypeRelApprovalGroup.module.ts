@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -26,11 +25,6 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         RouterModule,
         RskTypeRelApprovalGroup
     ],
-})
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
 })
 class RskTypeRelApprovalGroupModule {}
 

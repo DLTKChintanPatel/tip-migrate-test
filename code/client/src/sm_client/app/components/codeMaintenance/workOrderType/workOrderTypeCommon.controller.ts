@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,9 +11,8 @@ import {WorkOrderTypeDomain} from "./workOrderType.domain";
 export class WorkOrderTypeCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: WorkOrderTypeDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workOrderTypeDomain: WorkOrderTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, workOrderTypeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, workOrderTypeDomain, tipSharedService, router);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = workOrderTypeDomain;
     }
@@ -23,15 +23,15 @@ export class WorkOrderTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypelist');
+        this.router.navigate(['app.codemaintenance.workordertype.workordertypelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypequery');
+        this.router.navigate(['app.codemaintenance.workordertype.workordertypequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypeformview');
+        this.router.navigate(['app.codemaintenance.workordertype.workordertypeformview']);
     }
 
 }

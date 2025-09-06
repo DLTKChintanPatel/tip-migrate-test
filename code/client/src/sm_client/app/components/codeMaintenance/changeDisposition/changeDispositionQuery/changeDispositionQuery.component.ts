@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChangeDispositionQueryService } from './changeDispositionQuery.service';
 import {ChangeDispositionDomain} from '../changeDisposition.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,8 +27,8 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, angularDataService: AngularDataService, 
-        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("changeDispositionQuery", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
+        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDispositionQuery", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = changeDispositionDomain;

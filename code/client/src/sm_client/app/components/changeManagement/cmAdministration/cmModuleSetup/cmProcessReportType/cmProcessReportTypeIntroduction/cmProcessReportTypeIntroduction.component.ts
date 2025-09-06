@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
@@ -45,8 +45,8 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmProcessReportTypeIntroduction", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmProcessReportTypeIntroduction", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.cmProcessReportTypeIntroductionService = cmProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

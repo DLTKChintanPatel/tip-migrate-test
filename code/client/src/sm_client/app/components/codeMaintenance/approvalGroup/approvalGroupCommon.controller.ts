@@ -1,8 +1,8 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -10,8 +10,8 @@ import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGr
 
 export class ApprovalGroupCommonController extends BaseComponentController {
 
-    constructor(name: string,public approvalGroupService: ApprovalGroupService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(name: string, public approvalGroupService: ApprovalGroupService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initiate();
     }
 
@@ -103,7 +103,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
                     }
-                    this.tipSharedService.navigationService.goToState( 'app.approvalgroup.approvalgrouplist', {}, { "reload": 'app.approvalgroup.approvalgrouplist' } );
+                    this.router.navigate(['app.approvalgroup.approvalgrouplist']).then(() => window.location.reload());
                 }
             }
         });
@@ -127,7 +127,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.isNew = true;
         if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.approvalgroup.approvalgroupformview') {
-            this.tipSharedService.navigationService.goToState('app.approvalgroup.approvalgroupformview', { "redirectToState": 'new' }, { "reload": 'app.approvalgroup.approvalgroupformview' });
+            this.router.navigate(['app.approvalgroup.approvalgroupformview'], { queryParams: { "redirectToState": 'new' } }).then(() => window.location.reload());
         } else {
             this.domain.dispatchEvent('CREATE_RECORD');
         }

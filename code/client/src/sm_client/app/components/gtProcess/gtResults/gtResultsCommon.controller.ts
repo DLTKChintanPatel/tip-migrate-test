@@ -1,8 +1,9 @@
-// LINT_TAG 1E1E8157CBC08689FB6C0366F10DADA8E512C723D3317364B4685A4DB4F302F
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -45,9 +46,8 @@ export class GtResultsCommonController extends GtProcessCommonController {
     stdToolNumHistoryListGridConfig: TipGridConfig<any>;
     parentScope: any;
     
-    constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
-        public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, domain, notificationService);
+    constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
+        super(name, angularDataService, navigationService, tipSharedService, gtProcessService, domain, notificationService, router);
 
     }
 
@@ -205,7 +205,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentCalibRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentCalibRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": /* this.$state.current.name */ this.tipSharedService.navigationService.getCurrentState().name });
+                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn } });
                 }
             }
         } else {
@@ -219,7 +219,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentPrevMaintRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentPrevMaintRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn } });
                 }
             }
         } else {

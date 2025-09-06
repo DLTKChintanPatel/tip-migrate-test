@@ -3,6 +3,7 @@ import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -26,9 +27,8 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor ( public ipTypeListService: IpTypeListService, public notificationService: NotificationService,
-                  public ipInspectService: IpInspectService, public ipinspectdomain: IpInspectDomain, tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain) {
-        super( 'ipTypeList', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, );
+    constructor(public ipTypeListService: IpTypeListService, public notificationService: NotificationService, public ipInspectService: IpInspectService, public ipinspectdomain: IpInspectDomain, tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain, protected router: Router) {
+        super( 'ipTypeList', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router );
 
         this.ipTypeListService = ipTypeListService;
 
@@ -53,7 +53,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         if ( !this.domain.ipTypes ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
                 if ( data.message ) {
-                    this.tipSharedService.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.domain.ipTypes = data.types;
                 }

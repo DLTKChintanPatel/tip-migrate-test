@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
@@ -16,7 +16,6 @@ import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/view
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -106,8 +105,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     @ViewChild('viewAllocMassUpdateAttachement') viewAllocMassUpdateAttachementComponent: TipAttachmentBarComponent;
     
     constructor(viewAllocationsListService: ViewAllocationsListService, viewAllocationsService: ViewAllocationsService,
-        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
-        super("viewAllocationsList", viewAllocationsDomain, tipSharedService, viewAllocationsService);
+        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewAllocationsList", viewAllocationsDomain, tipSharedService, router, viewAllocationsService);
 
         this.viewAllocationsListService = viewAllocationsListService;
         this.domain = viewAllocationsDomain;

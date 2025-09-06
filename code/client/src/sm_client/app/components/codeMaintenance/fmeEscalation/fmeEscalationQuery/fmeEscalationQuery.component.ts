@@ -1,7 +1,7 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -13,7 +13,6 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -48,8 +47,8 @@ export class FmeEscalationQuery extends BaseComponentController {
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
-        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
+        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService, router);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
         this.angularDataService = angularDataService;

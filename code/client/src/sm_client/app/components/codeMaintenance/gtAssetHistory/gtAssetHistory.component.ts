@@ -1,8 +1,8 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtAssetHistoryService} from './gtAssetHistory.service';
@@ -160,8 +160,8 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     constructor(private gtAssetHistoryService: GtAssetHistoryService, angularDataService: AngularDataService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtAssetHistory", angularDataService, navigationService, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtAssetHistory", angularDataService, navigationService, null, tipSharedService, router);
         this.record = {};
     }
 

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { Router } from '@angular/router';import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -50,8 +50,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smListGridCustomStore: CustomStore;
 
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public supplierQueryService: SupplierQueryService,
-        public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
-        super('supplierQuery', domain, tipSharedService, notificationService, supplierMasterService);
+        public notificationService: NotificationService, router: Router, public supplierMasterService: SupplierMasterService) {
+        super('supplierQuery', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {

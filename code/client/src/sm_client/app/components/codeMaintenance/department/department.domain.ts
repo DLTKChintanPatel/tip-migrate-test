@@ -1,4 +1,3 @@
-// LINT_TAG 266A900171618F242A6E52327083273D6395672CFBE26FA22FE24DD4C9971439
 'use strict';
 
 import {Injectable} from "@angular/core";
@@ -26,6 +25,11 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         deptCode: string,
         deptName: string
     };
+    userData: {
+        deptNumber: string,
+        deptCode: string,
+        deptName: string
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -43,11 +47,11 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -72,6 +76,11 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         this.active = true;
         this.includeChild = false;
         this.queryData = {
+            deptNumber: "",
+            deptCode: "",
+            deptName: ""
+        };
+        this.userData = {
             deptNumber: "",
             deptCode: "",
             deptName: ""

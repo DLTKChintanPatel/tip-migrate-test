@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditListService } from "./auditList.service";
@@ -27,6 +26,7 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { ColumnMappingUtil, ColumnMetadata } from 'src/sm_client/app/components/tipBasicComponents/grid/columnMappingUtil.util';
 import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'audit-list',
@@ -69,9 +69,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain,
             public notificationService: NotificationService,
-            public tipSharedSevice: TipSharedService) {
+            public tipSharedSevice: TipSharedService,
+            router: Router) {
         
-        super('auditList', auditProcessService, domain, tipSharedSevice, notificationService);
+        super('auditList', auditProcessService, domain, tipSharedSevice, notificationService, router);
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_GENERIC_NAME;

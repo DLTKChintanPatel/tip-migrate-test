@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,7 +23,8 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
+    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;};
+    userData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,16 +43,21 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            commRefNum: '',
+            commDesc: '',
+            usingChildren: false
+        };
+        this.userData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false
@@ -121,7 +126,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +166,11 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clearQueryData(){
         this.queryData = {
+            commRefNum: '',
+            commDesc: '',
+            usingChildren: false
+        };
+        this.userData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 8FB0CC792D6CA54859CC6ED9E7272D75D0F8D075CC4BDAAEF2A01E17EDEC5DA
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -36,8 +36,8 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(assetInventoryService: AssetInventoryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super('assetInventory', angularDataService, navigationService, assetInventoryDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('assetInventory', angularDataService, navigationService, assetInventoryDomain, tipSharedService, router);
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;

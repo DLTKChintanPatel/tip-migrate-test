@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetStatusQueryService } from './assetStatusQuery.service';
 import {AssetStatusDomain} from '../assetStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -39,8 +39,8 @@ export class AssetStatusQuery extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 
-        assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("assetStatusQuery", angularDataService, navigationService, assetStatusDomain, tipSharedService);
+        assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetStatusQuery", angularDataService, navigationService, assetStatusDomain, tipSharedService, router);
         
         this.assetStatusQueryService = assetStatusQueryService;
         this.angularDataService = angularDataService;

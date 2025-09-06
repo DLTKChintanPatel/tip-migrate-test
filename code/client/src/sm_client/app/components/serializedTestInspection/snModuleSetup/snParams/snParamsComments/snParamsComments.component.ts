@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsCommentsService } from './snParamsComments.service';
@@ -31,8 +31,8 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService) {
-		super("snParamsComments", domain, tipSharedService, snParamsService);
+        private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService, router: Router) {
+		super("snParamsComments", domain, tipSharedService, snParamsService, router);
 	}
 	
     ngOnInit(): void {

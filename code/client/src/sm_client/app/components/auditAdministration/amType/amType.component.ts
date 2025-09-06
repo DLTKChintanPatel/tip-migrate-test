@@ -1,6 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule, Router } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -31,10 +31,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     isScreenReadOnly: boolean;
     warningYesNoMessage: string;
 
-    constructor(public domain: AmTypeDomain,
-        public tipSharedService: TipSharedService,
-        public amTypeService: AmTypeService) {
-        super("amType", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, router: Router) {
+        super("amType", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {
@@ -222,7 +220,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.navigationService.goToState('app.amtype.amtypelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]);
                 }
             });
     }
@@ -316,7 +314,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.navigationService.goToState('app.amtype.amtypeactivation')
+        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')])
         this.domain.isScreenReadOnly = false;
     }
 

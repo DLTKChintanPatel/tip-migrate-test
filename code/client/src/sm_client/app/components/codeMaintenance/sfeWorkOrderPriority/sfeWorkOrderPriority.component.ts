@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {SfeWorkOrderPriorityDomain} from './sfeWorkOrderPriority.domain';
+import { Router } from '@angular/router';import {SfeWorkOrderPriorityDomain} from './sfeWorkOrderPriority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -35,8 +34,8 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
 
     constructor(sfeWorkOrderPriorityService: SfeWorkOrderPriorityService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriority", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sfeWorkOrderPriority", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService, router);
 
         this.domain = sfeWorkOrderPriorityDomain;
         this.angularDataService = angularDataService;

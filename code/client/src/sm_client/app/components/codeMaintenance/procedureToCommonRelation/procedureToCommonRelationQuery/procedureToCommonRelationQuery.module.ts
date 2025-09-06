@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ProcedureToCommonRelationQuery } from './procedureToCommonRelationQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -24,10 +23,11 @@ import { ProcedureCodeFindFormModule } from 'src/sm_client/app/components/common
         GenericCodeMaintenanceQueryButtonRowModule,
         ProcedureCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        ProcedureToCommonRelationQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class ProcedureToCommonRelationQueryModule { }
-
-export { ProcedureToCommonRelationQueryModule };
+export class ProceduretocommonrelationqueryModule {}

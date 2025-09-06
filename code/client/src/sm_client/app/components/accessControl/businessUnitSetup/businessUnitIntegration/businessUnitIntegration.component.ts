@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -13,7 +14,6 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitIntegrationService } from "./businessUnitIntegration.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'business-unit-integration',
@@ -43,8 +43,8 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     }
 
     constructor(private businessUnitIntegrationService: BusinessUnitIntegrationService, public domain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService, businessUnitSetpuService: BusinessUnitSetupService) {
-        super("businessUnitIntegration", domain, tipSharedService, businessUnitSetpuService);
+        tipSharedService: TipSharedService, businessUnitSetpuService: BusinessUnitSetupService, router: Router) {
+        super("businessUnitIntegration", domain, tipSharedService, businessUnitSetpuService, router);
     }
     ngOnInit(): void {
         super.onInit();

@@ -56,5 +56,4 @@ import { TipEmailReportModule } from 'src/sm_client/app/components/tipBasicCompo
     ],
 })
 
-class GtMasterModule {};
-export { GtMasterModule };
+export class GtMasterModule {}

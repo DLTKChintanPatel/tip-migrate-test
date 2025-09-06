@@ -1,6 +1,4 @@
-// LINT_TAG AB9B3C5BD6E7AAD2D8F31180C7400DE2A289F07CF6ABE5B7E79509BCD659DACF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -44,8 +42,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     filter: any = null;
     sortOptions: any = null;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
-        super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
+        super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
@@ -251,7 +249,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
-                    this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview')]);
                 } else {
                     self.domain.currentSelectedRecordOriginalData = e.data;
                     self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);

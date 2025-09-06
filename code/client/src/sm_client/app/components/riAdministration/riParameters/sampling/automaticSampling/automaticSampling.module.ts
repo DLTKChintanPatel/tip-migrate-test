@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
@@ -8,7 +7,6 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AutomaticSampling } from './automaticSampling.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -19,10 +17,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        AutomaticSampling
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // Component is now loaded dynamically
     ],
 })
-class AutomaticSamplingModule { }
-
-export { AutomaticSamplingModule };
+export class AutomaticsamplingModule {}

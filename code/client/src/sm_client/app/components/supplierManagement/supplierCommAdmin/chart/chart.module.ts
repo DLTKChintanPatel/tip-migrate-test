@@ -1,6 +1,5 @@
 import {FormsModule} from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
@@ -10,7 +9,6 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 // import {chartState} from [state file];
-import {Chart} from './chart.component';
 import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 
@@ -21,11 +19,11 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        Chart
+        RouterModule.forChild([
+            {
+                path: '',
+            }
+        ])
     ],
 })
-class ChartModule {
-}
-
-export {ChartModule};
+export class ChartModule { }

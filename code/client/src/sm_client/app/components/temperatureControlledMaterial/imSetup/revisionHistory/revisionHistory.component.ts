@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,7 +14,6 @@ import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBa
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model";
 
@@ -24,7 +23,8 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -39,8 +39,8 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(revisionHistoryService: RevisionHistoryService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService) {
-        super("revisionHistory", imSetupDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("revisionHistory", imSetupDomain, tipSharedService, router);
 
         this.revisionHistoryService = revisionHistoryService;
         this.domain = imSetupDomain;

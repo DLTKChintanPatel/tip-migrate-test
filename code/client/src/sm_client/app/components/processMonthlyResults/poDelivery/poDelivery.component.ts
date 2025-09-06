@@ -1,4 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,7 +19,8 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class PoDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -36,8 +38,8 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
 
     @ViewChild("poDeliveryGridData") poDeliveryGridData: GridComponent;
     constructor(poDeliveryService: PoDeliveryService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("PODelivery", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("PODelivery", processMonthlyResultsDomain, tipSharedService, router);
         this.poDeliveryService = poDeliveryService;
         this.domain = processMonthlyResultsDomain;
     }

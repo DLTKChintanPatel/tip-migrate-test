@@ -1,4 +1,3 @@
-// LINT_TAG 6B161E5DF70D341F13E0E9358FE119A819DEEAD1AA0FB9CEA9555616044BCB0C
 'use strict';
 
 import {Injectable} from "@angular/core";
@@ -31,6 +30,10 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         exportClassification: string,
         exportClassificationDesc: string
     };
+    userData: {
+        exportClassification: string,
+        exportClassificationDesc: string
+    };
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
@@ -43,11 +46,11 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -72,6 +75,10 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.active = true;
         this.includeChild = false;
         this.queryData = {
+            exportClassification: "",
+            exportClassificationDesc: ""
+        };
+        this.userData = {
             exportClassification: "",
             exportClassificationDesc: ""
         };

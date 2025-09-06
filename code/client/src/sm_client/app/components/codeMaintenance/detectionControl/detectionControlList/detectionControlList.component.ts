@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -15,6 +14,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'detection-control-list',
 	templateUrl: './detectionControlList.html',
@@ -31,8 +31,8 @@ export class DetectionControlList extends BaseComponentController implements OnI
 
     constructor(detectionControlListService: DetectionControlListService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("detectionControlList", angularDataService, navigationService, detectionControlDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("detectionControlList", angularDataService, navigationService, detectionControlDomain, tipSharedService, router);
 
         this.detectionControlListService = detectionControlListService;
 

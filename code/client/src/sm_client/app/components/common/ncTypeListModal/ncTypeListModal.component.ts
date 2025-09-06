@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -22,7 +21,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class NcTypeListModal implements AfterViewInit {

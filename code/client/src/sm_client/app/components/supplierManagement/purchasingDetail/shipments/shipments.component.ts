@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -21,7 +22,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -42,8 +44,8 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
 
     constructor(shipmentsService: ShipmentsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("shipments", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+                purchasingDetailService: PurchasingDetailService, router: Router) {
+        super("shipments", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.shipmentsService = shipmentsService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;

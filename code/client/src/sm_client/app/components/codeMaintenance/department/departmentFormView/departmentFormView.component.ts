@@ -1,6 +1,4 @@
-// LINT_TAG FDAED4FD4535DC2EA13C8E01A0B5AEA9A1B357A0D87AFBC952204118919272C7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +10,7 @@ import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentFormViewService} from "./departmentFormView.service";
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 @Component({
     selector: 'department-form-view',
     templateUrl: './departmentFormView.html',
@@ -30,8 +29,8 @@ export class DepartmentFormView extends DepartmentCommonController implements On
     vari: any[];
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentformview", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("departmentformview", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentFormViewService = departmentFormViewService;
         this.domain = departmentDomain;
         this.angularDataService = angularDataService;

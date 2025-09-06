@@ -1,7 +1,5 @@
-// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,8 +34,8 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-            super('recordLock', angularDataService, navigationService, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('recordLock', angularDataService, navigationService, recordLockDomain, tipSharedService, router);
 
             this.recordLockService = recordLockService;
             this.angularDataService = angularDataService;

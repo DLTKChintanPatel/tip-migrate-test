@@ -1,6 +1,7 @@
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import $log from 'hlog'
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -53,10 +54,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-    constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
-        super(name, angularDataService, navigationService, domain, tipSharedService);
+    constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, router: Router) {
+        super(name, angularDataService, navigationService, domain, tipSharedService, router);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
     }
@@ -115,20 +114,20 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.navigationService.goToState('app.advproductquality.apqidentification', stateParams);
+            this.router.navigate(['app.advproductquality.apqidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing() {
-        this.navigationService.goToState('app.advproductquality.apqprocessing');
+        this.router.navigate(['app.advproductquality.apqprocessing']);
     }
 
     navigateToApproval() {
-        this.navigationService.goToState('app.advproductquality.apqapprovals');
+        this.router.navigate(['app.advproductquality.apqapprovals']);
     }
 
     navigateToClosure() {
-        this.navigationService.goToState('app.advproductquality.apqclosure');
+        this.router.navigate(['app.advproductquality.apqclosure']);
     }
 
     setApqDataInScreen(apqData: ApqData) {

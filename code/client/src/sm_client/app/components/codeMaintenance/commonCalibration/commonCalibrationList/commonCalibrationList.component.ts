@@ -12,6 +12,7 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
     selector: 'common-calibration-list',
     templateUrl: './commonCalibrationList.html',
@@ -24,8 +25,8 @@ export class CommonCalibrationListComponent extends CommonCalibrationCommonContr
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     
     constructor(public commonCalibrationListService: CommonCalibrationListService, domain: CommonCalibrationDomain, 
-        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService) {
-        super("commonCalibrationList", domain, commonCalibrationService, tipSharedService);
+        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService, router: Router) {
+        super("commonCalibrationList", domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

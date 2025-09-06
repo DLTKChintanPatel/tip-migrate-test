@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,6 +23,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     originalGridData: (NcVoidDTO) [];
     newRecord: boolean;
     userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -72,6 +72,10 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
 
     clear () {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -179,6 +183,10 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
 
     clearQueryData(){
         this.userData = {
+            active: true,
+            usingChildren : false,
+        };
+        this.queryData = {
             active: true,
             usingChildren : false,
         };

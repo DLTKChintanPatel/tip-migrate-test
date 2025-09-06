@@ -1,10 +1,11 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmTypeCATypeRelationService } from './amTypeCATypeRelation.service';
 import { AmTypeService } from './../../amType.service';
 import { AmTypeDomain } from './../../amType.domain';
@@ -28,7 +29,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -52,8 +54,8 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     @ViewChild("amTypeCATypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: AmTypeCATypeRelationService, amTypeDomain: AmTypeDomain,
-        AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
-        super("amTypeCATypeRelation", amTypeDomain, tipSharedService, AmTypeService);
+        AmTypeService: AmTypeService, tipSharedService: TipSharedService, navigationService: NavigationService, router: Router) {
+        super("amTypeCATypeRelation", amTypeDomain, tipSharedService, AmTypeService, navigationService, router);
         this.relationService = relationService;
         this.domain = amTypeDomain;
     }

@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -6,7 +5,6 @@ import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.serv
 import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -28,6 +26,7 @@ import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.cont
 import { AmCommonCriteriaService } from '../amCommonCriteria.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -83,8 +82,8 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService) {
-        super("amCommonCriteriaFormView", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService, router: Router) {
+        super("amCommonCriteriaFormView", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService, router);
         this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;

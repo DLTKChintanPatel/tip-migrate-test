@@ -4,7 +4,7 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { AssetRepairQueryModule } from './assetRepairQuery/assetRepairQuery.module';
+import { AssetrepairqueryModule } from './assetRepairQuery/assetRepairQuery.module';
 import { AssetRepairListModule } from './assetRepairList/assetRepairList.module';
 import { AssetRepairFormViewModule } from './assetRepairFormView/assetRepairFormView.module';
 import { AssetRepair }  from './assetRepair.component';
@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        AssetRepairQueryModule,
+        AssetrepairqueryModule,
         AssetRepairListModule,
         AssetRepairFormViewModule,
         GenericCodeMaintenanceModule,

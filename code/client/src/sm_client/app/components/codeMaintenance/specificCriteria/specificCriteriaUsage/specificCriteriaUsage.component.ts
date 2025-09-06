@@ -1,6 +1,7 @@
 'use strict';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { SpecificCriteriaUsageService } from './specificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
@@ -32,8 +33,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
     specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsage: CriteriaUsageDTO[];
 
-    constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService);
+    constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService, router);
         
         this.specificCriteriaUsageService = specificCriteriaUsageService;
         this.domain = specificCriteriaDomain;

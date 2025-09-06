@@ -8,7 +8,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { TcSessionVariablesService } from "./tcSessionVariables.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'tc-session-variables',
     templateUrl: './tcSessionVariables.html',
@@ -31,8 +31,8 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
          this.operationFindForm.componentSetter(e);
     }
 
-     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService);
+     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService, router);
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

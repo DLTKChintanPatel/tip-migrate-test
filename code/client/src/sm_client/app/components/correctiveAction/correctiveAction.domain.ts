@@ -110,7 +110,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     caProcessTypeList: CaTypeRptTypeRel[];
     caTypeToCaProcessReportList:  CaTypeRptTypeRel[];
     allAttachmentBarSettings: any[];
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = []
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     supplierRestrictionObj: any;
     isStateFromCaUIConfig: boolean;
     memoMap: Map<any, any>;

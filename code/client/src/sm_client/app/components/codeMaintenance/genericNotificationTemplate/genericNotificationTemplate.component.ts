@@ -1,4 +1,5 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -60,8 +61,8 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @ViewChild("editTemplateModal", { static: false }) editTemplateModal: ElementRef;
     @ViewChild("intertFieldModal", { static: false }) insertFieldModal: ElementRef;
 
-    constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('genericNotificationTemplate', angularDataService, navigationService, null, tipSharedService);
+    constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('genericNotificationTemplate', angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

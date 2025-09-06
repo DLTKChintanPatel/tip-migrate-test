@@ -1,4 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,8 +25,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 })
 export class RskTypeUiConfigComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 
-    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeUiConfig", domain, rskTypeService, tipSharedService);
+    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeUiConfig", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

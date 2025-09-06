@@ -1,6 +1,4 @@
-// LINT_TAG F15A096EFC12706D08673D61EAFDC708841B22B5B3DCB7B4C95BD2EE7B71E5E5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -16,6 +14,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'factory-code-list',
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -43,8 +43,8 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('factoryCodeList', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('factoryCodeList', angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
         
         this.factoryCodeListService = factoryCodeListService;
         this.angularDataService = angularDataService;

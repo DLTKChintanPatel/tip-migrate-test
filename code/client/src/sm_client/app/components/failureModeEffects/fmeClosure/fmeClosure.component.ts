@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -11,7 +10,7 @@ import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { Router } from '@angular/router';import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
@@ -64,8 +63,8 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     constructor( public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService, public fmeIdentificationService: FmeClosureService,
-        public notificationService: NotificationService, public failureModeEffectsService: FailureModeEffectsService, public fmeTypeDomain: FmeTypeDomain) {
-        super('fmeClosure', failureModeEffectsService, domain, tipSharedService, notificationService);        
+        public notificationService: NotificationService, public failureModeEffectsService: FailureModeEffectsService, public fmeTypeDomain: FmeTypeDomain, router: Router) {
+        super('fmeClosure', failureModeEffectsService, domain, tipSharedService, notificationService, router);        
     }
 
     ngOnInit(): void {

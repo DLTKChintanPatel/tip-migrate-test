@@ -1,11 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {SourceCodeService} from './sourceCode.service';
+import { Router } from '@angular/router';import {SourceCodeService} from './sourceCode.service';
 import {SourceCodeDomain} from './sourceCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -38,8 +37,8 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
 
     constructor(sourceCodeService: SourceCodeService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("sourceCode", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sourceCode", angularDataService, navigationService, sourceCodeDomain, tipSharedService, router);
 
         this.domain = sourceCodeDomain;
         this.angularDataService = angularDataService;

@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -15,6 +14,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'gt-reprint-receipts',
@@ -57,8 +57,8 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     }
     
     constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

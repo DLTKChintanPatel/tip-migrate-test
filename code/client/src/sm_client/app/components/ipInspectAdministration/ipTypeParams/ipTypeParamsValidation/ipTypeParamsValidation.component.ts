@@ -1,10 +1,9 @@
-// LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpTypeParamsValidationService } from './ipTypeParamsValidation.service';
+import { Router } from '@angular/router';import { IpTypeParamsValidationService } from './ipTypeParamsValidation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
@@ -22,8 +21,8 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
     domain: IpTypeParamsDomain;
 
     constructor(ipTypeParamsValidationService: IpTypeParamsValidationService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {
-        super("ipTypeParamsValidation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsValidation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
     }
 

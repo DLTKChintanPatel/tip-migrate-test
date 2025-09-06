@@ -1,6 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -47,7 +48,9 @@ interface CmApprovalsData extends CmData {
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
     ],    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -71,7 +74,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     ApprUserName: string;
     ApprPassword: string;
     addApprovalGrp: boolean;
-    thisContext: CmApprovalsComponent = this;
+    thisContext: CmApprovalsComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -86,8 +89,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     @ViewChild('updateCommentsAttachment') updateCommentsAttachment: TipAttachmentBarComponent;
 
     constructor(public cmApprovalsService: CmApprovalsService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('cmApprovals', domain, tipSharedService, notificationService, changeManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super('cmApprovals', domain, tipSharedService, notificationService, changeManagementService, router);
+        this.thisContext = this;
     }
 
     ngOnInit(): void {

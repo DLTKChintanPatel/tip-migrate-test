@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
-import {PartGroupToCommonRelationService} from './partGroupToCommonRelation.service';
+import { Router } from '@angular/router';import {PartGroupToCommonRelationService} from './partGroupToCommonRelation.service';
 import {PartGroupToCommonRelationDomain} from './partGroupToCommonRelation.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../baseComponent.controller';
@@ -41,8 +41,8 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
 
     constructor(partGroupToCommonRelationService: PartGroupToCommonRelationService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("partGroupToCommonRelation", angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupToCommonRelation", angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService, router);
 
         this.domain = partGroupToCommonRelationDomain;
         this.angularDataService = angularDataService;

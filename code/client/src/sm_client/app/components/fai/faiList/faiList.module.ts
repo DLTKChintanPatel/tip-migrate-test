@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
@@ -12,7 +11,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FaiListComponent } from "./faiList.component";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
@@ -22,9 +20,13 @@ import { FormsModule } from '@angular/forms';
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        FaiListComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    declarations: [
     ],
 })
-class FaiListModule {}; 
-export { FaiListModule };
+export class FaiListModule {} 

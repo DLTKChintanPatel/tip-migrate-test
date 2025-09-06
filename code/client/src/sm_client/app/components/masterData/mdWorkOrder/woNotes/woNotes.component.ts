@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import { WONotesService } from "./woNotes.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
@@ -36,8 +36,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
  
-   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woOpStepRel", domain, tipSharedService);
+   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("woOpStepRel", domain, tipSharedService, router);
 
     }
 
@@ -141,7 +141,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
@@ -169,7 +169,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;

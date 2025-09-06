@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -21,9 +21,9 @@ import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailComm
 export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
     constructor(public businessUnitPoDetailService: BusinessUnitPoDetailService, public domain: 
-        BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+        BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
 
-            super("businessUnitPoDetail",businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService)
+            super("businessUnitPoDetail",businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService, router)
 
     }
 

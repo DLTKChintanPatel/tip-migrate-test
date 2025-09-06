@@ -1,8 +1,7 @@
-// LINT_TAG 8E5C915F1E40E59E2E78640842500F08EED8C18B485CFA6129C3DFE9EC72EE2B
 'use strict';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ProgramToNotificationRelationDomain } from './programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from './programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from './programToNotificationRelationCommon.controller';
@@ -24,8 +23,8 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class ProgramToNotificationRelationComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
-    constructor(programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super('programToNotificationRelation', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService);
+    constructor(programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('programToNotificationRelation', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

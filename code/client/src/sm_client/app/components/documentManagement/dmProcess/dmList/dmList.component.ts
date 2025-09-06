@@ -1,5 +1,5 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -63,9 +63,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     dmListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
 
-    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
-            super("dmList", domain, tipSharedService, dmProcessService, notificationService);
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService, protected router: Router) {
+            super("dmList", domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -391,11 +390,11 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });
-                        return false
+                        return false;
                     }
                 }
                 super.cleanup();

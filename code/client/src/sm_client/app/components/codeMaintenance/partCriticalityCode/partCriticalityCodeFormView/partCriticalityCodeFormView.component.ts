@@ -1,6 +1,4 @@
-// LINT_TAG 8363B92C529DED5C03EA069C0555CA3E3770A93E0893E0941BB9DCE5C914B682
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -15,7 +13,7 @@ import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'part-criticality-code-form-view',
     templateUrl: './partCriticalityCodeFormView.html',
@@ -35,8 +33,8 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
     vari: any[];
     record: any;
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeFormView", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partCriticalityCodeFormView", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         
         this.partCriticalityCodeFormViewService = partCriticalityCodeFormViewService;
         this.angularDataService = angularDataService;

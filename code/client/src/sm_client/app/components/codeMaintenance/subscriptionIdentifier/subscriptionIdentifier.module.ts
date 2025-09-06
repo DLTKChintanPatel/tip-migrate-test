@@ -7,8 +7,8 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { SubscriptionIdentifier } from "./subscriptionIdentifier.component";
-import { SubscriptionIdentifierQueryModule } from "./subscriptionIdentifierQuery/subscriptionIdentifierQuery.module";
-import { SubscriptionIdentifierListModule } from "./subscriptionIdentifierList/subscriptionIdentifierList.module";
+import { SubscriptionidentifierqueryModule } from "./subscriptionIdentifierQuery/subscriptionIdentifierQuery.module";
+import { SubscriptionidentifierlistModule } from "./subscriptionIdentifierList/subscriptionIdentifierList.module";
 import { SubscriptionIdentifierFormViewModule } from './subscriptionIdentifierFormView/subscriptionIdentifierFormView.module';
 
 @NgModule({
@@ -16,8 +16,8 @@ import { SubscriptionIdentifierFormViewModule } from './subscriptionIdentifierFo
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        SubscriptionIdentifierQueryModule,
-        SubscriptionIdentifierListModule,
+        SubscriptionidentifierqueryModule,
+        SubscriptionidentifierlistModule,
         SubscriptionIdentifierFormViewModule,
         SubscriptionIdentifier
     ],

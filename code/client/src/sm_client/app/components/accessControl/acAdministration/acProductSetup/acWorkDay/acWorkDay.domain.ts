@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,6 +23,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -67,6 +67,10 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
 
     clear () {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -174,6 +178,10 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
 
     clearQueryData(){
         this.userData = {
+            active: true,
+            usingChildren : false
+        };
+        this.queryData = {
             active: true,
             usingChildren : false
         };

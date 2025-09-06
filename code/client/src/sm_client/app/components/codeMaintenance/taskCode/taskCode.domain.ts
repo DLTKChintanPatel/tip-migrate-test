@@ -1,4 +1,3 @@
-// LINT_TAG 286FD29A744B931374928EDF559692834747AD9E5EF125EC75B13585FC358BE0
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
@@ -21,6 +20,7 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -40,11 +40,11 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
       this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
@@ -60,7 +60,11 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
         this.queryData = {
             "active": true,
             "usingChildren": false,
-        }
+        };
+        this.userData = {
+            "active": true,
+            "usingChildren": false,
+        };
         this.currentSelectedRecord = {};
         this.recordEdited = false;
         this.newRecord = false;

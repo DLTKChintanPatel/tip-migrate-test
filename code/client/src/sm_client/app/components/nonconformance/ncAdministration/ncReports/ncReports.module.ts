@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -8,34 +7,37 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { NcDailyActivityLogModule } from "./ncDailyActivityLog/ncDailyActivityLog.module";
-import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.module";
 import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
 import { NcReports }  from './ncReports.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { NcReportsAgingModule } from "./ncReportsAging/ncReportsAging.module";
-import { NcReportsHistoryModule } from "./ncReportsHistory/ncReportsHistory.module";
-import { NcReportsListingModule } from "./ncReportsListing/ncReportsListing.module";
-import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module";
-import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
+import { NcreportsagingModule } from "./ncReportsAging/ncReportsAging.module";
+import { NcreportshistoryModule } from "./ncReportsHistory/ncReportsHistory.module";
+import { NcreportslistingModule } from "./ncReportsListing/ncReportsListing.module";
+import { NcreportsparetoModule } from "./ncReportsPareto/ncReportsPareto.module";
+import { NcworkorderspecificrouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
+import { NcdailyactivitylogModule } from "./ncDailyActivityLog/ncDailyActivityLog.module";
 
 @NgModule({
     imports: [
-        NcReportsListingModule,
+        NcreportslistingModule,
         TipDownloadFileModule,
-        NcWorkOrderSpecificRouterModule,
-        NcNcToCaRelationModule,
+        NcworkorderspecificrouterModule,
         NcNcToChRelationModule,
-        NcReportsParetoModule,
-        NcReportsHistoryModule,
-        NcReportsAgingModule,
-        NcDailyActivityLogModule,
+        NcreportsparetoModule,
+        NcreportshistoryModule,
+        NcreportsagingModule,
+        NcdailyactivitylogModule,
         FormsModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
         NcReports
     ],
 })

@@ -4,9 +4,9 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { MachineCodeQueryModule } from './machineCodeQuery/machineCodeQuery.module';
+import { MachinecodequeryModule } from './machineCodeQuery/machineCodeQuery.module';
 import { MachineCodeFormViewModule } from './machineCodeFormView/machineCodeFormView.module';
-import { MachineCodeListModule } from './machineCodeList/machineCodeList.module';
+import { MachinecodelistModule } from './machineCodeList/machineCodeList.module';
 import { MachineCode } from './machineCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -17,9 +17,9 @@ import { MachineCode } from './machineCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        MachineCodeQueryModule,
+        MachinecodequeryModule,
         MachineCodeFormViewModule,
-        MachineCodeListModule,
+        MachinecodelistModule,
         MachineCode
     ],
 })

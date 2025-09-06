@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -12,7 +11,6 @@ import { FormsModule } from '@angular/forms';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { IpTypeParamsCriteria } from './iptypeParamsCriteria.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
@@ -21,10 +19,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        IpTypeParamsCriteria
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class IpTypeParamsCriteriaModule { }
-
-export { IpTypeParamsCriteriaModule };
+export class IptypeparamscriteriaModule {}

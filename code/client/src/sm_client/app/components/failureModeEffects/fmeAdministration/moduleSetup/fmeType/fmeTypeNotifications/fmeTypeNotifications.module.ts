@@ -24,5 +24,4 @@ import { FmeEscalationModule } from './fmeEscalation/fmeEscalation.module';
         FmeTypeNotificationsComponent
     ],
 })
-class FmeTypeNotificationsModule {};
-export { FmeTypeNotificationsModule };
+export class FmeTypeNotificationsModule {}

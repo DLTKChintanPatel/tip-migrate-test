@@ -2,6 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import {CmEscalationDomain} from './cmEscalation.domain';
 import { CmEscalationService } from './cmEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -30,8 +31,8 @@ export class CmEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(private cmEscalationService: CmEscalationService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmEscalation", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalation", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

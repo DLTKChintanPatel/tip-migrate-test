@@ -1,7 +1,6 @@
-// LINT_TAG 7FF9ED8DC7E09865BB75FF8093CB44DDE674A7EBDFE75C737BD50C26F45EB53A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
+import { Router } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +24,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 
@@ -37,14 +37,13 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     tmPersonnelTypeListGridData: TmPersonnelType[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     tmPersonnelTypeGridConfig: TipGridConfig<any>;
-    $state: any;
     tmPersonnelTypeGridHelper: GridHelper;
     domain: TmPersonnelTypeDomain;
     tmPersonnelTypeGridDataSource: any;
     firstLoad: boolean;
 
-    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super('tmPersonnelTypeList', navigationService, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super('tmPersonnelTypeList', navigationService, tmPersonnelTypeDomain, tipSharedService, router);
 
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;
         this.domain = tmPersonnelTypeDomain;

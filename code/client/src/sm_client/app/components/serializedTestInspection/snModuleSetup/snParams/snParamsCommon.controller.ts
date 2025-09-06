@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SnParamsService } from "./snParams.service";
 import { ExtendedSnSetupDTO, SnParamsDomain } from "./snParams.domain";
@@ -12,8 +13,8 @@ export class SnParamsCommonController extends BaseComponentController {
     snParamsService: SnParamsService;
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
-            snParamsService: SnParamsService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+            snParamsService: SnParamsService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.snParamsService = snParamsService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
+import { RouterModule } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
@@ -46,7 +45,8 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule,
+        RouterModule,        GridComponent,
+        FormsModule,
         GridModule,
         AngularSplitModule,
         RouterOutlet,
@@ -159,8 +159,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService, 
-                  public nonconformanceService: NonconformanceService, private router: Router, private activatedRoute: ActivatedRoute) {
-        super( 'workInstructionStepRelation', domain, tipSharedService );
+                  public nonconformanceService: NonconformanceService, protected router: Router, private activatedRoute: ActivatedRoute) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.deletedStepRelationList = [];
@@ -1216,7 +1216,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 //         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                 //             let template = "";
                 //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
                 //             template += `</i>`;
                 //             cellElement.append(self.$compile(template)(self.scope));
                 //         }
@@ -1255,7 +1255,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 //         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                 //             let template = "";
                 //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
                 //             template += `</i>`;
                 //             cellElement.append(self.$compile(template)(self.scope));
                 //         }

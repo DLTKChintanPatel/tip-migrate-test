@@ -1,8 +1,5 @@
-// LINT_TAG 7C34847EE5B947640EC72DB428EFD82358BAB20FF61A1A1062DA00BD93016A99
-
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -36,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxHtmlEditorModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([]),  // Modal component - no routing needed
         AssetTransactionFormViewComponent
     ],
 })

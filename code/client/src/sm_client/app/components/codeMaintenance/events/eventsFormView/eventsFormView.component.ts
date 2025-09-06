@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,12 +8,12 @@ import {
     GenericCodeMaintenanceFormViewComponent
 } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import {CleanUpEvents, StateTransitionInfo} from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { Router } from '@angular/router';
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 import {SnEventHist} from "src/sm_client/app/common/dataservice/domain/snEventHist.model";
@@ -28,7 +27,8 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],})
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;
@@ -50,8 +50,8 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('auditTrailModal', {static: false}) auditTrailModal: ElementRef;
 
-    constructor(eventsFormViewService: EventsFormViewService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsFormView", eventsDomain, tipSharedService);
+    constructor(eventsFormViewService: EventsFormViewService, eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsFormView", eventsDomain, tipSharedService, router);
 
         this.eventsFormViewService = eventsFormViewService;
         this.domain = eventsDomain;

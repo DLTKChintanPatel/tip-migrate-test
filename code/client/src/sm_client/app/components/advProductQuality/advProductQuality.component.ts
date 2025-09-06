@@ -1,11 +1,10 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -121,11 +120,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         parentType?: any;
     } = {}
     thisContext: any;
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService) {
-        super('advproductquality', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, router: Router) {
+        super('advproductquality', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.thisContext = this;
         this.domain.setUserData(this.userData);
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
@@ -386,7 +382,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
                 } else {
                     this.domain.currentApqRecordIndex = 0;
-                    this.navigationService.goToState("app.advproductquality.apqlist");
+                    this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]);
                 }
             }
         });
@@ -405,7 +401,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setApqDataInScreen(this.getEmptyApqData());
-                this.navigationService.goToState('app.advproductquality.apqlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]);
             }
         });
     }
@@ -529,7 +525,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         return params;
     }
 
-    navigateApqRecord(indexMove: number) {
+    navigateApqRecord(indexMove: number): void {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
                 this.selectApqGridRow(0);

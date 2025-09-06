@@ -1,7 +1,5 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from '../../../../../services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TraceElementStatusQuery } from './traceElementStatusQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -48,10 +46,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        TraceElementStatusQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class TraceElementStatusQueryModule { }
-
-export { TraceElementStatusQueryModule };
+export class TraceelementstatusqueryModule {}

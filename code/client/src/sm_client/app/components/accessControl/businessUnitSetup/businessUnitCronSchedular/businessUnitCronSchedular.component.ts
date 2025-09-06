@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,8 +23,8 @@ export class BusinessUnitCronSchedularComponent extends BusinessUnitSetupCommonC
 
     constructor(businessUnitCronSchedularService: BusinessUnitCronSchedularService,public domain:
         BusinessUnitSetupDomain, tipSharedService:TipSharedService, 
-        businessUnitSetupService: BusinessUnitSetupService) {
-        super("businessUnitCronSchedular", domain, tipSharedService, businessUnitSetupService);
+        businessUnitSetupService: BusinessUnitSetupService, router: Router) {
+        super("businessUnitCronSchedular", domain, tipSharedService, businessUnitSetupService, router);
     }
 
     ngOnInit(): void {

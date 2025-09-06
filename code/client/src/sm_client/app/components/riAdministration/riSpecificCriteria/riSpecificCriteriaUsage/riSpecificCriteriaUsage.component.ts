@@ -1,5 +1,6 @@
 'use strict';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiSpecificCriteriaUsageService } from './riSpecificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,8 +33,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
     riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     riSpecificCriteriaUsage: RiCriteriaUsageDTO[];
 
-    constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaUsage", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaUsageService);
+    constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaUsage", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaUsageService, router);
         
         this.riSpecificCriteriaUsageService = riSpecificCriteriaUsageService;
         this.domain = riSpecificCriteriaDomain;

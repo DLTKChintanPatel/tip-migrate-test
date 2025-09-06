@@ -1,8 +1,7 @@
-// LINT_TAG 73AED5CE19AF29954FAF417B3E4B1CE07AF4F800D0EC1C0965E56FA16C702808
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -21,7 +20,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -34,8 +34,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridHelper : GridHelper;
     spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsList", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+        super("spcPastResultsList", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         
         this.spcPastResultsListService = spcPastResultsListService;
         this.domain = spcPastResultsDomain;
@@ -158,7 +158,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
+                    this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -184,24 +184,20 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.navigationService.goToState(
-                    'app.ipinspect.ipinspectident', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')], { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             case "RI":
-                this.navigationService.goToState(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)

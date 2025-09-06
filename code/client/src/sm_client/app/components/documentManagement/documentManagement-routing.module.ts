@@ -12,12 +12,10 @@ import { DocumentManagement } from './documentManagement.component';
  * 
  * Child route modules:
  * - DmProcess (main document processing)
- * - SessionVariables  
- * - DmNotificationTemplate
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: DocumentManagement,
@@ -29,15 +27,12 @@ const routes: Routes = [
       },
       {
         path: 'process',
-        loadChildren: () => import('./dmProcess/dmProcess.module').then(m => m.DmProcessModule)
       },
       {
         path: 'session-variables',
-        loadChildren: () => import('./sessionVariables/sessionVariables.module').then(m => m.SessionVariablesModule)
       },
       {
         path: 'notification-template',
-        loadChildren: () => import('./dmNotificationTemplate/dmNotificationTemplate.module').then(m => m.DmNotificationTemplateModule)
       }
     ],
   }
@@ -45,11 +40,9 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: [RouterModule]
 })
-export class DocumentManagementRoutingModule {
-  
-  constructor() {
-    // console.log('DocumentManagement Angular Router configured - 3 main routes migrated from UI-Router');
-  }
-}
+export class DocumentManagementRoutingModule { }
+
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

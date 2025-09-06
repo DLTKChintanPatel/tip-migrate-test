@@ -1,10 +1,9 @@
-// LINT_TAG AD928D1554D123B47F4B7A715CADD6955A20E7E2E14BB1C5CF42B9CFD5050706
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from './tmPersonnelTypeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -32,8 +31,8 @@ import * as lodash from 'lodash';
     tmPersonnelTypeService: TmPersonnelTypeService;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('tmPersonnelType', navigationService, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelType', navigationService, tmPersonnelTypeDomain, tipSharedService, router);
         this.domain = tmPersonnelTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,15 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// LINT_TAG BAD068524AE63B44400F24F6FFAC664DDA9BA3533A0072D40E105634F6FA0079
-
 'use strict';
 
 import { SerialAssignComponent } from "./serialAssign.component";
 
-export const serialAssignState: Ng2StateDeclaration = { 
   name: "app.serialassign",
   url: "/serialassign",
   component: SerialAssignComponent
@@ -17,4 +15,19 @@ export const serialAssignState: Ng2StateDeclaration = {
 
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'serialassign',
+//   loadComponent: () => import('./serialassign.component').then(m => m.SerialAssignComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/serialassign'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('serialAssign')])

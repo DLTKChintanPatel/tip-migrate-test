@@ -1,15 +1,13 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { BrowserModule } from "@angular/platform-browser";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
@@ -29,10 +27,9 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
+    imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     TipDateFieldModule,
@@ -50,7 +47,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     KeywordFindFormModule,
     GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 class UnauthorizedDocumentViewerQueryModule { }

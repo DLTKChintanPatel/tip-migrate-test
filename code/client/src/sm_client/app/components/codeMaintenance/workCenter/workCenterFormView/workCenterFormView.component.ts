@@ -3,8 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
@@ -34,8 +33,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     readOnly: boolean;
 
     constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('workCenterFormView', angularDataService, navigationService, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenterFormView', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterFormViewService = workCenterFormViewService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;

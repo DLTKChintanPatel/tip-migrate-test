@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CaEscalationListService } from './caEscalationList.service';
 import {CaEscalationDomain, CaEscalationDomainEventTypes} from '../caEscalation.domain';
 // MIGRATION: UI-Router removed
@@ -29,8 +30,8 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
 
     constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("caEscalationList", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalationList", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
 
         this.caEscalationListService = caEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_GRID_CONTAINER;

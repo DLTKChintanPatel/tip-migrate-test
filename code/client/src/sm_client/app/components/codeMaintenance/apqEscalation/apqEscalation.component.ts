@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {ApqEscalationService} from './apqEscalation.service';
 import {ApqEscalationDomain} from './apqEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -35,8 +35,8 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
 
     constructor(apqEscalationService: ApqEscalationService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("apqEscalation", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalation", angularDataService, navigationService, apqEscalationDomain, tipSharedService, router);
 
         this.domain = apqEscalationDomain;
         this.angularDataService = angularDataService;

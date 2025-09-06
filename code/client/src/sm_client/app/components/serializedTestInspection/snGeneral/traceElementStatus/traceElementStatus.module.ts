@@ -1,14 +1,12 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { TraceElementStatusQueryModule } from './traceElementStatusQuery/traceElementStatusQuery.module';
-import { TraceElementStatusListModule } from './traceElementStatusList/traceElementStatusList.module';
 import { TraceElementStatusFormViewModule } from './traceElementStatusFormView/traceElementStatusFormView.module';
+import { TraceelementstatusqueryModule as TraceElementStatusQueryModule } from './traceElementStatusQuery/traceElementStatusQuery.module';
 import { TraceElementStatus }  from './traceElementStatus.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -22,14 +20,18 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
     imports: [
         CommonModule,
         TraceElementStatusQueryModule,
-        TraceElementStatusListModule,
         TraceElementStatusFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
         TraceElementStatus
     ],
 })

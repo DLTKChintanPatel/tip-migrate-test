@@ -1,4 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -30,8 +32,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
 
-    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskType", domain, rskTypeService, tipSharedService);
+    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskType", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

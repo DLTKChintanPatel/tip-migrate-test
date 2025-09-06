@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -13,6 +12,7 @@ import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -43,8 +43,8 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeBodyAndClosing", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportTypeBodyAndClosing", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.chProcessReportTypeBodyAndClosingService = chProcessReportTypeBodyAndClosingService;
         this.domain = chProcessReportTypeDomain;

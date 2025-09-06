@@ -1,6 +1,4 @@
-// LINT_TAG 667C4ED51A40DFA1424B5B0C413DD1B6C993A7696B3F4CFA03F9CB35053C12C4
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -140,8 +138,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
         operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute ) {
-        super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService);   
+        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute ) {
+        super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService, router);   
    
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;
@@ -299,7 +297,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }

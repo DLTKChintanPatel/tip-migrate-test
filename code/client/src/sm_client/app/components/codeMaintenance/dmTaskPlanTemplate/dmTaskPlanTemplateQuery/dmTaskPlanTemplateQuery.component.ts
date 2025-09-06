@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmTaskPlanTemplateQueryService } from './dmTaskPlanTemplateQuery.service';
@@ -41,8 +42,8 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
 
     constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super("dmTaskPlanTemplateQuery", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("dmTaskPlanTemplateQuery", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmTaskPlanTemplateDomain;

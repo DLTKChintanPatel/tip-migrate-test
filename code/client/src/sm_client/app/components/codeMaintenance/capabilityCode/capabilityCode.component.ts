@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {CapabilityCodeService} from './capabilityCode.service';
 import {CapabilityCodeDomain} from './capabilityCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +36,8 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
 
     constructor(capabilityCodeService: CapabilityCodeService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("capabilityCode", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("capabilityCode", angularDataService, navigationService, capabilityCodeDomain, tipSharedService, router);
 
         this.domain = capabilityCodeDomain;
         this.angularDataService = angularDataService;

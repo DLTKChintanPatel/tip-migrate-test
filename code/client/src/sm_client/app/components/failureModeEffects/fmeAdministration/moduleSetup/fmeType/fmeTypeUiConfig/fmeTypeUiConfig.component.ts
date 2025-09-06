@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
@@ -25,8 +26,8 @@ export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements
     generalUiConfig: string;
     autoAssign: string;
 
-    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeUiConfig", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeUiConfig", domain, tipSharedService, fmeTypeService, router);
     }
 
     ngOnInit(): void {

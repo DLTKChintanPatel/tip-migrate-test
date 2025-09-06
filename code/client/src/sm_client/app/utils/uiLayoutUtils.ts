@@ -3,7 +3,6 @@ import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import clone from 'clone';
@@ -261,7 +260,7 @@ class UiLayoutUtils {
      * Instead of this now use setEmptyDataSourceIfNullAndDefaultValues
      */
     assignUILayoutDataSources(elements: any): void {
-        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues"
+        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues";
     }
 
     /** Set the typeCodeChage event*/

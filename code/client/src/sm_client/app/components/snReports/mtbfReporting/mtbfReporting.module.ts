@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -11,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { MtbfReporting } from './mtbfReporting.component';
 import { CommonModule } from '@angular/common';
 import { CommodityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module';
 import { PartCriticalityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module';
@@ -38,10 +36,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ModelNumberFindFormModule,
         ProductGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        MtbfReporting
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class MtbfReportingModule { }
-
-export { MtbfReportingModule };
+export class MtbfreportingModule {}

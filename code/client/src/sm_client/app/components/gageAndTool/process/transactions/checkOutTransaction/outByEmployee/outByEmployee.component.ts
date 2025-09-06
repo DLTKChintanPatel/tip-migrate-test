@@ -1,11 +1,10 @@
-// LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -108,8 +107,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
-        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("OutByEmployee", checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

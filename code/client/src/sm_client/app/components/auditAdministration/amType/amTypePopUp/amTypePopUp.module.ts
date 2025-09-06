@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule  } from "@angular/core";
@@ -20,10 +19,9 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
         FormsModule,
         TipPopupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([]),  // Modal component - no routing needed
         AmTypePopUpComponent
     ],
 })
-class AmTypePopUpModule {};
+export class AmTypePopUpModule {}
 
-export { AmTypePopUpModule };

@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -12,7 +12,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { ChangeManagementDomain, ExtendedCmRecord } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { ChangemanagementCommonController } from "./changeManagementCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -149,9 +148,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
-    constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
-            super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
+    constructor(public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService, router: Router) {
+            super('changemanagement', domain, tipSharedService, notificationService, changeManagementService, router);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }
@@ -448,7 +446,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.navigationService.goToState("app.changemanagement.cmlist");
+                    this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
                 }
             }
         });
@@ -733,7 +731,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.navigationService.goToState('app.changemanagement.cmlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
             }
         });
     }
@@ -861,7 +859,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             'headerImage':             true
         };
         this.cmReportOptionChanged();
-        showModal("#processReport")
+        showModal("#processReport");
     }
 
     reassignCmPrompt(): void {

@@ -3,13 +3,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceResultsService } from "./sourceResults.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -153,8 +153,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.reassigneeFindForm.componentSetter(element);
     }
 
-    constructor(public sourceResultsService: SourceResultsService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private domSanitizer: DomSanitizer)  {
-        super("sourceInspection", sourceInspectionService, domain, tipSharedService);
+    constructor(public sourceResultsService: SourceResultsService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private domSanitizer: DomSanitizer, router: Router)  {
+        super("sourceInspection", sourceInspectionService, domain, tipSharedService, router);
 
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
@@ -172,7 +172,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
             this.activate();
         });
 
@@ -922,7 +922,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.navigationService.goToState('app.sourceinspection.sourcenccriteriaselect', { "data": param });
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
         });
     }
 
@@ -1270,9 +1270,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //this.domain.clearSIdata(); //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
-        //     this.navigationService.goToState('app.ipinspection.ipinspectionlist', { data: this.entryStateParameters });
+        //     this.router.navigate([this.navigationService.getRouteForState('app.ipinspection.ipinspectionlist')], { queryParams: { data: this.entryStateParameters } });
         // } else {
-        //     this.tipSharedService.navigationService.goToState(this.fromState);
+        //     this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
         // }
     }
 
@@ -1983,7 +1983,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.rowAlternationEnabled = true
+        gridConfig.rowAlternationEnabled = true;
 
         // gridConfig.allowColumnResizing = true
         // gridConfig.allowColumnReordering = true
@@ -2301,7 +2301,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
                 }
             } else if (data.messageType && data.messageType == "ERROR") {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 //Do Nothing
             }
@@ -2666,7 +2666,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         defer.subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
@@ -2929,7 +2929,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
     switch (eventType) {
         case "stateChange":
-            super.cleanup()
+            super.cleanup();
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
                 this.unlockInspection(false);

@@ -1,7 +1,7 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
@@ -21,8 +21,8 @@ export class GtTypeIntegration extends GtTypeCommonController implements OnInit,
     screenIsViewOnly: boolean;
 
    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-    private gtTypeIntegrationService: GtTypeIntegrationService, gtTypeService: GtTypeService) {
-        super("gtTypeIntegrationModule", domain, tipSharedService, gtTypeService);
+    private gtTypeIntegrationService: GtTypeIntegrationService, gtTypeService: GtTypeService, router: Router) {
+        super("gtTypeIntegrationModule", domain, tipSharedService, gtTypeService, router);
     }
 
     ngOnInit(): void {

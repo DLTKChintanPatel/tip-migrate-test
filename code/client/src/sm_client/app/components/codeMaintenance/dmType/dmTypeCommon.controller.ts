@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
@@ -14,9 +15,8 @@ export class DmTypeCommonController extends BaseComponentController {
     domain: DmTypeDomain;
     dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
-            dmTypeService: DmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -51,7 +51,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.navigationService.goToState('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                    this.router.navigate(['app.dmtype.dmtypelist'], { queryParams: {"reload": 'app.dmtype.dmtypelist'} });
                 }
             }
         });

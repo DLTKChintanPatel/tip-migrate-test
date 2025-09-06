@@ -1,13 +1,11 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
+import { Router } from '@angular/router';import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
 import {MdTaskCodeDomain} from '../mdTaskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -43,8 +41,8 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, angularDataService: AngularDataService, 
-        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("mdTaskCodeQuery", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
+        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdTaskCodeQuery", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService, router);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
         this.angularDataService = angularDataService;

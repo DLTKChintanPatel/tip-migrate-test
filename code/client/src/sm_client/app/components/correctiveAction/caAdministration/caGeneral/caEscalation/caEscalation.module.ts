@@ -1,13 +1,12 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { CaEscalationQueryModule } from './caEscalationQuery/caEscalationQuery.module';
-import { CaEscalationListModule } from './caEscalationList/caEscalationList.module';
+import { CaescalationlistModule } from './caEscalationList/caEscalationList.module';
 import { CaEscalationFormViewModule } from './caEscalationFormView/caEscalationFormView.module';
 import { CaEscalation }  from './caEscalation.component';
 // MIGRATION: State files will be converted to Angular Router routes
@@ -23,7 +22,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CaEscalationQueryModule,
-        CaEscalationListModule,
+        CaescalationlistModule,
         CaEscalationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,

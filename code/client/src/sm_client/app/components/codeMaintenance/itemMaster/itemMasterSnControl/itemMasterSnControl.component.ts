@@ -1,10 +1,10 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterSnControlService} from "./itemMasterSnControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
@@ -42,8 +42,8 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         this.partNumberFindForm.componentSetter(e);
     }
 
-    constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterSnControl", itemMasterDomain, tipSharedService);
+    constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterSnControl", itemMasterDomain, tipSharedService, router);
         this.itemMasterSnControlService = itemMasterSnControlService;
         this.domain = itemMasterDomain;
     }

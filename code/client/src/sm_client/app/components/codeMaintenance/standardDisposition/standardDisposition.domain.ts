@@ -21,6 +21,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
     originalGridData: (GStandardDisp) [];
     newRecord: boolean;
     queryData: StandardDispositionQueryData;
+    userData: StandardDispositionQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +38,19 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -112,7 +116,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit":          userData.businessUnit,
             "standDispMtsn":         0,
@@ -155,6 +159,9 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
 
     clearQueryData(){
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
     }

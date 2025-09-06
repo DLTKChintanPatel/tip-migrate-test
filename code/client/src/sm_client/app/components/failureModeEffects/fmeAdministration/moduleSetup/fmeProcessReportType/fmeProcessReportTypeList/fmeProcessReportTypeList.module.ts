@@ -6,17 +6,17 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FmeProcessReportTypeList } from './fmeProcessReportTypeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([]),
-        FmeProcessReportTypeList
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class FmeProcessReportTypeListModule { }
-
-export { FmeProcessReportTypeListModule };
+export class FmeprocessreporttypelistModule {}

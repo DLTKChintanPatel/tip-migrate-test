@@ -1,12 +1,10 @@
-// LINT_TAG 4D7E8913259BAEA255C2680DF1CFB4462BE923761828769A17418E0C64B613E7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChTypeCommonController } from './chTypeCommon.controller';
 import { ChTypeService } from './chType.service';
 import { ChTypeDomain } from './chType.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -40,8 +38,8 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
     
-    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
-        super('chType', domain, tipSharedService);
+    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('chType', domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -545,7 +543,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         if (!this.hasSavedAttachmentBars) {
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.tipSharedService.navigationService.goToState(stateGoingTo, this.goingToStateParam);
+                                this.router.navigate([this.navigationService.getRouteForState(stateGoingTo)], { queryParams: this.goingToStateParam });
                             });
                         }
                     }

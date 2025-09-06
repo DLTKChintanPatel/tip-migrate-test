@@ -1,6 +1,4 @@
-// LINT_TAG 354A76D61C5897C6CDF234A34A499AE6D7BB846473988D9223D67C2BB095967E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';

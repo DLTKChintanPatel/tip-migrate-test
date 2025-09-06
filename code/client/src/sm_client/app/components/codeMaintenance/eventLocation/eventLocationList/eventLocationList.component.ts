@@ -1,7 +1,7 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EventLocationListService } from './eventLocationList.service';
 import {EventLocationDomain, EventLocationDomainEventTypes} from '../eventLocation.domain';
@@ -32,8 +32,8 @@ export class EventLocationList extends BaseComponentController implements OnInit
 
     constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService, router);
 
         this.eventLocationListService = eventLocationListService;
 

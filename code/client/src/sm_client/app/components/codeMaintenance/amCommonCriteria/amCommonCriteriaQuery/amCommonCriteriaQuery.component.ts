@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -6,6 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmCommonCriteriaQueryService } from './amCommonCriteriaQuery.service';
 import {AmCommonCriteriaDomain} from '../amCommonCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +36,8 @@ export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController impl
 
     constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, angularDataService: AngularDataService, 
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,
-        tipSharedService: TipSharedService, amCommonCriteriaService: AmCommonCriteriaService) {
-        super("amCommonCriteriaQuery", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
+        tipSharedService: TipSharedService, amCommonCriteriaService: AmCommonCriteriaService, router: Router) {
+        super("amCommonCriteriaQuery", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService, router);
         
         this.amCommonCriteriaQueryService = amCommonCriteriaQueryService;
         this.angularDataService = angularDataService;

@@ -1,6 +1,4 @@
-// LINT_TAG 35070666654FB5217F20B7E93FE4E0CA7885FC24754104D527A51B256BA2EBE3
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -9,6 +7,7 @@ import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { WorkShiftQueryService} from "./workShiftQuery.service";
@@ -20,7 +19,8 @@ import { WorkShiftListRequestDTO} from "src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],})
 
 export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{
@@ -30,9 +30,8 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 	messageDialogBoxService: MessageDialogBoxService;
 	vari: any[];
 
-	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
-		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super("programCodeQuery", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
+	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+		super("programCodeQuery", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService, router);
 		this.workShiftQueryService = workShiftQueryService;
 		this.domain = workShiftDomain;
 		this.messageDialogBoxService = messageDialogBoxService;
@@ -80,7 +79,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-					this.navigationService.goToState('app.codemaintenance.workshift.workshiftlist');
+					this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftlist')]);
                 }
             });
     }

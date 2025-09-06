@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 2FE204B118260DCDECF3FFAC59C43BEA4FC8FF14AB7309CC3846176B710CB56
+import { Router, RouterModule } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -53,7 +52,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        RouterModule,
+        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,
+        FormsModule,
         TipAttachmentBarComponent,
         AssetNumberFindFormComponent
     ],    
@@ -92,8 +93,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.maintenanceDetailsComponent.componentSetter(element);
     }
 
-    constructor(public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super('checkInTransaction', checkInTransactionService, domain, tipSharedService);
+    constructor(public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('checkInTransaction', checkInTransactionService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

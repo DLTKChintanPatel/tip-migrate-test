@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -25,7 +24,8 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     currentSelectedRecord: GAutoLevelDTO;
     originalGridData: (GAutoLevelDTO) [];
     newRecord: boolean;
-    queryData: SampleAdjustQueryData
+    queryData: SampleAdjustQueryData;
+    userData: SampleAdjustQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -59,6 +59,12 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            businessUnit: this.businessUnit,
+            sampleType: "AUTO"
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             businessUnit: this.businessUnit,
@@ -172,6 +178,12 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            sampleType: "AUTO",
+            businessUnit: this.businessUnit
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             sampleType: "AUTO",

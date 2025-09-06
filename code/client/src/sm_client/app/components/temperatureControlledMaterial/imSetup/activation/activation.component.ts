@@ -1,4 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -37,8 +38,8 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
         this.stockRoomFindForm.componentSetter(e);
     }
 
-    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super("activation", imSetupDomain, tipSharedService);
+    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("activation", imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
     }
 

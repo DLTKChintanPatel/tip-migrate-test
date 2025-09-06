@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -6,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {InspectionLevelService} from './inspectionLevel.service';
 import {InspectionLevelDomain} from './inspectionLevel.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -35,8 +35,8 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
 
     constructor(inspectionLevelService: InspectionLevelService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("inspectionLevel", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionLevel", angularDataService, navigationService, inspectionLevelDomain, tipSharedService, router);
 
         this.domain = inspectionLevelDomain;
         this.angularDataService = angularDataService;

@@ -1,6 +1,4 @@
-// LINT_TAG 2472B68ACCD9CEDEF7C3D3FA1E615AF13CCF58994A029DF91651F763E8645E27
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -13,6 +11,7 @@ import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'bin-location-query',
@@ -20,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -30,9 +30,9 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     domain: BinLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
        
-        super("binLocationQuery",angularDataService, navigationService, binLocationDomain, tipSharedService);
+        super("binLocationQuery",angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         this.binLocationQueryService = binLocationQueryService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;

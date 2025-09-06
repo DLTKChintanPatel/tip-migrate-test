@@ -1,4 +1,3 @@
-// LINT_TAG 3C2FB653C300B54976BBE28687A649F507375D38A17B1B0CB05A1AB5CA3859FD
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -8,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OutTransactionService } from './outTransaction.service';
@@ -71,8 +71,8 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
 
     constructor(outTransactionService: OutTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain, 
         messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService,
-        consumableTransactionService: ConsumableTransactionService) {
-        super("outTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
+        consumableTransactionService: ConsumableTransactionService, protected router: Router) {
+        super("outTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         
         this.domain = consumableTransactionDomain;
         this.angularDataService = angularDataService;

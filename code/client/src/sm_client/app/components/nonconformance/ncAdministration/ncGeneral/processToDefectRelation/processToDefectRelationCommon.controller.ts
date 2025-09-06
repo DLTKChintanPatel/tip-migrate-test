@@ -2,7 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -11,7 +11,6 @@ import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ProcessToDefectRelationService } from './processToDefectRelation.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 
@@ -21,8 +20,8 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
     domain: ProcessToDefectRelationDomain;
 
     constructor(name: string, processToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, processToDefectRelationDomain: ProcessToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, navigationService, processToDefectRelationDomain, tipSharedService);
+        navigationService : NavigationService, processToDefectRelationDomain: ProcessToDefectRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, processToDefectRelationDomain, tipSharedService, router);
         this.domain = processToDefectRelationDomain;
         this.processToDefectRelationService = processToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

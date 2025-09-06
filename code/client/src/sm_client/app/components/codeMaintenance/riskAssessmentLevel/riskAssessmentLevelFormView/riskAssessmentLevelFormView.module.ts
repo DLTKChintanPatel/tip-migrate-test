@@ -8,14 +8,12 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { RiskAssessmentLevelFormView } from './riskAssessmentLevelFormView.component';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from "@angular/common";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately

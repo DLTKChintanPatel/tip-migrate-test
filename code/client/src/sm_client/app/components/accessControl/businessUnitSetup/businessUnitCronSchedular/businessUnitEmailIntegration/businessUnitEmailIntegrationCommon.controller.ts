@@ -3,13 +3,14 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "./businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationService } from "./businessUnitEmailIntegration.service";
+import { Router } from '@angular/router';
 
 export class BusinessUnitEmailIntegrationCommonController extends BaseComponentController {
 
     constructor(name: string,
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
     }
 

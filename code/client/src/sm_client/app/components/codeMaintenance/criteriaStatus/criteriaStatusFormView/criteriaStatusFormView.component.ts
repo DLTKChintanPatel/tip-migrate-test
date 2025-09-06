@@ -1,6 +1,4 @@
-// LINT_TAG 8F92A74C707F7D2F0EB709B2AC0D0A065E172828AE695057AE1E9081CA956899
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,6 +22,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -58,9 +57,9 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("criteriaStatusFormView", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusFormView", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
         
         this.criteriaStatusFormViewService = criteriaStatusFormViewService;
         this.criteriaStatusService = criteriaStatusService;

@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { Router, RouterModule } from '@angular/router';
+'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -21,7 +22,6 @@ import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "../../../utils/dateUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
 import * as lodash from 'lodash';
@@ -110,9 +110,8 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     private navigationSubscription: Subscription | null = null;
     private isNavigating: boolean = false;
     
-    constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain,
-                public tipSharedService: TipSharedService) {
-        super("ItemMaster", itemMasterDomain, tipSharedService);
+    constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("ItemMaster", itemMasterDomain, tipSharedService, router);
 
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -230,7 +229,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.navigationService.goToState('app.itemmaster.itemmasterlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]);
                 }
             });
         }

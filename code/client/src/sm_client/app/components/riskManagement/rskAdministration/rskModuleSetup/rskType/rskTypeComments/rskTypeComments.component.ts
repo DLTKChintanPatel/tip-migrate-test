@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +22,8 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule,
+        DxHtmlEditorModule,
+        FormsModule,
         TipAttachmentBarComponent
     ],    
 })
@@ -30,8 +32,8 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
     @ViewChild("rskTypeCommentsEditor") rskTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("rskTypeCommentsAttachments") rskTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public rskTypeCommentsService: RskTypeCommentsService, rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeComments", rskTypeDomain, rskTypeService, tipSharedService);
+    constructor(public rskTypeCommentsService: RskTypeCommentsService, rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeComments", rskTypeDomain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

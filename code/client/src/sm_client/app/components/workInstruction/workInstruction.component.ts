@@ -1,6 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
+import { Router, RouterModule } from '@angular/router';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { NavigationService } from '../../services/navigation.service';
@@ -107,8 +106,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     @ViewChild('changeCommentsAttachment') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) changeCommentsZoomMemoForm: TipZoomMemoFormComponent;
 
-    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstruction', domain, tipSharedService );
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super( 'workInstruction', domain, tipSharedService, router );
     }
 
     ngOnInit(): void {
@@ -247,19 +246,18 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
-            default:
-                // TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
+            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
                 break;
         }
     }
 
     navigateToListTab () {
-        this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionlist' );
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionlist')]);
     }
 
     navigateToOpStepTab () {
-        // this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionsteprelation');
-        this.navigationService.goToState('app.workinstruction.workinstructionsteprelation', {}, { "reload": 'app.workinstruction.workinstructionsteprelation' });
+        // this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionsteprelation')]);
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionsteprelation')], { queryParams: {} });
     }
 
     openWorkOrderFindForm () {
@@ -312,7 +310,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     clear ( type ) {
-        this.userData = [];
+        this.queryData = [];
         this.dataObject = {};
         this.domain.workInstructions = {
             header: {},
@@ -332,7 +330,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "routeNumber":       lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
             "businessUnit": ''
         };
-        this.userData = [];
+        this.queryData = [];
         this.dataObject = {};
 
         this.domain.workInstructions.queryType = type;
@@ -502,7 +500,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                         }
                         this.getInstructionText().then(()=>{
-                            this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState())], {});
                         });
                     }
                 });
@@ -559,9 +557,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("workorderstepspecificinstructionsdata")) {
-                        this.navigationService.goToState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+                        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist')]);
                     } else {
-                        this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState().name)]);
                     }
                 }
             } );
@@ -606,7 +604,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
-                        this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState().name)]);
                     }
                 }
             } );
@@ -852,9 +850,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         this.angularDataService.getIpSetup().pipe(map(res => res.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'Get Ip Setup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Get Ip, Setup: ', data );
                 if ( data.message ) {
-                    this.tipSharedService.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.domain.ipSetup = data.ipSetup;
                 }
@@ -1068,7 +1066,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.updateDmWhereUsedList();
                         this.setHeader();
-                        this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState().name)]);
                     }
                 } );
         }

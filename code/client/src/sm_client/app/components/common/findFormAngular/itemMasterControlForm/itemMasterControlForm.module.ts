@@ -1,6 +1,6 @@
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { ItemMasterControlFindFormComponent } from "./itemMasterControlForm.component";
@@ -12,7 +12,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
     imports: [
         FormsModule,
         FindFormModule,
-        BrowserModule,
+        CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         FindFormTextAttachmentModule,

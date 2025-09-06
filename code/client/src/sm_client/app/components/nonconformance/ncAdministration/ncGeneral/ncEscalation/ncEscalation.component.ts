@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from '../../../../../services/navigation.service';
-import {NcEscalationDomain} from './ncEscalation.domain';
+import { Router } from '@angular/router';import {NcEscalationDomain} from './ncEscalation.domain';
 import { NcEscalationService } from './ncEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,8 +29,8 @@ export class NcEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(private ncEscalationService: NcEscalationService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncEscalation", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncEscalation", angularDataService, navigationService, ncEscalationDomain, tipSharedService, router);
         this.domain = ncEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,8 +1,7 @@
-// LINT_TAG A2AD092E44A5EC1FE0685A8DB8E79745A490643E09625FF8C4567B0BE1261FA3
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -23,8 +22,8 @@ export class ProgramToNotificationRelationListComponent extends ProgramToNotific
     programToNotificationRelationListService: ProgramToNotificationRelationListService;
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     
-    constructor(programToNotificationRelationListService: ProgramToNotificationRelationListService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super('programToNotificationRelationList', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService);
+    constructor(programToNotificationRelationListService: ProgramToNotificationRelationListService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('programToNotificationRelationList', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService, router);
         this.programToNotificationRelationListService = programToNotificationRelationListService;
     }
 

@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
@@ -34,7 +33,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LogEventsListModule,
         LogEventsQueryModule,
         LogEventsLogEventModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule
+    ],
+    declarations: [
+        LogEvents
+    ],
+    exports: [
         LogEvents
     ],
 })

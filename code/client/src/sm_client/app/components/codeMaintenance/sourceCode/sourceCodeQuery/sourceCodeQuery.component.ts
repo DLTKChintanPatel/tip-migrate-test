@@ -1,10 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { SourceCodeQueryService } from './sourceCodeQuery.service';
+import { Router } from '@angular/router';import { SourceCodeQueryService } from './sourceCodeQuery.service';
 import {SourceCodeDomain} from '../sourceCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -33,8 +32,8 @@ export class SourceCodeQuery extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 
-        sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("sourceCodeQuery", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
+        sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sourceCodeQuery", angularDataService, navigationService, sourceCodeDomain, tipSharedService, router);
         
         this.sourceCodeQueryService = sourceCodeQueryService;
         this.angularDataService = angularDataService;

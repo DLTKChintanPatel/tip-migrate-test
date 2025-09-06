@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -12,7 +11,6 @@ import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
-import { SampleMethodToSampleSizeQuery } from "./sampleMethodToSampleSizeQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -26,11 +24,11 @@ import { SampleMethodToSampleSizeQuery } from "./sampleMethodToSampleSizeQuery.c
         SkillLevelFindFormModule,
         ToolTypeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        SampleMethodToSampleSizeQuery
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-
-class SampleMethodToSampleSizeQueryModule {  }
-
-export { SampleMethodToSampleSizeQueryModule };
+export class SamplemethodtosamplesizequeryModule {}

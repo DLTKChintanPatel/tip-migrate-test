@@ -1,17 +1,15 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {PartGroupService} from './partGroup.service';
+import { Router } from '@angular/router';import {PartGroupService} from './partGroup.service';
 import {PartGroupDomain} from './partGroup.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { PartGroupCommonController } from './partGroupCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -38,8 +36,8 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupService: PartGroupService,
-        partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroup", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService);
+        partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("partGroup", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService, router);
 
         this.domain = partGroupDomain;
         this.angularDataService = tipSharedService.angularDataService;

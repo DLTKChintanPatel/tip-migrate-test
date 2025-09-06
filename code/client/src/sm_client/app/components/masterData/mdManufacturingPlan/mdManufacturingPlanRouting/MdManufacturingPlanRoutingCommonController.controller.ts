@@ -1,8 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -17,8 +16,8 @@ export class MdManufacturingPlanRoutingCommonController extends  BaseComponentCo
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain) {
-        super(name, angularDataService, navigationService, mdRoutingDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, router: Router) {
+        super(name, angularDataService, navigationService, mdRoutingDomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = mdRoutingDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;

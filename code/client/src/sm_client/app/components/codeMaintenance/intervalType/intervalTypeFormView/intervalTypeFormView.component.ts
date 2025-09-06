@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -6,10 +5,10 @@ import { IntervalTypeFormViewService } from './intervalTypeFormView.service';
 import { IntervalTypeDomain } from '../intervalType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
@@ -38,11 +37,10 @@ export class IntervalTypeFormView extends BaseComponentController {
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-
     constructor(intervalTypeFormViewService: IntervalTypeFormViewService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("intervalTypeFormView", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("intervalTypeFormView", angularDataService, navigationService, intervalTypeDomain, tipSharedService, router);
 
         this.intervalTypeFormViewService = intervalTypeFormViewService;
         this.domain = intervalTypeDomain;
@@ -50,7 +48,6 @@ export class IntervalTypeFormView extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
-
 
     validationCheck() {
         if (!this.record.intervalType || !this.record.intervalType.trim()) {

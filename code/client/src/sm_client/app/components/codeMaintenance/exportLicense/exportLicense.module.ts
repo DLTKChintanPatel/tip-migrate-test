@@ -1,14 +1,13 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { ExportLicenseQueryModule } from './exportLicenseQuery/exportLicenseQuery.module';
-import { ExportLicenseListModule } from './exportLicenseList/exportLicenseList.module';
+import { ExportlicensequeryModule } from './exportLicenseQuery/exportLicenseQuery.module';
+import { ExportlicenselistModule } from './exportLicenseList/exportLicenseList.module';
 import { ExportLicenseFormViewModule } from './exportLicenseFormView/exportLicenseFormView.module';
 import { ExportLicense }  from './exportLicense.component';
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
@@ -20,9 +19,9 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { FormsModule } from "@angular/forms";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ExportLicensePartNumberRelModule } from "./exportLicensePartNumberRel/exportLicensePartNumberRel.module";
-import { ExportLicenseLoginIdRelModule } from "./exportLicenseLoginIdRel/exportLicenseLoginIdRel.module";
-import { ExportLicenseCountryCodeRelModule } from './exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module';
+import { ExportlicensepartnumberrelModule } from "./exportLicensePartNumberRel/exportLicensePartNumberRel.module";
+import { ExportlicenseloginidrelModule } from "./exportLicenseLoginIdRel/exportLicenseLoginIdRel.module";
+import { ExportlicensecountrycoderelModule } from './exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module';
 
 @NgModule({
     imports: [
@@ -30,11 +29,11 @@ import { ExportLicenseCountryCodeRelModule } from './exportLicenseCountryCodeRel
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ExportLicenseQueryModule, ExportLicenseListModule,
+        ExportlicensequeryModule, ExportlicenselistModule,
         ExportLicenseFormViewModule,
-        ExportLicensePartNumberRelModule,
-        ExportLicenseLoginIdRelModule,
-        ExportLicenseCountryCodeRelModule,
+        ExportlicensepartnumberrelModule,
+        ExportlicenseloginidrelModule,
+        ExportlicensecountrycoderelModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,

@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
@@ -15,6 +14,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-department-to-approval-relation-list',
 	templateUrl: './dmDepartmentToApprovalRelationList.html',
@@ -31,8 +31,8 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService, router);
 
         this.dmDepartmentToApprovalRelationListService = dmDepartmentToApprovalRelationListService;
 

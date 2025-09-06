@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -10,7 +11,6 @@ import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "sr
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
@@ -153,8 +153,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     isOwnerValid: boolean;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
-        super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain, router: Router) {
+        super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

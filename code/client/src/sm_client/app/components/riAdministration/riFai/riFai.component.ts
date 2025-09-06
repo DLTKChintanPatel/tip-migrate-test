@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
-import { RiFaiCommonController } from './riFaiCommon.controller';
+import { Router, RouterModule } from '@angular/router';import { RiFaiCommonController } from './riFaiCommon.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -69,8 +68,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
 
     @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-    constructor( public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService) {
-        super( "riFai", riFaiDomain, tipSharedService, riFaiService);
+    constructor(public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService, router: Router) {
+        super( "riFai", riFaiDomain, tipSharedService, riFaiService, router);
         this.domain = riFaiDomain;
     }
 
@@ -174,7 +173,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
                 this.domain.currentRecord = {};
-                this.navigationService.goToState( 'app.rifai.rifaiquery' );
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
             } else {
                 this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
@@ -196,7 +195,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.isNewRecord = true;
             this.domain.siteCodeList = [];
-            this.navigationService.goToState( 'app.rifai.rifaiinspect' );
+            this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]);
         }
     }
 
@@ -230,9 +229,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                             this.domain.riFaiListIdx = -1;
                             this.domain.selectedRow = null;
                             if ( this.domain.riFaiListData.length > 0 ) {
-                                this.navigationService.goToState( 'app.rifai.rifailist' );
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]);
                             } else {
-                                this.navigationService.goToState( 'app.rifai.rifaiquery' );
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
                             }
                         }
                     } else {

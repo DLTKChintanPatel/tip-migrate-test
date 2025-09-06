@@ -1,6 +1,5 @@
-// LINT_TAG 99C446E56153FC02B24F05D5BEAFD5628AFF5AA39CC8EAA54D0A1FA4CAE709A
-
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
+import { Router } from '@angular/router';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -12,7 +11,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-job-type-query',
@@ -20,7 +18,8 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ],    
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
@@ -30,8 +29,8 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService,
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService);
+        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService, router);
         this.tmJobTypeQueryService = tmJobTypeQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;

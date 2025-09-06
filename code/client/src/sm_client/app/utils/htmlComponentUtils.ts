@@ -2,7 +2,7 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: Fixed lodash import for esModuleInterop compatibility
-import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
+import * as lodash from 'lodash'; //, TODO: Fix esModuleInterop
 import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
 import tinymce from 'tinymce';
 export function makeModalResizableAndDraggable(selector: string | HTMLElement): void {
@@ -17,7 +17,7 @@ export function makeModalResizableAndDraggable(selector: string | HTMLElement): 
 
 export function makeAllTipUsedModalResizableAndDraggable() {
     const tipUsedModalSelected = ["div.modal","div.modal2","div.modal3"];
-    tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
+    tipUsedModalSelected.forEach(makeModalResizableAndDraggable);
 }
 
 export function showModal(selector: string | HTMLElement) {
@@ -285,12 +285,10 @@ export function cleanTinyMCEEditor(tinymceEditor: any) {
 
 /*
     The purpose of this method is to divide a html string into multiple segments based on the '<span>' element.
-    For example, we have a html string like following:
-
-    "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
+    For example, we have a html string like following: "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
 
     So this method will divide the html string into multiple segments based on the '<span>' element and push those segments into instructionStringsPartionedBySpan.
-    instructionStringsPartionedBySpan will look like following after execution of this method:
+    instructionStringsPartionedBySpan will look like following after execution of this, method:
 
     instructionStringsPartionedBySpan = ["<p>te</p>", "<p>s</p>", "<p>t</p>"]
 

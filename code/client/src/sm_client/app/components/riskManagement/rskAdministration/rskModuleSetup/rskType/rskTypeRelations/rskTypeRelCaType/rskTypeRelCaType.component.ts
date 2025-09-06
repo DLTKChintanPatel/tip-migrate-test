@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,7 +32,8 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ],    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -53,8 +55,8 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
     caTypeList: CaType[];
     @ViewChild("rskTypeRelCaTypeGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelCaTypeService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelCaType", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelCaTypeService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelCaType", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

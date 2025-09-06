@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -10,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { RiLotCertificationLetter }  from './riLotCertificationLetter.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,10 +21,11 @@ import { RiLotCertificationLetter }  from './riLotCertificationLetter.component'
         TipDownloadFileModule,
         ReceiverFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        RiLotCertificationLetter
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-class RiLotCertificationLetterModule { }
-
-export { RiLotCertificationLetterModule };
+export class RilotcertificationletterModule {}

@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -36,8 +37,8 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private repairOrderService: RepairOrderService, repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService,
-        tipSharedService: TipSharedService) {
-        super("repairOrder", repairOrderDomain, tipSharedService);
+        tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrder", repairOrderDomain, tipSharedService, router);
         this.domain = repairOrderDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,6 +1,5 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +10,6 @@ import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {CmProcessReportTypeCommonController} from "./cmProcessReportTypeCommon.controller";
 import {CmProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
 import {CmProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
@@ -39,8 +37,8 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = cmProcessReportTypeDomain;
         this.angularDataService = angularDataService;

@@ -26,5 +26,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GtMasterStockRoomLocationComponent
     ],
 })
-class GtMasterStockRoomLocationModule {};
-export { GtMasterStockRoomLocationModule };
+export class GtMasterStockRoomLocationModule {}

@@ -1,4 +1,3 @@
-// LINT_TAG 86CCFBAAFF8C20B80F937748DF03BC4E52E9A3C72660FCECF559A58ACC28069B
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -17,7 +16,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -70,8 +69,8 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     }
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outToSupplierService: OutToSupplierService,
-        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super("OutToSupplier", checkOutTransactionService, domain, tipSharedService);
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("OutToSupplier", checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -9,7 +8,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
-import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportType.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,15 +21,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        ChTypeRelProcessReportTypeComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelProcessReportTypeModule { }
-
-export { ChTypeRelProcessReportTypeModule };
+export class ChTypeRelProcessReportTypeModule { }

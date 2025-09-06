@@ -1,6 +1,4 @@
-// LINT_TAG 6606E838657D2536F04A462B8A7A899D4FF59F2C2426849B70B3AB726CC0EF66
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -8,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -35,8 +34,8 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     navigationService: NavigationService;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 
-        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectLocationQuery", angularDataService, navigationService, defectLocationDomain, tipSharedService);
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectLocationQuery", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         
         this.defectLocationQueryService = defectLocationQueryService;
         this.angularDataService = angularDataService;

@@ -1,6 +1,6 @@
-// LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +24,8 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
@@ -45,8 +46,8 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.toolTypeFindFormComponent.componentSetter(element);
     }
 
-    constructor(sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super('sampleMethodToSampleSizeQuery', sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super('sampleMethodToSampleSizeQuery', sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeQueryService = sampleMethodToSampleSizeQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

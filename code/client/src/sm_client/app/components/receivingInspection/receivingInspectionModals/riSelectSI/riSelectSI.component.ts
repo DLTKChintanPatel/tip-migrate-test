@@ -1,6 +1,6 @@
-// LINT_TAG B11B4344C7F47BE76FB24A958682BF46907B877BDBBD8BCDF97063359E66EEE
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +18,8 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule
     ]
 })
 
@@ -35,8 +36,8 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     selectedReceiverNum: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;
-    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
-        super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
+        super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
      
     }
 

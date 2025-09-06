@@ -1,4 +1,3 @@
-// LINT_TAG 11935ED7D5A23A74AE56602660EBB6E8D5A0D2B75529F6D12660535CEE9BA6E5
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -9,7 +8,7 @@ import { AssetTransactionFormViewService } from './assetTransactionFormView.serv
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AssetTransactionService } from '../assetTransaction.service';
 import * as lodash from 'lodash';
@@ -65,8 +64,8 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     fromInComments: any;
     updateComments: string;
 
-    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private route: ActivatedRoute){
-        super("assetTransactionformview", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private route: ActivatedRoute, router: Router){
+        super("assetTransactionformview", angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
         this.fromState = this.route.snapshot.params;
         this.assetTransactionFormViewService = assetTransactionFormViewService;
         this.assetTransactionService = assetTransactionService;

@@ -12,6 +12,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { Router } from '@angular/router';
 @Component({
     selector: 'customer-master-query',
     templateUrl: './customerMasterQuery.html',
@@ -33,8 +34,8 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
     customerNumberMRUValues: string[];
 
     constructor(customerMasterQueryService: CustomerMasterQueryService,
-                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterQuery", customerMasterDomain, tipSharedService);
+                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterQuery", customerMasterDomain, tipSharedService, router);
 
         this.customerMasterQueryService = customerMasterQueryService;
         this.domain = customerMasterDomain;

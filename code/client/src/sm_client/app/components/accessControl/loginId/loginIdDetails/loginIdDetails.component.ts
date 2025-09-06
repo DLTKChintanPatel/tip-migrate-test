@@ -8,7 +8,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdDetailsService } from "./loginIdDetails.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -25,6 +24,7 @@ import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acI
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'login-id-details',
@@ -96,8 +96,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
     selectedAssociation: AcIdAssociation;
 
-    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer) {
-        super("loginIdDetails", loginIdService, domain, tipSharedService);
+    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router) {
+        super("loginIdDetails", loginIdService, domain, tipSharedService, router);
 
     }
 

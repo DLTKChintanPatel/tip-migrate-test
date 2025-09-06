@@ -1,10 +1,10 @@
-// LINT_TAG 4D6DE08051AA5FA85E0429FCB1E00E312141ADC01B49589449B60429DE7DA383
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
 import { SpcMachineListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model';
@@ -12,7 +12,6 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -23,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule
     ]
 })
 
@@ -34,10 +34,8 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService,
-        machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
-        super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);
+    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService, router);
 
         this.machineCodeQueryService = machineCodeQueryService;
         this.angularDataService = angularDataService;
@@ -93,7 +91,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.navigationService.goToState('app.codemaintenance.machinecode.machinecodelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]);
                 }
             } );
     }

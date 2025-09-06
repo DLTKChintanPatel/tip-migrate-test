@@ -1,4 +1,3 @@
-// LINT_TAG FA19348782754C3D6C1D9716F4B492DE8D6905FDA5514E404544F4569FF3E660
 'use strict';
 
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";

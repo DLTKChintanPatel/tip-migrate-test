@@ -1,5 +1,6 @@
 'use strict';
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationListService } from './riMasterRelationList.service';
 import {RiMasterRelationDomain, RiMasterRelationDomainEventTypes} from '../riMasterRelation.domain';
@@ -42,8 +43,8 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
     riMasterRelationList: RiMaster[];
 
     constructor(private riMasterRelationListService: RiMasterRelationListService, riMasterRelationDomain: RiMasterRelationDomain,
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationList", riMasterRelationDomain, tipSharedService, riMasterRelationService);
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationList", riMasterRelationDomain, tipSharedService, riMasterRelationService, router);
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_RELATION_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_RELATION_LIST_GENERIC_NAME;

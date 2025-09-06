@@ -1,11 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { QualitativeIndicatorQueryService } from './qualitativeIndicatorQuery.service';
+import { Router } from '@angular/router';import { QualitativeIndicatorQueryService } from './qualitativeIndicatorQuery.service';
 import {QualitativeIndicatorDomain} from '../qualitativeIndicator.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -34,8 +33,8 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, angularDataService: AngularDataService, 
-        qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorQuery", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
+        qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("qualitativeIndicatorQuery", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService, router);
         
         this.qualitativeIndicatorQueryService = qualitativeIndicatorQueryService;
         this.angularDataService = angularDataService;
@@ -49,7 +48,7 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.qualitativeIndicatorQueryService.getQualitativeIndicatorList(params)
+        this.qualitativeIndicatorQueryService.getQICCodesList(params)
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

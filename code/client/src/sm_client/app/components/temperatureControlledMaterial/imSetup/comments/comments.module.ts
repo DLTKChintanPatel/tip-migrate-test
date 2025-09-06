@@ -1,33 +1,26 @@
-import {FormsModule} from '@angular/forms';
-// MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { NgModule } from "@angular/core";
-// MIGRATION: UI-Router import disabled during Angular Router migration
-// // MIGRATION: UI-Router state disabled during Angular Router migration
+// MIGRATION: UI-Router removed
+
+import { CommonModule } from "@angular/common";
+// MIGRATION: Replacing UI-Router with Angular Router
 // 
-// MIGRATION: State import disabled
-// import {commentsState} from './comments.state';
 import { RouterModule } from "@angular/router";
-import {Comments} from './comments.component';
-import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {DxHtmlEditorModule} from "devextreme-angular";
-import {CommonModule} from "@angular/common";
-import {TipAttachmentBarModule} from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { FormsModule } from "@angular/forms";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
     imports: [
-        FormsModule,
         CommonModule,
-        TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        FormsModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        Comments
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+            {
+                path: '',
+            }
+        ])
     ],
 })
-class CommentsModule {
-}
-
-export {CommentsModule};
+export class CommentsModule { }

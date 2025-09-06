@@ -1,10 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { StandardClosureQueryService } from './standardClosureQuery.service';
+import { Router } from '@angular/router';import { StandardClosureQueryService } from './standardClosureQuery.service';
 import {StandardClosureDomain} from '../standardClosure.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -31,8 +30,8 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 
-        standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
-        super("standardClosureQuery", angularDataService, navigationService, standardClosureDomain, tipSharedService);
+        standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosureQuery", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = standardClosureDomain;

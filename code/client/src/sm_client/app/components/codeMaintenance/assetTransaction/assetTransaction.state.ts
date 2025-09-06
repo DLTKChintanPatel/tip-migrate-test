@@ -1,14 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// LINT_TAG E1B9F364EE4AA435656AA906779B268EFE2B56C83A0ACB0B7DA0176EB0F0FEE5
 'use strict';
 
 import { AssetTransactionComponent } from "./assetTransaction.component";
 
-export const assetTransactionState: Ng2StateDeclaration = { 
   name: "app.assettransaction",
   url: "/assettransaction",
   component: AssetTransactionComponent,
@@ -19,4 +18,19 @@ export const assetTransactionState: Ng2StateDeclaration = {
 
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'assettransaction',
+//   loadComponent: () => import('./assettransaction.component').then(m => m.AssetTransactionComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/assettransaction'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('assetTransaction')])

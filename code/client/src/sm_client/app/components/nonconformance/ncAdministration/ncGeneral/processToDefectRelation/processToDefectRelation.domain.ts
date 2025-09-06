@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -24,6 +23,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     originalGridData: (NcGeneralProcessDataDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +41,22 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit   
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            processCode: null,
+            processDesc: null,
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             processCode: null,
@@ -121,7 +127,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +167,12 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            processCode: null,
+            processDesc: null
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             processCode: null,

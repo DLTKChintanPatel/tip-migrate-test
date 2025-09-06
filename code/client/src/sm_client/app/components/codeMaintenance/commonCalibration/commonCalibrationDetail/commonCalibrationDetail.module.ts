@@ -9,7 +9,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CommonCalibrationDetailComponent } from "./commonCalibrationDetail.component";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -31,8 +30,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetNumberFindFormModule,
         AssetFamilyFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        CommonCalibrationDetailComponent
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
 export class CommonCalibrationDetailModule {}

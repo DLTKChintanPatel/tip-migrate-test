@@ -18,7 +18,8 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        FormsModule,
+        TipAttachmentBarComponent,
+        FormsModule,
         DxHtmlEditorModule
     ],    
 })

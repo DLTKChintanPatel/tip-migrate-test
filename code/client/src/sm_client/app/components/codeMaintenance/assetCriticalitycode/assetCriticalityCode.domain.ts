@@ -21,6 +21,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     originalGridData: (GtToolCriticalityResponseDTO) [];
     newRecord: boolean;
     queryData: AssetCriticalityCodeQueryData;
+    userData: AssetCriticalityCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +38,19 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -112,7 +116,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit": userData.businessUnit,
             "priority":     "",
@@ -154,6 +158,9 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
 
     clearQueryData(){
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
     }

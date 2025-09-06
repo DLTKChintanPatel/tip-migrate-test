@@ -1,4 +1,5 @@
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, AfterViewInit, Component } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,8 +21,8 @@ import { TestInspectCommonController } from "./testInspectCommon.controller";
 export class TestInspectComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public navigationService: NavigationService) {
-            super('testInspect', domain, tipSharedService, notificationService, navigationService);
+        public notificationService: NotificationService, public navigationService: NavigationService, router: Router) {
+            super('testInspect', domain, tipSharedService, notificationService, navigationService, router);
         }
     ngOnInit(): void {
         super.onInit();

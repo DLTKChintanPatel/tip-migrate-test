@@ -4,12 +4,11 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { CommonCalibrationQueryModule } from "./commonCalibrationQuery/commonCalibrationQuery.module";
-import { CommonCalibrationListModule } from "./commonCalibrationList/commonCalibrationList.module";
 import { CommonCalibrationDetailModule } from "./commonCalibrationDetail/commonCalibrationDetail.module";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { CommonCalibrationQueryModule } from "./commonCalibrationQuery/commonCalibrationQuery.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -20,13 +19,16 @@ import { CommonCalibrationComponent  } from './commonCalibration.component';
         CommonModule,
         FormsModule,
         CommonCalibrationQueryModule,
-        CommonCalibrationListModule,
         CommonCalibrationDetailModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
         CommonCalibrationComponent
     ],
 })

@@ -1,9 +1,8 @@
-// LINT_TAG B2EE82DA2E125404B73307762C30766742C2F9CCF47882AD331FA4C5AC9A33DB
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SecurityGroupListService } from './securityGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -46,8 +45,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private securityGroupListService: SecurityGroupListService, public domain: MenuItemAccessDomain, 
-        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
-        super("securityGroupList", domain, tipSharedService);
+        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("securityGroupList", domain, tipSharedService, router);
     }
     
     ngOnInit(): void {
