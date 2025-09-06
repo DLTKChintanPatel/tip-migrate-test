@@ -3,17 +3,16 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TempEmptyCodeMaintenanceListService } from './tempEmptyCodeMaintenanceList.service';
 import {TempEmptyCodeMaintenanceDomain, TempEmptyCodeMaintenanceDomainEventTypes} from '../tempEmptyCodeMaintenance.domain';
-// MIGRATION: UI-Router replaced with NavigationService
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {UIRouter} from '@uirouter/angular';
 
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
@@ -30,7 +29,7 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
 
     constructor(tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService, 
             tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceList", tipSharedService.angularDataService, tipSharedService.navigationService, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenanceList", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceListService = tempEmptyCodeMaintenanceListService;
 

@@ -3,15 +3,14 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router replaced with NavigationService
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import {UIRouter} from '@uirouter/angular';
 import { TempEmptyCodeMaintenanceQueryService } from './tempEmptyCodeMaintenanceQuery.service';
 import {TempEmptyCodeMaintenanceDomain} from '../tempEmptyCodeMaintenance.domain';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
 	selector: 'temp-empty-code-maintenance-query',
@@ -23,20 +22,20 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
     vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    uiRouter: UIRouter;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService, 
             tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceQuery", tipSharedService.angularDataService, tipSharedService.navigationService, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenanceQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
         
         this.tempEmptyCodeMaintenanceQueryService = tempEmptyCodeMaintenanceQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tempEmptyCodeMaintenanceDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        // Removed UI-Router reference - replaced with NavigationService
+        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 

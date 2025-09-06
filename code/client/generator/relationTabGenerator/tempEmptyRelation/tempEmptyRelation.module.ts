@@ -1,14 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-import { RouterModule } from "@angular/router";
+import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { TempEmptyRelation } from './tempEmptyRelation.component';
-// MIGRATION: State files will be converted to Angular Router routes
-// import { tempEmptyRelationState } from ...;
+import { tempEmptyRelationState } from './tempEmptyRelation.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
@@ -17,8 +14,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     DevExtremeModule,
     GridModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
+    UIRouterModule.forChild({
+      states: [
+        tempEmptyRelationState
+      ]
+    }),
   ],
   declarations: [TempEmptyRelation],
   
