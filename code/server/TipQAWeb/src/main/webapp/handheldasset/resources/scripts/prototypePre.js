@@ -325,7 +325,6 @@ $axure = function(query) {
                         if (childObj && $ax.public.fn.IsVector(childObj.type)) children = children.add(treeNodeChild);
                     }
                 }
-                
 
                 var childrenIds = [];
                 for(var childIndex = 0; childIndex < children.length; childIndex++) {
@@ -446,7 +445,6 @@ $axure.internal(function($ax) {
              }
          };
      };
-
 
      $axure.utils.loadCSS = function(url) {
          $('head').append('<link text="text/css" href="' + url + '" rel="Stylesheet" />');
@@ -620,7 +618,6 @@ $axure.internal(function($ax) {
      var trunc = function(num) {
          return num < 0 ? Math.ceil(num) : Math.floor(num);
      };
-
 
  })();
 
@@ -911,7 +908,6 @@ $axure.internal(function($ax) {
     var _jQueryFunctionsToAdd = ['text', 'val', 'css'];
     for (var jqueryFunctionIndex = 0; jqueryFunctionIndex < _jQueryFunctionsToAdd.length; jqueryFunctionIndex++) _addJQueryFunction(_jQueryFunctionsToAdd[jqueryFunctionIndex]);
 
-
     //    var _addJQueryEventFunction = function(name) {
     //        $ax.public.fn[name] = function() {
     //            $.fn[name].apply(this.jQuery(), arguments);
@@ -945,7 +941,6 @@ $axure.internal(function($ax) {
     };
     var _jQueryEventFunctionsToAdd = ['click', 'mouseenter', 'mouseleave', 'bind'];
     for(var jqueryEventIndex = 0; jqueryEventIndex < _jQueryEventFunctionsToAdd.length; jqueryEventIndex++) _addJQueryEventFunction(_jQueryEventFunctionsToAdd[jqueryEventIndex]);
-
 
     $ax.public.fn.openLink = function(url, includeVariables) {
         this.jQuery().each(function() {
@@ -2148,7 +2143,6 @@ $axure.internal(function($ax) {
 $axure.internal(function($ax) {
     var _pageData;
 
-
     var _initializePageFragment = function(pageFragment, objIdToObject) {
         var objectArrayHelper = function(objects, parent) {
             for(var i = 0; i < objects.length; i++) {
@@ -2191,11 +2185,9 @@ $axure.internal(function($ax) {
         stylesheet.stylesById = stylesById;
     };
 
-
     var _initializeDocumentData = function() {
         _initalizeStylesheet($ax.document.stylesheet);
     };
-
 
     var _initializePageData;
     // ******* Dictionaries ******** //
@@ -2290,7 +2282,6 @@ $axure.internal(function($ax) {
             mapIdsToRepeaterAndLayer([], $ax.pageData.page.diagram.objects);
         };
 
-
         $ax.getPathFromScriptId = function(scriptId) {
             var reversedPath = [];
             var path = scriptIdToPath[scriptId];
@@ -2309,7 +2300,6 @@ $axure.internal(function($ax) {
             }
             return current && current.scriptId;
         };
-
 
         var _getScriptIdFromPath = function(path, relativeTo) {
             var relativePath = [];
@@ -2537,7 +2527,6 @@ $axure.internal(function($ax) {
             //    //}
 
             //}
-
 
             // Right now only dynamic panel can scroll
             if($ax.public.fn.IsDynamicPanel(obj.type)) {
@@ -2883,10 +2872,8 @@ $axure.internal(function($ax) {
         _initializeDocumentData();
     };
 
-
     /**
     Navigates to a page
-
 
     */
     $ax.public.navigate = $ax.navigate = function(to) { //url, includeVariables, type) {
@@ -3008,7 +2995,6 @@ $axure.internal(function($ax) {
     /**
     Closes a window
 
-
     */
     $ax.public.closeWindow = $ax.closeWindow = function() {
         parent.window.close();
@@ -3016,7 +3002,6 @@ $axure.internal(function($ax) {
 
     /**
     Goes back
-
 
     */
     $ax.public.back = $ax.back = function() {
@@ -3059,7 +3044,6 @@ $axure.internal(function($ax) {
         var elementIdInput = elementId.charAt(0) == '#' ? elementId.substring(1) : elementId;
         return this.getObjectFromElementId(elementIdInput);
     }
-
 
     $ax.getTypeFromElementId = function(elementId) {
         var obj = this.getObjectFromElementIdDisregardHex(elementId);
