@@ -9,6 +9,7 @@ import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FaiQueryService } from './faiQuery.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -52,7 +53,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public faiQueryService: FaiQueryService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, angularDataService?: any) {
+    constructor(public faiQueryService: FaiQueryService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, public angularDataService: AngularDataService) {
         super('faiQuery', faiService, domain, tipSharedService, notificationService, router);
 
         if (this.userData.moduleId != "SFE") {

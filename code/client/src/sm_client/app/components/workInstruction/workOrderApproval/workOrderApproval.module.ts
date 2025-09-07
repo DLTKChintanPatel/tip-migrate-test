@@ -19,10 +19,10 @@ import { WorkOrderApprovalComponent } from "./workOrderApproval.component";
         FormsModule,
         GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        WorkOrderApprovalComponent
     ],
     declarations: [
-        WorkOrderApprovalComponent
     ],
 })
 export class WorkOrderApprovalModule {}

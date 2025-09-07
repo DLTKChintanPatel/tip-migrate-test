@@ -15,7 +15,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ClassSchedulingListModule } from "./classSchedulingList/classSchedulingList.module";
 import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
-import { TmClassSchedulingComponent } from "./tmClassScheduling.component";
 @NgModule({
     imports: [
         CommonModule,
@@ -30,11 +29,13 @@ import { TmClassSchedulingComponent } from "./tmClassScheduling.component";
         RouterModule.forChild([
   {
    path: '',
+   loadComponent: () => import('./tmClassScheduling.component').then(c => c.TmClassSchedulingComponent)
   }
 ]),
         
     ],
     declarations: [
-        TmClassSchedulingComponent    ],
+        // Standalone components should not be declared in NgModules
+    ],
 })
 export class TmClassSchedulingModule {}

@@ -4,11 +4,10 @@ import { RouterModule } from "@angular/router";
 
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TmCourseTemplateList } from './tmCourseTemplateList.component';
 
 @NgModule({
     declarations: [
-        TmCourseTemplateList
+        // Standalone components should not be declared in NgModules
     ],
     imports: [
         CommonModule,
@@ -18,7 +17,7 @@ import { TmCourseTemplateList } from './tmCourseTemplateList.component';
         RouterModule.forChild([
             {
                 path: '',
-                component: TmCourseTemplateList
+                loadComponent: () => import('./tmCourseTemplateList.component').then(c => c.TmCourseTemplateList)
             }
 ]),
     ],

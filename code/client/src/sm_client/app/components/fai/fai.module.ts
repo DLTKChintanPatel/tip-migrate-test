@@ -11,7 +11,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { FaiComponent } from "./fai.component";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { FaiQueryModule } from "./faiQuery/faiQuery.module";
 import { FaiListModule } from "./faiList/faiList.module";
@@ -29,7 +28,6 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         FaiQueryModule, FaiListModule,
         FaiInspectModule,
         TipDownloadFileModule,
-        FaiComponent
     ],
 })
 

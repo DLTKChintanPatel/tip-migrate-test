@@ -12,10 +12,11 @@ import { TipProcessSubscriptionComponent  } from './tip-process-subscription.com
         FormsModule,
         GridModule,
         LoginIdFindFormModule,
-        DxTextBoxModule
+        DxTextBoxModule,
+        TipProcessSubscriptionComponent  // Standalone component imported instead of declared
     ],
     declarations: [
-        TipProcessSubscriptionComponent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [TipProcessSubscriptionComponent],
 })

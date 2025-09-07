@@ -37,10 +37,10 @@ import { EditorModule } from "@tinymce/tinymce-angular";
         DxTextBoxModule,
         EditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        WorkInstructionSpecificInstructionsDataComponent
     ],
     declarations: [
-        WorkInstructionSpecificInstructionsDataComponent
     ],
 })
 export class WorkInstructionSpecificInstructionDataModule {}

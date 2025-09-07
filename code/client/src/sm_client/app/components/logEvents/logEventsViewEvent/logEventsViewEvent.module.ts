@@ -39,10 +39,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        LogEventsViewEventComponent  // Standalone component imported instead of declared
     ],
     declarations: [
-        LogEventsViewEventComponent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [
         LogEventsViewEventComponent

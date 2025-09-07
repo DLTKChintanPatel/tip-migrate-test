@@ -15,11 +15,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
-        // MIGRATION: Angular Router will be configured separately,
-        GridModule
+        GridModule,
+        LogEventsLogEvent  // Standalone component imported instead of declared
     ],
     declarations: [
-        LogEventsLogEvent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [
         LogEventsLogEvent

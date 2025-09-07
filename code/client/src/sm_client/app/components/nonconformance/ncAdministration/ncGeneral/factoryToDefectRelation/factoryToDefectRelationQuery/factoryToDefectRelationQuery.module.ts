@@ -24,6 +24,7 @@ import { FactoryToDefectRelationQuery } from './factoryToDefectRelationQuery.com
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
+        FactoryToDefectRelationQuery,  // Standalone component imported instead of declared
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
@@ -32,7 +33,7 @@ import { FactoryToDefectRelationQuery } from './factoryToDefectRelationQuery.com
 ])
     ],
     declarations: [
-        FactoryToDefectRelationQuery
+        // Standalone components should not be declared in NgModules
     ]
 })
 class FactoryToDefectRelationQueryModule { }

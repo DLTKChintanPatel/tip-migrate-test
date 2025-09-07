@@ -8,10 +8,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         FormsModule,
         CommonModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipTaskPlanCommonComponent  // Standalone component imported instead of declared
     ],
     declarations: [
-        TipTaskPlanCommonComponent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [TipTaskPlanCommonComponent],
 })

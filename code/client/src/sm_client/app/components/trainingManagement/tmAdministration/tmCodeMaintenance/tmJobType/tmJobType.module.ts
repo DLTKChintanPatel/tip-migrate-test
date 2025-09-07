@@ -8,7 +8,6 @@ import { RouterModule } from "@angular/router";
 
 import { TmJobTypeFormViewModule } from './tmJobTypeFormView/tmJobTypeFormView.module';
 import { TmJobTypeQueryModule } from './tmJobTypeQuery/tmJobTypeQuery.module';
-import { TmJobType }  from './tmJobType.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -19,13 +18,14 @@ import { TmJobType }  from './tmJobType.component';
         RouterModule.forChild([
   {
     path: '',
+    loadComponent: () => import('./tmJobType.component').then(c => c.TmJobType)
   }
 ]),
         TmJobTypeQueryModule,
         TmJobTypeFormViewModule
     ],
     declarations: [
-        TmJobType
+        // Standalone components should not be declared in NgModules
     ]
 })
 export class TmJobTypeModule { }
