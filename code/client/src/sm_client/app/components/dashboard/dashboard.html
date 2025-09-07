@@ -156,20 +156,20 @@
                         <label>{{totalDashboardAssingedRecord['dmAssignedCount']}}</label>
 
                         <!--
-                        <label style="padding-left: 15px;">{{vari[0].IP_COMM_CRIT}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.IP_COMM_CRIT}}:</label>
                         <label>{{totalDashboardAssingedRecord['ipCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].IP_CRITERIA}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.IP_CRITERIA}}:</label>
                         <label>{{totalDashboardAssingedRecord['ipCriteriaCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].MANUFACTURING_PLAN}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.MANUFACTURING_PLAN}}:</label>
                         <label>{{totalDashboardAssingedRecord['manufacturingPlanCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].RI_COMM_CRIT}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.RI_COMM_CRIT}}:</label>
                         <label>{{totalDashboardAssingedRecord['riCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].RI_CRITERIA}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.RI_CRITERIA}}:</label>
                         <label>{{totalDashboardAssingedRecord['riCriteriaCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].WORK_ORDER}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.WORK_ORDER}}:</label>
                         <label>{{totalDashboardAssingedRecord['workOrderCount']}}</label>
                         -->
                     </div>
@@ -446,13 +446,13 @@
                 </select>
                 <!-- <form class="form-horizontal offset-top">
             <div class="form-group">
-                <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vari[0].TITLE }}</label>
+                <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vari?.[0]?.TITLE }}</label>
                 <div class="col-sm-9">
                     <input [(ngModel)]="addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title" name="addChartModalChartTitle" autocomplete="off">
                 </div>
             </div>
             <div class="form-group">
-                <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vari[0].ADD_CHART_TYPE }}</label>
+                <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vari?.[0]?.ADD_CHART_TYPE }}</label>
                 <div class="col-sm-9">
                     <select id='dashboardDropdown2' [(ngModel)]="addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== addChart.chartType for type in addChartTypes | orderBy: 'label'"></select>
                 </div>
@@ -460,8 +460,8 @@
         </form> -->
             </div>
             <div class="modal-footer">
-                <!-- <button id='dashboardButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="addNewChart();" [ngClass]="{ 'disable-cursor': isAddChartModalSubmitBtnDisabled() }" [disabled]="isAddChartModalSubmitBtnDisabled();">{{ vari[0].ADD_CHART_BTN_TEXT }}</button> -->
-                <button id='dashboardButton16' type="button" class="btn-sm" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
+                <!-- <button id='dashboardButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="addNewChart();" [ngClass]="{ 'disable-cursor': isAddChartModalSubmitBtnDisabled() }" [disabled]="isAddChartModalSubmitBtnDisabled();">{{ vari?.[0]?.ADD_CHART_BTN_TEXT }}</button> -->
+                <button id='dashboardButton16' type="button" class="btn-sm" data-dismiss="modal">{{ vari?.[0]?.CANCEL }}</button>
                 <button id='dashboardButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     (click)="addNewChartToDashboard();"
                     [ngClass]="{ 'disable-cursor': isAddChartToDashboardModalSubmitBtnDisabled() }"
@@ -600,7 +600,7 @@
             </div>
             <div class="modal-footer">
                 <button id='dashboardButton20' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="selectDashboardConfigModalOkDisabled()"
-                    (click)="selectDashboardConfigModalOkClicked()" >{{vari[0].OK}}</button>
+                    (click)="selectDashboardConfigModalOkClicked()" >{{vari?.[0]?.OK}}</button>
                 <button id='dashboardButton21' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari?.[0]?.CANCEL}}</button>
             </div>
         </div>
@@ -626,7 +626,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="trendDrilldownModalOkClicked()">{{vari[0].OK}}</button>
+                <button id='dashboardButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="trendDrilldownModalOkClicked()">{{vari?.[0]?.OK}}</button>
             </div>
         </div>
     </div>
