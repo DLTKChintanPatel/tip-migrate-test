@@ -37,9 +37,11 @@ export const routes: Routes = [
       },
       {
         path: 'list',
+        loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent)
       },
       {
         path: 'list/:filter',
+        loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent),
         data: { 
           title: 'NC List - Filtered',
           breadcrumb: 'List (Filtered)'
@@ -47,9 +49,11 @@ export const routes: Routes = [
       },
       {
         path: 'identification',
+        loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
       },
       {
         path: 'identification/:ncNumber',
+        loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent),
         resolve: {
           ncData: ncDataResolver
         },
@@ -60,24 +64,31 @@ export const routes: Routes = [
       },
       {
         path: 'discrepancy',
+        loadComponent: () => import('./ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
       },
       {
         path: 'disposition',
+        loadComponent: () => import('./ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
       },
       {
         path: 'cause-corrective-action',
+        loadComponent: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
       },
       {
         path: 'approvals',
+        loadComponent: () => import('./ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)
       },
       {
         path: 'closure',
+        loadComponent: () => import('./ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
       },
       {
         path: 'task-plan',
+        loadComponent: () => import('./ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)
       },
       {
         path: 'action-history',
+        loadComponent: () => import('./ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)
       },
       {
         path: 'administration',

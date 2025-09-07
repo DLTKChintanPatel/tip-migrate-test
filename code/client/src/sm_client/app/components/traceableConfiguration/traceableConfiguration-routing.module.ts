@@ -27,21 +27,27 @@ export const routes: Routes = [
       },
       {
         path: 'list',
+        loadComponent: () => import('./tcList/tcList.component').then(m => m.TcList)
       },
       {
         path: 'detail',
+        loadComponent: () => import('./tcDetail/tcDetail.component').then(m => m.TcDetail)
       },
       {
         path: 'manage-indenture',
+        loadComponent: () => import('./tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent)
       },
       {
         path: 'session-variables',
+        loadComponent: () => import('./tcSessionVariables/tcSessionVariables.component').then(m => m.TcSessionVariables)
       },
       {
         path: 'mass-data-entry',
+        loadComponent: () => import('./tcMassDataEntry/tcMassDataEntry.component').then(m => m.TcMassDataEntry)
       },
       {
         path: 'device-approval',
+        loadComponent: () => import('./deviceApproval/deviceApproval.component').then(m => m.DeviceApproval)
       }
     ],
   }

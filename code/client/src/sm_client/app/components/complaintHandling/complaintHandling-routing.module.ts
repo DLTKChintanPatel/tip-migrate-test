@@ -35,33 +35,43 @@ export const routes: Routes = [
       },
       {
         path: 'notification-template',
+        loadComponent: () => import('./chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
         path: 'cause-corrective-action',
+        loadComponent: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.component').then(m => m.ChCauseCorrectiveActionComponent)
       },
       {
         path: 'person-approval-group',
+        loadComponent: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.component').then(m => m.ChPersonOrApprovalGroup)
       },
       {
         path: 'product-complaint',
+        loadComponent: () => import('./chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaintComponent)
       },
       {
         path: 'approvals',
+        loadComponent: () => import('./chApprovals/chApprovals.component').then(m => m.ChApprovalsComponent)
       },
       {
         path: 'closure',
+        loadComponent: () => import('./chClosure/chClosure.component').then(m => m.ChClosureComponent)
       },
       {
         path: 'list',
+        loadComponent: () => import('./chList/chList.component').then(m => m.ChListComponent)
       },
       {
         path: 'evaluation',
+        loadComponent: () => import('./chEvaluation/chEvaluation.component').then(m => m.ChEvaluationComponent)
       },
       {
         path: 'identification',
+        loadComponent: () => import('./chIdentification/chIdentification.component').then(m => m.ChIdentificationComponent)
       },
       {
         path: 'action-history',
+        loadComponent: () => import('./chActionHistory/chActionHistory.component').then(m => m.ChActionHistoryComponent)
       },
       {
         path: 'administration',

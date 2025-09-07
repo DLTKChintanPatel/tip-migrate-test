@@ -32,9 +32,11 @@ export const routes: Routes = [
       },
       {
         path: 'query',
+        loadComponent: () => import('./workInstructionQuery/workInstructionQuery.component').then(m => m.WorkInstructionQueryComponent)
       },
       {
         path: 'list',
+        loadComponent: () => import('./workInstructionList/workInstructionList.component').then(m => m.WorkInstructionListComponent)
       },
       {
         path: 'specific-criteria',
@@ -42,15 +44,19 @@ export const routes: Routes = [
       },
       {
         path: 'specific-instructions',
+        loadComponent: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent)
       },
       {
         path: 'work-order-approval',
+        loadComponent: () => import('./workOrderApproval/workOrderApproval.component').then(m => m.WorkOrderApprovalComponent)
       },
       {
         path: 'step-relation',
+        loadComponent: () => import('./workInstructionStepRelation/workInstructionStepRelation.component').then(m => m.WorkInstructionStepRelationComponent)
       },
       {
         path: 'work-order-step-relation',
+        loadComponent: () => import('./workOrderStepRelation/workOrderStepRelation.component').then(m => m.WorkOrderStepRelationComponent)
       }
     ],
   }
