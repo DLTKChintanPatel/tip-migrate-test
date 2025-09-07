@@ -471,7 +471,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to AM identification from other app
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
-                console.log("Line 466 transfer audit process=======>"+state);
+                console.log("Transfer audit process - state:", state, "stateParams:", this.stateParams);
                 if (state && state.includes("app.auditprocess")) {
                     console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
