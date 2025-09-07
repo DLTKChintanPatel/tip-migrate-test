@@ -41,3 +41,5 @@ export class IpInspectAdministrationRoutingModule {
     // console.log('IpInspectAdministration Angular Router configured - 10 routes migrated from UI-Router');
   }
 }
+
+export { routes };
