@@ -75,6 +75,146 @@ export const routes: Routes = [
       {
         path: 'nc-void',
         loadChildren: () => import('./components/ncVoid/ncVoid-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'advanced-product-quality',
+        loadComponent: () => import('./components/advProductQuality/advProductQuality.component').then(m => m.AdvProductQualityComponent)
+      },
+      {
+        path: 'audit-management',
+        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent)
+      },
+      {
+        path: 'change-management',
+        loadComponent: () => import('./components/changeManagement/changeManagement.component').then(m => m.ChangeManagementComponent)
+      },
+      {
+        path: 'code-maintenance',
+        loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent)
+      },
+      {
+        path: 'failure-mode-effects',
+        loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent)
+      },
+      {
+        path: 'gage-tool',
+        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
+      },
+      {
+        path: 'audit-process',
+        loadComponent: () => import('./components/auditProcess/auditProcess.component').then(m => m.AuditProcessComponent)
+      },
+      {
+        path: 'characteristic-management',
+        loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
+      },
+      {
+        path: 'configuration-interface',
+        loadComponent: () => import('./components/configurationInterface/configurationInterface.component').then(m => m.ConfigurationInterfaceComponent)
+      },
+      {
+        path: 'data-segment-export',
+        loadComponent: () => import('./components/dataSegmentExport/dataSegmentExport.component').then(m => m.DataSegmentExportComponent)
+      },
+      {
+        path: 'document-viewer',
+        loadComponent: () => import('./components/documentViewer/documentViewer.component').then(m => m.DocumentViewer)
+      },
+      {
+        path: 'fai',
+        loadComponent: () => import('./components/fai/fai.component').then(m => m.FaiComponent)
+      },
+      {
+        path: 'gt-process',
+        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
+      },
+      {
+        path: 'ip-inspection',
+        loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
+      },
+      {
+        path: 'ip-inspection-administration',
+        loadChildren: () => import('./components/ipInspectAdministration/ipInspectAdministration-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'log-events',
+        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+      },
+      {
+        path: 'process-monthly-results',
+        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
+      },
+      {
+        path: 'process-common-relation',
+        loadComponent: () => import('./components/processToCommonRelation/processToCommonRelation.component').then(m => m.ProcessToCommonRelation)
+      },
+      {
+        path: 'operation-common-relation',
+        loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
+      },
+      {
+        path: 'part-group-common-relation',
+        loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation)
+      },
+      {
+        path: 'receiving-inspection',
+        loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
+      },
+      {
+        path: 'ri-maintenance',
+        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+      },
+      {
+        path: 'risk-management',
+        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
+      },
+      {
+        path: 'serial-assign',
+        loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
+      },
+      {
+        path: 'sfe-dashboard',
+        loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
+      },
+      {
+        path: 'shop-floor-execution',
+        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent)
+      },
+      {
+        path: 'sn-reports',
+        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+      },
+      {
+        path: 'source-inspection',
+        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent)
+      },
+      {
+        path: 'statistical-process-control',
+        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+      },
+      {
+        path: 'supplier-category',
+        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+      },
+      {
+        path: 'supplier-management',
+        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
+      },
+      {
+        path: 'supplier-master',
+        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+      },
+      {
+        path: 'training-management',
+        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent)
+      },
+      {
+        path: 'transfer',
+        loadComponent: () => import('./components/transfer/transfer.component').then(m => m.TransferComponent)
+      },
+      {
+        path: 'work-order-traveller',
+        loadComponent: () => import('./components/workOrderTraveller/workOrderTraveller.component').then(m => m.WorkOrderTraveller)
       }
     ]
   },
