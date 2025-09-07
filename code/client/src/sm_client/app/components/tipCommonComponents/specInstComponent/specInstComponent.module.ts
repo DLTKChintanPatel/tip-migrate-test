@@ -12,10 +12,11 @@ import { SpecInstComponent  } from './specInstComponent.component';
         CommonModule,
         FormsModule,
         SpecInstWithNoDataSegmentModule,
-        SpecInstWithDataSegmentsModule
+        SpecInstWithDataSegmentsModule,
+        SpecInstComponent  // Standalone component imported instead of declared
     ],
     declarations: [
-        SpecInstComponent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [SpecInstComponent],
 })

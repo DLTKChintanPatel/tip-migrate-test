@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TipProcessSubscriptionModule } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.module";
-import { ApqSubscriptionComponent  } from './apq-subscription.component';
 
 @NgModule({
     imports: [
@@ -11,8 +10,10 @@ import { ApqSubscriptionComponent  } from './apq-subscription.component';
         TipProcessSubscriptionModule
     ],
     declarations: [
-        ApqSubscriptionComponent
+        // Standalone components should not be declared in NgModules
     ],
-    exports: [ApqSubscriptionComponent],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ],
 })
 export class ApqSubscriptionModule {}

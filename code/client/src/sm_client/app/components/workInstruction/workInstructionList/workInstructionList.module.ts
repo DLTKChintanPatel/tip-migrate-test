@@ -23,10 +23,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        WorkInstructionListComponent
     ],
     declarations: [
-        WorkInstructionListComponent
     ],
 })
 export class WorkInstructionListModule {}

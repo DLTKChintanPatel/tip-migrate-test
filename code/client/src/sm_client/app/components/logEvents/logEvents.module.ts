@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { LogEvents } from "./logEvents.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -33,13 +32,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LogEventsListModule,
         LogEventsQueryModule,
         LogEventsLogEventModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
     ],
     declarations: [
-        LogEvents
+        // Standalone components should not be declared in NgModules
     ],
     exports: [
-        LogEvents
+        // Standalone components are exported directly, not through modules
     ],
 })
 

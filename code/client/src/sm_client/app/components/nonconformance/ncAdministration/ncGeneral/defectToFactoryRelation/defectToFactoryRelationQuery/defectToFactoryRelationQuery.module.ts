@@ -14,7 +14,6 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import { DefectToFactoryRelationQuery } from './defectToFactoryRelationQuery.component';
 
 @NgModule({
     imports: [
@@ -28,11 +27,12 @@ import { DefectToFactoryRelationQuery } from './defectToFactoryRelationQuery.com
         RouterModule.forChild([
   {
     path: '',
+    loadComponent: () => import('./defectToFactoryRelationQuery.component').then(c => c.DefectToFactoryRelationQuery)
   }
 ])
     ],
     declarations: [
-        DefectToFactoryRelationQuery
+        // Standalone components should not be declared in NgModules
     ]
 })
 class DefectToFactoryRelationQueryModule { }

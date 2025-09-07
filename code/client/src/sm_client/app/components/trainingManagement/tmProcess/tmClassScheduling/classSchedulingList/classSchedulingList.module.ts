@@ -5,11 +5,10 @@ import { RouterModule } from "@angular/router";
 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
-import { ClassSchedulingListComponent } from './classSchedulingList.component';
 
 @NgModule({
     declarations: [
-        ClassSchedulingListComponent
+        // Standalone components should not be declared in NgModules
     ],
     imports: [
         CommonModule,
@@ -20,7 +19,7 @@ import { ClassSchedulingListComponent } from './classSchedulingList.component';
         RouterModule.forChild([
             {
                 path: '',
-                component: ClassSchedulingListComponent
+                loadComponent: () => import('./classSchedulingList.component').then(c => c.ClassSchedulingListComponent)
             }
 ]),
     ],

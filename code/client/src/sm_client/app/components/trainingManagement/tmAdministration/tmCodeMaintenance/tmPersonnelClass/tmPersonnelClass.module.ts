@@ -6,7 +6,6 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 import { TmPersonnelClassFormViewModule } from './tmPersonnelClassFormView/tmPersonnelClassFormView.module';
-import { TmPersonnelClassComponent }  from './tmPersonnelClass.component';
 import { TmPersonnelClassQueryModule } from "./tmPersonnelClassQuery/tmPersonnelClassQuery.module";// MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -17,13 +16,14 @@ import { TmPersonnelClassQueryModule } from "./tmPersonnelClassQuery/tmPersonnel
         RouterModule.forChild([
   {
     path: '',
+    loadComponent: () => import('./tmPersonnelClass.component').then(c => c.TmPersonnelClassComponent)
   }
 ]),
         TmPersonnelClassQueryModule,
-        TmPersonnelClassFormViewModule,
-        
+        TmPersonnelClassFormViewModule
     ],
     declarations: [
-        TmPersonnelClassComponent    ],
+        // Standalone components should not be declared in NgModules
+    ],
 })
 export class TmPersonnelClassModule { }

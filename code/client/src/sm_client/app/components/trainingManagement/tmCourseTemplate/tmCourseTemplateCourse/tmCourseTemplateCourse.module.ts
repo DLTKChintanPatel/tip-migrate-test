@@ -9,10 +9,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
-import { TmCourseTemplateCourse } from './tmCourseTemplateCourse.component';
 @NgModule({
     declarations: [
-        TmCourseTemplateCourse
+        // Standalone components should not be declared in NgModules
     ],
     imports: [
         CommonModule,
@@ -27,7 +26,7 @@ import { TmCourseTemplateCourse } from './tmCourseTemplateCourse.component';
         RouterModule.forChild([
             {
                 path: '',
-                component: TmCourseTemplateCourse
+                loadComponent: () => import('./tmCourseTemplateCourse.component').then(c => c.TmCourseTemplateCourse)
             }
 ]),
     ],

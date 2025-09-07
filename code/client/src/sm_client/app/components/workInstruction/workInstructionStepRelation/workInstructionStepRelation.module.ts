@@ -25,10 +25,10 @@ import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStep
         GridModule,
         AngularSplitModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        WorkInstructionStepRelationComponent
     ],
     declarations: [
-        WorkInstructionStepRelationComponent
     ],
 })
 export class WorkInstructionStepRelationModule {}

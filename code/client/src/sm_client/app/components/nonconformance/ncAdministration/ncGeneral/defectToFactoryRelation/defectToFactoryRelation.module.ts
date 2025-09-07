@@ -9,7 +9,6 @@ import { RouterModule } from "@angular/router";
 import { DefectToFactoryRelationQueryModule } from './defectToFactoryRelationQuery/defectToFactoryRelationQuery.module';
 import { DefecttofactoryrelationlistModule } from './defectToFactoryRelationList/defectToFactoryRelationList.module';
 import { DefecttofactoryrelationfactorycodeModule } from './defectToFactoryRelationFactoryCode/defectToFactoryRelationFactoryCode.module';
-import { DefectToFactoryRelation }  from './defectToFactoryRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,10 +26,10 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         DefecttofactoryrelationfactorycodeModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceTabsModule,
     ],
     declarations: [
-        DefectToFactoryRelation
+        // Standalone components should not be declared in NgModules
     ]
 })
 class DefectToFactoryRelationModule { }

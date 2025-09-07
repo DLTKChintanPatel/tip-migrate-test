@@ -12,10 +12,11 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        SupplierMasterAuditTrailComponent  // Standalone component imported instead of declared
     ],
     declarations: [
-        SupplierMasterAuditTrailComponent
+        // Standalone components should not be declared in NgModules
     ],
     exports: [SupplierMasterAuditTrailComponent],
 })

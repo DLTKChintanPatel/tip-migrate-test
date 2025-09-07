@@ -14,6 +14,7 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { IpFaiReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'fai',
@@ -37,7 +38,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
     @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
     
-    constructor(public faiService: FaiService, public domain: FaiDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, angularDataService?: any) {
+    constructor(public faiService: FaiService, public domain: FaiDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, public angularDataService: AngularDataService) {
         super('fai', faiService, domain, tipSharedService, notificationService, router);
         this.domain.setUserData(this.userData);
     }

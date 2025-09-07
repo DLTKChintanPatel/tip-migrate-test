@@ -5,7 +5,6 @@ import { NgModule  } from "@angular/core";
 // 
 import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { LogEventsList } from "./logEventsList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -16,13 +15,13 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately,
-        CommonModule
+        CommonModule,
     ],
     declarations: [
-        LogEventsList
+        // Standalone components should not be declared in NgModules
     ],
     exports: [
-        LogEventsList
+        // Standalone components are exported directly, not through modules
     ],
 })
   class LogEventsListModule { }
