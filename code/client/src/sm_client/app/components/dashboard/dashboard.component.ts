@@ -321,14 +321,7 @@ export class DashboardComponent
             this.actionCountGrid.getGridInstance()
         );
 
-        if (this.shouldLoadSfeGrid()) {
-            this.sfeDashboardGridHelper = new GridHelper(
-                this.angularDataService,
-                this.sfeDashboardGridContainer,
-                this.sfeDashboardGridGenericName,
-                this.sfeDashboardGrid.getGridInstance()
-            );
-        }
+        // SFE grid helper initialization moved to prepareGridConfigs() when language is ready
 
         this.approvalGroupAssginedGridHelper = new GridHelper(
             this.angularDataService,
@@ -398,6 +391,12 @@ export class DashboardComponent
     prepareGridConfigs() {
         if (this.shouldLoadSfeGrid()) {
             this.sfeDashboardGridConfig = this.opListGetGridConfig();
+            this.sfeDashboardGridHelper = new GridHelper(
+                this.angularDataService,
+                this.sfeDashboardGridContainer,
+                this.sfeDashboardGridGenericName,
+                this.sfeDashboardGrid.getGridInstance()
+            );
         }
         this.actionCountGridConfig = this.actionCountGetGridConfig();
         this.approvalGroupAssginedGridConfig =
