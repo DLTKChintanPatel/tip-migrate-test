@@ -391,7 +391,7 @@ export class DashboardComponent
     }
 
     shouldLoadSfeGrid() {
-        return this.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
+        return this.vari?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
         && this.userData.moduleId == this.enums.MODULE_NAME.SFE;
     }
 
