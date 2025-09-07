@@ -25,6 +25,7 @@ export const routes: Routes = [
       },
       {
         path: 'query',
+        loadComponent: () => import('./ncVoidQuery/ncVoidQuery.component').then(m => m.NcVoidQuery),
         data: { 
           title: 'NC Void Query',
           breadcrumb: 'Query'
@@ -32,6 +33,7 @@ export const routes: Routes = [
       },
       {
         path: 'list',
+        loadComponent: () => import('./ncVoidList/ncVoidList.component').then(m => m.NcVoidList),
         data: { 
           title: 'NC Void List',
           breadcrumb: 'List'
@@ -39,6 +41,7 @@ export const routes: Routes = [
       },
       {
         path: 'form',
+        loadComponent: () => import('./ncVoidFormView/ncVoidFormView.component').then(m => m.NcVoidFormView),
         data: { 
           title: 'NC Void Form',
           breadcrumb: 'Form'

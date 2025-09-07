@@ -30,21 +30,27 @@ export const routes: Routes = [
       },
       {
         path: 'planning-approval-type',
+        loadComponent: () => import('./General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent)
       },
       {
         path: 'project-to-plan-approval-relation',
+        loadComponent: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelation)
       },
       {
         path: 'program-to-plan-approval-relation',
+        loadComponent: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.component').then(m => m.ProgramToPlanApprovalRelation)
       },
       {
         path: 'manufacturing-plan',
+        loadComponent: () => import('./mdManufacturingPlan/mdManufacturingPlan.component').then(m => m.MdManufacturingPlanComponent)
       },
       {
         path: 'work-order',
+        loadComponent: () => import('./mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent)
       },
       {
         path: 'routing',
+        loadComponent: () => import('./mdRouting/mdRouting.component').then(m => m.MdRoutingComponent)
       }
     ],
   }

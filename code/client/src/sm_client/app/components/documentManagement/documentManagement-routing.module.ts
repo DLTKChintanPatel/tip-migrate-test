@@ -27,12 +27,15 @@ export const routes: Routes = [
       },
       {
         path: 'process',
+        loadComponent: () => import('./dmProcess/dmProcess.component').then(m => m.DmProcessComponent)
       },
       {
         path: 'session-variables',
+        loadComponent: () => import('./sessionVariables/sessionVariables.component').then(m => m.SessionVariables)
       },
       {
         path: 'notification-template',
+        loadComponent: () => import('./dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
       }
     ],
   }

@@ -34,18 +34,23 @@ const routes: Routes = [
       },
       {
         path: 'activation',
+        loadComponent: () => import('./chActivation/chActivation.component').then(m => m.ChActivationComponent)
       },
       {
         path: 'list',
+        loadComponent: () => import('./chTypeList/chTypeList.component').then(m => m.ChTypeListComponent)
       },
       {
         path: 'integration',
+        loadComponent: () => import('./chIntegration/chIntegration.component').then(m => m.ChIntegrationComponent)
       },
       {
         path: 'defaults',
+        loadComponent: () => import('./chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)
       },
       {
         path: 'comments',
+        loadComponent: () => import('./chTypeComments/chTypeComments.component').then(m => m.ChTypeCommentsComponent)
       },
       {
         path: 'relations',
@@ -53,12 +58,15 @@ const routes: Routes = [
       },
       {
         path: 'popup',
+        loadComponent: () => import('./chTypePopup/chTypePopup.component').then(m => m.ChTypePopup)
       },
       {
         path: 'void-revision-reassignment',
+        loadComponent: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.component').then(m => m.ChVoidRevisionReassignmentComponent)
       },
       {
         path: 'escalation',
+        loadComponent: () => import('./chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)
       },
       {
         path: 'ui-config',

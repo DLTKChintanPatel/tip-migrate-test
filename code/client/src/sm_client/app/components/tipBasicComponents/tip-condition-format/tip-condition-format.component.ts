@@ -21,7 +21,9 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipConditionFormatDetailComponent,
+        TipConditionFormatListComponent
     ],})
 export class TipConditionFormatComponent implements AfterViewInit {
     @Input() lang: Map<string, string>;

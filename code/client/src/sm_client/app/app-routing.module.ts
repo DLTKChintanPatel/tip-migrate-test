@@ -215,6 +215,27 @@ export const routes: Routes = [
       {
         path: 'work-order-traveller',
         loadComponent: () => import('./components/workOrderTraveller/workOrderTraveller.component').then(m => m.WorkOrderTraveller)
+      },
+      {
+        path: 'access-control',
+        loadComponent: () => import('./components/accessControl/accessControl.component').then(m => m.AccessControlComponent),
+        children: [
+          {
+            path: 'login-id',
+            loadComponent: () => import('./components/accessControl/loginId/loginId.component').then(m => m.LoginIdComponent),
+            children: [
+              {
+                path: 'query',
+                loadComponent: () => import('./components/accessControl/loginId/loginIdQuery/loginIdQuery.component').then(m => m.LoginIdQueryComponent)
+              },
+              {
+                path: '',
+                redirectTo: 'query',
+                pathMatch: 'full'
+              }
+            ]
+          }
+        ]
       }
     ]
   },

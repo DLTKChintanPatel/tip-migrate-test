@@ -37,6 +37,7 @@ export const routes: Routes = [
       },
       {
         path: 'list',
+        loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent)
       },
       {
         path: 'list/:status',
@@ -50,27 +51,35 @@ export const routes: Routes = [
       },
       {
         path: 'identification',
+        loadComponent: () => import('./caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
       },
       {
         path: 'discrepancy',
+        loadComponent: () => import('./caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
       },
       {
         path: 'cause-corrective-action',
+        loadComponent: () => import('./caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
       },
       {
         path: 'approvals',
+        loadComponent: () => import('./caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
       },
       {
         path: 'follow-up',
+        loadComponent: () => import('./caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
       },
       {
         path: 'closure',
+        loadComponent: () => import('./caClosure/caClosure.component').then(m => m.CaClosureComponent)
       },
       {
         path: 'task-plan',
+        loadComponent: () => import('./caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
       },
       {
         path: 'action-history',
+        loadComponent: () => import('./caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
       },
       {
         path: 'administration',
