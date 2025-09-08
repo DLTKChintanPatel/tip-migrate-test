@@ -225,9 +225,10 @@ public class QueryDAO extends BaseDAO {
         sb.append( "FROM Q_FIELD \n" );
         sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
         
+        // Store custom data table for later use in EXISTS clause
+        String customDataTable = null;
         if (needsCustomDataFilter) {
             // Determine custom data table name
-            String customDataTable;
             switch(queryType) {
                 case "GT_PR": case "GT_MS": case "GT_AT":
                     customDataTable = "GT_CUSTOM_DATA";
@@ -236,35 +237,26 @@ public class QueryDAO extends BaseDAO {
                     break; case "TCM": case "TCM_VIEW_TRANS": case "TCM_HOST_INV": customDataTable = "TRACEABLE_CUSTOM_DATA";
                     break; default: customDataTable = queryType + "_CUSTOM_DATA";
             }
-            
-            // Add LEFT JOIN with custom data table using database-specific syntax
-            sb.append( "LEFT JOIN " + customDataTable + " CD ON \n" );
-            sb.append( "    (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) = 'CUSTOM_GROUP' \n" );
-            
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                // Oracle syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
-                // Use REGEXP_LIKE to validate numeric format and handle conversion safely
-                String elementIdExtraction = "SUBSTR(Q_FIELD.DB_FIELD, INSTR(Q_FIELD.DB_FIELD, '.', 1, 2) + 1)";
-                sb.append( "     AND LENGTH(Q_FIELD.DB_FIELD) - LENGTH(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
-                sb.append( "     AND REGEXP_LIKE(" + elementIdExtraction + ", '^[0-9]+$') \n" );  // Ensure third part is numeric
-                sb.append( "     AND CD.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
-            } else {
-                // SQL Server syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
-                // Use TRY_CAST to handle non-numeric values gracefully, and check for valid 3-part format
-                sb.append( "     AND LEN(Q_FIELD.DB_FIELD) - LEN(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
-                sb.append( "     AND CD.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) \n" );
-                sb.append( "     AND TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) IS NOT NULL \n" );  // Ensure the third part is numeric
-            }
-            
-            sb.append( "     AND CD.BUSINESS_UNIT = :businessUnit) \n" );
         }
         
         sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
         
         if (needsCustomDataFilter) {
-            // Include records that are either not CUSTOM_GROUP or have matching custom data
+            // Include records that are either not CUSTOM_GROUP or have matching custom data using EXISTS
             sb.append( "  AND (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) != 'CUSTOM_GROUP' \n" );
-            sb.append( "       OR CD.ELEMENT_ID IS NOT NULL) \n" );
+            sb.append( "       OR EXISTS (SELECT 1 FROM " + customDataTable + " CD WHERE \n" );
+            
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                // Oracle: extract the 3rd part of DB_FIELD and validate it's numeric
+                String elementIdExtraction = "REGEXP_SUBSTR(Q_FIELD.DB_FIELD, '[^.]+', 1, 3)";
+                sb.append( "           REGEXP_LIKE(" + elementIdExtraction + ", '^[0-9]+$') \n" );
+                sb.append( "           AND CD.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
+            } else {
+                // SQL Server: extract the 3rd part of DB_FIELD using PARSENAME (2nd part from right in 4-part string)
+                sb.append( "           CD.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 2) AS INT) \n" );
+            }
+            
+            sb.append( "           AND CD.BUSINESS_UNIT = :businessUnit)) \n" );
         }
         
         sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
