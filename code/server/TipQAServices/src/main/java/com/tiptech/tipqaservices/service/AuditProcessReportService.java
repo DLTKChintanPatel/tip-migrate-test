@@ -11,8 +11,6 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -53,7 +51,6 @@ import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -61,7 +58,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -69,11 +65,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -117,30 +111,6 @@ public class AuditProcessReportService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-
-    public Map<String, String> getAuditProcessReportProperties(String filedir) throws FileNotFoundException, IOException{
-        String contextPath = context.getRealPath("");
-        logger.info("Language file path: "+contextPath + "WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport");
-//        String dir = contextPath +"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+File.separator;
-        File file = new File(filedir);
-        Properties properties;
-        FileInputStream fileInput = new FileInputStream(file);
-        properties = new Properties();
-        properties.load(fileInput);
-        HashMap<String, String> propertyHasMap = new HashMap<String, String>();
-        try {    
-            Enumeration enuKeys = properties.keys();
-            while (enuKeys.hasMoreElements()) {
-                 String key = (String) enuKeys.nextElement();
-                 String value = properties.getProperty(key);
-                 propertyHasMap.put(key, value);
-            }                
-            return propertyHasMap;
-        } catch (Throwable e) {
-            System.out.println(e.getMessage());
-            return propertyHasMap;
-        }
-   }
     
    public ReportResponseDTO generateAuditProcessReport(AmReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
@@ -311,7 +281,7 @@ public class AuditProcessReportService {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
     
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmReportRequestDTO request, AttachmentManager attachMgr) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmReportRequestDTO request, AttachmentManager attachMgr) throws Exception{
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getAmBusinessUnit());
@@ -319,7 +289,7 @@ public class AuditProcessReportService {
         amRecord = timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
-        Map<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
+        Map<String,String> languageMap = reportService.getProcessReportProperties(webAppContextPath);
         //Audit Identification Data
         ArrayList<LabelValuePairDTO> identificationData = new ArrayList<>();
         fillIdentificationData(identificationData, amRecord, languageMap);
@@ -357,7 +327,7 @@ public class AuditProcessReportService {
         
 
 //        
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         byte[] companyLogo = new byte[0];
         if(request.isHeaderImage()) {
             companyLogo = userInfo.getReportHeaderImage();
