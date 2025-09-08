@@ -491,26 +491,20 @@ public class AuditProcessReportService {
         for( CriteriaDetailsResponseDTO criteria: responseForCriteria.getCriteriaDetailsResponseListDTO()){
             criteria.setAmResult(timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult()));
             CriteriaDetailReportDTO criteriaDetailReportRow =  new CriteriaDetailReportDTO();
-            if(criteria.getInstMtsn() != 0){
-                MemoRequestDTO memoRequest = new MemoRequestDTO();
-                memoRequest.setMtsn(criteria.getInstMtsn());
-                memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
-                MemoResponseDTO memoResponse = new MemoResponseDTO();
-                if("A".equals(criteria.getrStatus()) || "X".equals(criteria.getAmResult().getCritType())) {
-                    memoResponse = auditService.getMemoText(memoRequest, false);
-                } else {
-                    memoResponse = auditService.getMemoText(memoRequest, true);
-                }
-//                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", "")); // invalid regex, not all html tags are removing
-                criteriaDetailReportRow.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText())); // only taking the elements inside the body tag
+            if(criteria.getInstMtsn() != 0) {
+                criteriaDetailReportRow.setDescriptionContent1(reportService.getPrintableMemoTextDtoFromMtsn(
+                        "AM",
+                        criteria.getAmResult().getBusinessUnit(),
+                        criteria.getInstMtsn(),
+                        ("A".equals(criteria.getrStatus()) || "X".equals(criteria.getAmResult().getCritType())) ? "F" : "T"
+                ));
             }
-            if(criteria.getAmResult().getResultMtsn() != null && criteria.getAmResult().getResultMtsn() != 0){
-                MemoRequestDTO memoRequest = new MemoRequestDTO();
-                memoRequest.setMtsn(criteria.getAmResult().getResultMtsn());
-                memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
-                MemoResponseDTO memoResponse = new MemoResponseDTO();
-                memoResponse = auditService.getMemoText(memoRequest, false);
-                criteriaDetailReportRow.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
+            if(criteria.getAmResult().getResultMtsn() != null && criteria.getAmResult().getResultMtsn() != 0) {
+                criteriaDetailReportRow.setDescriptionContent2(reportService.getPrintableMemoTextDtoFromMtsn(
+                        "AM",
+                        criteria.getAmResult().getBusinessUnit(),
+                        criteria.getAmResult().getResultMtsn()
+                ));
             }
 
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
@@ -578,13 +572,12 @@ public class AuditProcessReportService {
     private void fillAuditResultData(List<CriteriaDetailReportDTO> response, AmRecord amRecord, Map<String, String> languageMap) throws SQLException{
         CriteriaDetailReportDTO criteriaDetailReport = new CriteriaDetailReportDTO();
         
-        if( !isNull(amRecord.getInspMtsn()) && amRecord.getInspMtsn() != 0){
-            MemoRequestDTO memoRequest = new MemoRequestDTO();
-            memoRequest.setMtsn(amRecord.getInspMtsn());
-            memoRequest.setBusinessUnit(amRecord.getBusinessUnit());
-            MemoResponseDTO memoResponse = new MemoResponseDTO();
-            memoResponse = auditService.getMemoText(memoRequest, false);
-            criteriaDetailReport.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
+        if( !isNull(amRecord.getInspMtsn()) && amRecord.getInspMtsn() != 0) {
+            criteriaDetailReport.setDescriptionContent1(reportService.getPrintableMemoTextDtoFromMtsn(
+                    "AM",
+                    amRecord.getBusinessUnit(),
+                    amRecord.getInspMtsn()
+            ));
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
